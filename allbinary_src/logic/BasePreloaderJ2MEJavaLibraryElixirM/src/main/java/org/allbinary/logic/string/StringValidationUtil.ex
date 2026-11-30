@@ -39,6 +39,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -49,14 +55,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_containsSpaces(this, p_value) do
+  def jm_containsSpaces(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -70,7 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isNumber(this, p_value) do
+  def jm_isNumber(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -95,7 +95,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isNumberFromChar(this, p_digit) do
+  def jm_isNumberFromChar(this, p_digit) when is_integer(p_digit) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -109,7 +109,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isValidRequired(this, p_value, p_min, p_max) do
+  def jm_isValidRequired(this, p_value, p_min, p_max) when (is_binary(p_value) or is_nil(p_value)) and is_integer(p_min) and is_integer(p_max) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -125,7 +125,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isValidRequiredNumber(this, p_value, p_min, p_max) do
+  def jm_isValidRequiredNumber(this, p_value, p_min, p_max) when (is_binary(p_value) or is_nil(p_value)) and is_integer(p_min) and is_integer(p_max) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -144,7 +144,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isValidNotRequired(this, p_value, p_min, p_max) do
+  def jm_isValidNotRequired(this, p_value, p_min, p_max) when (is_binary(p_value) or is_nil(p_value)) and is_integer(p_min) and is_integer(p_max) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -162,7 +162,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isValidNotRequiredNumber(this, p_value, p_min, p_max) do
+  def jm_isValidNotRequiredNumber(this, p_value, p_min, p_max) when (is_binary(p_value) or is_nil(p_value)) and is_integer(p_min) and is_integer(p_max) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,7 +183,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
   end
 
 
-  def jm_isEmpty(this, p_string) do
+  def jm_isEmpty(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

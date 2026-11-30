@@ -44,6 +44,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -59,12 +65,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         JR.lset(f, :SIZE, JR.afrom([JR.lget(f, :SMALL), JR.lget(f, :MEDIUM), JR.lget(f, :SIZE_FOUR), JR.lget(f, :SIZE_FIVE), JR.lget(f, :SIZE_SIX)]))
         BasicGameResources.jm_init(this, JR.lget(f, :ROOT), JR.lget(f, :SIZE))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

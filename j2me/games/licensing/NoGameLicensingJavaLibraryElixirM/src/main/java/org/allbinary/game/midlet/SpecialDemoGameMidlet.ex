@@ -24,6 +24,12 @@ defmodule SpecialDemoGameMidlet do
   end
 
 
+  def jnew(p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory)
+    this
+  end
+
   def jinit(this, p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule SpecialDemoGameMidlet do
         DemoGameMidlet.jinit(this, JR.lget(f, :clientInformationFactory))
         SpecialDemoGameMidlet.jinitfields(this)
     end)
-  end
-
-  def jnew(p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory)
-    this
   end
 
 

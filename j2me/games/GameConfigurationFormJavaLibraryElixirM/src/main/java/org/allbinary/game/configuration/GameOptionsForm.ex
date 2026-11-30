@@ -26,7 +26,13 @@ defmodule GameOptionsForm do
   end
 
 
-  def jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,12 +51,6 @@ defmodule GameOptionsForm do
         JR.call(this, :jm_setItemStateListener, [GameFeatureItemStateListener.jnew(this)])
         JR.call(this, :jm_addTextFieldsIfSimulated, [])
     end)
-  end
-
-  def jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

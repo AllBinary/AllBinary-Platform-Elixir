@@ -15,6 +15,7 @@
 
 defmodule RunnableCanvas do
   def jsuper(), do: MyCanvas
+  def jinterfaces(), do: [RunnableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -66,7 +67,13 @@ defmodule RunnableCanvas do
   end
 
 
-  def jinit(this, p_commandListener, p_childNameList, p_hasParam) do
+  def jnew(p_commandListener, p_childNameList, p_hasParam) when is_boolean(p_hasParam) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_childNameList, p_hasParam)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_childNameList, p_hasParam) when is_boolean(p_hasParam) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -85,12 +92,6 @@ defmodule RunnableCanvas do
         end
         end
     end)
-  end
-
-  def jnew(p_commandListener, p_childNameList, p_hasParam) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_childNameList, p_hasParam)
-    this
   end
 
 
@@ -130,7 +131,7 @@ defmodule RunnableCanvas do
   end
 
 
-  def jm_setRunning(this, p_running) do
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -146,6 +147,8 @@ defmodule RunnableCanvas do
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :IS_RUNNING)]), :jm_appendboolean, [JR.get(this, :running)]), :jm_toString, []), this, JR.get(this, :SET_RUNNING)])
     end)
   end
+
+  def jm_setRunning(this, a1), do: JR.scall(MyCanvas, :jm_setRunning, [this, a1])
 
 
   def jm_isRunning(this) do
@@ -182,7 +185,7 @@ defmodule RunnableCanvas do
   end
 
 
-  def jm_setWait(this, p_wait) do
+  def jm_setWait(this, p_wait) when is_integer(p_wait) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -193,6 +196,8 @@ defmodule RunnableCanvas do
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["setWait - delay: "]), :jm_appendint, [JR.int32(JR.get(JR.get(this, :loopTimeHelper), :delay))]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
     end)
   end
+
+  def jm_setWait(this, a1), do: JR.scall(MyCanvas, :jm_setWait, [this, a1])
 
 
   def jm_getWait(this) do
@@ -255,7 +260,7 @@ defmodule RunnableCanvas do
   end
 
 
-  def jm_waitOnNotify(this, p_wait) do
+  def jm_waitOnNotify(this, p_wait) when is_integer(p_wait) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -270,6 +275,8 @@ defmodule RunnableCanvas do
         end
     end)
   end
+
+  def jm_waitOnNotify(this, a1), do: JR.scall(MyCanvas, :jm_waitOnNotify, [this, a1])
 
 
   def jm_processSleep(this) do
@@ -292,7 +299,7 @@ defmodule RunnableCanvas do
   end
 
 
-  def jm_processGameSleep(this, p_sleep) do
+  def jm_processGameSleep(this, p_sleep) when is_integer(p_sleep) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -301,6 +308,8 @@ defmodule RunnableCanvas do
         J.Thread.jm_sleep(JR.lget(f, :sleep))
     end)
   end
+
+  def jm_processGameSleep(this, a1), do: JR.scall(MyCanvas, :jm_processGameSleep, [this, a1])
 
 
   def jm_processLoopSleep(this) do

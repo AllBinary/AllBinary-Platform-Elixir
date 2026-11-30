@@ -104,7 +104,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_createInstance(this, p_value) do
+  def jm_createInstance(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,7 +115,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_createInstanceA(this, p_alphaValue, p_value) do
+  def jm_createInstanceA(this, p_alphaValue, p_value) when is_integer(p_alphaValue) and is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -127,7 +127,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_createInstanceAN(this, p_alphaValue, p_value, p_name) do
+  def jm_createInstanceAN(this, p_alphaValue, p_value, p_name) when is_integer(p_alphaValue) and is_integer(p_value) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -140,7 +140,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_createInstanceARGB(this, p_alphaValue, p_r, p_g, p_b, p_name) do
+  def jm_createInstanceARGB(this, p_alphaValue, p_r, p_g, p_b, p_name) when is_integer(p_alphaValue) and is_integer(p_r) and is_integer(p_g) and is_integer(p_b) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

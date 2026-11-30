@@ -57,6 +57,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -92,14 +98,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getAt(this, p_index) do
+  def jm_getAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,7 +111,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
   end
 
 
-  def jm_getClosestDirection(this, p_angle) do
+  def jm_getClosestDirection(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -1,67 +1,114 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.media.graphics.geography.map.racetrack
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
--module('BasePathFinderGraphVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#1.4.2
+defmodule BasePathFinderGraphVisitor do
+  def jsuper(), do: PathFinderGraphVisitorBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PathFinderGraphVisitorBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :geographicMapInterface, nil)
+    JR.put(this, :edgeMinimum, 0)
+    JR.put(this, :minPathWeight, 0)
+    JR.put(this, :maxPathWeight, 0)
+        
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, geographicMapInterface}, undefined),
-    put({This, edgeMinimum}, 0),
-    put({This, minPathWeight}, 0),
-    put({This, maxPathWeight}, 0),
-    ok.
+
+  def jnew(p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight) when is_integer(p_edgeMinimum) and is_integer(p_minPathWeight) and is_integer(p_maxPathWeight) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
+    this
+  end
+
+  def jinit(this, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight) when is_integer(p_edgeMinimum) and is_integer(p_minPathWeight) and is_integer(p_maxPathWeight) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :edgeMinimum, p_edgeMinimum)
+      JR.lset(f, :minPathWeight, p_minPathWeight)
+      JR.lset(f, :maxPathWeight, p_maxPathWeight)
+      PathFinderGraphVisitorBase.jinit(this)
+      jinitfields(this)
+        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
+        JR.put(this, :edgeMinimum, JR.lget(f, :edgeMinimum))
+        JR.put(this, :minPathWeight, JR.lget(f, :minPathWeight))
+        JR.put(this, :maxPathWeight, JR.lget(f, :maxPathWeight))
+    end)
+  end
 
 
-new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
-    This.
+  def jm_visit(this, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graph, p_graph)
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+        nil
+    end)
+  end
 
-'$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-    'PathFinderGraphVisitorBase':'$init'(This),
-    init_fields(This),
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        put({This, edgeMinimum}, EdgeMinimum),
-        put({This, minPathWeight}, MinPathWeight),
-        put({This, maxPathWeight}, MaxPathWeight).
 
-% throws Exception
-visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
-        ok.
+  def jm_fixPath(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      JR.lset(f, :pathList, p_pathList)
+        JR.lset(f, :startPathFindingNode, nil)
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :startPathFindingNodeList), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
+            JR.call(JR.lget(f, :pathList), :jm_remove, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
+            JR.call(JR.lget(f, :pathList), :jm_addAt, [0, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
+        end)
+    end)
+  end
 
-% throws Exception
-fixPath(This, StartPathFindingNodeList, EndPathFindingNodeList, PathList) ->
-        put({local, startPathFindingNode}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, startPathFindingNode}, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, Index)),
-            (get({PathList, '$class'})):remove(PathList, get({get({local, startPathFindingNode}), geographicMapCellPosition})),
-            (get({PathList, '$class'})):addAt(PathList, 0, get({get({local, startPathFindingNode}), geographicMapCellPosition}))
-        end, lists:seq(((get({StartPathFindingNodeList, '$class'})):size(StartPathFindingNodeList) - 1), 0, -1)).
 
-isValid(This, GraphPath) ->
-        false.
+  def jm_isValid(this, p_graphPath) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphPath, p_graphPath)
+        throw({:jreturn, false})
+    end)
+  end
 
-getInvalidReason(This, GraphPath) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+
+  def jm_getInvalidReason(this, p_graphPath) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphPath, p_graphPath)
+        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
+    end)
+  end
+end
+
 

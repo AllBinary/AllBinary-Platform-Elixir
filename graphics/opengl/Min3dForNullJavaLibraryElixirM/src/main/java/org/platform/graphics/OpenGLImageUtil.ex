@@ -1,32 +1,37 @@
-% Generated Code Do Not Modify
-% package org.platform.graphics
-% import org.allbinary.image.opengles.OpenGLImageUtilBase
+# Generated Code Do Not Modify
+# package org.platform.graphics
 
--module('OpenGLImageUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLImageUtil do
+  def jsuper(), do: OpenGLImageUtilBase
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLImageUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('OpenGLImageUtilBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLImageUtil':new()),
-    ok.
+  def jinit(this) do
+    OpenGLImageUtilBase.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'OpenGLImageUtilBase':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLImageUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLImageUtil.jstatic_instance()})
+    end)
+  end
+end
+
 

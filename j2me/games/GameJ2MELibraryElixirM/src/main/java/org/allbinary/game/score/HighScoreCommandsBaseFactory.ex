@@ -28,6 +28,12 @@ defmodule HighScoreCommandsBaseFactory do
   end
 
 
+  def jnew(p_HIGH_SCORE_COMMANDS) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_HIGH_SCORE_COMMANDS)
+    this
+  end
+
   def jinit(this, p_HIGH_SCORE_COMMANDS) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule HighScoreCommandsBaseFactory do
       jinitfields(this)
         JR.put(this, :HIGH_SCORE_COMMANDS, JR.lget(f, :HIGH_SCORE_COMMANDS))
     end)
-  end
-
-  def jnew(p_HIGH_SCORE_COMMANDS) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_HIGH_SCORE_COMMANDS)
-    this
   end
 
 

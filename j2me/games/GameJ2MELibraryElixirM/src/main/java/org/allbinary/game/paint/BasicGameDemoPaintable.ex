@@ -32,6 +32,12 @@ defmodule BasicGameDemoPaintable do
   end
 
 
+  def jnew(p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface)
+    this
+  end
+
   def jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -48,14 +54,8 @@ defmodule BasicGameDemoPaintable do
     end)
   end
 
-  def jnew(p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface)
-    this
-  end
 
-
-  def jm_setState(this, p_state) do
+  def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -72,6 +72,8 @@ defmodule BasicGameDemoPaintable do
         end
     end)
   end
+
+  def jm_setState(this, a1), do: JR.scall(StatePaintable, :jm_setState, [this, a1])
 
 
   def jm_paint(this, p_graphics) do

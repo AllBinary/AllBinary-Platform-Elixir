@@ -24,7 +24,13 @@ defmodule PointsLayerCircularStaticPool do
   end
 
 
-  def jinit(this, p_allbinaryLayerFactoryInterface, p_total) do
+  def jnew(p_allbinaryLayerFactoryInterface, p_total) when is_integer(p_total) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_allbinaryLayerFactoryInterface, p_total)
+    this
+  end
+
+  def jinit(this, p_allbinaryLayerFactoryInterface, p_total) when is_integer(p_total) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule PointsLayerCircularStaticPool do
       jinitfields(this)
         AllBinaryLayerCircularPool.jm_initAllBinaryLayerCircularPool(this, JR.lget(f, :allbinaryLayerFactoryInterface), JR.lget(f, :total))
     end)
-  end
-
-  def jnew(p_allbinaryLayerFactoryInterface, p_total) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_allbinaryLayerFactoryInterface, p_total)
-    this
   end
 
 

@@ -15,6 +15,7 @@
 
 defmodule CollidableBaseBehaviorFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CollidableBaseBehaviorFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

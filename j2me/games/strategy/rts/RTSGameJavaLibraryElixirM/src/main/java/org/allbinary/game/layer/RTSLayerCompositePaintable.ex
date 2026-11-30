@@ -1,75 +1,133 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.graphics.paint.Paintable
-% import org.allbinary.logic.string.StringMaker
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSLayerCompositePaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RTSLayerCompositePaintable do
+  def jsuper(), do: Paintable
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Paintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :upgradeCost, nil)
+    JR.put(this, :downGradeCost, nil)
+    JR.put(this, :UPGRADE, nil)
+    JR.put(this, :DOWNGRADE, nil)
+    JR.put(this, :upgradableRTSLayerHudPaintable, nil)
+        JR.put(this, :upgradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.put(this, :downGradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.put(this, :UPGRADE, "Up: $")
+        JR.put(this, :DOWNGRADE, "Down: $-")
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, upgradeCost}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, downGradeCost}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'UPGRADE'}, "Up: $"),
-    put({This, 'DOWNGRADE'}, "Down: $-"),
-    put({This, upgradableRTSLayerHudPaintable}, undefined),
-    ok.
+
+  def jnew(p_upgradableRTSLayerHudPaintable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_upgradableRTSLayerHudPaintable)
+    this
+  end
+
+  def jinit(this, p_upgradableRTSLayerHudPaintable) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :upgradableRTSLayerHudPaintable, p_upgradableRTSLayerHudPaintable)
+      Paintable.jinit(this)
+      jinitfields(this)
+        JR.put(this, :upgradableRTSLayerHudPaintable, JR.lget(f, :upgradableRTSLayerHudPaintable))
+    end)
+  end
 
 
-new(UpgradableRTSLayerHudPaintable) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UpgradableRTSLayerHudPaintable),
-    This.
+  def jm_update(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        if JR.call(JR.lget(f, :rtsLayer), :jm_isUpgradeable, []) do
+            JR.call(this, :jm_setUpgradeCost, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :UPGRADE)]), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :rtsLayer), :jm_getUpgradeCost, []))]), :jm_toString, [])])
+        else
+            JR.call(this, :jm_setUpgradeCost, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+        end
+        if JR.call(JR.lget(f, :rtsLayer), :jm_isDowngradeable, []) do
+            JR.call(this, :jm_setDownGradeCost, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :DOWNGRADE)]), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :rtsLayer), :jm_getDowngradeCost, []))]), :jm_toString, [])])
+        else
+            JR.call(this, :jm_setDownGradeCost, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+        end
+    end)
+  end
 
-'$init'(This, UpgradableRTSLayerHudPaintable) ->
-    'Paintable':'$init'(This),
-    init_fields(This),
-        put({This, upgradableRTSLayerHudPaintable}, UpgradableRTSLayerHudPaintable).
 
-update(This, RtsLayer) ->
-        case (get({RtsLayer, '$class'})):isUpgradeable(RtsLayer) of
-            true ->
-            (get({This, '$class'})):setUpgradeCost(This, (fun(Target_N66093) -> (get({Target_N66093, '$class'})):toString(Target_N66093) end)((fun(Target_N66100) -> (get({Target_N66100, '$class'})):appendint(Target_N66100, trunc((get({RtsLayer, '$class'})):getUpgradeCost(RtsLayer))) end)((fun(Target_N66107) -> (get({Target_N66107, '$class'})):append(Target_N66107, get({This, 'UPGRADE'})) end)('StringMaker':new()))));
-            false ->
-            (get({This, '$class'})):setUpgradeCost(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
-        end,
-        case (get({RtsLayer, '$class'})):isDowngradeable(RtsLayer) of
-            true ->
-            (get({This, '$class'})):setDownGradeCost(This, (fun(Target_N66256) -> (get({Target_N66256, '$class'})):toString(Target_N66256) end)((fun(Target_N66263) -> (get({Target_N66263, '$class'})):appendint(Target_N66263, trunc((get({RtsLayer, '$class'})):getDowngradeCost(RtsLayer))) end)((fun(Target_N66270) -> (get({Target_N66270, '$class'})):append(Target_N66270, get({This, 'DOWNGRADE'})) end)('StringMaker':new()))));
-            false ->
-            (get({This, '$class'})):setDownGradeCost(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
-        end.
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getDownGradeCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY1), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getUpgradeCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY), 0])
+    end)
+  end
 
-paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getDownGradeCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY1}), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getUpgradeCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
 
-setUpgradeCost(This, UpgradeCost) when (is_list(UpgradeCost) orelse UpgradeCost =:= undefined) ->
-        put({This, upgradeCost}, UpgradeCost).
+  def jm_setUpgradeCost(this, p_upgradeCost) when (is_binary(p_upgradeCost) or is_nil(p_upgradeCost)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :upgradeCost, p_upgradeCost)
+        JR.put(this, :upgradeCost, JR.lget(f, :upgradeCost))
+    end)
+  end
 
-getUpgradeCost(This) ->
-        get({This, upgradeCost}).
+  def jm_setUpgradeCost(this, a1), do: JR.scall(Paintable, :jm_setUpgradeCost, [this, a1])
 
-setDownGradeCost(This, DownGradeCost) when (is_list(DownGradeCost) orelse DownGradeCost =:= undefined) ->
-        put({This, downGradeCost}, DownGradeCost).
 
-getDownGradeCost(This) ->
-        get({This, downGradeCost}).
+  def jm_getUpgradeCost(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :upgradeCost)})
+    end)
+  end
+
+
+  def jm_setDownGradeCost(this, p_downGradeCost) when (is_binary(p_downGradeCost) or is_nil(p_downGradeCost)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :downGradeCost, p_downGradeCost)
+        JR.put(this, :downGradeCost, JR.lget(f, :downGradeCost))
+    end)
+  end
+
+  def jm_setDownGradeCost(this, a1), do: JR.scall(Paintable, :jm_setDownGradeCost, [this, a1])
+
+
+  def jm_getDownGradeCost(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :downGradeCost)})
+    end)
+  end
+end
+
 

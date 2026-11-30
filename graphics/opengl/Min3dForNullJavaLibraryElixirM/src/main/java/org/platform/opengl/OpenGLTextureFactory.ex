@@ -1,39 +1,63 @@
-% Generated Code Do Not Modify
-% package org.platform.opengl
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import org.allbinary.platform.opengles.PlatformTextureBaseFactory
+# Generated Code Do Not Modify
+# package org.platform.opengl
 
--module('OpenGLTextureFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLTextureFactory do
+  def jsuper(), do: PlatformTextureBaseFactory
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLTextureFactory.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PlatformTextureBaseFactory', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLTextureFactory':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, gluUtils}, 'OpenGLGLUUtils':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :gluUtils, nil)
+        JR.put(this, :gluUtils, OpenGLGLUUtils.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'OpenGLTextureFactory', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLTextureFactory.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'PlatformTextureBaseFactory':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-load(This, Gl, Target, Level, Image, Border, Flip) when is_integer(Target), is_integer(Level), is_integer(Border), is_boolean(Flip) ->
-        erlang:error({'RuntimeException'}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      PlatformTextureBaseFactory.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_load(this, p_gl, p_target, p_level, p_image, p_border, p_flip) when is_integer(p_target) and is_integer(p_level) and is_integer(p_border) and is_boolean(p_flip) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :target, p_target)
+      JR.lset(f, :level, p_level)
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :border, p_border)
+      JR.lset(f, :flip, p_flip)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+  def jm_load(this, a1, a2, a3, a4, a5, a6), do: JR.scall(PlatformTextureBaseFactory, :jm_load, [this, a1, a2, a3, a4, a5, a6])
+end
+
 

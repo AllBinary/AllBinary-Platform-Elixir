@@ -1,34 +1,62 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.canvas
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
 
--module('FullScreenInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule FullScreenInterface do
+  def jsuper(), do: JObject
 
 
-isFullScreenMode(This) ->
-    erlang:error({abstract_method, isFullScreenMode}).
+  def jm_isFullScreenMode(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isFullScreenMode")})
+    end)
+  end
 
-setFullScreenMode(This, Mode) when is_boolean(Mode) ->
-    erlang:error({abstract_method, setFullScreenMode}).
 
-% throws Exception
-stopWaiting(This) ->
-    erlang:error({abstract_method, stopWaiting}).
+  def jm_setFullScreenMode(this, p_mode) when is_boolean(p_mode) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :mode, p_mode)
+      throw({:jexception, JR.exception("AbstractMethodError", "setFullScreenMode")})
+    end)
+  end
 
-% throws Exception
-waitOnNotify(This, Wait) when is_integer(Wait) ->
-    erlang:error({abstract_method, waitOnNotify}).
+
+  def jm_stopWaiting(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "stopWaiting")})
+    end)
+  end
+
+
+  def jm_waitOnNotify(this, p_wait) when is_integer(p_wait) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :wait, p_wait)
+      throw({:jexception, JR.exception("AbstractMethodError", "waitOnNotify")})
+    end)
+  end
+end
+
 

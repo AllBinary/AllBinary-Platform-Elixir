@@ -64,7 +64,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
   end
 
 
-  def jm_appendTouchButtonInput(this, p_append, p_touchButtonInput) do
+  def jm_appendTouchButtonInput(this, p_append, p_touchButtonInput) when (is_binary(p_append) or is_nil(p_append)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,8 +80,10 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     end)
   end
 
+  def jm_appendTouchButtonInput(this, a1, a2), do: JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_appendTouchButtonInput, [this, a1, a2])
 
-  def jm_append(this, p_append) do
+
+  def jm_append(this, p_append) when (is_binary(p_append) or is_nil(p_append)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -92,8 +94,10 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     end)
   end
 
+  def jm_append(this, a1), do: JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_append, [this, a1])
 
-  def jm_clearLog(this, p_x, p_y) do
+
+  def jm_clearLog(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -104,6 +108,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
         JR.put(this, :string, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :listString)]), :jm_append, [JR.get(this, :appendText)]), :jm_toString, []))
     end)
   end
+
+  def jm_clearLog(this, a1, a2), do: JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_clearLog, [this, a1, a2])
 
 
   def jm_releaseAndNotFired(this) do
@@ -171,7 +177,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
   end
 
 
-  def jm_removeAt(this, p_index) do
+  def jm_removeAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,6 +189,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
         throw({:jreturn, JR.lget(f, :touchButtonInput)})
     end)
   end
+
+  def jm_removeAt(this, a1), do: JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_removeAt, [this, a1])
 
 
   def jm_remove(this, p_touchButtonInput) do

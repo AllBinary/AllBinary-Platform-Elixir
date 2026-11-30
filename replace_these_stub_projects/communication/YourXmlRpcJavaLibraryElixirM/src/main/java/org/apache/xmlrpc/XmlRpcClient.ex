@@ -3,6 +3,7 @@
 
 defmodule XmlRpcClient do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [XmlRpcHandler]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -14,7 +15,13 @@ defmodule XmlRpcClient do
   end
 
 
-  def jinit(this, p_url) do
+  def jnew(p_url) when (is_binary(p_url) or is_nil(p_url)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_url)
+    this
+  end
+
+  def jinit(this, p_url) when (is_binary(p_url) or is_nil(p_url)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -23,12 +30,6 @@ defmodule XmlRpcClient do
       jinitfields(this)
         JR.put(this, :url, URL.jnew(JR.lget(f, :url)))
     end)
-  end
-
-  def jnew(p_url) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_url)
-    this
   end
 
 
@@ -42,7 +43,7 @@ defmodule XmlRpcClient do
   end
 
 
-  def jm_setBasicAuthentication(this, p_user, p_password) do
+  def jm_setBasicAuthentication(this, p_user, p_password) when (is_binary(p_user) or is_nil(p_user)) and (is_binary(p_password) or is_nil(p_password)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -54,7 +55,7 @@ defmodule XmlRpcClient do
   end
 
 
-  def jm_execute(this, p_method, p_params) do
+  def jm_execute(this, p_method, p_params) when (is_binary(p_method) or is_nil(p_method)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -66,7 +67,7 @@ defmodule XmlRpcClient do
   end
 
 
-  def jm_executeWithCrypt(this, p_method, p_params, p_cryptInterface) do
+  def jm_executeWithCrypt(this, p_method, p_params, p_cryptInterface) when (is_binary(p_method) or is_nil(p_method)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

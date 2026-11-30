@@ -15,6 +15,7 @@
 
 defmodule PoolInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheInterface]
 
 
   def jm_remove(this, p_key) do

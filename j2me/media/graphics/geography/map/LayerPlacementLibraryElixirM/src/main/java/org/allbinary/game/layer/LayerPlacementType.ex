@@ -26,7 +26,13 @@ defmodule LayerPlacementType do
   end
 
 
-  def jinit(this, p_type) do
+  def jnew(p_type) when is_integer(p_type) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_type)
+    this
+  end
+
+  def jinit(this, p_type) when is_integer(p_type) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ defmodule LayerPlacementType do
       jinitfields(this)
         JR.put(this, :type, JR.lget(f, :type))
     end)
-  end
-
-  def jnew(p_type) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_type)
-    this
   end
 
 
@@ -54,7 +54,7 @@ defmodule LayerPlacementType do
   end
 
 
-  def jm_setType(this, p_type) do
+  def jm_setType(this, p_type) when is_integer(p_type) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

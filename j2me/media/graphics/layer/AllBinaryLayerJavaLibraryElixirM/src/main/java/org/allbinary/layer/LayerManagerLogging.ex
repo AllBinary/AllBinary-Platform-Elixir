@@ -80,7 +80,7 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
   end
 
 
-  def jm_appendAt(this, p_layerInterface, p_index) do
+  def jm_appendAt(this, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,6 +91,8 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :APPEND_)]), :jm_append, [JR.call(JR.lget(f, :layerInterface), :jm_getName, [])]), :jm_append, [JR.get(this, :_AT_)]), :jm_appendint, [JR.lget(f, :index)]), :jm_toString, []), this, JR.get(this, :APPEND)])
     end)
   end
+
+  def jm_appendAt(this, a1, a2), do: JR.scall(LayerManagerLoggingBase, :jm_appendAt, [this, a1, a2])
 
 
   def jm_remove(this, p_layerInterface) do
@@ -110,7 +112,7 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
   end
 
 
-  def jm_removeResult(this, p_layerManager, p_layerInterface, p_result) do
+  def jm_removeResult(this, p_layerManager, p_layerInterface, p_result) when is_boolean(p_result) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -135,6 +137,8 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
         end
     end)
   end
+
+  def jm_removeResult(this, a1, a2, a3), do: JR.scall(LayerManagerLoggingBase, :jm_removeResult, [this, a1, a2, a3])
 
 
   def jm_log(this, p_layerManager) do

@@ -15,6 +15,7 @@
 
 defmodule CountedPickedUpLayerInterfaceFactoryInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PickedUpLayerInterfaceFactoryInterface, LayerInterfaceFactoryInterface]
 
 
   def jm_getId(this) do

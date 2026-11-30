@@ -17,7 +17,7 @@ defmodule ResourceAnimationInterfaceFactoryInterface do
   def jsuper(), do: JObject
 
 
-  def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) do
+  def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

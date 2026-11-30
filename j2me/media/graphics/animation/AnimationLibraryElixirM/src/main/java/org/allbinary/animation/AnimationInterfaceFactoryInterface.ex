@@ -15,9 +15,10 @@
 
 defmodule AnimationInterfaceFactoryInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicAnimationInterfaceFactoryInterface]
 
 
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

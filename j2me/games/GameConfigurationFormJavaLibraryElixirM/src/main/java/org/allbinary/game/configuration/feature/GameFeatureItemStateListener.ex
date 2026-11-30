@@ -15,6 +15,7 @@
 
 defmodule GameFeatureItemStateListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ItemStateListener]
 def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> BasicArrayListD.jnew() end)
   def jstatic_set_toggleList(value), do: JR.static_put(__MODULE__, :toggleList, value)
 
@@ -29,6 +30,12 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
     nil
   end
 
+
+  def jnew(p_gameOptionsForm) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameOptionsForm)
+    this
+  end
 
   def jinit(this, p_gameOptionsForm) do
     JR.method(fn ->
@@ -48,12 +55,6 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
         GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :SOUND))
         GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :TICKABLE_LAYER_PROCESSOR))
     end)
-  end
-
-  def jnew(p_gameOptionsForm) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameOptionsForm)
-    this
   end
 
 

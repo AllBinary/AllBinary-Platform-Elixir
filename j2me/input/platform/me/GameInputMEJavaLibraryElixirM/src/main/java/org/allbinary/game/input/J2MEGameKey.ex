@@ -24,7 +24,13 @@ defmodule J2MEGameKey do
   end
 
 
-  def jinit(this, p_key, p_keyName) do
+  def jnew(p_key, p_keyName) when is_integer(p_key) and (is_binary(p_keyName) or is_nil(p_keyName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_key, p_keyName)
+    this
+  end
+
+  def jinit(this, p_key, p_keyName) when is_integer(p_key) and (is_binary(p_keyName) or is_nil(p_keyName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -40,12 +46,6 @@ defmodule J2MEGameKey do
     end)
   end
 
-  def jnew(p_key, p_keyName) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_key, p_keyName)
-    this
-  end
-
 
   def jm_toString(this) do
     JR.method(fn ->
@@ -57,7 +57,7 @@ defmodule J2MEGameKey do
   end
 
 
-  def jm_getString(p_keyCode) do
+  def jm_getString(p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -70,6 +70,8 @@ defmodule J2MEGameKey do
         end
     end)
   end
+
+  def jm_getString(a1), do: JR.scall(Input, :jm_getString, [a1])
 end
 
 

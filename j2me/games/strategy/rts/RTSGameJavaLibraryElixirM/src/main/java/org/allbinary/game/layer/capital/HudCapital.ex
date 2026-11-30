@@ -1,49 +1,85 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.capital
-% import org.allbinary.game.ag.layer.hud.basic.NumberStringHud
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital
 
--module('HudCapital').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule HudCapital do
+  def jsuper(), do: Capital
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Capital', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :capitalGraphic, nil)
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, capitalGraphic}, undefined),
-    ok.
+
+  def jnew(p_moneyGraphic) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_moneyGraphic)
+    this
+  end
+
+  def jinit(this, p_moneyGraphic) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :moneyGraphic, p_moneyGraphic)
+      Capital.jinit(this)
+      jinitfields(this)
+        JR.put(this, :capitalGraphic, JR.lget(f, :moneyGraphic))
+    end)
+  end
 
 
-new(MoneyGraphic) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MoneyGraphic),
-    This.
+  def jm_removeMoney(this, p_points) when is_integer(p_points) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :points, p_points)
+        Capital.jm_removeMoney(this, JR.lget(f, :points))
+        JR.call(JR.get(this, :capitalGraphic), :jm_reduce, [JR.lget(f, :points)])
+    end)
+  end
 
-'$init'(This, MoneyGraphic) ->
-    'Capital':'$init'(This),
-    init_fields(This),
-        put({This, capitalGraphic}, MoneyGraphic).
+  def jm_removeMoney(this, a1), do: JR.scall(Capital, :jm_removeMoney, [this, a1])
 
-removeMoney(This, Points) when is_integer(Points) ->
-        'Capital':removeMoney(This, Points),
-        (get({get({This, capitalGraphic}), '$class'})):reduce(get({This, capitalGraphic}), Points).
 
-getTotalMoney(This) ->
-        (get({get({This, capitalGraphic}), '$class'})):get(get({This, capitalGraphic})).
+  def jm_getTotalMoney(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.get(this, :capitalGraphic), :jm_get, [])})
+    end)
+  end
 
-addMoney(This, Points) when is_integer(Points) ->
-        'Capital':addMoney(This, Points),
-        (get({get({This, capitalGraphic}), '$class'})):add(get({This, capitalGraphic}), Points).
+
+  def jm_addMoney(this, p_points) when is_integer(p_points) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :points, p_points)
+        Capital.jm_addMoney(this, JR.lget(f, :points))
+        JR.call(JR.get(this, :capitalGraphic), :jm_add, [JR.lget(f, :points)])
+    end)
+  end
+
+  def jm_addMoney(this, a1), do: JR.scall(Capital, :jm_addMoney, [this, a1])
+end
+
 

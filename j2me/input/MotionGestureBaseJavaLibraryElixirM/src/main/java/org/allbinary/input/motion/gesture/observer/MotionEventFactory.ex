@@ -15,6 +15,7 @@
 
 defmodule MotionEventFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jstatic_set_index(value), do: JR.static_put(__MODULE__, :index, value)
 
@@ -30,7 +31,13 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   end
 
 
-  def jinit(this, p_source, p_id) do
+  def jnew(p_source, p_id) when is_integer(p_id) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_source, p_id)
+    this
+  end
+
+  def jinit(this, p_source, p_id) when is_integer(p_id) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -42,12 +49,6 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
         JR.put(this, :id, JR.lget(f, :id))
         MotionEventFactory.jstatic_set_index(JR.call(JR.get(TouchMotionGestureFactory.jm_getInstance(), :LAST_MOTION), :jm_getId, []))
     end)
-  end
-
-  def jnew(p_source, p_id) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_source, p_id)
-    this
   end
 
 

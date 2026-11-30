@@ -1,174 +1,266 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import org.eclipse.swt.SWT
-% import org.eclipse.swt.widgets.Canvas
-% import org.eclipse.swt.widgets.Composite
-% import org.eclipse.swt.graphics.GC
-% import org.eclipse.swt.graphics.ImageData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonLabels
-% import org.eclipse.swt.events.PaintEvent
-% import org.eclipse.swt.events.PaintListener
-% import org.eclipse.swt.graphics.Transform
-% import org.eclipse.swt.widgets.Display
-% import org.microemu.app.BareMain
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageUtil':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, 'IIOIMAGE_POOL_NAME'}, "IIOIMAGE_POOL_NAME"),
-    put({This, 'CREATE_BUFFERED_IMAGE'}, "createBufferedImage"),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :IIOIMAGE_POOL_NAME, nil)
+    JR.put(this, :CREATE_BUFFERED_IMAGE, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.put(this, :IIOIMAGE_POOL_NAME, "IIOIMAGE_POOL_NAME")
+        JR.put(this, :CREATE_BUFFERED_IMAGE, "createBufferedImage")
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ImageUtil.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-create(This, Width, Height) when is_integer(Width), is_integer(Height) ->
-        Display = (get({get({'BareMain', shell}), '$class'})):getDisplay(get({'BareMain', shell})),
-        'Image':new(Display, Width, Height).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+        end
+    end)
+  end
 
-% throws Exception
-createBufferedImage(This, BufferedImageArray, Percent, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(Percent), is_boolean(Scale) ->
-        Size = array:size(BufferedImageArray),
-        ScaledBufferedImageArray = array:new(Size, {default, undefined}),
-        put({local, bufferedImage}, undefined),
-        put({local, imageData}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            put({local, imageData}, (get({get({local, bufferedImage}), '$class'})):getImageData(get({local, bufferedImage}))),
-            NewWidth = trunc((((get({get({local, imageData}), width}) * Percent) / 100))),
-            NewHeight = trunc((((get({get({local, imageData}), height}) * Percent) / 100))),
-            array:set(Index, (get({This, '$class'})):createBufferedImage5(This, get({local, bufferedImage}), NewWidth, NewHeight, Scale), ScaledBufferedImageArray)
-        end, lists:seq(0, Size - 1)),
-        ScaledBufferedImageArray.
 
-% throws Exception
-createBufferedImage2(This, BufferedImageArray, Percent, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_number(Percent), is_boolean(Scale) ->
-        Size = array:size(BufferedImageArray),
-        ScaledBufferedImageArray = array:new(Size, {default, undefined}),
-        put({local, bufferedImage}, undefined),
-        put({local, imageData}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            put({local, imageData}, (get({get({local, bufferedImage}), '$class'})):getImageData(get({local, bufferedImage}))),
-            NewWidth = trunc(((get({get({local, imageData}), width}) * Percent))),
-            NewHeight = trunc(((get({get({local, imageData}), height}) * Percent))),
-            array:set(Index, (get({This, '$class'})):createBufferedImage5(This, get({local, bufferedImage}), NewWidth, NewHeight, Scale), ScaledBufferedImageArray)
-        end, lists:seq(0, Size - 1)),
-        ScaledBufferedImageArray.
+  def jm_create(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        JR.lset(f, :display, JR.call(BareMain.jstatic_shell(), :jm_getDisplay, []))
+        throw({:jreturn, Image.jnew(JR.lget(f, :display), JR.lget(f, :width), JR.lget(f, :height))})
+    end)
+  end
 
-% throws Exception
-createBufferedImage3(This, BufferedImageArray, Width, Height, Scale) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(Width), is_integer(Height), is_boolean(Scale) ->
-        Size = array:size(BufferedImageArray),
-        ScaledBufferedImageArray = array:new(Size, {default, undefined}),
-        lists:foreach(fun(Index) ->
-            array:set(Index, (get({This, '$class'})):createBufferedImage5(This, array:get(Index, BufferedImageArray), Width, Height, Scale), ScaledBufferedImageArray)
-        end, lists:seq(0, Size - 1)),
-        ScaledBufferedImageArray.
 
-% throws Exception
-createBufferedImage4(This, BufferedImage, NewWidth, NewHeight) when is_integer(NewWidth), is_integer(NewHeight) ->
-        (get({This, '$class'})):createBufferedImage5(This, BufferedImage, NewWidth, NewHeight, true).
+  def jm_createBufferedImage(this, p_bufferedImageArray, p_percent, p_scale) when is_integer(p_percent) and is_boolean(p_scale) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImageArray, p_bufferedImageArray)
+      JR.lset(f, :percent, p_percent)
+      JR.lset(f, :scale, p_scale)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
+        JR.lset(f, :scaledBufferedImageArray, JR.anew(JR.lget(f, :size), nil))
+        JR.lset(f, :bufferedImage, nil)
+        JR.lset(f, :imageData, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :bufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), JR.lget(f, :index)))
+            JR.lset(f, :imageData, JR.call(JR.lget(f, :bufferedImage), :jm_getImageData, []))
+            JR.lset(f, :newWidth, JR.int32((((JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :percent)) / 100))))
+            JR.lset(f, :newHeight, JR.int32((((JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :percent)) / 100))))
+            JR.aset(JR.lget(f, :scaledBufferedImageArray), JR.lget(f, :index), JR.call(this, :jm_createBufferedImage5, [JR.lget(f, :bufferedImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), JR.lget(f, :scale)]))
+        end)
+        throw({:jreturn, JR.lget(f, :scaledBufferedImageArray)})
+    end)
+  end
 
-% throws Exception
-createBufferedImage5(This, BufferedImage, NewWidth, NewHeight, Scale) when is_integer(NewWidth), is_integer(NewHeight), is_boolean(Scale) ->
-        (get({This, '$class'})):createBufferedImage6(This, BufferedImage, NewWidth, NewHeight, Scale, false).
 
-% throws Exception
-createBufferedImage6(This, BufferedImage, NewWidth, NewHeight, Scale, AllowTranslate) when is_integer(NewWidth), is_integer(NewHeight), is_boolean(Scale), is_boolean(AllowTranslate) ->
-        ImageData = (get({BufferedImage, '$class'})):getImageData(BufferedImage),
-        Width = get({ImageData, width}),
-        Height = get({ImageData, height}),
-        D_newWidth = float(NewWidth),
-        D_newHeight = float(NewHeight),
-        WidthRatio = (D_newWidth / Width),
-        HeightRatio = (D_newHeight / Height),
-        put({local, ratioX}, 1.0),
-        put({local, ratioY}, 1.0),
-        case Scale of
-            true ->
-            put({local, ratioX}, WidthRatio),
-            put({local, ratioY}, HeightRatio);
-            false -> ok
-        end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69918) -> (get({Target_N69918, '$class'})):toString(Target_N69918) end)((fun(Target_N69925) -> (get({Target_N69925, '$class'})):appendfloat(Target_N69925, HeightRatio) end)((fun(Target_N69932) -> (get({Target_N69932, '$class'})):append(Target_N69932, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69939) -> (get({Target_N69939, '$class'})):appendfloat(Target_N69939, WidthRatio) end)((fun(Target_N69946) -> (get({Target_N69946, '$class'})):append(Target_N69946, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69953) -> (get({Target_N69953, '$class'})):appendint(Target_N69953, NewHeight) end)((fun(Target_N69960) -> (get({Target_N69960, '$class'})):append(Target_N69960, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69967) -> (get({Target_N69967, '$class'})):appendint(Target_N69967, NewWidth) end)((fun(Target_N69974) -> (get({Target_N69974, '$class'})):append(Target_N69974, get({get({This, commonSeps}), 'COLON'})) end)((fun(Target_N69981) -> (get({Target_N69981, '$class'})):appendfloat(Target_N69981, Height) end)((fun(Target_N69988) -> (get({Target_N69988, '$class'})):append(Target_N69988, get({get({This, commonSeps}), 'FORWARD_SLASH'})) end)((fun(Target_N69995) -> (get({Target_N69995, '$class'})):appendfloat(Target_N69995, Width) end)('StringMaker':new())))))))))))), This, get({This, 'CREATE_BUFFERED_IMAGE'})),
-        put({local, dx}, 0.0),
-        put({local, dy}, 0.0),
-        case ((not Scale) andalso AllowTranslate) of
-            true ->
-            put({local, dx}, (((float(NewWidth) - Width)) / 2.0)),
-            put({local, dy}, (((float(NewHeight) - Height)) / 2.0)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70432) -> (get({Target_N70432, '$class'})):toString(Target_N70432) end)((fun(Target_N70439) -> (get({Target_N70439, '$class'})):appendfloat(Target_N70439, get({local, dy})) end)((fun(Target_N70446) -> (get({Target_N70446, '$class'})):append(Target_N70446, " dy: ") end)((fun(Target_N70453) -> (get({Target_N70453, '$class'})):appendfloat(Target_N70453, get({local, dx})) end)((fun(Target_N70460) -> (get({Target_N70460, '$class'})):append(Target_N70460, "Translate dx: ") end)('StringMaker':new()))))), This, get({This, 'CREATE_BUFFERED_IMAGE'}));
-            false -> ok
-        end,
-        NewBufferedImage = 'Image':new((get({get({'BareMain', shell}), '$class'})):getDisplay(get({'BareMain', shell})), NewWidth, NewHeight),
-        Gc = 'GC':new(NewBufferedImage),
-        AffineTransform = 'Transform':new((get({Gc, '$class'})):getDevice(Gc)),
-        (get({AffineTransform, '$class'})):scale(AffineTransform, get({local, ratioX}), get({local, ratioY})),
-        (get({AffineTransform, '$class'})):translate(AffineTransform, get({local, dx}), get({local, dy})),
-        (get({Gc, '$class'})):setTransform(Gc, AffineTransform),
-        (get({Gc, '$class'})):setAntialias(Gc, get({'SWT', 'ON'})),
-        (get({Gc, '$class'})):setInterpolation(Gc, get({'SWT', 'HIGH'})),
-        (get({Gc, '$class'})):drawImage(Gc, BufferedImage, 0, 0, get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), width}), get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), height}), 0, 0, NewWidth, NewHeight),
-        (get({Gc, '$class'})):dispose(Gc),
-        NewBufferedImage.
+  def jm_createBufferedImage2(this, p_bufferedImageArray, p_percent, p_scale) when is_number(p_percent) and is_boolean(p_scale) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImageArray, p_bufferedImageArray)
+      JR.lset(f, :percent, p_percent)
+      JR.lset(f, :scale, p_scale)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
+        JR.lset(f, :scaledBufferedImageArray, JR.anew(JR.lget(f, :size), nil))
+        JR.lset(f, :bufferedImage, nil)
+        JR.lset(f, :imageData, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :bufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), JR.lget(f, :index)))
+            JR.lset(f, :imageData, JR.call(JR.lget(f, :bufferedImage), :jm_getImageData, []))
+            JR.lset(f, :newWidth, JR.int32(((JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :percent)))))
+            JR.lset(f, :newHeight, JR.int32(((JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :percent)))))
+            JR.aset(JR.lget(f, :scaledBufferedImageArray), JR.lget(f, :index), JR.call(this, :jm_createBufferedImage5, [JR.lget(f, :bufferedImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), JR.lget(f, :scale)]))
+        end)
+        throw({:jreturn, JR.lget(f, :scaledBufferedImageArray)})
+    end)
+  end
 
-drawTransformedImage(This, Image, Parent, Dx, Dy, Width, Height) when is_integer(Dx), is_integer(Dy), is_integer(Width), is_integer(Height) ->
-        ImageCanvas = 'Canvas':new(Parent, get({'SWT', 'NONE'})),
-        (get({ImageCanvas, '$class'})):addPaintListener(ImageCanvas, 'PaintListener':new() % Java anonymous class body: implement it as a module
-%             ok % paintControl
-),
-        ImageCanvas.
 
-toString(This, BufferedImage) ->
-        CommonLabels = 'CommonLabels':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        ImageData = (get({BufferedImage, '$class'})):getImageData(BufferedImage),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " org.eclipse.swt.graphics.Image: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'WIDTH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({ImageData, width}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'HEIGHT_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({ImageData, height}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({ImageData, type}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_createBufferedImage3(this, p_bufferedImageArray, p_width, p_height, p_scale) when is_integer(p_width) and is_integer(p_height) and is_boolean(p_scale) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImageArray, p_bufferedImageArray)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+      JR.lset(f, :scale, p_scale)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
+        JR.lset(f, :scaledBufferedImageArray, JR.anew(JR.lget(f, :size), nil))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.aset(JR.lget(f, :scaledBufferedImageArray), JR.lget(f, :index), JR.call(this, :jm_createBufferedImage5, [JR.aget(JR.lget(f, :bufferedImageArray), JR.lget(f, :index)), JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :scale)]))
+        end)
+        throw({:jreturn, JR.lget(f, :scaledBufferedImageArray)})
+    end)
+  end
+
+
+  def jm_createBufferedImage4(this, p_bufferedImage, p_newWidth, p_newHeight) when is_integer(p_newWidth) and is_integer(p_newHeight) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :newWidth, p_newWidth)
+      JR.lset(f, :newHeight, p_newHeight)
+        throw({:jreturn, JR.call(this, :jm_createBufferedImage5, [JR.lget(f, :bufferedImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), true])})
+    end)
+  end
+
+
+  def jm_createBufferedImage5(this, p_bufferedImage, p_newWidth, p_newHeight, p_scale) when is_integer(p_newWidth) and is_integer(p_newHeight) and is_boolean(p_scale) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :newWidth, p_newWidth)
+      JR.lset(f, :newHeight, p_newHeight)
+      JR.lset(f, :scale, p_scale)
+        throw({:jreturn, JR.call(this, :jm_createBufferedImage6, [JR.lget(f, :bufferedImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), JR.lget(f, :scale), false])})
+    end)
+  end
+
+
+  def jm_createBufferedImage6(this, p_bufferedImage, p_newWidth, p_newHeight, p_scale, p_allowTranslate) when is_integer(p_newWidth) and is_integer(p_newHeight) and is_boolean(p_scale) and is_boolean(p_allowTranslate) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :newWidth, p_newWidth)
+      JR.lset(f, :newHeight, p_newHeight)
+      JR.lset(f, :scale, p_scale)
+      JR.lset(f, :allowTranslate, p_allowTranslate)
+        JR.lset(f, :imageData, JR.call(JR.lget(f, :bufferedImage), :jm_getImageData, []))
+        JR.lset(f, :width, JR.get(JR.lget(f, :imageData), :width))
+        JR.lset(f, :height, JR.get(JR.lget(f, :imageData), :height))
+        JR.lset(f, :d_newWidth, (JR.lget(f, :newWidth) * 1.0))
+        JR.lset(f, :d_newHeight, (JR.lget(f, :newHeight) * 1.0))
+        JR.lset(f, :widthRatio, (JR.lget(f, :d_newWidth) / JR.lget(f, :width)))
+        JR.lset(f, :heightRatio, (JR.lget(f, :d_newHeight) / JR.lget(f, :height)))
+        JR.lset(f, :ratioX, 1.0)
+        JR.lset(f, :ratioY, 1.0)
+        if JR.lget(f, :scale) do
+            JR.lset(f, :ratioX, JR.lget(f, :widthRatio))
+            JR.lset(f, :ratioY, JR.lget(f, :heightRatio))
+        end
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_appendfloat, [JR.lget(f, :width)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)]), :jm_appendfloat, [JR.lget(f, :height)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON)]), :jm_appendint, [JR.lget(f, :newWidth)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)]), :jm_appendint, [JR.lget(f, :newHeight)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON)]), :jm_appendfloat, [JR.lget(f, :widthRatio)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)]), :jm_appendfloat, [JR.lget(f, :heightRatio)]), :jm_toString, []), this, JR.get(this, :CREATE_BUFFERED_IMAGE)])
+        JR.lset(f, :dx, 0.0)
+        JR.lset(f, :dy, 0.0)
+        if (!JR.lget(f, :scale) && JR.lget(f, :allowTranslate)) do
+            JR.lset(f, :dx, ((((JR.lget(f, :newWidth) * 1.0) - JR.lget(f, :width))) / 2.0))
+            JR.lset(f, :dy, ((((JR.lget(f, :newHeight) * 1.0) - JR.lget(f, :height))) / 2.0))
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Translate dx: "]), :jm_appendfloat, [JR.lget(f, :dx)]), :jm_append, [" dy: "]), :jm_appendfloat, [JR.lget(f, :dy)]), :jm_toString, []), this, JR.get(this, :CREATE_BUFFERED_IMAGE)])
+        end
+        JR.lset(f, :newBufferedImage, Image.jnew(JR.call(BareMain.jstatic_shell(), :jm_getDisplay, []), JR.lget(f, :newWidth), JR.lget(f, :newHeight)))
+        JR.lset(f, :gc, GC.jnew(JR.lget(f, :newBufferedImage)))
+        JR.lset(f, :affineTransform, Transform.jnew(JR.call(JR.lget(f, :gc), :jm_getDevice, [])))
+        JR.call(JR.lget(f, :affineTransform), :jm_scale, [JR.lget(f, :ratioX), JR.lget(f, :ratioY)])
+        JR.call(JR.lget(f, :affineTransform), :jm_translate, [JR.lget(f, :dx), JR.lget(f, :dy)])
+        JR.call(JR.lget(f, :gc), :jm_setTransform, [JR.lget(f, :affineTransform)])
+        JR.call(JR.lget(f, :gc), :jm_setAntialias, [SWT.jstatic_ON()])
+        JR.call(JR.lget(f, :gc), :jm_setInterpolation, [SWT.jstatic_HIGH()])
+        JR.call(JR.lget(f, :gc), :jm_drawImage, [JR.lget(f, :bufferedImage), 0, 0, JR.get(JR.call(JR.lget(f, :bufferedImage), :jm_getBounds, []), :width), JR.get(JR.call(JR.lget(f, :bufferedImage), :jm_getBounds, []), :height), 0, 0, JR.lget(f, :newWidth), JR.lget(f, :newHeight)])
+        JR.call(JR.lget(f, :gc), :jm_dispose, [])
+        throw({:jreturn, JR.lget(f, :newBufferedImage)})
+    end)
+  end
+
+
+  def jm_drawTransformedImage(this, p_image, p_parent, p_dx, p_dy, p_width, p_height) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :parent, p_parent)
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        JR.lset(f, :imageCanvas, Canvas.jnew(JR.lget(f, :parent), SWT.jstatic_NONE()))
+        JR.call(JR.lget(f, :imageCanvas), :jm_addPaintListener, [PaintListener.jnew()])
+        throw({:jreturn, JR.lget(f, :imageCanvas)})
+    end)
+  end
+
+
+  def jm_toString(this, p_bufferedImage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+        JR.lset(f, :commonLabels, CommonLabels.jm_getInstance())
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.lset(f, :imageData, JR.call(JR.lget(f, :bufferedImage), :jm_getImageData, []))
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" org.eclipse.swt.graphics.Image: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :WIDTH_LABEL)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.get(JR.lget(f, :imageData), :width))])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :HEIGHT_LABEL)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.get(JR.lget(f, :imageData), :height))])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Type: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.get(JR.lget(f, :imageData), :type))])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+end
+
 

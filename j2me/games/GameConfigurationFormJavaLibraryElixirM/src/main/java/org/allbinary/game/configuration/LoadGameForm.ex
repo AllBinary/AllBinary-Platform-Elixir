@@ -28,7 +28,13 @@ defmodule LoadGameForm do
   end
 
 
-  def jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -42,12 +48,6 @@ defmodule LoadGameForm do
         JR.call(this, :jm_update, [])
         JR.call(this, :jm_initCommands, [JR.lget(f, :commandListener)])
     end)
-  end
-
-  def jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -86,7 +86,7 @@ defmodule LoadGameForm do
   end
 
 
-  def jm_add(this, p_list, p_name, p_option) do
+  def jm_add(this, p_list, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -102,8 +102,10 @@ defmodule LoadGameForm do
     end)
   end
 
+  def jm_add(this, a1, a2, a3), do: JR.scall(CommandForm, :jm_add, [this, a1, a2, a3])
 
-  def jm_getChoiceGroup(this, p_list, p_name, p_option) do
+
+  def jm_getChoiceGroup(this, p_list, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,6 +126,8 @@ defmodule LoadGameForm do
         throw({:jreturn, JR.lget(f, :choiceGroup)})
     end)
   end
+
+  def jm_getChoiceGroup(this, a1, a2, a3), do: JR.scall(CommandForm, :jm_getChoiceGroup, [this, a1, a2, a3])
 
 
   def jm_getSelectedId(this) do

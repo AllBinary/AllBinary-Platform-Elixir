@@ -41,6 +41,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbPathDat
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,14 +57,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbPathDat
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getExtensionIndex(this, p_filePath) do
+  def jm_getExtensionIndex(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -77,7 +77,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbPathDat
   end
 
 
-  def jm_getExtensionWithDot(this, p_filePath) do
+  def jm_getExtensionWithDot(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -93,7 +93,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbPathDat
   end
 
 
-  def jm_getExtension(this, p_filePath) do
+  def jm_getExtension(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -109,7 +109,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbPathDat
   end
 
 
-  def jm_getNameFromPath(this, p_path) do
+  def jm_getNameFromPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -133,7 +133,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbPathDat
   end
 
 
-  def jm_removeNameFromPath(this, p_path) do
+  def jm_removeNameFromPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

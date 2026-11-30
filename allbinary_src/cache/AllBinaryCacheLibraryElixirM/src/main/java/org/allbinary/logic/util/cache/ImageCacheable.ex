@@ -26,7 +26,13 @@ defmodule ImageCacheable do
   end
 
 
-  def jinit(this, p_name, p_anyType) do
+  def jnew(p_name, p_anyType) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_anyType)
+    this
+  end
+
+  def jinit(this, p_name, p_anyType) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -36,12 +42,6 @@ defmodule ImageCacheable do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_name, p_anyType) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_anyType)
-    this
   end
 
 

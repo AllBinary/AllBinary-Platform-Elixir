@@ -15,6 +15,7 @@
 
 defmodule BasicHud_1 do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -60,7 +61,13 @@ defmodule BasicHud_1 do
   end
 
 
-  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor) do
+  def jnew(p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -77,12 +84,6 @@ defmodule BasicHud_1 do
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
         JR.put(this, :color, JR.call(JR.lget(f, :basicColor), :jm_intValue, []))
     end)
-  end
-
-  def jnew(p_location, p_direction, p_bufferZone, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
-    this
   end
 
 
@@ -127,7 +128,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_getHudGraphicsPositionWH(this, p_width, p_height, p_maxWidth, p_maxHeight) do
+  def jm_getHudGraphicsPositionWH(this, p_width, p_height, p_maxWidth, p_maxHeight) when is_integer(p_width) and is_integer(p_height) and is_integer(p_maxWidth) and is_integer(p_maxHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -208,7 +209,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_getPoint(this, p_x, p_y) do
+  def jm_getPoint(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -230,7 +231,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_setBufferZone(this, p_bufferZone) do
+  def jm_setBufferZone(this, p_bufferZone) when is_integer(p_bufferZone) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -241,7 +242,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_setLocation(this, p_location) do
+  def jm_setLocation(this, p_location) when is_integer(p_location) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -252,7 +253,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_setDirection(this, p_direction) do
+  def jm_setDirection(this, p_direction) when is_integer(p_direction) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -293,7 +294,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_setX(this, p_x) do
+  def jm_setX(this, p_x) when is_integer(p_x) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -325,7 +326,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_setY(this, p_y) do
+  def jm_setY(this, p_y) when is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -346,7 +347,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_paintSSO(this, p_graphics, p_string, p_string2, p_offset) do
+  def jm_paintSSO(this, p_graphics, p_string, p_string2, p_offset) when (is_binary(p_string) or is_nil(p_string)) and (is_binary(p_string2) or is_nil(p_string2)) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -363,7 +364,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_paintSSOO(this, p_graphics, p_string, p_string2, p_offset, p_offset2) do
+  def jm_paintSSOO(this, p_graphics, p_string, p_string2, p_offset, p_offset2) when (is_binary(p_string) or is_nil(p_string)) and (is_binary(p_string2) or is_nil(p_string2)) and is_integer(p_offset) and is_integer(p_offset2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -381,7 +382,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_paintDXY(this, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset, p_xOffset2) do
+  def jm_paintDXY(this, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset, p_xOffset2) when is_integer(p_offset) and is_integer(p_len) and is_integer(p_offset2) and is_integer(p_len2) and is_integer(p_xOffset) and is_integer(p_xOffset2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -404,7 +405,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_paintDX(this, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset) do
+  def jm_paintDX(this, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset) when is_integer(p_offset) and is_integer(p_len) and is_integer(p_offset2) and is_integer(p_len2) and is_integer(p_xOffset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -426,7 +427,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_paintOffsetAndLength(this, p_graphics, p_charArray, p_offset, p_len) do
+  def jm_paintOffsetAndLength(this, p_graphics, p_charArray, p_offset, p_len) when is_integer(p_offset) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -443,7 +444,7 @@ defmodule BasicHud_1 do
   end
 
 
-  def jm_paintString(this, p_graphics, p_string) do
+  def jm_paintString(this, p_graphics, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

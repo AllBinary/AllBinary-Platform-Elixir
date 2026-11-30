@@ -1,201 +1,262 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.opengles.OpenGLFeatureFactory
-% import org.allbinary.image.opengles.ModifierOpenGLESImageProcessor
-% import org.allbinary.image.opengles.OpenGLESImage
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.eclipse.swt.graphics.ImageData
-% import org.microemu.device.swt.SwtImmutableImage
-% import org.microemu.device.swt.SwtMutableImage
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageModifierUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageModifierUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModifierUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageModifierUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :imageCopyUtil, nil)
+    JR.put(this, :features, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :imageCopyUtil, ImageCopyUtil.jm_getInstance())
+        JR.put(this, :features, Features.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, imageCopyUtil}, 'ImageCopyUtil':getInstance()),
-    put({This, features}, 'Features':getInstance()),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstanceOrCreate() ->
-        get({'ImageModifierUtil', instance}).
+  def jm_getInstanceOrCreate() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ImageModifierUtil.jstatic_instance()})
+    end)
+  end
 
-setBasicColorP(This, BasicColor) ->
-        ok.
 
-setColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        put({local, newBufferedImage}, undefined),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            put({local, swtImage}, Image),
-            put({local, newBufferedImage}, (get({get({local, swtImage}), '$class'})):getImage(get({local, swtImage})));
-            false ->
-            put({local, swtImage}, Image),
-            put({local, newBufferedImage}, (get({get({local, swtImage}), '$class'})):getImage(get({local, swtImage})))
-        end,
-        R = get({BasicColor, red}),
-        G = get({BasicColor, green}),
-        B = get({BasicColor, blue}),
-        Width = (get({Image, '$class'})):getWidth(Image),
-        Height = (get({Image, '$class'})):getHeight(Image),
-        ImageData = (get({get({local, newBufferedImage}), '$class'})):getImageData(get({local, newBufferedImage})),
-        case (get({ImageData, depth}) =:= 24) of
-            true ->
-            put({local, rx}, 0),
-            put({local, gx}, 0),
-            put({local, bx}, 0),
-            put({local, index3}, 0),
-            lists:foreach(fun(Index) ->
-                lists:foreach(fun(Index2) ->
-                    put({local, index3}, (((Index2 * get({ImageData, bytesPerLine}))) + ((Index * 4)))),
-                    put({local, rx}, (((array:get(get({local, index3}), get({ImageData, data})) band 16#FF)) bsl 16)),
-                    put({local, gx}, (((array:get((get({local, index3}) + 1), get({ImageData, data})) band 16#FF)) bsl 8)),
-                    put({local, bx}, ((array:get((get({local, index3}) + 2), get({ImageData, data})) band 16#FF))),
-                    case (((get({local, rx}) =/= 0) orelse (get({local, gx}) =/= 0)) orelse (get({local, bx}) =/= 0)) of
-                        true ->
-                        put({ImageData, data}, array:set(get({local, index3}), R, get({ImageData, data}))),
-                        put({ImageData, data}, array:set((get({local, index3}) + 1), G, get({ImageData, data}))),
-                        put({ImageData, data}, array:set((get({local, index3}) + 2), B, get({ImageData, data})));
-                        false -> ok
-                    end
-                end, lists:seq(0, Height - 1))
-            end, lists:seq(0, Width - 1));
-            false -> ok
-        end.
+  def jm_setBasicColorP(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :basicColor, p_basicColor)
+        nil
+    end)
+  end
 
-changeColor(This, UnusedOriginalImage, Image, ImageIndex, BasicColor) when is_integer(ImageIndex) ->
-        try
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
-            true ->
-            case ((get({Image, '$class'})):getType(Image) >= get({'OpenGLESImage', 'TYPE'})) of
-                true ->
-                OpenGLESImage = (Image),
-                put({OpenGLESImage, imageProcessor}, 'ModifierOpenGLESImageProcessor':getInstance()),
-                put({get({OpenGLESImage, openGLESImageProperties}), redf}, (get({BasicColor, '$class'})):getRedComponent(BasicColor)),
-                put({get({OpenGLESImage, openGLESImageProperties}), greenf}, (get({BasicColor, '$class'})):getGreenComponent(BasicColor)),
-                put({get({OpenGLESImage, openGLESImageProperties}), bluef}, (get({BasicColor, '$class'})):getBlueComponent(BasicColor)),
-                throw({'$return', ok});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        put({local, newBufferedImage}, undefined),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            put({local, swtImage}, Image),
-            put({local, newBufferedImage}, (get({get({local, swtImage}), '$class'})):getImage(get({local, swtImage})));
-            false ->
-            put({local, swtImage}, Image),
-            put({local, newBufferedImage}, (get({get({local, swtImage}), '$class'})):getImage(get({local, swtImage})))
-        end,
-        MAX = 255.0,
-        R = ((float(get({BasicColor, red}))) / MAX),
-        G = ((float(get({BasicColor, green}))) / MAX),
-        B = ((float(get({BasicColor, blue}))) / MAX),
-        put({local, rx}, 0),
-        put({local, gx}, 0),
-        put({local, bx}, 0),
-        ImageData = (get({get({local, newBufferedImage}), '$class'})):getImageData(get({local, newBufferedImage})),
-        case (get({ImageData, depth}) =:= 24) of
-            true ->
-            Size = array:size(get({ImageData, data})),
-            lists:foreach(fun(Index) ->
-                put({local, rx}, (((array:get(Index, get({ImageData, data})) band 16#FF)) bsl 16)),
-                put({local, gx}, (((array:get((Index + 1), get({ImageData, data})) band 16#FF)) bsl 8)),
-                put({local, bx}, ((array:get((Index + 2), get({ImageData, data})) band 16#FF))),
-                put({local, rx}, trunc((get({local, rx}) * R))),
-                put({local, gx}, trunc((get({local, gx}) * G))),
-                put({local, bx}, trunc((get({local, bx}) * B))),
-                put({ImageData, data}, array:set(Index, get({local, rx}), get({ImageData, data}))),
-                put({ImageData, data}, array:set((Index + 1), get({local, gx}), get({ImageData, data}))),
-                put({ImageData, data}, array:set((Index + 2), get({local, bx}), get({ImageData, data})))
-            end, lists:seq(0, Size - 1, 4));
-            false -> ok
+
+  def jm_setColor(this, p_unusedOriginalImage, p_image, p_imageIndex, p_basicColor) when is_integer(p_imageIndex) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :unusedOriginalImage, p_unusedOriginalImage)
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :imageIndex, p_imageIndex)
+      JR.lset(f, :basicColor, p_basicColor)
+        JR.lset(f, :newBufferedImage, nil)
+        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
+        else
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.lset(f, :r, JR.get(JR.lget(f, :basicColor), :red))
+        JR.lset(f, :g, JR.get(JR.lget(f, :basicColor), :green))
+        JR.lset(f, :b, JR.get(JR.lget(f, :basicColor), :blue))
+        JR.lset(f, :width, JR.call(JR.lget(f, :image), :jm_getWidth, []))
+        JR.lset(f, :height, JR.call(JR.lget(f, :image), :jm_getHeight, []))
+        JR.lset(f, :imageData, JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []))
+        if (JR.get(JR.lget(f, :imageData), :depth) == 24) do
+            JR.lset(f, :rx, 0)
+            JR.lset(f, :gx, 0)
+            JR.lset(f, :bx, 0)
+            JR.lset(f, :index3, 0)
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :index2, 0)
+                JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
+                    JR.lset(f, :index3, (((JR.lget(f, :index2) * JR.get(JR.lget(f, :imageData), :bytesPerLine))) + (JR.int32(JR.lget(f, :index) * 4))))
+                    JR.lset(f, :rx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3)) and 0xFF)), 16)))
+                    JR.lset(f, :gx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1)) and 0xFF)), 8)))
+                    JR.lset(f, :bx, ((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 2)) and 0xFF)))
+                    if (((JR.lget(f, :rx) != 0) || (JR.lget(f, :gx) != 0)) || (JR.lget(f, :bx) != 0)) do
+                        JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3), JR.int8(JR.lget(f, :r)))
+                        JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1), JR.int8(JR.lget(f, :g)))
+                        JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 2), JR.int8(JR.lget(f, :b)))
+                    end
+                end)
+            end)
+        end
+    end)
+  end
 
-setAlpha(This, UnusedOriginalImage, Image, ImageIndex, AlphaInt) when is_integer(ImageIndex), is_integer(AlphaInt) ->
-        try
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
-            true ->
-            case ((get({Image, '$class'})):getType(Image) >= get({'OpenGLESImage', 'TYPE'})) of
-                true ->
-                OpenGLESImage = (Image),
-                put({OpenGLESImage, imageProcessor}, 'ModifierOpenGLESImageProcessor':getInstance()),
-                put({get({OpenGLESImage, openGLESImageProperties}), alphaf}, ((float(AlphaInt)) / 255.0)),
-                throw({'$return', ok});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        (get({This, '$class'})):setAlphaSWT(This, Image, AlphaInt)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-setAlphaSWT(This, Image, AlphaInt) when is_integer(AlphaInt) ->
-        Alpha = AlphaInt,
-        put({local, newBufferedImage}, undefined),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            put({local, swtImage}, Image),
-            put({local, newBufferedImage}, (get({get({local, swtImage}), '$class'})):getImage(get({local, swtImage})));
-            false ->
-            put({local, swtImage}, Image),
-            put({local, newBufferedImage}, (get({get({local, swtImage}), '$class'})):getImage(get({local, swtImage})))
-        end,
-        put({(get({get({local, newBufferedImage}), '$class'})):getImageData(get({local, newBufferedImage})), alpha}, Alpha).
+  def jm_changeColor(this, p_unusedOriginalImage, p_image, p_imageIndex, p_basicColor) when is_integer(p_imageIndex) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :unusedOriginalImage, p_unusedOriginalImage)
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :imageIndex, p_imageIndex)
+      JR.lset(f, :basicColor, p_basicColor)
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+            if (JR.call(JR.lget(f, :image), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :image)))
+                JR.put(JR.lget(f, :openGLESImage), :imageProcessor, ModifierOpenGLESImageProcessor.jm_getInstance())
+                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :redf, JR.call(JR.lget(f, :basicColor), :jm_getRedComponent, []))
+                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :greenf, JR.call(JR.lget(f, :basicColor), :jm_getGreenComponent, []))
+                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :bluef, JR.call(JR.lget(f, :basicColor), :jm_getBlueComponent, []))
+                throw({:jreturn, nil})
+            end
+        end
+        JR.lset(f, :newBufferedImage, nil)
+        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
+        else
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
+        end
+        JR.lset(f, :MAX, 255.0)
+        JR.lset(f, :r, (((JR.get(JR.lget(f, :basicColor), :red) * 1.0)) / JR.lget(f, :MAX)))
+        JR.lset(f, :g, (((JR.get(JR.lget(f, :basicColor), :green) * 1.0)) / JR.lget(f, :MAX)))
+        JR.lset(f, :b, (((JR.get(JR.lget(f, :basicColor), :blue) * 1.0)) / JR.lget(f, :MAX)))
+        JR.lset(f, :rx, 0)
+        JR.lset(f, :gx, 0)
+        JR.lset(f, :bx, 0)
+        JR.lset(f, :imageData, JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []))
+        if (JR.get(JR.lget(f, :imageData), :depth) == 24) do
+            JR.lset(f, :size, JR.alength(JR.get(JR.lget(f, :imageData), :data)))
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lset(f, :index, JR.int32(JR.lget(f, :index) + 4)) end, fn ->
+                JR.lset(f, :rx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index)) and 0xFF)), 16)))
+                JR.lset(f, :gx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 1)) and 0xFF)), 8)))
+                JR.lset(f, :bx, ((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 2)) and 0xFF)))
+                JR.lset(f, :rx, JR.int32(JR.d2i((JR.lget(f, :rx) * JR.lget(f, :r)))))
+                JR.lset(f, :gx, JR.int32(JR.d2i((JR.lget(f, :gx) * JR.lget(f, :g)))))
+                JR.lset(f, :bx, JR.int32(JR.d2i((JR.lget(f, :bx) * JR.lget(f, :b)))))
+                JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index), JR.int8(JR.lget(f, :rx)))
+                JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 1), JR.int8(JR.lget(f, :gx)))
+                JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 2), JR.int8(JR.lget(f, :bx)))
+            end)
+        end
+    end)
+  end
 
-getImageArray(This, OriginalImageArray) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined) ->
-        try
-            NewImageArray = array:new(array:size(OriginalImageArray), {default, undefined}),
-            Size = array:size(NewImageArray),
-            put({local, originalImage}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, originalImage}, array:get(Index, OriginalImageArray)),
-                Image = (get({get({This, imageCopyUtil}), '$class'})):createImage(get({This, imageCopyUtil}), get({local, originalImage})),
-                array:set(Index, Image, NewImageArray)
-            end, lists:seq(0, Size - 1)),
-            NewImageArray
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "getImageArray", E),
-            OriginalImageArray
-        end.
 
-handleImage(This, ImageArray, Index, Image) when (is_tuple(ImageArray) orelse ImageArray =:= undefined), is_integer(Index) ->
-        ok.
+  def jm_setAlpha(this, p_unusedOriginalImage, p_image, p_imageIndex, p_alphaInt) when is_integer(p_imageIndex) and is_integer(p_alphaInt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :unusedOriginalImage, p_unusedOriginalImage)
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :imageIndex, p_imageIndex)
+      JR.lset(f, :alphaInt, p_alphaInt)
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+            if (JR.call(JR.lget(f, :image), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :image)))
+                JR.put(JR.lget(f, :openGLESImage), :imageProcessor, ModifierOpenGLESImageProcessor.jm_getInstance())
+                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :alphaf, (((JR.lget(f, :alphaInt) * 1.0)) / 255.0))
+                throw({:jreturn, nil})
+            end
+        end
+        JR.call(this, :jm_setAlphaSWT, [JR.lget(f, :image), JR.lget(f, :alphaInt)])
+    end)
+  end
 
-reset(This) ->
-        ok.
+
+  def jm_setAlphaSWT(this, p_image, p_alphaInt) when is_integer(p_alphaInt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :alphaInt, p_alphaInt)
+        JR.lset(f, :alpha, JR.int8(JR.lget(f, :alphaInt)))
+        JR.lset(f, :newBufferedImage, nil)
+        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
+        else
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
+        end
+        JR.put(JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []), :alpha, JR.lget(f, :alpha))
+    end)
+  end
+
+
+  def jm_getImageArray(this, p_originalImageArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImageArray, p_originalImageArray)
+        try do
+            JR.lset(f, :newImageArray, JR.anew(JR.alength(JR.lget(f, :originalImageArray)), nil))
+            JR.lset(f, :size, JR.alength(JR.lget(f, :newImageArray)))
+            JR.lset(f, :originalImage, nil)
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :originalImage, JR.aget(JR.lget(f, :originalImageArray), JR.lget(f, :index)))
+                JR.lset(f, :image, JR.call(JR.get(this, :imageCopyUtil), :jm_createImage, [JR.lget(f, :originalImage)]))
+                JR.aset(JR.lget(f, :newImageArray), JR.lget(f, :index), JR.lget(f, :image))
+            end)
+            throw({:jreturn, JR.lget(f, :newImageArray)})
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "getImageArray", JR.lget(f, :e))
+            throw({:jreturn, JR.lget(f, :originalImageArray)})
+        end
+    end)
+  end
+
+
+  def jm_handleImage(this, p_imageArray, p_index, p_image) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :imageArray, p_imageArray)
+      JR.lset(f, :index, p_index)
+      JR.lset(f, :image, p_image)
+        nil
+    end)
+  end
+
+
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+end
+
 

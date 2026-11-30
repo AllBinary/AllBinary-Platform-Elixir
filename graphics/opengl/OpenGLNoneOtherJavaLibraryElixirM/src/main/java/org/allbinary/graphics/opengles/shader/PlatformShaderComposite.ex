@@ -24,7 +24,13 @@ defmodule PlatformShaderComposite do
   end
 
 
-  def jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor) do
+  def jnew(p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor) when (is_binary(p_requiresOpenGLVersion) or is_nil(p_requiresOpenGLVersion)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor)
+    this
+  end
+
+  def jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor) when (is_binary(p_requiresOpenGLVersion) or is_nil(p_requiresOpenGLVersion)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ defmodule PlatformShaderComposite do
         ShaderComposite.jinit(this, JR.lget(f, :requiresOpenGLVersion), JR.lget(f, :shaderArray), JR.lget(f, :compositeShaderUpdater), JR.lget(f, :shaderInitializer), JR.lget(f, :modelViewProjection), JR.lget(f, :colorOpenGLProcessor), JR.lget(f, :vertexOpenGLProcessor), NullOpenGLProcessorFactory.jm_getInstance())
         PlatformShaderComposite.jinitfields(this)
     end)
-  end
-
-  def jnew(p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor)
-    this
   end
 end
 

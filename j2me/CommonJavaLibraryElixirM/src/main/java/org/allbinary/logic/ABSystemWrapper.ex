@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ABSystemW
   end
 
 
-  def jm_arraycopy(this, p_src, p_srcPos, p_dest, p_destPos, p_length) do
+  def jm_arraycopy(this, p_src, p_srcPos, p_dest, p_destPos, p_length) when is_integer(p_srcPos) and is_integer(p_destPos) and is_integer(p_length) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

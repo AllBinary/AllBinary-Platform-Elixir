@@ -44,7 +44,13 @@ defmodule MotionGestureRecognizer do
   end
 
 
-  def jinit(this, p_id) do
+  def jnew(p_id) when is_integer(p_id) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id)
+    this
+  end
+
+  def jinit(this, p_id) when is_integer(p_id) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -71,14 +77,8 @@ defmodule MotionGestureRecognizer do
     end)
   end
 
-  def jnew(p_id) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_id)
-    this
-  end
 
-
-  def jm_processPressedMotionEvent(this, p_current, p_deviceId, p_button) do
+  def jm_processPressedMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,7 +97,7 @@ defmodule MotionGestureRecognizer do
   end
 
 
-  def jm_processReleasedMotionEvent(this, p_current, p_deviceId, p_button) do
+  def jm_processReleasedMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -114,7 +114,7 @@ defmodule MotionGestureRecognizer do
   end
 
 
-  def jm_processDraggedMotionEvent(this, p_current, p_deviceId, p_buttonMask) do
+  def jm_processDraggedMotionEvent(this, p_current, p_deviceId, p_buttonMask) when is_integer(p_deviceId) and is_integer(p_buttonMask) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -185,7 +185,7 @@ defmodule MotionGestureRecognizer do
   end
 
 
-  def jm_processMovedMotionEvent(this, p_current, p_deviceId, p_button) do
+  def jm_processMovedMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -202,7 +202,7 @@ defmodule MotionGestureRecognizer do
   end
 
 
-  def jm_processScrolledMotionEvent(this, p_current, p_deviceId, p_button) do
+  def jm_processScrolledMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

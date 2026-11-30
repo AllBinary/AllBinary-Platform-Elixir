@@ -17,7 +17,7 @@ defmodule StateControlledInterface do
   def jsuper(), do: JObject
 
 
-  def jm_setState(this, p_state) do
+  def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

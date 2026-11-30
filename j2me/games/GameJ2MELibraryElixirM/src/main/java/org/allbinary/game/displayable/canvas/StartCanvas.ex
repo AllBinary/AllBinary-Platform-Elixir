@@ -15,6 +15,7 @@
 
 defmodule StartCanvas do
   def jsuper(), do: RunnableCanvas
+  def jinterfaces(), do: [GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener]
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn -> "Bot Game Statistics: " end)
@@ -96,7 +97,13 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jinit(this, p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue) do
+  def jnew(p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue) when is_boolean(p_isContinue) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue) when is_boolean(p_isContinue) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -125,12 +132,6 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         end
         JR.call(DisplayChangeEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
-  end
-
-  def jnew(p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue)
-    this
   end
 
 
@@ -305,7 +306,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jm_keyPressed(this, p_keyCode) do
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -315,8 +316,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_keyPressed(this, a1), do: JR.scall(RunnableCanvas, :jm_keyPressed, [this, a1])
 
-  def jm_keyReleased(this, p_keyCode) do
+
+  def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -326,8 +329,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_keyReleased(this, a1), do: JR.scall(RunnableCanvas, :jm_keyReleased, [this, a1])
 
-  def jm_keyRepeated(this, p_keyCode) do
+
+  def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -337,8 +342,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_keyRepeated(this, a1), do: JR.scall(RunnableCanvas, :jm_keyRepeated, [this, a1])
 
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -349,8 +356,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -361,8 +370,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_keyReleasedByDevice(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_keyReleasedByDevice, [this, a1, a2])
 
-  def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -375,8 +386,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_keyRepeatedByDevice(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_keyRepeatedByDevice, [this, a1, a2])
 
-  def jm_addGameKeyEvent(this, p_keyCode, p_repeated) do
+
+  def jm_addGameKeyEvent(this, p_keyCode, p_repeated) when is_integer(p_keyCode) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -399,8 +412,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_addGameKeyEvent(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_addGameKeyEvent, [this, a1, a2])
 
-  def jm_removeGameKeyEvent(this, p_keyCode, p_repeated) do
+
+  def jm_removeGameKeyEvent(this, p_keyCode, p_repeated) when is_integer(p_keyCode) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -422,6 +437,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         end
     end)
   end
+
+  def jm_removeGameKeyEvent(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_removeGameKeyEvent, [this, a1, a2])
 
 
   def jm_pause(this) do
@@ -504,7 +521,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jm_setHighScoreSubmitted(this, p_isNotUsed) do
+  def jm_setHighScoreSubmitted(this, p_isNotUsed) when is_boolean(p_isNotUsed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -513,6 +530,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         nil
     end)
   end
+
+  def jm_setHighScoreSubmitted(this, a1), do: JR.scall(RunnableCanvas, :jm_setHighScoreSubmitted, [this, a1])
 
 
   def jm_paint(this, p_graphics) do
@@ -617,7 +636,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jm_createGameLayerManager(this, p_randomValue) do
+  def jm_createGameLayerManager(this, p_randomValue) when is_integer(p_randomValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -627,8 +646,10 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     end)
   end
 
+  def jm_createGameLayerManager(this, a1), do: JR.scall(RunnableCanvas, :jm_createGameLayerManager, [this, a1])
 
-  def jm_createRunnable(this, p_randomLevel) do
+
+  def jm_createRunnable(this, p_randomLevel) when is_integer(p_randomLevel) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -637,6 +658,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
+
+  def jm_createRunnable(this, a1), do: JR.scall(RunnableCanvas, :jm_createRunnable, [this, a1])
 
 
   def jm_createCanvas(this) do
@@ -753,7 +776,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jm_setRunning(this, p_running) do
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -773,6 +796,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         end
     end)
   end
+
+  def jm_setRunning(this, a1), do: JR.scall(RunnableCanvas, :jm_setRunning, [this, a1])
 
 
   def jm_end(this) do
@@ -824,7 +849,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jm_setState(this, p_state) do
+  def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -833,6 +858,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         JR.put(this, :state, JR.lget(f, :state))
     end)
   end
+
+  def jm_setState(this, a1), do: JR.scall(RunnableCanvas, :jm_setState, [this, a1])
 
 
   def jm_isHighScoreSubmitted(this) do
@@ -1013,7 +1040,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   end
 
 
-  def jm_setTempWait(this, p_tempWait) do
+  def jm_setTempWait(this, p_tempWait) when is_integer(p_tempWait) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1022,6 +1049,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         JR.put(this, :tempWait, JR.lget(f, :tempWait))
     end)
   end
+
+  def jm_setTempWait(this, a1), do: JR.scall(RunnableCanvas, :jm_setTempWait, [this, a1])
 
 
   def jm_getTempWait(this) do

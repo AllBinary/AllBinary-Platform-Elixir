@@ -15,6 +15,7 @@
 
 defmodule BasicWeaponPart do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PartInterface, SalvoInterface]
 def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART, fn -> BasicWeaponPart.jm_createBasicWeaponPart(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])) end)
   def jstatic_set_NULL_BASIC_WEAPON_PART(value), do: JR.static_put(__MODULE__, :NULL_BASIC_WEAPON_PART, value)
 
@@ -46,6 +47,12 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
   end
 
 
+  def jnew(p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
+    this
+  end
+
   def jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) do
     JR.method(fn ->
       f = JR.frame()
@@ -60,12 +67,6 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
         JR.call(this, :jm_init, [JR.lget(f, :sourceLayerInterface), JR.lget(f, :weaponProperties), JR.lget(f, :scoreableInterface), JR.lget(f, :relativeRelationship)])
         JR.call(this, :jm_setAnimationInterface, [JR.lget(f, :animationInterface)])
     end)
-  end
-
-  def jnew(p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
-    this
   end
 
 
@@ -86,7 +87,7 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
   end
 
 
-  def jm_process(this, p_allbinaryLayerManager, p_angle, p_otherAngle) do
+  def jm_process(this, p_allbinaryLayerManager, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,7 +100,7 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
   end
 
 
-  def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) do
+  def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

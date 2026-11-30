@@ -26,6 +26,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PickupL
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PickupL
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -52,7 +52,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PickupL
   end
 
 
-  def jm_getInstanceXYZ(this, p_pickedUpLayerInterfaceFactoryInterface, p_x, p_y, p_z) do
+  def jm_getInstanceXYZ(this, p_pickedUpLayerInterfaceFactoryInterface, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -67,6 +67,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PickupL
         throw({:jreturn, JR.lget(f, :pickupLayer)})
     end)
   end
+
+  def jm_getInstanceXYZ(this, a1, a2, a3, a4), do: JR.scall(AllBinaryLayerCircularPool, :jm_getInstanceXYZ, [this, a1, a2, a3, a4])
 end
 
 

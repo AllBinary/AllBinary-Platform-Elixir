@@ -15,6 +15,7 @@
 
 defmodule VectorAnimation do
   def jsuper(), do: IndexedAnimation
+  def jinterfaces(), do: [VectorAnimationInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -47,6 +48,12 @@ defmodule VectorAnimation do
   end
 
 
+  def jnew(p_currentPoints, p_basicColor, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_currentPoints, p_basicColor, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -59,12 +66,6 @@ defmodule VectorAnimation do
         JR.call(this, :jm_setPoints, [JR.lget(f, :currentPoints)])
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
     end)
-  end
-
-  def jnew(p_currentPoints, p_basicColor, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
-    this
   end
 
 
@@ -104,7 +105,7 @@ defmodule VectorAnimation do
   end
 
 
-  def jm_setAlpha(this, p_alpha) do
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -121,8 +122,10 @@ defmodule VectorAnimation do
     end)
   end
 
+  def jm_setAlpha(this, a1), do: JR.scall(IndexedAnimation, :jm_setAlpha, [this, a1])
 
-  def jm_setScale(this, p_scaleX, p_scaleY) do
+
+  def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -133,8 +136,10 @@ defmodule VectorAnimation do
     end)
   end
 
+  def jm_setScale(this, a1, a2), do: JR.scall(IndexedAnimation, :jm_setScale, [this, a1, a2])
 
-  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) do
+
+  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -144,6 +149,8 @@ defmodule VectorAnimation do
         nil
     end)
   end
+
+  def jm_setMaxScale(this, a1, a2), do: JR.scall(IndexedAnimation, :jm_setMaxScale, [this, a1, a2])
 
 
   def jm_updateModifiers(this) do
@@ -217,7 +224,7 @@ defmodule VectorAnimation do
   end
 
 
-  def jm_paintVectors(this, p_graphics, p_x, p_y) do
+  def jm_paintVectors(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -252,8 +259,10 @@ defmodule VectorAnimation do
     end)
   end
 
+  def jm_paintVectors(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintVectors, [this, a1, a2, a3])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -266,6 +275,8 @@ defmodule VectorAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
+
 
   def jm_getFrame(this) do
     JR.method(fn ->
@@ -277,7 +288,7 @@ defmodule VectorAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -287,8 +298,10 @@ defmodule VectorAnimation do
     end)
   end
 
+  def jm_setFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_setFrame, [this, a1])
 
-  def jm_getPoints(this, p_frame) do
+
+  def jm_getPoints(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -297,6 +310,8 @@ defmodule VectorAnimation do
         throw({:jreturn, JR.aget(JR.get(this, :currentPoints), JR.lget(f, :frame))})
     end)
   end
+
+  def jm_getPoints(this, a1), do: JR.scall(IndexedAnimation, :jm_getPoints, [this, a1])
 
 
   def jm_setPoints(this, p_currentPoints) do

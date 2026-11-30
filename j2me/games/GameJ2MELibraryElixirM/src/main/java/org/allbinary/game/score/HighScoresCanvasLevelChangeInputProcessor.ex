@@ -15,6 +15,7 @@
 
 defmodule HighScoresCanvasLevelChangeInputProcessor do
   def jsuper(), do: HighScoresCanvasInputProcessor
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,6 +35,12 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
   end
 
 
+  def jnew(p_highScoresCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_highScoresCanvas)
+    this
+  end
+
   def jinit(this, p_highScoresCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +49,6 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
         HighScoresCanvasInputProcessor.jinit(this, JR.lget(f, :highScoresCanvas))
         HighScoresCanvasLevelChangeInputProcessor.jinitfields(this)
     end)
-  end
-
-  def jnew(p_highScoresCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_highScoresCanvas)
-    this
   end
 
 

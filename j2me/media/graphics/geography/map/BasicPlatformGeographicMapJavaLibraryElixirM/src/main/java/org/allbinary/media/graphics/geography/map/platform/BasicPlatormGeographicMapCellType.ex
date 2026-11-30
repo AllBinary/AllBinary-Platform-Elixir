@@ -1,69 +1,100 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.platform
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListS
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.platform
 
--module('BasicPlatormGeographicMapCellType').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicPlatormGeographicMapCellType do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, types}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :types, nil)
+        
+    nil
+  end
 
 
-createType(Type) when is_integer(Type) ->
-        Types = 'BasicArrayListS':new(1),
-        (get({Types, '$class'})):add(Types, (fun(Target_N65843) -> (get({Target_N65843, '$class'})):getAt(Target_N65843, Type) end)('SmallIntegerSingletonFactory':getInstance())),
-        BasicPlatormGeographicMapCellType = 'BasicPlatormGeographicMapCellType':new(Types),
-        BasicPlatormGeographicMapCellType.
+  def jm_createType(p_type) when is_integer(p_type) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :type, p_type)
+        JR.lset(f, :types, BasicArrayListS.jnew(1))
+        JR.call(JR.lget(f, :types), :jm_add, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :type)])])
+        JR.lset(f, :basicPlatormGeographicMapCellType, BasicPlatormGeographicMapCellType.jnew(JR.lget(f, :types)))
+        throw({:jreturn, JR.lget(f, :basicPlatormGeographicMapCellType)})
+    end)
+  end
 
-new(Types) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Types),
-    This.
 
-'$init'(This, Types) ->
-    init_fields(This),
-        Size = (get({Types, '$class'})):size(Types),
-        TypeArray = array:new(Size, {default, 0}),
-        put({local, typeAsInteger}, undefined),
-        put({local, type}, 0),
-        lists:foreach(fun(Index) ->
-            put({local, typeAsInteger}, ((get({Types, '$class'})):get(Types, Index))),
-            put({local, type}, (get({get({local, typeAsInteger}), '$class'})):intValue(get({local, typeAsInteger}))),
-            'GeographicMapCellType':new(get({local, type}), 0),
-            array:set(Index, get({local, type}), TypeArray)
-        end, lists:seq(0, Size - 1)),
-        put({This, types}, TypeArray).
+  def jnew(p_types) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_types)
+    this
+  end
 
-isType(This, Type) ->
-        (get({This, '$class'})):hasType(This, (get({Type, '$class'})):getType(Type)).
+  def jinit(this, p_types) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :types, p_types)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :size, JR.call(JR.lget(f, :types), :jm_size, []))
+        JR.lset(f, :typeArray, JR.anew(JR.lget(f, :size), 0, "I"))
+        JR.lset(f, :typeAsInteger, nil)
+        JR.lset(f, :type, 0)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :typeAsInteger, (JR.call(JR.lget(f, :types), :jm_get, [JR.lget(f, :index)])))
+            JR.lset(f, :type, JR.call(JR.lget(f, :typeAsInteger), :jm_intValue, []))
+            GeographicMapCellType.jnew(JR.lget(f, :type), 0)
+            JR.aset(JR.lget(f, :typeArray), JR.lget(f, :index), JR.lget(f, :type))
+        end)
+        JR.put(this, :types, JR.lget(f, :typeArray))
+    end)
+  end
 
-hasType(This, Type) when is_integer(Type) ->
-        try
-        Size = array:size(get({This, types})),
-        lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, types})) =:= Type) of
-                true ->
-                throw({'$return', true});
-                false -> ok
+
+  def jm_isType(this, p_type) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :type, p_type)
+        throw({:jreturn, JR.call(this, :jm_hasType, [JR.call(JR.lget(f, :type), :jm_getType, [])])})
+    end)
+  end
+
+
+  def jm_hasType(this, p_type) when is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :type, p_type)
+        JR.lset(f, :size, JR.alength(JR.get(this, :types)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            if (JR.aget(JR.get(this, :types), JR.lget(f, :index)) == JR.lget(f, :type)) do
+                throw({:jreturn, true})
             end
-        end, lists:seq(0, Size - 1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end)
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

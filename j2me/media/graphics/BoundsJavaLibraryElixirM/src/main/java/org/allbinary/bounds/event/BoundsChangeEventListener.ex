@@ -15,6 +15,7 @@
 
 defmodule BoundsChangeEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onBoundsChangeEvent(this, p_boundsChangeEvent) do

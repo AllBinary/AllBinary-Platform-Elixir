@@ -73,7 +73,7 @@ defmodule EndGameInfo do
   end
 
 
-  def jm_setGameOverStr(this, p_gameOverStr) do
+  def jm_setGameOverStr(this, p_gameOverStr) when (is_binary(p_gameOverStr) or is_nil(p_gameOverStr)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,7 +94,7 @@ defmodule EndGameInfo do
   end
 
 
-  def jm_setWinStr(this, p_winStr) do
+  def jm_setWinStr(this, p_winStr) when (is_binary(p_winStr) or is_nil(p_winStr)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

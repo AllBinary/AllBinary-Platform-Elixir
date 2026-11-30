@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_waitFor(this, p_any, p_timeoutMillis) do
+  def jm_waitFor(this, p_any, p_timeoutMillis) when is_integer(p_timeoutMillis) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,19 +71,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_getRecord(this, p_anyType, p_recordId) do
+  def jm_getRecord(this, p_anyType, p_recordId) when is_integer(p_recordId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :anyType, p_anyType)
       JR.lset(f, :recordId, p_recordId)
-        throw({:jreturn, JR.anew(0, 0)})
+        throw({:jreturn, JR.anew(0, 0, "B")})
     end)
   end
 
 
-  def jm_compareTo(this, p_a, p_b) do
+  def jm_compareTo(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -95,7 +95,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_equalIgnoreCase(this, p_a, p_b) do
+  def jm_equalIgnoreCase(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -119,7 +119,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_toNumberFromChar(this, p_value) do
+  def jm_toNumberFromChar(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -130,7 +130,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_toNumber(this, p_value) do
+  def jm_toNumber(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -141,7 +141,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_getByteArray(this, p_string) do
+  def jm_getByteArray(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

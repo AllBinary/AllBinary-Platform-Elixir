@@ -17,7 +17,7 @@ defmodule RectangleResourceFactoryInterface do
   def jsuper(), do: JObject
 
 
-  def jm_getRectangle(this, p_resource) do
+  def jm_getRectangle(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -28,7 +28,7 @@ defmodule RectangleResourceFactoryInterface do
   end
 
 
-  def jm_getRectangleArrayOfArrays(this, p_resource) do
+  def jm_getRectangleArrayOfArrays(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -1,169 +1,168 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.unit
-% import javax.microedition.lcdui.Canvas
-% import org.allbinary.game.layer.SteeringVisitor
-% import org.allbinary.game.layer.AdvancedRTSGameLayer
-% import org.allbinary.game.layer.CollidableCompositeLayer
-% import org.allbinary.game.layer.CollidableRTSBehavior
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.game.input.event.GameKeyEventFactory
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.game.layer.TiledLayerUtil
-% import org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
--module('CollidableUnitBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CollidableUnitBehavior do
+  def jsuper(), do: CollidableRTSBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CollidableRTSBehavior', Function, Arguments).
-
-init_fields(This) ->
-    put({This, layerPartialCellPositionsUtil}, 'LayerPartialCellPositionsUtil':getInstance()),
-    put({This, simpleSteeringVisitor}, 'SimpleSteeringVisitor':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :layerPartialCellPositionsUtil, nil)
+    JR.put(this, :simpleSteeringVisitor, nil)
+        JR.put(this, :layerPartialCellPositionsUtil, LayerPartialCellPositionsUtil.jm_getInstance())
+        JR.put(this, :simpleSteeringVisitor, SimpleSteeringVisitor.jnew())
+    nil
+  end
 
 
-new(Collidable) when is_boolean(Collidable) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Collidable),
-    This.
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
 
-'$init'(This, Collidable) when is_boolean(Collidable) ->
-        'CollidableRTSBehavior':'$init'(This, Collidable),
-        init_fields(This).
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :collidable, p_collidable)
+        CollidableRTSBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableUnitBehavior.jinitfields(this)
+    end)
+  end
 
-% throws Exception
-collideNone(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        (get({This, '$class'})):chase(This, OwnerLayer, CollidableInterfaceCompositeInterface),
-        RtsLayer = CollidableInterfaceCompositeInterface,
-        case ((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'UnitLayer':getStaticType()) of
-            true ->
-            (get({This, '$class'})):collideUnit(This, OwnerLayer, RtsLayer);
-            false -> ok
-        end.
 
-% throws Exception
-steer(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        try
-        OwnerUnitLayer = OwnerLayer,
-        UnitLayer = CollidableInterfaceCompositeInterface,
-        AngleInfo2 = (fun(Target_N67432) -> (get({Target_N67432, '$class'})):getAngleInfoP(Target_N67432) end)((get({UnitLayer, '$class'})):getRotationAnimationInterface(UnitLayer)),
-        AngleInfo = (fun(Target_N67490) -> (get({Target_N67490, '$class'})):getAngleInfoP(Target_N67490) end)((get({OwnerUnitLayer, '$class'})):getRotationAnimationInterface(OwnerUnitLayer)),
-        Angle = ((get({AngleInfo, '$class'})):getAngle(AngleInfo) - (get({AngleInfo2, '$class'})):getAngle(AngleInfo2)),
-        case ((Angle < 90) orelse (Angle > 270)) of
-            true ->
-            throw({'$return', true});
-            false ->
-            case ((Angle >= 90) orelse (Angle =< 270)) of
-            true ->
-            (fun(Target_N67693) -> (get({Target_N67693, '$class'})):add(Target_N67693, (fun(Target_N67718) -> (get({Target_N67718, '$class'})):getInstanceForKey(Target_N67718, OwnerUnitLayer, get({'Canvas', 'RIGHT'})) end)('GameKeyEventFactory':getInstance())) end)((get({OwnerUnitLayer, '$class'})):getGameKeyEventList(OwnerUnitLayer)),
-            throw({'$return', false});
-            false -> ok
+  def jm_collideNone(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        JR.call(this, :jm_chase, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
+        JR.lset(f, :rtsLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
+        if (JR.call(JR.lget(f, :rtsLayer), :jm_getType, []) == UnitLayer.jm_getStaticType()) do
+            JR.call(this, :jm_collideUnit, [JR.lget(f, :ownerLayer), JR.lget(f, :rtsLayer)])
         end
-        end,
-        erlang:error({'Exception', "Error"})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-chase(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        RtsLayer = CollidableInterfaceCompositeInterface,
-        case ((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'UnitLayer':getStaticType()) of
-            true ->
-            case (not (fun(Target_N68024) -> (get({Target_N68024, '$class'})):contains(Target_N68024, CollidableInterfaceCompositeInterface) end)((get({get({This, simpleSteeringVisitor}), '$class'})):getList(get({This, simpleSteeringVisitor})))) of
-                true ->
-                (fun(Target_N68071) -> (get({Target_N68071, '$class'})):add(Target_N68071, CollidableInterfaceCompositeInterface) end)((get({get({This, simpleSteeringVisitor}), '$class'})):getList(get({This, simpleSteeringVisitor})));
-                false -> ok
-            end,
-            OwnerUnitLayer = OwnerLayer,
-            List = (fun(Target_N68185) -> (get({Target_N68185, '$class'})):getSteeringVisitorList(Target_N68185) end)((get({OwnerUnitLayer, '$class'})):getUnitWaypointBehavior(OwnerUnitLayer)),
-            case (not (get({List, '$class'})):contains(List, get({This, simpleSteeringVisitor}))) of
-                true ->
-                (get({List, '$class'})):add(List, get({This, simpleSteeringVisitor}));
-                false -> ok
-            end;
-            false -> ok
-        end.
 
-% throws Exception
-collideUnit(This, OwnerLayer, UnitLayer) ->
-        OwnerUnitLayer = OwnerLayer,
-        PartialPositionList = 'UnitLayer':getPartialpositionlist(),
-        GeographicMapCompositeInterface = get({OwnerUnitLayer, allBinaryGameLayerManagerP}),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        BasicGeographicMap = GeographicMapInterface,
-        DropCellPositionHistory = 'DropCellPositionHistory':getInstance(),
-        TiledLayerUtil = 'TiledLayerUtil':getInstance(),
-        TiledLayer = (get({BasicGeographicMap, '$class'})):getAllBinaryTiledLayer(BasicGeographicMap),
-        case (((get({OwnerLayer, '$class'})):getXP(OwnerLayer) < (get({UnitLayer, '$class'})):getXP(UnitLayer)) andalso ((get({OwnerLayer, '$class'})):getX2(OwnerLayer) > (get({UnitLayer, '$class'})):getXP(UnitLayer))) of
-            true ->
-            put({local, diff}, ((get({OwnerLayer, '$class'})):getWidth(OwnerLayer) + 1)),
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, OwnerLayer, (-get({local, diff})), 0, PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
-                true ->
-                put({local, x}, ((get({UnitLayer, '$class'})):getXP(UnitLayer) - get({local, diff}))),
-                put({local, y}, (get({OwnerLayer, '$class'})):getYP(OwnerLayer)),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({OwnerLayer, '$class'})):getWidth(OwnerLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({OwnerLayer, '$class'})):getHeight(OwnerLayer))),
-                (get({OwnerLayer, '$class'})):setPosition(OwnerLayer, get({local, x}), get({local, y}), (get({OwnerLayer, '$class'})):getZP(OwnerLayer));
-                false -> ok
-            end,
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, UnitLayer, get({local, diff}), 0, PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
-                true ->
-                put({local, x}, ((get({UnitLayer, '$class'})):getXP(UnitLayer) + get({local, diff}))),
-                put({local, y}, (get({UnitLayer, '$class'})):getYP(UnitLayer)),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({UnitLayer, '$class'})):getWidth(UnitLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({UnitLayer, '$class'})):getHeight(UnitLayer))),
-                (get({UnitLayer, '$class'})):setPosition(UnitLayer, get({local, x}), get({local, y}), (get({UnitLayer, '$class'})):getZP(UnitLayer));
-                false -> ok
-            end;
-            false -> ok
-        end,
-        case (((get({OwnerLayer, '$class'})):getYP(OwnerLayer) < (get({UnitLayer, '$class'})):getYP(UnitLayer)) andalso ((get({OwnerLayer, '$class'})):getY2(OwnerLayer) > (get({UnitLayer, '$class'})):getYP(UnitLayer))) of
-            true ->
-            put({local, diff}, ((get({OwnerLayer, '$class'})):getHeight(OwnerLayer) + 1)),
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, OwnerLayer, 0, (-get({local, diff})), PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
-                true ->
-                put({local, x}, (get({OwnerLayer, '$class'})):getXP(OwnerLayer)),
-                put({local, y}, ((get({UnitLayer, '$class'})):getYP(UnitLayer) - get({local, diff}))),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({OwnerLayer, '$class'})):getWidth(OwnerLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({OwnerLayer, '$class'})):getHeight(OwnerLayer))),
-                (get({OwnerLayer, '$class'})):setPosition(OwnerLayer, get({local, x}), get({local, y}), (get({OwnerLayer, '$class'})):getZP(OwnerLayer));
-                false -> ok
-            end,
-            (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), BasicGeographicMap, UnitLayer, 0, get({local, diff}), PartialPositionList),
-            case (not (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, PartialPositionList)) of
-                true ->
-                put({local, x}, (get({UnitLayer, '$class'})):getXP(UnitLayer)),
-                put({local, y}, ((get({UnitLayer, '$class'})):getYP(UnitLayer) + get({local, diff}))),
-                put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({UnitLayer, '$class'})):getWidth(UnitLayer))),
-                put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({UnitLayer, '$class'})):getHeight(UnitLayer))),
-                (get({UnitLayer, '$class'})):setPosition(UnitLayer, get({local, x}), get({local, y}), (get({UnitLayer, '$class'})):getZP(UnitLayer));
-                false -> ok
-            end;
-            false -> ok
-        end.
-% Java nested class SimpleSteeringVisitor: move it to its own module 'SimpleSteeringVisitor'
+  def jm_steer(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        JR.lset(f, :ownerUnitLayer, JR.lget(f, :ownerLayer))
+        JR.lset(f, :unitLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
+        JR.lset(f, :angleInfo2, JR.call(JR.call(JR.lget(f, :unitLayer), :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, []))
+        JR.lset(f, :angleInfo, JR.call(JR.call(JR.lget(f, :ownerUnitLayer), :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, []))
+        JR.lset(f, :angle, (JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []) - JR.call(JR.lget(f, :angleInfo2), :jm_getAngle, [])))
+        if ((JR.lget(f, :angle) < 90) || (JR.lget(f, :angle) > 270)) do
+            throw({:jreturn, true})
+        else
+            if ((JR.lget(f, :angle) >= 90) || (JR.lget(f, :angle) <= 270)) do
+            JR.call(JR.call(JR.lget(f, :ownerUnitLayer), :jm_getGameKeyEventList, []), :jm_add, [JR.call(GameKeyEventFactory.jm_getInstance(), :jm_getInstanceForKey, [JR.lget(f, :ownerUnitLayer), Canvas.jstatic_RIGHT()])])
+            throw({:jreturn, false})
+        end
+        end
+        throw({:jexception, JR.exception("Exception", "Error")})
+    end)
+  end
+
+
+  def jm_chase(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        JR.lset(f, :rtsLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
+        if (JR.call(JR.lget(f, :rtsLayer), :jm_getType, []) == UnitLayer.jm_getStaticType()) do
+            if !JR.call(JR.call(JR.get(this, :simpleSteeringVisitor), :jm_getList, []), :jm_contains, [JR.lget(f, :collidableInterfaceCompositeInterface)]) do
+                JR.call(JR.call(JR.get(this, :simpleSteeringVisitor), :jm_getList, []), :jm_add, [JR.lget(f, :collidableInterfaceCompositeInterface)])
+            end
+            JR.lset(f, :ownerUnitLayer, JR.lget(f, :ownerLayer))
+            JR.lset(f, :list, JR.call(JR.call(JR.lget(f, :ownerUnitLayer), :jm_getUnitWaypointBehavior, []), :jm_getSteeringVisitorList, []))
+            if !JR.call(JR.lget(f, :list), :jm_contains, [JR.get(this, :simpleSteeringVisitor)]) do
+                JR.call(JR.lget(f, :list), :jm_add, [JR.get(this, :simpleSteeringVisitor)])
+            end
+        end
+    end)
+  end
+
+
+  def jm_collideUnit(this, p_ownerLayer, p_unitLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :unitLayer, p_unitLayer)
+        JR.lset(f, :ownerUnitLayer, JR.lget(f, :ownerLayer))
+        JR.lset(f, :partialPositionList, UnitLayer.jm_getPartialpositionlist())
+        JR.lset(f, :geographicMapCompositeInterface, JR.get(JR.lget(f, :ownerUnitLayer), :allBinaryGameLayerManagerP))
+        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+        JR.lset(f, :basicGeographicMap, JR.lget(f, :geographicMapInterface))
+        JR.lset(f, :dropCellPositionHistory, DropCellPositionHistory.jm_getInstance())
+        JR.lset(f, :tiledLayerUtil, TiledLayerUtil.jm_getInstance())
+        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :basicGeographicMap), :jm_getAllBinaryTiledLayer, []))
+        if ((JR.call(JR.lget(f, :ownerLayer), :jm_getXP, []) < JR.call(JR.lget(f, :unitLayer), :jm_getXP, [])) && (JR.call(JR.lget(f, :ownerLayer), :jm_getX2, []) > JR.call(JR.lget(f, :unitLayer), :jm_getXP, []))) do
+            JR.lset(f, :diff, (JR.call(JR.lget(f, :ownerLayer), :jm_getWidth, []) + 1))
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :ownerLayer), -JR.lget(f, :diff), 0, JR.lget(f, :partialPositionList)])
+            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
+                JR.lset(f, :x, (JR.call(JR.lget(f, :unitLayer), :jm_getXP, []) - JR.lget(f, :diff)))
+                JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []))
+                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :ownerLayer), :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getHeight, [])]))
+                JR.call(JR.lget(f, :ownerLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getZP, [])])
+            end
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :unitLayer), JR.lget(f, :diff), 0, JR.lget(f, :partialPositionList)])
+            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
+                JR.lset(f, :x, (JR.call(JR.lget(f, :unitLayer), :jm_getXP, []) + JR.lget(f, :diff)))
+                JR.lset(f, :y, JR.call(JR.lget(f, :unitLayer), :jm_getYP, []))
+                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :unitLayer), :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getHeight, [])]))
+                JR.call(JR.lget(f, :unitLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getZP, [])])
+            end
+        end
+        if ((JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []) < JR.call(JR.lget(f, :unitLayer), :jm_getYP, [])) && (JR.call(JR.lget(f, :ownerLayer), :jm_getY2, []) > JR.call(JR.lget(f, :unitLayer), :jm_getYP, []))) do
+            JR.lset(f, :diff, (JR.call(JR.lget(f, :ownerLayer), :jm_getHeight, []) + 1))
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :ownerLayer), 0, -JR.lget(f, :diff), JR.lget(f, :partialPositionList)])
+            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
+                JR.lset(f, :x, JR.call(JR.lget(f, :ownerLayer), :jm_getXP, []))
+                JR.lset(f, :y, (JR.call(JR.lget(f, :unitLayer), :jm_getYP, []) - JR.lget(f, :diff)))
+                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :ownerLayer), :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getHeight, [])]))
+                JR.call(JR.lget(f, :ownerLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getZP, [])])
+            end
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :unitLayer), 0, JR.lget(f, :diff), JR.lget(f, :partialPositionList)])
+            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
+                JR.lset(f, :x, JR.call(JR.lget(f, :unitLayer), :jm_getXP, []))
+                JR.lset(f, :y, (JR.call(JR.lget(f, :unitLayer), :jm_getYP, []) + JR.lget(f, :diff)))
+                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :unitLayer), :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getHeight, [])]))
+                JR.call(JR.lget(f, :unitLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getZP, [])])
+            end
+        end
+    end)
+  end
+end
+
 

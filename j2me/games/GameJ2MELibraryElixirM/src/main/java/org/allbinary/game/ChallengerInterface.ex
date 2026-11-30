@@ -9,7 +9,7 @@ defmodule ChallengerInterface do
   def jsuper(), do: JObject
 
 
-  def jm_setWinner(this, p_isWinner) do
+  def jm_setWinner(this, p_isWinner) when is_boolean(p_isWinner) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

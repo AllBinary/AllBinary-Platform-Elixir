@@ -53,7 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_init(this, p_commandListener, p_initInterface, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jm_init(this, p_commandListener, p_initInterface, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule BasicEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 end
 
 

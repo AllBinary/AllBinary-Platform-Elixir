@@ -1,46 +1,99 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
--module('TopViewCharacterInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule TopViewCharacterInterface do
+  def jsuper(), do: JObject
 
 
-terrainMove(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-    erlang:error({abstract_method, terrainMove}).
+  def jm_terrainMove(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      throw({:jexception, JR.exception("AbstractMethodError", "terrainMove")})
+    end)
+  end
 
-% throws Exception
-terrainEvent(This, X, Y, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when is_integer(X), is_integer(Y), (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-    erlang:error({abstract_method, terrainEvent}).
 
-move(This) ->
-    erlang:error({abstract_method, move}).
+  def jm_terrainEvent(this, p_x, p_y, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      throw({:jexception, JR.exception("AbstractMethodError", "terrainEvent")})
+    end)
+  end
 
-upp(This) ->
-    erlang:error({abstract_method, upp}).
 
-leftp(This) ->
-    erlang:error({abstract_method, leftp}).
+  def jm_move(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "move")})
+    end)
+  end
 
-rightp(This) ->
-    erlang:error({abstract_method, rightp}).
 
-% throws Exception
-reset(This) ->
-    erlang:error({abstract_method, reset}).
+  def jm_upp(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "upp")})
+    end)
+  end
+
+
+  def jm_leftp(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "leftp")})
+    end)
+  end
+
+
+  def jm_rightp(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "rightp")})
+    end)
+  end
+
+
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "reset")})
+    end)
+  end
+end
+
 

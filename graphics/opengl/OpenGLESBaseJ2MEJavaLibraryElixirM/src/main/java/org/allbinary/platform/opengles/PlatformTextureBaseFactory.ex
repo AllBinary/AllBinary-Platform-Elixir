@@ -39,7 +39,7 @@ def jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY(), do: JR.static_get(__MODULE__, 
   end
 
 
-  def jm_load(this, p_gl, p_target, p_level, p_image, p_border, p_flip) do
+  def jm_load(this, p_gl, p_target, p_level, p_image, p_border, p_flip) when is_integer(p_target) and is_integer(p_level) and is_integer(p_border) and is_boolean(p_flip) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

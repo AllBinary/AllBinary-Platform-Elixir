@@ -1,24 +1,37 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellPositionFactoryInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule GeographicMapCellPositionFactoryInterface do
+  def jsuper(), do: JObject
 
 
-% throws Exception
-getInstance(This, GeographicMapInterface, I_column, I_row, Columns, Rows, Width, Height) when is_integer(I_column), is_integer(I_row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
-    erlang:error({abstract_method, getInstance}).
+  def jm_getInstance(this, p_geographicMapInterface, p_i_column, p_i_row, p_columns, p_rows, p_width, p_height) when is_integer(p_i_column) and is_integer(p_i_row) and is_integer(p_columns) and is_integer(p_rows) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :i_column, p_i_column)
+      JR.lset(f, :i_row, p_i_row)
+      JR.lset(f, :columns, p_columns)
+      JR.lset(f, :rows, p_rows)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+      throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
+    end)
+  end
+end
+
 

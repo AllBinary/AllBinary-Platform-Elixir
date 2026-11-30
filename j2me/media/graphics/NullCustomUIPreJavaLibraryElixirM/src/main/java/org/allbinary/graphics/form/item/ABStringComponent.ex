@@ -24,6 +24,12 @@ def jstatic_NULL_STRING_COMPONENT(), do: JR.static_get(__MODULE__, :NULL_STRING_
   end
 
 
+  def jnew(p_backgroundBasicColor, p_foregroundBasicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
   def jinit(this, p_backgroundBasicColor, p_foregroundBasicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_NULL_STRING_COMPONENT(), do: JR.static_get(__MODULE__, :NULL_STRING_
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

@@ -27,6 +27,12 @@ def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaMa
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaMa
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -53,7 +53,7 @@ def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaMa
   end
 
 
-  def jm_setMuted(p_aMuted) do
+  def jm_setMuted(p_aMuted) when is_boolean(p_aMuted) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -98,7 +98,7 @@ def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaMa
   end
 
 
-  def jm_createPlayer(p_resource) do
+  def jm_createPlayer(p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -117,7 +117,7 @@ def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaMa
   end
 
 
-  def jm_playTone(p_frequency, p_time, p_volume) do
+  def jm_playTone(p_frequency, p_time, p_volume) when is_integer(p_frequency) and is_integer(p_time) and is_integer(p_volume) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

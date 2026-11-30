@@ -47,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_longBitsToDouble(this, p_bits) do
+  def jm_longBitsToDouble(this, p_bits) when is_integer(p_bits) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_intBitsToFloat(this, p_bits) do
+  def jm_intBitsToFloat(this, p_bits) when is_integer(p_bits) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,7 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_waitFor(this, p_any, p_timeoutMillis) do
+  def jm_waitFor(this, p_any, p_timeoutMillis) when is_integer(p_timeoutMillis) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -93,7 +93,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_compareTo(this, p_a, p_b) do
+  def jm_compareTo(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

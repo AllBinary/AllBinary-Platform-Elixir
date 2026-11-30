@@ -66,6 +66,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -88,12 +94,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         JR.put(this, :NO_MOTION, MotionGestureInput.jnew(JR.int32(JR.lget(f, :MAX) - 2), "No Motion"))
         JR.put(this, :LAST_MOTION, MotionGestureInput.jnew(JR.int32(JR.lget(f, :MAX) - 19), "Last Motion"))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

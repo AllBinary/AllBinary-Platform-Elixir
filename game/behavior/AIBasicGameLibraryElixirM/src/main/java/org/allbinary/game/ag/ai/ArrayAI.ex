@@ -26,6 +26,12 @@ defmodule ArrayAI do
   end
 
 
+  def jnew(p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule ArrayAI do
         ArrayAI.jinitfields(this)
         JR.put(this, :artificialIntelligenceInterfaceArray, JR.lget(f, :artificialIntelligenceInterface))
     end)
-  end
-
-  def jnew(p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

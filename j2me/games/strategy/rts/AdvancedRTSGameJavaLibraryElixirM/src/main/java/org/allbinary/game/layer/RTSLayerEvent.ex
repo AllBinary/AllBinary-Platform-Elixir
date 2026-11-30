@@ -1,50 +1,80 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.util.event.AllBinaryEventObject
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSLayerEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RTSLayerEvent do
+  def jsuper(), do: AllBinaryEventObject
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryEventObject', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :rtsLayer, nil)
+        JR.put(this, :rtsLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, rtsLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    ok.
+
+  def jnew(p_rtsLayer) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rtsLayer)
+    this
+  end
+
+  def jinit(this, p_rtsLayer) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        AllBinaryEventObject.jinit(this, JR.lget(f, :rtsLayer))
+        RTSLayerEvent.jinitfields(this)
+    end)
+  end
 
 
-new(RtsLayer) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RtsLayer),
-    This.
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["RTSLayerEvent: \n"])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["RTSLayer: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(this, :jm_getRtsLayer, []), :jm_toString, [])])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
 
-'$init'(This, RtsLayer) ->
-        'AllBinaryEventObject':'$init'(This, RtsLayer),
-        init_fields(This).
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "RTSLayerEvent: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "RTSLayer: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N65891) -> (get({Target_N65891, '$class'})):toString(Target_N65891) end)((get({This, '$class'})):getRtsLayer(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getRtsLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :rtsLayer)})
+    end)
+  end
 
-getRtsLayer(This) ->
-        get({This, rtsLayer}).
 
-setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayer}, RtsLayer).
+  def jm_setRtsLayer(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.put(this, :rtsLayer, JR.lget(f, :rtsLayer))
+    end)
+  end
+end
+
 

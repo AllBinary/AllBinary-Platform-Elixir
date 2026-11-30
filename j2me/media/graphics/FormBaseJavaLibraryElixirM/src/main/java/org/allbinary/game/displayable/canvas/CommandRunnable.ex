@@ -15,6 +15,7 @@
 
 defmodule CommandRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,6 +33,12 @@ defmodule CommandRunnable do
   end
 
 
+  def jnew(p_commandFormInputProcessor, p_command) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandFormInputProcessor, p_command)
+    this
+  end
+
   def jinit(this, p_commandFormInputProcessor, p_command) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +50,6 @@ defmodule CommandRunnable do
         JR.put(this, :commandFormInputProcessor, JR.lget(f, :commandFormInputProcessor))
         JR.put(this, :command, JR.lget(f, :command))
     end)
-  end
-
-  def jnew(p_commandFormInputProcessor, p_command) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandFormInputProcessor, p_command)
-    this
   end
 
 

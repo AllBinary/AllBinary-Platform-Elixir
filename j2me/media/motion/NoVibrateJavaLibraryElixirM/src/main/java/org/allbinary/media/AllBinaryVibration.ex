@@ -26,6 +26,12 @@ def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBina
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBina
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -65,7 +65,7 @@ def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBina
   end
 
 
-  def jm_vibrate(this, p_duration, p_type, p_volume) do
+  def jm_vibrate(this, p_duration, p_type, p_volume) when is_integer(p_duration) and is_integer(p_type) and is_integer(p_volume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,6 +76,8 @@ def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBina
         nil
     end)
   end
+
+  def jm_vibrate(this, a1, a2, a3), do: JR.scall(AllBinaryVibrationME, :jm_vibrate, [this, a1, a2, a3])
 end
 
 

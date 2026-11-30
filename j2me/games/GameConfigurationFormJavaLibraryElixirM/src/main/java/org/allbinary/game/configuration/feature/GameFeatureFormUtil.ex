@@ -50,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   end
 
 
-  def jm_getChoiceGroup(this, p_hashtable, p_name, p_option) do
+  def jm_getChoiceGroup(this, p_hashtable, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,7 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   end
 
 
-  def jm_addChoiceGroup(this, p_form, p_hashtable, p_option) do
+  def jm_addChoiceGroup(this, p_form, p_hashtable, p_option) when is_integer(p_option) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

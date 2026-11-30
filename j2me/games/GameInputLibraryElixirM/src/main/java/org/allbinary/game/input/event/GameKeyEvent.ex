@@ -36,7 +36,7 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
   end
 
 
-  def jm_createEvent(p_anyType, p_sourceId, p_key) do
+  def jm_createEvent(p_anyType, p_sourceId, p_key) when is_integer(p_sourceId) and is_integer(p_key) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,8 +47,16 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
     end)
   end
 
+  def jm_createEvent(a1, a2, a3), do: JR.scall(AllBinaryEventObject, :jm_createEvent, [a1, a2, a3])
 
-  def jinit(this, p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated) do
+
+  def jnew(p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated) when is_integer(p_sourceId) and is_integer(p_originalKey) and is_integer(p_gameActionKey) and is_integer(p_key) and is_boolean(p_repeated) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated)
+    this
+  end
+
+  def jinit(this, p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated) when is_integer(p_sourceId) and is_integer(p_originalKey) and is_integer(p_gameActionKey) and is_integer(p_key) and is_boolean(p_repeated) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -68,12 +76,6 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
     end)
   end
 
-  def jnew(p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated)
-    this
-  end
-
 
   def jm_init(this, p_anyType) do
     JR.method(fn ->
@@ -86,7 +88,7 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
   end
 
 
-  def jm_setRepeatEvents(this, p_repeated) do
+  def jm_setRepeatEvents(this, p_repeated) when is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -95,6 +97,8 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
         JR.put(this, :repeated, JR.lget(f, :repeated))
     end)
   end
+
+  def jm_setRepeatEvents(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setRepeatEvents, [this, a1])
 
 
   def jm_hasRepeatEvents(this) do
@@ -140,7 +144,7 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
   end
 
 
-  def jm_setOriginalKey(this, p_originalKey) do
+  def jm_setOriginalKey(this, p_originalKey) when is_integer(p_originalKey) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -149,6 +153,8 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
         JR.put(this, :originalKey, JR.lget(f, :originalKey))
     end)
   end
+
+  def jm_setOriginalKey(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setOriginalKey, [this, a1])
 
 
   def jm_getGameActionKey(this) do
@@ -161,7 +167,7 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
   end
 
 
-  def jm_setGameActionKey(this, p_gameActionKey) do
+  def jm_setGameActionKey(this, p_gameActionKey) when is_integer(p_gameActionKey) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -170,6 +176,8 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
         JR.put(this, :gameActionKey, JR.lget(f, :gameActionKey))
     end)
   end
+
+  def jm_setGameActionKey(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setGameActionKey, [this, a1])
 
 
   def jm_getSourceId(this) do

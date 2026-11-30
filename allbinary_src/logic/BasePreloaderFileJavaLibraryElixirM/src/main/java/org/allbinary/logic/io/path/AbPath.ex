@@ -60,7 +60,13 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   end
 
 
-  def jinit(this, p_aPath, p_name) do
+  def jnew(p_aPath, p_name) when (is_binary(p_aPath) or is_nil(p_aPath)) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_aPath, p_name)
+    this
+  end
+
+  def jinit(this, p_aPath, p_name) when (is_binary(p_aPath) or is_nil(p_aPath)) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -82,12 +88,6 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
     end)
   end
 
-  def jnew(p_aPath, p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_aPath, p_name)
-    this
-  end
-
 
   def jm_init(this) do
     JR.method(fn ->
@@ -101,7 +101,7 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   end
 
 
-  def jm_getSchema(this, p_aPath) do
+  def jm_getSchema(this, p_aPath) when (is_binary(p_aPath) or is_nil(p_aPath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -128,7 +128,7 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   end
 
 
-  def jm_getPathFromPath(this, p_aPath) do
+  def jm_getPathFromPath(this, p_aPath) when (is_binary(p_aPath) or is_nil(p_aPath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -157,7 +157,7 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   end
 
 
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -226,7 +226,7 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   end
 
 
-  def jm_setPath(this, p_path) do
+  def jm_setPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule TrackingEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onMovement(this, p_trackingEvent) do

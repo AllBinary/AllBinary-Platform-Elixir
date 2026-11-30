@@ -1,36 +1,61 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('GeographicMapCellPositionAreaInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule GeographicMapCellPositionAreaInterface do
+  def jsuper(), do: JObject
 
 
-getNextSurroundingGeographicMapCellPosition(This) ->
-    erlang:error({abstract_method, getNextSurroundingGeographicMapCellPosition}).
+  def jm_getNextSurroundingGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNextSurroundingGeographicMapCellPosition")})
+    end)
+  end
 
-getOccupyingGeographicMapCellPositionList(This) ->
-    erlang:error({abstract_method, getOccupyingGeographicMapCellPositionList}).
 
-getSurroundingGeographicMapCellPositionList(This) ->
-    erlang:error({abstract_method, getSurroundingGeographicMapCellPositionList}).
+  def jm_getOccupyingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getOccupyingGeographicMapCellPositionList")})
+    end)
+  end
 
-% throws Exception
-update(This, GeographicMapInterface) ->
-    erlang:error({abstract_method, update}).
+
+  def jm_getSurroundingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSurroundingGeographicMapCellPositionList")})
+    end)
+  end
+
+
+  def jm_update(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      throw({:jexception, JR.exception("AbstractMethodError", "update")})
+    end)
+  end
+end
+
 

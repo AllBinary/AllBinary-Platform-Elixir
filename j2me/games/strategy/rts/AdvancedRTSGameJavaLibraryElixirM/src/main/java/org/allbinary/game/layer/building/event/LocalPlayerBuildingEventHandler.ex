@@ -1,52 +1,67 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.building.event
-% import org.allbinary.game.layer.RTSLayerEvent
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.logic.util.event.EventListenerInterface
-% import org.allbinary.logic.util.event.handler.BasicEventHandler
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building.event
 
--module('LocalPlayerBuildingEventHandler').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LocalPlayerBuildingEventHandler do
+  def jsuper(), do: BasicEventHandler
+def jstatic_eventHandler(), do: JR.static_get(__MODULE__, :eventHandler, fn -> LocalPlayerBuildingEventHandler.jnew() end)
+  def jstatic_set_eventHandler(value), do: JR.static_put(__MODULE__, :eventHandler, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicEventHandler', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, eventHandler}, 'LocalPlayerBuildingEventHandler':new()),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'BasicEventHandler':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasicEventHandler.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getInstance() ->
-        get({'LocalPlayerBuildingEventHandler', eventHandler}).
 
-% throws Exception
-process(This, EventObject, EventListenerInterface) ->
-        BuildingEventListenerInterface = (EventListenerInterface),
-        (get({BuildingEventListenerInterface, '$class'})):onBuildingEvent(BuildingEventListenerInterface, EventObject).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, LocalPlayerBuildingEventHandler.jstatic_eventHandler()})
+    end)
+  end
+
+
+  def jm_process(this, p_eventObject, p_eventListenerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
+        JR.lset(f, :buildingEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
+        JR.call(JR.lget(f, :buildingEventListenerInterface), :jm_onBuildingEvent, [JR.lget(f, :eventObject)])
+    end)
+  end
+end
+
 

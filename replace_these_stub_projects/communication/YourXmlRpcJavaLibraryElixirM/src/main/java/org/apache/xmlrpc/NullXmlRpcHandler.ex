@@ -15,6 +15,7 @@
 
 defmodule NullXmlRpcHandler do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [XmlRpcHandler]
 def jstatic_NULL_XML_RPC_HANDLER(), do: JR.static_get(__MODULE__, :NULL_XML_RPC_HANDLER, fn -> NullXmlRpcHandler.jnew() end)
   def jstatic_set_NULL_XML_RPC_HANDLER(value), do: JR.static_put(__MODULE__, :NULL_XML_RPC_HANDLER, value)
 
@@ -37,7 +38,7 @@ def jstatic_NULL_XML_RPC_HANDLER(), do: JR.static_get(__MODULE__, :NULL_XML_RPC_
   end
 
 
-  def jm_execute(this, p_method, p_params) do
+  def jm_execute(this, p_method, p_params) when (is_binary(p_method) or is_nil(p_method)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

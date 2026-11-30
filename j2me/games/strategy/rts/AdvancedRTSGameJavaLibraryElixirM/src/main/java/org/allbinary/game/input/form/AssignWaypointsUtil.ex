@@ -1,72 +1,84 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input.form
-% import org.allbinary.game.layer.AdvancedRTSGameLayer
-% import org.allbinary.game.layer.NullPathFindingLayer
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.game.layer.RTSLayer
-% import org.allbinary.game.layer.RTSLayerEvent
-% import org.allbinary.game.layer.unit.UnitLayer
-% import org.allbinary.game.layer.unit.UnitWaypointBehavior
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
--module('AssignWaypointsUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AssignWaypointsUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AssignWaypointsUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'AssignWaypointsUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :WAYPOINT_EVENT, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :WAYPOINT_EVENT, RTSLayerEvent.jnew(NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER()))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'WAYPOINT_EVENT'}, 'RTSLayerEvent':new(get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'}))),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'AssignWaypointsUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, AssignWaypointsUtil.jstatic_instance()})
+    end)
+  end
 
-set(This, UnitLayer, OwnerAdvancedRTSGameLayer) ->
-        try
-            List = (fun(Target_N66139) -> (get({Target_N66139, '$class'})):getOwnedWaypointList(Target_N66139) end)((get({OwnerAdvancedRTSGameLayer, '$class'})):getWaypointBehavior(OwnerAdvancedRTSGameLayer)),
-            UnitWaypointBehavior = (get({UnitLayer, '$class'})):getWaypointBehavior(UnitLayer),
-            lists:foreach(fun(Index) ->
-                put({local, waypointLayer}, (get({List, '$class'})):get(List, Index)),
-                (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), get({local, waypointLayer})),
-                (get({UnitWaypointBehavior, '$class'})):onWaypointEvent(UnitWaypointBehavior, get({This, 'WAYPOINT_EVENT'}))
-            end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-            put({local, waypointLayer}, (fun(Target_N66477) -> (get({Target_N66477, '$class'})):getWaypointLayer(Target_N66477) end)('PrimaryWaypointHelper':getInstance())),
-            case (get({local, waypointLayer}) =/= get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})) of
-                true ->
-                (get({get({This, 'WAYPOINT_EVENT'}), '$class'})):setRtsLayer(get({This, 'WAYPOINT_EVENT'}), get({local, waypointLayer})),
-                (get({UnitWaypointBehavior, '$class'})):onWaypointEvent(UnitWaypointBehavior, get({This, 'WAYPOINT_EVENT'}));
-                false -> ok
+
+  def jm_set(this, p_unitLayer, p_ownerAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :unitLayer, p_unitLayer)
+      JR.lset(f, :ownerAdvancedRTSGameLayer, p_ownerAdvancedRTSGameLayer)
+        try do
+            JR.lset(f, :list, JR.call(JR.call(JR.lget(f, :ownerAdvancedRTSGameLayer), :jm_getWaypointBehavior, []), :jm_getOwnedWaypointList, []))
+            JR.lset(f, :unitWaypointBehavior, JR.call(JR.lget(f, :unitLayer), :jm_getWaypointBehavior, []))
+            JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+                JR.lset(f, :ownedWaypointLayer, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+                JR.call(JR.get(this, :WAYPOINT_EVENT), :jm_setRtsLayer, [JR.lget(f, :ownedWaypointLayer)])
+                JR.call(JR.lget(f, :unitWaypointBehavior), :jm_onWaypointEvent, [JR.get(this, :WAYPOINT_EVENT)])
+            end)
+            JR.lset(f, :waypointLayer, JR.call(PrimaryWaypointHelper.jm_getInstance(), :jm_getWaypointLayer, []))
+            if (JR.lget(f, :waypointLayer) != NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER()) do
+                JR.call(JR.get(this, :WAYPOINT_EVENT), :jm_setRtsLayer, [JR.lget(f, :waypointLayer)])
+                JR.call(JR.lget(f, :unitWaypointBehavior), :jm_onWaypointEvent, [JR.get(this, :WAYPOINT_EVENT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "set", E)
-        end.
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "set", JR.lget(f, :e)])
+        end
+    end)
+  end
+end
+
 

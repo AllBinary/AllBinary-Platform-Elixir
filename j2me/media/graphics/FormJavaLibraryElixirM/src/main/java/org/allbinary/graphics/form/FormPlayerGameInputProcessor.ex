@@ -26,6 +26,12 @@ defmodule FormPlayerGameInputProcessor do
   end
 
 
+  def jnew(p_playerGameInputCompositeInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_playerGameInputCompositeInterface)
+    this
+  end
+
   def jinit(this, p_playerGameInputCompositeInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule FormPlayerGameInputProcessor do
       jinitfields(this)
         JR.put(this, :playerGameInputCompositeInterface, JR.lget(f, :playerGameInputCompositeInterface))
     end)
-  end
-
-  def jnew(p_playerGameInputCompositeInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_playerGameInputCompositeInterface)
-    this
   end
 
 

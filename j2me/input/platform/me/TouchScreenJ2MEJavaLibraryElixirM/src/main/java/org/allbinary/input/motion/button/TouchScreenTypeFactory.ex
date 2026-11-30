@@ -25,17 +25,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TouchScre
     nil
   end
 
-  def jinit(this) do
-    JObject.jinit(this)
-    jinitfields(this)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
-
 
   def jm_getInstance() do
     JR.method(fn ->
@@ -46,11 +35,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TouchScre
   end
 
 
-  def jm_TouchScreenTypeFactory(this) do
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
     JR.method(fn ->
-      _ = this
       f = JR.frame()
       _ = f
+      JObject.jinit(this)
+      jinitfields(this)
         JR.lset(f, :touchScreenFactory, TouchScreenFactory.jm_getInstance())
         JR.call(JR.lget(f, :touchScreenFactory), :jm_setTouch, [true])
     end)

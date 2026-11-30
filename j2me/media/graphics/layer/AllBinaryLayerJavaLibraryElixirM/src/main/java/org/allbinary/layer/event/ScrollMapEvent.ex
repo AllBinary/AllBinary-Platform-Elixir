@@ -28,6 +28,12 @@ defmodule ScrollMapEvent do
   end
 
 
+  def jnew(p_anyType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType)
+    this
+  end
+
   def jinit(this, p_anyType) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ defmodule ScrollMapEvent do
     end)
   end
 
-  def jnew(p_anyType) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType)
-    this
-  end
 
-
-  def jm_setDx(this, p_dx) do
+  def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -54,6 +54,8 @@ defmodule ScrollMapEvent do
         JR.put(this, :dx, JR.lget(f, :dx))
     end)
   end
+
+  def jm_setDx(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setDx, [this, a1])
 
 
   def jm_getDx(this) do
@@ -66,7 +68,7 @@ defmodule ScrollMapEvent do
   end
 
 
-  def jm_setDy(this, p_dy) do
+  def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,6 +77,8 @@ defmodule ScrollMapEvent do
         JR.put(this, :dy, JR.lget(f, :dy))
     end)
   end
+
+  def jm_setDy(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setDy, [this, a1])
 
 
   def jm_getDy(this) do
@@ -87,7 +91,7 @@ defmodule ScrollMapEvent do
   end
 
 
-  def jm_setDxDy(this, p_dx, p_dy) do
+  def jm_setDxDy(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -98,6 +102,8 @@ defmodule ScrollMapEvent do
         JR.put(this, :dy, JR.lget(f, :dy))
     end)
   end
+
+  def jm_setDxDy(this, a1, a2), do: JR.scall(AllBinaryEventObject, :jm_setDxDy, [this, a1, a2])
 end
 
 

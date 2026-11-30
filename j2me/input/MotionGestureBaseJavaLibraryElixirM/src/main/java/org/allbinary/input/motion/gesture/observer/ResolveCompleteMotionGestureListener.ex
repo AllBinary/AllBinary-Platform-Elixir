@@ -15,6 +15,7 @@
 
 defmodule ResolveCompleteMotionGestureListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CompleteMotionGestureListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,6 +27,12 @@ defmodule ResolveCompleteMotionGestureListener do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +43,6 @@ defmodule ResolveCompleteMotionGestureListener do
         JR.call(JR.get(this, :logUtil), :jm_putF, ["MotionGesture to CompleteMotionGesture Reciever", this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
         JR.call(CompleteMotionGestureInputEventHandler.jm_getInstance(), :jm_addListener, [GameKeyFromMotionGestureEventListener.jnew()])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

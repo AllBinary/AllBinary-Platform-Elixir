@@ -44,7 +44,13 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
   end
 
 
-  def jinit(this, p_abeClientInformation, p_gameInfo, p_name, p_heading, p_columnTwoHeading, p_recordComparatorInterface) do
+  def jnew(p_abeClientInformation, p_gameInfo, p_name, p_heading, p_columnTwoHeading, p_recordComparatorInterface) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_gameInfo, p_name, p_heading, p_columnTwoHeading, p_recordComparatorInterface)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation, p_gameInfo, p_name, p_heading, p_columnTwoHeading, p_recordComparatorInterface) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -63,14 +69,8 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
     end)
   end
 
-  def jnew(p_abeClientInformation, p_gameInfo, p_name, p_heading, p_columnTwoHeading, p_recordComparatorInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_abeClientInformation, p_gameInfo, p_name, p_heading, p_columnTwoHeading, p_recordComparatorInterface)
-    this
-  end
 
-
-  def jm_getInstance(p_abeClientInformation, p_gameInfo, p_highScoreName, p_heading, p_columnTwoHeading, p_recordComparatorInterface) do
+  def jm_getInstance(p_abeClientInformation, p_gameInfo, p_highScoreName, p_heading, p_columnTwoHeading, p_recordComparatorInterface) when (is_binary(p_highScoreName) or is_nil(p_highScoreName)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -89,6 +89,8 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
         throw({:jreturn, JR.lget(f, :highScoresCanBeNull)})
     end)
   end
+
+  def jm_getInstance(a1, a2, a3, a4, a5, a6), do: JR.scall(HighScores, :jm_getInstance, [a1, a2, a3, a4, a5, a6])
 
 
   def jm_getRecordId(this, p_abeClientInformation) do

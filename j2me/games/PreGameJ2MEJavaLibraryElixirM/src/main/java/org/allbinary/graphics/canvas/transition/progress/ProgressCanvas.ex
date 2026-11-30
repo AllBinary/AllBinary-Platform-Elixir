@@ -15,6 +15,7 @@
 
 defmodule ProgressCanvas do
   def jsuper(), do: RunnableCanvas
+  def jinterfaces(), do: [PaintableInterface, UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -66,7 +67,13 @@ defmodule ProgressCanvas do
   end
 
 
-  def jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_title, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -78,12 +85,6 @@ defmodule ProgressCanvas do
         JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
         JR.put(this, :gauge, ABCustomGaugeItem.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.int32(JR.d2i(JR.get(this, :maxValue))), 0, JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor)))
     end)
-  end
-
-  def jnew(p_title, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -161,7 +162,7 @@ defmodule ProgressCanvas do
   end
 
 
-  def jm_startBackground(this, p_background) do
+  def jm_startBackground(this, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,6 +178,8 @@ defmodule ProgressCanvas do
         JR.put(this, :paintable, JR.get(this, :GAUGE_PAINTABLE))
     end)
   end
+
+  def jm_startBackground(this, a1), do: JR.scall(RunnableCanvas, :jm_startBackground, [this, a1])
 
 
   def jm_endActual(this) do
@@ -250,7 +253,7 @@ defmodule ProgressCanvas do
   end
 
 
-  def jm_addEarlyPortion(this, p_value, p_text, p_index) do
+  def jm_addEarlyPortion(this, p_value, p_text, p_index) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -263,8 +266,10 @@ defmodule ProgressCanvas do
     end)
   end
 
+  def jm_addEarlyPortion(this, a1, a2, a3), do: JR.scall(RunnableCanvas, :jm_addEarlyPortion, [this, a1, a2, a3])
 
-  def jm_addPortion(this, p_value, p_text, p_index) do
+
+  def jm_addPortion(this, p_value, p_text, p_index) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -278,8 +283,10 @@ defmodule ProgressCanvas do
     end)
   end
 
+  def jm_addPortion(this, a1, a2, a3), do: JR.scall(RunnableCanvas, :jm_addPortion, [this, a1, a2, a3])
 
-  def jm_addNormalPortion(this, p_value, p_text) do
+
+  def jm_addNormalPortion(this, p_value, p_text) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -294,8 +301,10 @@ defmodule ProgressCanvas do
     end)
   end
 
+  def jm_addNormalPortion(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_addNormalPortion, [this, a1, a2])
 
-  def jm_setValue(this, p_value) do
+
+  def jm_setValue(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -305,6 +314,8 @@ defmodule ProgressCanvas do
         JR.call(JR.get(this, :gauge), :jm_setValue, [(JR.lget(f, :value) * 1.0)])
     end)
   end
+
+  def jm_setValue(this, a1), do: JR.scall(RunnableCanvas, :jm_setValue, [this, a1])
 
 
   def jm_paint(this, p_graphics) do
@@ -354,7 +365,7 @@ defmodule ProgressCanvas do
   end
 
 
-  def jm_setText(this, p_text) do
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -363,6 +374,8 @@ defmodule ProgressCanvas do
         JR.put(this, :text, JR.lget(f, :text))
     end)
   end
+
+  def jm_setText(this, a1), do: JR.scall(RunnableCanvas, :jm_setText, [this, a1])
 
 
   def jm_getText(this) do
@@ -375,7 +388,7 @@ defmodule ProgressCanvas do
   end
 
 
-  def jm_setBackground(this, p_background) do
+  def jm_setBackground(this, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -384,6 +397,8 @@ defmodule ProgressCanvas do
         JR.put(this, :background, JR.lget(f, :background))
     end)
   end
+
+  def jm_setBackground(this, a1), do: JR.scall(RunnableCanvas, :jm_setBackground, [this, a1])
 
 
   def jm_isBackground(this) do

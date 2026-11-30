@@ -32,7 +32,13 @@ defmodule OscillateVelocityMovement do
   end
 
 
-  def jinit(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) do
+  def jnew(p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) when is_integer(p_oscillateMin) and is_integer(p_oscillateMax) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax)
+    this
+  end
+
+  def jinit(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) when is_integer(p_oscillateMin) and is_integer(p_oscillateMax) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,12 +50,6 @@ defmodule OscillateVelocityMovement do
         JR.put(this, :oscillateMin, JR.lget(f, :oscillateMin))
         JR.put(this, :oscillateMax, JR.lget(f, :oscillateMax))
     end)
-  end
-
-  def jnew(p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax)
-    this
   end
 
 

@@ -24,6 +24,12 @@ defmodule NoGameGameNotificationHud do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,12 +39,6 @@ defmodule NoGameGameNotificationHud do
         JR.put(this, :updateMaxWidth, 40)
         JR.put(this, :updateMaxHeight, 14)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

@@ -1,69 +1,75 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import org.allbinary.game.input.form.AssignWaypointsUtil
-% import org.allbinary.game.layer.AdvancedRTSGameLayer
-% import org.allbinary.game.layer.RTSLayer
-% import org.allbinary.game.layer.building.BuildingLayer
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.game.layer.unit.UnitLayer
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.logic.util.visitor.Visitor
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('SelectAdvancedRTSLayerVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule SelectAdvancedRTSLayerVisitor do
+  def jsuper(), do: Visitor
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Visitor', Function, Arguments).
-
-init_fields(This) ->
-    put({This, selectedRTSLayersPlayerGameInput}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :selectedRTSLayersPlayerGameInput, nil)
+        
+    nil
+  end
 
 
-new(SelectedRTSLayersPlayerGameInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, SelectedRTSLayersPlayerGameInput),
-    This.
+  def jnew(p_selectedRTSLayersPlayerGameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_selectedRTSLayersPlayerGameInput)
+    this
+  end
 
-'$init'(This, SelectedRTSLayersPlayerGameInput) ->
-    'Visitor':'$init'(This),
-    init_fields(This),
-        put({This, selectedRTSLayersPlayerGameInput}, SelectedRTSLayersPlayerGameInput).
+  def jinit(this, p_selectedRTSLayersPlayerGameInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :selectedRTSLayersPlayerGameInput, p_selectedRTSLayersPlayerGameInput)
+      Visitor.jinit(this)
+      jinitfields(this)
+        JR.put(this, :selectedRTSLayersPlayerGameInput, JR.lget(f, :selectedRTSLayersPlayerGameInput))
+    end)
+  end
 
-visit(This, AnyType) ->
-        SelectedLayer = AnyType,
-        case ((SelectedLayer =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso ((get({SelectedLayer, '$class'})):getType(SelectedLayer) =:= 'BuildingLayer':getStaticType())) of
-            true ->
-            RtsGameLayer = SelectedLayer,
-            AssignWaypointsUtil = 'AssignWaypointsUtil':getInstance(),
-            List = (get({get({This, selectedRTSLayersPlayerGameInput}), '$class'})):getSelectedBasicArrayList(get({This, selectedRTSLayersPlayerGameInput})),
-            put({local, currentRTSLayer}, undefined),
-            put({local, unitLayer}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, currentRTSLayer}, (get({List, '$class'})):get(List, Index)),
-                case ((get({get({local, currentRTSLayer}), '$class'})):getType(get({local, currentRTSLayer})) =:= 'UnitLayer':getStaticType()) of
-                    true ->
-                    put({local, unitLayer}, get({local, currentRTSLayer})),
-                    (get({get({local, unitLayer}), '$class'})):setParentLayer(get({local, unitLayer}), RtsGameLayer),
-                    (get({AssignWaypointsUtil, '$class'})):set(AssignWaypointsUtil, get({local, unitLayer}), RtsGameLayer);
-                    false -> ok
+
+  def jm_visit(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+        JR.lset(f, :selectedLayer, JR.lget(f, :anyType))
+        if ((JR.lget(f, :selectedLayer) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.call(JR.lget(f, :selectedLayer), :jm_getType, []) == BuildingLayer.jm_getStaticType())) do
+            JR.lset(f, :rtsGameLayer, JR.lget(f, :selectedLayer))
+            JR.lset(f, :assignWaypointsUtil, AssignWaypointsUtil.jm_getInstance())
+            JR.lset(f, :list, JR.call(JR.get(this, :selectedRTSLayersPlayerGameInput), :jm_getSelectedBasicArrayList, []))
+            JR.lset(f, :currentRTSLayer, nil)
+            JR.lset(f, :unitLayer, nil)
+            JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+                JR.lset(f, :currentRTSLayer, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+                if (JR.call(JR.lget(f, :currentRTSLayer), :jm_getType, []) == UnitLayer.jm_getStaticType()) do
+                    JR.lset(f, :unitLayer, JR.lget(f, :currentRTSLayer))
+                    JR.call(JR.lget(f, :unitLayer), :jm_setParentLayer, [JR.lget(f, :rtsGameLayer)])
+                    JR.call(JR.lget(f, :assignWaypointsUtil), :jm_set, [JR.lget(f, :unitLayer), JR.lget(f, :rtsGameLayer)])
                 end
-            end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1));
-            false -> ok
-        end,
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+            end)
+        end
+        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
+    end)
+  end
+end
+
 

@@ -15,6 +15,7 @@
 
 defmodule NoHardwareComponent do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HardwareComponentInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHardwareComponent.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 

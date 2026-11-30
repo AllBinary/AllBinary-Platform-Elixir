@@ -14,7 +14,13 @@ defmodule ABCustomImageItem do
   end
 
 
-  def jinit(this, p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset) do
+  def jnew(p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) and is_integer(p_yOffset) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset)
+    this
+  end
+
+  def jinit(this, p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) and is_integer(p_yOffset) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -27,12 +33,6 @@ defmodule ABCustomImageItem do
         ABCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :basicColor), JR.lget(f, :basicColor))
         ABCustomImageItem.jinitfields(this)
     end)
-  end
-
-  def jnew(p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset)
-    this
   end
 
 

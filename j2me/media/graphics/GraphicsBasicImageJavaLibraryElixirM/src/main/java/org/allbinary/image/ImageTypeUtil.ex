@@ -34,6 +34,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ImageTy
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,14 +52,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ImageTy
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_isSupported(this, p_mediaFileType) do
+  def jm_isSupported(this, p_mediaFileType) when (is_binary(p_mediaFileType) or is_nil(p_mediaFileType)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

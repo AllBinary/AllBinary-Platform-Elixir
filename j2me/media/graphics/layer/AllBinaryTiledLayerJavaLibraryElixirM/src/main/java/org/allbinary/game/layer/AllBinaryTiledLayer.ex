@@ -1,158 +1,340 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.graphics.paint.PaintableInterface
-% import org.allbinary.layer.Layer
-% import org.allbinary.layer.NamedInterface
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('AllBinaryTiledLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements NamedInterface
-% implements PaintableInterface
+defmodule AllBinaryTiledLayer do
+  def jsuper(), do: Layer
+  def jinterfaces(), do: [NamedInterface, PaintableInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Layer', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :cellWidth, 0)
+    JR.put(this, :cellHeight, 0)
+    JR.put(this, :halfWidth, 0)
+    JR.put(this, :halfHeight, 0)
+    JR.put(this, :halfCellWidth, 0)
+    JR.put(this, :halfCellHeight, 0)
+    JR.put(this, :dataId, nil)
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, cellWidth}, 0),
-    put({This, cellHeight}, 0),
-    put({This, halfWidth}, 0),
-    put({This, halfHeight}, 0),
-    put({This, halfCellWidth}, 0),
-    put({This, halfCellHeight}, 0),
-    put({This, dataId}, undefined),
-    ok.
+
+  def jnew(p_dataId, p_width, p_height, p_cellWidth, p_cellHeight) when is_integer(p_width) and is_integer(p_height) and is_integer(p_cellWidth) and is_integer(p_cellHeight) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_dataId, p_width, p_height, p_cellWidth, p_cellHeight)
+    this
+  end
+
+  def jinit(this, p_dataId, p_width, p_height, p_cellWidth, p_cellHeight) when is_integer(p_width) and is_integer(p_height) and is_integer(p_cellWidth) and is_integer(p_cellHeight) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dataId, p_dataId)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+      JR.lset(f, :cellWidth, p_cellWidth)
+      JR.lset(f, :cellHeight, p_cellHeight)
+        Layer.jinit(this, 0, 0)
+        AllBinaryTiledLayer.jinitfields(this)
+        JR.put(this, :dataId, JR.lget(f, :dataId))
+        JR.call(this, :jm_setLayerWidth, [JR.lget(f, :width)])
+        JR.call(this, :jm_setLayerHeight, [JR.lget(f, :height)])
+        Layer.jm_setPosition(this, 0, 0, 0)
+        JR.put(this, :cellWidth, JR.lget(f, :cellWidth))
+        JR.put(this, :cellHeight, JR.lget(f, :cellHeight))
+        JR.put(this, :halfWidth, (Bitwise.bsr(JR.call(this, :jm_getWidth, []), 1)))
+        JR.put(this, :halfHeight, (Bitwise.bsr(JR.call(this, :jm_getHeight, []), 1)))
+        JR.put(this, :halfCellWidth, (Bitwise.bsr(JR.lget(f, :cellWidth), 1)))
+        JR.put(this, :halfCellHeight, (Bitwise.bsr(JR.lget(f, :cellHeight), 1)))
+    end)
+  end
 
 
-new(DataId, Width, Height, CellWidth, CellHeight) when is_integer(Width), is_integer(Height), is_integer(CellWidth), is_integer(CellHeight) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DataId, Width, Height, CellWidth, CellHeight),
-    This.
+  def jm_setCells(this, p_mapTwoDArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :mapTwoDArray, p_mapTwoDArray)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Start: r: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.lget(f, :mapTwoDArray))])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" c: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.aget(JR.lget(f, :mapTwoDArray), 0))])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" rows: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getRows, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" columns: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getColumns, [])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "setCells"])
+        JR.lset(f, :rows, JR.call(this, :jm_getRows, []))
+        JR.lset(f, :columns, JR.call(this, :jm_getColumns, []))
+        JR.lset(f, :col, 0)
+        JR.jfor(fn -> (JR.lget(f, :col) < JR.lget(f, :columns)) end, fn -> JR.lpostinc(f, :col, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :rows)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.call(this, :jm_setCell, [JR.lget(f, :col), JR.lget(f, :row), JR.aget(JR.aget(JR.lget(f, :mapTwoDArray), JR.lget(f, :row)), JR.lget(f, :col))])
+            end)
+        end)
+    end)
+  end
 
-'$init'(This, DataId, Width, Height, CellWidth, CellHeight) when is_integer(Width), is_integer(Height), is_integer(CellWidth), is_integer(CellHeight) ->
-        'Layer':'$init'(This, 0, 0),
-        init_fields(This),
-        put({This, dataId}, DataId),
-        (get({This, '$class'})):setLayerWidth(This, Width),
-        (get({This, '$class'})):setLayerHeight(This, Height),
-        'Layer':setPosition(This, 0, 0, 0),
-        put({This, cellWidth}, CellWidth),
-        put({This, cellHeight}, CellHeight),
-        put({This, halfWidth}, (((get({This, '$class'})):getWidth(This) bsr 1))),
-        put({This, halfHeight}, (((get({This, '$class'})):getHeight(This) bsr 1))),
-        put({This, halfCellWidth}, ((CellWidth bsr 1))),
-        put({This, halfCellHeight}, ((CellHeight bsr 1))).
 
-setCells(This, MapTwoDArray) when (is_tuple(MapTwoDArray) orelse MapTwoDArray =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Start: r: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(MapTwoDArray)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " c: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, array:size(array:get(0, MapTwoDArray))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " rows: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getRows(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " columns: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getColumns(This)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "setCells"),
-        Rows = (get({This, '$class'})):getRows(This),
-        Columns = (get({This, '$class'})):getColumns(This),
-        lists:foreach(fun(Col) ->
-            lists:foreach(fun(Row) ->
-                (get({This, '$class'})):setCell(This, Col, Row, array:get(Col, array:get(Row, MapTwoDArray)))
-            end, lists:seq(0, Rows - 1))
-        end, lists:seq(0, Columns - 1)).
-
-updateCells(This, MapTwoDArray, FromTileId, ToTileId) when (is_tuple(MapTwoDArray) orelse MapTwoDArray =:= undefined), is_integer(FromTileId), is_integer(ToTileId) ->
-        Rows = (get({This, '$class'})):getRows(This),
-        Columns = (get({This, '$class'})):getColumns(This),
-        lists:foreach(fun(Col) ->
-            lists:foreach(fun(Row) ->
-                case (FromTileId =:= array:get(Col, array:get(Row, MapTwoDArray))) of
-                    true ->
-                    array:set(Row, array:set(Col, ToTileId, array:get(Row, MapTwoDArray)), MapTwoDArray),
-                    (get({This, '$class'})):setCell(This, Col, Row, array:get(Col, array:get(Row, MapTwoDArray)));
-                    false -> ok
+  def jm_updateCells(this, p_mapTwoDArray, p_fromTileId, p_toTileId) when is_integer(p_fromTileId) and is_integer(p_toTileId) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :mapTwoDArray, p_mapTwoDArray)
+      JR.lset(f, :fromTileId, p_fromTileId)
+      JR.lset(f, :toTileId, p_toTileId)
+        JR.lset(f, :rows, JR.call(this, :jm_getRows, []))
+        JR.lset(f, :columns, JR.call(this, :jm_getColumns, []))
+        JR.lset(f, :col, 0)
+        JR.jfor(fn -> (JR.lget(f, :col) < JR.lget(f, :columns)) end, fn -> JR.lpostinc(f, :col, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :rows)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                if (JR.lget(f, :fromTileId) == JR.aget(JR.aget(JR.lget(f, :mapTwoDArray), JR.lget(f, :row)), JR.lget(f, :col))) do
+                    JR.aset(JR.aget(JR.lget(f, :mapTwoDArray), JR.lget(f, :row)), JR.lget(f, :col), JR.lget(f, :toTileId))
+                    JR.call(this, :jm_setCell, [JR.lget(f, :col), JR.lget(f, :row), JR.aget(JR.aget(JR.lget(f, :mapTwoDArray), JR.lget(f, :row)), JR.lget(f, :col))])
                 end
-            end, lists:seq(0, Rows - 1))
-        end, lists:seq(0, Columns - 1)).
+            end)
+        end)
+    end)
+  end
 
-getName(This) ->
-        atom_to_list(get({This, '$class'})).
+  def jm_updateCells(this, a1, a2, a3), do: JR.scall(Layer, :jm_updateCells, [this, a1, a2, a3])
 
-paint(This, Graphics) ->
-        ok.
 
-paintThreed(This, Graphics) ->
-        ok.
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.class_name(this)})
+    end)
+  end
 
-getX2(This) ->
-        (get({This, x}) + (get({This, '$class'})):getWidth(This)).
 
-getY2(This) ->
-        (get({This, y}) + (get({This, '$class'})):getHeight(This)).
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        nil
+    end)
+  end
 
-getZ2(This) ->
-        trunc(((get({This, z}) + (get({This, '$class'})):getDepth(This)))).
 
-getCellWidth(This) ->
-        get({This, cellWidth}).
+  def jm_paintThreed(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        nil
+    end)
+  end
 
-getCellHeight(This) ->
-        get({This, cellHeight}).
 
-getCell(This, Col, Row) when is_integer(Col), is_integer(Row) ->
-        (-1).
+  def jm_getX2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, (JR.get(this, :x) + JR.call(this, :jm_getWidth, []))})
+    end)
+  end
 
-getColumns(This) ->
-        (-1).
 
-getRows(This) ->
-        (-1).
+  def jm_getY2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, (JR.get(this, :y) + JR.call(this, :jm_getHeight, []))})
+    end)
+  end
 
-setCell(This, Col, Row, TileIndex) when is_integer(Col), is_integer(Row), is_integer(TileIndex) ->
-        ok.
 
-getHalfWidth(This) ->
-        get({This, halfWidth}).
+  def jm_getZ2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(((JR.get(this, :z) + JR.call(this, :jm_getDepth, []))))})
+    end)
+  end
 
-getHalfHeight(This) ->
-        get({This, halfHeight}).
 
-getDataId(This) ->
-        get({This, dataId}).
+  def jm_getCellWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :cellWidth)})
+    end)
+  end
 
-getHalfCellWidth(This) ->
-        get({This, halfCellWidth}).
 
-getHalfCellHeight(This) ->
-        get({This, halfCellHeight}).
+  def jm_getCellHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :cellHeight)})
+    end)
+  end
 
-isOnTileLayer(This, Column, Row) when is_integer(Column), is_integer(Row) ->
-        try
-        case (((((get({This, '$class'})):getColumns(This) > Column) andalso ((get({This, '$class'})):getRows(This) > Row)) andalso (Row >= 0)) andalso (Column >= 0)) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+
+  def jm_getCell(this, p_col, p_row) when is_integer(p_col) and is_integer(p_row) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :col, p_col)
+      JR.lset(f, :row, p_row)
+        throw({:jreturn, -1})
+    end)
+  end
+
+  def jm_getCell(this, a1, a2), do: JR.scall(Layer, :jm_getCell, [this, a1, a2])
+
+
+  def jm_getColumns(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, -1})
+    end)
+  end
+
+
+  def jm_getRows(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, -1})
+    end)
+  end
+
+
+  def jm_setCell(this, p_col, p_row, p_tileIndex) when is_integer(p_col) and is_integer(p_row) and is_integer(p_tileIndex) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :col, p_col)
+      JR.lset(f, :row, p_row)
+      JR.lset(f, :tileIndex, p_tileIndex)
+        nil
+    end)
+  end
+
+  def jm_setCell(this, a1, a2, a3), do: JR.scall(Layer, :jm_setCell, [this, a1, a2, a3])
+
+
+  def jm_getHalfWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :halfWidth)})
+    end)
+  end
+
+
+  def jm_getHalfHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :halfHeight)})
+    end)
+  end
+
+
+  def jm_getDataId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :dataId)})
+    end)
+  end
+
+
+  def jm_getHalfCellWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :halfCellWidth)})
+    end)
+  end
+
+
+  def jm_getHalfCellHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :halfCellHeight)})
+    end)
+  end
+
+
+  def jm_isOnTileLayer(this, p_column, p_row) when is_integer(p_column) and is_integer(p_row) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :column, p_column)
+      JR.lset(f, :row, p_row)
+        if ((((JR.call(this, :jm_getColumns, []) > JR.lget(f, :column)) && (JR.call(this, :jm_getRows, []) > JR.lget(f, :row))) && (JR.lget(f, :row) >= 0)) && (JR.lget(f, :column) >= 0)) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getAnimatedTile(This, AnimationTileIndex) when is_integer(AnimationTileIndex) ->
-        AnimationTileIndex.
+  def jm_isOnTileLayer(this, a1, a2), do: JR.scall(Layer, :jm_isOnTileLayer, [this, a1, a2])
+
+
+  def jm_getAnimatedTile(this, p_animationTileIndex) when is_integer(p_animationTileIndex) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :animationTileIndex, p_animationTileIndex)
+        throw({:jreturn, JR.lget(f, :animationTileIndex)})
+    end)
+  end
+
+  def jm_getAnimatedTile(this, a1), do: JR.scall(Layer, :jm_getAnimatedTile, [this, a1])
+end
+
 

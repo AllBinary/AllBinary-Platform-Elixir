@@ -32,7 +32,7 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
   end
 
 
-  def jm_getInstance(p_angleIncrement) do
+  def jm_getInstance(p_angleIncrement) when is_integer(p_angleIncrement) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,6 +41,12 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
     end)
   end
 
+
+  def jnew(p_angleIncrementInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_angleIncrementInfo)
+    this
+  end
 
   def jinit(this, p_angleIncrementInfo) do
     JR.method(fn ->
@@ -53,14 +59,8 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
     end)
   end
 
-  def jnew(p_angleIncrementInfo) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_angleIncrementInfo)
-    this
-  end
 
-
-  def jm_adjustAngle(this, p_frame) do
+  def jm_adjustAngle(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -82,7 +82,7 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
   end
 
 
-  def jm_setAngle(this, p_angle) do
+  def jm_setAngle(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

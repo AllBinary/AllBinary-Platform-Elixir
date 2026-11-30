@@ -32,7 +32,13 @@ defmodule VectorInfo do
   end
 
 
-  def jinit(this, p_width, p_height, p_points, p_totalFrames) do
+  def jnew(p_width, p_height, p_points, p_totalFrames) when is_integer(p_width) and is_integer(p_height) and is_integer(p_totalFrames) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height, p_points, p_totalFrames)
+    this
+  end
+
+  def jinit(this, p_width, p_height, p_points, p_totalFrames) when is_integer(p_width) and is_integer(p_height) and is_integer(p_totalFrames) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,12 +55,6 @@ defmodule VectorInfo do
     end)
   end
 
-  def jnew(p_width, p_height, p_points, p_totalFrames) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_width, p_height, p_points, p_totalFrames)
-    this
-  end
-
 
   def jm_getWidth(this) do
     JR.method(fn ->
@@ -66,7 +66,7 @@ defmodule VectorInfo do
   end
 
 
-  def jm_setWidth(this, p_width) do
+  def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,7 +87,7 @@ defmodule VectorInfo do
   end
 
 
-  def jm_setHeight(this, p_height) do
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -129,7 +129,7 @@ defmodule VectorInfo do
   end
 
 
-  def jm_setTotalFrames(this, p_totalFrames) do
+  def jm_setTotalFrames(this, p_totalFrames) when is_integer(p_totalFrames) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

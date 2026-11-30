@@ -15,6 +15,7 @@
 
 defmodule RotationAnimation do
   def jsuper(), do: IndexedAnimation
+  def jinterfaces(), do: [RotationAnimationInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,6 +33,12 @@ defmodule RotationAnimation do
   end
 
 
+  def jnew(p_angleInfo, p_circularIndexUtil, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,12 +51,6 @@ defmodule RotationAnimation do
         JR.put(this, :angleInfo, JR.lget(f, :angleInfo))
         JR.put(this, :circularIndexUtil, JR.lget(f, :circularIndexUtil))
     end)
-  end
-
-  def jnew(p_angleInfo, p_circularIndexUtil, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
-    this
   end
 
 
@@ -113,7 +114,7 @@ defmodule RotationAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,6 +125,8 @@ defmodule RotationAnimation do
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.lget(f, :newFrame)])
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_setFrameByDirection(this, p_direction) do
@@ -160,7 +163,7 @@ defmodule RotationAnimation do
   end
 
 
-  def jm_adjustFrame(this, p_angle) do
+  def jm_adjustFrame(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -169,6 +172,8 @@ defmodule RotationAnimation do
         JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [JR.lget(f, :angle), JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
     end)
   end
+
+  def jm_adjustFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_adjustFrame, [this, a1])
 
 
   def jm_getFrame(this) do

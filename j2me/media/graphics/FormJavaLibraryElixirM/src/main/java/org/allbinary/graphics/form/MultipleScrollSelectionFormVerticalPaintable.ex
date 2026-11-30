@@ -26,6 +26,12 @@ defmodule MultipleScrollSelectionFormVerticalPaintable do
   end
 
 
+  def jnew(p_multipleScrollSelectionForm) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_multipleScrollSelectionForm)
+    this
+  end
+
   def jinit(this, p_multipleScrollSelectionForm) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,14 +43,8 @@ defmodule MultipleScrollSelectionFormVerticalPaintable do
     end)
   end
 
-  def jnew(p_multipleScrollSelectionForm) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_multipleScrollSelectionForm)
-    this
-  end
 
-
-  def jm_paint(this, p_graphics, p_index, p_item, p_dx, p_dy) do
+  def jm_paint(this, p_graphics, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,6 +57,8 @@ defmodule MultipleScrollSelectionFormVerticalPaintable do
         throw({:jreturn, JR.call(JR.get(this, :multipleScrollSelectionForm), :jm_paintVertical, [JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :dx), JR.lget(f, :dy)])})
     end)
   end
+
+  def jm_paint(this, a1, a2, a3, a4, a5), do: JR.scall(ItemIndexPaintable, :jm_paint, [this, a1, a2, a3, a4, a5])
 end
 
 

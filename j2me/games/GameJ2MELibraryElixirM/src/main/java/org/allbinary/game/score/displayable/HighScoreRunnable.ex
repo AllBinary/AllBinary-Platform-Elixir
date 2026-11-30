@@ -26,6 +26,12 @@ defmodule HighScoreRunnable do
   end
 
 
+  def jnew(p_highScoresCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_highScoresCanvas)
+    this
+  end
+
   def jinit(this, p_highScoresCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule HighScoreRunnable do
       jinitfields(this)
         JR.put(this, :highScoresCanvas, JR.lget(f, :highScoresCanvas))
     end)
-  end
-
-  def jnew(p_highScoresCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_highScoresCanvas)
-    this
   end
 
 

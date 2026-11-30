@@ -68,7 +68,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyEv
   end
 
 
-  def jm_addListenerForPlayer(this, p_eventListenerInterface, p_playerInputId) do
+  def jm_addListenerForPlayer(this, p_eventListenerInterface, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

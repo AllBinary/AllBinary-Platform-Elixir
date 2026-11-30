@@ -15,6 +15,7 @@
 
 defmodule IndexedAnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [SequentialAnimationInterface]
 
 
   def jm_reset(this) do
@@ -27,7 +28,7 @@ defmodule IndexedAnimationInterface do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

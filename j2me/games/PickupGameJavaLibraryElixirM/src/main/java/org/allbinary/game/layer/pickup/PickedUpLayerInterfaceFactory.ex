@@ -30,6 +30,12 @@ defmodule PickedUpLayerInterfaceFactory do
   end
 
 
+  def jnew(p_pickeUpLayerType, p_iconLayer, p_animationInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
+    this
+  end
+
   def jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +49,6 @@ defmodule PickedUpLayerInterfaceFactory do
         JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
         JR.put(this, :iconLayer, JR.lget(f, :iconLayer))
     end)
-  end
-
-  def jnew(p_pickeUpLayerType, p_iconLayer, p_animationInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
-    this
   end
 
 

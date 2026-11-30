@@ -1,83 +1,114 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2006 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.string.CommonLabels
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2006 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathFindingNodeCost').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements Comparable
+defmodule PathFindingNodeCost do
+  def jsuper(), do: PathFindingNode
+  def jinterfaces(), do: [Comparable]
+def jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY, fn -> JR.anew_of(0, fn -> JR.anew(0, nil) end) end)
+  def jstatic_set_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PathFindingNode', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'}, array:new(0, {default, array:new(0, {default, undefined})})),
-    ok.
-
-init_fields(This) ->
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, pathFindingNodeCostInfoP}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :pathFindingNodeCostInfoP, nil)
+        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
+        
+    nil
+  end
 
 
-new(Parent, GeographicMapCellPosition, PathFindingNodeCostInfo) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Parent, GeographicMapCellPosition, PathFindingNodeCostInfo),
-    This.
+  def jnew(p_parent, p_geographicMapCellPosition, p_pathFindingNodeCostInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parent, p_geographicMapCellPosition, p_pathFindingNodeCostInfo)
+    this
+  end
 
-'$init'(This, Parent, GeographicMapCellPosition, PathFindingNodeCostInfo) ->
-        'PathFindingNode':'$init'(This, Parent, GeographicMapCellPosition),
-        init_fields(This),
-        put({This, pathFindingNodeCostInfoP}, PathFindingNodeCostInfo),
-        case (get({This, geographicMapCellPosition}) =:= undefined) of
-            true ->
-            erlang:error({'Exception', "No GeographicMapCellPosition"});
-            false -> ok
-        end,
-        case ((get({This, '$class'})):getPathFindingNodeCostInfo(This) =:= undefined) of
-            true ->
-            erlang:error({'Exception', "No PathFindingNodeCostInfo"});
-            false -> ok
-        end.
+  def jinit(this, p_parent, p_geographicMapCellPosition, p_pathFindingNodeCostInfo) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :parent, p_parent)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :pathFindingNodeCostInfo, p_pathFindingNodeCostInfo)
+        PathFindingNode.jinit(this, JR.lget(f, :parent), JR.lget(f, :geographicMapCellPosition))
+        PathFindingNodeCost.jinitfields(this)
+        JR.put(this, :pathFindingNodeCostInfoP, JR.lget(f, :pathFindingNodeCostInfo))
+        if (JR.get(this, :geographicMapCellPosition) == nil) do
+            throw({:jexception, JR.exception("Exception", "No GeographicMapCellPosition")})
+        end
+        if (JR.call(this, :jm_getPathFindingNodeCostInfo, []) == nil) do
+            throw({:jexception, JR.exception("Exception", "No PathFindingNodeCostInfo")})
+        end
+    end)
+  end
 
-getPathFindingNodeCostInfo(This) ->
-        get({This, pathFindingNodeCostInfoP}).
 
-setPathFindingNodeCostInfo(This, PathFindingNodeCostInfo) ->
-        put({This, pathFindingNodeCostInfoP}, PathFindingNodeCostInfo).
+  def jm_getPathFindingNodeCostInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :pathFindingNodeCostInfoP)})
+    end)
+  end
 
-compareTo(This, PathFindingNodeCost) ->
-        (get({get({This, pathFindingNodeCostInfoP}), '$class'})):compareTo(get({This, pathFindingNodeCostInfoP}), get({PathFindingNodeCost, pathFindingNodeCostInfoP})).
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66559) -> (get({Target_N66559, '$class'})):toString(Target_N66559) end)((get({This, '$class'})):getPathFindingNodeCostInfo(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Path: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, geographicMapCellPosition}), '$class'})):toString(get({This, geographicMapCellPosition}))),
-        put({local, pathFindingNode}, get({This, parent})),
-        (fun Loop() -> case (get({local, pathFindingNode}) =/= undefined) of true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({get({local, pathFindingNode}), geographicMapCellPosition}), '$class'})):toString(get({get({local, pathFindingNode}), geographicMapCellPosition}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-            put({local, pathFindingNode}, get({get({local, pathFindingNode}), parent})),
-            Loop();
-        false -> ok end end)(),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setPathFindingNodeCostInfo(this, p_pathFindingNodeCostInfo) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingNodeCostInfo, p_pathFindingNodeCostInfo)
+        JR.put(this, :pathFindingNodeCostInfoP, JR.lget(f, :pathFindingNodeCostInfo))
+    end)
+  end
+
+
+  def jm_compareTo(this, p_pathFindingNodeCost) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingNodeCost, p_pathFindingNodeCost)
+        throw({:jreturn, JR.call(JR.get(this, :pathFindingNodeCostInfoP), :jm_compareTo, [JR.get(JR.lget(f, :pathFindingNodeCost), :pathFindingNodeCostInfoP)])})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.class_name(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(this, :jm_getPathFindingNodeCostInfo, []), :jm_toString, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Path: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :geographicMapCellPosition), :jm_toString, [])])
+        JR.lset(f, :pathFindingNode, JR.get(this, :parent))
+        JR.jwhile(fn -> (JR.lget(f, :pathFindingNode) != nil) end, fn ->
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(JR.lget(f, :pathFindingNode), :geographicMapCellPosition), :jm_toString, [])])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+            JR.lset(f, :pathFindingNode, JR.get(JR.lget(f, :pathFindingNode), :parent))
+        end)
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+end
+
 

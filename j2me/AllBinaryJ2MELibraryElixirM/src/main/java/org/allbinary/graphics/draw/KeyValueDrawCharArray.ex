@@ -15,6 +15,7 @@
 
 defmodule KeyValueDrawCharArray do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,7 +37,13 @@ defmodule KeyValueDrawCharArray do
   end
 
 
-  def jinit(this, p_label, p_x) do
+  def jnew(p_label, p_x) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_x) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_x)
+    this
+  end
+
+  def jinit(this, p_label, p_x) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_x) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +54,6 @@ defmodule KeyValueDrawCharArray do
         JR.put(this, :LABEL, JR.lget(f, :label))
         JR.put(this, :labelX, JR.lget(f, :x))
     end)
-  end
-
-  def jnew(p_label, p_x) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_x)
-    this
   end
 
 
@@ -69,7 +70,7 @@ defmodule KeyValueDrawCharArray do
   end
 
 
-  def jm_paint(this, p_graphics, p_y) do
+  def jm_paint(this, p_graphics, p_y) when is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,7 +84,7 @@ defmodule KeyValueDrawCharArray do
   end
 
 
-  def jm_update(this, p_value, p_len) do
+  def jm_update(this, p_value, p_len) when is_integer(p_len) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -24,6 +24,12 @@ defmodule DatabaseEncoder do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule DatabaseEncoder do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -68,7 +68,7 @@ defmodule DatabaseEncoder do
   end
 
 
-  def jm_decode(p_value) do
+  def jm_decode(p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -77,7 +77,7 @@ defmodule DatabaseEncoder do
             JR.lset(f, :tokenizer, Tokenizer.jnew(JR.get(CommonSeps.jm_getInstance(), :SPACE)))
             JR.lset(f, :vector, JR.call(JR.lget(f, :tokenizer), :jm_getTokensFromString, [JR.lget(f, :value), BasicArrayListD.jnew()]))
             JR.lset(f, :size, JR.call(JR.lget(f, :vector), :jm_size, []))
-            JR.lset(f, :decode, JR.anew(JR.lget(f, :size), 0))
+            JR.lset(f, :decode, JR.anew(JR.lget(f, :size), 0, "B"))
             JR.lset(f, :byteOfData, nil)
             JR.lset(f, :index, 0)
             JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->

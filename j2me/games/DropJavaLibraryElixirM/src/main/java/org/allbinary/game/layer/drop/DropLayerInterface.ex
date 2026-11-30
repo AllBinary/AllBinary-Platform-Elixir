@@ -15,6 +15,7 @@
 
 defmodule DropLayerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerInterface]
 
 
   def jm_getDroppedLayer(this) do

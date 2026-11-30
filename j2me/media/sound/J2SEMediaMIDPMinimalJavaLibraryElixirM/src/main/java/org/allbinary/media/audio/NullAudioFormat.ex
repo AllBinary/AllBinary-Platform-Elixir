@@ -1,37 +1,40 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio
-% import javax.sound.sampled.AudioFormat
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--module('NullAudioFormat').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule NullAudioFormat do
+  def jsuper(), do: JObject
+def jstatic_NULL_AUDIO_FORMAT(), do: JR.static_get(__MODULE__, :NULL_AUDIO_FORMAT, fn -> AudioFormat.jnew(JR.get(AudioFormat.jstatic_Encoding(), :PCM_UNSIGNED), 0.0, 0, 0, 0, 0.0, false) end)
+  def jstatic_set_NULL_AUDIO_FORMAT(value), do: JR.static_put(__MODULE__, :NULL_AUDIO_FORMAT, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_AUDIO_FORMAT'}, 'AudioFormat':new(get({get({'AudioFormat', 'Encoding'}), 'PCM_UNSIGNED'}), 0.0, 0, 0, 0, 0.0, false)),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+end
 
 

@@ -1,61 +1,72 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.media.graphics.geography.map.racetrack
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase
-% import org.allbinary.util.BasicArrayListS
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
--module('PathFindingInfoFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PathFindingInfoFactory do
+  def jsuper(), do: BasePathFindingInfoFactory
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindingInfoFactory.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasePathFindingInfoFactory', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'PathFindingInfoFactory':new()),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'PathFindingInfoFactory', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, PathFindingInfoFactory.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'BasePathFindingInfoFactory':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getInstancePathFindingInfo(This, GeographicMapInterface, GraphArray) when (is_tuple(GraphArray) orelse GraphArray =:= undefined) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        'PreLogUtil':put(get({CommonStrings, 'START'}), This, get({CommonStrings, 'GET_INSTANCE'})),
-        PathFindingInfo = 'PathFindingInfo':new('PathFindingNodeCostInfoFactoryBase':new(), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
-        (fun(Target_N66261) -> (get({Target_N66261, '$class'})):init(Target_N66261) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
-        (get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, GraphArray),
-        PathFindingInfo.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasePathFindingInfoFactory.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstancePathFindingInfo(this, p_geographicMapInterface, p_graphArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :graphArray, p_graphArray)
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        PreLogUtil.jm_put(JR.get(JR.lget(f, :commonStrings), :START), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE))
+        JR.lset(f, :pathFindingInfo, PathFindingInfo.jnew(PathFindingNodeCostInfoFactoryBase.jnew(), BasicArrayListS.jnew(1), BasicArrayListS.jnew(1)))
+        JR.call(RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance(), :jm_init, [])
+        JR.call(this, :jm_init, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :graphArray)])
+        throw({:jreturn, JR.lget(f, :pathFindingInfo)})
+    end)
+  end
+end
+
 

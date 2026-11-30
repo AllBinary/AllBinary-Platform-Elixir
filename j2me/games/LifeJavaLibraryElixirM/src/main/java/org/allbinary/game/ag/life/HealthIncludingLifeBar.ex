@@ -15,6 +15,7 @@
 
 defmodule HealthIncludingLifeBar do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [HealthListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,7 +33,7 @@ defmodule HealthIncludingLifeBar do
   end
 
 
-  def jm_createHealthIncludingLifeBar(p_layerInterface, p_life, p_healthInterface, p_location, p_direction) do
+  def jm_createHealthIncludingLifeBar(p_layerInterface, p_life, p_healthInterface, p_location, p_direction) when is_integer(p_location) and is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,8 +46,16 @@ defmodule HealthIncludingLifeBar do
     end)
   end
 
+  def jm_createHealthIncludingLifeBar(a1, a2, a3, a4, a5), do: JR.scall(Paintable, :jm_createHealthIncludingLifeBar, [a1, a2, a3, a4, a5])
 
-  def jinit(this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction) do
+
+  def jnew(p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction) when is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction)
+    this
+  end
+
+  def jinit(this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction) when is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -64,12 +73,6 @@ defmodule HealthIncludingLifeBar do
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
         JR.call(this, :jm_onHealthChange, [])
     end)
-  end
-
-  def jnew(p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction)
-    this
   end
 
 

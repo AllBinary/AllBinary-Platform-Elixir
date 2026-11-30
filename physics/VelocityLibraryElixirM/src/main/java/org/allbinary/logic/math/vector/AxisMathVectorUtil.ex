@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathV
   end
 
 
-  def jm_calculateX(this, p_magnitude, p_angle) do
+  def jm_calculateX(this, p_magnitude, p_angle) when is_integer(p_magnitude) and is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,7 +60,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathV
   end
 
 
-  def jm_calculateY(this, p_magnitude, p_angle) do
+  def jm_calculateY(this, p_magnitude, p_angle) when is_integer(p_magnitude) and is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -72,7 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathV
   end
 
 
-  def jm_calculateZ(this, p_magnitude, p_otherAngle) do
+  def jm_calculateZ(this, p_magnitude, p_otherAngle) when is_integer(p_magnitude) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

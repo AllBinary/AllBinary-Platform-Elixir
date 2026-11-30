@@ -15,6 +15,7 @@
 
 defmodule GameMidlet do
   def jsuper(), do: ProgressMidlet
+  def jinterfaces(), do: [CommandListener]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -80,6 +81,12 @@ defmodule GameMidlet do
   end
 
 
+  def jnew(p_clientInformationFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInformationFactory)
+    this
+  end
+
   def jinit(this, p_clientInformationFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -96,12 +103,6 @@ defmodule GameMidlet do
         JR.put(this, :debugInterface, DebugFactory.jm_getInstance())
         JR.call(this, :jm_init, [])
     end)
-  end
-
-  def jnew(p_clientInformationFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_clientInformationFactory)
-    this
   end
 
 
@@ -167,7 +168,7 @@ defmodule GameMidlet do
   end
 
 
-  def jm_pauseAppBackground(this, p_background) do
+  def jm_pauseAppBackground(this, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,6 +184,8 @@ defmodule GameMidlet do
     end)
   end
 
+  def jm_pauseAppBackground(this, a1), do: JR.scall(ProgressMidlet, :jm_pauseAppBackground, [this, a1])
+
 
   def jm_unPauseApp(this) do
     JR.method(fn ->
@@ -196,7 +199,7 @@ defmodule GameMidlet do
   end
 
 
-  def jm_unPauseAppBackground(this, p_background) do
+  def jm_unPauseAppBackground(this, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -213,8 +216,10 @@ defmodule GameMidlet do
     end)
   end
 
+  def jm_unPauseAppBackground(this, a1), do: JR.scall(ProgressMidlet, :jm_unPauseAppBackground, [this, a1])
 
-  def jm_destroyAppInRunnable(this, p_unconditional, p_isProgress) do
+
+  def jm_destroyAppInRunnable(this, p_unconditional, p_isProgress) when is_boolean(p_unconditional) and is_boolean(p_isProgress) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -233,8 +238,10 @@ defmodule GameMidlet do
     end)
   end
 
+  def jm_destroyAppInRunnable(this, a1, a2), do: JR.scall(ProgressMidlet, :jm_destroyAppInRunnable, [this, a1, a2])
 
-  def jm_destroyApp(this, p_unconditional) do
+
+  def jm_destroyApp(this, p_unconditional) when is_boolean(p_unconditional) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -262,6 +269,8 @@ defmodule GameMidlet do
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.lget(f, :METHOD_NAME)])
     end)
   end
+
+  def jm_destroyApp(this, a1), do: JR.scall(ProgressMidlet, :jm_destroyApp, [this, a1])
 
 
   def jm_startApp(this) do
@@ -819,7 +828,7 @@ defmodule GameMidlet do
   end
 
 
-  def jm_setResized(this, p_resized) do
+  def jm_setResized(this, p_resized) when is_boolean(p_resized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -828,6 +837,8 @@ defmodule GameMidlet do
         JR.put(this, :resized, JR.lget(f, :resized))
     end)
   end
+
+  def jm_setResized(this, a1), do: JR.scall(ProgressMidlet, :jm_setResized, [this, a1])
 
 
   def jm_isResized(this) do

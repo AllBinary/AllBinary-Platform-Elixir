@@ -17,7 +17,7 @@ defmodule IntermissionEnableListenerInterface do
   def jsuper(), do: JObject
 
 
-  def jm_notifyIntermission(this, p_enable) do
+  def jm_notifyIntermission(this, p_enable) when is_boolean(p_enable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

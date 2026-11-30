@@ -53,7 +53,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jinit(this, p_name) do
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -62,12 +68,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       jinitfields(this)
         JR.put(this, :inputPersistance, InputPersistance.jnew(JR.lget(f, :name)))
     end)
-  end
-
-  def jnew(p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name)
-    this
   end
 
 

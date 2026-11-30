@@ -15,6 +15,7 @@
 
 defmodule HighScoresHelperBaseInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HighScoresResultsListener]
 
 
   def jm_setSelectedHighScores(this, p_selectedHighScores) do

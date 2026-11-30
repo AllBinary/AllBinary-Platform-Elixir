@@ -1,153 +1,250 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio
-% import org.allbinary.thread.ARunnable
-% import java.io.ByteArrayInputStream
-% import java.io.InputStream
-% import javax.microedition.media.Control
-% import javax.microedition.media.MediaException
-% import javax.microedition.media.PlayerListener
-% import javax.sound.sampled.AudioInputStream
-% import javax.sound.sampled.AudioSystem
-% import javax.sound.sampled.Clip
-% import javax.sound.sampled.FloatControl
-% import javax.sound.sampled.LineEvent
-% import javax.sound.sampled.LineListener
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.thread.MusicThreadPool
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--module('PCClipWavPlayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements LineListener
+defmodule PCClipWavPlayer do
+  def jsuper(), do: BasicPlayer
+  def jinterfaces(), do: [LineListener]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicPlayer', Function, Arguments).
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, audioInputStream}, undefined),
-    put({This, clip}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :audioInputStream, nil)
+    JR.put(this, :clip, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new(InputStream) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputStream),
-    This.
+  def jnew(p_inputStream) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputStream)
+    this
+  end
 
-'$init'(This, InputStream) ->
-    'BasicPlayer':'$init'(This),
-    init_fields(This),
-        put({local, audioInputStream}, 'AudioInputStream':new('ByteArrayInputStream':new(get({'NullUtil':getInstance(), 'NULL_BYTE_ARRAY'})), get({'NullAudioFormat', 'NULL_AUDIO_FORMAT'}), 0)),
-        put({local, clip}, 'NullClip':new()),
-        try
-            put({local, audioInputStream}, 'AudioSystem':getAudioInputStream(InputStream)),
-            put({local, clip}, (get({This, '$class'})):create(This, get({local, audioInputStream}))),
-            case (get({local, clip}) =:= undefined) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Clip was null", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), {'Exception'}),
-                erlang:error({'RuntimeException'});
-                false -> ok
+  def jinit(this, p_inputStream) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :inputStream, p_inputStream)
+      BasicPlayer.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :audioInputStream, AudioInputStream.jnew(ByteArrayInputStream.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)), NullAudioFormat.jstatic_NULL_AUDIO_FORMAT(), 0))
+        JR.lset(f, :clip, NullClip.jnew())
+        try do
+            JR.lset(f, :audioInputStream, AudioSystem.jm_getAudioInputStream(JR.lget(f, :inputStream)))
+            JR.lset(f, :clip, JR.call(this, :jm_create, [JR.lget(f, :audioInputStream)]))
+            if (JR.lget(f, :clip) == nil) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Clip was null", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.exception("Exception", "")])
+                throw({:jexception, JR.exception("RuntimeException", "")})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
-        end,
-        put({This, audioInputStream}, get({local, audioInputStream})),
-        put({This, clip}, get({local, clip})).
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+        end
+        JR.put(this, :audioInputStream, JR.lget(f, :audioInputStream))
+        JR.put(this, :clip, JR.lget(f, :clip))
+    end)
+  end
 
-close(This) ->
-        (fun(Target_N66719) -> (get({Target_N66719, '$class'})):runTask(Target_N66719, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('MusicThreadPool':getInstance()).
 
-% throws Exception
-close2(This) ->
-        (get({get({This, clip}), '$class'})):drain(get({This, clip})),
-        (get({get({This, clip}), '$class'})):flush(get({This, clip})),
-        (get({get({This, clip}), '$class'})):close(get({This, clip})).
+  def jm_close(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [ARunnable.jnew()])
+    end)
+  end
 
-getContentType(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
 
-% throws MediaException
-start(This) ->
-        (fun(Target_N67131) -> (get({Target_N67131, '$class'})):runTask(Target_N67131, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('MusicThreadPool':getInstance()).
+  def jm_close2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :clip), :jm_drain, [])
+        JR.call(JR.get(this, :clip), :jm_flush, [])
+        JR.call(JR.get(this, :clip), :jm_close, [])
+    end)
+  end
 
-% throws Exception
-start2(This) ->
-        (get({get({This, clip}), '$class'})):setFramePosition(get({This, clip}), 0),
-        (get({get({This, clip}), '$class'})):loop(get({This, clip}), (get({This, '$class'})):getLoopCount(This)),
-        (get({get({This, clip}), '$class'})):start(get({This, clip})),
-        'BasicPlayer':start(This).
 
-% throws Exception
-create(This, AudioInputStream) ->
-        Clip = 'AudioSystem':getClip(),
-        (get({Clip, '$class'})):addLineListener(Clip, This),
-        (get({Clip, '$class'})):open(Clip, AudioInputStream),
-        Clip.
+  def jm_getContentType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
+    end)
+  end
 
-% throws MediaException
-stop(This) ->
-        (fun(Target_N67713) -> (get({Target_N67713, '$class'})):runTask(Target_N67713, 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-) end)('MusicThreadPool':getInstance()).
 
-% throws Exception
-stop2(This) ->
-        (get({get({This, clip}), '$class'})):stop(get({This, clip})),
-        'BasicPlayer':stop(This).
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [ARunnable.jnew()])
+    end)
+  end
 
-getControl(This, ControlType) when (is_list(ControlType) orelse ControlType =:= undefined) ->
-        'NullControl':new().
 
-getControls(This) ->
-        array:new(0, {default, undefined}).
+  def jm_start2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :clip), :jm_setFramePosition, [0])
+        JR.call(JR.get(this, :clip), :jm_loop, [JR.call(this, :jm_getLoopCount, [])])
+        JR.call(JR.get(this, :clip), :jm_start, [])
+        BasicPlayer.jm_start(this)
+    end)
+  end
 
-setVolume(This, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
-        (get({This, '$class'})):setVolumeF(This, ((float(LeftVolume)) / 100.0)).
 
-getVolume(This) ->
-        MasterGainFloatControl = (get({get({This, clip}), '$class'})):getControl(get({This, clip}), get({get({'FloatControl', 'Type'}), 'MASTER_GAIN'})),
-        float(math:pow(10.0, ((get({MasterGainFloatControl, '$class'})):getValue(MasterGainFloatControl) / 20.0))).
+  def jm_create(this, p_audioInputStream) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :audioInputStream, p_audioInputStream)
+        JR.lset(f, :clip, AudioSystem.jm_getClip())
+        JR.call(JR.lget(f, :clip), :jm_addLineListener, [this])
+        JR.call(JR.lget(f, :clip), :jm_open, [JR.lget(f, :audioInputStream)])
+        throw({:jreturn, JR.lget(f, :clip)})
+    end)
+  end
 
-setVolumeF(This, Volume) when is_number(Volume) ->
-        case ((Volume < 0.0) orelse (Volume > 1.0)) of
-            true ->
-            erlang:error({'IllegalArgumentException', lists:concat(["Volume: ", Volume])});
-            false -> ok
-        end,
-        MasterGainFloatControl = (get({get({This, clip}), '$class'})):getControl(get({This, clip}), get({get({'FloatControl', 'Type'}), 'MASTER_GAIN'})),
-        (get({MasterGainFloatControl, '$class'})):setValue(MasterGainFloatControl, (20.0 * float(math:log10(Volume)))).
 
-getDuration(This) ->
-        ((get({get({This, clip}), '$class'})):getMicrosecondLength(get({This, clip})) / 1000).
+  def jm_stop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [ARunnable.jnew()])
+    end)
+  end
 
-update(This, Event) ->
-        case (fun(Target_N68861) -> (get({Target_N68861, '$class'})):equals(Target_N68861, get({get({'LineEvent', 'Type'}), 'STOP'})) end)((get({Event, '$class'})):getType(Event)) of
-            true ->
-            Size = (get({get({This, listenersList}), '$class'})):size(get({This, listenersList})),
-            lists:foreach(fun(Index) ->
-                Listener = (get({get({This, listenersList}), '$class'})):get(get({This, listenersList}), Size),
-                (get({Listener, '$class'})):playerUpdate(Listener, This, get({'PlayerListener', 'END_OF_MEDIA'}), undefined)
-            end, lists:seq(0, Size - 1));
-            false -> ok
-        end.
+
+  def jm_stop2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :clip), :jm_stop, [])
+        BasicPlayer.jm_stop(this)
+    end)
+  end
+
+
+  def jm_getControl(this, p_controlType) when (is_binary(p_controlType) or is_nil(p_controlType)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :controlType, p_controlType)
+        throw({:jreturn, NullControl.jnew()})
+    end)
+  end
+
+  def jm_getControl(this, a1), do: JR.scall(BasicPlayer, :jm_getControl, [this, a1])
+
+
+  def jm_getControls(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.anew(0, nil)})
+    end)
+  end
+
+
+  def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :leftVolume, p_leftVolume)
+      JR.lset(f, :rightVolume, p_rightVolume)
+        JR.call(this, :jm_setVolumeF, [(((JR.lget(f, :leftVolume) * 1.0)) / 100.0)])
+    end)
+  end
+
+  def jm_setVolume(this, a1, a2), do: JR.scall(BasicPlayer, :jm_setVolume, [this, a1, a2])
+
+
+  def jm_getVolume(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :masterGainFloatControl, JR.call(JR.get(this, :clip), :jm_getControl, [JR.get(FloatControl.jstatic_Type(), :MASTER_GAIN)]))
+        throw({:jreturn, (:math.pow(10.0, (JR.call(JR.lget(f, :masterGainFloatControl), :jm_getValue, []) / 20.0)) * 1.0)})
+    end)
+  end
+
+
+  def jm_setVolumeF(this, p_volume) when is_number(p_volume) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :volume, p_volume)
+        if ((JR.lget(f, :volume) < 0.0) || (JR.lget(f, :volume) > 1.0)) do
+            throw({:jexception, JR.exception("IllegalArgumentException", "Volume: " <> JR.str(JR.lget(f, :volume)))})
+        end
+        JR.lset(f, :masterGainFloatControl, JR.call(JR.get(this, :clip), :jm_getControl, [JR.get(FloatControl.jstatic_Type(), :MASTER_GAIN)]))
+        JR.call(JR.lget(f, :masterGainFloatControl), :jm_setValue, [(20.0 * (:math.log10(JR.lget(f, :volume)) * 1.0))])
+    end)
+  end
+
+  def jm_setVolumeF(this, a1), do: JR.scall(BasicPlayer, :jm_setVolumeF, [this, a1])
+
+
+  def jm_getDuration(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, (JR.call(JR.get(this, :clip), :jm_getMicrosecondLength, []) / 1000)})
+    end)
+  end
+
+
+  def jm_update(this, p_event) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :event, p_event)
+        if JR.call(JR.call(JR.lget(f, :event), :jm_getType, []), :jm_equals, [JR.get(LineEvent.jstatic_Type(), :STOP)]) do
+            JR.lset(f, :size, JR.call(JR.get(this, :listenersList), :jm_size, []))
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :listener, JR.call(JR.get(this, :listenersList), :jm_get, [JR.lget(f, :size)]))
+                JR.call(JR.lget(f, :listener), :jm_playerUpdate, [this, PlayerListener.jstatic_END_OF_MEDIA(), nil])
+            end)
+        end
+    end)
+  end
+end
+
 

@@ -1,52 +1,77 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.geological.resources
-% import org.allbinary.game.layer.SelectionHudPaintable
-% import org.allbinary.game.layer.waypoint.WaypointLayer
-% import org.allbinary.animation.AnimationInterfaceFactoryInterface
-% import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
-% import org.allbinary.game.identification.Group
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.graphics.Rectangle
-% import org.allbinary.game.multiplayer.layer.RemoteInfo
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
--module('ResourceWaypointLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ResourceWaypointLayer do
+  def jsuper(), do: WaypointLayer
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('WaypointLayer', Function, Arguments).
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y),
-    This.
+  def jnew(p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) when (is_binary(p_rootName) or is_nil(p_rootName)) and (is_binary(p_name) or is_nil(p_name)) and is_integer(p_x) and is_integer(p_y) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y)
+    this
+  end
 
-'$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y) ->
-        'WaypointLayer':'$init'(This, RemoteInfo, ParentLayer, GroupInterface, RootName, Name, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y).
+  def jinit(this, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) when (is_binary(p_rootName) or is_nil(p_rootName)) and (is_binary(p_name) or is_nil(p_name)) and is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :remoteInfo, p_remoteInfo)
+      JR.lset(f, :parentLayer, p_parentLayer)
+      JR.lset(f, :groupInterface, p_groupInterface)
+      JR.lset(f, :rootName, p_rootName)
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
+      JR.lset(f, :proceduralAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface)
+      JR.lset(f, :rectangle, p_rectangle)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        WaypointLayer.jinit(this, JR.lget(f, :remoteInfo), JR.lget(f, :parentLayer), JR.lget(f, :groupInterface), JR.lget(f, :rootName), JR.lget(f, :name), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :proceduralAnimationInterfaceFactoryInterface), JR.lget(f, :rectangle), JR.lget(f, :x), JR.lget(f, :y))
+        ResourceWaypointLayer.jinitfields(this)
+    end)
+  end
 
-createHudPaintable(This) ->
-        RtsLayerHudPaintable = 'GeologicalResourceInfoHudPaintableSingleton':getInstance(),
-        (get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (get({get({This, allBinaryGameLayerManagerP}), '$class'})):getForegroundBasicColor(get({This, allBinaryGameLayerManagerP}))),
-        (get({RtsLayerHudPaintable, '$class'})):setRtsLayer(RtsLayerHudPaintable, This),
-        RtsLayerHudPaintable.
 
-getHudPaintable(This) ->
-        RtsLayerHudPaintable = 'GeologicalResourceInfoHudPaintableSingleton':getInstance(),
-        RtsLayerHudPaintable.
+  def jm_createHudPaintable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :rtsLayerHudPaintable, GeologicalResourceInfoHudPaintableSingleton.jm_getInstance())
+        JR.call(JR.lget(f, :rtsLayerHudPaintable), :jm_setBasicColorP, [JR.call(JR.get(this, :allBinaryGameLayerManagerP), :jm_getForegroundBasicColor, [])])
+        JR.call(JR.lget(f, :rtsLayerHudPaintable), :jm_setRtsLayer, [this])
+        throw({:jreturn, JR.lget(f, :rtsLayerHudPaintable)})
+    end)
+  end
+
+
+  def jm_getHudPaintable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :rtsLayerHudPaintable, GeologicalResourceInfoHudPaintableSingleton.jm_getInstance())
+        throw({:jreturn, JR.lget(f, :rtsLayerHudPaintable)})
+    end)
+  end
+end
+
 

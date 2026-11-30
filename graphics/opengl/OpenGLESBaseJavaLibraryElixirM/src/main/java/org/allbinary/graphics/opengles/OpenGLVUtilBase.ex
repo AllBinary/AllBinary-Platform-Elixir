@@ -35,7 +35,7 @@ defmodule OpenGLVUtilBase do
   end
 
 
-  def jm_glTexEnvix(this, p_gl, p_target, p_pname, p_param) do
+  def jm_glTexEnvix(this, p_gl, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -49,7 +49,7 @@ defmodule OpenGLVUtilBase do
   end
 
 
-  def jm_glTexParameterix(this, p_gl, p_target, p_pname, p_param) do
+  def jm_glTexParameterix(this, p_gl, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,7 +63,7 @@ defmodule OpenGLVUtilBase do
   end
 
 
-  def jm_glGenerateMipmap(this, p_gl, p_textureId, p_target, p_generateMipMap) do
+  def jm_glGenerateMipmap(this, p_gl, p_textureId, p_target, p_generateMipMap) when is_integer(p_textureId) and is_integer(p_target) and is_boolean(p_generateMipMap) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -28,7 +28,7 @@ def jstatic_FORM(), do: JR.static_get(__MODULE__, :FORM, fn -> CommandForm.jm_ge
   end
 
 
-  def jm_createForm(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jm_createForm(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,6 +41,8 @@ def jstatic_FORM(), do: JR.static_get(__MODULE__, :FORM, fn -> CommandForm.jm_ge
     end)
   end
 
+  def jm_createForm(a1, a2, a3, a4), do: JR.scall(CommandForm, :jm_createForm, [a1, a2, a3, a4])
+
 
   def jm_getInstance() do
     JR.method(fn ->
@@ -51,7 +53,13 @@ def jstatic_FORM(), do: JR.static_get(__MODULE__, :FORM, fn -> CommandForm.jm_ge
   end
 
 
-  def jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -66,12 +74,6 @@ def jstatic_FORM(), do: JR.static_get(__MODULE__, :FORM, fn -> CommandForm.jm_ge
         JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, TextField.jnew("Name: ", JR.lget(f, :timeString), 30, TextField.jstatic_ANY())])
         JR.call(this, :jm_initCommands, [JR.lget(f, :commandListener)])
     end)
-  end
-
-  def jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

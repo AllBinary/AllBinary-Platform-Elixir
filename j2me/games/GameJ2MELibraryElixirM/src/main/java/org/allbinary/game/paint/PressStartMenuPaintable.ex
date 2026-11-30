@@ -15,6 +15,7 @@
 
 defmodule PressStartMenuPaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -46,6 +47,12 @@ defmodule PressStartMenuPaintable do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -62,12 +69,6 @@ defmodule PressStartMenuPaintable do
         end
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -106,7 +107,7 @@ defmodule PressStartMenuPaintable do
   end
 
 
-  def jm_setFlash(this, p_flash) do
+  def jm_setFlash(this, p_flash) when is_boolean(p_flash) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,6 +116,8 @@ defmodule PressStartMenuPaintable do
         JR.put(this, :flash, JR.lget(f, :flash))
     end)
   end
+
+  def jm_setFlash(this, a1), do: JR.scall(Paintable, :jm_setFlash, [this, a1])
 
 
   def jm_isFlash(this) do

@@ -15,6 +15,7 @@
 
 defmodule LocationPaintable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LocationPaintableInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocationPaintable.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -46,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocationP
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

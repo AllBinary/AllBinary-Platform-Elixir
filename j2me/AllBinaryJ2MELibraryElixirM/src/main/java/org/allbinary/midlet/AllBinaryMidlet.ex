@@ -15,6 +15,7 @@
 
 defmodule AllBinaryMidlet do
   def jsuper(), do: MIDlet
+  def jinterfaces(), do: [CommandListener]
 def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_MIDLET, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_ALLBINARY_MIDLET(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_MIDLET, value)
 
@@ -54,6 +55,12 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -62,12 +69,6 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, "AllBinaryMidlet::AllBinaryMidlet"])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -108,7 +109,7 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
   end
 
 
-  def jm_setDestroyed(this, p_destroyed) do
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -117,6 +118,8 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
         JR.put(this, :midletDestroyed, JR.lget(f, :destroyed))
     end)
   end
+
+  def jm_setDestroyed(this, a1), do: JR.scall(MIDlet, :jm_setDestroyed, [this, a1])
 
 
   def jm_isDestroyed(this) do
@@ -149,7 +152,7 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
   end
 
 
-  def jm_destroyAppInRunnable(this, p_unconditional, p_isProgress) do
+  def jm_destroyAppInRunnable(this, p_unconditional, p_isProgress) when is_boolean(p_unconditional) and is_boolean(p_isProgress) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -160,8 +163,10 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
     end)
   end
 
+  def jm_destroyAppInRunnable(this, a1, a2), do: JR.scall(MIDlet, :jm_destroyAppInRunnable, [this, a1, a2])
 
-  def jm_destroyApp(this, p_unconditional) do
+
+  def jm_destroyApp(this, p_unconditional) when is_boolean(p_unconditional) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -179,6 +184,8 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
         end
     end)
   end
+
+  def jm_destroyApp(this, a1), do: JR.scall(MIDlet, :jm_destroyApp, [this, a1])
 
 
   def jm_setStartStateHashtable(this, p_hashtable) do

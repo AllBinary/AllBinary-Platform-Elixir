@@ -38,7 +38,13 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
   end
 
 
-  def jinit(this, p_source, p_id, p_motionGesture) do
+  def jnew(p_source, p_id, p_motionGesture) when is_integer(p_id) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_source, p_id, p_motionGesture)
+    this
+  end
+
+  def jinit(this, p_source, p_id, p_motionGesture) when is_integer(p_id) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,12 +56,6 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
         JR.put(this, :id, JR.lget(f, :id))
         JR.call(this, :jm_setMotionGesture, [JR.lget(f, :motionGesture)])
     end)
-  end
-
-  def jnew(p_source, p_id, p_motionGesture) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_source, p_id, p_motionGesture)
-    this
   end
 
 

@@ -27,7 +27,7 @@ defmodule HealthInterface do
   end
 
 
-  def jm_damage(this, p_ahealth) do
+  def jm_damage(this, p_ahealth) when is_integer(p_ahealth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -38,7 +38,7 @@ defmodule HealthInterface do
   end
 
 
-  def jm_heal(this, p_ahealth) do
+  def jm_heal(this, p_ahealth) when is_integer(p_ahealth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,7 +69,7 @@ defmodule HealthInterface do
   end
 
 
-  def jm_setMaxHealth(this, p_maxHealth) do
+  def jm_setMaxHealth(this, p_maxHealth) when is_integer(p_maxHealth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -12,6 +12,12 @@ defmodule AppNameLicensingAdConfiguration do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -19,12 +25,6 @@ defmodule AppNameLicensingAdConfiguration do
         AdConfiguration.jinit(this, JR.afrom([JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
         AppNameLicensingAdConfiguration.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

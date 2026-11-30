@@ -15,6 +15,7 @@
 
 defmodule BasicEventHandler do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicEventHandlerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,6 +33,12 @@ defmodule BasicEventHandler do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -40,12 +47,6 @@ defmodule BasicEventHandler do
       jinitfields(this)
         JR.put(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

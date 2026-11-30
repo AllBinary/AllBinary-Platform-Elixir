@@ -1,89 +1,125 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import java.nio.ByteBuffer
-% import java.nio.ByteOrder
-% import java.nio.FloatBuffer
-% import javax.microedition.khronos.opengles.GL
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.opengles.OpenGLLogUtil
-% import org.allbinary.opengles.GLUtil
-% import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
-% import org.allbinary.platform.opengles.PlatformTextureBaseFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLESGL10Image').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OpenGLESGL10Image do
+  def jsuper(), do: OpenGLESImage
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('OpenGLESImage', Function, Arguments).
-
-init_fields(This) ->
-    put({This, textureVertexFloatBuffer}, (fun(Target_N65907) -> (get({Target_N65907, '$class'})):asFloatBuffer(Target_N65907) end)((fun(Target_N65914) -> (get({Target_N65914, '$class'})):order(Target_N65914, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 2))))),
-    put({This, realOpenGLESImageDraw}, 'OpenGLESImageDraw':new() % Java anonymous class body: implement it as a module
-%         put({This, glUtil}, 'GLUtil':getInstance())
-%         put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance())
-%         put({This, textureVertexFloatBuffer}, get({This, textureVertexFloatBuffer}))
-%         put({This, regionTextureRectangleFloatArray}, array:new(8, {default, 0.0}))
-%         put({This, regionTextureVertexFloatBuffer}, (fun(Target_N66253) -> (get({Target_N66253, '$class'})):asFloatBuffer(Target_N66253) end)((fun(Target_N66260) -> (get({Target_N66260, '$class'})):order(Target_N66260, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 2)))))
-%         put({This, regionRectangleFloatArray}, array:from_list([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
-%         put({This, regionRectangleVertexFloatBuffer}, (fun(Target_N66465) -> (get({Target_N66465, '$class'})):asFloatBuffer(Target_N66465) end)((fun(Target_N66472) -> (get({Target_N66472, '$class'})):order(Target_N66472, 'ByteOrder':nativeOrder()) end)('ByteBuffer':allocateDirect(((4 * 4) * 3)))))
-%         put({This, openGLESImageProperties}, get({This, openGLESImageProperties}))
-%         ok % drawRegion
-%         ok % draw
-),
-    put({This, openGLESImageDraw}, 'OpenGLESImageDraw':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :textureVertexFloatBuffer, nil)
+    JR.put(this, :realOpenGLESImageDraw, nil)
+    JR.put(this, :openGLESImageDraw, nil)
+        JR.put(this, :textureVertexFloatBuffer, JR.call(JR.call(ByteBuffer.jm_allocateDirect(JR.int32(JR.int32(4 * 4) * 2)), :jm_order, [ByteOrder.jm_nativeOrder()]), :jm_asFloatBuffer, []))
+        JR.put(this, :realOpenGLESImageDraw, OpenGLESImageDraw.jnew())
+        JR.put(this, :openGLESImageDraw, OpenGLESImageDraw.jm_getInstance())
+    nil
+  end
 
 
-new(Image, BitmapFactory, TextureFactory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, BitmapFactory, TextureFactory),
-    This.
+  def jnew(p_image, p_bitmapFactory, p_textureFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_bitmapFactory, p_textureFactory)
+    this
+  end
 
-'$init'(This, Image, BitmapFactory, TextureFactory) ->
-        'OpenGLESImage':'$init'(This, Image, BitmapFactory, TextureFactory),
-        init_fields(This),
-        (get({This, '$class'})):initVertices(This).
+  def jinit(this, p_image, p_bitmapFactory, p_textureFactory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :bitmapFactory, p_bitmapFactory)
+      JR.lset(f, :textureFactory, p_textureFactory)
+        OpenGLESImage.jinit(this, JR.lget(f, :image), JR.lget(f, :bitmapFactory), JR.lget(f, :textureFactory))
+        OpenGLESGL10Image.jinitfields(this)
+        JR.call(this, :jm_initVertices, [])
+    end)
+  end
 
-initVertices(This) ->
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 1.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):put(get({This, textureVertexFloatBuffer}), 0.0),
-        (get({get({This, textureVertexFloatBuffer}), '$class'})):rewind(get({This, textureVertexFloatBuffer})).
 
-set(This, Gl) ->
-        Gl10 = Gl,
-        case 'OpenGLESImage':initTexture(This, Gl10) of
-            true ->
-            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl10, get({get({'OpenGLESGL10Image', 'GL10'}), 'GL_TEXTURE_2D'}), 0, This, 0, true),
-            (get({Gl10, '$class'})):glDisable(Gl10, get({get({'OpenGLESGL10Image', 'GL10'}), 'GL_TEXTURE_2D'})),
-            put({This, openGLESImageDraw}, get({This, realOpenGLESImageDraw})),
-            (fun(Target_N71584) -> (get({Target_N71584, '$class'})):logError(Target_N71584, Gl10, This) end)('OpenGLLogUtil':getInstance());
-            false -> ok
-        end.
+  def jm_initVertices(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [0.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [1.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [1.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [1.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [0.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [0.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [1.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_put, [0.0])
+        JR.call(JR.get(this, :textureVertexFloatBuffer), :jm_rewind, [])
+    end)
+  end
 
-drawRegion(This, Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z) when is_integer(ViewHeight), is_number(X_src), is_number(Y_src), is_number(Width), is_number(Height), is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, openGLESImageDraw}), '$class'})):drawRegion(get({This, openGLESImageDraw}), Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z).
 
-draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, openGLESImageDraw}), '$class'})):draw(get({This, openGLESImageDraw}), Gl, X, Y, Z).
+  def jm_set(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        JR.lset(f, :gl10, JR.lget(f, :gl))
+        if OpenGLESImage.jm_initTexture(this, JR.lget(f, :gl10)) do
+            JR.call(JR.get(this, :textureFactory), :jm_load, [JR.lget(f, :gl10), GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
+            JR.call(JR.lget(f, :gl10), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
+            JR.put(this, :openGLESImageDraw, JR.get(this, :realOpenGLESImageDraw))
+            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [JR.lget(f, :gl10), this])
+        end
+    end)
+  end
+
+
+  def jm_drawRegion(this, p_gl, p_viewHeight, p_x_src, p_y_src, p_width, p_height, p_x, p_y, p_z) when is_integer(p_viewHeight) and is_number(p_x_src) and is_number(p_y_src) and is_number(p_width) and is_number(p_height) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :viewHeight, p_viewHeight)
+      JR.lset(f, :x_src, p_x_src)
+      JR.lset(f, :y_src, p_y_src)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :z, p_z)
+        JR.call(JR.get(this, :openGLESImageDraw), :jm_drawRegion, [JR.lget(f, :gl), JR.lget(f, :viewHeight), JR.lget(f, :x_src), JR.lget(f, :y_src), JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
+    end)
+  end
+
+  def jm_drawRegion(this, a1, a2, a3, a4, a5, a6, a7, a8, a9), do: JR.scall(OpenGLESImage, :jm_drawRegion, [this, a1, a2, a3, a4, a5, a6, a7, a8, a9])
+
+
+  def jm_draw(this, p_gl, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :z, p_z)
+        JR.call(JR.get(this, :openGLESImageDraw), :jm_draw, [JR.lget(f, :gl), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
+    end)
+  end
+
+  def jm_draw(this, a1, a2, a3, a4), do: JR.scall(OpenGLESImage, :jm_draw, [this, a1, a2, a3, a4])
+end
+
 

@@ -26,6 +26,12 @@ defmodule RandomPatrolAI do
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule RandomPatrolAI do
         RandomPatrolAI.jinitfields(this)
         JR.call(this, :jm_updateRandomDistance, [])
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

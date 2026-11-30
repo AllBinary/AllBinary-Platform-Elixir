@@ -55,6 +55,12 @@ defmodule NumberInSameGroupSequence do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -74,12 +80,6 @@ defmodule NumberInSameGroupSequence do
         JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [109]))
         JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE, JR.afrom([JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_THREE), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SIX), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE)]))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

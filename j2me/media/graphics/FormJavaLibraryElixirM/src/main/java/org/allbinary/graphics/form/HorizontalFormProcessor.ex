@@ -26,6 +26,12 @@ defmodule HorizontalFormProcessor do
   end
 
 
+  def jnew(p_scrollCurrentSelectionForm) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_scrollCurrentSelectionForm)
+    this
+  end
+
   def jinit(this, p_scrollCurrentSelectionForm) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule HorizontalFormProcessor do
       jinitfields(this)
         JR.put(this, :scrollCurrentSelectionForm, JR.lget(f, :scrollCurrentSelectionForm))
     end)
-  end
-
-  def jnew(p_scrollCurrentSelectionForm) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_scrollCurrentSelectionForm)
-    this
   end
 
 

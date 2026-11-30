@@ -1,60 +1,83 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.logic.NullUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellHistoryProgress').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapCellHistoryProgress do
+  def jsuper(), do: GeographicMapCellHistoryProgressBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapCellHistoryProgressBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :totalVisitedArray, nil)
+    JR.put(this, :geographicMapCellHistoryArray, nil)
+        JR.put(this, :totalVisitedArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
+        JR.put(this, :geographicMapCellHistoryArray, GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, totalVisitedArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, geographicMapCellHistoryArray}, get({'GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'})),
-    ok.
+
+  def jnew(p_geographicMapCellHistoryArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapCellHistoryArray)
+    this
+  end
+
+  def jinit(this, p_geographicMapCellHistoryArray) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellHistoryArray, p_geographicMapCellHistoryArray)
+      GeographicMapCellHistoryProgressBase.jinit(this)
+      jinitfields(this)
+        JR.put(this, :geographicMapCellHistoryArray, JR.lget(f, :geographicMapCellHistoryArray))
+        JR.call(this, :jm_init, [])
+    end)
+  end
 
 
-new(GeographicMapCellHistoryArray) when (is_tuple(GeographicMapCellHistoryArray) orelse GeographicMapCellHistoryArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapCellHistoryArray),
-    This.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :totalVisitedArray, JR.anew(JR.alength(JR.get(this, :geographicMapCellHistoryArray)), 0, "I"))
+    end)
+  end
 
-'$init'(This, GeographicMapCellHistoryArray) when (is_tuple(GeographicMapCellHistoryArray) orelse GeographicMapCellHistoryArray =:= undefined) ->
-    'GeographicMapCellHistoryProgressBase':'$init'(This),
-    init_fields(This),
-        put({This, geographicMapCellHistoryArray}, GeographicMapCellHistoryArray),
-        (get({This, '$class'})):init(This).
 
-init(This) ->
-        put({This, totalVisitedArray}, array:new(array:size(get({This, geographicMapCellHistoryArray})), {default, 0})).
-
-isAnyProgress(This) ->
-        put({local, isProgressing}, false),
-        Size = array:size(get({This, geographicMapCellHistoryArray})),
-        put({local, currentTotalVisited}, 0),
-        put({local, totalVisited}, 0),
-        lists:foreach(fun(Index) ->
-            put({local, totalVisited}, (fun(Target_N66072) -> (get({Target_N66072, '$class'})):getTotalVisited(Target_N66072) end)(array:get(Index, get({This, geographicMapCellHistoryArray})))),
-            put({local, currentTotalVisited}, array:get(Index, get({This, totalVisitedArray}))),
-            case (get({local, currentTotalVisited}) < get({local, totalVisited})) of
-                true ->
-                put({local, isProgressing}, true),
-                put({This, totalVisitedArray}, array:set(Index, get({local, totalVisited}), get({This, totalVisitedArray})));
-                false -> ok
+  def jm_isAnyProgress(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :isProgressing, false)
+        JR.lset(f, :size, JR.alength(JR.get(this, :geographicMapCellHistoryArray)))
+        JR.lset(f, :currentTotalVisited, 0)
+        JR.lset(f, :totalVisited, 0)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :totalVisited, JR.call(JR.aget(JR.get(this, :geographicMapCellHistoryArray), JR.lget(f, :index)), :jm_getTotalVisited, []))
+            JR.lset(f, :currentTotalVisited, JR.aget(JR.get(this, :totalVisitedArray), JR.lget(f, :index)))
+            if (JR.lget(f, :currentTotalVisited) < JR.lget(f, :totalVisited)) do
+                JR.lset(f, :isProgressing, true)
+                JR.aset(JR.get(this, :totalVisitedArray), JR.lget(f, :index), JR.lget(f, :totalVisited))
             end
-        end, lists:seq(0, Size - 1)),
-        get({local, isProgressing}).
+        end)
+        throw({:jreturn, JR.lget(f, :isProgressing)})
+    end)
+  end
+end
+
 

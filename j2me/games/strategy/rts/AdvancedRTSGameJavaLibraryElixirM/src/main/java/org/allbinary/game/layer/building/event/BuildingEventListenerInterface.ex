@@ -1,28 +1,31 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.building.event
-% import org.allbinary.game.layer.RTSLayerEvent
-% import org.allbinary.logic.util.event.EventListenerInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building.event
 
--module('BuildingEventListenerInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
-
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('EventListenerInterface', Function, Arguments).
+defmodule BuildingEventListenerInterface do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
-% throws Exception
-onBuildingEvent(This, Event) ->
-    erlang:error({abstract_method, onBuildingEvent}).
+  def jm_onBuildingEvent(this, p_event) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :event, p_event)
+      throw({:jexception, JR.exception("AbstractMethodError", "onBuildingEvent")})
+    end)
+  end
+end
+
 

@@ -15,6 +15,7 @@
 
 defmodule ValidatorBase do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ValidatorBaseInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ValidatorBase.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -35,6 +36,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Validator
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +50,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Validator
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

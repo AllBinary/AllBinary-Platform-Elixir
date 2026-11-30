@@ -42,6 +42,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -52,14 +58,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_setLoadingPaths(this, p_path, p_ext) do
+  def jm_setLoadingPaths(this, p_path, p_ext) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_ext) or is_nil(p_ext)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,7 +83,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   end
 
 
-  def jm_getResourceAsStream(this, p_resource) do
+  def jm_getResourceAsStream(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -101,7 +101,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   end
 
 
-  def jm_getResourceAsStreamAtStart(this, p_resource, p_startIndex) do
+  def jm_getResourceAsStreamAtStart(this, p_resource, p_startIndex) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_startIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -110,7 +110,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
       JR.lset(f, :startIndex, p_startIndex)
         JR.lset(f, :inputStream, FileInputStream.jnew(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :path)]), :jm_append, [JR.lget(f, :resource)]), :jm_append, [JR.get(this, :ext)]), :jm_toString, [])))
         if (JR.lget(f, :inputStream) != nil) do
-            JR.lset(f, :byteArray, JR.anew(JR.call(JR.lget(f, :inputStream), :jm_available, []), 0))
+            JR.lset(f, :byteArray, JR.anew(JR.call(JR.lget(f, :inputStream), :jm_available, []), 0, "B"))
             JR.call(StreamUtil.jm_getInstance(), :jm_getByteArray, [JR.lget(f, :inputStream), J.ByteArrayOutputStream.jnew(), JR.lget(f, :byteArray)])
             throw({:jreturn, ByteArrayInputStream.jnew(JR.lget(f, :byteArray))})
         end
@@ -119,7 +119,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   end
 
 
-  def jm_addResource(this, p_resource, p_value) do
+  def jm_addResource(this, p_resource, p_value) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

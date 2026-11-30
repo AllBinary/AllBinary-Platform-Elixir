@@ -24,6 +24,12 @@ defmodule NormalJ2MEDefaultGameInputMapping do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -56,12 +62,6 @@ defmodule NormalJ2MEDefaultGameInputMapping do
         JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_add, [JR.get(JR.lget(f, :gameKeyFactory), :KEY_NUM0), JR.get(JR.lget(f, :gameKeyFactory), :KEY_NUM0)])
         JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_add, [JR.get(JR.lget(f, :gameKeyFactory), :KEY_NUM1), JR.get(JR.lget(f, :gameKeyFactory), :FIRE)])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

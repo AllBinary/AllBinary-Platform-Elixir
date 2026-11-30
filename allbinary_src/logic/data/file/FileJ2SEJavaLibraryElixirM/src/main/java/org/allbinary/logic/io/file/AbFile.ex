@@ -15,6 +15,7 @@
 
 defmodule AbFile do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AbFileInterface]
 def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.jm_createAbFileFromRawPath(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) end)
   def jstatic_set_NULL_FILE(value), do: JR.static_put(__MODULE__, :NULL_FILE, value)
 
@@ -28,7 +29,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_createAbFileWithChild(p_file, p_childPathName) do
+  def jm_createAbFileWithChild(p_file, p_childPathName) when (is_binary(p_childPathName) or is_nil(p_childPathName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,7 +40,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_createAbFile(p_filePath) do
+  def jm_createAbFile(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,7 +50,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_createAbFilePathAndName(p_filePath, p_fileName) do
+  def jm_createAbFilePathAndName(p_filePath, p_fileName) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -70,7 +71,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_createAbFileFromRawPath(p_filePath) do
+  def jm_createAbFileFromRawPath(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -79,6 +80,12 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
     end)
   end
 
+
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
 
   def jinit(this, p_file) do
     JR.method(fn ->
@@ -89,12 +96,6 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
       jinitfields(this)
         JR.put(this, :file, JR.lget(f, :file))
     end)
-  end
-
-  def jnew(p_file) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_file)
-    this
   end
 
 
@@ -402,7 +403,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setLastModified(this, p_time) do
+  def jm_setLastModified(this, p_time) when is_integer(p_time) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -423,7 +424,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setWritable(this, p_writable, p_ownerOnly) do
+  def jm_setWritable(this, p_writable, p_ownerOnly) when is_boolean(p_writable) and is_boolean(p_ownerOnly) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -435,7 +436,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setWritable(this, p_writable) do
+  def jm_setWritable(this, p_writable) when is_boolean(p_writable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -446,7 +447,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setReadable(this, p_readable, p_ownerOnly) do
+  def jm_setReadable(this, p_readable, p_ownerOnly) when is_boolean(p_readable) and is_boolean(p_ownerOnly) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -458,7 +459,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setReadable(this, p_readable) do
+  def jm_setReadable(this, p_readable) when is_boolean(p_readable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -469,7 +470,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setExecutable(this, p_executable, p_ownerOnly) do
+  def jm_setExecutable(this, p_executable, p_ownerOnly) when is_boolean(p_executable) and is_boolean(p_ownerOnly) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -481,7 +482,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
   end
 
 
-  def jm_setExecutable(this, p_executable) do
+  def jm_setExecutable(this, p_executable) when is_boolean(p_executable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

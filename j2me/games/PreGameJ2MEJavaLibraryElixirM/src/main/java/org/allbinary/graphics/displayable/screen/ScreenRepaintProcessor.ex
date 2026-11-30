@@ -26,6 +26,12 @@ defmodule ScreenRepaintProcessor do
   end
 
 
+  def jnew(p_displayable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_displayable)
+    this
+  end
+
   def jinit(this, p_displayable) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule ScreenRepaintProcessor do
       jinitfields(this)
         JR.put(this, :displayable, JR.lget(f, :displayable))
     end)
-  end
-
-  def jnew(p_displayable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_displayable)
-    this
   end
 
 

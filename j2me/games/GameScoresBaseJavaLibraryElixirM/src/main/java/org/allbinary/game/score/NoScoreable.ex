@@ -35,6 +35,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,14 +50,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_addPoints(this, p_points) do
+  def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -61,8 +61,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
     end)
   end
 
+  def jm_addPoints(this, a1), do: JR.scall(Scoreable, :jm_addPoints, [this, a1])
 
-  def jm_removePoints(this, p_points) do
+
+  def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,6 +73,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
         nil
     end)
   end
+
+  def jm_removePoints(this, a1), do: JR.scall(Scoreable, :jm_removePoints, [this, a1])
 end
 
 

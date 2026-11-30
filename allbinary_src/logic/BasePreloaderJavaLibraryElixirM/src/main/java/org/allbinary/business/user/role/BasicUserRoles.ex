@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUser
   end
 
 
-  def jm_getRole(this, p_role) do
+  def jm_getRole(this, p_role) when (is_binary(p_role) or is_nil(p_role)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

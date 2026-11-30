@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCrea
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +51,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCrea
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_createImageWH(this, p_width, p_height) do
+  def jm_createImageWH(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -65,7 +65,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCrea
   end
 
 
-  def jm_createImage(this, p_width, p_height, p_maxScaleX, p_maxScaleY) do
+  def jm_createImage(this, p_width, p_height, p_maxScaleX, p_maxScaleY) when is_integer(p_width) and is_integer(p_height) and is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   end
 
 
-  def jm_setColor(this, p_unusedOriginalImage, p_image, p_imageIndex, p_basicColor) do
+  def jm_setColor(this, p_unusedOriginalImage, p_image, p_imageIndex, p_basicColor) when is_integer(p_imageIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,7 +60,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   end
 
 
-  def jm_changeColor(this, p_unusedOriginalImage, p_image, p_imageIndex, p_basicColor) do
+  def jm_changeColor(this, p_unusedOriginalImage, p_image, p_imageIndex, p_basicColor) when is_integer(p_imageIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,7 +74,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   end
 
 
-  def jm_setAlpha(this, p_originalImage, p_image, p_imageIndex, p_alphaInt) do
+  def jm_setAlpha(this, p_originalImage, p_image, p_imageIndex, p_alphaInt) when is_integer(p_imageIndex) and is_integer(p_alphaInt) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,7 +99,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   end
 
 
-  def jm_handleImage(this, p_imageArray, p_index, p_image) do
+  def jm_handleImage(this, p_imageArray, p_index, p_image) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

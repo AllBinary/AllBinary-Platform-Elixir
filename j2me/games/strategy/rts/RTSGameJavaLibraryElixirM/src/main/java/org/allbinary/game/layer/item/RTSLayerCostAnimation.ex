@@ -1,97 +1,144 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.item
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.game.layer.CostLayerInterfaceFactoryInterface
-% import org.allbinary.game.rts.technology.event.TechEventListenerInterface
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.animation.Animation
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.graphics.font.UpdateMyFontInterface
-% import org.allbinary.graphics.font.UpdateMyFontProcessor
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.logic.math.PrimitiveLongUtil
-% import org.allbinary.logic.util.event.EventStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.item
 
--module('RTSLayerCostAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TechEventListenerInterface
-% implements UpdateMyFontInterface
+defmodule RTSLayerCostAnimation do
+  def jsuper(), do: Animation
+  def jinterfaces(), do: [TechEventListenerInterface, UpdateMyFontInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Animation', Function, Arguments).
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)),
-    put({This, 'DOLLAR'}, "$"),
-    put({This, image}, undefined),
-    put({This, layerInterfaceFactoryInterface}, undefined),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, costString}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
-    put({This, len}, 0),
-    put({This, adjustedCostX}, 0),
-    put({This, fontHeight}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :primitiveLongUtil, nil)
+    JR.put(this, :DOLLAR, nil)
+    JR.put(this, :image, nil)
+    JR.put(this, :layerInterfaceFactoryInterface, nil)
+    JR.put(this, :myFontProcessor, nil)
+    JR.put(this, :costString, nil)
+    JR.put(this, :len, 0)
+    JR.put(this, :adjustedCostX, 0)
+    JR.put(this, :fontHeight, 0)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(10000))
+        JR.put(this, :DOLLAR, "$")
+        
+        
+        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.put(this, :costString, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
+        JR.put(this, :len, 0)
+        JR.put(this, :adjustedCostX, 0)
+        JR.put(this, :fontHeight, 0)
+    nil
+  end
 
 
-new(Image, LayerInterfaceFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, LayerInterfaceFactoryInterface),
-    This.
+  def jnew(p_image, p_layerInterfaceFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_layerInterfaceFactoryInterface)
+    this
+  end
 
-'$init'(This, Image, LayerInterfaceFactoryInterface) ->
-    'Animation':'$init'(This),
-    init_fields(This),
-        put({This, image}, Image),
-        put({This, layerInterfaceFactoryInterface}, LayerInterfaceFactoryInterface),
-        (get({This, '$class'})):update(This).
+  def jinit(this, p_image, p_layerInterfaceFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
+      Animation.jinit(this)
+      jinitfields(this)
+        JR.put(this, :image, JR.lget(f, :image))
+        JR.put(this, :layerInterfaceFactoryInterface, JR.lget(f, :layerInterfaceFactoryInterface))
+        JR.call(this, :jm_update, [])
+    end)
+  end
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, adjustedCostX}, (get({Font, '$class'})):stringWidth(Font, get({This, 'DOLLAR'}))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
-onEvent(This, Event) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+        JR.put(this, :adjustedCostX, JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :DOLLAR)]))
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
 
-onTechEvent(This, Event) ->
-        try
-            (get({This, '$class'})):update(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "onTechEvent", E)
-        end.
 
-% throws Exception
-update(This) ->
-        put({This, len}, 0),
-        put({This, costString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), (get({get({This, layerInterfaceFactoryInterface}), '$class'})):getCost(get({This, layerInterfaceFactoryInterface})))),
-        put({This, len}, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil}))).
+  def jm_onEvent(this, p_event) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :event, p_event)
+        ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
+    end)
+  end
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        'Animation':paintXY(This, Graphics, X, Y),
-        AdjustedCostY = ((get({get({This, image}), '$class'})):getHeight(get({This, image})) - get({This, fontHeight})),
-        Xa = (X + 2),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'DOLLAR'}), Xa, (Y + AdjustedCostY), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, costString}), 0, get({This, len}), (X + get({This, adjustedCostX})), (Y + AdjustedCostY), 0).
+
+  def jm_onTechEvent(this, p_event) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :event, p_event)
+        try do
+            JR.call(this, :jm_update, [])
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "onTechEvent", JR.lget(f, :e)])
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :len, 0)
+        JR.put(this, :costString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.call(JR.get(this, :layerInterfaceFactoryInterface), :jm_getCost, [])]))
+        JR.put(this, :len, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
+    end)
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+        Animation.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.lset(f, :adjustedCostY, (JR.call(JR.get(this, :image), :jm_getHeight, []) - JR.get(this, :fontHeight)))
+        JR.lset(f, :xa, JR.int32(JR.lget(f, :x) + 2))
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :DOLLAR), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.lget(f, :adjustedCostY)), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :costString), 0, JR.get(this, :len), JR.int32(JR.lget(f, :x) + JR.get(this, :adjustedCostX)), JR.int32(JR.lget(f, :y) + JR.lget(f, :adjustedCostY)), 0])
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

@@ -1,51 +1,55 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.graphics.form.item.ABCustomItem
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.form.FormTypeFactory
-% import org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm
-% import org.allbinary.graphics.form.ScrollSelectionForm
-% import org.allbinary.input.motion.button.CommonButtons
-% import org.allbinary.input.motion.button.TouchButtonLocationHelper
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSScrollSelectionFormFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RTSScrollSelectionFormFactory do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-getInstance(FormLabel, Items) when (is_list(FormLabel) orelse FormLabel =:= undefined), (is_tuple(Items) orelse Items =:= undefined) ->
-        BasicColorFactory = 'BasicColorFactory':getInstance(),
-        TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        MenuX = (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)),
-        Width = ((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - ((MenuX * 2))),
-        MenuRectangle = 'Rectangle':new((fun(Target_N66224) -> (get({Target_N66224, '$class'})):createXY(Target_N66224, MenuX, 16) end)('PointFactory':getInstance()), Width, get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'})),
-        'MultipleScrollSelectionHorizontalForm':createForm(FormLabel, Items, MenuRectangle, get({'FormTypeFactory':getInstance(), 'HORIZONTAL_FORM'}), 0, get({BasicColorFactory, 'BLACK'}), get({BasicColorFactory, 'WHITE'})).
+  def jm_getInstance(p_formLabel, p_items) when (is_binary(p_formLabel) or is_nil(p_formLabel)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :formLabel, p_formLabel)
+      JR.lset(f, :items, p_items)
+        JR.lset(f, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.lset(f, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.lset(f, :menuX, (JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE) + JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])))
+        JR.lset(f, :width, (JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - (JR.int32(JR.lget(f, :menuX) * 2))))
+        JR.lset(f, :menuRectangle, Rectangle.jnew(JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.lget(f, :menuX), 16]), JR.lget(f, :width), JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE)))
+        throw({:jreturn, MultipleScrollSelectionHorizontalForm.jm_createForm(JR.lget(f, :formLabel), JR.lget(f, :items), JR.lget(f, :menuRectangle), JR.get(FormTypeFactory.jm_getInstance(), :HORIZONTAL_FORM), 0, JR.get(JR.lget(f, :basicColorFactory), :BLACK), JR.get(JR.lget(f, :basicColorFactory), :WHITE))})
+    end)
+  end
+end
+
 

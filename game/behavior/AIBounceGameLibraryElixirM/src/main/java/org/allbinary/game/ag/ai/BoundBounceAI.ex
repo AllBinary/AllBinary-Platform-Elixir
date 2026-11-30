@@ -30,6 +30,12 @@ defmodule BoundBounceAI do
   end
 
 
+  def jnew(p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface)
+    this
+  end
+
   def jinit(this, p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +49,6 @@ defmodule BoundBounceAI do
         JR.put(this, :layerBounds, JR.lget(f, :layerBounds))
         JR.put(this, :boundsVisitorInterface, JR.lget(f, :boundsVisitorInterface))
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface)
-    this
   end
 
 

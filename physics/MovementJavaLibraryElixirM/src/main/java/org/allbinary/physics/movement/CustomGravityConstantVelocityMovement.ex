@@ -28,7 +28,13 @@ defmodule CustomGravityConstantVelocityMovement do
   end
 
 
-  def jinit(this, p_speedBasicDecimal, p_customGravity) do
+  def jnew(p_speedBasicDecimal, p_customGravity) when is_integer(p_customGravity) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_speedBasicDecimal, p_customGravity)
+    this
+  end
+
+  def jinit(this, p_speedBasicDecimal, p_customGravity) when is_integer(p_customGravity) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ defmodule CustomGravityConstantVelocityMovement do
         CustomGravityConstantVelocityMovement.jinitfields(this)
         JR.put(this, :customGravity, JR.lget(f, :customGravity))
     end)
-  end
-
-  def jnew(p_speedBasicDecimal, p_customGravity) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_speedBasicDecimal, p_customGravity)
-    this
   end
 
 

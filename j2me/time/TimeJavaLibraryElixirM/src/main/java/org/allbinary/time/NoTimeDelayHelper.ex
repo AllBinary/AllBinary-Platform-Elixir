@@ -26,6 +26,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoTimeD
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,12 +39,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoTimeD
         TimeDelayHelper.jinit(this, 0)
         NoTimeDelayHelper.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -52,7 +52,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoTimeD
   end
 
 
-  def jm_isTimeSinceTNT(this, p_delay) do
+  def jm_isTimeSinceTNT(this, p_delay) when is_integer(p_delay) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -62,8 +62,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoTimeD
     end)
   end
 
+  def jm_isTimeSinceTNT(this, a1), do: JR.scall(TimeDelayHelper, :jm_isTimeSinceTNT, [this, a1])
 
-  def jm_isTime(this, p_currentTime) do
+
+  def jm_isTime(this, p_currentTime) when is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -73,8 +75,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoTimeD
     end)
   end
 
+  def jm_isTime(this, a1), do: JR.scall(TimeDelayHelper, :jm_isTime, [this, a1])
 
-  def jm_isTimeSince(this, p_delay, p_currentTime) do
+
+  def jm_isTimeSince(this, p_delay, p_currentTime) when is_integer(p_delay) and is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -84,6 +88,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoTimeD
         throw({:jreturn, true})
     end)
   end
+
+  def jm_isTimeSince(this, a1, a2), do: JR.scall(TimeDelayHelper, :jm_isTimeSince, [this, a1, a2])
 end
 
 

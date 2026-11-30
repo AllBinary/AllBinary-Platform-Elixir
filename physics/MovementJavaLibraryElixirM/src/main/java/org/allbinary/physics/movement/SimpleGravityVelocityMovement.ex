@@ -26,6 +26,12 @@ defmodule SimpleGravityVelocityMovement do
   end
 
 
+  def jnew(p_speedBasicDecimal) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_speedBasicDecimal)
+    this
+  end
+
   def jinit(this, p_speedBasicDecimal) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ defmodule SimpleGravityVelocityMovement do
         BasicConstantVelocityMovement.jinit(this, JR.lget(f, :speedBasicDecimal), VelocityProperties.jnew(JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, [])), JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, []))))
         SimpleGravityVelocityMovement.jinitfields(this)
     end)
-  end
-
-  def jnew(p_speedBasicDecimal) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_speedBasicDecimal)
-    this
   end
 
 

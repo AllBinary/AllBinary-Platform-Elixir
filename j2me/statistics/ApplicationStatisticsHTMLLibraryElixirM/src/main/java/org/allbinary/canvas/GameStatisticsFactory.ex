@@ -49,7 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameStati
   end
 
 
-  def jm_add(this, p_string) do
+  def jm_add(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -62,6 +62,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameStati
         JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.lget(f, :string)])
     end)
   end
+
+  def jm_add(this, a1), do: JR.scall(BaseGameStatistics, :jm_add, [this, a1])
 
 
   def jm_toString(this) do

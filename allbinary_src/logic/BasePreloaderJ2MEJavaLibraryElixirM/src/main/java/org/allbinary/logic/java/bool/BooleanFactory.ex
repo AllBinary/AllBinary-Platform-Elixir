@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFa
   end
 
 
-  def jm_toStringb(this, p_bool) do
+  def jm_toStringb(this, p_bool) when is_boolean(p_bool) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

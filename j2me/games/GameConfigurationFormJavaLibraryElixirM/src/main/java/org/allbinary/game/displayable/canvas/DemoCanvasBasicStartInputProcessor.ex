@@ -24,6 +24,12 @@ defmodule DemoCanvasBasicStartInputProcessor do
   end
 
 
+  def jnew(p_gameKeyEventList, p_gameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_gameCanvas)
+    this
+  end
+
   def jinit(this, p_gameKeyEventList, p_gameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,12 +39,6 @@ defmodule DemoCanvasBasicStartInputProcessor do
         BasicMenuInputProcessor.jinit(this, JR.lget(f, :gameKeyEventList), -1, JR.lget(f, :gameCanvas))
         DemoCanvasBasicStartInputProcessor.jinitfields(this)
     end)
-  end
-
-  def jnew(p_gameKeyEventList, p_gameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_gameCanvas)
-    this
   end
 
 

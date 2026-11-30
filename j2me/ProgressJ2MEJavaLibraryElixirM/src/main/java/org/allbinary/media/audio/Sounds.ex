@@ -32,6 +32,12 @@ defmodule Sounds do
   end
 
 
+  def jnew(p_soundsFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_soundsFactoryInterface)
+    this
+  end
+
   def jinit(this, p_soundsFactoryInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,12 +47,6 @@ defmodule Sounds do
       jinitfields(this)
         JR.put(this, :soundsFactoryInterface, JR.lget(f, :soundsFactoryInterface))
     end)
-  end
-
-  def jnew(p_soundsFactoryInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_soundsFactoryInterface)
-    this
   end
 
 

@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LicenseLe
   end
 
 
-  def jm_getMaxLevel(this, p_maxLevel, p_demoLevel) do
+  def jm_getMaxLevel(this, p_maxLevel, p_demoLevel) when is_integer(p_maxLevel) and is_integer(p_demoLevel) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

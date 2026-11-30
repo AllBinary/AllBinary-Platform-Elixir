@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FileFacto
   end
 
 
-  def jm_getInstance(this, p_filePath) do
+  def jm_getInstance(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,7 +57,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FileFacto
   end
 
 
-  def jm_getInstance(this, p_file, p_childFilePath) do
+  def jm_getInstance(this, p_file, p_childFilePath) when (is_binary(p_childFilePath) or is_nil(p_childFilePath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,7 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FileFacto
   end
 
 
-  def jm_isFile(this, p_path) do
+  def jm_isFile(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

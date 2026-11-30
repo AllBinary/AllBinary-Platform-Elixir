@@ -15,6 +15,7 @@
 
 defmodule HealLayerFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

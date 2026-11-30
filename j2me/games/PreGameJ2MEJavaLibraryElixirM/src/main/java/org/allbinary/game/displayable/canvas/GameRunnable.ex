@@ -15,6 +15,7 @@
 
 defmodule GameRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule GameRunnable do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +45,6 @@ defmodule GameRunnable do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

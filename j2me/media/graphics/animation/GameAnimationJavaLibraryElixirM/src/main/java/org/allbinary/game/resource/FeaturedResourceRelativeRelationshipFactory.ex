@@ -28,6 +28,12 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedR
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedR
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -54,7 +54,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedR
   end
 
 
-  def jm_getRelativeRelationshipList(this, p_resource, p_layer) do
+  def jm_getRelativeRelationshipList(this, p_resource, p_layer) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,6 +76,8 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedR
         throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Not available for current feature selection or Resource: "]), :jm_append, [JR.lget(f, :resource)]), :jm_toString, []))})
     end)
   end
+
+  def jm_getRelativeRelationshipList(this, a1, a2), do: JR.scall(FeaturedResourceFactory, :jm_getRelativeRelationshipList, [this, a1, a2])
 
 
   def jm_duplicate(this, p_list, p_layer) do

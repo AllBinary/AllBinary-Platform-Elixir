@@ -1,577 +1,676 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.unit
-% import org.allbinary.J2MEUtil
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.layer.SteeringVisitor
-% import org.allbinary.game.layer.AdvancedRTSGameLayer
-% import org.allbinary.game.layer.MultipassWaypointPathRunnable
-% import org.allbinary.game.layer.RTSLayer
-% import org.allbinary.game.layer.WaypointPathRunnable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.game.layer.WaypointPathRunnableBase
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.game.layer.waypoint.WaypointBase
-% import org.allbinary.game.tracking.TrackingEventHandler
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.math.LayerDistanceUtil
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
-% import org.allbinary.thread.PathFindingThreadPool
-% import org.allbinary.thread.ThreadPool
-% import org.allbinary.time.TimeDelayHelper
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
--module('UnitWaypointBehavior2').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule UnitWaypointBehavior2 do
+  def jsuper(), do: UnitWaypointBehavior
+def jstatic_runningWaypointPathList(), do: JR.static_get(__MODULE__, :runningWaypointPathList, fn -> BasicArrayListD.jnew() end)
+  def jstatic_set_runningWaypointPathList(value), do: JR.static_put(__MODULE__, :runningWaypointPathList, value)
+def jstatic_TARGET_DISTANCE(), do: JR.static_get(__MODULE__, :TARGET_DISTANCE, fn -> "Target Distance" end)
+  def jstatic_set_TARGET_DISTANCE(value), do: JR.static_put(__MODULE__, :TARGET_DISTANCE, value)
+def jstatic_TARGET_LAYER(), do: JR.static_get(__MODULE__, :TARGET_LAYER, fn -> "Target Layer" end)
+  def jstatic_set_TARGET_LAYER(value), do: JR.static_put(__MODULE__, :TARGET_LAYER, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('UnitWaypointBehavior', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, runningWaypointPathList}, 'BasicArrayListD':new()),
-    put({?MODULE, 'TARGET_DISTANCE'}, "Target Distance"),
-    put({?MODULE, 'TARGET_LAYER'}, "Target Layer"),
-    ok.
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, unitWaypointStrings}, 'UnitWaypointStrings':getInstance()),
-    put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
-    put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
-    put({This, pathFindingThreadPool}, 'PathFindingThreadPool':getInstance()),
-    put({This, progressTimeDelayHelper}, undefined),
-    put({This, wanderPathsList}, undefined),
-    put({This, waypointPathRunnable}, undefined),
-    put({This, sensorRange}, 0),
-    put({This, closeRange}, 0),
-    put({This, nextUnvisitedPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, afterNextUnvisitedPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, waitingOnTargetPath}, false),
-    put({This, waitingOnWaypointPath}, false),
-    put({This, targetWithoutCachedPathLayerInterface}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-    put({This, buildingSteeringVisitor}, 'BuildingSteeringVisitor':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :unitWaypointStrings, nil)
+    JR.put(this, :basicColorFactory, nil)
+    JR.put(this, :layerDistanceUtil, nil)
+    JR.put(this, :pathFindingThreadPool, nil)
+    JR.put(this, :progressTimeDelayHelper, nil)
+    JR.put(this, :wanderPathsList, nil)
+    JR.put(this, :waypointPathRunnable, nil)
+    JR.put(this, :sensorRange, 0)
+    JR.put(this, :closeRange, 0)
+    JR.put(this, :nextUnvisitedPathGeographicMapCellPosition, nil)
+    JR.put(this, :afterNextUnvisitedPathGeographicMapCellPosition, nil)
+    JR.put(this, :waitingOnTargetPath, false)
+    JR.put(this, :waitingOnWaypointPath, false)
+    JR.put(this, :targetWithoutCachedPathLayerInterface, nil)
+    JR.put(this, :buildingSteeringVisitor, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :unitWaypointStrings, UnitWaypointStrings.jm_getInstance())
+        JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.put(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
+        JR.put(this, :pathFindingThreadPool, PathFindingThreadPool.jm_getInstance())
+        
+        
+        
+        JR.put(this, :sensorRange, 0)
+        JR.put(this, :closeRange, 0)
+        JR.put(this, :nextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :afterNextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :waitingOnTargetPath, false)
+        JR.put(this, :waitingOnWaypointPath, false)
+        JR.put(this, :targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.jm_getNullInstance())
+        JR.put(this, :buildingSteeringVisitor, BuildingSteeringVisitor.jnew())
+    nil
+  end
 
 
-new(OwnerAdvancedRTSGameLayer, FakeWaypoint) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, OwnerAdvancedRTSGameLayer, FakeWaypoint),
-    This.
+  def jnew(p_ownerAdvancedRTSGameLayer, p_fakeWaypoint) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerAdvancedRTSGameLayer, p_fakeWaypoint)
+    this
+  end
 
-'$init'(This, OwnerAdvancedRTSGameLayer, FakeWaypoint) ->
-        'UnitWaypointBehavior':'$init'(This, OwnerAdvancedRTSGameLayer, FakeWaypoint),
-        init_fields(This),
-        put({This, progressTimeDelayHelper}, 'TimeDelayHelper':new(5000)),
-        put({This, wanderPathsList}, 'BasicArrayListD':new()),
-        Features = 'Features':getInstance(),
-        put({This, waypointPathRunnable}, case 'J2MEUtil':isHTML() of true -> 'MultipassWaypointPathRunnable':new(); false -> 'WaypointPathRunnable':new() end).
+  def jinit(this, p_ownerAdvancedRTSGameLayer, p_fakeWaypoint) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerAdvancedRTSGameLayer, p_ownerAdvancedRTSGameLayer)
+      JR.lset(f, :fakeWaypoint, p_fakeWaypoint)
+        UnitWaypointBehavior.jinit(this, JR.lget(f, :ownerAdvancedRTSGameLayer), JR.lget(f, :fakeWaypoint))
+        UnitWaypointBehavior2.jinitfields(this)
+        JR.put(this, :progressTimeDelayHelper, TimeDelayHelper.jnew(5000))
+        JR.put(this, :wanderPathsList, BasicArrayListD.jnew())
+        JR.lset(f, :features, Features.jm_getInstance())
+        JR.put(this, :waypointPathRunnable, (if J2MEUtil.jm_isHTML(), do: MultipassWaypointPathRunnable.jnew(), else: WaypointPathRunnable.jnew()))
+    end)
+  end
 
-initRange(This, WeaponRange) when is_integer(WeaponRange) ->
-        'UnitWaypointBehavior':initRange(This, WeaponRange),
-        put({This, closeRange}, WeaponRange),
-        put({This, sensorRange}, (WeaponRange * 4)),
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):initRange(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), get({This, closeRange}), get({This, sensorRange})).
 
-getNextUnvisitedPathGeographicMapCellPosition(This) ->
-        get({This, nextUnvisitedPathGeographicMapCellPosition}).
+  def jm_initRange(this, p_weaponRange) when is_integer(p_weaponRange) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :weaponRange, p_weaponRange)
+        UnitWaypointBehavior.jm_initRange(this, JR.lget(f, :weaponRange))
+        JR.put(this, :closeRange, JR.lget(f, :weaponRange))
+        JR.put(this, :sensorRange, JR.int32(JR.lget(f, :weaponRange) * 4))
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_initRange, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.get(this, :closeRange), JR.get(this, :sensorRange)])
+    end)
+  end
 
-isRunning(This) ->
-        try
-        case (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable})) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+  def jm_initRange(this, a1), do: JR.scall(UnitWaypointBehavior, :jm_initRange, [this, a1])
+
+
+  def jm_getNextUnvisitedPathGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :nextUnvisitedPathGeographicMapCellPosition)})
+    end)
+  end
+
+
+  def jm_isRunning(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if JR.call(JR.get(this, :waypointPathRunnable), :jm_isRunning, []) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-processTick(This, AllBinaryLayerManager) ->
-        try
-        case (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable})) of
-            true ->
-            case (get({This, waypointPathsListP}) =/= get({'UnitWaypointBehavior2', runningWaypointPathList})) of
-                true ->
-                (get({get({This, waypointPathRunnable}), '$class'})):setRunning(get({This, waypointPathRunnable}), false),
-                case get({This, waitingOnTargetPath}) of
-                    true ->
-                    (get({This, '$class'})):setTargetPath(This);
-                    false ->
-                    case get({This, waitingOnWaypointPath}) of
-                    true ->
-                    (get({This, '$class'})):setWaypointPath(This, (get({get({This, waypointPathRunnable}), '$class'})):getTargetLayer(get({This, waypointPathRunnable})));
-                    false ->
-                    erlang:error({'Exception', "Should not happen"})
-                end
-                end;
-                false ->
-                throw({'$return', ok})
-            end;
-            false -> ok
-        end,
-        (get({This, '$class'})):processTargetList(This),
-        case (not (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable}))) of
-            true ->
-            (get({This, '$class'})):processWaypoint(This);
-            false ->
-            throw({'$return', ok})
-        end,
-        case (not (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable}))) of
-            true ->
-            (get({This, '$class'})):processTargeting(This);
-            false ->
-            throw({'$return', ok})
-        end,
-        case (not (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable}))) of
-            true ->
-            (get({This, '$class'})):teleportIfNoProgress(This);
-            false ->
-            throw({'$return', ok})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-onEnemyMovement(This, LayerInterface) ->
-        AnotherTargetDistance = (get({get({This, layerDistanceUtil}), '$class'})):getDistance(get({This, layerDistanceUtil}), get({This, associatedAdvancedRTSGameLayer}), LayerInterface),
-        case (LayerInterface =:= get({This, currentTargetLayerInterfaceP})) of
-            true ->
-            (get({This, '$class'})):setCurrentTargetDistance(This, AnotherTargetDistance);
-            false ->
-            (get({This, '$class'})):processPossibleTarget(This, LayerInterface, AnotherTargetDistance)
-        end.
-
-% throws Exception
-processPossibleTarget(This, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
-        IsShorterThanCurrentTargetDistance = ((get({This, '$class'})):getCurrentTargetDistance(This) > AnotherTargetDistance),
-        IsCurrentTargetDestroyed = ((get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso (get({get({This, currentTargetLayerInterfaceP}), '$class'})):isDestroyed(get({This, currentTargetLayerInterfaceP}))),
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processPossibleTarget(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, LayerInterface, AnotherTargetDistance, IsShorterThanCurrentTargetDistance, IsCurrentTargetDestroyed),
-        case (((get({This, '$class'})):isWaypointListEmptyOrOnlyTargets(This) andalso (get({This, '$class'})):isInSensorRange(This, LayerInterface, AnotherTargetDistance)) andalso ((IsShorterThanCurrentTargetDistance orelse IsCurrentTargetDestroyed))) of
-            true ->
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processSetTarget(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, LayerInterface, AnotherTargetDistance),
-            (get({This, '$class'})):setTarget(This, LayerInterface, AnotherTargetDistance);
-            false ->
-            case ((get({This, '$class'})):isCloseRange(This, LayerInterface, AnotherTargetDistance) andalso ((IsShorterThanCurrentTargetDistance orelse IsCurrentTargetDestroyed))) of
-            true ->
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processPossibleTargetCloser(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, LayerInterface, AnotherTargetDistance),
-            (get({This, '$class'})):setTarget(This, LayerInterface, AnotherTargetDistance);
-            false -> ok
-        end
-        end.
-
-% throws Exception
-teleportIfNoProgress(This) ->
-        case ((get({This, '$class'})):isTrackingWaypoint(This) orelse (fun(Target_N69145) -> (get({Target_N69145, '$class'})):isDestroyed(Target_N69145) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getParentLayer(get({This, associatedAdvancedRTSGameLayer})))) of
-            true ->
-            case ((get({get({This, progressTimeDelayHelper}), '$class'})):isTimeTNT(get({This, progressTimeDelayHelper})) andalso (get({This, nextUnvisitedPathGeographicMapCellPosition}) =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'}))) of
-                true ->
-                (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):teleportTo(get({This, associatedAdvancedRTSGameLayer}), get({This, nextUnvisitedPathGeographicMapCellPosition}));
-                false -> ok
-            end,
-            case (fun(Target_N69289) -> (get({Target_N69289, '$class'})):isTimeTNT(Target_N69289) end)((get({This, '$class'})):getCompleteTimeDelayHelper(This)) of
-                true ->
-                GeographicMapCellPosition = (fun(Target_N69334) -> (get({Target_N69334, '$class'})):get(Target_N69334, ((get({get({This, currentGeographicMapCellHistoryP}), '$class'})):getSize(get({This, currentGeographicMapCellHistoryP})) - 1)) end)((get({get({This, currentGeographicMapCellHistoryP}), '$class'})):getTracked(get({This, currentGeographicMapCellHistoryP}))),
-                (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):teleportTo(get({This, associatedAdvancedRTSGameLayer}), GeographicMapCellPosition);
-                false -> ok
-            end;
-            false -> ok
-        end.
-
-% throws Exception
-setTarget(This, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):setTarget(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, LayerInterface, AnotherTargetDistance),
-        (fun(Target_N69564) -> (get({Target_N69564, '$class'})):update(Target_N69564, get({get({This, unitWaypointStrings}), 'TARGET'}), get({'BasicColorFactory':getInstance(), 'GREEN'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-        (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):setLoad(get({This, associatedAdvancedRTSGameLayer}), 0),
-        (get({This, '$class'})):setCurrentTargetDistance(This, AnotherTargetDistance),
-        (get({This, '$class'})):setCurrentTargetLayerInterface(This, LayerInterface),
-        (get({This, '$class'})):setTrackingWaypoint(This, false),
-        (get({get({This, targetList}), '$class'})):clear(get({This, targetList})),
-        case ((not (get({This, '$class'})):isCloseRange(This, LayerInterface, AnotherTargetDistance)) andalso (get({This, '$class'})):canInsertWaypoint(This, 0, get({This, currentTargetLayerInterfaceP}))) of
-            true ->
-            GeographicMapCellPosition = (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCurrentGeographicMapCellPosition(get({This, associatedAdvancedRTSGameLayer})),
-            PathFindingLayerInterface = (get({This, currentTargetLayerInterfaceP})),
-            Waypoint = (fun(Target_N69986) -> (get({Target_N69986, '$class'})):getWaypoint(Target_N69986) end)((get({PathFindingLayerInterface, '$class'})):getWaypointBehavior(PathFindingLayerInterface)),
-            List = (get({Waypoint, '$class'})):getPathsListFromCacheOnly(Waypoint, GeographicMapCellPosition),
-            (get({This, '$class'})):setWaypointPathsList(This, List),
-            case (get({This, waypointPathsListP}) =:= undefined) of
-                true ->
-                put({This, targetWithoutCachedPathLayerInterface}, get({This, currentTargetLayerInterfaceP}));
-                false ->
-                case ((get({get({This, waypointPathsListP}), '$class'})):size(get({This, waypointPathsListP})) =/= 0) of
-                true ->
-                (get({This, '$class'})):setTargetPath(This);
-                false -> ok
-            end
-            end;
-            false -> ok
-        end.
-
-% throws Exception
-setTargetPath(This) ->
-        try
-        case (get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
-            true ->
-            case (get({get({This, currentTargetLayerInterfaceP}), '$class'})):isDestroyed(get({This, currentTargetLayerInterfaceP})) of
-                true ->
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):setTargetPath(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
-                (fun(Target_N70437) -> (get({Target_N70437, '$class'})):update(Target_N70437, get({get({This, unitWaypointStrings}), 'KILL'}), get({get({This, basicColorFactory}), 'ORANGE'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-                (get({This, '$class'})):clearTarget(This),
-                throw({'$return', ok});
-                false -> ok
-            end,
-            case (get({This, currentTargetLayerInterfaceP}) =:= (get({get({This, waypointPathRunnable}), '$class'})):getTargetLayer(get({This, waypointPathRunnable}))) of
-                true ->
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):setTargetPathIgnoreNewPath(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This),
-                (get({This, '$class'})):insertWaypoint(This, 0, get({This, currentTargetLayerInterfaceP})),
-                (get({This, '$class'})):setRandomGeographicMapCellHistory(This, get({This, waypointPathsListP}));
-                false -> ok
-            end;
-            false -> ok
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList) ->
-        (get({This, '$class'})):setCurrentPathGeographicMapCellPosition(This, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-        put({This, nextUnvisitedPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-        'UnitWaypointBehavior':setGeographicMapCellHistoryPath(This, GeographicMapCellPositionBasicArrayList).
-
-% throws Exception
-processWaypoint(This) ->
-        try
-        Size = (get({get({This, targetList}), '$class'})):size(get({This, targetList})),
-        case (Size > 0) of
-            true ->
-            TargetLayer = (get({get({This, targetList}), '$class'})):get(get({This, targetList}), 0),
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processWaypoint(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, TargetLayer, Size),
-            case (get({TargetLayer, '$class'})):isDestroyed(TargetLayer) of
-                true ->
-                (fun(Target_N72005) -> (get({Target_N72005, '$class'})):update(Target_N72005, get({get({This, unitWaypointStrings}), 'WAYPOINT_DESTROYED_SHORT'}), get({get({This, basicColorFactory}), 'YELLOW'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-                (get({This, '$class'})):removeWaypoint(This, TargetLayer, get({get({This, unitWaypointStrings}), 'WAYPOINT_DESTROYED'}));
-                false ->
-                GeographicMapCellPosition = (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCurrentGeographicMapCellPosition(get({This, associatedAdvancedRTSGameLayer})),
-                case (get({This, '$class'})):isTrackingWaypoint(This) of
-                    true ->
-                    (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processWaypointTracked(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This),
-                    case (get({This, '$class'})):visitIfAtMidPoint(This, GeographicMapCellPosition) of
-                        true ->
-                        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processWaypointTrackedVisit(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), GeographicMapCellPosition);
-                        false -> ok
-                    end,
-                    case ((get({get({This, currentGeographicMapCellHistoryP}), '$class'})):isAllVisited2(get({This, currentGeographicMapCellHistoryP})) andalso (get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
-                        true ->
-                        OldWaypointLayer = get({This, currentTargetLayerInterfaceP}),
-                        (fun(Target_N71806) -> (get({Target_N71806, '$class'})):visit(Target_N71806, get({This, associatedAdvancedRTSGameLayer})) end)((fun(Target_N71813) -> (get({Target_N71813, '$class'})):getWaypoint(Target_N71813) end)((get({OldWaypointLayer, '$class'})):getWaypointBehavior(OldWaypointLayer))),
-                        (fun(Target_N71860) -> (get({Target_N71860, '$class'})):update(Target_N71860, get({get({This, unitWaypointStrings}), 'ALL_VISITED_SHORT'}), get({get({This, basicColorFactory}), 'GREEN'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-                        (get({This, '$class'})):removeWaypoint(This, get({This, currentTargetLayerInterfaceP}), get({get({This, unitWaypointStrings}), 'ALL_VISITED'}));
-                        false -> ok
-                    end;
-                    false ->
-                    case ((get({This, currentTargetLayerInterfaceP}) =:= undefined) orelse get({This, waypointOverridesAttacking})) of
-                    true ->
-                    List = (fun(Target_N71262) -> (get({Target_N71262, '$class'})):getPathsListFromCacheOnly(Target_N71262, GeographicMapCellPosition) end)((fun(Target_N71269) -> (get({Target_N71269, '$class'})):getWaypoint(Target_N71269) end)((get({TargetLayer, '$class'})):getWaypointBehavior(TargetLayer))),
-                    (get({This, '$class'})):setWaypointPathsList(This, List),
-                    case (get({This, waypointPathsListP}) =:= undefined) of
-                        true ->
-                        put({This, waitingOnWaypointPath}, true),
-                        (fun(Target_N71405) -> (get({Target_N71405, '$class'})):update(Target_N71405, get({get({This, unitWaypointStrings}), 'THINKING'}), get({get({This, basicColorFactory}), 'GREEN'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-                        (get({This, '$class'})):runWaypointPathTask(This, TargetLayer),
-                        throw({'$return', ok});
-                        false -> ok
-                    end,
-                    (get({This, '$class'})):setWaypointPath(This, TargetLayer);
-                    false -> ok
+  def jm_processTick(this, p_allBinaryLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+        if JR.call(JR.get(this, :waypointPathRunnable), :jm_isRunning, []) do
+            if (JR.get(this, :waypointPathsListP) != UnitWaypointBehavior2.jstatic_runningWaypointPathList()) do
+                JR.call(JR.get(this, :waypointPathRunnable), :jm_setRunning, [false])
+                if JR.get(this, :waitingOnTargetPath) do
+                    JR.call(this, :jm_setTargetPath, [])
+                else
+                    if JR.get(this, :waitingOnWaypointPath) do
+                    JR.call(this, :jm_setWaypointPath, [JR.call(JR.get(this, :waypointPathRunnable), :jm_getTargetLayer, [])])
+                else
+                    throw({:jexception, JR.exception("Exception", "Should not happen")})
                 end
                 end
-            end;
-            false -> ok
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-wander(This) ->
-        case (get({get({This, currentGeographicMapCellHistoryP}), '$class'})):isAllVisited2(get({This, currentGeographicMapCellHistoryP})) of
-            true ->
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):wander(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
-            (fun(Target_N72240) -> (get({Target_N72240, '$class'})):update(Target_N72240, get({get({This, unitWaypointStrings}), 'WANDERING'}), get({get({This, basicColorFactory}), 'RED'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-            (get({get({This, wanderPathsList}), '$class'})):clear(get({This, wanderPathsList})),
-            (get({get({This, wanderPathsList}), '$class'})):add(get({This, wanderPathsList}), (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getSurroundingGeographicMapCellPositionList(get({This, associatedAdvancedRTSGameLayer}))),
-            (get({This, '$class'})):setRandomGeographicMapCellHistory(This, get({This, wanderPathsList}));
-            false -> ok
-        end,
-        (get({This, '$class'})):visitIfAtMidPoint(This, (get({This, '$class'})):getCurrentPathGeographicMapCellPosition(This)),
-        (get({This, '$class'})):updateCurrentPathGeographicMapCellPosition(This),
-        (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):trackTo(get({This, associatedAdvancedRTSGameLayer}), get({get({This, unitWaypointStrings}), 'NEXT_PATH_NODE'})).
-
-visitIfAtMidPoint(This, GeographicMapCellPosition) ->
-        try
-        UnitLayer = get({This, associatedAdvancedRTSGameLayer}),
-        case ((GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) andalso (get({This, nextUnvisitedPathGeographicMapCellPosition}) =:= GeographicMapCellPosition)) of
-            true ->
-            Point = (get({GeographicMapCellPosition, '$class'})):getMidPoint(GeographicMapCellPosition),
-            AfterNextPoint = (get({get({This, afterNextUnvisitedPathGeographicMapCellPosition}), '$class'})):getMidPoint(get({This, afterNextUnvisitedPathGeographicMapCellPosition})),
-            put({local, beyondMidPoint}, true),
-            case ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) =:= (get({get({This, afterNextUnvisitedPathGeographicMapCellPosition}), '$class'})):getColumn(get({This, afterNextUnvisitedPathGeographicMapCellPosition}))) of
-                true ->
-                ok;
-                false ->
-                case ((get({Point, '$class'})):getX(Point) < (get({AfterNextPoint, '$class'})):getX(AfterNextPoint)) of
-                true ->
-                case (((get({UnitLayer, '$class'})):getXP(UnitLayer) + (get({UnitLayer, '$class'})):getHalfWidth(UnitLayer)) < (get({Point, '$class'})):getX(Point)) of
-                    true ->
-                    put({local, beyondMidPoint}, false);
-                    false -> ok
-                end;
-                false ->
-                case (((get({UnitLayer, '$class'})):getXP(UnitLayer) + (get({UnitLayer, '$class'})):getHalfWidth(UnitLayer)) > (get({Point, '$class'})):getX(Point)) of
-                    true ->
-                    put({local, beyondMidPoint}, false);
-                    false -> ok
-                end
-            end
-            end,
-            case ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) =:= (get({get({This, afterNextUnvisitedPathGeographicMapCellPosition}), '$class'})):getRow(get({This, afterNextUnvisitedPathGeographicMapCellPosition}))) of
-                true ->
-                ok;
-                false ->
-                case ((get({Point, '$class'})):getY(Point) < (get({AfterNextPoint, '$class'})):getY(AfterNextPoint)) of
-                true ->
-                case (((get({UnitLayer, '$class'})):getYP(UnitLayer) + (get({UnitLayer, '$class'})):getHalfHeight(UnitLayer)) < (get({Point, '$class'})):getY(Point)) of
-                    true ->
-                    put({local, beyondMidPoint}, false);
-                    false -> ok
-                end;
-                false ->
-                case (((get({UnitLayer, '$class'})):getYP(UnitLayer) + (get({UnitLayer, '$class'})):getHalfHeight(UnitLayer)) > (get({Point, '$class'})):getY(Point)) of
-                    true ->
-                    put({local, beyondMidPoint}, false);
-                    false -> ok
-                end
-            end
-            end,
-            case get({local, beyondMidPoint}) of
-                true ->
-                throw({'$return', (get({get({This, currentGeographicMapCellHistoryP}), '$class'})):visit(get({This, currentGeographicMapCellHistoryP}), GeographicMapCellPosition)});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-processTargetList(This) ->
-        put({This, targetWithoutCachedPathLayerInterface}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-        lists:foreach(fun(Index) ->
-            LayerInterface = (fun(Target_N73521) -> (get({Target_N73521, '$class'})):get(Target_N73521, Index) end)((get({This, '$class'})):getPossibleTargetList(This)),
-            case (get({LayerInterface, '$class'})):isDestroyed(LayerInterface) of
-                true ->
-                (fun(Target_N73636) -> (get({Target_N73636, '$class'})):remove(Target_N73636, LayerInterface) end)((get({This, '$class'})):getPossibleTargetList(This));
-                false ->
-                (get({This, '$class'})):onEnemyMovement(This, LayerInterface)
-            end
-        end, lists:seq(((fun(Target_N73707) -> (get({Target_N73707, '$class'})):size(Target_N73707) end)((get({This, '$class'})):getPossibleTargetList(This)) - 1), 0, -1)),
-        case (get({This, targetWithoutCachedPathLayerInterface}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
-            true ->
-            put({This, waitingOnTargetPath}, true),
-            (fun(Target_N73827) -> (get({Target_N73827, '$class'})):update(Target_N73827, get({get({This, unitWaypointStrings}), 'THINKING_ABOUT_TARGET'}), get({get({This, basicColorFactory}), 'GREEN'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-            (get({This, '$class'})):runWaypointPathTask(This, get({This, currentTargetLayerInterfaceP}));
-            false -> ok
-        end,
-        (fun(Target_N73947) -> (get({Target_N73947, '$class'})):clear(Target_N73947) end)((get({This, '$class'})):getPossibleTargetList(This)).
-
-% throws Exception
-processTargeting(This) ->
-        try
-        case ((get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) andalso (((get({This, '$class'})):isInSensorRange(This, get({This, currentTargetLayerInterfaceP}), (get({This, '$class'})):getCurrentTargetDistance(This)) orelse (get({This, '$class'})):isTrackingWaypoint(This)))) of
-            true ->
-            case (get({get({This, currentTargetLayerInterfaceP}), '$class'})):isDestroyed(get({This, currentTargetLayerInterfaceP})) of
-                true ->
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):targetDestroyed(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
-                (fun(Target_N74379) -> (get({Target_N74379, '$class'})):update(Target_N74379, get({get({This, unitWaypointStrings}), 'KILL'}), get({get({This, basicColorFactory}), 'ORANGE'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-                (get({This, '$class'})):clearTarget(This),
-                throw({'$return', ok});
-                false -> ok
-            end,
-            put({local, dx}, 0),
-            put({local, dy}, 0),
-            case (get({This, '$class'})):isTrackingWaypoint(This) of
-                true ->
-                (get({This, '$class'})):updateCurrentPathGeographicMapCellPosition(This),
-                Point = (get({get({This, nextUnvisitedPathGeographicMapCellPosition}), '$class'})):getMidPoint(get({This, nextUnvisitedPathGeographicMapCellPosition})),
-                put({local, dx}, (((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getXP(get({This, associatedAdvancedRTSGameLayer})) + (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getHalfWidth(get({This, associatedAdvancedRTSGameLayer}))) - (get({Point, '$class'})):getX(Point))),
-                put({local, dy}, (((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getYP(get({This, associatedAdvancedRTSGameLayer})) + (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getHalfHeight(get({This, associatedAdvancedRTSGameLayer}))) - (get({Point, '$class'})):getY(Point))),
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processTargeting(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), get({local, dx}), get({local, dy}));
-                false ->
-                (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):processTargetingNonWayPoint(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), get({local, dx}), get({local, dy})),
-                put({local, dx}, ((((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getXP(get({This, associatedAdvancedRTSGameLayer})) + (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getHalfWidth(get({This, associatedAdvancedRTSGameLayer})))) - (((get({get({This, currentTargetLayerInterfaceP}), '$class'})):getXP(get({This, currentTargetLayerInterfaceP})) + (get({get({This, currentTargetLayerInterfaceP}), '$class'})):getHalfWidth(get({This, currentTargetLayerInterfaceP})))))),
-                put({local, dy}, ((((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getYP(get({This, associatedAdvancedRTSGameLayer})) + (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getHalfHeight(get({This, associatedAdvancedRTSGameLayer})))) - (((get({get({This, currentTargetLayerInterfaceP}), '$class'})):getYP(get({This, currentTargetLayerInterfaceP})) + (get({get({This, currentTargetLayerInterfaceP}), '$class'})):getHalfHeight(get({This, currentTargetLayerInterfaceP}))))))
-            end,
-            (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):trackToDXY(get({This, associatedAdvancedRTSGameLayer}), get({local, dx}), get({local, dy}));
-            false ->
-            case (fun(Target_N74111) -> (get({Target_N74111, '$class'})):isDestroyed(Target_N74111) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getParentLayer(get({This, associatedAdvancedRTSGameLayer}))) of
-                true ->
-                (get({This, '$class'})):wander(This);
-                false ->
-                case get({get({This, associatedAdvancedRTSGameLayer}), showMoreCaptionStates}) of
-                    true ->
-                    (fun(Target_N74173) -> (get({Target_N74173, '$class'})):update(Target_N74173, get({get({This, unitWaypointStrings}), 'STOP'}), get({get({This, basicColorFactory}), 'YELLOW'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer})));
-                    false -> ok
-                end,
-                (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):allStop(get({This, associatedAdvancedRTSGameLayer}))
+            else
+                throw({:jreturn, nil})
             end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.call(this, :jm_processTargetList, [])
+        if !JR.call(JR.get(this, :waypointPathRunnable), :jm_isRunning, []) do
+            JR.call(this, :jm_processWaypoint, [])
+        else
+            throw({:jreturn, nil})
+        end
+        if !JR.call(JR.get(this, :waypointPathRunnable), :jm_isRunning, []) do
+            JR.call(this, :jm_processTargeting, [])
+        else
+            throw({:jreturn, nil})
+        end
+        if !JR.call(JR.get(this, :waypointPathRunnable), :jm_isRunning, []) do
+            JR.call(this, :jm_teleportIfNoProgress, [])
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
 
-updateCurrentPathGeographicMapCellPosition(This) ->
-        (get({This, '$class'})):setLastPathGeographicMapCellPosition(This, (get({This, '$class'})):getCurrentPathGeographicMapCellPosition(This)),
-        (get({This, '$class'})):setCurrentPathGeographicMapCellPosition(This, get({This, nextUnvisitedPathGeographicMapCellPosition})),
-        put({This, nextUnvisitedPathGeographicMapCellPosition}, (get({get({This, currentGeographicMapCellHistoryP}), '$class'})):getFirstUnvisited(get({This, currentGeographicMapCellHistoryP}))),
-        put({This, afterNextUnvisitedPathGeographicMapCellPosition}, (get({get({This, currentGeographicMapCellHistoryP}), '$class'})):getAfterIfNotLast(get({This, currentGeographicMapCellHistoryP}), get({This, nextUnvisitedPathGeographicMapCellPosition}))),
-        case ((get({This, '$class'})):getCurrentPathGeographicMapCellPosition(This) =/= get({This, nextUnvisitedPathGeographicMapCellPosition})) of
-            true ->
-            (get({get({This, progressTimeDelayHelper}), '$class'})):setStartTimeTNT(get({This, progressTimeDelayHelper}));
-            false -> ok
-        end.
 
-% throws Exception
-setWaypointPath(This, WaypointLayer) ->
-        case ((get({get({This, waypointPathsListP}), '$class'})):size(get({This, waypointPathsListP})) =/= 0) of
-            true ->
-            (get({This, '$class'})):setCurrentTargetLayerInterface(This, WaypointLayer),
-            MAX = get({'Integer', 'MAX_VALUE'}),
-            (get({This, '$class'})):setCurrentTargetDistance(This, MAX),
-            (get({This, '$class'})):setRandomGeographicMapCellHistory(This, get({This, waypointPathsListP}));
-            false ->
-            (fun(Target_N75500) -> (get({Target_N75500, '$class'})):visit(Target_N75500, get({This, associatedAdvancedRTSGameLayer})) end)((fun(Target_N75507) -> (get({Target_N75507, '$class'})):getWaypoint(Target_N75507) end)((get({WaypointLayer, '$class'})):getWaypointBehavior(WaypointLayer))),
-            (fun(Target_N75554) -> (get({Target_N75554, '$class'})):update(Target_N75554, get({get({This, unitWaypointStrings}), 'ALREADY_THERE_SHORT'}), get({get({This, basicColorFactory}), 'YELLOW'})) end)((get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getCaptionAnimationHelper(get({This, associatedAdvancedRTSGameLayer}))),
-            (get({This, '$class'})):removeWaypoint(This, WaypointLayer, get({get({This, unitWaypointStrings}), 'ALREADY_THERE'}))
-        end.
+  def jm_onEnemyMovement(this, p_layerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+        JR.lset(f, :anotherTargetDistance, JR.call(JR.get(this, :layerDistanceUtil), :jm_getDistance, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :layerInterface)]))
+        if (JR.lget(f, :layerInterface) == JR.get(this, :currentTargetLayerInterfaceP)) do
+            JR.call(this, :jm_setCurrentTargetDistance, [JR.lget(f, :anotherTargetDistance)])
+        else
+            JR.call(this, :jm_processPossibleTarget, [JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])
+        end
+    end)
+  end
 
-% throws Exception
-runWaypointPathTask(This, WaypointLayer) ->
-        (get({This, '$class'})):setWaypointPathsList(This, get({'UnitWaypointBehavior2', runningWaypointPathList})),
-        case (get({get({This, waypointPathRunnable}), '$class'})):isRunning(get({This, waypointPathRunnable})) of
-            true ->
-            erlang:error({'Exception', "Should never be running here"});
-            false -> ok
-        end,
-        (get({get({This, waypointPathRunnable}), '$class'})):setRunning(get({This, waypointPathRunnable}), true),
-        (get({get({This, waypointPathRunnable}), '$class'})):setUnitLayer(get({This, waypointPathRunnable}), get({This, associatedAdvancedRTSGameLayer})),
-        (get({get({This, waypointPathRunnable}), '$class'})):setTargetLayer(get({This, waypointPathRunnable}), WaypointLayer),
-        (get({get({This, pathFindingThreadPool}), '$class'})):runTask(get({This, pathFindingThreadPool}), get({This, waypointPathRunnable})).
 
-% throws Exception
-removeWaypoint(This, WaypointLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):removeWaypoint(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, WaypointLayer, Reason),
-        (get({get({This, targetList}), '$class'})):remove(get({This, targetList}), WaypointLayer),
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):removeWaypointList(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), This, get({This, targetList})),
-        case (get({This, currentTargetLayerInterfaceP}) =:= WaypointLayer) of
-            true ->
-            (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):removeWaypointClear(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
-            (get({This, '$class'})):clearTarget(This);
-            false -> ok
-        end.
+  def jm_processPossibleTarget(this, p_layerInterface, p_anotherTargetDistance) when is_integer(p_anotherTargetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+        JR.lset(f, :isShorterThanCurrentTargetDistance, (JR.call(this, :jm_getCurrentTargetDistance, []) > JR.lget(f, :anotherTargetDistance)))
+        JR.lset(f, :isCurrentTargetDestroyed, ((JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_isDestroyed, [])))
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processPossibleTarget, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance), JR.lget(f, :isShorterThanCurrentTargetDistance), JR.lget(f, :isCurrentTargetDestroyed)])
+        if ((JR.call(this, :jm_isWaypointListEmptyOrOnlyTargets, []) && JR.call(this, :jm_isInSensorRange, [JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])) && ((JR.lget(f, :isShorterThanCurrentTargetDistance) || JR.lget(f, :isCurrentTargetDestroyed)))) do
+            JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processSetTarget, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])
+            JR.call(this, :jm_setTarget, [JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])
+        else
+            if (JR.call(this, :jm_isCloseRange, [JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)]) && ((JR.lget(f, :isShorterThanCurrentTargetDistance) || JR.lget(f, :isCurrentTargetDestroyed)))) do
+            JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processPossibleTargetCloser, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])
+            JR.call(this, :jm_setTarget, [JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])
+        end
+        end
+    end)
+  end
 
-% throws Exception
-clearTarget(This) ->
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):clearTarget(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer})),
-        (get({This, '$class'})):setCurrentTargetLayerInterface(This, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-        (get({This, '$class'})):setTrackingWaypoint(This, false),
-        MAX = get({'Integer', 'MAX_VALUE'}),
-        (get({This, '$class'})):setCurrentTargetDistance(This, MAX),
-        (fun(Target_N76725) -> (get({Target_N76725, '$class'})):fireEvent(Target_N76725, (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):getTrackingEvent(get({This, associatedAdvancedRTSGameLayer}))) end)('TrackingEventHandler':getInstance()).
+  def jm_processPossibleTarget(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_processPossibleTarget, [this, a1, a2])
 
-isWaypointListEmptyOrOnlyTargets(This) ->
-        try
-        List = get({This, targetList}),
-        case ((get({List, '$class'})):size(List) =:= 0) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        lists:foreach(fun(Index) ->
-            LayerInterface = (get({List, '$class'})):get(List, Index),
-            case (get({LayerInterface, '$class'})):isWaypointListEmptyOrOnlyTargets(LayerInterface) of
-                true ->
-                throw({'$return', false});
-                false -> ok
+
+  def jm_teleportIfNoProgress(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.call(this, :jm_isTrackingWaypoint, []) || JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getParentLayer, []), :jm_isDestroyed, [])) do
+            if (JR.call(JR.get(this, :progressTimeDelayHelper), :jm_isTimeTNT, []) && (JR.get(this, :nextUnvisitedPathGeographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) do
+                JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_teleportTo, [JR.get(this, :nextUnvisitedPathGeographicMapCellPosition)])
             end
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            if JR.call(JR.call(this, :jm_getCompleteTimeDelayHelper, []), :jm_isTimeTNT, []) do
+                JR.lset(f, :geographicMapCellPosition, JR.call(JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getTracked, []), :jm_get, [(JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getSize, []) - 1)]))
+                JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_teleportTo, [JR.lget(f, :geographicMapCellPosition)])
+            end
+        end
+    end)
+  end
 
-isCloseRange(This, LayerInterface, TargetDistance) when is_integer(TargetDistance) ->
-        (TargetDistance < (get({This, closeRange}) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))).
 
-isInSensorRange(This, LayerInterface, TargetDistance) when is_integer(TargetDistance) ->
-        (TargetDistance < (get({This, sensorRange}) + (get({LayerInterface, '$class'})):getHalfHeight(LayerInterface))).
+  def jm_setTarget(this, p_layerInterface, p_anotherTargetDistance) when is_integer(p_anotherTargetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_setTarget, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)])
+        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :TARGET), JR.get(BasicColorFactory.jm_getInstance(), :GREEN)])
+        JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_setLoad, [0])
+        JR.call(this, :jm_setCurrentTargetDistance, [JR.lget(f, :anotherTargetDistance)])
+        JR.call(this, :jm_setCurrentTargetLayerInterface, [JR.lget(f, :layerInterface)])
+        JR.call(this, :jm_setTrackingWaypoint, [false])
+        JR.call(JR.get(this, :targetList), :jm_clear, [])
+        if (!JR.call(this, :jm_isCloseRange, [JR.lget(f, :layerInterface), JR.lget(f, :anotherTargetDistance)]) && JR.call(this, :jm_canInsertWaypoint, [0, JR.get(this, :currentTargetLayerInterfaceP)])) do
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCurrentGeographicMapCellPosition, []))
+            JR.lset(f, :pathFindingLayerInterface, (JR.get(this, :currentTargetLayerInterfaceP)))
+            JR.lset(f, :waypoint, JR.call(JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getWaypointBehavior, []), :jm_getWaypoint, []))
+            JR.lset(f, :list, JR.call(JR.lget(f, :waypoint), :jm_getPathsListFromCacheOnly, [JR.lget(f, :geographicMapCellPosition)]))
+            JR.call(this, :jm_setWaypointPathsList, [JR.lget(f, :list)])
+            if (JR.get(this, :waypointPathsListP) == nil) do
+                JR.put(this, :targetWithoutCachedPathLayerInterface, JR.get(this, :currentTargetLayerInterfaceP))
+            else
+                if (JR.call(JR.get(this, :waypointPathsListP), :jm_size, []) != 0) do
+                JR.call(this, :jm_setTargetPath, [])
+            end
+            end
+        end
+    end)
+  end
 
-getCurrentTargetingStateString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        case (get({This, currentTargetLayerInterfaceP}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'UnitWaypointBehavior2', 'TARGET_LAYER'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, currentTargetLayerInterfaceP}), '$class'})):getName(get({This, currentTargetLayerInterfaceP}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " with "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'UnitWaypointBehavior2', 'TARGET_DISTANCE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({This, '$class'})):getCurrentTargetDistance(This)));
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setTarget(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_setTarget, [this, a1, a2])
 
-% throws Exception
-addWaypointFromUser(This, AdvancedRTSGameLayer) ->
-        case (get({AdvancedRTSGameLayer, '$class'})):isDestroyed(AdvancedRTSGameLayer) of
-            true ->
-            erlang:error({'Exception', lists:concat(["Trying to add a dead: ", AdvancedRTSGameLayer])});
-            false -> ok
-        end,
-        (get({get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), '$class'})):addWaypointFromUser(get({get({This, associatedAdvancedRTSGameLayer}), waypoint2LogHelperP}), get({This, associatedAdvancedRTSGameLayer}), AdvancedRTSGameLayer),
-        (get({get({This, targetList}), '$class'})):clear(get({This, targetList})),
-        (get({get({This, targetList}), '$class'})):add(get({This, targetList}), AdvancedRTSGameLayer),
-        (get({This, '$class'})):clearTarget(This).
 
-% throws Exception
-addBuildingChase(This, AllbinaryLayer, CellPosition) ->
-        case (not (fun(Target_N79048) -> (get({Target_N79048, '$class'})):contains(Target_N79048, AllbinaryLayer) end)((get({get({This, buildingSteeringVisitor}), '$class'})):getList(get({This, buildingSteeringVisitor})))) of
-            true ->
-            (fun(Target_N79095) -> (get({Target_N79095, '$class'})):add(Target_N79095, AllbinaryLayer) end)((get({get({This, buildingSteeringVisitor}), '$class'})):getList(get({This, buildingSteeringVisitor}))),
-            (fun(Target_N79137) -> (get({Target_N79137, '$class'})):add(Target_N79137, CellPosition) end)((get({get({This, buildingSteeringVisitor}), '$class'})):getPositionList(get({This, buildingSteeringVisitor})));
-            false -> ok
-        end,
-        case (not (fun(Target_N79190) -> (get({Target_N79190, '$class'})):contains(Target_N79190, get({This, buildingSteeringVisitor})) end)((get({This, '$class'})):getSteeringVisitorList(This))) of
-            true ->
-            (fun(Target_N79232) -> (get({Target_N79232, '$class'})):add(Target_N79232, get({This, buildingSteeringVisitor})) end)((get({This, '$class'})):getSteeringVisitorList(This));
-            false -> ok
-        end.
+  def jm_setTargetPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
+            if JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_isDestroyed, []) do
+                JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_setTargetPath, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :KILL), JR.get(JR.get(this, :basicColorFactory), :ORANGE)])
+                JR.call(this, :jm_clearTarget, [])
+                throw({:jreturn, nil})
+            end
+            if (JR.get(this, :currentTargetLayerInterfaceP) == JR.call(JR.get(this, :waypointPathRunnable), :jm_getTargetLayer, [])) do
+                JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_setTargetPathIgnoreNewPath, [JR.get(this, :associatedAdvancedRTSGameLayer), this])
+                JR.call(this, :jm_insertWaypoint, [0, JR.get(this, :currentTargetLayerInterfaceP)])
+                JR.call(this, :jm_setRandomGeographicMapCellHistory, [JR.get(this, :waypointPathsListP)])
+            end
+        end
+    end)
+  end
 
-% throws Exception
-buildingChase(This, AllbinaryLayer, CellPosition) ->
-        (get({get({This, associatedAdvancedRTSGameLayer}), '$class'})):buildingChase(get({This, associatedAdvancedRTSGameLayer}), AllbinaryLayer, CellPosition).
-% Java nested class BuildingSteeringVisitor: move it to its own module 'BuildingSteeringVisitor'
+
+  def jm_setGeographicMapCellHistoryPath(this, p_geographicMapCellPositionBasicArrayList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
+        JR.call(this, :jm_setCurrentPathGeographicMapCellPosition, [SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()])
+        JR.put(this, :nextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        UnitWaypointBehavior.jm_setGeographicMapCellHistoryPath(this, JR.lget(f, :geographicMapCellPositionBasicArrayList))
+    end)
+  end
+
+
+  def jm_processWaypoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :size, JR.call(JR.get(this, :targetList), :jm_size, []))
+        if (JR.lget(f, :size) > 0) do
+            JR.lset(f, :targetLayer, JR.call(JR.get(this, :targetList), :jm_get, [0]))
+            JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processWaypoint, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.lget(f, :targetLayer), JR.lget(f, :size)])
+            if JR.call(JR.lget(f, :targetLayer), :jm_isDestroyed, []) do
+                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :WAYPOINT_DESTROYED_SHORT), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
+                JR.call(this, :jm_removeWaypoint, [JR.lget(f, :targetLayer), JR.get(JR.get(this, :unitWaypointStrings), :WAYPOINT_DESTROYED)])
+            else
+                JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCurrentGeographicMapCellPosition, []))
+                if JR.call(this, :jm_isTrackingWaypoint, []) do
+                    JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processWaypointTracked, [JR.get(this, :associatedAdvancedRTSGameLayer), this])
+                    if JR.call(this, :jm_visitIfAtMidPoint, [JR.lget(f, :geographicMapCellPosition)]) do
+                        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processWaypointTrackedVisit, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :geographicMapCellPosition)])
+                    end
+                    if (JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_isAllVisited2, []) && (JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
+                        JR.lset(f, :oldWaypointLayer, JR.get(this, :currentTargetLayerInterfaceP))
+                        JR.call(JR.call(JR.call(JR.lget(f, :oldWaypointLayer), :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_visit, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+                        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :ALL_VISITED_SHORT), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+                        JR.call(this, :jm_removeWaypoint, [JR.get(this, :currentTargetLayerInterfaceP), JR.get(JR.get(this, :unitWaypointStrings), :ALL_VISITED)])
+                    end
+                else
+                    if ((JR.get(this, :currentTargetLayerInterfaceP) == nil) || JR.get(this, :waypointOverridesAttacking)) do
+                    JR.lset(f, :list, JR.call(JR.call(JR.call(JR.lget(f, :targetLayer), :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_getPathsListFromCacheOnly, [JR.lget(f, :geographicMapCellPosition)]))
+                    JR.call(this, :jm_setWaypointPathsList, [JR.lget(f, :list)])
+                    if (JR.get(this, :waypointPathsListP) == nil) do
+                        JR.put(this, :waitingOnWaypointPath, true)
+                        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :THINKING), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+                        JR.call(this, :jm_runWaypointPathTask, [JR.lget(f, :targetLayer)])
+                        throw({:jreturn, nil})
+                    end
+                    JR.call(this, :jm_setWaypointPath, [JR.lget(f, :targetLayer)])
+                end
+                end
+            end
+        end
+    end)
+  end
+
+
+  def jm_wander(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_isAllVisited2, []) do
+            JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_wander, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :WANDERING), JR.get(JR.get(this, :basicColorFactory), :RED)])
+            JR.call(JR.get(this, :wanderPathsList), :jm_clear, [])
+            JR.call(JR.get(this, :wanderPathsList), :jm_add, [JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getSurroundingGeographicMapCellPositionList, [])])
+            JR.call(this, :jm_setRandomGeographicMapCellHistory, [JR.get(this, :wanderPathsList)])
+        end
+        JR.call(this, :jm_visitIfAtMidPoint, [JR.call(this, :jm_getCurrentPathGeographicMapCellPosition, [])])
+        JR.call(this, :jm_updateCurrentPathGeographicMapCellPosition, [])
+        JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_trackTo, [JR.get(JR.get(this, :unitWaypointStrings), :NEXT_PATH_NODE)])
+    end)
+  end
+
+
+  def jm_visitIfAtMidPoint(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :unitLayer, JR.get(this, :associatedAdvancedRTSGameLayer))
+        if ((JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) && (JR.get(this, :nextUnvisitedPathGeographicMapCellPosition) == JR.lget(f, :geographicMapCellPosition))) do
+            JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, []))
+            JR.lset(f, :afterNextPoint, JR.call(JR.get(this, :afterNextUnvisitedPathGeographicMapCellPosition), :jm_getMidPoint, []))
+            JR.lset(f, :beyondMidPoint, true)
+            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) == JR.call(JR.get(this, :afterNextUnvisitedPathGeographicMapCellPosition), :jm_getColumn, [])) do
+                nil
+            else
+                if (JR.call(JR.lget(f, :point), :jm_getX, []) < JR.call(JR.lget(f, :afterNextPoint), :jm_getX, [])) do
+                if ((JR.call(JR.lget(f, :unitLayer), :jm_getXP, []) + JR.call(JR.lget(f, :unitLayer), :jm_getHalfWidth, [])) < JR.call(JR.lget(f, :point), :jm_getX, [])) do
+                    JR.lset(f, :beyondMidPoint, false)
+                end
+            else
+                if ((JR.call(JR.lget(f, :unitLayer), :jm_getXP, []) + JR.call(JR.lget(f, :unitLayer), :jm_getHalfWidth, [])) > JR.call(JR.lget(f, :point), :jm_getX, [])) do
+                    JR.lset(f, :beyondMidPoint, false)
+                end
+            end
+            end
+            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) == JR.call(JR.get(this, :afterNextUnvisitedPathGeographicMapCellPosition), :jm_getRow, [])) do
+                nil
+            else
+                if (JR.call(JR.lget(f, :point), :jm_getY, []) < JR.call(JR.lget(f, :afterNextPoint), :jm_getY, [])) do
+                if ((JR.call(JR.lget(f, :unitLayer), :jm_getYP, []) + JR.call(JR.lget(f, :unitLayer), :jm_getHalfHeight, [])) < JR.call(JR.lget(f, :point), :jm_getY, [])) do
+                    JR.lset(f, :beyondMidPoint, false)
+                end
+            else
+                if ((JR.call(JR.lget(f, :unitLayer), :jm_getYP, []) + JR.call(JR.lget(f, :unitLayer), :jm_getHalfHeight, [])) > JR.call(JR.lget(f, :point), :jm_getY, [])) do
+                    JR.lset(f, :beyondMidPoint, false)
+                end
+            end
+            end
+            if JR.lget(f, :beyondMidPoint) do
+                throw({:jreturn, JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_visit, [JR.lget(f, :geographicMapCellPosition)])})
+            end
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_processTargetList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.jm_getNullInstance())
+        JR.lset(f, :index, JR.int32(JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :layerInterface, JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_get, [JR.lget(f, :index)]))
+            if JR.call(JR.lget(f, :layerInterface), :jm_isDestroyed, []) do
+                JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_remove, [JR.lget(f, :layerInterface)])
+            else
+                JR.call(this, :jm_onEnemyMovement, [JR.lget(f, :layerInterface)])
+            end
+        end)
+        if (JR.get(this, :targetWithoutCachedPathLayerInterface) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
+            JR.put(this, :waitingOnTargetPath, true)
+            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :THINKING_ABOUT_TARGET), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+            JR.call(this, :jm_runWaypointPathTask, [JR.get(this, :currentTargetLayerInterfaceP)])
+        end
+        JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_clear, [])
+    end)
+  end
+
+
+  def jm_processTargeting(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if ((JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && ((JR.call(this, :jm_isInSensorRange, [JR.get(this, :currentTargetLayerInterfaceP), JR.call(this, :jm_getCurrentTargetDistance, [])]) || JR.call(this, :jm_isTrackingWaypoint, [])))) do
+            if JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_isDestroyed, []) do
+                JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_targetDestroyed, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :KILL), JR.get(JR.get(this, :basicColorFactory), :ORANGE)])
+                JR.call(this, :jm_clearTarget, [])
+                throw({:jreturn, nil})
+            end
+            JR.lset(f, :dx, 0)
+            JR.lset(f, :dy, 0)
+            if JR.call(this, :jm_isTrackingWaypoint, []) do
+                JR.call(this, :jm_updateCurrentPathGeographicMapCellPosition, [])
+                JR.lset(f, :point, JR.call(JR.get(this, :nextUnvisitedPathGeographicMapCellPosition), :jm_getMidPoint, []))
+                JR.lset(f, :dx, ((JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getXP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfWidth, [])) - JR.call(JR.lget(f, :point), :jm_getX, [])))
+                JR.lset(f, :dy, ((JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getYP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfHeight, [])) - JR.call(JR.lget(f, :point), :jm_getY, [])))
+                JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processTargeting, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :dx), JR.lget(f, :dy)])
+            else
+                JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processTargetingNonWayPoint, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :dx), JR.lget(f, :dy)])
+                JR.lset(f, :dx, (((JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getXP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfWidth, []))) - ((JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getXP, []) + JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfWidth, [])))))
+                JR.lset(f, :dy, (((JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getYP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfHeight, []))) - ((JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getYP, []) + JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))))
+            end
+            JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_trackToDXY, [JR.lget(f, :dx), JR.lget(f, :dy)])
+        else
+            if JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getParentLayer, []), :jm_isDestroyed, []) do
+                JR.call(this, :jm_wander, [])
+            else
+                if JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :showMoreCaptionStates) do
+                    JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :STOP), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
+                end
+                JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_allStop, [])
+            end
+        end
+    end)
+  end
+
+
+  def jm_updateCurrentPathGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_setLastPathGeographicMapCellPosition, [JR.call(this, :jm_getCurrentPathGeographicMapCellPosition, [])])
+        JR.call(this, :jm_setCurrentPathGeographicMapCellPosition, [JR.get(this, :nextUnvisitedPathGeographicMapCellPosition)])
+        JR.put(this, :nextUnvisitedPathGeographicMapCellPosition, JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getFirstUnvisited, []))
+        JR.put(this, :afterNextUnvisitedPathGeographicMapCellPosition, JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getAfterIfNotLast, [JR.get(this, :nextUnvisitedPathGeographicMapCellPosition)]))
+        if (JR.call(this, :jm_getCurrentPathGeographicMapCellPosition, []) != JR.get(this, :nextUnvisitedPathGeographicMapCellPosition)) do
+            JR.call(JR.get(this, :progressTimeDelayHelper), :jm_setStartTimeTNT, [])
+        end
+    end)
+  end
+
+
+  def jm_setWaypointPath(this, p_waypointLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :waypointLayer, p_waypointLayer)
+        if (JR.call(JR.get(this, :waypointPathsListP), :jm_size, []) != 0) do
+            JR.call(this, :jm_setCurrentTargetLayerInterface, [JR.lget(f, :waypointLayer)])
+            JR.lset(f, :MAX, J.Integer.jstatic_MAX_VALUE())
+            JR.call(this, :jm_setCurrentTargetDistance, [JR.lget(f, :MAX)])
+            JR.call(this, :jm_setRandomGeographicMapCellHistory, [JR.get(this, :waypointPathsListP)])
+        else
+            JR.call(JR.call(JR.call(JR.lget(f, :waypointLayer), :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_visit, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :ALREADY_THERE_SHORT), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
+            JR.call(this, :jm_removeWaypoint, [JR.lget(f, :waypointLayer), JR.get(JR.get(this, :unitWaypointStrings), :ALREADY_THERE)])
+        end
+    end)
+  end
+
+
+  def jm_runWaypointPathTask(this, p_waypointLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :waypointLayer, p_waypointLayer)
+        JR.call(this, :jm_setWaypointPathsList, [UnitWaypointBehavior2.jstatic_runningWaypointPathList()])
+        if JR.call(JR.get(this, :waypointPathRunnable), :jm_isRunning, []) do
+            throw({:jexception, JR.exception("Exception", "Should never be running here")})
+        end
+        JR.call(JR.get(this, :waypointPathRunnable), :jm_setRunning, [true])
+        JR.call(JR.get(this, :waypointPathRunnable), :jm_setUnitLayer, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+        JR.call(JR.get(this, :waypointPathRunnable), :jm_setTargetLayer, [JR.lget(f, :waypointLayer)])
+        JR.call(JR.get(this, :pathFindingThreadPool), :jm_runTask, [JR.get(this, :waypointPathRunnable)])
+    end)
+  end
+
+
+  def jm_removeWaypoint(this, p_waypointLayer, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :waypointLayer, p_waypointLayer)
+      JR.lset(f, :reason, p_reason)
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_removeWaypoint, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.lget(f, :waypointLayer), JR.lget(f, :reason)])
+        JR.call(JR.get(this, :targetList), :jm_remove, [JR.lget(f, :waypointLayer)])
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_removeWaypointList, [JR.get(this, :associatedAdvancedRTSGameLayer), this, JR.get(this, :targetList)])
+        if (JR.get(this, :currentTargetLayerInterfaceP) == JR.lget(f, :waypointLayer)) do
+            JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_removeWaypointClear, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+            JR.call(this, :jm_clearTarget, [])
+        end
+    end)
+  end
+
+  def jm_removeWaypoint(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_removeWaypoint, [this, a1, a2])
+
+
+  def jm_clearTarget(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_clearTarget, [JR.get(this, :associatedAdvancedRTSGameLayer)])
+        JR.call(this, :jm_setCurrentTargetLayerInterface, [CollidableDestroyableDamageableLayer.jm_getNullInstance()])
+        JR.call(this, :jm_setTrackingWaypoint, [false])
+        JR.lset(f, :MAX, J.Integer.jstatic_MAX_VALUE())
+        JR.call(this, :jm_setCurrentTargetDistance, [JR.lget(f, :MAX)])
+        JR.call(TrackingEventHandler.jm_getInstance(), :jm_fireEvent, [JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getTrackingEvent, [])])
+    end)
+  end
+
+
+  def jm_isWaypointListEmptyOrOnlyTargets(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :list, JR.get(this, :targetList))
+        if (JR.call(JR.lget(f, :list), :jm_size, []) == 0) do
+            throw({:jreturn, true})
+        end
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :layerInterface, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            if JR.call(JR.lget(f, :layerInterface), :jm_isWaypointListEmptyOrOnlyTargets, []) do
+                throw({:jreturn, false})
+            end
+        end)
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_isCloseRange(this, p_layerInterface, p_targetDistance) when is_integer(p_targetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :targetDistance, p_targetDistance)
+        throw({:jreturn, (JR.lget(f, :targetDistance) < (JR.get(this, :closeRange) + JR.call(JR.lget(f, :layerInterface), :jm_getHalfHeight, [])))})
+    end)
+  end
+
+  def jm_isCloseRange(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_isCloseRange, [this, a1, a2])
+
+
+  def jm_isInSensorRange(this, p_layerInterface, p_targetDistance) when is_integer(p_targetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :targetDistance, p_targetDistance)
+        throw({:jreturn, (JR.lget(f, :targetDistance) < (JR.get(this, :sensorRange) + JR.call(JR.lget(f, :layerInterface), :jm_getHalfHeight, [])))})
+    end)
+  end
+
+  def jm_isInSensorRange(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_isInSensorRange, [this, a1, a2])
+
+
+  def jm_getCurrentTargetingStateString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        if (JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [UnitWaypointBehavior2.jstatic_TARGET_LAYER()])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getName, [])])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" with "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [UnitWaypointBehavior2.jstatic_TARGET_DISTANCE()])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(this, :jm_getCurrentTargetDistance, []))])
+        end
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_addWaypointFromUser(this, p_advancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :advancedRTSGameLayer, p_advancedRTSGameLayer)
+        if JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_isDestroyed, []) do
+            throw({:jexception, JR.exception("Exception", "Trying to add a dead: " <> JR.str(JR.lget(f, :advancedRTSGameLayer)))})
+        end
+        JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_addWaypointFromUser, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :advancedRTSGameLayer)])
+        JR.call(JR.get(this, :targetList), :jm_clear, [])
+        JR.call(JR.get(this, :targetList), :jm_add, [JR.lget(f, :advancedRTSGameLayer)])
+        JR.call(this, :jm_clearTarget, [])
+    end)
+  end
+
+
+  def jm_addBuildingChase(this, p_allbinaryLayer, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
+      JR.lset(f, :cellPosition, p_cellPosition)
+        if !JR.call(JR.call(JR.get(this, :buildingSteeringVisitor), :jm_getList, []), :jm_contains, [JR.lget(f, :allbinaryLayer)]) do
+            JR.call(JR.call(JR.get(this, :buildingSteeringVisitor), :jm_getList, []), :jm_add, [JR.lget(f, :allbinaryLayer)])
+            JR.call(JR.call(JR.get(this, :buildingSteeringVisitor), :jm_getPositionList, []), :jm_add, [JR.lget(f, :cellPosition)])
+        end
+        if !JR.call(JR.call(this, :jm_getSteeringVisitorList, []), :jm_contains, [JR.get(this, :buildingSteeringVisitor)]) do
+            JR.call(JR.call(this, :jm_getSteeringVisitorList, []), :jm_add, [JR.get(this, :buildingSteeringVisitor)])
+        end
+    end)
+  end
+
+
+  def jm_buildingChase(this, p_allbinaryLayer, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
+      JR.lset(f, :cellPosition, p_cellPosition)
+        throw({:jreturn, JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_buildingChase, [JR.lget(f, :allbinaryLayer), JR.lget(f, :cellPosition)])})
+    end)
+  end
+end
+
 

@@ -17,7 +17,7 @@ defmodule ScalableListener do
   def jsuper(), do: JObject
 
 
-  def jm_getRatio(this, p_ratio) do
+  def jm_getRatio(this, p_ratio) when is_number(p_ratio) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -28,7 +28,7 @@ defmodule ScalableListener do
   end
 
 
-  def jm_getLeft(this, p_xOffset) do
+  def jm_getLeft(this, p_xOffset) when is_integer(p_xOffset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -39,7 +39,7 @@ defmodule ScalableListener do
   end
 
 
-  def jm_getTop(this, p_yOffset) do
+  def jm_getTop(this, p_yOffset) when is_integer(p_yOffset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -50,7 +50,7 @@ defmodule ScalableListener do
   end
 
 
-  def jm_scale(this, p_ratio) do
+  def jm_scale(this, p_ratio) when is_number(p_ratio) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

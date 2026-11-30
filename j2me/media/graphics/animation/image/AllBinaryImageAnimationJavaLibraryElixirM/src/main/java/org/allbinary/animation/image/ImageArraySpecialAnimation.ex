@@ -15,6 +15,7 @@
 
 defmodule ImageArraySpecialAnimation do
   def jsuper(), do: ImageArrayAnimation
+  def jinterfaces(), do: [SpecialAnimationInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule ImageArraySpecialAnimation do
   end
 
 
+  def jnew(p_imageArray, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageArray, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_imageArray, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -40,12 +47,6 @@ defmodule ImageArraySpecialAnimation do
         ImageArraySpecialAnimation.jinitfields(this)
         JR.call(this, :jm_reset, [])
     end)
-  end
-
-  def jnew(p_imageArray, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_imageArray, p_animationBehavior)
-    this
   end
 
 
@@ -111,7 +112,7 @@ defmodule ImageArraySpecialAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,6 +125,8 @@ defmodule ImageArraySpecialAnimation do
         ImageArrayAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageArrayAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

@@ -26,6 +26,12 @@ defmodule MidletExitProcessor do
   end
 
 
+  def jnew(p_midlet) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_midlet)
+    this
+  end
+
   def jinit(this, p_midlet) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule MidletExitProcessor do
       jinitfields(this)
         JR.put(this, :midlet, JR.lget(f, :midlet))
     end)
-  end
-
-  def jnew(p_midlet) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_midlet)
-    this
   end
 
 

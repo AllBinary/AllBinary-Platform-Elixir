@@ -1,91 +1,137 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview
-% import org.allbinary.game.layer.behavior.GameLayerBehavior
-% import org.allbinary.game.physics.acceleration.BasicAccelerationProperties
-% import org.allbinary.game.physics.velocity.VelocityProperties
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
--module('TopViewGameLayerBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TopViewGameLayerBehavior do
+  def jsuper(), do: GameLayerBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GameLayerBehavior', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :maxGravityActionIndex, 0)
+    JR.put(this, :isJumpAction, false)
+    JR.put(this, :isJumpOver, false)
+    JR.put(this, :isFallingWithoutJumpAttempt, false)
+    JR.put(this, :gravityActionIndex, 0)
+        
+        JR.put(this, :isJumpAction, true)
+        JR.put(this, :isJumpOver, false)
+        JR.put(this, :isFallingWithoutJumpAttempt, false)
+        JR.put(this, :gravityActionIndex, 0)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, maxGravityActionIndex}, 0),
-    put({This, isJumpAction}, true),
-    put({This, isJumpOver}, false),
-    put({This, isFallingWithoutJumpAttempt}, false),
-    put({This, gravityActionIndex}, 0),
-    ok.
+
+  def jnew(p_maxGravityActionIndex) when is_integer(p_maxGravityActionIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxGravityActionIndex)
+    this
+  end
+
+  def jinit(this, p_maxGravityActionIndex) when is_integer(p_maxGravityActionIndex) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :maxGravityActionIndex, p_maxGravityActionIndex)
+      GameLayerBehavior.jinit(this)
+      jinitfields(this)
+        JR.put(this, :maxGravityActionIndex, JR.lget(f, :maxGravityActionIndex))
+    end)
+  end
 
 
-new(MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MaxGravityActionIndex),
-    This.
+  def jm_gravity(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :gravityActionIndex) == 0) do
+            JR.postinc(this, :gravityActionIndex, 1)
+            JR.put(this, :isFallingWithoutJumpAttempt, true)
+        end
+    end)
+  end
 
-'$init'(This, MaxGravityActionIndex) when is_integer(MaxGravityActionIndex) ->
-    'GameLayerBehavior':'$init'(This),
-    init_fields(This),
-        put({This, maxGravityActionIndex}, MaxGravityActionIndex).
 
-gravity(This) ->
-        case (get({This, gravityActionIndex}) =:= 0) of
-            true ->
-            put({This, gravityActionIndex}, get({This, gravityActionIndex}) + 1),
-            put({This, isFallingWithoutJumpAttempt}, true);
-            false -> ok
-        end.
+  def jm_land(this, p_velocityProperties) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+        JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
+        JR.call(this, :jm_landReset, [])
+    end)
+  end
 
-land(This, VelocityProperties) ->
-        (fun(Target_N66050) -> (get({Target_N66050, '$class'})):setint(Target_N66050, 0) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
-        (get({This, '$class'})):landReset(This).
 
-landReset(This) ->
-        put({This, gravityActionIndex}, 0),
-        put({This, isFallingWithoutJumpAttempt}, false),
-        put({This, isJumpAction}, true),
-        put({This, isJumpOver}, false).
+  def jm_landReset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :gravityActionIndex, 0)
+        JR.put(this, :isFallingWithoutJumpAttempt, false)
+        JR.put(this, :isJumpAction, true)
+        JR.put(this, :isJumpOver, false)
+    end)
+  end
 
-up(This, VelocityProperties, Acceleration, JumpBehavior, AccelerationMultiplier) when is_integer(AccelerationMultiplier) ->
-        case (not get({This, isJumpOver})) of
-            true ->
-            case (get({This, gravityActionIndex}) < get({This, maxGravityActionIndex})) of
-                true ->
-                Acceleration2 = ((-(get({Acceleration, '$class'})):getForward(Acceleration)) * AccelerationMultiplier),
-                (fun(Target_N66406) -> (get({Target_N66406, '$class'})):addint(Target_N66406, Acceleration2) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)),
-                (get({VelocityProperties, '$class'})):limitXYToForwardAndReverseMaxVelocity(VelocityProperties),
-                put({This, gravityActionIndex}, get({This, gravityActionIndex}) + 1);
-                false ->
-                ok
-            end;
-            false ->
-            ok
-        end,
-        case get({This, isJumpAction}) of
-            true ->
-            (get({JumpBehavior, '$class'})):process(JumpBehavior),
-            put({This, isJumpAction}, false);
-            false -> ok
-        end.
 
-inputFrames(This, VelocityProperties) ->
-        case ((get({This, gravityActionIndex}) > 0) andalso ((fun(Target_N66721) -> (get({Target_N66721, '$class'})):getUnscaled(Target_N66721) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)) > 0)) of
-            true ->
-            put({This, isJumpOver}, true);
-            false -> ok
-        end.
+  def jm_up(this, p_velocityProperties, p_acceleration, p_jumpBehavior, p_accelerationMultiplier) when is_integer(p_accelerationMultiplier) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :acceleration, p_acceleration)
+      JR.lset(f, :jumpBehavior, p_jumpBehavior)
+      JR.lset(f, :accelerationMultiplier, p_accelerationMultiplier)
+        if !JR.get(this, :isJumpOver) do
+            if (JR.get(this, :gravityActionIndex) < JR.get(this, :maxGravityActionIndex)) do
+                JR.lset(f, :acceleration2, (-JR.call(JR.lget(f, :acceleration), :jm_getForward, []) * JR.lget(f, :accelerationMultiplier)))
+                JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_addint, [JR.lget(f, :acceleration2)])
+                JR.call(JR.lget(f, :velocityProperties), :jm_limitXYToForwardAndReverseMaxVelocity, [])
+                JR.postinc(this, :gravityActionIndex, 1)
+            else
+                nil
+            end
+        else
+            nil
+        end
+        if JR.get(this, :isJumpAction) do
+            JR.call(JR.lget(f, :jumpBehavior), :jm_process, [])
+            JR.put(this, :isJumpAction, false)
+        end
+    end)
+  end
+
+  def jm_up(this, a1, a2, a3, a4), do: JR.scall(GameLayerBehavior, :jm_up, [this, a1, a2, a3, a4])
+
+
+  def jm_inputFrames(this, p_velocityProperties) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+        if ((JR.get(this, :gravityActionIndex) > 0) && (JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) > 0)) do
+            JR.put(this, :isJumpOver, true)
+        end
+    end)
+  end
+end
+
 

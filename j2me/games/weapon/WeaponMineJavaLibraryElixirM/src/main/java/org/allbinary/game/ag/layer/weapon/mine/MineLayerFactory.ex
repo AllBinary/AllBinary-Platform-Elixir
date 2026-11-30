@@ -15,6 +15,7 @@
 
 defmodule MineLayerFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,6 +27,12 @@ defmodule MineLayerFactory do
   end
 
 
+  def jnew(p_viewPositionFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_viewPositionFactoryInterface)
+    this
+  end
+
   def jinit(this, p_viewPositionFactoryInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +42,6 @@ defmodule MineLayerFactory do
       jinitfields(this)
         JR.put(this, :viewPositionFactoryInterface, JR.lget(f, :viewPositionFactoryInterface))
     end)
-  end
-
-  def jnew(p_viewPositionFactoryInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_viewPositionFactoryInterface)
-    this
   end
 
 

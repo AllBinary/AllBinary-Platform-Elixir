@@ -32,7 +32,13 @@ defmodule CaptionAnimationHelper do
   end
 
 
-  def jinit(this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy) do
+  def jnew(p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy) when is_integer(p_captionDx) and is_integer(p_captionDy) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy)
+    this
+  end
+
+  def jinit(this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy) when is_integer(p_captionDx) and is_integer(p_captionDy) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,12 +51,6 @@ defmodule CaptionAnimationHelper do
       jinitfields(this)
         JR.put(this, :captionAnimation, CaptionAnimation.jnew(JR.lget(f, :captionAnimation), JR.get(this, :textAnimation), JR.lget(f, :captionDx), JR.lget(f, :captionDy), JR.lget(f, :dx), JR.lget(f, :dy)))
     end)
-  end
-
-  def jnew(p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy)
-    this
   end
 
 
@@ -80,7 +80,7 @@ defmodule CaptionAnimationHelper do
   end
 
 
-  def jm_update(this, p_message, p_basicColor) do
+  def jm_update(this, p_message, p_basicColor) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,8 +94,10 @@ defmodule CaptionAnimationHelper do
     end)
   end
 
+  def jm_update(this, a1, a2), do: JR.scall(CaptionAnimationHelperBase, :jm_update, [this, a1, a2])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -106,6 +108,8 @@ defmodule CaptionAnimationHelper do
         JR.call(JR.get(this, :animation), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(CaptionAnimationHelperBase, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

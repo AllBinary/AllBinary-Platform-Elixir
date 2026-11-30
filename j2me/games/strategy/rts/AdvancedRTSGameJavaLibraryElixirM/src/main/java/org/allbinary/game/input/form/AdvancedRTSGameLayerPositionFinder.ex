@@ -1,55 +1,71 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input.form
-% import org.allbinary.game.input.LayerPositionFinderInterface
-% import org.allbinary.game.layer.waypoint.WaypointCellPositionHistory
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
--module('AdvancedRTSGameLayerPositionFinder').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements LayerPositionFinderInterface
+defmodule AdvancedRTSGameLayerPositionFinder do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerPositionFinderInterface]
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdvancedRTSGameLayerPositionFinder.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'AdvancedRTSGameLayerPositionFinder':new()),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'AdvancedRTSGameLayerPositionFinder', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, AdvancedRTSGameLayerPositionFinder.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getLayerInterface(This, GeographicMapCellPosition) ->
-        put({local, layerInterface}, (fun(Target_N65923) -> (get({Target_N65923, '$class'})):getLayerInterface(Target_N65923, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance())),
-        case (get({local, layerInterface}) =:= get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})) of
-            true ->
-            put({local, layerInterface}, (fun(Target_N66026) -> (get({Target_N66026, '$class'})):getLayerInterface(Target_N66026, GeographicMapCellPosition) end)('WaypointCellPositionHistory':getInstance()));
-            false -> ok
-        end,
-        get({local, layerInterface}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getLayerInterface(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :layerInterface, JR.call(DropCellPositionHistory.jm_getInstance(), :jm_getLayerInterface, [JR.lget(f, :geographicMapCellPosition)]))
+        if (JR.lget(f, :layerInterface) == AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER()) do
+            JR.lset(f, :layerInterface, JR.call(WaypointCellPositionHistory.jm_getInstance(), :jm_getLayerInterface, [JR.lget(f, :geographicMapCellPosition)]))
+        end
+        throw({:jreturn, JR.lget(f, :layerInterface)})
+    end)
+  end
+end
+
 

@@ -15,6 +15,7 @@
 
 defmodule SpriteFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [SpriteFactoryInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SpriteFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -48,7 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SpriteFac
   end
 
 
-  def jm_createSprite(this, p_image, p_frameWidth, p_frameHeight) do
+  def jm_createSprite(this, p_image, p_frameWidth, p_frameHeight) when is_integer(p_frameWidth) and is_integer(p_frameHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

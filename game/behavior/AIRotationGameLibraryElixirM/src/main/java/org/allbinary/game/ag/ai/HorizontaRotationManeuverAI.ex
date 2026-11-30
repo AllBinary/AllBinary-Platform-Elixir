@@ -15,6 +15,7 @@
 
 defmodule HorizontaRotationManeuverAI do
   def jsuper(), do: BasicAI
+  def jinterfaces(), do: [ArtificialIntelligenceTransitionInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,6 +35,12 @@ defmodule HorizontaRotationManeuverAI do
   end
 
 
+  def jnew(p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +58,6 @@ defmodule HorizontaRotationManeuverAI do
         JR.lset(f, :angleIncrementInfo, JR.call(JR.call(JR.lget(f, :rotationAnimationInterface), :jm_getAngleInfoP, []), :jm_getAngleIncrementInfo, []))
         JR.call(JR.lget(f, :rotationAnimationInterfaceCompositeInterface), :jm_setFrame, [JR.call(JR.get(JR.lget(f, :angleIncrementInfo), :RIGHT_FRAME), :jm_intValue, [])])
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

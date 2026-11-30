@@ -1,47 +1,69 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathFindingNodeCostInfoFactoryBase').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements PathFindingNodeCostInfoFactoryBaseInterface
+defmodule PathFindingNodeCostInfoFactoryBase do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [PathFindingNodeCostInfoFactoryBaseInterface]
+def jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, fn -> PathFindingNodeCostInfoFactoryBase.jnew() end)
+  def jstatic_set_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE'}, 'PathFindingNodeCostInfoFactoryBase':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-create(This, GeographicMapInterface, ComingFromGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
-        erlang:error({'RuntimeException'}).
+  def jm_create(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) when is_integer(p_costFromStart) and is_integer(p_costToEnd) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :costFromStart, p_costFromStart)
+      JR.lset(f, :costToEnd, p_costToEnd)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-getTotalCost(This, GeographicMapInterface, ComingFromGeographicMapCellPosition, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_getTotalCost(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

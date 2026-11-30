@@ -35,7 +35,7 @@ defmodule GameInfoCopyFactory do
   end
 
 
-  def jm_getInstanceMaxLevel(p_gameInfo, p_maxLevel) do
+  def jm_getInstanceMaxLevel(p_gameInfo, p_maxLevel) when is_integer(p_maxLevel) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

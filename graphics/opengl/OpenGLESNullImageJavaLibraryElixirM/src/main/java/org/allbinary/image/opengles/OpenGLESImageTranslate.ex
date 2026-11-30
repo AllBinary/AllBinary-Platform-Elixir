@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESI
   end
 
 
-  def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) do
+  def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) when is_number(p_x) and is_number(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

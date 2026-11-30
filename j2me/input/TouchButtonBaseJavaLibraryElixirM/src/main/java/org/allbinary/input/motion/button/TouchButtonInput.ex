@@ -15,6 +15,7 @@
 
 defmodule TouchButtonInput do
   def jsuper(), do: Input
+  def jinterfaces(), do: [GameKeyEventSourceInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,7 +33,13 @@ defmodule TouchButtonInput do
   end
 
 
-  def jinit(this, p_id, p_name) do
+  def jnew(p_id, p_name) when is_integer(p_id) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id, p_name)
+    this
+  end
+
+  def jinit(this, p_id, p_name) when is_integer(p_id) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +50,6 @@ defmodule TouchButtonInput do
         JR.lset(f, :inputFactory, InputFactory.jm_getInstance())
         JR.call(JR.lget(f, :inputFactory), :jm_add, [JR.call(this, :jm_getId, []), this])
     end)
-  end
-
-  def jnew(p_id, p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_id, p_name)
-    this
   end
 
 

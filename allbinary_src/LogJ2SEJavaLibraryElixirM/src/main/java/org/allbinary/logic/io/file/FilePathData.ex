@@ -39,6 +39,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FilePathD
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -49,12 +55,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FilePathD
             JR.put(this, :PATH_START, J.File.jstatic_separator() <> J.File.jstatic_separator())
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

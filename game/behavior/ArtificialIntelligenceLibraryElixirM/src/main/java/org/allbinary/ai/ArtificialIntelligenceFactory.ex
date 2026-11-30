@@ -15,6 +15,7 @@
 
 defmodule ArtificialIntelligenceFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ArtificialIntelligenceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

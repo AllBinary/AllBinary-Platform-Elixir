@@ -24,6 +24,12 @@ defmodule J2MEGameInputMapping do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,12 +37,6 @@ defmodule J2MEGameInputMapping do
         PersistentInputMapping.jinit(this, JR.get(GamePersistanceStrings.jm_getInstance(), :SAVED_INPUT_CONFIGURATION_RECORD_ID))
         J2MEGameInputMapping.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

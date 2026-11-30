@@ -16,24 +16,24 @@ defmodule StringMaker do
   end
 
 
-  def jinit(this) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JObject.jinit(this)
-      jinitfields(this)
-        JR.put(this, :charArray, JR.anew(20, 0))
-    end)
-  end
-
   def jnew() do
     this = JR.alloc(__MODULE__)
     jinit(this)
     this
   end
 
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :charArray, JR.anew(20, 0, "C"))
+    end)
+  end
 
-  def jm_append(this, p_string) do
+
+  def jm_append(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,7 +48,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendchar(this, p_c) do
+  def jm_appendchar(this, p_c) when is_integer(p_c) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -61,7 +61,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendCharArray(this, p_charArray, p_start, p_end) do
+  def jm_appendCharArray(this, p_charArray, p_start, p_end) when is_integer(p_start) and is_integer(p_end) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,7 +79,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendbyte(this, p_b) do
+  def jm_appendbyte(this, p_b) when is_integer(p_b) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,7 +91,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendshort(this, p_b) do
+  def jm_appendshort(this, p_b) when is_integer(p_b) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -103,7 +103,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendint(this, p_i) do
+  def jm_appendint(this, p_i) when is_integer(p_i) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,7 +115,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendlong(this, p_l) do
+  def jm_appendlong(this, p_l) when is_integer(p_l) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -127,7 +127,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendfloat(this, p_f) do
+  def jm_appendfloat(this, p_f) when is_number(p_f) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -139,7 +139,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_appendboolean(this, p_bool) do
+  def jm_appendboolean(this, p_bool) when is_boolean(p_bool) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -164,7 +164,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_ensureCapacity(this, p_minSize) do
+  def jm_ensureCapacity(this, p_minSize) when is_integer(p_minSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -176,7 +176,7 @@ defmodule StringMaker do
             if (JR.lget(f, :newCapacity) < JR.lget(f, :minSize)) do
                 JR.lset(f, :newCapacity, JR.lget(f, :minSize))
             end
-            JR.lset(f, :copy, JR.anew(JR.lget(f, :newCapacity), 0))
+            JR.lset(f, :copy, JR.anew(JR.lget(f, :newCapacity), 0, "C"))
             JR.lset(f, :min, JR.call(this, :jm_min, [JR.alength(JR.get(this, :charArray)), JR.lget(f, :newCapacity)]))
             JR.arraycopy(JR.get(this, :charArray), 0, JR.lget(f, :copy), 0, JR.lget(f, :min))
             JR.put(this, :charArray, JR.lget(f, :copy))
@@ -185,7 +185,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_min(this, p_value, p_value2) do
+  def jm_min(this, p_value, p_value2) when is_integer(p_value) and is_integer(p_value2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -197,7 +197,7 @@ defmodule StringMaker do
   end
 
 
-  def jm_delete(this, p_start, p_end) do
+  def jm_delete(this, p_start, p_end) when is_integer(p_start) and is_integer(p_end) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

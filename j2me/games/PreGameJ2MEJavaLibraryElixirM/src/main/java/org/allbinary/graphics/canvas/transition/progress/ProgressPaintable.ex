@@ -26,6 +26,12 @@ defmodule ProgressPaintable do
   end
 
 
+  def jnew(p_progressCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_progressCanvas)
+    this
+  end
+
   def jinit(this, p_progressCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule ProgressPaintable do
       jinitfields(this)
         JR.put(this, :progressCanvas, JR.lget(f, :progressCanvas))
     end)
-  end
-
-  def jnew(p_progressCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_progressCanvas)
-    this
   end
 
 

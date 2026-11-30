@@ -34,7 +34,13 @@ def jstatic_directionArray(), do: JR.static_get(__MODULE__, :directionArray, fn 
   end
 
 
-  def jinit(this, p_name, p_otherName, p_value, p_frameFactor) do
+  def jnew(p_name, p_otherName, p_value, p_frameFactor) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_otherName) or is_nil(p_otherName)) and is_integer(p_value) and is_integer(p_frameFactor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_otherName, p_value, p_frameFactor)
+    this
+  end
+
+  def jinit(this, p_name, p_otherName, p_value, p_frameFactor) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_otherName) or is_nil(p_otherName)) and is_integer(p_value) and is_integer(p_frameFactor) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -52,14 +58,8 @@ def jstatic_directionArray(), do: JR.static_get(__MODULE__, :directionArray, fn 
     end)
   end
 
-  def jnew(p_name, p_otherName, p_value, p_frameFactor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_otherName, p_value, p_frameFactor)
-    this
-  end
 
-
-  def jm_getInstance(p_direction) do
+  def jm_getInstance(p_direction) when is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

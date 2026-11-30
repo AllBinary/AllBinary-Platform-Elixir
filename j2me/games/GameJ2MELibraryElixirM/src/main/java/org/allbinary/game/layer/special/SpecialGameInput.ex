@@ -15,6 +15,7 @@
 
 defmodule SpecialGameInput do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [SpecialGameInputInterface]
 
   def jinitfields(this) do
     f = JR.frame()

@@ -56,7 +56,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Primitive
   end
 
 
-  def jm_getNumberFromChar(this, p_numberAsChar) do
+  def jm_getNumberFromChar(this, p_numberAsChar) when is_integer(p_numberAsChar) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

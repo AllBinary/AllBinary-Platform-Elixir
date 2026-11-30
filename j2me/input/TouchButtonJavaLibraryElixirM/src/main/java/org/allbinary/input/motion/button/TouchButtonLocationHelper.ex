@@ -36,6 +36,12 @@ defmodule TouchButtonLocationHelper do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,17 +52,11 @@ defmodule TouchButtonLocationHelper do
         JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :totalColumns, round(((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) * 1.0) / (JR.lget(f, :buttonSize) * 1.0))))
         JR.put(this, :totalRows, round(((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) * 1.0) / (JR.lget(f, :buttonSize) * 1.0))))
-        JR.put(this, :columnsRemainder, (JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) % JR.lget(f, :buttonSize)))
+        JR.put(this, :columnsRemainder, JR.jrem(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []), JR.lget(f, :buttonSize)))
         JR.put(this, :columnsRemainderHalf, (Bitwise.bsr(JR.get(this, :columnsRemainder), 1)))
-        JR.put(this, :rowsRemainder, (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) % JR.lget(f, :buttonSize)))
+        JR.put(this, :rowsRemainder, JR.jrem(JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []), JR.lget(f, :buttonSize)))
         JR.put(this, :rowsRemainderHalf, (Bitwise.bsr(JR.get(this, :rowsRemainder), 1)))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

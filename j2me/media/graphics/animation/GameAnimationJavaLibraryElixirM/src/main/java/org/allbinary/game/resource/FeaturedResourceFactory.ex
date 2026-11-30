@@ -48,6 +48,12 @@ defmodule FeaturedResourceFactory do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -58,14 +64,8 @@ defmodule FeaturedResourceFactory do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_level) do
+  def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -24,6 +24,12 @@ defmodule RectangleCollisionPointUtil do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule RectangleCollisionPointUtil do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_allPointsInside(p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_list) do
+  def jm_allPointsInside(p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_list) when is_integer(p_rectX1) and is_integer(p_rectY1) and is_integer(p_rectX2) and is_integer(p_rectY2) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -64,7 +64,7 @@ defmodule RectangleCollisionPointUtil do
   end
 
 
-  def jm_allPointsInsideCell(p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_list, p_xCellSize, p_yCellSize) do
+  def jm_allPointsInsideCell(p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_list, p_xCellSize, p_yCellSize) when is_integer(p_rectX1) and is_integer(p_rectY1) and is_integer(p_rectX2) and is_integer(p_rectY2) and is_integer(p_xCellSize) and is_integer(p_yCellSize) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

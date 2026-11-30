@@ -28,6 +28,12 @@ defmodule BasicColorArrayIndexer do
   end
 
 
+  def jnew(p_basicColorArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicColorArray)
+    this
+  end
+
   def jinit(this, p_basicColorArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ defmodule BasicColorArrayIndexer do
         JR.put(this, :basicColorArray, JR.lget(f, :basicColorArray))
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :basicColorArray))))
     end)
-  end
-
-  def jnew(p_basicColorArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicColorArray)
-    this
   end
 
 

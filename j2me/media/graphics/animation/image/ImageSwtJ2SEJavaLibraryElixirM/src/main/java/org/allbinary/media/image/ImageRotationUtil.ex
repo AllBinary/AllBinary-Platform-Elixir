@@ -1,83 +1,104 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.graphics.opengles.OpenGLFeatureFactory
-% import org.allbinary.image.opengles.OpenGLESImage
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.eclipse.swt.graphics.GC
-% import org.microemu.device.swt.SwtImmutableImage
-% import org.microemu.device.swt.SwtMutableImage
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageRotationUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageRotationUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRotationUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageRotationUtil':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, imageSwtRotationUtil}, 'ImageSwtRotationUtil':getInstance()),
-    put({This, features}, 'Features':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :imageSwtRotationUtil, nil)
+    JR.put(this, :features, nil)
+        JR.put(this, :imageSwtRotationUtil, ImageSwtRotationUtil.jm_getInstance())
+        JR.put(this, :features, Features.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageRotationUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ImageRotationUtil.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) ->
-        try
-        OriginalImage2 = OriginalImage,
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})) of
-            true ->
-            case ((get({Image, '$class'})):getType(Image) >= get({'OpenGLESImage', 'TYPE'})) of
-                true ->
-                OpenGLESImage = (Image),
-                put({get({OpenGLESImage, openGLESImageProperties}), angle}, TotalAngle),
-                throw({'$return', ok});
-                false ->
-                'PreLogUtil':put(lists:concat([lists:concat([lists:concat(["OpenGL but image is: ", Image]), " type: "]), (get({Image, '$class'})):getType(Image)]), This, "rotateImage")
-            end;
-            false -> ok
-        end,
-        OriginalSwtImage = ((get({OriginalImage2, '$class'})):getImage(OriginalImage2)),
-        put({local, gc}, undefined),
-        put({local, copySwtImage}, undefined),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            SwtImage = Image,
-            put({local, copySwtImage}, (get({SwtImage, '$class'})):getImage(SwtImage)),
-            put({local, gc}, (get({SwtImage, '$class'})):getGc(SwtImage)),
-            (get({get({This, imageSwtRotationUtil}), '$class'})):rotateImage(get({This, imageSwtRotationUtil}), OriginalSwtImage, get({local, copySwtImage}), get({local, gc}), TotalAngle);
-            false ->
-            'PreLogUtil':put(lists:concat(["No rotation for: ", (get({Image, '$class'})):toString(Image)]), This, "rotateImage")
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_rotateImage(this, p_originalImage, p_image, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :totalAngle, p_totalAngle)
+        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+            if (JR.call(JR.lget(f, :image), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :image)))
+                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :angle, JR.lget(f, :totalAngle))
+                throw({:jreturn, nil})
+            else
+                PreLogUtil.jm_put("OpenGL but image is: " <> JR.str(JR.lget(f, :image)) <> " type: " <> JR.str(JR.call(JR.lget(f, :image), :jm_getType, [])), this, "rotateImage")
+            end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.lset(f, :originalSwtImage, (JR.call(JR.lget(f, :originalImage2), :jm_getImage, [])))
+        JR.lset(f, :gc, nil)
+        JR.lset(f, :copySwtImage, nil)
+        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
+            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :copySwtImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
+            JR.lset(f, :gc, JR.call(JR.lget(f, :swtImage), :jm_getGc, []))
+            JR.call(JR.get(this, :imageSwtRotationUtil), :jm_rotateImage, [JR.lget(f, :originalSwtImage), JR.lget(f, :copySwtImage), JR.lget(f, :gc), JR.lget(f, :totalAngle)])
+        else
+            PreLogUtil.jm_put("No rotation for: " <> JR.call(JR.lget(f, :image), :jm_toString, []), this, "rotateImage")
+        end
+    end)
+  end
 
-% throws Exception
-createRotatedImage(This, OriginalImage, RotationInDegrees) when is_integer(RotationInDegrees) ->
-        OriginalImage.
+
+  def jm_createRotatedImage(this, p_originalImage, p_rotationInDegrees) when is_integer(p_rotationInDegrees) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :rotationInDegrees, p_rotationInDegrees)
+        throw({:jreturn, JR.lget(f, :originalImage)})
+    end)
+  end
+end
+
 

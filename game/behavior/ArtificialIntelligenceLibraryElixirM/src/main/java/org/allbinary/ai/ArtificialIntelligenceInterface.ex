@@ -15,6 +15,7 @@
 
 defmodule ArtificialIntelligenceInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IdentifierInterface]
 
 
   def jm_processAI(this, p_layerManager) do

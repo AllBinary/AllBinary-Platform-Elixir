@@ -27,6 +27,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -78,7 +78,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   end
 
 
-  def jm_onResult(this, p_requestCode, p_resultCode, p_data) do
+  def jm_onResult(this, p_requestCode, p_resultCode, p_data) when is_integer(p_requestCode) and is_integer(p_resultCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

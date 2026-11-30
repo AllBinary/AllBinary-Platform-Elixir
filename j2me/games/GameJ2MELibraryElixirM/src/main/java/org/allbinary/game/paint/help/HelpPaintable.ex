@@ -15,6 +15,7 @@
 
 defmodule HelpPaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -44,7 +45,13 @@ defmodule HelpPaintable do
   end
 
 
-  def jinit(this, p_title, p_backgroundBasicColor, p_basicColor) do
+  def jnew(p_title, p_backgroundBasicColor, p_basicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_backgroundBasicColor, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_backgroundBasicColor, p_basicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -56,12 +63,6 @@ defmodule HelpPaintable do
         JR.put(this, :title, JR.lget(f, :title))
         JR.put(this, :basicColor, JR.lget(f, :basicColor))
     end)
-  end
-
-  def jnew(p_title, p_backgroundBasicColor, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_backgroundBasicColor, p_basicColor)
-    this
   end
 
 
@@ -91,7 +92,7 @@ defmodule HelpPaintable do
       _ = f
       JR.lset(f, :inputInfo, p_inputInfo)
         JR.put(this, :inputInfo, JR.lget(f, :inputInfo))
-        JR.put(this, :beginWidthArray, JR.anew(JR.alength(JR.get(this, :inputInfo)), 0))
+        JR.put(this, :beginWidthArray, JR.anew(JR.alength(JR.get(this, :inputInfo)), 0, "I"))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end

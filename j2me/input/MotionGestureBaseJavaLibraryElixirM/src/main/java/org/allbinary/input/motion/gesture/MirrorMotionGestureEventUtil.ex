@@ -28,6 +28,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMot
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMot
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_mirrorVerticle(this, p_motionGestureEvent, p_halfWidth) do
+  def jm_mirrorVerticle(this, p_motionGestureEvent, p_halfWidth) when is_integer(p_halfWidth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -65,7 +65,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMot
   end
 
 
-  def jm_getNewX(this, p_x, p_halfWidth) do
+  def jm_getNewX(this, p_x, p_halfWidth) when is_integer(p_x) and is_integer(p_halfWidth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

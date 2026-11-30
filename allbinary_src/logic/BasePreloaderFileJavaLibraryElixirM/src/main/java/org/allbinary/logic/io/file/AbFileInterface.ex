@@ -218,7 +218,7 @@ defmodule AbFileInterface do
   end
 
 
-  def jm_setLastModified(this, p_time) do
+  def jm_setLastModified(this, p_time) when is_integer(p_time) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

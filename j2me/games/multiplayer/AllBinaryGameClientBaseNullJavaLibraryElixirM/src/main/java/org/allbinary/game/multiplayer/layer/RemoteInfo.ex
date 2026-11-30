@@ -20,7 +20,13 @@ def jstatic_REMOTE_INFO(), do: JR.static_get(__MODULE__, :REMOTE_INFO, fn -> Rem
   end
 
 
-  def jinit(this, p_username, p_actorSessionId, p_playerInputId, p_id) do
+  def jnew(p_username, p_actorSessionId, p_playerInputId, p_id) when (is_binary(p_username) or is_nil(p_username)) and is_integer(p_actorSessionId) and is_integer(p_playerInputId) and is_integer(p_id) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_username, p_actorSessionId, p_playerInputId, p_id)
+    this
+  end
+
+  def jinit(this, p_username, p_actorSessionId, p_playerInputId, p_id) when (is_binary(p_username) or is_nil(p_username)) and is_integer(p_actorSessionId) and is_integer(p_playerInputId) and is_integer(p_id) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -32,12 +38,6 @@ def jstatic_REMOTE_INFO(), do: JR.static_get(__MODULE__, :REMOTE_INFO, fn -> Rem
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_username, p_actorSessionId, p_playerInputId, p_id) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_username, p_actorSessionId, p_playerInputId, p_id)
-    this
   end
 end
 

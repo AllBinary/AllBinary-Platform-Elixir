@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CamelCase
   end
 
 
-  def jm_getAsCamelCase(this, p_string, p_stringBuilder) do
+  def jm_getAsCamelCase(this, p_string, p_stringBuilder) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,9 +15,10 @@
 
 defmodule DamageableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface]
 
 
-  def jm_damage(this, p_damage, p_damageType) do
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -29,7 +30,7 @@ defmodule DamageableInterface do
   end
 
 
-  def jm_getDamage(this, p_damageType) do
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -26,6 +26,12 @@ defmodule TerrainEvent do
   end
 
 
+  def jnew(p_basicTerrainInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicTerrainInfo)
+    this
+  end
+
   def jinit(this, p_basicTerrainInfo) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule TerrainEvent do
         TerrainEvent.jinitfields(this)
         JR.call(this, :jm_setBasicTerrainInfo, [JR.get(this, :basicTerrainInfo)])
     end)
-  end
-
-  def jnew(p_basicTerrainInfo) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicTerrainInfo)
-    this
   end
 
 

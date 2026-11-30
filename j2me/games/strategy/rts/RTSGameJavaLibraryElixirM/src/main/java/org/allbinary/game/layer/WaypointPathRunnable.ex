@@ -1,62 +1,82 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('WaypointPathRunnable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule WaypointPathRunnable do
+  def jsuper(), do: WaypointPathRunnableBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('WaypointPathRunnableBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      WaypointPathRunnableBase.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.call(JR.get(this, :pathFindingLayer), :jm_getWaypointRunnableLogHelper, []), :jm_start, [JR.get(this, :pathFindingLayer)])
+            JR.lset(f, :waypointBehavior, JR.call(JR.get(this, :pathFindingLayer), :jm_getWaypointBehavior, []))
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :pathFindingLayer), :jm_getCurrentGeographicMapCellPosition, []))
+            if (JR.lget(f, :geographicMapCellPosition) == nil) do
+                throw({:jexception, JR.exception("Exception", "Should never be running here")})
+            end
+            JR.call(JR.lget(f, :waypointBehavior), :jm_setWaypointPathsList, [JR.call(JR.call(JR.call(JR.get(this, :targetPathFindingLayer), :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_getPathsListRunnable, [JR.lget(f, :geographicMapCellPosition)])])
+            JR.call(JR.call(JR.get(this, :pathFindingLayer), :jm_getWaypointRunnableLogHelper, []), :jm_end, [JR.get(this, :pathFindingLayer)])
+            J.Thread.jm_sleep((15 + ((JR.get(this, :priorityP) * 2))))
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :RUN), JR.lget(f, :e)])
+            JR.call(this, :jm_setRunning, [false])
+        end
+    end)
+  end
 
-'$init'(This) ->
-    'WaypointPathRunnableBase':'$init'(This),
-    init_fields(This),
-        ok.
 
-run(This) ->
-        try
-            (fun(Target_N65785) -> (get({Target_N65785, '$class'})):start(Target_N65785, get({This, pathFindingLayer})) end)((get({get({This, pathFindingLayer}), '$class'})):getWaypointRunnableLogHelper(get({This, pathFindingLayer}))),
-            WaypointBehavior = (get({get({This, pathFindingLayer}), '$class'})):getWaypointBehavior(get({This, pathFindingLayer})),
-            GeographicMapCellPosition = (get({get({This, pathFindingLayer}), '$class'})):getCurrentGeographicMapCellPosition(get({This, pathFindingLayer})),
-            case (GeographicMapCellPosition =:= undefined) of
-                true ->
-                erlang:error({'Exception', "Should never be running here"});
-                false -> ok
-            end,
-            (get({WaypointBehavior, '$class'})):setWaypointPathsList(WaypointBehavior, (fun(Target_N66007) -> (get({Target_N66007, '$class'})):getPathsListRunnable(Target_N66007, GeographicMapCellPosition) end)((fun(Target_N66014) -> (get({Target_N66014, '$class'})):getWaypoint(Target_N66014) end)((get({get({This, targetPathFindingLayer}), '$class'})):getWaypointBehavior(get({This, targetPathFindingLayer}))))),
-            (fun(Target_N66059) -> (get({Target_N66059, '$class'})):'end'(Target_N66059, get({This, pathFindingLayer})) end)((get({get({This, pathFindingLayer}), '$class'})):getWaypointRunnableLogHelper(get({This, pathFindingLayer}))),
-            timer:sleep((15 + ((get({This, priorityP}) * 2))))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E),
-            (get({This, '$class'})):setRunning(This, false)
-        end.
+  def jm_isDone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, true})
+    end)
+  end
+end
 
-isDone(This) ->
-        true.
 

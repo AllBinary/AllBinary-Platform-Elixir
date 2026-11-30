@@ -28,7 +28,13 @@ defmodule GameDifficultyOptions do
   end
 
 
-  def jinit(this, p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jnew(p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -46,12 +52,6 @@ defmodule GameDifficultyOptions do
         JR.lset(f, :gameDifficultyFactory, GameDifficultyFactory.jm_getInstance())
         JR.call(this, :jm_setSelectedId, [JR.call(JR.lget(f, :gameDifficultyFactory), :jm_getLevel, [])])
     end)
-  end
-
-  def jnew(p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -113,7 +113,7 @@ defmodule GameDifficultyOptions do
   end
 
 
-  def jm_add(this, p_list, p_name, p_option) do
+  def jm_add(this, p_list, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -129,8 +129,10 @@ defmodule GameDifficultyOptions do
     end)
   end
 
+  def jm_add(this, a1, a2, a3), do: JR.scall(CommandForm, :jm_add, [this, a1, a2, a3])
 
-  def jm_getChoiceGroup(this, p_list, p_name, p_option) do
+
+  def jm_getChoiceGroup(this, p_list, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -153,8 +155,10 @@ defmodule GameDifficultyOptions do
     end)
   end
 
+  def jm_getChoiceGroup(this, a1, a2, a3), do: JR.scall(CommandForm, :jm_getChoiceGroup, [this, a1, a2, a3])
 
-  def jm_setSelectedId(this, p_id) do
+
+  def jm_setSelectedId(this, p_id) when is_integer(p_id) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -164,6 +168,8 @@ defmodule GameDifficultyOptions do
         JR.call(JR.lget(f, :choiceGroup), :jm_setSelectedIndex, [JR.lget(f, :id), true])
     end)
   end
+
+  def jm_setSelectedId(this, a1), do: JR.scall(CommandForm, :jm_setSelectedId, [this, a1])
 
 
   def jm_getSelectedId(this) do

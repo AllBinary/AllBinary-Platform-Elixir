@@ -24,6 +24,12 @@ defmodule StringValidationJSEUtil do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule StringValidationJSEUtil do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_isBlank(p_string) do
+  def jm_isBlank(p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

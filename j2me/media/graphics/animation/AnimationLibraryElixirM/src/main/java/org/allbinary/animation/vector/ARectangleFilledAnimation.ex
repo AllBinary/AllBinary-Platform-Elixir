@@ -16,6 +16,12 @@ defmodule ARectangleFilledAnimation do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -23,12 +29,6 @@ defmodule ARectangleFilledAnimation do
         RectangleFilledAnimation.jinit(this, 0, 0, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
         ARectangleFilledAnimation.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -42,7 +42,7 @@ defmodule ARectangleFilledAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_unusedX, p_unusedY) do
+  def jm_paintXY(this, p_graphics, p_unusedX, p_unusedY) when is_integer(p_unusedX) and is_integer(p_unusedY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -53,6 +53,8 @@ defmodule ARectangleFilledAnimation do
         RectangleFilledAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.get(this, :x), JR.get(this, :y))
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(RectangleFilledAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

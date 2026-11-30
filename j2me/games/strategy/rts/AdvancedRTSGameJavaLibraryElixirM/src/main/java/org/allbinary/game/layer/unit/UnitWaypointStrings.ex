@@ -1,58 +1,85 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.unit
-% import org.allbinary.string.CommonLabels
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
--module('UnitWaypointStrings').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule UnitWaypointStrings do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> UnitWaypointStrings.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'UnitWaypointStrings':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :PATHING, nil)
+    JR.put(this, :WANDERING, nil)
+    JR.put(this, :THINKING, nil)
+    JR.put(this, :THINKING_ABOUT_TARGET, nil)
+    JR.put(this, :TARGET, nil)
+    JR.put(this, :KILL, nil)
+    JR.put(this, :STOP, nil)
+    JR.put(this, :WAYPOINT_DESTROYED_SHORT, nil)
+    JR.put(this, :WAYPOINT_DESTROYED, nil)
+    JR.put(this, :ALL_VISITED_SHORT, nil)
+    JR.put(this, :ALL_VISITED, nil)
+    JR.put(this, :ALREADY_THERE_SHORT, nil)
+    JR.put(this, :ALREADY_THERE, nil)
+    JR.put(this, :NEXT_PATH_NODE, nil)
+    JR.put(this, :_ALL_VISITED_SHORT, nil)
+    JR.put(this, :_ALREADY_THERE_SHORT, nil)
+    JR.put(this, :VISITED_MOST_OF_THE_PATH, nil)
+    JR.put(this, :RETURNING_AS_WAYPOINT_PATH_LIST, nil)
+        JR.put(this, :PATHING, "Pathing")
+        JR.put(this, :WANDERING, "Order?")
+        JR.put(this, :THINKING, "Thinking")
+        JR.put(this, :THINKING_ABOUT_TARGET, "Hmmm")
+        JR.put(this, :TARGET, "Target")
+        JR.put(this, :KILL, "Kill!")
+        JR.put(this, :STOP, "Stop")
+        JR.put(this, :WAYPOINT_DESTROYED_SHORT, "Uh Oh")
+        JR.put(this, :WAYPOINT_DESTROYED, "Waypoint Destroyed")
+        JR.put(this, :ALL_VISITED_SHORT, "Arrived")
+        JR.put(this, :ALL_VISITED, "All Visited")
+        JR.put(this, :ALREADY_THERE_SHORT, "Again?")
+        JR.put(this, :ALREADY_THERE, "Already There")
+        JR.put(this, :NEXT_PATH_NODE, JR.str(JR.get(CommonLabels.jm_getInstance(), :NEXT)) <> " Path Node")
+        JR.put(this, :_ALL_VISITED_SHORT, " Arrived")
+        JR.put(this, :_ALREADY_THERE_SHORT, " Again?")
+        JR.put(this, :VISITED_MOST_OF_THE_PATH, " visited most of the path")
+        JR.put(this, :RETURNING_AS_WAYPOINT_PATH_LIST, " returning as waypointPathsList was runningWaypointPathList")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'PATHING'}, "Pathing"),
-    put({This, 'WANDERING'}, "Order?"),
-    put({This, 'THINKING'}, "Thinking"),
-    put({This, 'THINKING_ABOUT_TARGET'}, "Hmmm"),
-    put({This, 'TARGET'}, "Target"),
-    put({This, 'KILL'}, "Kill!"),
-    put({This, 'STOP'}, "Stop"),
-    put({This, 'WAYPOINT_DESTROYED_SHORT'}, "Uh Oh"),
-    put({This, 'WAYPOINT_DESTROYED'}, "Waypoint Destroyed"),
-    put({This, 'ALL_VISITED_SHORT'}, "Arrived"),
-    put({This, 'ALL_VISITED'}, "All Visited"),
-    put({This, 'ALREADY_THERE_SHORT'}, "Again?"),
-    put({This, 'ALREADY_THERE'}, "Already There"),
-    put({This, 'NEXT_PATH_NODE'}, lists:concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Path Node"])),
-    put({This, '_ALL_VISITED_SHORT'}, " Arrived"),
-    put({This, '_ALREADY_THERE_SHORT'}, " Again?"),
-    put({This, 'VISITED_MOST_OF_THE_PATH'}, " visited most of the path"),
-    put({This, 'RETURNING_AS_WAYPOINT_PATH_LIST'}, " returning as waypointPathsList was runningWaypointPathList"),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'UnitWaypointStrings', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, UnitWaypointStrings.jstatic_instance()})
+    end)
+  end
+end
+
 

@@ -56,7 +56,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerti
   end
 
 
-  def jm_updateMeasurement(this, p_graphics, p_string) do
+  def jm_updateMeasurement(this, p_graphics, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -81,7 +81,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerti
         end
         JR.lset(f, :size, byte_size(JR.lget(f, :string)))
         JR.lset(f, :aChar, 0)
-        JR.lset(f, :offsetXArray, JR.anew(JR.lget(f, :size), 0))
+        JR.lset(f, :offsetXArray, JR.anew(JR.lget(f, :size), 0, "I"))
         JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
             JR.lset(f, :aChar, JR.char_at(JR.lget(f, :string), JR.lget(f, :index)))
@@ -94,7 +94,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerti
   end
 
 
-  def jm_paintVerticle(this, p_graphics, p_string, p_x, p_y, p_anchor) do
+  def jm_paintVerticle(this, p_graphics, p_string, p_x, p_y, p_anchor) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,7 +115,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerti
   end
 
 
-  def jm_drawCenterString(this, p_graphics, p_string, p_offset, p_length, p_x, p_y) do
+  def jm_drawCenterString(this, p_graphics, p_string, p_offset, p_length, p_x, p_y) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_offset) and is_integer(p_length) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -138,7 +138,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerti
   end
 
 
-  def jm_drawCenterStrings(this, p_graphics, p_stringArray, p_maxWidth, p_x, p_y) do
+  def jm_drawCenterStrings(this, p_graphics, p_stringArray, p_maxWidth, p_x, p_y) when is_integer(p_maxWidth) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

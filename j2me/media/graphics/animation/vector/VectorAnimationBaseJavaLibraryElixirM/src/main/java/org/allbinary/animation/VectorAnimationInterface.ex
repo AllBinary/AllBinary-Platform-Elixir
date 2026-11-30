@@ -15,9 +15,10 @@
 
 defmodule VectorAnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IndexedAnimationInterface, ColorCompositeInterface]
 
 
-  def jm_getPoints(this, p_frame) do
+  def jm_getPoints(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

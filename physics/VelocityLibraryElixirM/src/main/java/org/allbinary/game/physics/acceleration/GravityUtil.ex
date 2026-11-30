@@ -50,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GravityUt
   end
 
 
-  def jm_process(this, p_velocityProperties, p_customGravity) do
+  def jm_process(this, p_velocityProperties, p_customGravity) when is_integer(p_customGravity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

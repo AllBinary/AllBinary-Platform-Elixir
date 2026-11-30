@@ -32,7 +32,13 @@ def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(We
   end
 
 
-  def jinit(this, p_key) do
+  def jnew(p_key) when is_integer(p_key) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_key)
+    this
+  end
+
+  def jinit(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,14 +56,8 @@ def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(We
     end)
   end
 
-  def jnew(p_key) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_key)
-    this
-  end
 
-
-  def jm_encrypt(this, p_value) do
+  def jm_encrypt(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(We
   end
 
 
-  def jm_decrypt(this, p_value) do
+  def jm_decrypt(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

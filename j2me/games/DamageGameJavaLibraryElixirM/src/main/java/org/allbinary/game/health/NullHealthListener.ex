@@ -15,6 +15,7 @@
 
 defmodule NullHealthListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HealthListenerInterface]
 def jstatic_NULL_HEALTH_LISTENER(), do: JR.static_get(__MODULE__, :NULL_HEALTH_LISTENER, fn -> NullHealthListener.jnew() end)
   def jstatic_set_NULL_HEALTH_LISTENER(value), do: JR.static_put(__MODULE__, :NULL_HEALTH_LISTENER, value)
 

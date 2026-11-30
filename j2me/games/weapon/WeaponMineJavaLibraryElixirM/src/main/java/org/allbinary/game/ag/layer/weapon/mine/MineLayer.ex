@@ -28,6 +28,12 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
   end
 
 
+  def jnew(p_viewPosition) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_viewPosition)
+    this
+  end
+
   def jinit(this, p_viewPosition) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     end)
   end
 
-  def jnew(p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_viewPosition)
-    this
-  end
 
-
-  def jm_initXYZ(this, p_x, p_y, p_z) do
+  def jm_initXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,8 +59,10 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     end)
   end
 
+  def jm_initXYZ(this, a1, a2, a3), do: JR.scall(SimpleWeaponLayer, :jm_initXYZ, [this, a1, a2, a3])
 
-  def jm_damage(this, p_damage, p_damageType) do
+
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,8 +73,10 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     end)
   end
 
+  def jm_damage(this, a1, a2), do: JR.scall(SimpleWeaponLayer, :jm_damage, [this, a1, a2])
 
-  def jm_getDamage(this, p_damageType) do
+
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,8 +87,10 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     end)
   end
 
+  def jm_getDamage(this, a1), do: JR.scall(SimpleWeaponLayer, :jm_getDamage, [this, a1])
 
-  def jm_setDestroyed(this, p_destroyed) do
+
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -96,6 +102,8 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
         end
     end)
   end
+
+  def jm_setDestroyed(this, a1), do: JR.scall(SimpleWeaponLayer, :jm_setDestroyed, [this, a1])
 end
 
 

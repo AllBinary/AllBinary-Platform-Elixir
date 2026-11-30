@@ -28,7 +28,13 @@ defmodule LogConfigType do
   end
 
 
-  def jinit(this, p_name, p_description) do
+  def jnew(p_name, p_description) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_description) or is_nil(p_description)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_description)
+    this
+  end
+
+  def jinit(this, p_name, p_description) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_description) or is_nil(p_description)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule LogConfigType do
         JR.put(this, :name, JR.lget(f, :name))
         JR.put(this, :description, JR.lget(f, :description))
     end)
-  end
-
-  def jnew(p_name, p_description) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_description)
-    this
   end
 
 
@@ -68,7 +68,7 @@ defmodule LogConfigType do
   end
 
 
-  def jm_setName(this, p_value) do
+  def jm_setName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,7 +79,7 @@ defmodule LogConfigType do
   end
 
 
-  def jm_setDescription(this, p_value) do
+  def jm_setDescription(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

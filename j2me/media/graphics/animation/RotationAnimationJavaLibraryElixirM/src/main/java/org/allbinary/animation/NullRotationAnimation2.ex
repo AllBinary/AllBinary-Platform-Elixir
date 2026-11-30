@@ -24,6 +24,12 @@ defmodule NullRotationAnimation2 do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,14 +39,8 @@ defmodule NullRotationAnimation2 do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -51,6 +51,8 @@ defmodule NullRotationAnimation2 do
         nil
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(NullRotationAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

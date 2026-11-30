@@ -28,6 +28,12 @@ defmodule VectorToImageArrayRotationAnimationFactory do
   end
 
 
+  def jnew(p_vectorInfo, p_basicColor, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_vectorInfo, p_basicColor, p_animationBehaviorFactory)
+    this
+  end
+
   def jinit(this, p_vectorInfo, p_basicColor, p_animationBehaviorFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule VectorToImageArrayRotationAnimationFactory do
         VectorToImageArrayRotationAnimationFactory.jinitfields(this)
         JR.call(this, :jm_init, [])
     end)
-  end
-
-  def jnew(p_vectorInfo, p_basicColor, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_vectorInfo, p_basicColor, p_animationBehaviorFactory)
-    this
   end
 
 
@@ -60,7 +60,7 @@ defmodule VectorToImageArrayRotationAnimationFactory do
   end
 
 
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -73,6 +73,8 @@ defmodule VectorToImageArrayRotationAnimationFactory do
         end
     end)
   end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
 
 
   def jm_getAngleIncrement(this) do

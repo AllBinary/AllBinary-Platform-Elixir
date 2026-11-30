@@ -39,6 +39,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -49,14 +55,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
+
+  def jm_getInstance(this, p_points, p_width) when is_integer(p_width) do
+    cond do
+      JR.is_array(p_points) -> jm_getInstance___3_3_3II(this, p_points, p_width)
+      true -> jm_getInstance__LBasicArrayList_2I(this, p_points, p_width)
+    end
   end
 
+  # Java overload getInstance(BasicArrayList pointBasicArrayList, INT width) has the guards of an earlier clause: that clause picks it by the argument classes
 
-  def jm_getInstance(this, p_points, p_width) do
+  def jm_getInstance___3_3_3II(this, p_points, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,8 +106,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
     end)
   end
 
-
-  def jm_getInstance(this, p_pointBasicArrayList, p_width) do
+  def jm_getInstance__LBasicArrayList_2I(this, p_pointBasicArrayList, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,6 +119,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
         throw({:jreturn, JR.call(JR.lget(f, :graphicsPipe), :jm_getMatrix, [])})
     end)
   end
+
 end
 
 

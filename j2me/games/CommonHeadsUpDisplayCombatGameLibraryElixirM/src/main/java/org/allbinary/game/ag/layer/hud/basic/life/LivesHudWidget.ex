@@ -15,6 +15,7 @@
 
 defmodule LivesHudWidget do
   def jsuper(), do: BasicHud
+  def jinterfaces(), do: [PaintableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule LivesHudWidget do
   end
 
 
-  def jinit(this, p_animationInterface, p_lifeInterface, p_location, p_direction) do
+  def jnew(p_animationInterface, p_lifeInterface, p_location, p_direction) when is_integer(p_location) and is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_lifeInterface, p_location, p_direction)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_lifeInterface, p_location, p_direction) when is_integer(p_location) and is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -42,17 +49,11 @@ defmodule LivesHudWidget do
         LivesHudWidget.jinitfields(this)
         JR.put(this, :lifeInterface, JR.lget(f, :lifeInterface))
         JR.lset(f, :size, JR.int32(JR.call(JR.call(this, :jm_getLifeInterface, []), :jm_getMaxlives, [])))
-        JR.put(this, :xArray, JR.anew(JR.lget(f, :size), 0))
+        JR.put(this, :xArray, JR.anew(JR.lget(f, :size), 0, "I"))
         JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
         JR.put(this, :updateMaxWidth, (JR.call(JR.get(this, :lifeInterface), :jm_getMaxlives, []) * 16))
         JR.put(this, :updateMaxHeight, 16)
     end)
-  end
-
-  def jnew(p_animationInterface, p_lifeInterface, p_location, p_direction) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_lifeInterface, p_location, p_direction)
-    this
   end
 
 
@@ -84,7 +85,7 @@ defmodule LivesHudWidget do
   end
 
 
-  def jm_setX(this, p_x) do
+  def jm_setX(this, p_x) when is_integer(p_x) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,6 +95,8 @@ defmodule LivesHudWidget do
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
+
+  def jm_setX(this, a1), do: JR.scall(BasicHud, :jm_setX, [this, a1])
 
 
   def jm_paint(this, p_graphics) do

@@ -15,6 +15,7 @@
 
 defmodule IndexedAnimation do
   def jsuper(), do: Animation
+  def jinterfaces(), do: [IndexedAnimationInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule IndexedAnimation do
   end
 
 
+  def jnew(p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +46,6 @@ defmodule IndexedAnimation do
       jinitfields(this)
         JR.put(this, :animationBehaviorP, JR.lget(f, :animationBehavior))
     end)
-  end
-
-  def jnew(p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationBehavior)
-    this
   end
 
 
@@ -69,7 +70,7 @@ defmodule IndexedAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -78,6 +79,8 @@ defmodule IndexedAnimation do
         nil
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(Animation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do

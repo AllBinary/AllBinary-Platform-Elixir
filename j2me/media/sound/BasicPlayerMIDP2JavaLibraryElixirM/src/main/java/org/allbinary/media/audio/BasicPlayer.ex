@@ -16,6 +16,7 @@
 #BasicPlayerMIDP2JavaLibrary
 defmodule BasicPlayer do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [Player, TimeBaseInterface, Controllable2]
 def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "ToneControl" end)
   def jstatic_set_CONTROL_TYPE(value), do: JR.static_put(__MODULE__, :CONTROL_TYPE, value)
 
@@ -35,6 +36,12 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,12 +51,6 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
         JR.call(this, :jm_setLoopCount, [0])
         JR.call(this, :jm_setState, [Player.jstatic_UNREALIZED()])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -63,7 +64,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
   end
 
 
-  def jm_getControl(this, p_controlType) do
+  def jm_getControl(this, p_controlType) when (is_binary(p_controlType) or is_nil(p_controlType)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -128,7 +129,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
   end
 
 
-  def jm_setState(this, p_state) do
+  def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -210,7 +211,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
   end
 
 
-  def jm_setLoopCount(this, p_count) do
+  def jm_setLoopCount(this, p_count) when is_integer(p_count) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -231,7 +232,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
   end
 
 
-  def jm_setMediaTime(this, p_now) do
+  def jm_setMediaTime(this, p_now) when is_integer(p_now) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -262,7 +263,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
   end
 
 
-  def jm_setVolume(this, p_leftVolume, p_rightVolume) do
+  def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

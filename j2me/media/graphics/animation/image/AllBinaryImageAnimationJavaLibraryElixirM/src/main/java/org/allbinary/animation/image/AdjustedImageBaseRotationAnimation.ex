@@ -28,7 +28,13 @@ defmodule AdjustedImageBaseRotationAnimation do
   end
 
 
-  def jinit(this, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) do
+  def jnew(p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) when is_integer(p_totalAngle) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) when is_integer(p_totalAngle) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,14 +50,8 @@ defmodule AdjustedImageBaseRotationAnimation do
     end)
   end
 
-  def jnew(p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior)
-    this
-  end
 
-
-  def jm_init(this, p_dx, p_dy) do
+  def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,8 +63,10 @@ defmodule AdjustedImageBaseRotationAnimation do
     end)
   end
 
+  def jm_init(this, a1, a2), do: JR.scall(ImageBaseRotationAnimation, :jm_init, [this, a1, a2])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,6 +77,8 @@ defmodule AdjustedImageBaseRotationAnimation do
         ImageBaseRotationAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy)))
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageBaseRotationAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

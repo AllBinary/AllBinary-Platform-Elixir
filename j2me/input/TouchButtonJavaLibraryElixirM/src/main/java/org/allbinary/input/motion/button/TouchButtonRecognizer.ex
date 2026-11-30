@@ -38,6 +38,12 @@ defmodule TouchButtonRecognizer do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -52,14 +58,8 @@ defmodule TouchButtonRecognizer do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_processRelease(this, p_touchButtonInput, p_deviceId) do
+  def jm_processRelease(this, p_touchButtonInput, p_deviceId) when is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,7 +75,7 @@ defmodule TouchButtonRecognizer do
   end
 
 
-  def jm_releaseTouchButtonInput(this, p_x, p_y, p_deviceId) do
+  def jm_releaseTouchButtonInput(this, p_x, p_y, p_deviceId) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -110,7 +110,7 @@ defmodule TouchButtonRecognizer do
   end
 
 
-  def jm_pressTouchButtonInput(this, p_x, p_y, p_deviceId) do
+  def jm_pressTouchButtonInput(this, p_x, p_y, p_deviceId) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

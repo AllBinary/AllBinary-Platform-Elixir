@@ -1,49 +1,68 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input.form
-% import org.allbinary.game.input.LayerPositionFinderInterface
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
--module('NullRTSGameLayerPositionFinder').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements LayerPositionFinderInterface
+defmodule NullRTSGameLayerPositionFinder do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerPositionFinderInterface]
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullRTSGameLayerPositionFinder.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'NullRTSGameLayerPositionFinder':new()),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'NullRTSGameLayerPositionFinder', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, NullRTSGameLayerPositionFinder.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getLayerInterface(This, GeographicMapCellPosition) ->
-        LayerInterface = (fun(Target_N65888) -> (get({Target_N65888, '$class'})):getLayerInterface(Target_N65888, GeographicMapCellPosition) end)('DropCellPositionHistory':getInstance()),
-        LayerInterface.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getLayerInterface(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :layerInterface, JR.call(DropCellPositionHistory.jm_getInstance(), :jm_getLayerInterface, [JR.lget(f, :geographicMapCellPosition)]))
+        throw({:jreturn, JR.lget(f, :layerInterface)})
+    end)
+  end
+end
+
 

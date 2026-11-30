@@ -24,6 +24,12 @@ defmodule OptimizedTickableLayerProcessor do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,14 +39,8 @@ defmodule OptimizedTickableLayerProcessor do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) do
+  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -52,6 +52,8 @@ defmodule OptimizedTickableLayerProcessor do
         JR.call(JR.lget(f, :tickableInterface), :jm_processTick, [JR.lget(f, :allBinaryLayerManager)])
     end)
   end
+
+  def jm_processAt(this, a1, a2, a3), do: JR.scall(LayerProcessor, :jm_processAt, [this, a1, a2, a3])
 
 
   def jm_isProcessorLayer(this, p_layerInterface) do

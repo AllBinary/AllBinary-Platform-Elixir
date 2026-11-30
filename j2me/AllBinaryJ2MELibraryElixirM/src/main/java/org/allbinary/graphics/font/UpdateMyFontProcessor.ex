@@ -26,6 +26,12 @@ defmodule UpdateMyFontProcessor do
   end
 
 
+  def jnew(p_keyValueDrawCharArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_keyValueDrawCharArray)
+    this
+  end
+
   def jinit(this, p_keyValueDrawCharArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule UpdateMyFontProcessor do
       jinitfields(this)
         JR.put(this, :updateMeasurementProcessor, JR.lget(f, :keyValueDrawCharArray))
     end)
-  end
-
-  def jnew(p_keyValueDrawCharArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_keyValueDrawCharArray)
-    this
   end
 
 

@@ -32,13 +32,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :MAX_NUMBER_OF_PLAYERS, 6)
         JR.put(this, :MAX_FAST_DEVICEID, 65)
-        JR.put(this, :deviceIdToplayerId, JR.anew(JR.get(this, :MAX_FAST_DEVICEID), 0))
-        JR.put(this, :playerIdToDeviceId, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), 0))
-        JR.put(this, :playersInPlay, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), false))
+        JR.put(this, :deviceIdToplayerId, JR.anew(JR.get(this, :MAX_FAST_DEVICEID), 0, "I"))
+        JR.put(this, :playerIdToDeviceId, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), 0, "I"))
+        JR.put(this, :playersInPlay, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), false, "Z"))
         JR.put(this, :totalDevicesMapped, 0)
     nil
   end
 
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -53,12 +59,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
-
 
   def jm_getInstance() do
     JR.method(fn ->
@@ -69,7 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
   end
 
 
-  def jm_getDeviceId(this, p_playerInputId) do
+  def jm_getDeviceId(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,7 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
   end
 
 
-  def jm_getPlayerForDevice(this, p_deviceId) do
+  def jm_getPlayerForDevice(this, p_deviceId) when is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -132,7 +132,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
   end
 
 
-  def jm_isPlayerInPlay(this, p_playerInputId) do
+  def jm_isPlayerInPlay(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -143,7 +143,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
   end
 
 
-  def jm_setPlayerInPlay(this, p_playerInputId) do
+  def jm_setPlayerInPlay(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -155,7 +155,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
   end
 
 
-  def jm_setPlayerOutOfPlay(this, p_playerInputId) do
+  def jm_setPlayerOutOfPlay(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

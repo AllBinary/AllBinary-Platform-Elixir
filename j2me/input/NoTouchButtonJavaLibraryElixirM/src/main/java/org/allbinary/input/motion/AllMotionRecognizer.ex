@@ -28,6 +28,12 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+  def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,7 +59,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   end
 
 
-  def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+  def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -73,7 +73,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   end
 
 
-  def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+  def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,7 +87,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   end
 
 
-  def jm_processMovedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+  def jm_processMovedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -101,7 +101,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   end
 
 
-  def jm_processScrolledMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+  def jm_processScrolledMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

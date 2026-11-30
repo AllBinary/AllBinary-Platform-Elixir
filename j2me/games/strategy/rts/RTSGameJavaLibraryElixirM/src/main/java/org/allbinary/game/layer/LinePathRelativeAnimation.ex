@@ -1,49 +1,63 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.layer.Layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('LinePathRelativeAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LinePathRelativeAnimation do
+  def jsuper(), do: LinePathAnimation
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> LinePathRelativeAnimation.jnew() end)
+  def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('LinePathAnimation', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instanceC}, 'LinePathRelativeAnimation':new()),
-    ok.
+  def jinit(this) do
+    LinePathAnimation.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'LinePathAnimation':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'LinePathRelativeAnimation', instanceC}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, LinePathRelativeAnimation.jstatic_instanceC()})
+    end)
+  end
 
-paint(This, Graphics, Point, NextPoint, TiledLayer) ->
-        (get({Graphics, '$class'})):drawLine(Graphics, ((get({NextPoint, '$class'})):getX(NextPoint) - (get({TiledLayer, '$class'})):getXP(TiledLayer)), ((get({NextPoint, '$class'})):getY(NextPoint) - (get({TiledLayer, '$class'})):getYP(TiledLayer)), ((get({Point, '$class'})):getX(Point) - (get({TiledLayer, '$class'})):getXP(TiledLayer)), ((get({Point, '$class'})):getY(Point) - (get({TiledLayer, '$class'})):getYP(TiledLayer))).
+
+  def jm_paint(this, p_graphics, p_point, p_nextPoint, p_tiledLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :point, p_point)
+      JR.lset(f, :nextPoint, p_nextPoint)
+      JR.lset(f, :tiledLayer, p_tiledLayer)
+        JR.call(JR.lget(f, :graphics), :jm_drawLine, [(JR.call(JR.lget(f, :nextPoint), :jm_getX, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getXP, [])), (JR.call(JR.lget(f, :nextPoint), :jm_getY, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getYP, [])), (JR.call(JR.lget(f, :point), :jm_getX, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getXP, [])), (JR.call(JR.lget(f, :point), :jm_getY, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getYP, []))])
+    end)
+  end
+end
+
 

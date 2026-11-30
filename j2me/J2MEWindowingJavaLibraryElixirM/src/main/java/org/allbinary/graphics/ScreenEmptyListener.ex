@@ -15,6 +15,7 @@
 
 defmodule ScreenEmptyListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ScreenListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -35,7 +36,7 @@ defmodule ScreenEmptyListener do
   end
 
 
-  def jm_onFullScreen(this, p_isFullScreen) do
+  def jm_onFullScreen(this, p_isFullScreen) when is_boolean(p_isFullScreen) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

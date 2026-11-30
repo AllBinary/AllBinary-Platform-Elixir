@@ -28,7 +28,13 @@ defmodule LayerManagerEvent do
   end
 
 
-  def jinit(this, p_layerManager, p_crud) do
+  def jnew(p_layerManager, p_crud) when (is_binary(p_crud) or is_nil(p_crud)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerManager, p_crud)
+    this
+  end
+
+  def jinit(this, p_layerManager, p_crud) when (is_binary(p_crud) or is_nil(p_crud)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ defmodule LayerManagerEvent do
         LayerManagerEvent.jinitfields(this)
         JR.put(this, :crud, JR.lget(f, :crud))
     end)
-  end
-
-  def jnew(p_layerManager, p_crud) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerManager, p_crud)
-    this
   end
 
 

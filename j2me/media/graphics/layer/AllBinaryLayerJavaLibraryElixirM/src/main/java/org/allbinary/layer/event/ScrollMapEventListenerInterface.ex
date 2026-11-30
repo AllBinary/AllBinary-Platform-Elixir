@@ -15,6 +15,7 @@
 
 defmodule ScrollMapEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onMoveEvent(this, p_layerManagerEvent) do

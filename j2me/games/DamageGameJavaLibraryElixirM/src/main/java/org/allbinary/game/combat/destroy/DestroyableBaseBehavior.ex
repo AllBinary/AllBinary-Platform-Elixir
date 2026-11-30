@@ -15,6 +15,7 @@
 
 defmodule DestroyableBaseBehavior do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [DestroyableInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DestroyableBaseBehavior.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -66,7 +67,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Destroyab
   end
 
 
-  def jm_setDestroyed(this, p_destroyed) do
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

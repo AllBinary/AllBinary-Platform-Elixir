@@ -24,7 +24,13 @@ defmodule TouchFeature do
   end
 
 
-  def jinit(this, p_name) do
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -32,12 +38,6 @@ defmodule TouchFeature do
         Feature.jinit(this, JR.lget(f, :name))
         TouchFeature.jinitfields(this)
     end)
-  end
-
-  def jnew(p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name)
-    this
   end
 end
 

@@ -38,7 +38,13 @@ defmodule ImageArrayRotationAnimation do
   end
 
 
-  def jinit(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior) do
+  def jnew(p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -52,14 +58,8 @@ defmodule ImageArrayRotationAnimation do
     end)
   end
 
-  def jnew(p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior)
-    this
-  end
 
-
-  def jm_initImageArray(this, p_imageArray, p_angleInfo, p_totalAngle) do
+  def jm_initImageArray(this, p_imageArray, p_angleInfo, p_totalAngle) when is_integer(p_totalAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,6 +74,8 @@ defmodule ImageArrayRotationAnimation do
         end
     end)
   end
+
+  def jm_initImageArray(this, a1, a2, a3), do: JR.scall(ImageArrayBaseRotationAnimation, :jm_initImageArray, [this, a1, a2, a3])
 
 
   def jm_setImageArray(this, p_imageArray) do

@@ -41,6 +41,12 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -48,12 +54,6 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
         CountedPickedUpLayerInterfaceFactory.jinit(this, JR.get(PickedUpLayerTypeFactory.jm_getInstance(), :MINE), IconLayerFactory.jm_getInstance(JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(MineWeaponResources.jm_getInstance(), :DROP_ICON_RESOURCE)]), :jm_getInstance, [0]), 10, 10), JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(MineWeaponResources.jm_getInstance(), :DROP_RESOURCE)]), :jm_getInstance, [0]))
         MineCountedPickedUpLayerInterfaceFactory.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -76,7 +76,7 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
   end
 
 
-  def jm_getNextInstance(this, p_hashtable, p_x, p_y, p_z) do
+  def jm_getNextInstance(this, p_hashtable, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,6 +91,8 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
         throw({:jreturn, JR.call(JR.get(this, :weaponLayerCircularStaticPool), :jm_getInstanceWeaponLayer, [JR.lget(f, :sourceLayerInterface), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z), JR.int32(JR.call(JR.lget(f, :angle), :jm_intValue, [])), 0, JR.get(this, :weaponProperties), JR.lget(f, :scoreableInterface)])})
     end)
   end
+
+  def jm_getNextInstance(this, a1, a2, a3, a4), do: JR.scall(CountedPickedUpLayerInterfaceFactory, :jm_getNextInstance, [this, a1, a2, a3, a4])
 end
 
 

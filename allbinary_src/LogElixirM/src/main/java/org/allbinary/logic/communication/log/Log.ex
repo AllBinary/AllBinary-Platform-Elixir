@@ -34,7 +34,13 @@ defmodule Log do
   end
 
 
-  def jinit(this, p_specialMessage, p_anyType, p_functionName, p_exception) do
+  def jnew(p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_specialMessage, p_anyType, p_functionName, p_exception)
+    this
+  end
+
+  def jinit(this, p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,12 +55,6 @@ defmodule Log do
         JR.put(this, :functionName, JR.lget(f, :functionName))
         JR.put(this, :exception, JR.lget(f, :exception))
     end)
-  end
-
-  def jnew(p_specialMessage, p_anyType, p_functionName, p_exception) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_specialMessage, p_anyType, p_functionName, p_exception)
-    this
   end
 
 

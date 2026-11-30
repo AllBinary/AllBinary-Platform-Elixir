@@ -15,6 +15,7 @@
 
 defmodule PickedUpLayerInterfaceFactoryBase do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PickedUpLayerInterfaceFactoryInterface]
 def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, fn -> PickedUpLayerInterfaceFactoryBase.jnew() end)
   def jstatic_set_NULL_PICKED_UP_LAYER_FACTORY_BASE(value), do: JR.static_put(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, value)
 

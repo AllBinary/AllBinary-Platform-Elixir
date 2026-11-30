@@ -1,103 +1,234 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.layer.Layer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('NullRaceTrackGeographicMap').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements RaceTrackGeographicMapInterface
+defmodule NullRaceTrackGeographicMap do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [RaceTrackGeographicMapInterface]
+def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, fn -> NullRaceTrackGeographicMap.jnew() end)
+  def jstatic_set_NULL_RACE_TRACK_GEOGRAPHIC_MAP(value), do: JR.static_put(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'}, 'NullRaceTrackGeographicMap':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getId(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getName(This) ->
-        erlang:error({'RuntimeException'}).
 
-reset(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getAllBinaryTiledLayer(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getCellPositionsAt(This, Layer, CurrentCellPositionArray, CellPositionArray) when (is_tuple(CurrentCellPositionArray) orelse CurrentCellPositionArray =:= undefined), (is_tuple(CellPositionArray) orelse CellPositionArray =:= undefined) ->
-        erlang:error({'RuntimeException'}).
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-getCellPositionAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getCellPositionAtXYNoThrow(This, X, Y) when is_integer(X), is_integer(Y) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getAllBinaryTiledLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getCellTypeFromMapCellTypeInt(This, CellTypeId) when is_integer(CellTypeId) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getCellTypeAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getCellPositionsAt(this, p_layer, p_currentCellPositionArray, p_cellPositionArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :currentCellPositionArray, p_currentCellPositionArray)
+      JR.lset(f, :cellPositionArray, p_cellPositionArray)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-getCellTypeAt(This, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
 
-getGeographicMapCellPositionFactory(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getCellPositionAtXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getGeographicMapCellPositionFactoryInterface(This) ->
-        erlang:error({'RuntimeException'}).
 
-getForegroundBasicColor(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getCellPositionAtXYNoThrow(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getBackgroundBasicColor(This) ->
-        erlang:error({'RuntimeException'}).
 
-getRaceTrackInfo(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getCellTypeFromMapCellTypeInt(this, p_cellTypeId) when is_integer(p_cellTypeId) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellTypeId, p_cellTypeId)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-setRaceTrackInfo(This, ARaceTrackInfo) ->
-        erlang:error({'RuntimeException'}).
 
-getRaceTrackData(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getCellTypeAtXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-setRaceTrackData(This, RaceTrackData) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_getCellTypeAt(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionFactory(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionFactoryInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getForegroundBasicColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getBackgroundBasicColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getRaceTrackInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_setRaceTrackInfo(this, p_aRaceTrackInfo) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :aRaceTrackInfo, p_aRaceTrackInfo)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getRaceTrackData(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_setRaceTrackData(this, p_raceTrackData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

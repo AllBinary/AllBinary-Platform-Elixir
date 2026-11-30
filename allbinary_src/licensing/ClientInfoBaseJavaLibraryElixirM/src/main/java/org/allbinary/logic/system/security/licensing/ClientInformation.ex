@@ -16,6 +16,7 @@
 # This is the information sent to the license server
 defmodule ClientInformation do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AbeClientInformationInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -43,7 +44,13 @@ defmodule ClientInformation do
   end
 
 
-  def jinit(this, p_name, p_version, p_specialName, p_shortName) do
+  def jnew(p_name, p_version, p_specialName, p_shortName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_version) or is_nil(p_version)) and (is_binary(p_specialName) or is_nil(p_specialName)) and (is_binary(p_shortName) or is_nil(p_shortName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_version, p_specialName, p_shortName)
+    this
+  end
+
+  def jinit(this, p_name, p_version, p_specialName, p_shortName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_version) or is_nil(p_version)) and (is_binary(p_specialName) or is_nil(p_specialName)) and (is_binary(p_shortName) or is_nil(p_shortName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,12 +66,6 @@ defmodule ClientInformation do
         JR.put(this, :shortName, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :shortName)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [JR.lget(f, :version)]), :jm_toString, []))
         JR.call(this, :jm_init, [])
     end)
-  end
-
-  def jnew(p_name, p_version, p_specialName, p_shortName) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_version, p_specialName, p_shortName)
-    this
   end
 
 
@@ -138,7 +139,7 @@ defmodule ClientInformation do
   end
 
 
-  def jm_getLicenseServer(this, p_index) do
+  def jm_getLicenseServer(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,7 +184,7 @@ defmodule ClientInformation do
   end
 
 
-  def jm_isSameId(this, p_alicenseId) do
+  def jm_isSameId(this, p_alicenseId) when (is_binary(p_alicenseId) or is_nil(p_alicenseId)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -225,7 +226,7 @@ defmodule ClientInformation do
   end
 
 
-  def jm_setHardSale(this, p_hardSale) do
+  def jm_setHardSale(this, p_hardSale) when is_boolean(p_hardSale) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -257,7 +258,7 @@ defmodule ClientInformation do
   end
 
 
-  def jm_setLicenseId(this, p_licenseId) do
+  def jm_setLicenseId(this, p_licenseId) when (is_binary(p_licenseId) or is_nil(p_licenseId)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

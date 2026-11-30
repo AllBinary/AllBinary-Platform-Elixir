@@ -15,6 +15,7 @@
 
 defmodule SpecialAnimation do
   def jsuper(), do: IndexedAnimation
+  def jinterfaces(), do: [SpecialAnimationInterface]
 def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIAL_ANIMATION, fn -> SpecialAnimation.jnew(IndexedAnimationBehavior.jnew(1, 250)) end)
   def jstatic_set_NULL_SPECIAL_ANIMATION(value), do: JR.static_put(__MODULE__, :NULL_SPECIAL_ANIMATION, value)
 
@@ -35,6 +36,12 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
   end
 
 
+  def jnew(p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +50,6 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
         IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
         SpecialAnimation.jinitfields(this)
     end)
-  end
-
-  def jnew(p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationBehavior)
-    this
   end
 
 

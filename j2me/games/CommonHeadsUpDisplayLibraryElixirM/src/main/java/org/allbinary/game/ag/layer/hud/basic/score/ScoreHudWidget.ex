@@ -24,7 +24,7 @@ defmodule ScoreHudWidget do
   end
 
 
-  def jm_getInstance(p_maxscore, p_location, p_direction) do
+  def jm_getInstance(p_maxscore, p_location, p_direction) when is_integer(p_maxscore) and is_integer(p_location) and is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,8 +35,16 @@ defmodule ScoreHudWidget do
     end)
   end
 
+  def jm_getInstance(a1, a2, a3), do: JR.scall(NumberStringHud, :jm_getInstance, [a1, a2, a3])
 
-  def jinit(this, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor) do
+
+  def jnew(p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_maxscore) and is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_maxscore) and is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,12 +57,6 @@ defmodule ScoreHudWidget do
         ScoreHudWidget.jinitfields(this)
         JR.put(this, :updateMaxHeight, 14)
     end)
-  end
-
-  def jnew(p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor)
-    this
   end
 
 

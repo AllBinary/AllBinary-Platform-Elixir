@@ -15,6 +15,7 @@
 
 defmodule NullPriorityRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PriorityRunnable]
 
   def jinitfields(this) do
     f = JR.frame()

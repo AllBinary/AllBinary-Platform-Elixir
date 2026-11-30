@@ -15,6 +15,7 @@
 
 defmodule CollidableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface]
 
 
   def jm_isCollidable(this, p_ownerLayer) do

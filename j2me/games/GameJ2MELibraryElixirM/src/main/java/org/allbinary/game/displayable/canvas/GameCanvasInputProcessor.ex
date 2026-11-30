@@ -42,6 +42,12 @@ defmodule GameCanvasInputProcessor do
   end
 
 
+  def jnew(p_allBinaryGameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_allBinaryGameCanvas)
+    this
+  end
+
   def jinit(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -54,14 +60,8 @@ defmodule GameCanvasInputProcessor do
     end)
   end
 
-  def jnew(p_allBinaryGameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_allBinaryGameCanvas)
-    this
-  end
 
-
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,8 +88,10 @@ defmodule GameCanvasInputProcessor do
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(InputProcessor, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_keyReleasedByDevice(this, p_canvas, p_keyCode, p_deviceId) do
+
+  def jm_keyReleasedByDevice(this, p_canvas, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -101,8 +103,10 @@ defmodule GameCanvasInputProcessor do
     end)
   end
 
+  def jm_keyReleasedByDevice(this, a1, a2, a3), do: JR.scall(InputProcessor, :jm_keyReleasedByDevice, [this, a1, a2, a3])
 
-  def jm_removeGameKeyEvent(this, p_canvas, p_keyCode, p_deviceId, p_repeated) do
+
+  def jm_removeGameKeyEvent(this, p_canvas, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -128,6 +132,8 @@ defmodule GameCanvasInputProcessor do
         end
     end)
   end
+
+  def jm_removeGameKeyEvent(this, a1, a2, a3, a4), do: JR.scall(InputProcessor, :jm_removeGameKeyEvent, [this, a1, a2, a3, a4])
 end
 
 

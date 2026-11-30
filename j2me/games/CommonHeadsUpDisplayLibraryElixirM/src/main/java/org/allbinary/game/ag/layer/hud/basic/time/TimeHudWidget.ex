@@ -36,7 +36,7 @@ defmodule TimeHudWidget do
   end
 
 
-  def jm_getInstance(p_location, p_direction, p_basicColor, p_timer) do
+  def jm_getInstance(p_location, p_direction, p_basicColor, p_timer) when is_integer(p_location) and is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -48,8 +48,16 @@ defmodule TimeHudWidget do
     end)
   end
 
+  def jm_getInstance(a1, a2, a3, a4), do: JR.scall(BasicHud, :jm_getInstance, [a1, a2, a3, a4])
 
-  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor, p_timer) do
+
+  def jnew(p_location, p_direction, p_bufferZone, p_basicColor, p_timer) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor, p_timer)
+    this
+  end
+
+  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor, p_timer) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -64,12 +72,6 @@ defmodule TimeHudWidget do
         JR.call(this, :jm_set, [])
         JR.put(this, :updateMaxHeight, 14)
     end)
-  end
-
-  def jnew(p_location, p_direction, p_bufferZone, p_basicColor, p_timer) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor, p_timer)
-    this
   end
 
 

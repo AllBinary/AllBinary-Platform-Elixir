@@ -24,6 +24,12 @@ defmodule AutoCompoundRotationAnimationInterfaceFactory do
   end
 
 
+  def jnew(p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
+    this
+  end
+
   def jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,14 +41,8 @@ defmodule AutoCompoundRotationAnimationInterfaceFactory do
     end)
   end
 
-  def jnew(p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_createArray(this, p_size) do
+  def jm_createArray(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -51,6 +51,8 @@ defmodule AutoCompoundRotationAnimationInterfaceFactory do
         throw({:jreturn, JR.anew(JR.lget(f, :size), nil)})
     end)
   end
+
+  def jm_createArray(this, a1), do: JR.scall(CompoundAnimationInterfaceFactory, :jm_createArray, [this, a1])
 
 
   def jm_createAnimation(this, p_animationInterfaceArray) do

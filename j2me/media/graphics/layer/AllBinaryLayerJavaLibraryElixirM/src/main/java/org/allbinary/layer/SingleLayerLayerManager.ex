@@ -24,6 +24,12 @@ defmodule SingleLayerLayerManager do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,12 +37,6 @@ defmodule SingleLayerLayerManager do
         LayerManager.jinit(this, LayerManagerNoDebug.jm_getInstance())
         SingleLayerLayerManager.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PlayerSta
   end
 
 
-  def jm_convert(this, p_state) do
+  def jm_convert(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

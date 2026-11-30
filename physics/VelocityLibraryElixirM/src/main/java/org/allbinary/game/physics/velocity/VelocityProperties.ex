@@ -15,6 +15,7 @@
 
 defmodule VelocityProperties do
   def jsuper(), do: BasicVelocityProperties
+  def jinterfaces(), do: [VelocityInterface]
 def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELOCITY_PROPERTIES, fn -> VelocityProperties.jnew(0, 0) end)
   def jstatic_set_NULL_VELOCITY_PROPERTIES(value), do: JR.static_put(__MODULE__, :NULL_VELOCITY_PROPERTIES, value)
 
@@ -30,7 +31,13 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
   end
 
 
-  def jinit(this, p_maxForwardVelocity, p_maxReverseVelocity) do
+  def jnew(p_maxForwardVelocity, p_maxReverseVelocity) when is_integer(p_maxForwardVelocity) and is_integer(p_maxReverseVelocity) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxForwardVelocity, p_maxReverseVelocity)
+    this
+  end
+
+  def jinit(this, p_maxForwardVelocity, p_maxReverseVelocity) when is_integer(p_maxForwardVelocity) and is_integer(p_maxReverseVelocity) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +48,6 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
         JR.call(this, :jm_setMaxForwardVelocity, [JR.lget(f, :maxForwardVelocity)])
         JR.call(this, :jm_setMaxReverseVelocity, [JR.lget(f, :maxReverseVelocity)])
     end)
-  end
-
-  def jnew(p_maxForwardVelocity, p_maxReverseVelocity) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_maxForwardVelocity, p_maxReverseVelocity)
-    this
   end
 
 
@@ -60,7 +61,7 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
   end
 
 
-  def jm_setMaxForwardVelocity(this, p_maxForwardVelocity) do
+  def jm_setMaxForwardVelocity(this, p_maxForwardVelocity) when is_integer(p_maxForwardVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,6 +70,8 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
         JR.put(this, :maxForwardVelocity, JR.lget(f, :maxForwardVelocity))
     end)
   end
+
+  def jm_setMaxForwardVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_setMaxForwardVelocity, [this, a1])
 
 
   def jm_getMaxReverseVelocity(this) do
@@ -81,7 +84,7 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
   end
 
 
-  def jm_setMaxReverseVelocity(this, p_maxReverseVelocity) do
+  def jm_setMaxReverseVelocity(this, p_maxReverseVelocity) when is_integer(p_maxReverseVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,6 +93,8 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
         JR.put(this, :maxReverseVelocity, JR.lget(f, :maxReverseVelocity))
     end)
   end
+
+  def jm_setMaxReverseVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_setMaxReverseVelocity, [this, a1])
 
 
   def jm_limitMaxXYForwardVelocity(this) do
@@ -183,7 +188,7 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
   end
 
 
-  def jm_limitMaxXYVelocity(this, p_maxVelocity) do
+  def jm_limitMaxXYVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -194,8 +199,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_limitMaxXYVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_limitMaxXYVelocity, [this, a1])
 
-  def jm_limitMaxPositiveYVelocity(this, p_maxVelocity) do
+
+  def jm_limitMaxPositiveYVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -207,8 +214,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_limitMaxPositiveYVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_limitMaxPositiveYVelocity, [this, a1])
 
-  def jm_limitMaxNegativeYVelocity(this, p_maxVelocity) do
+
+  def jm_limitMaxNegativeYVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -220,8 +229,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_limitMaxNegativeYVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_limitMaxNegativeYVelocity, [this, a1])
 
-  def jm_limitMaxYVelocity(this, p_maxVelocity) do
+
+  def jm_limitMaxYVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -232,8 +243,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_limitMaxYVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_limitMaxYVelocity, [this, a1])
 
-  def jm_limitMaxXVelocity(this, p_maxVelocity) do
+
+  def jm_limitMaxXVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -248,8 +261,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_limitMaxXVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_limitMaxXVelocity, [this, a1])
 
-  def jm_isOverXYMaxVelocity(this, p_maxVelocity) do
+
+  def jm_isOverXYMaxVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -271,8 +286,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_isOverXYMaxVelocity(this, a1), do: JR.scall(BasicVelocityProperties, :jm_isOverXYMaxVelocity, [this, a1])
 
-  def jm_setVelocityi(this, p_magnitude, p_angle, p_otherAngle) do
+
+  def jm_setVelocityi(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -285,8 +302,10 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     end)
   end
 
+  def jm_setVelocityi(this, a1, a2, a3), do: JR.scall(BasicVelocityProperties, :jm_setVelocityi, [this, a1, a2, a3])
 
-  def jm_addVelocityi(this, p_magnitude, p_angle, p_otherAngle) do
+
+  def jm_addVelocityi(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -298,6 +317,8 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
         JR.call(this, :jm_limitXYToForwardAndReverseMaxVelocity, [])
     end)
   end
+
+  def jm_addVelocityi(this, a1, a2, a3), do: JR.scall(BasicVelocityProperties, :jm_addVelocityi, [this, a1, a2, a3])
 end
 
 

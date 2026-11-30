@@ -35,7 +35,7 @@ defmodule VelocityBehaviorBase do
   end
 
 
-  def jm_reduce(this, p_velocityProperties, p_nominator, p_denominator) do
+  def jm_reduce(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,7 +48,7 @@ defmodule VelocityBehaviorBase do
   end
 
 
-  def jm_reduceX(this, p_velocityProperties, p_nominator, p_denominator) do
+  def jm_reduceX(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -61,7 +61,7 @@ defmodule VelocityBehaviorBase do
   end
 
 
-  def jm_reduceY(this, p_velocityProperties, p_nominator, p_denominator) do
+  def jm_reduceY(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

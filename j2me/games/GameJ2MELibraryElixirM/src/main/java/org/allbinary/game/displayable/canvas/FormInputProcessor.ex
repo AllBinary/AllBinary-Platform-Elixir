@@ -40,6 +40,12 @@ defmodule FormInputProcessor do
   end
 
 
+  def jnew(p_allBinaryGameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_allBinaryGameCanvas)
+    this
+  end
+
   def jinit(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,14 +57,8 @@ defmodule FormInputProcessor do
     end)
   end
 
-  def jnew(p_allBinaryGameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_allBinaryGameCanvas)
-    this
-  end
 
-
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -78,8 +78,10 @@ defmodule FormInputProcessor do
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(InputProcessor, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_keyReleasedByDevice(this, p_canvas, p_keyCode, p_deviceId) do
+
+  def jm_keyReleasedByDevice(this, p_canvas, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -104,6 +106,8 @@ defmodule FormInputProcessor do
         end
     end)
   end
+
+  def jm_keyReleasedByDevice(this, a1, a2, a3), do: JR.scall(InputProcessor, :jm_keyReleasedByDevice, [this, a1, a2, a3])
 end
 
 

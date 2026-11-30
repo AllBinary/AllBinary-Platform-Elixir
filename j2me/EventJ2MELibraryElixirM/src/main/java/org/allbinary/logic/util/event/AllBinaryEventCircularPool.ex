@@ -24,7 +24,13 @@ defmodule AllBinaryEventCircularPool do
   end
 
 
-  def jinit(this, p_max) do
+  def jnew(p_max) when is_integer(p_max) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_max)
+    this
+  end
+
+  def jinit(this, p_max) when is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule AllBinaryEventCircularPool do
         JR.put(this, :OBJECT_ARRAY, JR.anew(JR.lget(f, :max), nil))
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.lget(f, :max)))
     end)
-  end
-
-  def jnew(p_max) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_max)
-    this
   end
 
 

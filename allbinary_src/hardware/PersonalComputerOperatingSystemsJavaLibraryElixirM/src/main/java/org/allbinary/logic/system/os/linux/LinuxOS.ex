@@ -24,6 +24,12 @@ defmodule LinuxOS do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule LinuxOS do
       jinitfields(this)
         JR.put(this, :scalable, true)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

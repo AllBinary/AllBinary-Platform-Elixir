@@ -26,6 +26,12 @@ defmodule ScrollSelectionFormTempHorizontalPaintable do
   end
 
 
+  def jnew(p_scrollSelectionForm) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_scrollSelectionForm)
+    this
+  end
+
   def jinit(this, p_scrollSelectionForm) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,14 +43,8 @@ defmodule ScrollSelectionFormTempHorizontalPaintable do
     end)
   end
 
-  def jnew(p_scrollSelectionForm) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_scrollSelectionForm)
-    this
-  end
 
-
-  def jm_paint(this, p_graphics, p_index, p_item, p_dx, p_dy) do
+  def jm_paint(this, p_graphics, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,6 +57,8 @@ defmodule ScrollSelectionFormTempHorizontalPaintable do
         throw({:jreturn, JR.call(JR.get(this, :scrollSelectionForm), :jm_paintItemTempHorizontal, [JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :dx), JR.lget(f, :dy)])})
     end)
   end
+
+  def jm_paint(this, a1, a2, a3, a4, a5), do: JR.scall(ItemIndexPaintable, :jm_paint, [this, a1, a2, a3, a4, a5])
 end
 
 

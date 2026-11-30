@@ -15,6 +15,7 @@
 
 defmodule BasicUserRole do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Serializable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,7 +35,13 @@ defmodule BasicUserRole do
   end
 
 
-  def jinit(this, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) do
+  def jnew(p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) when (is_binary(p_aRole) or is_nil(p_aRole)) and is_integer(p_a_int_RoleId) and is_integer(p_aSessionTimeout) and is_integer(p_aSessionInactivityTimeout) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
+    this
+  end
+
+  def jinit(this, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) when (is_binary(p_aRole) or is_nil(p_aRole)) and is_integer(p_a_int_RoleId) and is_integer(p_aSessionTimeout) and is_integer(p_aSessionInactivityTimeout) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -46,14 +53,14 @@ defmodule BasicUserRole do
     end)
   end
 
-  def jnew(p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) do
+
+  def jnew(p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) when (is_binary(p_aRole) or is_nil(p_aRole)) and (is_binary(p_aDisplayValue) or is_nil(p_aDisplayValue)) and is_integer(p_a_int_RoleId) and is_integer(p_aSessionTimeout) and is_integer(p_aSessionInactivityTimeout) do
     this = JR.alloc(__MODULE__)
-    jinit(this, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
+    jinit(this, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
     this
   end
 
-
-  def jinit(this, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) do
+  def jinit(this, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) when (is_binary(p_aRole) or is_nil(p_aRole)) and (is_binary(p_aDisplayValue) or is_nil(p_aDisplayValue)) and is_integer(p_a_int_RoleId) and is_integer(p_aSessionTimeout) and is_integer(p_aSessionInactivityTimeout) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -71,12 +78,6 @@ defmodule BasicUserRole do
         JR.put(this, :sessionInactivityTimeout, JR.lget(f, :aSessionInactivityTimeout))
         JR.call(JR.get(BasicUserRoles.jm_getInstance(), :roleVector), :jm_add, [this])
     end)
-  end
-
-  def jnew(p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
-    this
   end
 
 

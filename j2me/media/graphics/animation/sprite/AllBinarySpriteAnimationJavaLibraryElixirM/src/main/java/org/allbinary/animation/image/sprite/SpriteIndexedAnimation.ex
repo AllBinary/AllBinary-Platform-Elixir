@@ -15,6 +15,7 @@
 
 defmodule SpriteIndexedAnimation do
   def jsuper(), do: IndexedAnimation
+  def jinterfaces(), do: [ColorCompositeInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -29,6 +30,12 @@ defmodule SpriteIndexedAnimation do
     nil
   end
 
+
+  def jnew(p_sprite, p_image, p_basicColorArray, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_sprite, p_image, p_basicColorArray, p_animationBehavior)
+    this
+  end
 
   def jinit(this, p_sprite, p_image, p_basicColorArray, p_animationBehavior) do
     JR.method(fn ->
@@ -47,12 +54,6 @@ defmodule SpriteIndexedAnimation do
             throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :TOTAL_LABEL)]), :jm_appendint, [JR.call(this, :jm_getSize, [])]), :jm_append, ["!="]), :jm_appendint, [JR.alength(JR.get(this, :basicColorArray))]), :jm_toString, []))})
         end
     end)
-  end
-
-  def jnew(p_sprite, p_image, p_basicColorArray, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_sprite, p_image, p_basicColorArray, p_animationBehavior)
-    this
   end
 
 
@@ -97,7 +98,7 @@ defmodule SpriteIndexedAnimation do
   end
 
 
-  def jm_paintFrame(this, p_graphics, p_frame, p_x, p_y) do
+  def jm_paintFrame(this, p_graphics, p_frame, p_x, p_y) when is_integer(p_frame) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -112,8 +113,10 @@ defmodule SpriteIndexedAnimation do
     end)
   end
 
+  def jm_paintFrame(this, a1, a2, a3, a4), do: JR.scall(IndexedAnimation, :jm_paintFrame, [this, a1, a2, a3, a4])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -125,6 +128,8 @@ defmodule SpriteIndexedAnimation do
         JR.call(JR.get(this, :sprite), :jm_paint, [JR.lget(f, :graphics)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_paint(this, p_graphics) do
@@ -168,7 +173,7 @@ defmodule SpriteIndexedAnimation do
   end
 
 
-  def jm_setFrame(this, p_frame) do
+  def jm_setFrame(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,6 +182,8 @@ defmodule SpriteIndexedAnimation do
         JR.call(JR.get(this, :sprite), :jm_setFrame, [JR.lget(f, :frame)])
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do

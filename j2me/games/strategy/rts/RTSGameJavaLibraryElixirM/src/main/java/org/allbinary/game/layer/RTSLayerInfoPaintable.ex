@@ -1,53 +1,90 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.graphics.paint.InitUpdatePaintable
-% import org.allbinary.graphics.paint.NullInitUpdatePaintable
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSLayerInfoPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RTSLayerInfoPaintable do
+  def jsuper(), do: InitUpdatePaintable
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InitUpdatePaintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :initUpdatePaintable, nil)
+        JR.put(this, :initUpdatePaintable, NullInitUpdatePaintable.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, initUpdatePaintable}, 'NullInitUpdatePaintable':getInstance()),
-    ok.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InitUpdatePaintable.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :initUpdatePaintable), :jm_update, [])
+    end)
+  end
 
-'$init'(This) ->
-    'InitUpdatePaintable':'$init'(This),
-    init_fields(This),
-        ok.
 
-update(This) ->
-        (get({get({This, initUpdatePaintable}), '$class'})):update(get({This, initUpdatePaintable})).
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.get(this, :initUpdatePaintable), :jm_paint, [JR.lget(f, :graphics)])
+    end)
+  end
 
-paint(This, Graphics) ->
-        (get({get({This, initUpdatePaintable}), '$class'})):paint(get({This, initUpdatePaintable}), Graphics).
 
-updateRTSLayerInfoInit(This, HudPaintable) ->
-        put({This, initUpdatePaintable}, HudPaintable).
+  def jm_updateRTSLayerInfoInit(this, p_hudPaintable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :hudPaintable, p_hudPaintable)
+        JR.put(this, :initUpdatePaintable, JR.lget(f, :hudPaintable))
+    end)
+  end
 
-updateRTSLayerInfoSelection(This, HudPaintable) ->
-        (get({HudPaintable, '$class'})):updateSelectionInfo(HudPaintable),
-        put({This, initUpdatePaintable}, HudPaintable).
+
+  def jm_updateRTSLayerInfoSelection(this, p_hudPaintable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :hudPaintable, p_hudPaintable)
+        JR.call(JR.lget(f, :hudPaintable), :jm_updateSelectionInfo, [])
+        JR.put(this, :initUpdatePaintable, JR.lget(f, :hudPaintable))
+    end)
+  end
+end
+
 

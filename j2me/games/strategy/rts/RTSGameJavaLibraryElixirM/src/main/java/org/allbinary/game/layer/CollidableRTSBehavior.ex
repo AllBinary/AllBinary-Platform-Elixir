@@ -1,80 +1,105 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.collision.CollisionType
-% import org.allbinary.game.collision.CollisionTypeFactory
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('CollidableRTSBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CollidableRTSBehavior do
+  def jsuper(), do: CollidableDestroyableDamageableBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CollidableDestroyableDamageableBehavior', Function, Arguments).
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(Collidable) when is_boolean(Collidable) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Collidable),
-    This.
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
 
-'$init'(This, Collidable) when is_boolean(Collidable) ->
-        'CollidableDestroyableDamageableBehavior':'$init'(This, Collidable).
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :collidable, p_collidable)
+        CollidableDestroyableDamageableBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableRTSBehavior.jinitfields(this)
+    end)
+  end
 
-isCollision(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        try
-        CollisionTypeFactory = 'CollisionTypeFactory':getInstance(),
-        CollisionType = (fun(Target_N65830) -> (get({Target_N65830, '$class'})):getCollisionTypeWith(Target_N65830, OwnerLayer) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
-        case (CollisionType =:= get({CollisionTypeFactory, 'PICKUP'})) of
-            true ->
-            ok;
-            false ->
-            case (CollisionType =:= get({CollisionTypeFactory, 'COLLISION'})) of
-            true ->
-            throw({'$return', 'CollidableDestroyableDamageableBehavior':isCollision(This, OwnerLayer, CollidableInterfaceCompositeInterface)});
-            false ->
-            case (((((get({CollidableInterfaceCompositeInterface, '$class'})):getX2(CollidableInterfaceCompositeInterface) =< (get({OwnerLayer, '$class'})):getXP(OwnerLayer)) orelse ((get({CollidableInterfaceCompositeInterface, '$class'})):getY2(CollidableInterfaceCompositeInterface) =< (get({OwnerLayer, '$class'})):getYP(OwnerLayer))) orelse ((get({CollidableInterfaceCompositeInterface, '$class'})):getYP(CollidableInterfaceCompositeInterface) >= (get({OwnerLayer, '$class'})):getY2(OwnerLayer))) orelse ((get({CollidableInterfaceCompositeInterface, '$class'})):getXP(CollidableInterfaceCompositeInterface) >= (get({OwnerLayer, '$class'})):getX2(OwnerLayer))) of
-                true ->
-                throw({'$return', false});
-                false ->
-                throw({'$return', true})
+
+  def jm_isCollision(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        JR.lset(f, :collisionTypeFactory, CollisionTypeFactory.jm_getInstance())
+        JR.lset(f, :collisionType, JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [JR.lget(f, :ownerLayer)]))
+        if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :PICKUP)) do
+            nil
+        else
+            if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
+            throw({:jreturn, CollidableDestroyableDamageableBehavior.jm_isCollision(this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface))})
+        else
+            if ((((JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getX2, []) <= JR.call(JR.lget(f, :ownerLayer), :jm_getXP, [])) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getY2, []) <= JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []))) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getYP, []) >= JR.call(JR.lget(f, :ownerLayer), :jm_getY2, []))) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getXP, []) >= JR.call(JR.lget(f, :ownerLayer), :jm_getX2, []))) do
+                throw({:jreturn, false})
+            else
+                throw({:jreturn, true})
             end
         end
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-collide(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        CollisionTypeFactory = 'CollisionTypeFactory':getInstance(),
-        CollisionType = (fun(Target_N66371) -> (get({Target_N66371, '$class'})):getCollisionTypeWith(Target_N66371, OwnerLayer) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
-        case (CollisionType =:= get({CollisionTypeFactory, 'PICKUP'})) of
-            true ->
-            ok;
-            false ->
-            case (CollisionType =:= get({CollisionTypeFactory, 'COLLISION'})) of
-            true ->
-            'CollidableDestroyableDamageableBehavior':collide(This, OwnerLayer, CollidableInterfaceCompositeInterface);
-            false ->
-            (get({This, '$class'})):collideNone(This, OwnerLayer, CollidableInterfaceCompositeInterface)
         end
-        end.
+        throw({:jreturn, false})
+    end)
+  end
 
-% throws Exception
-collideNone(This, OwnerLayer, CollidableInterface) ->
-        ok.
+
+  def jm_collide(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        JR.lset(f, :collisionTypeFactory, CollisionTypeFactory.jm_getInstance())
+        JR.lset(f, :collisionType, JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [JR.lget(f, :ownerLayer)]))
+        if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :PICKUP)) do
+            nil
+        else
+            if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
+            CollidableDestroyableDamageableBehavior.jm_collide(this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface))
+        else
+            JR.call(this, :jm_collideNone, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
+        end
+        end
+    end)
+  end
+
+
+  def jm_collideNone(this, p_ownerLayer, p_collidableInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterface, p_collidableInterface)
+        nil
+    end)
+  end
+end
+
 

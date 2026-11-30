@@ -12,6 +12,12 @@ defmodule NullIndexedAnimation do
   end
 
 
+  def jnew(p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -20,12 +26,6 @@ defmodule NullIndexedAnimation do
         IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
         NullIndexedAnimation.jinitfields(this)
     end)
-  end
-
-  def jnew(p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationBehavior)
-    this
   end
 
 

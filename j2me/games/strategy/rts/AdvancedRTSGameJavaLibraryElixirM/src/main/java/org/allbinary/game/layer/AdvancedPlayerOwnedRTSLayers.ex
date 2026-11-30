@@ -1,161 +1,313 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('AdvancedPlayerOwnedRTSLayers').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AdvancedPlayerOwnedRTSLayers do
+  def jsuper(), do: PlayerOwnedRTSLayers
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PlayerOwnedRTSLayers', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :unitsList, nil)
+    JR.put(this, :waypointsList, nil)
+    JR.put(this, :buildingList, nil)
+    JR.put(this, :baseList, nil)
+    JR.put(this, :garrisonList, nil)
+    JR.put(this, :houseList, nil)
+    JR.put(this, :labList, nil)
+    JR.put(this, :factoryList, nil)
+        JR.put(this, :unitsList, BasicArrayListD.jnew())
+        JR.put(this, :waypointsList, BasicArrayListD.jnew())
+        JR.put(this, :buildingList, BasicArrayListD.jnew())
+        JR.put(this, :baseList, BasicArrayListD.jnew())
+        JR.put(this, :garrisonList, BasicArrayListD.jnew())
+        JR.put(this, :houseList, BasicArrayListD.jnew())
+        JR.put(this, :labList, BasicArrayListD.jnew())
+        JR.put(this, :factoryList, BasicArrayListD.jnew())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, unitsList}, 'BasicArrayListD':new()),
-    put({This, waypointsList}, 'BasicArrayListD':new()),
-    put({This, buildingList}, 'BasicArrayListD':new()),
-    put({This, baseList}, 'BasicArrayListD':new()),
-    put({This, garrisonList}, 'BasicArrayListD':new()),
-    put({This, houseList}, 'BasicArrayListD':new()),
-    put({This, labList}, 'BasicArrayListD':new()),
-    put({This, factoryList}, 'BasicArrayListD':new()),
-    ok.
+  def jinit(this) do
+    PlayerOwnedRTSLayers.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'PlayerOwnedRTSLayers':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-addUnit(This, RtsLayer) ->
-        (get({get({This, unitsList}), '$class'})):add(get({This, unitsList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
+  def jm_addUnit(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :unitsList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-addWaypoint(This, RtsLayer) ->
-        (get({get({This, waypointsList}), '$class'})):add(get({This, waypointsList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
 
-addBase(This, RtsLayer) ->
-        (get({get({This, baseList}), '$class'})):add(get({This, baseList}), RtsLayer),
-        (get({get({This, buildingList}), '$class'})):add(get({This, buildingList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
+  def jm_addWaypoint(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :waypointsList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-addGarrison(This, RtsLayer) ->
-        (get({get({This, garrisonList}), '$class'})):add(get({This, garrisonList}), RtsLayer),
-        (get({get({This, buildingList}), '$class'})):add(get({This, buildingList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
 
-addHouse(This, RtsLayer) ->
-        (get({get({This, houseList}), '$class'})):add(get({This, houseList}), RtsLayer),
-        (get({get({This, buildingList}), '$class'})):add(get({This, buildingList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
+  def jm_addBase(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :baseList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :buildingList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-addLab(This, RtsLayer) ->
-        (get({get({This, labList}), '$class'})):add(get({This, labList}), RtsLayer),
-        (get({get({This, buildingList}), '$class'})):add(get({This, buildingList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
 
-addFactory(This, RtsLayer) ->
-        (get({get({This, factoryList}), '$class'})):add(get({This, factoryList}), RtsLayer),
-        (get({get({This, buildingList}), '$class'})):add(get({This, buildingList}), RtsLayer),
-        (get({get({This, rtsLayerList}), '$class'})):add(get({This, rtsLayerList}), RtsLayer).
+  def jm_addGarrison(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :garrisonList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :buildingList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-removeUnit(This, GameLayer) ->
-        (get({get({This, unitsList}), '$class'})):remove(get({This, unitsList}), GameLayer),
-        (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), GameLayer).
 
-removeWaypoint(This, GameLayer) ->
-        (get({get({This, waypointsList}), '$class'})):remove(get({This, waypointsList}), GameLayer),
-        (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), GameLayer).
+  def jm_addHouse(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :houseList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :buildingList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-getUnitsList(This) ->
-        get({This, unitsList}).
 
-getWaypointsList(This) ->
-        get({This, waypointsList}).
+  def jm_addLab(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :labList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :buildingList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-getBaseList(This) ->
-        get({This, baseList}).
 
-getGarrisonList(This) ->
-        get({This, garrisonList}).
+  def jm_addFactory(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.get(this, :factoryList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :buildingList), :jm_add, [JR.lget(f, :rtsLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_add, [JR.lget(f, :rtsLayer)])
+    end)
+  end
 
-getHouseList(This) ->
-        get({This, houseList}).
 
-getLabList(This) ->
-        get({This, labList}).
+  def jm_removeUnit(this, p_gameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gameLayer, p_gameLayer)
+        JR.call(JR.get(this, :unitsList), :jm_remove, [JR.lget(f, :gameLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :gameLayer)])
+    end)
+  end
 
-getFactoryList(This) ->
-        get({This, factoryList}).
 
-getTotalBuildings(This) ->
-        (((((get({get({This, baseList}), '$class'})):size(get({This, baseList})) + (get({get({This, garrisonList}), '$class'})):size(get({This, garrisonList}))) + (get({get({This, houseList}), '$class'})):size(get({This, houseList}))) + (get({get({This, labList}), '$class'})):size(get({This, labList}))) + (get({get({This, factoryList}), '$class'})):size(get({This, factoryList}))).
+  def jm_removeWaypoint(this, p_gameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gameLayer, p_gameLayer)
+        JR.call(JR.get(this, :waypointsList), :jm_remove, [JR.lget(f, :gameLayer)])
+        JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :gameLayer)])
+    end)
+  end
 
-removeBuilding(This, LayerInterface) ->
-        (get({get({This, buildingList}), '$class'})):add(get({This, buildingList}), LayerInterface),
-        case (fun(Target_N67766) -> (get({Target_N67766, '$class'})):remove(Target_N67766, LayerInterface) end)((get({This, '$class'})):getBaseList(This)) of
-            true ->
-            (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), LayerInterface);
-            false ->
-            case (fun(Target_N67799) -> (get({Target_N67799, '$class'})):remove(Target_N67799, LayerInterface) end)((get({This, '$class'})):getFactoryList(This)) of
-            true ->
-            (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), LayerInterface);
-            false ->
-            case (fun(Target_N67832) -> (get({Target_N67832, '$class'})):remove(Target_N67832, LayerInterface) end)((get({This, '$class'})):getGarrisonList(This)) of
-            true ->
-            (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), LayerInterface);
-            false ->
-            case (fun(Target_N67865) -> (get({Target_N67865, '$class'})):remove(Target_N67865, LayerInterface) end)((get({This, '$class'})):getLabList(This)) of
-            true ->
-            (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), LayerInterface);
-            false ->
-            case (fun(Target_N67898) -> (get({Target_N67898, '$class'})):remove(Target_N67898, LayerInterface) end)((get({This, '$class'})):getHouseList(This)) of
-            true ->
-            (get({get({This, rtsLayerList}), '$class'})):remove(get({This, rtsLayerList}), LayerInterface);
-            false -> ok
+
+  def jm_getUnitsList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :unitsList)})
+    end)
+  end
+
+
+  def jm_getWaypointsList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :waypointsList)})
+    end)
+  end
+
+
+  def jm_getBaseList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :baseList)})
+    end)
+  end
+
+
+  def jm_getGarrisonList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :garrisonList)})
+    end)
+  end
+
+
+  def jm_getHouseList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :houseList)})
+    end)
+  end
+
+
+  def jm_getLabList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :labList)})
+    end)
+  end
+
+
+  def jm_getFactoryList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :factoryList)})
+    end)
+  end
+
+
+  def jm_getTotalBuildings(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(JR.int32(JR.int32(JR.int32(JR.call(JR.get(this, :baseList), :jm_size, []) + JR.call(JR.get(this, :garrisonList), :jm_size, [])) + JR.call(JR.get(this, :houseList), :jm_size, [])) + JR.call(JR.get(this, :labList), :jm_size, [])) + JR.call(JR.get(this, :factoryList), :jm_size, []))})
+    end)
+  end
+
+
+  def jm_removeBuilding(this, p_layerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+        JR.call(JR.get(this, :buildingList), :jm_add, [JR.lget(f, :layerInterface)])
+        if JR.call(JR.call(this, :jm_getBaseList, []), :jm_remove, [JR.lget(f, :layerInterface)]) do
+            JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :layerInterface)])
+        else
+            if JR.call(JR.call(this, :jm_getFactoryList, []), :jm_remove, [JR.lget(f, :layerInterface)]) do
+            JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :layerInterface)])
+        else
+            if JR.call(JR.call(this, :jm_getGarrisonList, []), :jm_remove, [JR.lget(f, :layerInterface)]) do
+            JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :layerInterface)])
+        else
+            if JR.call(JR.call(this, :jm_getLabList, []), :jm_remove, [JR.lget(f, :layerInterface)]) do
+            JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :layerInterface)])
+        else
+            if JR.call(JR.call(this, :jm_getHouseList, []), :jm_remove, [JR.lget(f, :layerInterface)]) do
+            JR.call(JR.get(this, :rtsLayerList), :jm_remove, [JR.lget(f, :layerInterface)])
         end
         end
         end
         end
-        end.
+        end
+    end)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'PlayerOwnedRTSLayers':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Bases: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68314) -> (get({Target_N68314, '$class'})):size(Target_N68314) end)((get({This, '$class'})):getBaseList(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Factory: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68383) -> (get({Target_N68383, '$class'})):size(Target_N68383) end)((get({This, '$class'})):getFactoryList(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Garrison: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68452) -> (get({Target_N68452, '$class'})):size(Target_N68452) end)((get({This, '$class'})):getGarrisonList(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Labs: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68521) -> (get({Target_N68521, '$class'})):size(Target_N68521) end)((get({This, '$class'})):getLabList(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Houses: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68590) -> (get({Target_N68590, '$class'})):size(Target_N68590) end)((get({This, '$class'})):getHouseList(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Waypoints: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68659) -> (get({Target_N68659, '$class'})):size(Target_N68659) end)((get({This, '$class'})):getWaypointsList(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Units: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (fun(Target_N68728) -> (get({Target_N68728, '$class'})):size(Target_N68728) end)((get({This, '$class'})):getUnitsList(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-getBuildingList(This) ->
-        get({This, buildingList}).
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [PlayerOwnedRTSLayers.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Bases: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getBaseList, []), :jm_size, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Factory: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getFactoryList, []), :jm_size, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Garrison: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getGarrisonList, []), :jm_size, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Labs: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getLabList, []), :jm_size, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Houses: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getHouseList, []), :jm_size, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Waypoints: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getWaypointsList, []), :jm_size, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Units: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getUnitsList, []), :jm_size, [])])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getBuildingList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :buildingList)})
+    end)
+  end
+end
+
 

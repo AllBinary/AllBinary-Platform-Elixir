@@ -1,56 +1,71 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.color.BasicColorFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('ColorFromEventUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ColorFromEventUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ColorFromEventUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ColorFromEventUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :YELLOW, nil)
+    JR.put(this, :COLOR_INT, 0)
+        JR.put(this, :YELLOW, JR.get(BasicColorFactory.jm_getInstance(), :YELLOW))
+        JR.put(this, :COLOR_INT, JR.call(JR.get(this, :YELLOW), :jm_intValue, []))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'YELLOW'}, get({'BasicColorFactory':getInstance(), 'YELLOW'})),
-    put({This, 'COLOR_INT'}, (get({get({This, 'YELLOW'}), '$class'})):intValue(get({This, 'YELLOW'}))),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ColorFromEventUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ColorFromEventUtil.jstatic_instance()})
+    end)
+  end
 
-getForegroundColor(This, GameCanvasInterface) ->
-        put({local, color}, get({This, 'YELLOW'})),
-        GeographicMapCompositeInterface = (get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        case (GeographicMapInterface =/= undefined) of
-            true ->
-            ForegroundBasicColor = (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface),
-            put({local, color}, ForegroundBasicColor);
-            false -> ok
-        end,
-        get({local, color}).
+
+  def jm_getForegroundColor(this, p_gameCanvasInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gameCanvasInterface, p_gameCanvasInterface)
+        JR.lset(f, :color, JR.get(this, :YELLOW))
+        JR.lset(f, :geographicMapCompositeInterface, JR.call(JR.lget(f, :gameCanvasInterface), :jm_getLayerManager, []))
+        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+        if (JR.lget(f, :geographicMapInterface) != nil) do
+            JR.lset(f, :foregroundBasicColor, JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, []))
+            JR.lset(f, :color, JR.lget(f, :foregroundBasicColor))
+        end
+        throw({:jreturn, JR.lget(f, :color)})
+    end)
+  end
+end
+
 

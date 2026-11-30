@@ -24,6 +24,12 @@ defmodule NoThirdPartyStore do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,12 +37,6 @@ defmodule NoThirdPartyStore do
         ThirdPartyStore.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         NoThirdPartyStore.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

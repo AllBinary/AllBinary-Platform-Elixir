@@ -26,6 +26,12 @@ defmodule NumberOnOwnGroupSequenceAI do
   end
 
 
+  def jnew(p_numberOnSameTeam, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_numberOnSameTeam, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_numberOnSameTeam, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ defmodule NumberOnOwnGroupSequenceAI do
         NumberOnOwnGroupSequenceAI.jinitfields(this)
         JR.put(this, :numberOnSameTeam, JR.lget(f, :numberOnSameTeam))
     end)
-  end
-
-  def jnew(p_numberOnSameTeam, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_numberOnSameTeam, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

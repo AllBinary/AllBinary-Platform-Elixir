@@ -1,52 +1,79 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2006 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2006 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathFindingNodeCostInfoFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PathFindingNodeCostInfoFactory do
+  def jsuper(), do: PathFindingNodeCostInfoFactoryBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PathFindingNodeCostInfoFactoryBase', Function, Arguments).
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(Max) when is_integer(Max) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Max),
-    This.
+  def jnew(p_max) when is_integer(p_max) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_max)
+    this
+  end
 
-'$init'(This, Max) when is_integer(Max) ->
-    'PathFindingNodeCostInfoFactoryBase':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinit(this, p_max) when is_integer(p_max) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :max, p_max)
+      PathFindingNodeCostInfoFactoryBase.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-create(This, GeographicMapInterface, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
-        ok.
 
-% throws Exception
-getTotalCost(This, GeographicMapInterface, ComingFromGeographicMapCellPosition, GeographicMapCellPosition) ->
-        GeographicMapCellType = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, ComingFromGeographicMapCellPosition),
-        GeographicMapCellType2 = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, GeographicMapCellPosition),
-        RaceTrackGeographicMapCellType = GeographicMapCellType,
-        RaceTrackGeographicMapCellType2 = GeographicMapCellType2,
-        (trunc((get({RaceTrackGeographicMapCellType, '$class'})):getTravelCost(RaceTrackGeographicMapCellType)) + (get({RaceTrackGeographicMapCellType2, '$class'})):getTravelCost(RaceTrackGeographicMapCellType2)).
+  def jm_create(this, p_geographicMapInterface, p_goingToGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) when is_integer(p_costFromStart) and is_integer(p_costToEnd) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :goingToGeographicMapCellPosition, p_goingToGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :costFromStart, p_costFromStart)
+      JR.lset(f, :costToEnd, p_costToEnd)
+        nil
+    end)
+  end
+
+  def jm_create(this, a1, a2, a3, a4, a5), do: JR.scall(PathFindingNodeCostInfoFactoryBase, :jm_create, [this, a1, a2, a3, a4, a5])
+
+
+  def jm_getTotalCost(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :geographicMapCellType, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellTypeAt, [JR.lget(f, :comingFromGeographicMapCellPosition)]))
+        JR.lset(f, :geographicMapCellType2, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
+        JR.lset(f, :raceTrackGeographicMapCellType, JR.lget(f, :geographicMapCellType))
+        JR.lset(f, :raceTrackGeographicMapCellType2, JR.lget(f, :geographicMapCellType2))
+        throw({:jreturn, (JR.call(JR.lget(f, :raceTrackGeographicMapCellType), :jm_getTravelCost, []) + JR.call(JR.lget(f, :raceTrackGeographicMapCellType2), :jm_getTravelCost, []))})
+    end)
+  end
+end
+
 

@@ -36,7 +36,13 @@ defmodule CaptionAnimation do
   end
 
 
-  def jinit(this, p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy) do
+  def jnew(p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy) when is_integer(p_captionDx) and is_integer(p_captionDy) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy) when is_integer(p_captionDx) and is_integer(p_captionDy) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -57,12 +63,6 @@ defmodule CaptionAnimation do
     end)
   end
 
-  def jnew(p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy)
-    this
-  end
-
 
   def jm_nextFrame(this) do
     JR.method(fn ->
@@ -74,7 +74,7 @@ defmodule CaptionAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,8 +87,10 @@ defmodule CaptionAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) do
+
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -101,6 +103,8 @@ defmodule CaptionAnimation do
         JR.call(JR.get(this, :overlayAnimationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.int32(JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)) + JR.get(this, :dy)), JR.lget(f, :z)])
     end)
   end
+
+  def jm_paintThreedXYZ(this, a1, a2, a3, a4), do: JR.scall(Animation, :jm_paintThreedXYZ, [this, a1, a2, a3, a4])
 end
 
 

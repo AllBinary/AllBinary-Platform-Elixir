@@ -43,6 +43,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HttpData.
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -54,12 +60,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HttpData.
         JR.put(this, :PARAM_SEP, JR.get(JR.lget(f, :commonSeps), :AMPERSAND))
         JR.put(this, :URL_PARAM_SEP, JR.get(JR.lget(f, :commonSeps), :QUESTION))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

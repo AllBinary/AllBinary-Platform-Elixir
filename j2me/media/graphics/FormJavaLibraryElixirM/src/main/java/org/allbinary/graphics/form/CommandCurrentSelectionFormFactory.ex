@@ -35,7 +35,7 @@ defmodule CommandCurrentSelectionFormFactory do
   end
 
 
-  def jm_getInstance(p_title, p_items, p_rectangle, p_formType, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jm_getInstance(p_title, p_items, p_rectangle, p_formType, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_boolean(p_moveForSmallScreen) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

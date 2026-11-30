@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ColorFill
   end
 
 
-  def jm_getInstance(this, p_basicColor, p_forThreedCanvas) do
+  def jm_getInstance(this, p_basicColor, p_forThreedCanvas) when is_boolean(p_forThreedCanvas) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

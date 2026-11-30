@@ -42,7 +42,13 @@ def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Po
   end
 
 
-  def jinit(this, p_x, p_y, p_z) do
+  def jnew(p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_x, p_y, p_z)
+    this
+  end
+
+  def jinit(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -55,12 +61,6 @@ def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Po
         JR.put(this, :y, JR.lget(f, :y))
         JR.put(this, :z, JR.lget(f, :z))
     end)
-  end
-
-  def jnew(p_x, p_y, p_z) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_x, p_y, p_z)
-    this
   end
 
 
@@ -134,7 +134,7 @@ def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Po
   end
 
 
-  def jm_toStringStatic(p_x, p_y, p_z) do
+  def jm_toStringStatic(p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

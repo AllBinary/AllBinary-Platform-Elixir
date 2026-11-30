@@ -15,6 +15,7 @@
 
 defmodule PickupBehavior do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PickupBehaviorInterface]
 def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_BEHAVIOR, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_PICKUP_BEHAVIOR(value), do: JR.static_put(__MODULE__, :NULL_PICKUP_BEHAVIOR, value)
 
@@ -44,7 +45,13 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
   end
 
 
-  def jinit(this, p_ownerLayerInterface, p_countedIndex) do
+  def jnew(p_ownerLayerInterface, p_countedIndex) when is_integer(p_countedIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_countedIndex)
+    this
+  end
+
+  def jinit(this, p_ownerLayerInterface, p_countedIndex) when is_integer(p_countedIndex) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -55,12 +62,6 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
         JR.put(this, :ownerLayerInterface, JR.lget(f, :ownerLayerInterface))
         JR.put(this, :countedIndex, JR.lget(f, :countedIndex))
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_countedIndex) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_countedIndex)
-    this
   end
 
 
@@ -133,7 +134,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
   end
 
 
-  def jm_addAt(this, p_countedPickedUpLayerInterfaceFactoryInterface, p_partIndex) do
+  def jm_addAt(this, p_countedPickedUpLayerInterfaceFactoryInterface, p_partIndex) when is_integer(p_partIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -176,7 +177,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
   end
 
 
-  def jm_getCountedLayerInterfaceFactoryForSlot(this, p_slotIndex) do
+  def jm_getCountedLayerInterfaceFactoryForSlot(this, p_slotIndex) when is_integer(p_slotIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

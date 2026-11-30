@@ -28,7 +28,13 @@ defmodule AdjustedImageArrayAnimation do
   end
 
 
-  def jinit(this, p_imageArray, p_dx, p_dy, p_animationBehavior) do
+  def jnew(p_imageArray, p_dx, p_dy, p_animationBehavior) when is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageArray, p_dx, p_dy, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_imageArray, p_dx, p_dy, p_animationBehavior) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -42,14 +48,8 @@ defmodule AdjustedImageArrayAnimation do
     end)
   end
 
-  def jnew(p_imageArray, p_dx, p_dy, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_imageArray, p_dx, p_dy, p_animationBehavior)
-    this
-  end
 
-
-  def jm_init(this, p_dx, p_dy) do
+  def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -61,8 +61,10 @@ defmodule AdjustedImageArrayAnimation do
     end)
   end
 
+  def jm_init(this, a1, a2), do: JR.scall(ImageArrayAnimation, :jm_init, [this, a1, a2])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,8 +76,10 @@ defmodule AdjustedImageArrayAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageArrayAnimation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_setDx(this, p_dx) do
+
+  def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -84,6 +88,8 @@ defmodule AdjustedImageArrayAnimation do
         JR.put(this, :dx, JR.lget(f, :dx))
     end)
   end
+
+  def jm_setDx(this, a1), do: JR.scall(ImageArrayAnimation, :jm_setDx, [this, a1])
 
 
   def jm_getDx(this) do
@@ -96,7 +102,7 @@ defmodule AdjustedImageArrayAnimation do
   end
 
 
-  def jm_setDy(this, p_dy) do
+  def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -105,6 +111,8 @@ defmodule AdjustedImageArrayAnimation do
         JR.put(this, :dy, JR.lget(f, :dy))
     end)
   end
+
+  def jm_setDy(this, a1), do: JR.scall(ImageArrayAnimation, :jm_setDy, [this, a1])
 
 
   def jm_getDy(this) do

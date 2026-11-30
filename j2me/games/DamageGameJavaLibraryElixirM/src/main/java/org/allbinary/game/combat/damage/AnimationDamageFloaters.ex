@@ -36,7 +36,13 @@ defmodule AnimationDamageFloaters do
   end
 
 
-  def jinit(this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy) do
+  def jnew(p_layerInterface, p_animationInterfaceArray, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy)
+    this
+  end
+
+  def jinit(this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -58,14 +64,8 @@ defmodule AnimationDamageFloaters do
     end)
   end
 
-  def jnew(p_layerInterface, p_animationInterfaceArray, p_dx, p_dy) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy)
-    this
-  end
 
-
-  def jm_add(this, p_damage) do
+  def jm_add(this, p_damage) when is_integer(p_damage) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,6 +76,8 @@ defmodule AnimationDamageFloaters do
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
   end
+
+  def jm_add(this, a1), do: JR.scall(DamageFloaters, :jm_add, [this, a1])
 
 
   def jm_paint(this, p_graphics) do

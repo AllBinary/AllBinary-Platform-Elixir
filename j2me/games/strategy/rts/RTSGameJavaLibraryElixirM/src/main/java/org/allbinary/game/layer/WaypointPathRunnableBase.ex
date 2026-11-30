@@ -1,85 +1,170 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.math.LayerDistanceUtil
-% import org.allbinary.thread.PriorityRunnable
-% import org.allbinary.thread.RunnableInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('WaypointPathRunnableBase').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements RunnableInterface
-% implements PriorityRunnable
+defmodule WaypointPathRunnableBase do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [RunnableInterface, PriorityRunnable]
 
-init_fields(This) ->
-    put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
-    put({This, pathFindingLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    put({This, targetPathFindingLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    put({This, priorityP}, get({'Integer', 'MAX_VALUE'})),
-    put({This, runningP}, false),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :layerDistanceUtil, nil)
+    JR.put(this, :pathFindingLayer, nil)
+    JR.put(this, :targetPathFindingLayer, nil)
+    JR.put(this, :priorityP, 0)
+    JR.put(this, :runningP, false)
+        JR.put(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
+        JR.put(this, :pathFindingLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
+        JR.put(this, :targetPathFindingLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
+        JR.put(this, :priorityP, J.Integer.jstatic_MAX_VALUE())
+        JR.put(this, :runningP, false)
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-isRunning(This) ->
-        get({This, runningP}).
+  def jm_isRunning(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :runningP)})
+    end)
+  end
 
-setRunning(This, IsRunning) when is_boolean(IsRunning) ->
-        put({This, runningP}, IsRunning).
 
-% throws Exception
-setThread(This, Thread) ->
-        ok.
+  def jm_setRunning(this, p_isRunning) when is_boolean(p_isRunning) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :isRunning, p_isRunning)
+        JR.put(this, :runningP, JR.lget(f, :isRunning))
+    end)
+  end
 
-setTargetLayer(This, WaypointLayer) ->
-        put({This, targetPathFindingLayer}, WaypointLayer),
-        (get({This, '$class'})):setPriority(This).
 
-setPriority(This) ->
-        PathFindingLayer = get({This, pathFindingLayer}),
-        TargetLayer = get({This, targetPathFindingLayer}),
-        case (TargetLayer =/= undefined) of
-            true ->
-            Distance = (get({get({This, layerDistanceUtil}), '$class'})):getDistance(get({This, layerDistanceUtil}), TargetLayer, PathFindingLayer),
-            DistanceCategory = (Distance div 70),
-            put({This, priorityP}, DistanceCategory);
-            false -> ok
-        end.
+  def jm_setThread(this, p_thread) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :thread, p_thread)
+        nil
+    end)
+  end
 
-getTargetLayer(This) ->
-        get({This, targetPathFindingLayer}).
 
-setUnitLayer(This, UnitLayer) ->
-        put({This, pathFindingLayer}, UnitLayer).
+  def jm_setTargetLayer(this, p_waypointLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :waypointLayer, p_waypointLayer)
+        JR.put(this, :targetPathFindingLayer, JR.lget(f, :waypointLayer))
+        JR.call(this, :jm_setPriority, [])
+    end)
+  end
 
-getPriority(This) ->
-        get({This, priorityP}).
 
-isDone(This) ->
-        true.
+  def jm_setPriority(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :pathFindingLayer, JR.get(this, :pathFindingLayer))
+        JR.lset(f, :targetLayer, JR.get(this, :targetPathFindingLayer))
+        if (JR.lget(f, :targetLayer) != nil) do
+            JR.lset(f, :distance, JR.call(JR.get(this, :layerDistanceUtil), :jm_getDistance, [JR.lget(f, :targetLayer), JR.lget(f, :pathFindingLayer)]))
+            JR.lset(f, :distanceCategory, div(JR.lget(f, :distance), 70))
+            JR.put(this, :priorityP, JR.lget(f, :distanceCategory))
+        end
+    end)
+  end
 
-run(This) ->
-        ok.
 
-reset(This) ->
-        ok.
+  def jm_getTargetLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :targetPathFindingLayer)})
+    end)
+  end
+
+
+  def jm_setUnitLayer(this, p_unitLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :unitLayer, p_unitLayer)
+        JR.put(this, :pathFindingLayer, JR.lget(f, :unitLayer))
+    end)
+  end
+
+
+  def jm_getPriority(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :priorityP)})
+    end)
+  end
+
+
+  def jm_isDone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+end
+
 

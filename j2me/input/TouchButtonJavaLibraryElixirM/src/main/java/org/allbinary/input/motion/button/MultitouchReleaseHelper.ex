@@ -24,6 +24,12 @@ defmodule MultitouchReleaseHelper do
   end
 
 
+  def jnew(p_touchButtonRecognizer) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_touchButtonRecognizer)
+    this
+  end
+
   def jinit(this, p_touchButtonRecognizer) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule MultitouchReleaseHelper do
     end)
   end
 
-  def jnew(p_touchButtonRecognizer) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_touchButtonRecognizer)
-    this
-  end
 
-
-  def jm_release(this, p_touchButtonInput, p_deviceId) do
+  def jm_release(this, p_touchButtonInput, p_deviceId) when is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,6 +63,8 @@ defmodule MultitouchReleaseHelper do
         end)
     end)
   end
+
+  def jm_release(this, a1, a2), do: JR.scall(ReleaseHelper, :jm_release, [this, a1, a2])
 end
 
 

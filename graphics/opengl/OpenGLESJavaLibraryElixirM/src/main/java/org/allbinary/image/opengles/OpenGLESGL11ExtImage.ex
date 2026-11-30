@@ -1,78 +1,111 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import javax.microedition.khronos.opengles.GL
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.khronos.opengles.GL11
-% import javax.microedition.khronos.opengles.GL11Ext
-% import javax.microedition.lcdui.Image
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.displayable.event.DisplayChangeEvent
-% import org.allbinary.graphics.opengles.OpenGLLogUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
-% import org.allbinary.platform.opengles.PlatformTextureBaseFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLESGL11ExtImage').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#Many devices don't support this even though it is supposed to
+defmodule OpenGLESGL11ExtImage do
+  def jsuper(), do: OpenGLESImage
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('OpenGLESImage', Function, Arguments).
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, a}, 0),
-    put({This, rectangle}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :a, 0)
+    JR.put(this, :rectangle, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :a, 0)
+        
+    nil
+  end
 
 
-new(Image, BitmapFactory, TextureFactory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, BitmapFactory, TextureFactory),
-    This.
+  def jnew(p_image, p_bitmapFactory, p_textureFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_bitmapFactory, p_textureFactory)
+    this
+  end
 
-'$init'(This, Image, BitmapFactory, TextureFactory) ->
-        'OpenGLESImage':'$init'(This, Image, BitmapFactory, TextureFactory),
-        init_fields(This),
-        (get({This, '$class'})):onDisplayChangeEvent(This, get({'DisplayInfoSingleton':getInstance(), displayChangeEvent})),
-        put({This, rectangle}, array:from_list([0, (get({This, '$class'})):getHeight(This), (get({This, '$class'})):getWidth(This), (-(get({This, '$class'})):getHeight(This))])).
+  def jinit(this, p_image, p_bitmapFactory, p_textureFactory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :bitmapFactory, p_bitmapFactory)
+      JR.lset(f, :textureFactory, p_textureFactory)
+        OpenGLESImage.jinit(this, JR.lget(f, :image), JR.lget(f, :bitmapFactory), JR.lget(f, :textureFactory))
+        OpenGLESGL11ExtImage.jinitfields(this)
+        JR.call(this, :jm_onDisplayChangeEvent, [JR.get(DisplayInfoSingleton.jm_getInstance(), :displayChangeEvent)])
+        JR.put(this, :rectangle, JR.afrom([0, JR.call(this, :jm_getHeight, []), JR.call(this, :jm_getWidth, []), -JR.call(this, :jm_getHeight, [])]))
+    end)
+  end
 
-onDisplayChangeEvent(This, DisplayChangeEvent) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "onResize"),
-            put({This, a}, ((fun(Target_N66392) -> (get({Target_N66392, '$class'})):getLastHeight(Target_N66392) end)('DisplayInfoSingleton':getInstance()) - (get({This, '$class'})):getHeight(This)))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onResize", E)
-        end.
 
-set(This, Gl) ->
-        (get({This, '$class'})):onDisplayChangeEvent(This, get({'DisplayInfoSingleton':getInstance(), displayChangeEvent})),
-        Gl11 = Gl,
-        case 'OpenGLESImage':initTexture(This, Gl11) of
-            true ->
-            (get({get({This, textureFactory}), '$class'})):load(get({This, textureFactory}), Gl11, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'}), 0, This, 0, true),
-            (get({Gl11, '$class'})):glTexParameteriv(Gl11, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({'GL11Ext', 'GL_TEXTURE_CROP_RECT_OES'}), get({This, rectangle}), 0),
-            (get({Gl11, '$class'})):glDisable(Gl11, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'})),
-            (fun(Target_N66887) -> (get({Target_N66887, '$class'})):logError(Target_N66887, Gl11, This) end)('OpenGLLogUtil':getInstance());
-            false -> ok
-        end.
+  def jm_onDisplayChangeEvent(this, p_displayChangeEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :displayChangeEvent, p_displayChangeEvent)
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "onResize"])
+            JR.put(this, :a, (JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, []) - JR.call(this, :jm_getHeight, [])))
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "onResize", JR.lget(f, :e)])
+        end
+    end)
+  end
 
-draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({Gl, '$class'})):glEnable(Gl, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'})),
-        (get({Gl, '$class'})):glBindTexture(Gl, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({get({This, openGLESImageProperties}), textureID})),
-        Gl11Ext = Gl,
-        (get({Gl11Ext, '$class'})):glDrawTexfOES(Gl11Ext, float(X), float(((get({This, a}) - Y))), float(Z), float((get({This, '$class'})):getWidth(This)), float((get({This, '$class'})):getHeight(This))),
-        (get({Gl, '$class'})):glDisable(Gl, get({get({'OpenGLESGL11ExtImage', 'GL10'}), 'GL_TEXTURE_2D'})).
+
+  def jm_set(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        JR.call(this, :jm_onDisplayChangeEvent, [JR.get(DisplayInfoSingleton.jm_getInstance(), :displayChangeEvent)])
+        JR.lset(f, :gl11, JR.lget(f, :gl))
+        if OpenGLESImage.jm_initTexture(this, JR.lget(f, :gl11)) do
+            JR.call(JR.get(this, :textureFactory), :jm_load, [JR.lget(f, :gl11), GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
+            JR.call(JR.lget(f, :gl11), :jm_glTexParameteriv, [GL10.jstatic_GL_TEXTURE_2D(), GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES(), JR.get(this, :rectangle), 0])
+            JR.call(JR.lget(f, :gl11), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
+            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [JR.lget(f, :gl11), this])
+        end
+    end)
+  end
+
+
+  def jm_draw(this, p_gl, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :z, p_z)
+        JR.call(JR.lget(f, :gl), :jm_glEnable, [GL10.jstatic_GL_TEXTURE_2D()])
+        JR.call(JR.lget(f, :gl), :jm_glBindTexture, [GL10.jstatic_GL_TEXTURE_2D(), JR.get(JR.get(this, :openGLESImageProperties), :textureID)])
+        JR.lset(f, :gl11Ext, JR.lget(f, :gl))
+        JR.call(JR.lget(f, :gl11Ext), :jm_glDrawTexfOES, [(JR.lget(f, :x) * 1.0), ((JR.int32(JR.get(this, :a) - JR.lget(f, :y))) * 1.0), (JR.lget(f, :z) * 1.0), (JR.call(this, :jm_getWidth, []) * 1.0), (JR.call(this, :jm_getHeight, []) * 1.0)])
+        JR.call(JR.lget(f, :gl), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
+    end)
+  end
+
+  def jm_draw(this, a1, a2, a3, a4), do: JR.scall(OpenGLESImage, :jm_draw, [this, a1, a2, a3, a4])
+end
+
 

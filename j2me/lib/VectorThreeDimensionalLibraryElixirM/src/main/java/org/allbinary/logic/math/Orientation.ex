@@ -34,7 +34,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Orienta
   end
 
 
-  def jm_getInstance(p_yaw, p_pitch, p_roll) do
+  def jm_getInstance(p_yaw, p_pitch, p_roll) when is_integer(p_yaw) and is_integer(p_pitch) and is_integer(p_roll) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,7 +49,13 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Orienta
   end
 
 
-  def jinit(this, p_yaw, p_pitch, p_roll) do
+  def jnew(p_yaw, p_pitch, p_roll) when is_integer(p_yaw) and is_integer(p_pitch) and is_integer(p_roll) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_yaw, p_pitch, p_roll)
+    this
+  end
+
+  def jinit(this, p_yaw, p_pitch, p_roll) when is_integer(p_yaw) and is_integer(p_pitch) and is_integer(p_roll) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -62,12 +68,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Orienta
         JR.call(JR.get(this, :pitch), :jm_setint, [JR.lget(f, :pitch)])
         JR.call(JR.get(this, :roll), :jm_setint, [JR.lget(f, :roll)])
     end)
-  end
-
-  def jnew(p_yaw, p_pitch, p_roll) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_yaw, p_pitch, p_roll)
-    this
   end
 
 

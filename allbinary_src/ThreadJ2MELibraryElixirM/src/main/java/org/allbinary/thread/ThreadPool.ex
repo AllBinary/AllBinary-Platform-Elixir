@@ -52,7 +52,13 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
   end
 
 
-  def jinit(this, p_poolName, p_numThreads, p_priority) do
+  def jnew(p_poolName, p_numThreads, p_priority) when (is_binary(p_poolName) or is_nil(p_poolName)) and is_integer(p_numThreads) and is_integer(p_priority) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_poolName, p_numThreads, p_priority)
+    this
+  end
+
+  def jinit(this, p_poolName, p_numThreads, p_priority) when (is_binary(p_poolName) or is_nil(p_poolName)) and is_integer(p_numThreads) and is_integer(p_priority) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -65,12 +71,6 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
         JR.put(this, :priority, JR.lget(f, :priority))
         JR.put(this, :numThreads, JR.lget(f, :numThreads))
     end)
-  end
-
-  def jnew(p_poolName, p_numThreads, p_priority) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_poolName, p_numThreads, p_priority)
-    this
   end
 
 

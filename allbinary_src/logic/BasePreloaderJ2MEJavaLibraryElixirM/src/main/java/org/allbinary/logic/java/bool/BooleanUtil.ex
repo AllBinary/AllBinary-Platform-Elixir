@@ -37,6 +37,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanUt
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,14 +53,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanUt
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getFromString(this, p_booleanString) do
+  def jm_getFromString(this, p_booleanString) when (is_binary(p_booleanString) or is_nil(p_booleanString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,7 +79,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanUt
   end
 
 
-  def jm_isStringBoolean(this, p_booleanString) do
+  def jm_isStringBoolean(this, p_booleanString) when (is_binary(p_booleanString) or is_nil(p_booleanString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

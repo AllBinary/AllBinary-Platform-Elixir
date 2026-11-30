@@ -43,6 +43,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +57,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -70,7 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
   end
 
 
-  def jm_setAvailable(this, p_available) do
+  def jm_setAvailable(this, p_available) when is_boolean(p_available) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

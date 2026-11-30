@@ -1,101 +1,104 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input.form
-% import org.allbinary.game.layer.RTSGameStrings
-% import org.allbinary.game.layer.RTSInterface
-% import org.allbinary.game.layer.RTSPlayerLayerInterface
-% import org.allbinary.game.layer.TechnologyRTSInterfaceImageItem
-% import org.allbinary.game.layer.capital.Capital
-% import org.allbinary.game.rts.technology.event.TechEventHandler
-% import org.allbinary.graphics.form.item.ABCustomItem
-% import org.allbinary.media.audio.BuildingSound
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.game.identification.Group
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.hud.event.GameNotificationEvent
-% import org.allbinary.game.layer.hud.event.GameNotificationEventHandler
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.audio.ErrorSound
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
--module('TechRTSFormInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TechRTSFormInput do
+  def jsuper(), do: RTSFormInput
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RTSFormInput', Function, Arguments).
-
-init_fields(This) ->
-    put({This, 'EVENT'}, 'AllBinaryEventObject':new(This)),
-    put({This, noMoneyGameNotificationEvent}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :EVENT, nil)
+    JR.put(this, :noMoneyGameNotificationEvent, nil)
+        JR.put(this, :EVENT, AllBinaryEventObject.jnew(this))
+        
+    nil
+  end
 
 
-new(GroupInterface) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GroupInterface),
-    This.
+  def jnew(p_groupInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_groupInterface)
+    this
+  end
 
-'$init'(This, GroupInterface) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined) ->
-        'RTSFormInput':'$init'(This, GroupInterface),
-        init_fields(This),
-        BasicColorFactory = 'BasicColorFactory':getInstance(),
-        put({This, noMoneyGameNotificationEvent}, 'GameNotificationEvent':new(This, get({'RTSGameStrings':getInstance(), 'NO_MONEY'}), (fun(Target_N66576) -> (get({Target_N66576, '$class'})):getAt(Target_N66576, 2) end)('SmallIntegerSingletonFactory':getInstance()), get({BasicColorFactory, 'WHITE'}), get({'BooleanFactory':getInstance(), 'FALSE'}))).
+  def jinit(this, p_groupInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :groupInterface, p_groupInterface)
+        RTSFormInput.jinit(this, JR.lget(f, :groupInterface))
+        TechRTSFormInput.jinitfields(this)
+        JR.lset(f, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.put(this, :noMoneyGameNotificationEvent, GameNotificationEvent.jnew(this, JR.get(RTSGameStrings.jm_getInstance(), :NO_MONEY), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]), JR.get(JR.lget(f, :basicColorFactory), :WHITE), JR.get(BooleanFactory.jm_getInstance(), :FALSE)))
+    end)
+  end
 
-% throws Exception
-setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        'RTSFormInput':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
-        GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        (get({get({This, noMoneyGameNotificationEvent}), '$class'})):setBasicColorP(get({This, noMoneyGameNotificationEvent}), (get({GeographicMapInterface, '$class'})):getForegroundBasicColor(GeographicMapInterface)).
 
-% throws Exception
-processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, ItemIndex) when is_integer(ItemIndex) ->
-        'RTSFormInput':process(This, LayerManager),
-        CommonStrings = 'CommonStrings':getInstance(),
-        StringMaker = 'StringMaker':new(),
-        TechnologyRTSInterfaceImageItem = Item,
-        RtsInterface = (get({TechnologyRTSInterfaceImageItem, '$class'})):getRtsInterface(TechnologyRTSInterfaceImageItem),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67208) -> (get({Target_N67208, '$class'})):toString(Target_N67208) end)((fun(Target_N67215) -> (get({Target_N67215, '$class'})):appendboolean(Target_N67215, (get({RtsInterface, '$class'})):isUpgradeable(RtsInterface)) end)((get({StringMaker, '$class'})):append(StringMaker, "isUpgradeable: "))), This, get({CommonStrings, 'PROCESS'})),
-        case (get({RtsInterface, '$class'})):isUpgradeable(RtsInterface) of
-            true ->
-            Cost = (get({RtsInterface, '$class'})):getUpgradeCost(RtsInterface),
-            Capital = (get({RtsPlayerLayerInterface, '$class'})):getCapital(RtsPlayerLayerInterface),
-            (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67474) -> (get({Target_N67474, '$class'})):toString(Target_N67474) end)((fun(Target_N67481) -> (get({Target_N67481, '$class'})):appendint(Target_N67481, trunc((get({Capital, '$class'})):getTotalMoney(Capital))) end)((fun(Target_N67488) -> (get({Target_N67488, '$class'})):append(Target_N67488, "<=") end)((get({StringMaker, '$class'})):appendint(StringMaker, Cost)))), This, get({CommonStrings, 'PROCESS'})),
-            case (Cost =< (get({Capital, '$class'})):getTotalMoney(Capital)) of
-                true ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'BuildingSound':getInstance()),
-                (get({Capital, '$class'})):removeMoney(Capital, Cost),
-                (get({RtsInterface, '$class'})):upgrade(RtsInterface),
-                (get({TechnologyRTSInterfaceImageItem, '$class'})):update(TechnologyRTSInterfaceImageItem),
-                (fun(Target_N67843) -> (get({Target_N67843, '$class'})):fireEvent(Target_N67843, get({This, 'EVENT'})) end)('TechEventHandler':getInstance());
-                false ->
-                (get({RtsPlayerLayerInterface, '$class'})):add(RtsPlayerLayerInterface, 'ErrorSound':getInstance()),
-                case (not (get({RtsPlayerLayerInterface, '$class'})):implmentsArtificialIntelligenceCompositeInterface(RtsPlayerLayerInterface)) of
-                    true ->
-                    (fun(Target_N67681) -> (get({Target_N67681, '$class'})):fireEvent(Target_N67681, get({This, noMoneyGameNotificationEvent})) end)('GameNotificationEventHandler':getInstance());
-                    false -> ok
+  def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+        RTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
+        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+        JR.call(JR.get(this, :noMoneyGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
+    end)
+  end
+
+
+  def jm_processGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_itemIndex) when is_integer(p_itemIndex) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
+      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+      JR.lset(f, :layerManager, p_layerManager)
+      JR.lset(f, :item, p_item)
+      JR.lset(f, :itemIndex, p_itemIndex)
+        RTSFormInput.jm_process(this, JR.lget(f, :layerManager))
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.lset(f, :stringMaker, StringMaker.jnew())
+        JR.lset(f, :technologyRTSInterfaceImageItem, JR.lget(f, :item))
+        JR.lset(f, :rtsInterface, JR.call(JR.lget(f, :technologyRTSInterfaceImageItem), :jm_getRtsInterface, []))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, ["isUpgradeable: "]), :jm_appendboolean, [JR.call(JR.lget(f, :rtsInterface), :jm_isUpgradeable, [])]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :PROCESS)])
+        if JR.call(JR.lget(f, :rtsInterface), :jm_isUpgradeable, []) do
+            JR.lset(f, :cost, JR.call(JR.lget(f, :rtsInterface), :jm_getUpgradeCost, []))
+            JR.lset(f, :capital, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCapital, []))
+            JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_appendint, [JR.lget(f, :cost)]), :jm_append, ["<="]), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :capital), :jm_getTotalMoney, []))]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :PROCESS)])
+            if (JR.lget(f, :cost) <= JR.call(JR.lget(f, :capital), :jm_getTotalMoney, [])) do
+                JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_add, [BuildingSound.jm_getInstance()])
+                JR.call(JR.lget(f, :capital), :jm_removeMoney, [JR.lget(f, :cost)])
+                JR.call(JR.lget(f, :rtsInterface), :jm_upgrade, [])
+                JR.call(JR.lget(f, :technologyRTSInterfaceImageItem), :jm_update, [])
+                JR.call(TechEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :EVENT)])
+            else
+                JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_add, [ErrorSound.jm_getInstance()])
+                if !JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_implmentsArtificialIntelligenceCompositeInterface, []) do
+                    JR.call(GameNotificationEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :noMoneyGameNotificationEvent)])
                 end
-            end;
-            false -> ok
-        end.
+            end
+        end
+    end)
+  end
+
+  def jm_processGameSpecific(this, a1, a2, a3, a4, a5), do: JR.scall(RTSFormInput, :jm_processGameSpecific, [this, a1, a2, a3, a4, a5])
+end
+
 

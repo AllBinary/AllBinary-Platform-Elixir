@@ -34,6 +34,12 @@ defmodule PooledThread do
   end
 
 
+  def jnew(p_threadPool) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_threadPool)
+    this
+  end
+
   def jinit(this, p_threadPool) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,12 +50,6 @@ defmodule PooledThread do
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.put(this, :threadPool, JR.lget(f, :threadPool))
     end)
-  end
-
-  def jnew(p_threadPool) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_threadPool)
-    this
   end
 
 

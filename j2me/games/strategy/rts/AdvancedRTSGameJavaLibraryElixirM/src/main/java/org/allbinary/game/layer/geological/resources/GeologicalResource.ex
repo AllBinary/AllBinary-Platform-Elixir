@@ -1,61 +1,112 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.geological.resources
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
--module('GeologicalResource').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeologicalResource do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, total}, 0),
-    put({This, initTotal}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :total, 0)
+    JR.put(this, :initTotal, 0)
+        JR.put(this, :total, 0)
+        
+    nil
+  end
 
 
-new(InitTotal) when is_integer(InitTotal) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InitTotal),
-    This.
+  def jnew(p_initTotal) when is_integer(p_initTotal) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_initTotal)
+    this
+  end
 
-'$init'(This, InitTotal) when is_integer(InitTotal) ->
-    init_fields(This),
-        put({This, initTotal}, InitTotal),
-        (get({This, '$class'})):init(This).
+  def jinit(this, p_initTotal) when is_integer(p_initTotal) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :initTotal, p_initTotal)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :initTotal, JR.lget(f, :initTotal))
+        JR.call(this, :jm_init, [])
+    end)
+  end
 
-init(This) ->
-        (get({This, '$class'})):setTotal(This, get({This, initTotal})).
 
-add(This, Value) when is_integer(Value) ->
-        Max = get({'Integer', 'MAX_VALUE'}),
-        case (((get({This, '$class'})):getTotal(This) + Value) > Max) of
-            true ->
-            (get({This, '$class'})):setTotal(This, Max);
-            false ->
-            (get({This, '$class'})):setTotal(This, ((get({This, '$class'})):getTotal(This) + Value))
-        end.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_setTotal, [JR.get(this, :initTotal)])
+    end)
+  end
 
-remove(This, Value) when is_integer(Value) ->
-        case (((get({This, '$class'})):getTotal(This) - Value) < 0) of
-            true ->
-            (get({This, '$class'})):setTotal(This, 0);
-            false ->
-            (get({This, '$class'})):setTotal(This, ((get({This, '$class'})):getTotal(This) - Value))
-        end.
 
-getTotal(This) ->
-        get({This, total}).
+  def jm_add(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+        JR.lset(f, :max, J.Integer.jstatic_MAX_VALUE())
+        if (JR.int32(JR.call(this, :jm_getTotal, []) + JR.lget(f, :value)) > JR.lget(f, :max)) do
+            JR.call(this, :jm_setTotal, [JR.lget(f, :max)])
+        else
+            JR.call(this, :jm_setTotal, [JR.int32(JR.call(this, :jm_getTotal, []) + JR.lget(f, :value))])
+        end
+    end)
+  end
 
-setTotal(This, Total) when is_integer(Total) ->
-        put({This, total}, Total).
+
+  def jm_remove(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+        if (JR.int32(JR.call(this, :jm_getTotal, []) - JR.lget(f, :value)) < 0) do
+            JR.call(this, :jm_setTotal, [0])
+        else
+            JR.call(this, :jm_setTotal, [JR.int32(JR.call(this, :jm_getTotal, []) - JR.lget(f, :value))])
+        end
+    end)
+  end
+
+
+  def jm_getTotal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :total)})
+    end)
+  end
+
+
+  def jm_setTotal(this, p_total) when is_integer(p_total) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :total, p_total)
+        JR.put(this, :total, JR.lget(f, :total))
+    end)
+  end
+end
+
 

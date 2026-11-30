@@ -1,81 +1,96 @@
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import org.allbinary.image.opengles.OpenGLStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('OpenGLLogUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLLogUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLLogUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLLogUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :MAX_TEXTURE, nil)
+    JR.put(this, :LOG_ERROR, nil)
+    JR.put(this, :IMAGE, nil)
+        JR.put(this, :MAX_TEXTURE, " Max Texture Size: ")
+        JR.put(this, :LOG_ERROR, "logError")
+        JR.put(this, :IMAGE, " Image: ")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'MAX_TEXTURE'}, " Max Texture Size: "),
-    put({This, 'LOG_ERROR'}, "logError"),
-    put({This, 'IMAGE'}, " Image: "),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLLogUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLLogUtil.jstatic_instance()})
+    end)
+  end
 
-logError(This, Gl) ->
-        Error = (get({Gl, '$class'})):glGetError(Gl),
-        case (Error =/= get({get({'OpenGLLogUtil', 'GL10'}), 'GL_NO_ERROR'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, Error),
-            case (Error =:= 1281) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MAX_TEXTURE'})),
-                MaxTextureSize = array:new(1, {default, 0}),
-                (get({Gl, '$class'})):glGetIntegerv(Gl, get({get({'OpenGLLogUtil', 'GL10'}), 'GL_MAX_TEXTURE_SIZE'}), MaxTextureSize, 0),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
-                false -> ok
-            end,
-            case (Error =:= 1280) of
-                true ->
-                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, get({'OpenGLStrings':getInstance(), 'SET'}));
-                false ->
-                'ForcedLogUtil':log((get({StringBuffer, '$class'})):toString(StringBuffer), This)
-            end;
-            false -> ok
-        end.
 
-logError(This, Gl, Image) ->
-        Error = (get({Gl, '$class'})):glGetError(Gl),
-        case (Error =/= get({get({'OpenGLLogUtil', 'GL10'}), 'GL_NO_ERROR'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'OpenGLStrings':getInstance(), 'GL_ERROR_LABEL'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, Error),
-            case (Error =:= 1281) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MAX_TEXTURE'})),
-                MaxTextureSize = array:new(1, {default, 0}),
-                (get({Gl, '$class'})):glGetIntegerv(Gl, get({get({'OpenGLLogUtil', 'GL10'}), 'GL_MAX_TEXTURE_SIZE'}), MaxTextureSize, 0),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, array:get(0, MaxTextureSize));
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IMAGE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({Image, '$class'})):toString(Image)),
-            'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'LOG_ERROR'}));
-            false -> ok
-        end.
+  def jm_logError(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        JR.lset(f, :error, JR.call(JR.lget(f, :gl), :jm_glGetError, []))
+        if (JR.lget(f, :error) != GL10.jstatic_GL_NO_ERROR()) do
+            JR.lset(f, :stringBuffer, StringMaker.jnew())
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(OpenGLStrings.jm_getInstance(), :GL_ERROR_LABEL)])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :error)])
+            if (JR.lget(f, :error) == 1281) do
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :MAX_TEXTURE)])
+                JR.lset(f, :maxTextureSize, JR.anew(1, 0, "I"))
+                JR.call(JR.lget(f, :gl), :jm_glGetIntegerv, [GL10.jstatic_GL_MAX_TEXTURE_SIZE(), JR.lget(f, :maxTextureSize), 0])
+                JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.aget(JR.lget(f, :maxTextureSize), 0)])
+            end
+            if (JR.lget(f, :error) == 1280) do
+                PreLogUtil.jm_put(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(OpenGLStrings.jm_getInstance(), :SET))
+            else
+                ForcedLogUtil.jm_log(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this)
+            end
+        end
+    end)
+  end
+
+
+  def jm_logError(this, p_gl, p_image) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :image, p_image)
+        JR.lset(f, :error, JR.call(JR.lget(f, :gl), :jm_glGetError, []))
+        if (JR.lget(f, :error) != GL10.jstatic_GL_NO_ERROR()) do
+            JR.lset(f, :stringBuffer, StringMaker.jnew())
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(OpenGLStrings.jm_getInstance(), :GL_ERROR_LABEL)])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :error)])
+            if (JR.lget(f, :error) == 1281) do
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :MAX_TEXTURE)])
+                JR.lset(f, :maxTextureSize, JR.anew(1, 0, "I"))
+                JR.call(JR.lget(f, :gl), :jm_glGetIntegerv, [GL10.jstatic_GL_MAX_TEXTURE_SIZE(), JR.lget(f, :maxTextureSize), 0])
+                JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.aget(JR.lget(f, :maxTextureSize), 0)])
+            end
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :IMAGE)])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :image), :jm_toString, [])])
+            PreLogUtil.jm_put(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(this, :LOG_ERROR))
+        end
+    end)
+  end
+end
+
 

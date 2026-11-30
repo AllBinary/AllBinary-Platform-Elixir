@@ -28,6 +28,12 @@ defmodule HorizontalManeuverAI do
   end
 
 
+  def jnew(p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ defmodule HorizontalManeuverAI do
         HorizontalManeuverAI.jinitfields(this)
         JR.put(this, :currentSpeed, 5)
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

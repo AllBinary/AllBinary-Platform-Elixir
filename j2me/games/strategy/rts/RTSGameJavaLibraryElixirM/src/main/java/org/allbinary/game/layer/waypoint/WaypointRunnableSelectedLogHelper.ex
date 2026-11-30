@@ -1,55 +1,75 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-% 
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-% 
-% Created By: Travis Berthelot 
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.waypoint
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+# 
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+# 
+# Created By: Travis Berthelot 
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--module('WaypointRunnableSelectedLogHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule WaypointRunnableSelectedLogHelper do
+  def jsuper(), do: WaypointRunnableLogHelper
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> WaypointRunnableSelectedLogHelper.jnew() end)
+  def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('WaypointRunnableLogHelper', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instanceC}, 'WaypointRunnableSelectedLogHelper':new()),
-    ok.
+  def jinit(this) do
+    WaypointRunnableLogHelper.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'WaypointRunnableLogHelper':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'WaypointRunnableSelectedLogHelper', instanceC}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, WaypointRunnableSelectedLogHelper.jstatic_instanceC()})
+    end)
+  end
 
-start(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N65962) -> (get({Target_N65962, '$class'})):toString(Target_N65962) end)((fun(Target_N65969) -> (get({Target_N65969, '$class'})):append(Target_N65969, get({get({This, commonStrings}), 'START_RUNNABLE'})) end)((fun(Target_N65976) -> (get({Target_N65976, '$class'})):append(Target_N65976, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'RUN'})).
 
-'end'(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66150) -> (get({Target_N66150, '$class'})):toString(Target_N66150) end)((fun(Target_N66157) -> (get({Target_N66157, '$class'})):append(Target_N66157, get({get({This, commonStrings}), 'END_RUNNABLE'})) end)((fun(Target_N66164) -> (get({Target_N66164, '$class'})):append(Target_N66164, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({get({This, commonStrings}), 'RUN'})).
+  def jm_start(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [JR.get(JR.get(this, :commonStrings), :START_RUNNABLE)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+    end)
+  end
+
+
+  def jm_end(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+    end)
+  end
+end
+
 

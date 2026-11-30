@@ -26,7 +26,13 @@ defmodule KeyValuePersistance do
   end
 
 
-  def jinit(this, p_recordId) do
+  def jnew(p_recordId) when (is_binary(p_recordId) or is_nil(p_recordId)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_recordId)
+    this
+  end
+
+  def jinit(this, p_recordId) when (is_binary(p_recordId) or is_nil(p_recordId)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule KeyValuePersistance do
         BasicPersitance.jinit(this, JR.lget(f, :recordId))
         KeyValuePersistance.jinitfields(this)
     end)
-  end
-
-  def jnew(p_recordId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_recordId)
-    this
   end
 
 
@@ -54,7 +54,7 @@ defmodule KeyValuePersistance do
   end
 
 
-  def jm_loadAllSize(this, p_abeClientInformation, p_size) do
+  def jm_loadAllSize(this, p_abeClientInformation, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -106,6 +106,8 @@ defmodule KeyValuePersistance do
     end)
   end
 
+  def jm_loadAllSize(this, a1, a2), do: JR.scall(BasicPersitance, :jm_loadAllSize, [this, a1, a2])
+
 
   def jm_save(this, p_abeClientInformation, p_hashtable) do
     JR.method(fn ->
@@ -150,7 +152,7 @@ defmodule KeyValuePersistance do
   end
 
 
-  def jm_get(this, p_index) do
+  def jm_get(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -160,6 +162,8 @@ defmodule KeyValuePersistance do
         throw({:jreturn, JR.lget(f, :hashtable)})
     end)
   end
+
+  def jm_get(this, a1), do: JR.scall(BasicPersitance, :jm_get, [this, a1])
 end
 
 

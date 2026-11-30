@@ -32,15 +32,21 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
     JR.put(this, :myRandomFactory, nil)
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         
-        JR.put(this, :lastDamage, JR.anew(5, 0))
+        JR.put(this, :lastDamage, JR.anew(5, 0, "I"))
         JR.put(this, :lastDamageString, JR.anew_of(5, fn -> JR.anew(0, 0) end))
-        JR.put(this, :lastDamageStringSizeArray, JR.anew(5, 0))
+        JR.put(this, :lastDamageStringSizeArray, JR.anew(5, 0, "I"))
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(5))
         
         JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
     nil
   end
 
+
+  def jnew(p_layerInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface)
+    this
+  end
 
   def jinit(this, p_layerInterface) do
     JR.method(fn ->
@@ -59,14 +65,8 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
     end)
   end
 
-  def jnew(p_layerInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterface)
-    this
-  end
 
-
-  def jm_add(this, p_damage) do
+  def jm_add(this, p_damage) when is_integer(p_damage) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,6 +79,8 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
   end
+
+  def jm_add(this, a1), do: JR.scall(DamageFloaters, :jm_add, [this, a1])
 
 
   def jm_paint(this, p_graphics) do

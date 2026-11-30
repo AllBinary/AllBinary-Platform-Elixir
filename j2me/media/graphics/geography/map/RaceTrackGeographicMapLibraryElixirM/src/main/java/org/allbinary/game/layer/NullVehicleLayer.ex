@@ -1,153 +1,412 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.animation.RotationAnimation
-% import org.allbinary.game.identification.Group
-% import org.allbinary.logic.math.BasicDecimal
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('NullVehicleLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements VehicleLayerInterface
+defmodule NullVehicleLayer do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [VehicleLayerInterface]
+def jstatic_NULL_VEHICLE_LAYER(), do: JR.static_get(__MODULE__, :NULL_VEHICLE_LAYER, fn -> NullVehicleLayer.jnew() end)
+  def jstatic_set_NULL_VEHICLE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_VEHICLE_LAYER, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_VEHICLE_LAYER'}, 'NullVehicleLayer':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getName(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getGroupInterface(This) ->
-        erlang:error({'RuntimeException'}).
 
-setPosition(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getGroupInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getHeight(This) ->
-        erlang:error({'RuntimeException'}).
 
-getWidth(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :z, p_z)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getHalfHeight(This) ->
-        erlang:error({'RuntimeException'}).
 
-getHalfWidth(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getXP(This) ->
-        erlang:error({'RuntimeException'}).
 
-getYP(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getZP(This) ->
-        erlang:error({'RuntimeException'}).
 
-getX2(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getHalfHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getY2(This) ->
-        erlang:error({'RuntimeException'}).
 
-getZ2(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getHalfWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-isVisible(This) ->
-        erlang:error({'RuntimeException'}).
 
-moveDXYZ(This, Dx, Dy, Dz) when is_integer(Dx), is_integer(Dy), is_integer(Dz) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getXP(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-setVisible(This, Visible) when is_boolean(Visible) ->
-        erlang:error({'RuntimeException'}).
 
-implmentsTickableInterface(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getYP(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-implmentsCollidableInterface(This) ->
-        erlang:error({'RuntimeException'}).
 
-implmentsGameInputInterface(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getZP(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-implmentsArtificialIntelligenceCompositeInterface(This) ->
-        erlang:error({'RuntimeException'}).
 
-getType(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getX2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getVehicleProperties(This) ->
-        erlang:error({'RuntimeException'}).
 
-getGameKeyEventList(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getY2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getSpeedBasicDecimal(This) ->
-        erlang:error({'RuntimeException'}).
 
-isReadyForExplosion(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getZ2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getRotationAnimationInterface(This) ->
-        erlang:error({'RuntimeException'}).
 
-setRotationAnimationInterface(This, AnimationInterface) ->
-        erlang:error({'RuntimeException'}).
+  def jm_isVisible(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-isDestroyed(This) ->
-        erlang:error({'RuntimeException'}).
 
-isFinish(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_dz) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+      JR.lset(f, :dz, p_dz)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getFinalPosition(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-handleFinish(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_setVisible(this, p_visible) when is_boolean(p_visible) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :visible, p_visible)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getGeographicMapCellPositionTracking(This) ->
-        erlang:error({'RuntimeException'}).
 
-getGeographicMapCellHistoryArray(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_implmentsTickableInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-setGeographicMapCellHistoryArray(This, GeographicMapCellHistory) when (is_tuple(GeographicMapCellHistory) orelse GeographicMapCellHistory =:= undefined) ->
-        erlang:error({'RuntimeException'}).
 
-paint(This, Graphics) ->
-        ok.
+  def jm_implmentsCollidableInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-paintThreed(This, Graphics) ->
-        ok.
+
+  def jm_implmentsGameInputInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_implmentsArtificialIntelligenceCompositeInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getVehicleProperties(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getGameKeyEventList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getSpeedBasicDecimal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_isReadyForExplosion(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getRotationAnimationInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_setRotationAnimationInterface(this, p_animationInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :animationInterface, p_animationInterface)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_isDestroyed(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_isFinish(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getFinalPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_handleFinish(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionTracking(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellHistoryArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_setGeographicMapCellHistoryArray(this, p_geographicMapCellHistory) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        nil
+    end)
+  end
+
+
+  def jm_paintThreed(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        nil
+    end)
+  end
+end
+
 

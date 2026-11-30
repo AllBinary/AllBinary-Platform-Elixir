@@ -1,64 +1,85 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellType').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GeographicMapCellType do
+  def jsuper(), do: JObject
+def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, fn -> JR.anew(0, nil) end)
+  def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, value)
+def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, fn -> GeographicMapCellType.jnew(J.Integer.jstatic_MIN_VALUE(), 0) end)
+  def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY'}, array:new(0, {default, undefined})),
-    put({?MODULE, 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'}, 'GeographicMapCellType':new(get({'Integer', 'MIN_VALUE'}), 0)),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :type, 0)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, type}, 0),
-    ok.
 
+  def jnew(p_type, p_reset) when is_integer(p_type) and is_integer(p_reset) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_type, p_reset)
+    this
+  end
 
-new(Type, Reset) when is_integer(Type), is_integer(Reset) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Type, Reset),
-    This.
-
-'$init'(This, Type, Reset) when is_integer(Type), is_integer(Reset) ->
-    init_fields(This),
-        put({This, type}, Type),
-        case (Type =/= get({'Integer', 'MIN_VALUE'})) of
-            true ->
-            GeographicMapCellTypeFactory = 'GeographicMapCellTypeFactory':getInstance(),
-            GeographicMapCellTypeArray = (get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory),
-            case ((array:get(Type, GeographicMapCellTypeArray) =:= undefined) orelse (Reset =:= 1)) of
-                true ->
-                array:set(Type, This, GeographicMapCellTypeArray);
-                false ->
-                case (Reset =/= (-1)) of
-                    true ->
-                    erlang:error({'RuntimeException'});
-                    false -> ok
+  def jinit(this, p_type, p_reset) when is_integer(p_type) and is_integer(p_reset) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :type, p_type)
+      JR.lset(f, :reset, p_reset)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :type, JR.lget(f, :type))
+        if (JR.lget(f, :type) != J.Integer.jstatic_MIN_VALUE()) do
+            JR.lset(f, :geographicMapCellTypeFactory, GeographicMapCellTypeFactory.jm_getInstance())
+            JR.lset(f, :geographicMapCellTypeArray, JR.call(JR.lget(f, :geographicMapCellTypeFactory), :jm_getGeographicMapCellTypeArray, []))
+            if ((JR.aget(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type)) == nil) || (JR.lget(f, :reset) == 1)) do
+                JR.aset(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type), this)
+            else
+                if (JR.lget(f, :reset) != -1) do
+                    throw({:jexception, JR.exception("RuntimeException", "")})
                 end
-            end;
-            false -> ok
-        end.
+            end
+        end
+    end)
+  end
 
-getType(This) ->
-        get({This, type}).
 
-toString(This) ->
-        (fun(Target_N66328) -> (get({Target_N66328, '$class'})):toString(Target_N66328) end)((fun(Target_N66335) -> (get({Target_N66335, '$class'})):getAt(Target_N66335, get({This, type})) end)('SmallIntegerSingletonFactory':getInstance())).
+  def jm_getType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :type)})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.get(this, :type)]), :jm_toString, [])})
+    end)
+  end
+end
+
 

@@ -1,122 +1,190 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.drop
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.graphics.CellPosition
-% import org.allbinary.graphics.CellPositionFactory
-% import org.allbinary.layer.AllBinaryLayer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
 
--module('DropCellPositionHistory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule DropCellPositionHistory do
+  def jsuper(), do: JObject
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> DropCellPositionHistory.jnew() end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'DropCellPositionHistory':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :cellPositionFactory, nil)
+    JR.put(this, :positionList, nil)
+    JR.put(this, :layerList, nil)
+        JR.put(this, :cellPositionFactory, CellPositionFactory.jm_getInstance())
+        JR.put(this, :positionList, BasicArrayListD.jnew())
+        JR.put(this, :layerList, BasicArrayListD.jnew())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, cellPositionFactory}, 'CellPositionFactory':getInstance()),
-    put({This, positionList}, 'BasicArrayListD':new()),
-    put({This, layerList}, 'BasicArrayListD':new()),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'DropCellPositionHistory', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, DropCellPositionHistory.jstatic_SINGLETON()})
+    end)
+  end
 
-add(This, CellPosition, LayerInterface) ->
-        (get({get({This, positionList}), '$class'})):add(get({This, positionList}), CellPosition),
-        (get({get({This, layerList}), '$class'})):add(get({This, layerList}), LayerInterface).
 
-addAll(This, List, LayerInterface) ->
-        lists:foreach(fun(Index) ->
-            (get({This, '$class'})):add(This, (get({List, '$class'})):get(List, Index), LayerInterface)
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)).
+  def jm_add(this, p_cellPosition, p_layerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellPosition, p_cellPosition)
+      JR.lset(f, :layerInterface, p_layerInterface)
+        JR.call(JR.get(this, :positionList), :jm_add, [JR.lget(f, :cellPosition)])
+        JR.call(JR.get(this, :layerList), :jm_add, [JR.lget(f, :layerInterface)])
+    end)
+  end
 
-remove(This, CellPosition) ->
-        Index = (get({get({This, positionList}), '$class'})):indexOf(get({This, positionList}), CellPosition),
-        case (Index >= 0) of
-            true ->
-            (get({get({This, positionList}), '$class'})):removeAt(get({This, positionList}), Index),
-            (get({get({This, layerList}), '$class'})):removeAt(get({This, layerList}), Index);
-            false -> ok
-        end.
 
-removeAll(This, LayerInterface) ->
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) =/= (-1)) of true ->
-            put({local, index}, (get({get({This, layerList}), '$class'})):indexOf(get({This, layerList}), LayerInterface)),
-            case (get({local, index}) >= 0) of
-                true ->
-                (get({get({This, positionList}), '$class'})):removeAt(get({This, positionList}), get({local, index})),
-                (get({get({This, layerList}), '$class'})):removeAt(get({This, layerList}), get({local, index}));
-                false -> ok
-            end,
-            Loop();
-        false -> ok end end)().
+  def jm_addAll(this, p_list, p_layerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+      JR.lset(f, :layerInterface, p_layerInterface)
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.call(this, :jm_add, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]), JR.lget(f, :layerInterface)])
+        end)
+    end)
+  end
 
-clear(This) ->
-        (get({get({This, positionList}), '$class'})):clear(get({This, positionList})),
-        (get({get({This, layerList}), '$class'})):clear(get({This, layerList})).
 
-isCellPositionWithDrop(This, CellPosition) ->
-        (get({get({This, positionList}), '$class'})):contains(get({This, positionList}), CellPosition).
-
-anyCellPositionWithDrop(This, List) ->
-        try
-        lists:foreach(fun(Index) ->
-            case (get({This, '$class'})):isCellPositionWithDrop(This, (get({List, '$class'})):get(List, Index)) of
-                true ->
-                throw({'$return', true});
-                false -> ok
-            end
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-getCellPositionWithDrop(This, List) ->
-        try
-        put({local, cellPosition}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, cellPosition}, (get({List, '$class'})):get(List, Index)),
-            case (get({This, '$class'})):isCellPositionWithDrop(This, get({local, cellPosition})) of
-                true ->
-                throw({'$return', get({local, cellPosition})});
-                false -> ok
-            end
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        get({get({This, cellPositionFactory}), 'NONE'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-getLayerInterface(This, CellPosition) ->
-        try
-        Index = (get({get({This, positionList}), '$class'})):indexOf(get({This, positionList}), CellPosition),
-        case (Index >= 0) of
-            true ->
-            throw({'$return', (get({get({This, layerList}), '$class'})):get(get({This, layerList}), Index)});
-            false ->
-            throw({'$return', get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})})
+  def jm_remove(this, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellPosition, p_cellPosition)
+        JR.lset(f, :index, JR.call(JR.get(this, :positionList), :jm_indexOf, [JR.lget(f, :cellPosition)]))
+        if (JR.lget(f, :index) >= 0) do
+            JR.call(JR.get(this, :positionList), :jm_removeAt, [JR.lget(f, :index)])
+            JR.call(JR.get(this, :layerList), :jm_removeAt, [JR.lget(f, :index)])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_removeAll(this, p_layerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+        JR.lset(f, :index, 0)
+        JR.jwhile(fn -> (JR.lget(f, :index) != -1) end, fn ->
+            JR.lset(f, :index, JR.call(JR.get(this, :layerList), :jm_indexOf, [JR.lget(f, :layerInterface)]))
+            if (JR.lget(f, :index) >= 0) do
+                JR.call(JR.get(this, :positionList), :jm_removeAt, [JR.lget(f, :index)])
+                JR.call(JR.get(this, :layerList), :jm_removeAt, [JR.lget(f, :index)])
+            end
+        end)
+    end)
+  end
+
+
+  def jm_clear(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :positionList), :jm_clear, [])
+        JR.call(JR.get(this, :layerList), :jm_clear, [])
+    end)
+  end
+
+
+  def jm_isCellPositionWithDrop(this, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellPosition, p_cellPosition)
+        throw({:jreturn, JR.call(JR.get(this, :positionList), :jm_contains, [JR.lget(f, :cellPosition)])})
+    end)
+  end
+
+
+  def jm_anyCellPositionWithDrop(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            if JR.call(this, :jm_isCellPositionWithDrop, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)])]) do
+                throw({:jreturn, true})
+            end
+        end)
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getCellPositionWithDrop(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :cellPosition, nil)
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :cellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            if JR.call(this, :jm_isCellPositionWithDrop, [JR.lget(f, :cellPosition)]) do
+                throw({:jreturn, JR.lget(f, :cellPosition)})
+            end
+        end)
+        throw({:jreturn, JR.get(JR.get(this, :cellPositionFactory), :NONE)})
+    end)
+  end
+
+
+  def jm_getLayerInterface(this, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellPosition, p_cellPosition)
+        JR.lset(f, :index, JR.call(JR.get(this, :positionList), :jm_indexOf, [JR.lget(f, :cellPosition)]))
+        if (JR.lget(f, :index) >= 0) do
+            throw({:jreturn, JR.call(JR.get(this, :layerList), :jm_get, [JR.lget(f, :index)])})
+        else
+            throw({:jreturn, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER()})
+        end
+    end)
+  end
+end
+
 

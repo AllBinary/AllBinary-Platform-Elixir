@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESI
   end
 
 
-  def jm_translate(this, p_gl, p_translateX, p_translateY) do
+  def jm_translate(this, p_gl, p_translateX, p_translateY) when is_number(p_translateX) and is_number(p_translateY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,7 +59,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESI
   end
 
 
-  def jm_rotate(this, p_gl, p_angle) do
+  def jm_rotate(this, p_gl, p_angle) when is_number(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,7 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESI
   end
 
 
-  def jm_scale(this, p_gl, p_scaleX, p_scaleY) do
+  def jm_scale(this, p_gl, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -84,7 +84,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESI
   end
 
 
-  def jm_colorMask(this, p_gl, p_red, p_green, p_blue, p_alpha) do
+  def jm_colorMask(this, p_gl, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

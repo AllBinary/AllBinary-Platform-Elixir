@@ -45,6 +45,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -53,9 +59,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
       jinitfields(this)
         JR.lset(f, :TOTAL_ANGLE, JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)))
         JR.lset(f, :MAX_VALUE, (J.Integer.jstatic_MAX_VALUE()))
-        JR.put(this, :noDecimalSin, JR.anew(JR.lget(f, :TOTAL_ANGLE), 0))
-        JR.put(this, :noDecimalCos, JR.anew(JR.lget(f, :TOTAL_ANGLE), 0))
-        JR.put(this, :noDecimalTan, JR.anew(JR.int32(JR.lget(f, :TOTAL_ANGLE) + 1), 0))
+        JR.put(this, :noDecimalSin, JR.anew(JR.lget(f, :TOTAL_ANGLE), 0, "J"))
+        JR.put(this, :noDecimalCos, JR.anew(JR.lget(f, :TOTAL_ANGLE), 0, "J"))
+        JR.put(this, :noDecimalTan, JR.anew(JR.int32(JR.lget(f, :TOTAL_ANGLE) + 1), 0, "J"))
         JR.aset(JR.get(this, :noDecimalSin), 0, 0)
         JR.aset(JR.get(this, :noDecimalSin), 1, 174)
         JR.aset(JR.get(this, :noDecimalSin), 2, 348)
@@ -1140,14 +1146,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_sin(this, p_angle) do
+  def jm_sin(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1158,7 +1158,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
   end
 
 
-  def jm_cos(this, p_angle) do
+  def jm_cos(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1169,7 +1169,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
   end
 
 
-  def jm_tan(this, p_angle) do
+  def jm_tan(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1180,7 +1180,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
   end
 
 
-  def jm_antiTan(this, p_dx, p_dy) do
+  def jm_antiTan(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1258,7 +1258,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
   end
 
 
-  def jm_antiTanDebug(this, p_screenX, p_screenY, p_targetX, p_targetY) do
+  def jm_antiTanDebug(this, p_screenX, p_screenY, p_targetX, p_targetY) when is_integer(p_screenX) and is_integer(p_screenY) and is_integer(p_targetX) and is_integer(p_targetY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1275,12 +1275,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
         JR.lset(f, :targetY2, -JR.lget(f, :targetY))
         JR.lset(f, :screenX2, -JR.lget(f, :screenX))
         JR.lset(f, :screenY2, -JR.lget(f, :screenY))
-        JR.lset(f, :dx, JR.anew(4, 0))
+        JR.lset(f, :dx, JR.anew(4, 0, "I"))
         JR.aset(JR.lget(f, :dx), 0, (JR.int32(JR.lget(f, :screenX) - JR.lget(f, :targetX))))
         JR.aset(JR.lget(f, :dx), 1, (JR.int32(JR.lget(f, :screenX) - JR.lget(f, :targetX2))))
         JR.aset(JR.lget(f, :dx), 2, (JR.int32(JR.lget(f, :screenX2) - JR.lget(f, :targetX))))
         JR.aset(JR.lget(f, :dx), 3, (JR.int32(JR.lget(f, :screenX2) - JR.lget(f, :targetX2))))
-        JR.lset(f, :dy, JR.anew(4, 0))
+        JR.lset(f, :dy, JR.anew(4, 0, "I"))
         JR.aset(JR.lget(f, :dy), 0, (JR.int32(JR.lget(f, :screenY) - JR.lget(f, :targetY))))
         JR.aset(JR.lget(f, :dy), 1, (JR.int32(JR.lget(f, :screenY) - JR.lget(f, :targetY2))))
         JR.aset(JR.lget(f, :dy), 2, (JR.int32(JR.lget(f, :screenY2) - JR.lget(f, :targetY))))

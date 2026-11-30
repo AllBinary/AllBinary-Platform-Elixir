@@ -28,6 +28,12 @@ defmodule RunnableCanvasSingleThreadStartRunnable do
   end
 
 
+  def jnew(p_demoCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_demoCanvas)
+    this
+  end
+
   def jinit(this, p_demoCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule RunnableCanvasSingleThreadStartRunnable do
       jinitfields(this)
         JR.put(this, :runnableCanvas, JR.lget(f, :demoCanvas))
     end)
-  end
-
-  def jnew(p_demoCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_demoCanvas)
-    this
   end
 
 

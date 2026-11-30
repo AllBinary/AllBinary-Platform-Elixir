@@ -15,6 +15,7 @@
 
 defmodule PlayerGameInput do
   def jsuper(), do: GameInput
+  def jinterfaces(), do: [GameKeyEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule PlayerGameInput do
   end
 
 
-  def jinit(this, p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId) do
+  def jnew(p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId)
+    this
+  end
+
+  def jinit(this, p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +46,6 @@ defmodule PlayerGameInput do
         PlayerGameInput.jinitfields(this)
         JR.put(this, :playerInputId, JR.lget(f, :playerInputId))
     end)
-  end
-
-  def jnew(p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_removalGameKeyEventList, p_playerInputId)
-    this
   end
 
 

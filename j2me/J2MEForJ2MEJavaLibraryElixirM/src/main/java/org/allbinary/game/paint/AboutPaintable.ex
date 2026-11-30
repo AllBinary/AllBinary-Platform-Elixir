@@ -16,6 +16,7 @@
 #J2MEForJ2ME
 defmodule AboutPaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -58,6 +59,12 @@ defmodule AboutPaintable do
   end
 
 
+  def jnew(p_info, p_developers) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_info, p_developers)
+    this
+  end
+
   def jinit(this, p_info, p_developers) do
     JR.method(fn ->
       f = JR.frame()
@@ -67,16 +74,10 @@ defmodule AboutPaintable do
       Paintable.jinit(this)
       jinitfields(this)
         JR.put(this, :info, JR.lget(f, :info))
-        JR.put(this, :infoBeginWidth, JR.anew(JR.alength(JR.get(this, :info)), 0))
+        JR.put(this, :infoBeginWidth, JR.anew(JR.alength(JR.get(this, :info)), 0, "I"))
         JR.put(this, :developers, JR.lget(f, :developers))
-        JR.put(this, :developersBeginWidth, JR.anew(JR.alength(JR.get(this, :developers)), 0))
+        JR.put(this, :developersBeginWidth, JR.anew(JR.alength(JR.get(this, :developers)), 0, "I"))
     end)
-  end
-
-  def jnew(p_info, p_developers) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_info, p_developers)
-    this
   end
 
 

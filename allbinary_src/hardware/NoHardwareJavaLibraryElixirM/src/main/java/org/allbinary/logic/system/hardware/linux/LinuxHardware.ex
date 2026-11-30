@@ -15,6 +15,7 @@
 
 defmodule LinuxHardware do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HardwareInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,6 +24,12 @@ defmodule LinuxHardware do
     nil
   end
 
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -34,14 +41,8 @@ defmodule LinuxHardware do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getMultimedia(this, p_index) do
+  def jm_getMultimedia(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -52,7 +53,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getBridge(this, p_index) do
+  def jm_getBridge(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,7 +64,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getCpu(this, p_index) do
+  def jm_getCpu(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,7 +75,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getEthernet(this, p_index) do
+  def jm_getEthernet(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -85,7 +86,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getFireWire(this, p_index) do
+  def jm_getFireWire(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -96,7 +97,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getHardDriveController(this, p_index) do
+  def jm_getHardDriveController(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -107,7 +108,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getHardDrive(this, p_index) do
+  def jm_getHardDrive(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -118,7 +119,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getMachineAccessControlAddress(this, p_index) do
+  def jm_getMachineAccessControlAddress(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -129,7 +130,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getMonitor(this, p_index) do
+  def jm_getMonitor(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -140,7 +141,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getUsb(this, p_index) do
+  def jm_getUsb(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -151,7 +152,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getVideo(this, p_index) do
+  def jm_getVideo(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -162,7 +163,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_getComponent(this, p_index) do
+  def jm_getComponent(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -205,7 +206,7 @@ defmodule LinuxHardware do
   end
 
 
-  def jm_isNextHardware(this, p_nextLine) do
+  def jm_isNextHardware(this, p_nextLine) when (is_binary(p_nextLine) or is_nil(p_nextLine)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

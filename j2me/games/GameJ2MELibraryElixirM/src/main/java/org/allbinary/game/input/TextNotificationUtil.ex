@@ -52,7 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   end
 
 
-  def jm_fireError(this, p_message) do
+  def jm_fireError(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -64,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   end
 
 
-  def jm_fireNew(this, p_message) do
+  def jm_fireNew(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   end
 
 
-  def jm_fireSuccess(this, p_message) do
+  def jm_fireSuccess(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,7 +88,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   end
 
 
-  def jm_fire(this, p_message) do
+  def jm_fire(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

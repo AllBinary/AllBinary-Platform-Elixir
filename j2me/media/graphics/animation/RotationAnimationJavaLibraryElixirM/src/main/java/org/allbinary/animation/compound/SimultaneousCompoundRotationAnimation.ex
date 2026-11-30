@@ -26,6 +26,12 @@ defmodule SimultaneousCompoundRotationAnimation do
   end
 
 
+  def jnew(p_animationInterfaceArray, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterfaceArray, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_animationInterfaceArray, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ defmodule SimultaneousCompoundRotationAnimation do
     end)
   end
 
-  def jnew(p_animationInterfaceArray, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterfaceArray, p_animationBehavior)
-    this
-  end
 
-
-  def jm_setFrame(this, p_frameIndex) do
+  def jm_setFrame(this, p_frameIndex) when is_integer(p_frameIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,6 +57,8 @@ defmodule SimultaneousCompoundRotationAnimation do
         end)
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(RotationAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do
@@ -162,7 +164,7 @@ defmodule SimultaneousCompoundRotationAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,8 +179,10 @@ defmodule SimultaneousCompoundRotationAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(RotationAnimation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) do
+
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -193,6 +197,8 @@ defmodule SimultaneousCompoundRotationAnimation do
         end)
     end)
   end
+
+  def jm_paintThreedXYZ(this, a1, a2, a3, a4), do: JR.scall(RotationAnimation, :jm_paintThreedXYZ, [this, a1, a2, a3, a4])
 
 
   def jm_setFrameByDirection(this, p_direction) do
@@ -234,7 +240,7 @@ defmodule SimultaneousCompoundRotationAnimation do
   end
 
 
-  def jm_adjustFrame(this, p_angle) do
+  def jm_adjustFrame(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -246,6 +252,8 @@ defmodule SimultaneousCompoundRotationAnimation do
         end)
     end)
   end
+
+  def jm_adjustFrame(this, a1), do: JR.scall(RotationAnimation, :jm_adjustFrame, [this, a1])
 
 
   def jm_getAngleInfoP(this) do

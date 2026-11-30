@@ -15,6 +15,7 @@
 
 defmodule SequentialAnimationInterfaceCompositeInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IndexedAnimationInterfaceCompositeInterface]
 end
 
 

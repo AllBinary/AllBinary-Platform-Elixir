@@ -15,6 +15,7 @@
 
 defmodule SpecialAnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IndexedAnimationInterface]
 
 
   def jm_setLastFrame(this) do

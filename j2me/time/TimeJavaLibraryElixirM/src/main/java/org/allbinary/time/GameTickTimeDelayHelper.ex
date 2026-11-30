@@ -30,7 +30,13 @@ defmodule GameTickTimeDelayHelper do
   end
 
 
-  def jinit(this, p_startTime) do
+  def jnew(p_startTime) when is_integer(p_startTime) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_startTime)
+    this
+  end
+
+  def jinit(this, p_startTime) when is_integer(p_startTime) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -40,12 +46,6 @@ defmodule GameTickTimeDelayHelper do
         JR.put(this, :startTime, JR.lget(f, :startTime))
         JR.put(this, :lastStartTime, 0)
     end)
-  end
-
-  def jnew(p_startTime) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_startTime)
-    this
   end
 
 

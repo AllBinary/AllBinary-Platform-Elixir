@@ -15,6 +15,7 @@
 
 defmodule NullControl do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [Control]
 
   def jinitfields(this) do
     f = JR.frame()

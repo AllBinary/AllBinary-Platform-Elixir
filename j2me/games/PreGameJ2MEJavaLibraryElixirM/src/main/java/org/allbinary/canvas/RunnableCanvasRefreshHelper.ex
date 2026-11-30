@@ -26,6 +26,12 @@ defmodule RunnableCanvasRefreshHelper do
   end
 
 
+  def jnew(p_runnableCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_runnableCanvas)
+    this
+  end
+
   def jinit(this, p_runnableCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule RunnableCanvasRefreshHelper do
       jinitfields(this)
         JR.put(this, :runnableCanvas, JR.lget(f, :runnableCanvas))
     end)
-  end
-
-  def jnew(p_runnableCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_runnableCanvas)
-    this
   end
 
 

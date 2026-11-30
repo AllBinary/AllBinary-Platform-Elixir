@@ -32,7 +32,13 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
   end
 
 
-  def jinit(this, p_max) do
+  def jnew(p_max) when is_integer(p_max) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_max)
+    this
+  end
+
+  def jinit(this, p_max) when is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +47,6 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
       jinitfields(this)
         JR.put(this, :max, JR.lget(f, :max))
     end)
-  end
-
-  def jnew(p_max) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_max)
-    this
   end
 
 

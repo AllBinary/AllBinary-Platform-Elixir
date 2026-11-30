@@ -3,6 +3,7 @@
 
 defmodule GL11 do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GL10]
 def jstatic_GL_ACTIVE_TEXTURE(), do: JR.static_get(__MODULE__, :GL_ACTIVE_TEXTURE, fn -> 34016 end)
   def jstatic_set_GL_ACTIVE_TEXTURE(value), do: JR.static_put(__MODULE__, :GL_ACTIVE_TEXTURE, value)
 def jstatic_GL_ADD_SIGNED(), do: JR.static_get(__MODULE__, :GL_ADD_SIGNED, fn -> 34164 end)
@@ -249,7 +250,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   def jstatic_set_GL_WRITE_ONLY(value), do: JR.static_put(__MODULE__, :GL_WRITE_ONLY, value)
 
 
-  def jm_glBindBuffer(this, p_target, p_buffer) do
+  def jm_glBindBuffer(this, p_target, p_buffer) when is_integer(p_target) and is_integer(p_buffer) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -261,7 +262,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glBufferData(this, p_target, p_size, p_data, p_usage) do
+  def jm_glBufferData(this, p_target, p_size, p_data, p_usage) when is_integer(p_target) and is_integer(p_size) and is_integer(p_usage) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -275,7 +276,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glBufferSubData(this, p_target, p_offset, p_size, p_data) do
+  def jm_glBufferSubData(this, p_target, p_offset, p_size, p_data) when is_integer(p_target) and is_integer(p_offset) and is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -289,7 +290,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glClipPlanef(this, p_plane, p_equation, p_offset) do
+  def jm_glClipPlanef(this, p_plane, p_equation, p_offset) when is_integer(p_plane) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -302,7 +303,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glClipPlanef(this, p_plane, p_equation) do
+  def jm_glClipPlanef(this, p_plane, p_equation) when is_integer(p_plane) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -314,7 +315,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glColor4ub(this, p_red, p_green, p_blue, p_alpha) do
+  def jm_glColor4ub(this, p_red, p_green, p_blue, p_alpha) when is_integer(p_red) and is_integer(p_green) and is_integer(p_blue) and is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -328,7 +329,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glColorPointer(this, p_size, p_type, p_stride, p_offset) do
+  def jm_glColorPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -342,7 +343,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glDeleteBuffers(this, p_n, p_buffers, p_offset) do
+  def jm_glDeleteBuffers(this, p_n, p_buffers, p_offset) when is_integer(p_n) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -355,7 +356,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glDeleteBuffers(this, p_n, p_buffers) do
+  def jm_glDeleteBuffers(this, p_n, p_buffers) when is_integer(p_n) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -367,7 +368,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glDrawElements(this, p_mode, p_count, p_type, p_offset) do
+  def jm_glDrawElements(this, p_mode, p_count, p_type, p_offset) when is_integer(p_mode) and is_integer(p_count) and is_integer(p_type) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -381,7 +382,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGenBuffers(this, p_n, p_buffers, p_offset) do
+  def jm_glGenBuffers(this, p_n, p_buffers, p_offset) when is_integer(p_n) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -394,7 +395,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGenBuffers(this, p_n, p_buffers) do
+  def jm_glGenBuffers(this, p_n, p_buffers) when is_integer(p_n) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -406,7 +407,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -420,7 +421,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params) do
+  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -433,7 +434,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetClipPlanef(this, p_pname, p_eqn, p_offset) do
+  def jm_glGetClipPlanef(this, p_pname, p_eqn, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -446,7 +447,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetClipPlanef(this, p_pname, p_eqn) do
+  def jm_glGetClipPlanef(this, p_pname, p_eqn) when is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -458,7 +459,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetFloatv(this, p_pname, p_params, p_offset) do
+  def jm_glGetFloatv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -471,7 +472,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetFloatv(this, p_pname, p_params) do
+  def jm_glGetFloatv(this, p_pname, p_params) when is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -483,7 +484,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetLightfv(this, p_light, p_pname, p_params, p_offset) do
+  def jm_glGetLightfv(this, p_light, p_pname, p_params, p_offset) when is_integer(p_light) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -497,7 +498,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetLightfv(this, p_light, p_pname, p_params) do
+  def jm_glGetLightfv(this, p_light, p_pname, p_params) when is_integer(p_light) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -510,7 +511,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetMaterialfv(this, p_face, p_pname, p_params, p_offset) do
+  def jm_glGetMaterialfv(this, p_face, p_pname, p_params, p_offset) when is_integer(p_face) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -524,7 +525,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetMaterialfv(this, p_face, p_pname, p_params) do
+  def jm_glGetMaterialfv(this, p_face, p_pname, p_params) when is_integer(p_face) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -537,7 +538,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetTexEnviv(this, p_env, p_pname, p_params, p_offset) do
+  def jm_glGetTexEnviv(this, p_env, p_pname, p_params, p_offset) when is_integer(p_env) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -551,7 +552,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetTexEnviv(this, p_env, p_pname, p_params) do
+  def jm_glGetTexEnviv(this, p_env, p_pname, p_params) when is_integer(p_env) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -564,7 +565,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -578,7 +579,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params) do
+  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -591,7 +592,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -605,7 +606,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params) do
+  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -618,7 +619,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glIsBuffer(this, p_buffer) do
+  def jm_glIsBuffer(this, p_buffer) when is_integer(p_buffer) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -629,7 +630,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glIsEnabled(this, p_cap) do
+  def jm_glIsEnabled(this, p_cap) when is_integer(p_cap) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -640,7 +641,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glIsTexture(this, p_texture) do
+  def jm_glIsTexture(this, p_texture) when is_integer(p_texture) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -651,7 +652,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glNormalPointer(this, p_type, p_stride, p_offset) do
+  def jm_glNormalPointer(this, p_type, p_stride, p_offset) when is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -664,7 +665,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glPointParameterf(this, p_pname, p_param) do
+  def jm_glPointParameterf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -676,7 +677,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glPointParameterfv(this, p_pname, p_params, p_offset) do
+  def jm_glPointParameterfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -689,7 +690,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glPointParameterfv(this, p_pname, p_params) do
+  def jm_glPointParameterfv(this, p_pname, p_params) when is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -701,7 +702,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_offset) do
+  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -715,7 +716,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexEnvi(this, p_target, p_pname, p_param) do
+  def jm_glTexEnvi(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -728,7 +729,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexEnviv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glTexEnviv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -742,7 +743,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexEnviv(this, p_target, p_pname, p_params) do
+  def jm_glTexEnviv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -755,7 +756,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexParameterfv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glTexParameterfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -769,7 +770,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexParameterfv(this, p_target, p_pname, p_params) do
+  def jm_glTexParameterfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -782,7 +783,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexParameteriv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glTexParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -796,7 +797,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glTexParameteriv(this, p_target, p_pname, p_params) do
+  def jm_glTexParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -809,7 +810,7 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
   end
 
 
-  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_offset) do
+  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

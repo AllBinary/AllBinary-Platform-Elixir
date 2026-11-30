@@ -15,6 +15,7 @@
 
 defmodule ColorCompositeInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicColorCompositeSetterInterface]
 
 
   def jm_getBasicColorP(this) do

@@ -26,7 +26,13 @@ defmodule Component do
   end
 
 
-  def jinit(this, p_componentName) do
+  def jnew(p_componentName) when (is_binary(p_componentName) or is_nil(p_componentName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_componentName)
+    this
+  end
+
+  def jinit(this, p_componentName) when (is_binary(p_componentName) or is_nil(p_componentName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ defmodule Component do
       jinitfields(this)
         JR.put(this, :name, JR.lget(f, :componentName))
     end)
-  end
-
-  def jnew(p_componentName) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_componentName)
-    this
   end
 
 

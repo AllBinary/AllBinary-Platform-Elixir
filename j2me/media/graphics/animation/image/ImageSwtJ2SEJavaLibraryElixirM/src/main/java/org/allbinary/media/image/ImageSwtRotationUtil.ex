@@ -1,130 +1,192 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.GameFeatureFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.eclipse.swt.SWT
-% import org.eclipse.swt.graphics.GC
-% import org.eclipse.swt.graphics.ImageData
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageSwtRotationUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageSwtRotationUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtRotationUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageSwtRotationUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :imageUtil, nil)
+    JR.put(this, :gameFeatureFactory, nil)
+    JR.put(this, :features, nil)
+    JR.put(this, :NO_COPY, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :imageUtil, ImageUtil.jm_getInstance())
+        JR.put(this, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
+        JR.put(this, :features, Features.jm_getInstance())
+        JR.put(this, :NO_COPY, "SWT should not copy images after initial loading as the alpha is not honored")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    put({This, gameFeatureFactory}, 'GameFeatureFactory':getInstance()),
-    put({This, features}, 'Features':getInstance()),
-    put({This, 'NO_COPY'}, "SWT should not copy images after initial loading as the alpha is not honored"),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ImageSwtRotationUtil.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'ImageSwtRotationUtil', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
 
-getRotatedImage(This, BufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        try
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', BufferedImage});
-            false -> ok
-        end,
-        BufferedImage
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getRotatedImage(this, p_bufferedImage, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :totalAngle, p_totalAngle)
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :bufferedImage)})
+        end
+        throw({:jreturn, JR.lget(f, :bufferedImage)})
+    end)
+  end
 
-getRotatedImage2(This, BufferedImage, NewBufferedImage, Gc, Angle) when is_number(Angle) ->
-        try
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', BufferedImage});
-            false -> ok
-        end,
-        BufferedImage
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-rotateImage(This, OriginalSwtImage, NewSwtImage, Gc, TotalAngle) when is_integer(TotalAngle) ->
-        (get({This, '$class'})):getRotatedImage2(This, OriginalSwtImage, NewSwtImage, Gc, TotalAngle).
+  def jm_getRotatedImage2(this, p_bufferedImage, p_newBufferedImage, p_gc, p_angle) when is_number(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :newBufferedImage, p_newBufferedImage)
+      JR.lset(f, :gc, p_gc)
+      JR.lset(f, :angle, p_angle)
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :bufferedImage)})
+        end
+        throw({:jreturn, JR.lget(f, :bufferedImage)})
+    end)
+  end
 
-getRotatedImageSWT(This, BufferedImage, NewSwtImage, Gc, TotalAngle) when is_integer(TotalAngle) ->
-        (get({This, '$class'})):getRotatedImage2(This, BufferedImage, NewSwtImage, Gc, TotalAngle).
 
-getRotatedImages(This, BufferedImage, NumberOfFrames, TotalAngle) when is_integer(NumberOfFrames), is_integer(TotalAngle) ->
-        BufferedImageArray = array:new(NumberOfFrames, {default, undefined}),
-        put({local, angle}, 0),
-        Size = array:size(BufferedImageArray),
-        lists:foreach(fun(Index) ->
-            put({local, angle}, (((TotalAngle div Size)) * Index)),
-            array:set(Index, (get({This, '$class'})):getRotatedImage(This, BufferedImage, get({local, angle})), BufferedImageArray)
-        end, lists:seq(0, Size - 1)),
-        BufferedImageArray.
+  def jm_rotateImage(this, p_originalSwtImage, p_newSwtImage, p_gc, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalSwtImage, p_originalSwtImage)
+      JR.lset(f, :newSwtImage, p_newSwtImage)
+      JR.lset(f, :gc, p_gc)
+      JR.lset(f, :totalAngle, p_totalAngle)
+        throw({:jreturn, JR.call(this, :jm_getRotatedImage2, [JR.lget(f, :originalSwtImage), JR.lget(f, :newSwtImage), JR.lget(f, :gc), JR.lget(f, :totalAngle)])})
+    end)
+  end
 
-createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
-        put({local, columns}, 9),
-        put({local, rows}, 0),
-        Size = array:size(BufferedImageArray),
-        case (Size < get({local, columns})) of
-            true ->
-            put({local, columns}, Size);
-            false -> ok
-        end,
-        put({local, rows}, ((Size div get({local, columns})))),
-        case ((Size rem get({local, columns})) =/= 0) of
-            true ->
-            put({local, rows}, get({local, rows}) + 1);
-            false -> ok
-        end,
-        FirstBufferedImage = array:get(0, BufferedImageArray),
-        put({local, imageData}, (get({FirstBufferedImage, '$class'})):getImageData(FirstBufferedImage)),
-        BufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), (get({get({local, imageData}), width}) * get({local, columns})), (get({get({local, imageData}), height}) * get({local, rows}))),
-        Gc = 'GC':new(BufferedImage),
-        (get({Gc, '$class'})):setAntialias(Gc, get({'SWT', 'ON'})),
-        (get({Gc, '$class'})):setInterpolation(Gc, get({'SWT', 'HIGH'})),
-        put({local, columnIndex}, 0),
-        put({local, rowIndex}, 0),
-        put({local, nextBufferedImage}, undefined),
-        lists:foreach(fun(Index) ->
-            case (((Index div 9) =/= 0) andalso ((Index rem 9) =:= 0)) of
-                true ->
-                put({local, rowIndex}, get({local, rowIndex}) + 1),
-                put({local, columnIndex}, 0);
-                false -> ok
-            end,
-            put({local, nextBufferedImage}, array:get(Index, BufferedImageArray)),
-            put({local, imageData}, (get({get({local, nextBufferedImage}), '$class'})):getImageData(get({local, nextBufferedImage}))),
-            (get({Gc, '$class'})):drawImage(Gc, BufferedImage, 0, 0, get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), width}), get({(get({BufferedImage, '$class'})):getBounds(BufferedImage), height}), (get({get({local, imageData}), width}) * get({local, columnIndex})), (get({get({local, imageData}), height}) * get({local, rowIndex})), get({get({local, imageData}), width}), get({get({local, imageData}), height})),
-            put({local, columnIndex}, get({local, columnIndex}) + 1)
-        end, lists:seq(0, Size - 1)),
-        (get({Gc, '$class'})):dispose(Gc),
-        BufferedImage.
+
+  def jm_getRotatedImageSWT(this, p_bufferedImage, p_newSwtImage, p_gc, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :newSwtImage, p_newSwtImage)
+      JR.lset(f, :gc, p_gc)
+      JR.lset(f, :totalAngle, p_totalAngle)
+        throw({:jreturn, JR.call(this, :jm_getRotatedImage2, [JR.lget(f, :bufferedImage), JR.lget(f, :newSwtImage), JR.lget(f, :gc), JR.lget(f, :totalAngle)])})
+    end)
+  end
+
+
+  def jm_getRotatedImages(this, p_bufferedImage, p_numberOfFrames, p_totalAngle) when is_integer(p_numberOfFrames) and is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImage, p_bufferedImage)
+      JR.lset(f, :numberOfFrames, p_numberOfFrames)
+      JR.lset(f, :totalAngle, p_totalAngle)
+        JR.lset(f, :bufferedImageArray, JR.anew(JR.lget(f, :numberOfFrames), nil))
+        JR.lset(f, :angle, 0)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :angle, JR.int32((div(JR.lget(f, :totalAngle), JR.lget(f, :size))) * JR.lget(f, :index)))
+            JR.aset(JR.lget(f, :bufferedImageArray), JR.lget(f, :index), JR.call(this, :jm_getRotatedImage, [JR.lget(f, :bufferedImage), JR.lget(f, :angle)]))
+        end)
+        throw({:jreturn, JR.lget(f, :bufferedImageArray)})
+    end)
+  end
+
+
+  def jm_createSpriteImage(this, p_bufferedImageArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bufferedImageArray, p_bufferedImageArray)
+        JR.lset(f, :columns, 9)
+        JR.lset(f, :rows, 0)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
+        if (JR.lget(f, :size) < JR.lget(f, :columns)) do
+            JR.lset(f, :columns, JR.lget(f, :size))
+        end
+        JR.lset(f, :rows, (div(JR.lget(f, :size), JR.lget(f, :columns))))
+        if (rem(JR.lget(f, :size), JR.lget(f, :columns)) != 0) do
+            JR.lpostinc(f, :rows, 1)
+        end
+        JR.lset(f, :firstBufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), 0))
+        JR.lset(f, :imageData, JR.call(JR.lget(f, :firstBufferedImage), :jm_getImageData, []))
+        JR.lset(f, :bufferedImage, JR.call(JR.get(this, :imageUtil), :jm_create, [(JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :columns)), (JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :rows))]))
+        JR.lset(f, :gc, GC.jnew(JR.lget(f, :bufferedImage)))
+        JR.call(JR.lget(f, :gc), :jm_setAntialias, [SWT.jstatic_ON()])
+        JR.call(JR.lget(f, :gc), :jm_setInterpolation, [SWT.jstatic_HIGH()])
+        JR.lset(f, :columnIndex, 0)
+        JR.lset(f, :rowIndex, 0)
+        JR.lset(f, :nextBufferedImage, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            if ((div(JR.lget(f, :index), 9) != 0) && (rem(JR.lget(f, :index), 9) == 0)) do
+                JR.lpostinc(f, :rowIndex, 1)
+                JR.lset(f, :columnIndex, 0)
+            end
+            JR.lset(f, :nextBufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), JR.lget(f, :index)))
+            JR.lset(f, :imageData, JR.call(JR.lget(f, :nextBufferedImage), :jm_getImageData, []))
+            JR.call(JR.lget(f, :gc), :jm_drawImage, [JR.lget(f, :bufferedImage), 0, 0, JR.get(JR.call(JR.lget(f, :bufferedImage), :jm_getBounds, []), :width), JR.get(JR.call(JR.lget(f, :bufferedImage), :jm_getBounds, []), :height), (JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :columnIndex)), (JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :rowIndex)), JR.get(JR.lget(f, :imageData), :width), JR.get(JR.lget(f, :imageData), :height)])
+            JR.lpostinc(f, :columnIndex, 1)
+        end)
+        JR.call(JR.lget(f, :gc), :jm_dispose, [])
+        throw({:jreturn, JR.lget(f, :bufferedImage)})
+    end)
+  end
+end
+
 

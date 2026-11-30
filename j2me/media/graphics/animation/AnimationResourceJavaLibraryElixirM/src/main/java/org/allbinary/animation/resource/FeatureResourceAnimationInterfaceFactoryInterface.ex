@@ -15,6 +15,7 @@
 
 defmodule FeatureResourceAnimationInterfaceFactoryInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ResourceAnimationInterfaceFactoryInterface, RectangleResourceFactoryInterface, GameFeatureControlledInterface]
 
 
   def jm_getHashtable(this) do

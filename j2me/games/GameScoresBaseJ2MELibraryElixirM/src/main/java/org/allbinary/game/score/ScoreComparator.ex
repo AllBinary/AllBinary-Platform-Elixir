@@ -15,6 +15,7 @@
 
 defmodule ScoreComparator do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [RecordComparator]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule ScoreComparator do
   end
 
 
-  def jinit(this, p_isHighestBest) do
+  def jnew(p_isHighestBest) when is_boolean(p_isHighestBest) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_isHighestBest)
+    this
+  end
+
+  def jinit(this, p_isHighestBest) when is_boolean(p_isHighestBest) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,12 +44,6 @@ defmodule ScoreComparator do
       jinitfields(this)
         JR.put(this, :isHighestBest, JR.lget(f, :isHighestBest))
     end)
-  end
-
-  def jnew(p_isHighestBest) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_isHighestBest)
-    this
   end
 
 
@@ -89,7 +90,7 @@ defmodule ScoreComparator do
   end
 
 
-  def jm_getHighTooLow(this, p_scoreOne, p_scoreTwo) do
+  def jm_getHighTooLow(this, p_scoreOne, p_scoreTwo) when is_integer(p_scoreOne) and is_integer(p_scoreTwo) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -109,7 +110,7 @@ defmodule ScoreComparator do
   end
 
 
-  def jm_getLowTooHigh(this, p_scoreOne, p_scoreTwo) do
+  def jm_getLowTooHigh(this, p_scoreOne, p_scoreTwo) when is_integer(p_scoreOne) and is_integer(p_scoreTwo) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

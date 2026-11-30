@@ -30,6 +30,12 @@ def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :ga
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :ga
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -75,7 +75,7 @@ def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :ga
   end
 
 
-  def jm_add(this, p_name, p_list) do
+  def jm_add(this, p_name, p_list) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

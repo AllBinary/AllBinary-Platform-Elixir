@@ -15,6 +15,7 @@
 
 defmodule CountedLayersHudPaintable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PaintableInterface, UpdateMyFontInterface]
 def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn -> 0 end)
   def jstatic_set_XXStringWidth(value), do: JR.static_put(__MODULE__, :XXStringWidth, value)
 
@@ -42,7 +43,13 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
   end
 
 
-  def jinit(this, p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder) do
+  def jnew(p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder) when is_integer(p_dropSize) and is_integer(p_startIndex) and is_integer(p_countedTotalStringColor) and is_integer(p_countedPartsBorder) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder)
+    this
+  end
+
+  def jinit(this, p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder) when is_integer(p_dropSize) and is_integer(p_startIndex) and is_integer(p_countedTotalStringColor) and is_integer(p_countedPartsBorder) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,12 +66,6 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
         JR.put(this, :countedPartsBorder, JR.lget(f, :countedPartsBorder))
         JR.put(this, :dropSize, JR.lget(f, :dropSize))
     end)
-  end
-
-  def jnew(p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder)
-    this
   end
 
 

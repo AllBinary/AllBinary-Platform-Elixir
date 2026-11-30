@@ -1,45 +1,82 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.physics.velocity.VelocityProperties
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('VehicleProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule VehicleProperties do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, velocityProperties}, undefined),
-    put({This, vehicleFrictionProperties}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :velocityProperties, nil)
+    JR.put(this, :vehicleFrictionProperties, nil)
+        
+        
+    nil
+  end
 
 
-new(VelocityProperties, VehicleFrictionProperties) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, VelocityProperties, VehicleFrictionProperties),
-    This.
+  def jnew(p_velocityProperties, p_vehicleFrictionProperties) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_velocityProperties, p_vehicleFrictionProperties)
+    this
+  end
 
-'$init'(This, VelocityProperties, VehicleFrictionProperties) ->
-    init_fields(This),
-        put({This, velocityProperties}, VelocityProperties),
-        put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
+  def jinit(this, p_velocityProperties, p_vehicleFrictionProperties) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :vehicleFrictionProperties, p_vehicleFrictionProperties)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :velocityProperties, JR.lget(f, :velocityProperties))
+        JR.put(this, :vehicleFrictionProperties, JR.lget(f, :vehicleFrictionProperties))
+    end)
+  end
 
-getVehicleFrictionProperties(This) ->
-        get({This, vehicleFrictionProperties}).
 
-setVehicleFrictionProperties(This, VehicleFrictionProperties) ->
-        put({This, vehicleFrictionProperties}, VehicleFrictionProperties).
+  def jm_getVehicleFrictionProperties(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :vehicleFrictionProperties)})
+    end)
+  end
 
-getVelocityProperties(This) ->
-        get({This, velocityProperties}).
+
+  def jm_setVehicleFrictionProperties(this, p_vehicleFrictionProperties) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :vehicleFrictionProperties, p_vehicleFrictionProperties)
+        JR.put(this, :vehicleFrictionProperties, JR.lget(f, :vehicleFrictionProperties))
+    end)
+  end
+
+
+  def jm_getVelocityProperties(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :velocityProperties)})
+    end)
+  end
+end
+
 

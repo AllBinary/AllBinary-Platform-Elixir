@@ -24,6 +24,12 @@ defmodule MiddleRelativeLayerRelationship do
   end
 
 
+  def jnew(p_layer) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layer)
+    this
+  end
+
   def jinit(this, p_layer) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule MiddleRelativeLayerRelationship do
         RelativeLayerRelationship.jinit(this, JR.lget(f, :layer), JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(JR.lget(f, :layer), :jm_getHalfWidth, []), JR.call(JR.lget(f, :layer), :jm_getHalfHeight, [])]), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         MiddleRelativeLayerRelationship.jinitfields(this)
     end)
-  end
-
-  def jnew(p_layer) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layer)
-    this
   end
 end
 

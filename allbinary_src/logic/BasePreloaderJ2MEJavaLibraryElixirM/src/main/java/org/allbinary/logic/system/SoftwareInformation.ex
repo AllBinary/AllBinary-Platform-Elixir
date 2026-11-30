@@ -30,7 +30,13 @@ defmodule SoftwareInformation do
   end
 
 
-  def jinit(this, p_name, p_version, p_shortName) do
+  def jnew(p_name, p_version, p_shortName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_version) or is_nil(p_version)) and (is_binary(p_shortName) or is_nil(p_shortName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_version, p_shortName)
+    this
+  end
+
+  def jinit(this, p_name, p_version, p_shortName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_version) or is_nil(p_version)) and (is_binary(p_shortName) or is_nil(p_shortName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +49,6 @@ defmodule SoftwareInformation do
         JR.put(this, :version, JR.lget(f, :version))
         JR.put(this, :shortName, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :shortName)]), :jm_append, [KotlinUtil.jm_getShortName()]), :jm_toString, []))
     end)
-  end
-
-  def jnew(p_name, p_version, p_shortName) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_version, p_shortName)
-    this
   end
 
 

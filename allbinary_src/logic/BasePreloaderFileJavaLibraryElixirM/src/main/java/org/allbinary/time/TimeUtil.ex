@@ -48,7 +48,7 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
   end
 
 
-  def jm_setCalendar(this, p_calendar, p_yearString, p_monthString, p_dayString, p_hourString) do
+  def jm_setCalendar(this, p_calendar, p_yearString, p_monthString, p_dayString, p_hourString) when (is_binary(p_yearString) or is_nil(p_yearString)) and (is_binary(p_monthString) or is_nil(p_monthString)) and (is_binary(p_dayString) or is_nil(p_dayString)) and (is_binary(p_hourString) or is_nil(p_hourString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -67,7 +67,7 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
   end
 
 
-  def jm_setCalendarWithTime(this, p_calendar, p_yearString, p_monthString, p_dayString, p_hourString, p_minuteString, p_secondString) do
+  def jm_setCalendarWithTime(this, p_calendar, p_yearString, p_monthString, p_dayString, p_hourString, p_minuteString, p_secondString) when (is_binary(p_yearString) or is_nil(p_yearString)) and (is_binary(p_monthString) or is_nil(p_monthString)) and (is_binary(p_dayString) or is_nil(p_dayString)) and (is_binary(p_hourString) or is_nil(p_hourString)) and (is_binary(p_minuteString) or is_nil(p_minuteString)) and (is_binary(p_secondString) or is_nil(p_secondString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,7 +90,7 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
   end
 
 
-  def jm_setExpirationCalendar(this, p_calendar, p_yearsString, p_monthsString, p_daysString, p_hoursString, p_minutesString, p_secondsString) do
+  def jm_setExpirationCalendar(this, p_calendar, p_yearsString, p_monthsString, p_daysString, p_hoursString, p_minutesString, p_secondsString) when (is_binary(p_yearsString) or is_nil(p_yearsString)) and (is_binary(p_monthsString) or is_nil(p_monthsString)) and (is_binary(p_daysString) or is_nil(p_daysString)) and (is_binary(p_hoursString) or is_nil(p_hoursString)) and (is_binary(p_minutesString) or is_nil(p_minutesString)) and (is_binary(p_secondsString) or is_nil(p_secondsString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -113,7 +113,7 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
   end
 
 
-  def jm_getTotalTime(this, p_yearString, p_monthString, p_dayString, p_hourString, p_minuteString, p_secondString) do
+  def jm_getTotalTime(this, p_yearString, p_monthString, p_dayString, p_hourString, p_minuteString, p_secondString) when (is_binary(p_yearString) or is_nil(p_yearString)) and (is_binary(p_monthString) or is_nil(p_monthString)) and (is_binary(p_dayString) or is_nil(p_dayString)) and (is_binary(p_hourString) or is_nil(p_hourString)) and (is_binary(p_minuteString) or is_nil(p_minuteString)) and (is_binary(p_secondString) or is_nil(p_secondString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

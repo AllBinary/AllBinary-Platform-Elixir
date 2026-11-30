@@ -24,7 +24,13 @@ defmodule ABHashtable do
   end
 
 
-  def jinit(this, p_initialCapacity) do
+  def jnew(p_initialCapacity) when is_integer(p_initialCapacity) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_initialCapacity)
+    this
+  end
+
+  def jinit(this, p_initialCapacity) when is_integer(p_initialCapacity) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,12 @@ defmodule ABHashtable do
     end)
   end
 
-  def jnew(p_initialCapacity) do
+
+  def jnew() do
     this = JR.alloc(__MODULE__)
-    jinit(this, p_initialCapacity)
+    jinit(this)
     this
   end
-
 
   def jinit(this) do
     JR.method(fn ->
@@ -48,12 +54,6 @@ defmodule ABHashtable do
         J.Hashtable.jinit(this)
         ABHashtable.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

@@ -34,8 +34,8 @@ defmodule ImageCacheBase do
         JR.put(this, :imageFactory, ImageFactory.jm_getInstance())
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
         JR.put(this, :SIZE, 128)
-        JR.put(this, :widths, JR.anew(JR.get(this, :SIZE), 0))
-        JR.put(this, :heights, JR.anew(JR.get(this, :SIZE), 0))
+        JR.put(this, :widths, JR.anew(JR.get(this, :SIZE), 0, "I"))
+        JR.put(this, :heights, JR.anew(JR.get(this, :SIZE), 0, "I"))
         JR.put(this, :listOfList, JR.anew(JR.get(this, :SIZE), nil))
         JR.put(this, :availableListOfList, JR.anew(JR.get(this, :SIZE), nil))
         JR.put(this, :volume, 0)
@@ -43,6 +43,12 @@ defmodule ImageCacheBase do
     nil
   end
 
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -59,12 +65,6 @@ defmodule ImageCacheBase do
             JR.aset(JR.get(this, :availableListOfList), JR.lget(f, :index), BasicArrayListD.jnew())
         end)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -98,7 +98,7 @@ defmodule ImageCacheBase do
   end
 
 
-  def jm_getIndexWH(this, p_width, p_height) do
+  def jm_getIndexWH(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -119,7 +119,7 @@ defmodule ImageCacheBase do
   end
 
 
-  def jm_getFromAvailable(this, p_foundIndex, p_width, p_height) do
+  def jm_getFromAvailable(this, p_foundIndex, p_width, p_height) when is_integer(p_foundIndex) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -138,7 +138,7 @@ defmodule ImageCacheBase do
   end
 
 
-  def jm_get(this, p_caller, p_width, p_height) do
+  def jm_get(this, p_caller, p_width, p_height) when (is_binary(p_caller) or is_nil(p_caller)) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -162,7 +162,7 @@ defmodule ImageCacheBase do
   end
 
 
-  def jm_createImage(this, p_caller, p_width, p_height) do
+  def jm_createImage(this, p_caller, p_width, p_height) when (is_binary(p_caller) or is_nil(p_caller)) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

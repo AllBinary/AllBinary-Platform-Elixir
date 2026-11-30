@@ -24,7 +24,13 @@ defmodule CollidableNeverCollideBehavior do
   end
 
 
-  def jinit(this, p_isCollidable) do
+  def jnew(p_isCollidable) when is_boolean(p_isCollidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_isCollidable)
+    this
+  end
+
+  def jinit(this, p_isCollidable) when is_boolean(p_isCollidable) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -32,12 +38,6 @@ defmodule CollidableNeverCollideBehavior do
         CollidableBaseBehavior.jinit(this, JR.lget(f, :isCollidable))
         CollidableNeverCollideBehavior.jinitfields(this)
     end)
-  end
-
-  def jnew(p_isCollidable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_isCollidable)
-    this
   end
 
 

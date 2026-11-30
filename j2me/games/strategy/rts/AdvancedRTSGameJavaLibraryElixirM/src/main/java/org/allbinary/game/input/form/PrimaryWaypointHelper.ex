@@ -1,50 +1,78 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input.form
-% import org.allbinary.game.layer.NullPathFindingLayer
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.game.layer.waypoint.WaypointLayer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
--module('PrimaryWaypointHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PrimaryWaypointHelper do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PrimaryWaypointHelper.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'PrimaryWaypointHelper':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :waypointLayer, nil)
+        JR.put(this, :waypointLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, waypointLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, PrimaryWaypointHelper.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'PrimaryWaypointHelper', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
 
-getWaypointLayer(This) ->
-        get({This, waypointLayer}).
+  def jm_getWaypointLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :waypointLayer)})
+    end)
+  end
 
-setWaypointLayer(This, WaypointLayer) ->
-        put({This, waypointLayer}, WaypointLayer).
+
+  def jm_setWaypointLayer(this, p_waypointLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :waypointLayer, p_waypointLayer)
+        JR.put(this, :waypointLayer, JR.lget(f, :waypointLayer))
+    end)
+  end
+end
+
 

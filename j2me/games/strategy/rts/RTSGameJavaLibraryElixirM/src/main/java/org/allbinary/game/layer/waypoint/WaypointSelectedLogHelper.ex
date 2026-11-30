@@ -1,144 +1,244 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.waypoint
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.game.layer.WaypointBehaviorBase
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--module('WaypointSelectedLogHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule WaypointSelectedLogHelper do
+  def jsuper(), do: WaypointLogHelper
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> WaypointSelectedLogHelper.jnew() end)
+  def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('WaypointLogHelper', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :stringUtil, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instanceC}, 'WaypointSelectedLogHelper':new()),
-    ok.
+  def jinit(this) do
+    WaypointLogHelper.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'WaypointLogHelper':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'WaypointSelectedLogHelper', instanceC}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, WaypointSelectedLogHelper.jstatic_instanceC()})
+    end)
+  end
 
-onWaypointEvent(This, AssociatedAdvancedRTSGameLayer, AdvancedRTSGameLayer) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " onWaypointEvent: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AdvancedRTSGameLayer, '$class'})):getName(AdvancedRTSGameLayer)),
-        case ((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer) =/= undefined) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, " With Parent: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66408) -> (get({Target_N66408, '$class'})):getName(Target_N66408) end)((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer)));
-            false -> ok
-        end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "onWaypointEvent").
 
-addWaypointFromBuilding(This, AssociatedAdvancedRTSGameLayer, AdvancedRTSGameLayer) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Adding Waypoint: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AdvancedRTSGameLayer, '$class'})):getName(AdvancedRTSGameLayer)),
-        case ((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer) =/= undefined) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, " With Parent: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66808) -> (get({Target_N66808, '$class'})):getName(Target_N66808) end)((get({AdvancedRTSGameLayer, '$class'})):getParentLayer(AdvancedRTSGameLayer)));
-            false -> ok
-        end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: onWaypointEvent").
+  def jm_onWaypointEvent(this, p_associatedAdvancedRTSGameLayer, p_advancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :advancedRTSGameLayer, p_advancedRTSGameLayer)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" onWaypointEvent: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_getName, [])])
+        if (JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_getParentLayer, []) != nil) do
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" With Parent: "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_getParentLayer, []), :jm_getName, [])])
+        end
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "onWaypointEvent"])
+    end)
+  end
 
-addWaypointFromBuildingList(This, AssociatedAdvancedRTSGameLayer, AdvancedRTSGameLayer, List) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Waypoints: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), List)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: onWaypointEvent").
 
-insertWaypoint(This, AssociatedAdvancedRTSGameLayer, Index, RtsLayer, WaypointName) when is_integer(Index), (is_list(WaypointName) orelse WaypointName =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, WaypointName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Insert: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({RtsLayer, '$class'})):getName(RtsLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " for Waypoint: "),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: insertWaypoint").
+  def jm_addWaypointFromBuilding(this, p_associatedAdvancedRTSGameLayer, p_advancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :advancedRTSGameLayer, p_advancedRTSGameLayer)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Adding Waypoint: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_getName, [])])
+        if (JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_getParentLayer, []) != nil) do
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" With Parent: "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(JR.lget(f, :advancedRTSGameLayer), :jm_getParentLayer, []), :jm_getName, [])])
+        end
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: onWaypointEvent"])
+    end)
+  end
 
-insertWaypointList(This, AssociatedAdvancedRTSGameLayer, Index, RtsLayer, WaypointName, List) when is_integer(Index), (is_list(WaypointName) orelse WaypointName =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, WaypointName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Insert: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({RtsLayer, '$class'})):getName(RtsLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Waypoints: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), List)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: insertWaypoint").
 
-setRandomGeographicMapCellHistoryList(This, AssociatedAdvancedRTSGameLayer, PathsList) ->
-        Size = (get({PathsList, '$class'})):size(PathsList),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'START'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " -> "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), PathsList)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "selected: setRandomGeographicMapCellHistory").
+  def jm_addWaypointFromBuildingList(this, p_associatedAdvancedRTSGameLayer, p_advancedRTSGameLayer, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :advancedRTSGameLayer, p_advancedRTSGameLayer)
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Waypoints: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :list)])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: onWaypointEvent"])
+    end)
+  end
 
-moveAwayFromBuilding(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68721) -> (get({Target_N68721, '$class'})):toString(Target_N68721) end)((fun(Target_N68728) -> (get({Target_N68728, '$class'})):append(Target_N68728, " Trying to move away from building") end)((fun(Target_N68735) -> (get({Target_N68735, '$class'})):append(Target_N68735, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "selected: moveAwayFromBuilding").
 
-needToMove(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N68879) -> (get({Target_N68879, '$class'})):toString(Target_N68879) end)((fun(Target_N68886) -> (get({Target_N68886, '$class'})):append(Target_N68886, (get({UnitWaypointBehavior, '$class'})):getMovementLogicAsString(UnitWaypointBehavior)) end)((fun(Target_N68893) -> (get({Target_N68893, '$class'})):append(Target_N68893, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "needToMove").
+  def jm_insertWaypoint(this, p_associatedAdvancedRTSGameLayer, p_index, p_rtsLayer, p_waypointName) when is_integer(p_index) and (is_binary(p_waypointName) or is_nil(p_waypointName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :index, p_index)
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+      JR.lset(f, :waypointName, p_waypointName)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :waypointName)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Insert: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :rtsLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" for Waypoint: "])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: insertWaypoint"])
+    end)
+  end
 
-setRandomGeographicMapCellHistory(This, AssociatedAdvancedRTSGameLayer) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69073) -> (get({Target_N69073, '$class'})):toString(Target_N69073) end)((fun(Target_N69080) -> (get({Target_N69080, '$class'})):append(Target_N69080, " pathsList is null") end)((fun(Target_N69087) -> (get({Target_N69087, '$class'})):append(Target_N69087, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new()))), This, "setRandomGeographicMapCellHistory").
+  def jm_insertWaypoint(this, a1, a2, a3, a4), do: JR.scall(WaypointLogHelper, :jm_insertWaypoint, [this, a1, a2, a3, a4])
 
-setCurrentPathGeographicMapCellPosition(This, AssociatedAdvancedRTSGameLayer, ExistingCurrentPathGeographicMapCellPosition, CurrentPathGeographicMapCellPosition) ->
-        case (ExistingCurrentPathGeographicMapCellPosition =:= undefined) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69250) -> (get({Target_N69250, '$class'})):toString(Target_N69250) end)((fun(Target_N69257) -> (get({Target_N69257, '$class'})):append(Target_N69257, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), CurrentPathGeographicMapCellPosition)) end)((fun(Target_N69264) -> (get({Target_N69264, '$class'})):append(Target_N69264, " currentPathGeographicMapCellPosition: ") end)((fun(Target_N69271) -> (get({Target_N69271, '$class'})):append(Target_N69271, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new())))), This, "setCurrentPathGeographicMapCellPosition");
-            false -> ok
-        end.
 
-setNextUnvisitedPathGeographicMapCellPosition(This, AssociatedAdvancedRTSGameLayer, ExistingNextUnvisitedPathGeographicMapCellPosition, NextUnvisitedPathGeographicMapCellPosition) ->
-        case (ExistingNextUnvisitedPathGeographicMapCellPosition =/= NextUnvisitedPathGeographicMapCellPosition) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69522) -> (get({Target_N69522, '$class'})):toString(Target_N69522) end)((fun(Target_N69529) -> (get({Target_N69529, '$class'})):append(Target_N69529, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), NextUnvisitedPathGeographicMapCellPosition)) end)((fun(Target_N69536) -> (get({Target_N69536, '$class'})):append(Target_N69536, " nextUnvisitedPathGeographicMapCellPosition: ") end)((fun(Target_N69543) -> (get({Target_N69543, '$class'})):append(Target_N69543, (get({AssociatedAdvancedRTSGameLayer, '$class'})):getName(AssociatedAdvancedRTSGameLayer)) end)('StringMaker':new())))), This, "setNextUnvisitedPathGeographicMapCellPosition");
-            false -> ok
-        end.
+  def jm_insertWaypointList(this, p_associatedAdvancedRTSGameLayer, p_index, p_rtsLayer, p_waypointName, p_list) when is_integer(p_index) and (is_binary(p_waypointName) or is_nil(p_waypointName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :index, p_index)
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+      JR.lset(f, :waypointName, p_waypointName)
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :waypointName)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Insert: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :rtsLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Waypoints: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :list)])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: insertWaypoint"])
+    end)
+  end
+
+  def jm_insertWaypointList(this, a1, a2, a3, a4, a5), do: JR.scall(WaypointLogHelper, :jm_insertWaypointList, [this, a1, a2, a3, a4, a5])
+
+
+  def jm_setRandomGeographicMapCellHistoryList(this, p_associatedAdvancedRTSGameLayer, p_pathsList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :pathsList, p_pathsList)
+        JR.lset(f, :size, JR.call(JR.lget(f, :pathsList), :jm_size, []))
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :size)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" -> "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :pathsList)])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: setRandomGeographicMapCellHistory"])
+    end)
+  end
+
+
+  def jm_moveAwayFromBuilding(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" Trying to move away from building"]), :jm_toString, []), this, "selected: moveAwayFromBuilding"])
+    end)
+  end
+
+
+  def jm_needToMove(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior, p_unitWaypointBehavior)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [JR.call(JR.lget(f, :unitWaypointBehavior), :jm_getMovementLogicAsString, [])]), :jm_toString, []), this, "needToMove"])
+    end)
+  end
+
+
+  def jm_setRandomGeographicMapCellHistory(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" pathsList is null"]), :jm_toString, []), this, "setRandomGeographicMapCellHistory"])
+    end)
+  end
+
+
+  def jm_setCurrentPathGeographicMapCellPosition(this, p_associatedAdvancedRTSGameLayer, p_existingCurrentPathGeographicMapCellPosition, p_currentPathGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :existingCurrentPathGeographicMapCellPosition, p_existingCurrentPathGeographicMapCellPosition)
+      JR.lset(f, :currentPathGeographicMapCellPosition, p_currentPathGeographicMapCellPosition)
+        if (JR.lget(f, :existingCurrentPathGeographicMapCellPosition) == nil) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" currentPathGeographicMapCellPosition: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :currentPathGeographicMapCellPosition)])]), :jm_toString, []), this, "setCurrentPathGeographicMapCellPosition"])
+        end
+    end)
+  end
+
+
+  def jm_setNextUnvisitedPathGeographicMapCellPosition(this, p_associatedAdvancedRTSGameLayer, p_existingNextUnvisitedPathGeographicMapCellPosition, p_nextUnvisitedPathGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :existingNextUnvisitedPathGeographicMapCellPosition, p_existingNextUnvisitedPathGeographicMapCellPosition)
+      JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, p_nextUnvisitedPathGeographicMapCellPosition)
+        if (JR.lget(f, :existingNextUnvisitedPathGeographicMapCellPosition) != JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition)) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" nextUnvisitedPathGeographicMapCellPosition: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition)])]), :jm_toString, []), this, "setNextUnvisitedPathGeographicMapCellPosition"])
+        end
+    end)
+  end
+end
+
 

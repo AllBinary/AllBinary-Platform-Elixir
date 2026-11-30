@@ -14,6 +14,12 @@ defmodule OpenGLBitmap do
   end
 
 
+  def jnew(p_bitmap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bitmap)
+    this
+  end
+
   def jinit(this, p_bitmap) do
     JR.method(fn ->
       f = JR.frame()
@@ -25,14 +31,8 @@ defmodule OpenGLBitmap do
     end)
   end
 
-  def jnew(p_bitmap) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_bitmap)
-    this
-  end
 
-
-  def jm_getPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) do
+  def jm_getPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) when is_integer(p_offset) and is_integer(p_stride) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,8 +48,10 @@ defmodule OpenGLBitmap do
     end)
   end
 
+  def jm_getPixels(this, a1, a2, a3, a4, a5, a6, a7), do: JR.scall(PlatformBitmapBase, :jm_getPixels, [this, a1, a2, a3, a4, a5, a6, a7])
 
-  def jm_setPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) do
+
+  def jm_setPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) when is_integer(p_offset) and is_integer(p_stride) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -64,6 +66,8 @@ defmodule OpenGLBitmap do
         nil
     end)
   end
+
+  def jm_setPixels(this, a1, a2, a3, a4, a5, a6, a7), do: JR.scall(PlatformBitmapBase, :jm_setPixels, [this, a1, a2, a3, a4, a5, a6, a7])
 
 
   def jm_recycle(this) do

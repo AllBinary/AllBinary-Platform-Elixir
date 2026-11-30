@@ -15,6 +15,7 @@
 
 defmodule ImageArrayRotationAnimationCacheable do
   def jsuper(), do: AdjustedImageArrayRotationAnimation
+  def jinterfaces(), do: [CacheableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,6 +24,12 @@ defmodule ImageArrayRotationAnimationCacheable do
     nil
   end
 
+
+  def jnew(p_anyType, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_animationBehavior)
+    this
+  end
 
   def jinit(this, p_anyType, p_animationBehavior) do
     JR.method(fn ->
@@ -33,12 +40,6 @@ defmodule ImageArrayRotationAnimationCacheable do
         AdjustedImageArrayRotationAnimation.jinit(this, JR.call((JR.lget(f, :anyType)), :jm_getImageArray, []), JR.call((JR.lget(f, :anyType)), :jm_getAngleInfoP, []), JR.call((JR.lget(f, :anyType)), :jm_getTotalAngle, []), JR.call((JR.lget(f, :anyType)), :jm_getDx, []), JR.call((JR.lget(f, :anyType)), :jm_getDy, []), JR.lget(f, :animationBehavior))
         ImageArrayRotationAnimationCacheable.jinitfields(this)
     end)
-  end
-
-  def jnew(p_anyType, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType, p_animationBehavior)
-    this
   end
 
 

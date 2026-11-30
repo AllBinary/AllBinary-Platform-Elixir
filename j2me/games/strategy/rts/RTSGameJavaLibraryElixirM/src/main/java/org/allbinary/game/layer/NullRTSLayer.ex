@@ -1,102 +1,207 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud
-% import org.allbinary.game.combat.destroy.event.DestroyedEvent
-% import org.allbinary.game.input.PlayerGameInput
-% import org.allbinary.game.input.form.NullRTSFormInputFactory
-% import org.allbinary.game.input.form.RTSFormInput
-% import org.allbinary.game.layer.capital.Capital
-% import org.allbinary.graphics.form.ScrollSelectionForm
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.media.audio.Sound
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('NullRTSLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements RTSPlayerLayerInterface
+defmodule NullRTSLayer do
+  def jsuper(), do: NullPathFindingLayer
+  def jinterfaces(), do: [RTSPlayerLayerInterface]
+def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn -> NullRTSLayer.jnew() end)
+  def jstatic_set_NULL_RTS_LAYER(value), do: JR.static_put(__MODULE__, :NULL_RTS_LAYER, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('NullPathFindingLayer', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, 'NULL_RTS_LAYER'}, 'NullRTSLayer':new()),
-    ok.
+  def jinit(this) do
+    NullPathFindingLayer.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'NullPathFindingLayer':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getName(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-processInput(This, LayerManager) ->
-        erlang:error({'RuntimeException'}).
 
-initInputProcessors(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_processInput(this, p_layerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerManager, p_layerManager)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getGameNotificationHud(This) ->
-        erlang:error({'RuntimeException'}).
 
-getCurrentScrollSelectionForm(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_initInputProcessors(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-setCurrentScrollSelectionForm(This, CurrentScrollSelectionForm) ->
-        erlang:error({'RuntimeException'}).
 
-getBuildingScrollSelectionForm(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getGameNotificationHud(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getPlayerGameInput(This) ->
-        erlang:error({'RuntimeException'}).
 
-onEvent(This, EventObject) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getCurrentScrollSelectionForm(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-onDestroyed(This, DestroyedEvent) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-processTick(This, AllBinaryLayerManager) ->
-        erlang:error({'RuntimeException'}).
+  def jm_setCurrentScrollSelectionForm(this, p_currentScrollSelectionForm) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :currentScrollSelectionForm, p_currentScrollSelectionForm)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getCapital(This) ->
-        erlang:error({'RuntimeException'}).
 
-getRTSFormInput(This) ->
-        'NullRTSFormInputFactory':getInstance().
+  def jm_getBuildingScrollSelectionForm(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-add(This, Sound) ->
-        erlang:error({'RuntimeException'}).
 
-getPlayerOwnedRTSLayers(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getPlayerGameInput(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-implmentsArtificialIntelligenceCompositeInterface(This) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_onEvent(this, p_eventObject) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_onDestroyed(this, p_destroyedEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :destroyedEvent, p_destroyedEvent)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_processTick(this, p_allBinaryLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getCapital(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getRTSFormInput(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, NullRTSFormInputFactory.jm_getInstance()})
+    end)
+  end
+
+
+  def jm_add(this, p_sound) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :sound, p_sound)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getPlayerOwnedRTSLayers(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_implmentsArtificialIntelligenceCompositeInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

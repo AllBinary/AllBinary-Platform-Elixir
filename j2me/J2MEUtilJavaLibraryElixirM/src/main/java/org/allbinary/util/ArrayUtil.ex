@@ -36,7 +36,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ArrayUtil
   end
 
 
-  def jm_copyOf(this, p_original, p_newLength) do
+  def jm_copyOf(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ArrayUtil
   end
 
 
-  def jm_copyOfType(this, p_original, p_newLength, p_newType) do
+  def jm_copyOfType(this, p_original, p_newLength, p_newType) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,112 +63,112 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ArrayUtil
   end
 
 
-  def jm_copyOfbyte(this, p_original, p_newLength) do
+  def jm_copyOfbyte(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0, "B"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOfshort(this, p_original, p_newLength) do
+  def jm_copyOfshort(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0, "S"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOfint(this, p_original, p_newLength) do
+  def jm_copyOfint(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0, "I"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOflong(this, p_original, p_newLength) do
+  def jm_copyOflong(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0, "J"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOfchar(this, p_original, p_newLength) do
+  def jm_copyOfchar(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0, "C"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOffloat(this, p_original, p_newLength) do
+  def jm_copyOffloat(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0.0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0.0, "F"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOfdouble(this, p_original, p_newLength) do
+  def jm_copyOfdouble(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0.0))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), 0.0, "D"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
   end
 
 
-  def jm_copyOfboolean(this, p_original, p_newLength) do
+  def jm_copyOfboolean(this, p_original, p_newLength) when is_integer(p_newLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :original, p_original)
       JR.lset(f, :newLength, p_newLength)
-        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), false))
+        JR.lset(f, :copy, JR.anew(JR.lget(f, :newLength), false, "Z"))
         JR.arraycopy(JR.lget(f, :original), 0, JR.lget(f, :copy), 0, JR.call(JR.get(this, :mathUtil), :jm_min, [JR.alength(JR.lget(f, :original)), JR.lget(f, :newLength)]))
         throw({:jreturn, JR.lget(f, :copy)})
     end)
@@ -194,7 +194,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ArrayUtil
   end
 
 
-  def jm_flip(this, p_intArray, p_width, p_height) do
+  def jm_flip(this, p_intArray, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

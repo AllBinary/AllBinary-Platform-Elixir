@@ -1,30 +1,51 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import org.allbinary.graphics.form.ScrollSelectionForm
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('BuildMenuCompositeInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule BuildMenuCompositeInterface do
+  def jsuper(), do: JObject
 
 
-getCurrentScrollSelectionForm(This) ->
-    erlang:error({abstract_method, getCurrentScrollSelectionForm}).
+  def jm_getCurrentScrollSelectionForm(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCurrentScrollSelectionForm")})
+    end)
+  end
 
-setCurrentScrollSelectionForm(This, CurrentScrollSelectionForm) ->
-    erlang:error({abstract_method, setCurrentScrollSelectionForm}).
 
-getBuildingScrollSelectionForm(This) ->
-    erlang:error({abstract_method, getBuildingScrollSelectionForm}).
+  def jm_setCurrentScrollSelectionForm(this, p_currentScrollSelectionForm) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :currentScrollSelectionForm, p_currentScrollSelectionForm)
+      throw({:jexception, JR.exception("AbstractMethodError", "setCurrentScrollSelectionForm")})
+    end)
+  end
+
+
+  def jm_getBuildingScrollSelectionForm(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getBuildingScrollSelectionForm")})
+    end)
+  end
+end
+
 

@@ -1,28 +1,42 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackGeographicMapInterfaceFactoryInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule RaceTrackGeographicMapInterfaceFactoryInterface do
+  def jsuper(), do: JObject
 
 
-% throws Exception
-getLevelInstance(This, Id) ->
-    erlang:error({abstract_method, getLevelInstance}).
+  def jm_getLevelInstance(this, p_id) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+      throw({:jexception, JR.exception("AbstractMethodError", "getLevelInstance")})
+    end)
+  end
 
-% throws Exception
-getTrackInstance(This, Id) ->
-    erlang:error({abstract_method, getTrackInstance}).
+
+  def jm_getTrackInstance(this, p_id) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+      throw({:jexception, JR.exception("AbstractMethodError", "getTrackInstance")})
+    end)
+  end
+end
+
 

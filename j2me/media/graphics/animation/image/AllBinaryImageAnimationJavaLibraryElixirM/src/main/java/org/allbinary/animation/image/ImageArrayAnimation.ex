@@ -32,6 +32,12 @@ defmodule ImageArrayAnimation do
   end
 
 
+  def jnew(p_imageArray, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageArray, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_imageArray, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +48,6 @@ defmodule ImageArrayAnimation do
         ImageArrayAnimation.jinitfields(this)
         JR.call(this, :jm_setImageArray, [JR.lget(f, :imageArray)])
     end)
-  end
-
-  def jnew(p_imageArray, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_imageArray, p_animationBehavior)
-    this
   end
 
 
@@ -81,7 +81,7 @@ defmodule ImageArrayAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,6 +90,8 @@ defmodule ImageArrayAnimation do
         JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [JR.lget(f, :index)])
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do
@@ -133,7 +135,7 @@ defmodule ImageArrayAnimation do
   end
 
 
-  def jm_getImage(this, p_index) do
+  def jm_getImage(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -142,6 +144,8 @@ defmodule ImageArrayAnimation do
         throw({:jreturn, JR.aget(JR.get(this, :imageArray), JR.lget(f, :index))})
     end)
   end
+
+  def jm_getImage(this, a1), do: JR.scall(IndexedAnimation, :jm_getImage, [this, a1])
 
 
   def jm_getImageArray(this) do
@@ -167,7 +171,7 @@ defmodule ImageArrayAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -178,6 +182,8 @@ defmodule ImageArrayAnimation do
         JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.aget(JR.get(this, :imageArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :anchor)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

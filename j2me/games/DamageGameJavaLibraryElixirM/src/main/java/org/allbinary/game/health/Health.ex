@@ -15,6 +15,7 @@
 
 defmodule Health do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HealthInterface]
 def jstatic_NULL_HEALTH(), do: JR.static_get(__MODULE__, :NULL_HEALTH, fn -> Health.jnew(0) end)
   def jstatic_set_NULL_HEALTH(value), do: JR.static_put(__MODULE__, :NULL_HEALTH, value)
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "Health Resource" end)
@@ -38,7 +39,13 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   end
 
 
-  def jinit(this, p_maxHealth) do
+  def jnew(p_maxHealth) when is_integer(p_maxHealth) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxHealth)
+    this
+  end
+
+  def jinit(this, p_maxHealth) when is_integer(p_maxHealth) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,14 +57,8 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
     end)
   end
 
-  def jnew(p_maxHealth) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_maxHealth)
-    this
-  end
 
-
-  def jm_heal(this, p_ahealth) do
+  def jm_heal(this, p_ahealth) when is_integer(p_ahealth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,7 +98,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   end
 
 
-  def jm_damage(this, p_ahealth) do
+  def jm_damage(this, p_ahealth) when is_integer(p_ahealth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -142,7 +143,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   end
 
 
-  def jm_setMaxHealth(this, p_maxHealth) do
+  def jm_setMaxHealth(this, p_maxHealth) when is_integer(p_maxHealth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -153,7 +154,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   end
 
 
-  def jm_setHealth(this, p_health) do
+  def jm_setHealth(this, p_health) when is_integer(p_health) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

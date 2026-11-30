@@ -43,7 +43,7 @@ def jstatic_NULL_GAME_NOTIFICATION_EVENT(), do: JR.static_get(__MODULE__, :NULL_
   end
 
 
-  def jm_add(this, p_string, p_seconds, p_basicColor) do
+  def jm_add(this, p_string, p_seconds, p_basicColor) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

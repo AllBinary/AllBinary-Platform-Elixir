@@ -26,7 +26,7 @@ defmodule OneRowSpriteIndexedAnimationFactory do
   end
 
 
-  def jm_createFactoryDX(p_image, p_dx, p_animationBehaviorFactory) do
+  def jm_createFactoryDX(p_image, p_dx, p_animationBehaviorFactory) when is_integer(p_dx) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,8 +39,10 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_createFactoryDX(a1, a2, a3), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryDX, [a1, a2, a3])
 
-  def jm_createFactoryDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) do
+
+  def jm_createFactoryDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -54,8 +56,10 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_createFactoryDXY(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryDXY, [a1, a2, a3, a4])
 
-  def jm_createFactoryWH(p_image, p_width, p_height, p_animationBehaviorFactory) do
+
+  def jm_createFactoryWH(p_image, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -66,6 +70,8 @@ defmodule OneRowSpriteIndexedAnimationFactory do
         throw({:jreturn, OneRowSpriteIndexedAnimationFactory.jnew(JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.lget(f, :width), JR.lget(f, :height), 0, 0, JR.lget(f, :animationBehaviorFactory))})
     end)
   end
+
+  def jm_createFactoryWH(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryWH, [a1, a2, a3, a4])
 
 
   def jm_createFactory(p_image, p_animationBehaviorFactory) do
@@ -79,7 +85,13 @@ defmodule OneRowSpriteIndexedAnimationFactory do
   end
 
 
-  def jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jnew(p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -95,14 +107,8 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     end)
   end
 
-  def jnew(p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_init(this, p_dx, p_dy) do
+  def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -114,8 +120,10 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_init(this, a1, a2), do: JR.scall(BaseImageAnimationFactory, :jm_init, [this, a1, a2])
 
-  def jm_initW(this, p_dx) do
+
+  def jm_initW(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -126,8 +134,10 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_initW(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_initW, [this, a1])
 
-  def jm_getInstance(this, p_instanceId) do
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -141,6 +151,8 @@ defmodule OneRowSpriteIndexedAnimationFactory do
         end
     end)
   end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
 end
 
 

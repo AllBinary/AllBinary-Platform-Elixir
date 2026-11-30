@@ -26,6 +26,12 @@ defmodule PoolType do
   end
 
 
+  def jnew(p_cacheType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cacheType)
+    this
+  end
+
   def jinit(this, p_cacheType) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule PoolType do
       jinitfields(this)
         JR.put(this, :cacheType, JR.lget(f, :cacheType))
     end)
-  end
-
-  def jnew(p_cacheType) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cacheType)
-    this
   end
 
 

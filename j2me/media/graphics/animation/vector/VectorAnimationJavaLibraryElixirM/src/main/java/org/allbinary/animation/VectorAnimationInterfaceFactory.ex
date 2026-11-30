@@ -15,6 +15,7 @@
 
 defmodule VectorAnimationInterfaceFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -29,6 +30,12 @@ defmodule VectorAnimationInterfaceFactory do
     nil
   end
 
+
+  def jnew(p_currentPoints, p_basicColor, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_currentPoints, p_basicColor, p_animationBehaviorFactory)
+    this
+  end
 
   def jinit(this, p_currentPoints, p_basicColor, p_animationBehaviorFactory) do
     JR.method(fn ->
@@ -45,14 +52,8 @@ defmodule VectorAnimationInterfaceFactory do
     end)
   end
 
-  def jnew(p_currentPoints, p_basicColor, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_currentPoints, p_basicColor, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

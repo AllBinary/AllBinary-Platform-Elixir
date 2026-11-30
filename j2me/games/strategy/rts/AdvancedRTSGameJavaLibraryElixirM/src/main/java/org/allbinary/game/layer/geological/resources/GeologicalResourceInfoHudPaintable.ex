@@ -1,71 +1,94 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.geological.resources
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.game.layer.RTSLayer
-% import org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.graphics.draw.KeyValueDrawCharArray
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
--module('GeologicalResourceInfoHudPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GeologicalResourceInfoHudPaintable do
+  def jsuper(), do: WaypointInfoHudPaintable
+def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resources: " end)
+  def jstatic_set_RESOURCES(value), do: JR.static_put(__MODULE__, :RESOURCES, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('WaypointInfoHudPaintable', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, 'RESOURCES'}, "Resources: "),
-    ok.
-
-init_fields(This) ->
-    put({This, keyvalueDrawString}, undefined),
-    put({This, fontHeight}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :keyvalueDrawString, nil)
+    JR.put(this, :fontHeight, 0)
+        
+        JR.put(this, :fontHeight, 0)
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'WaypointInfoHudPaintable':'$init'(This),
-    init_fields(This),
-        put({This, keyvalueDrawString}, 'KeyValueDrawCharArray':new(get({'GeologicalResourceInfoHudPaintable', 'RESOURCES'}), get({This, textX}))).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      WaypointInfoHudPaintable.jinit(this)
+      jinitfields(this)
+        JR.put(this, :keyvalueDrawString, KeyValueDrawCharArray.jnew(GeologicalResourceInfoHudPaintable.jstatic_RESOURCES(), JR.get(this, :textX)))
+    end)
+  end
 
-updateMeasurement(This, Graphics) ->
-        'WaypointInfoHudPaintable':updateMeasurement(This, Graphics),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, ((2 * (get({Font, '$class'})):getHeight(Font)))).
 
-updateSelectionInfo(This) ->
-        'WaypointInfoHudPaintable':updateSelectionInfo(This),
-        RtsLayer = get({This, rtsLayerP}),
-        List = (get({get({RtsLayer, geographicMapCellPositionAreaBase}), '$class'})):getOccupyingGeographicMapCellPositionList(get({RtsLayer, geographicMapCellPositionAreaBase})),
-        put({local, total}, 0),
-        put({local, index}, (get({List, '$class'})):size(List)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            GeographicMapCellPosition = (get({List, '$class'})):get(List, get({local, index})),
-            put({local, total}, (get({local, total}) + (fun(Target_N66414) -> (get({Target_N66414, '$class'})):getTotal(Target_N66414) end)((get({GeographicMapCellPosition, '$class'})):getGeologicalResource(GeographicMapCellPosition)))),
-            Loop();
-        false -> ok end end)(),
-        (get({get({This, keyvalueDrawString}), '$class'})):update(get({This, keyvalueDrawString}), (fun(Target_N66526) -> (get({Target_N66526, '$class'})):getCharArray(Target_N66526, get({local, total})) end)((get({This, '$class'})):getPrimitiveLongUtil(This)), (fun(Target_N66556) -> (get({Target_N66556, '$class'})):getCurrentTotalDigits(Target_N66556) end)((get({This, '$class'})):getPrimitiveLongUtil(This))).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        WaypointInfoHudPaintable.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :fontHeight, ((2 * JR.call(JR.lget(f, :font), :jm_getHeight, []))))
+    end)
+  end
 
-paint(This, Graphics) ->
-        'WaypointInfoHudPaintable':paint(This, Graphics),
-        (get({get({This, keyvalueDrawString}), '$class'})):paint(get({This, keyvalueDrawString}), Graphics, ((get({This, y}) + get({This, fontHeight})))).
+
+  def jm_updateSelectionInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        WaypointInfoHudPaintable.jm_updateSelectionInfo(this)
+        JR.lset(f, :rtsLayer, JR.get(this, :rtsLayerP))
+        JR.lset(f, :list, JR.call(JR.get(JR.lget(f, :rtsLayer), :geographicMapCellPositionAreaBase), :jm_getOccupyingGeographicMapCellPositionList, []))
+        JR.lset(f, :total, 0)
+        JR.lset(f, :index, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :total, JR.int32(JR.lget(f, :total) + JR.call(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getGeologicalResource, []), :jm_getTotal, [])))
+        end)
+        JR.call(JR.get(this, :keyvalueDrawString), :jm_update, [JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.lget(f, :total)]), JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, [])])
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        WaypointInfoHudPaintable.jm_paint(this, JR.lget(f, :graphics))
+        JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [JR.lget(f, :graphics), ((JR.get(this, :y) + JR.get(this, :fontHeight)))])
+    end)
+  end
+end
+
 

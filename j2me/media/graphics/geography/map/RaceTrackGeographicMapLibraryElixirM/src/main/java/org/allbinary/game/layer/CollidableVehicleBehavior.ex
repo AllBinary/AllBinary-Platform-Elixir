@@ -1,95 +1,130 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.layer.pickup.PickedUpLayerInterface
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
-% import org.allbinary.game.collision.CollisionType
-% import org.allbinary.game.collision.CollisionTypeFactory
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('CollidableVehicleBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CollidableVehicleBehavior do
+  def jsuper(), do: CollidableDestroyableDamageableBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CollidableDestroyableDamageableBehavior', Function, Arguments).
-
-init_fields(This) ->
-    put({This, totalImpactVelocity}, 0),
-    put({This, halfImpactVelocityX}, 0),
-    put({This, halfImpactVelocityY}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :totalImpactVelocity, 0)
+    JR.put(this, :halfImpactVelocityX, 0)
+    JR.put(this, :halfImpactVelocityY, 0)
+        JR.put(this, :totalImpactVelocity, 0)
+        JR.put(this, :halfImpactVelocityX, 0)
+        JR.put(this, :halfImpactVelocityY, 0)
+    nil
+  end
 
 
-new(Collidable) when is_boolean(Collidable) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Collidable),
-    This.
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
 
-'$init'(This, Collidable) when is_boolean(Collidable) ->
-        'CollidableDestroyableDamageableBehavior':'$init'(This, Collidable),
-        init_fields(This).
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :collidable, p_collidable)
+        CollidableDestroyableDamageableBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableVehicleBehavior.jinitfields(this)
+    end)
+  end
 
-% throws Exception
-collide(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        CollisionTypeFactory = 'CollisionTypeFactory':getInstance(),
-        CollisionType = (fun(Target_N65999) -> (get({Target_N65999, '$class'})):getCollisionTypeWith(Target_N65999, OwnerLayer) end)((get({CollidableInterfaceCompositeInterface, '$class'})):getCollidableInferface(CollidableInterfaceCompositeInterface)),
-        case (CollisionType =:= get({CollisionTypeFactory, 'PICKUP'})) of
-            true ->
-            CollidableDestroyableDamageableLayer = (OwnerLayer),
-            (fun(Target_N66275) -> (get({Target_N66275, '$class'})):doPickupLayer(Target_N66275, CollidableInterfaceCompositeInterface) end)((get({CollidableDestroyableDamageableLayer, '$class'})):getPickupBehavior(CollidableDestroyableDamageableLayer));
-            false ->
-            case (CollisionType =:= get({CollisionTypeFactory, 'COLLISION'})) of
-            true ->
-            'CollidableDestroyableDamageableBehavior':collide(This, OwnerLayer, CollidableInterfaceCompositeInterface);
-            false ->
-            (get({This, '$class'})):collideVehicle(This, OwnerLayer, CollidableInterfaceCompositeInterface)
+
+  def jm_collide(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        JR.lset(f, :collisionTypeFactory, CollisionTypeFactory.jm_getInstance())
+        JR.lset(f, :collisionType, JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [JR.lget(f, :ownerLayer)]))
+        if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :PICKUP)) do
+            JR.lset(f, :collidableDestroyableDamageableLayer, (JR.lget(f, :ownerLayer)))
+            JR.call(JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_getPickupBehavior, []), :jm_doPickupLayer, [JR.lget(f, :collidableInterfaceCompositeInterface)])
+        else
+            if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
+            CollidableDestroyableDamageableBehavior.jm_collide(this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface))
+        else
+            JR.call(this, :jm_collideVehicle, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
         end
-        end.
+        end
+    end)
+  end
 
-collideInterface(This, OwnerLayer, CollidableInterfaceCompositeInterface) ->
-        'ForcedLogUtil':log("Don't Use Interface Version It Is Slower", This).
 
-collideVehicle(This, OwnerLayer, VehiclePropertiesCompositeInterface) ->
-        OwnerVehicleLayerInterface = (OwnerLayer),
-        OwnerVehicleProperties = (get({OwnerVehicleLayerInterface, '$class'})):getVehicleProperties(OwnerVehicleLayerInterface),
-        VehicleProperties = (get({VehiclePropertiesCompositeInterface, '$class'})):getVehicleProperties(VehiclePropertiesCompositeInterface),
-        ImpactVelocityX = ((fun(Target_N66773) -> (get({Target_N66773, '$class'})):getUnscaled(Target_N66773) end)((fun(Target_N66780) -> (get({Target_N66780, '$class'})):getVelocityXBasicDecimalP(Target_N66780) end)((get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))) - (fun(Target_N66805) -> (get({Target_N66805, '$class'})):getUnscaled(Target_N66805) end)((fun(Target_N66812) -> (get({Target_N66812, '$class'})):getVelocityXBasicDecimalP(Target_N66812) end)((get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)))),
-        ImpactVelocityY = ((fun(Target_N66876) -> (get({Target_N66876, '$class'})):getUnscaled(Target_N66876) end)((fun(Target_N66883) -> (get({Target_N66883, '$class'})):getVelocityYBasicDecimalP(Target_N66883) end)((get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))) - (fun(Target_N66908) -> (get({Target_N66908, '$class'})):getUnscaled(Target_N66908) end)((fun(Target_N66915) -> (get({Target_N66915, '$class'})):getVelocityYBasicDecimalP(Target_N66915) end)((get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)))),
-        case (ImpactVelocityX =/= 0) of
-            true ->
-            put({This, halfImpactVelocityX}, ((ImpactVelocityX bsr 1))),
-            (fun(Target_N67029) -> (get({Target_N67029, '$class'})):addlong(Target_N67029, get({This, halfImpactVelocityX})) end)((fun(Target_N67036) -> (get({Target_N67036, '$class'})):getVelocityXBasicDecimalP(Target_N67036) end)((get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))),
-            (fun(Target_N67079) -> (get({Target_N67079, '$class'})):addlong(Target_N67079, get({This, halfImpactVelocityX})) end)((fun(Target_N67086) -> (get({Target_N67086, '$class'})):getVelocityXBasicDecimalP(Target_N67086) end)((get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)));
-            false ->
-            ok
-        end,
-        case (ImpactVelocityY =/= 0) of
-            true ->
-            put({This, halfImpactVelocityY}, ((ImpactVelocityY bsr 1))),
-            (fun(Target_N67209) -> (get({Target_N67209, '$class'})):addlong(Target_N67209, get({This, halfImpactVelocityY})) end)((fun(Target_N67216) -> (get({Target_N67216, '$class'})):getVelocityYBasicDecimalP(Target_N67216) end)((get({OwnerVehicleProperties, '$class'})):getVelocityProperties(OwnerVehicleProperties))),
-            (fun(Target_N67259) -> (get({Target_N67259, '$class'})):addlong(Target_N67259, get({This, halfImpactVelocityY})) end)((fun(Target_N67266) -> (get({Target_N67266, '$class'})):getVelocityXBasicDecimalP(Target_N67266) end)((get({VehicleProperties, '$class'})):getVelocityProperties(VehicleProperties)));
-            false ->
-            ok
-        end,
-        (get({This, '$class'})):collideFriction(This, OwnerVehicleLayerInterface),
-        (get({This, '$class'})):collideFriction(This, VehiclePropertiesCompositeInterface),
-        put({This, totalImpactVelocity}, (ImpactVelocityX + ImpactVelocityY)).
+  def jm_collideInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+        ForcedLogUtil.jm_log("Don't Use Interface Version It Is Slower", this)
+    end)
+  end
 
-collideFriction(This, VehiclePropertiesCompositeInterface) ->
-        VehicleFrictionProperties = (fun(Target_N67504) -> (get({Target_N67504, '$class'})):getVehicleFrictionProperties(Target_N67504) end)((get({VehiclePropertiesCompositeInterface, '$class'})):getVehicleProperties(VehiclePropertiesCompositeInterface)),
-        (fun(Target_N67547) -> (get({Target_N67547, '$class'})):friction(Target_N67547, (fun(Target_N67580) -> (get({Target_N67580, '$class'})):getVelocityProperties(Target_N67580) end)((get({VehiclePropertiesCompositeInterface, '$class'})):getVehicleProperties(VehiclePropertiesCompositeInterface)), (get({VehicleFrictionProperties, '$class'})):getCrashFrictionNominator(VehicleFrictionProperties)) end)((fun(Target_N67554) -> (get({Target_N67554, '$class'})):getVehicleFrictionProperties(Target_N67554) end)((get({VehiclePropertiesCompositeInterface, '$class'})):getVehicleProperties(VehiclePropertiesCompositeInterface))).
+
+  def jm_collideVehicle(this, p_ownerLayer, p_vehiclePropertiesCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :vehiclePropertiesCompositeInterface, p_vehiclePropertiesCompositeInterface)
+        JR.lset(f, :ownerVehicleLayerInterface, (JR.lget(f, :ownerLayer)))
+        JR.lset(f, :ownerVehicleProperties, JR.call(JR.lget(f, :ownerVehicleLayerInterface), :jm_getVehicleProperties, []))
+        JR.lset(f, :vehicleProperties, JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []))
+        JR.lset(f, :impactVelocityX, (JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) - JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, [])))
+        JR.lset(f, :impactVelocityY, (JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) - JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, [])))
+        if (JR.lget(f, :impactVelocityX) != 0) do
+            JR.put(this, :halfImpactVelocityX, (Bitwise.bsr(JR.lget(f, :impactVelocityX), 1)))
+            JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityX)])
+            JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityX)])
+        else
+            nil
+        end
+        if (JR.lget(f, :impactVelocityY) != 0) do
+            JR.put(this, :halfImpactVelocityY, (Bitwise.bsr(JR.lget(f, :impactVelocityY), 1)))
+            JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityY)])
+            JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityY)])
+        else
+            nil
+        end
+        JR.call(this, :jm_collideFriction, [JR.lget(f, :ownerVehicleLayerInterface)])
+        JR.call(this, :jm_collideFriction, [JR.lget(f, :vehiclePropertiesCompositeInterface)])
+        JR.put(this, :totalImpactVelocity, JR.int64(JR.lget(f, :impactVelocityX) + JR.lget(f, :impactVelocityY)))
+    end)
+  end
+
+
+  def jm_collideFriction(this, p_vehiclePropertiesCompositeInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :vehiclePropertiesCompositeInterface, p_vehiclePropertiesCompositeInterface)
+        JR.lset(f, :vehicleFrictionProperties, JR.call(JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []))
+        JR.call(JR.call(JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []), :jm_friction, [JR.call(JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []), :jm_getVelocityProperties, []), JR.call(JR.lget(f, :vehicleFrictionProperties), :jm_getCrashFrictionNominator, [])])
+    end)
+  end
+end
+
 

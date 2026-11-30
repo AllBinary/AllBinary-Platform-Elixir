@@ -37,7 +37,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyUt
   end
 
 
-  def jm_isDirectionKey(this, p_key) do
+  def jm_isDirectionKey(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule HighScoresCanvas do
   def jsuper(), do: GameCommandCanvas
+  def jinterfaces(), do: [HighScoresResultsListener]
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
@@ -48,6 +49,12 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas
   end
 
 
+  def jnew(p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface)
+    this
+  end
+
   def jinit(this, p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -77,12 +84,6 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas
         end
         JR.call(SecondaryThreadPool.jm_getInstance(), :jm_runTask, [HighScoreRunnable.jnew(this)])
     end)
-  end
-
-  def jnew(p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface)
-    this
   end
 
 

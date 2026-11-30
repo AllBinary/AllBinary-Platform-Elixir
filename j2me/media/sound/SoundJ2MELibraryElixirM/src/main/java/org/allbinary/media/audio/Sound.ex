@@ -15,6 +15,7 @@
 
 defmodule Sound do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [SoundInterface, J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule Sound do
   end
 
 
-  def jinit(this, p_resource) do
+  def jnew(p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_resource)
+    this
+  end
+
+  def jinit(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,12 +44,6 @@ defmodule Sound do
       jinitfields(this)
         JR.put(this, :resource, JR.lget(f, :resource))
     end)
-  end
-
-  def jnew(p_resource) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_resource)
-    this
   end
 
 

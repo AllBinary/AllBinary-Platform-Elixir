@@ -15,6 +15,7 @@
 
 defmodule StatePaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [StateControlledInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,6 +24,12 @@ defmodule StatePaintable do
     nil
   end
 
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -34,14 +41,8 @@ defmodule StatePaintable do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_setState(this, p_state) do
+  def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -50,6 +51,8 @@ defmodule StatePaintable do
         nil
     end)
   end
+
+  def jm_setState(this, a1), do: JR.scall(Paintable, :jm_setState, [this, a1])
 end
 
 

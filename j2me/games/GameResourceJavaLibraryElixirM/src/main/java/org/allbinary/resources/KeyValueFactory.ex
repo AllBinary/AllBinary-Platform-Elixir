@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeyValueF
   end
 
 
-  def jm_get(this, p_key) do
+  def jm_get(this, p_key) when (is_binary(p_key) or is_nil(p_key)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

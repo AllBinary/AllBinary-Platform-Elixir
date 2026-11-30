@@ -15,6 +15,7 @@
 
 defmodule RectangleAdjustedAnimation do
   def jsuper(), do: Animation
+  def jinterfaces(), do: [ColorCompositeInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,7 +33,13 @@ defmodule RectangleAdjustedAnimation do
   end
 
 
-  def jinit(this, p_width, p_height, p_offsetX, p_offsetY, p_basicColor) do
+  def jnew(p_width, p_height, p_offsetX, p_offsetY, p_basicColor) when is_integer(p_width) and is_integer(p_height) and is_integer(p_offsetX) and is_integer(p_offsetY) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height, p_offsetX, p_offsetY, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_width, p_height, p_offsetX, p_offsetY, p_basicColor) when is_integer(p_width) and is_integer(p_height) and is_integer(p_offsetX) and is_integer(p_offsetY) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -51,12 +58,6 @@ defmodule RectangleAdjustedAnimation do
     end)
   end
 
-  def jnew(p_width, p_height, p_offsetX, p_offsetY, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_width, p_height, p_offsetX, p_offsetY, p_basicColor)
-    this
-  end
-
 
   def jm_nextFrame(this) do
     JR.method(fn ->
@@ -68,7 +69,7 @@ defmodule RectangleAdjustedAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -81,8 +82,10 @@ defmodule RectangleAdjustedAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_setWidth(this, p_width) do
+
+  def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -92,8 +95,10 @@ defmodule RectangleAdjustedAnimation do
     end)
   end
 
+  def jm_setWidth(this, a1), do: JR.scall(Animation, :jm_setWidth, [this, a1])
 
-  def jm_setHeight(this, p_height) do
+
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -103,8 +108,10 @@ defmodule RectangleAdjustedAnimation do
     end)
   end
 
+  def jm_setHeight(this, a1), do: JR.scall(Animation, :jm_setHeight, [this, a1])
 
-  def jm_setOffsetX(this, p_offsetX) do
+
+  def jm_setOffsetX(this, p_offsetX) when is_integer(p_offsetX) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -114,8 +121,10 @@ defmodule RectangleAdjustedAnimation do
     end)
   end
 
+  def jm_setOffsetX(this, a1), do: JR.scall(Animation, :jm_setOffsetX, [this, a1])
 
-  def jm_setOffsetY(this, p_offsetY) do
+
+  def jm_setOffsetY(this, p_offsetY) when is_integer(p_offsetY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,6 +133,8 @@ defmodule RectangleAdjustedAnimation do
         JR.put(this, :offsetY, JR.lget(f, :offsetY))
     end)
   end
+
+  def jm_setOffsetY(this, a1), do: JR.scall(Animation, :jm_setOffsetY, [this, a1])
 
 
   def jm_getBasicColorP(this) do

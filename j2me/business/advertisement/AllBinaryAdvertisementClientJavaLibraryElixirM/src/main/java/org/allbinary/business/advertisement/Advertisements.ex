@@ -141,7 +141,7 @@ defmodule Advertisements do
   end
 
 
-  def jm_getBanner(this, p_index) do
+  def jm_getBanner(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

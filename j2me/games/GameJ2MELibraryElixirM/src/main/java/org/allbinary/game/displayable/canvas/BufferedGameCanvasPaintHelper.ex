@@ -38,6 +38,12 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
   end
 
 
+  def jnew(p_gameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameCanvas)
+    this
+  end
+
   def jinit(this, p_gameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,12 +53,6 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
       jinitfields(this)
         throw({:jexception, JR.exception("Exception", "No Longer Used")})
     end)
-  end
-
-  def jnew(p_gameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameCanvas)
-    this
   end
 
 

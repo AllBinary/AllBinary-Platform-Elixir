@@ -32,6 +32,12 @@ def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> S
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,14 +48,8 @@ def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> S
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_ROOT, p_SIZE) do
+  def jm_init(this, p_ROOT, p_SIZE) when (is_binary(p_ROOT) or is_nil(p_ROOT)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -73,7 +73,7 @@ def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> S
   end
 
 
-  def jm_append(this, p_ROOT, p_sizeString) do
+  def jm_append(this, p_ROOT, p_sizeString) when (is_binary(p_ROOT) or is_nil(p_ROOT)) and (is_binary(p_sizeString) or is_nil(p_sizeString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

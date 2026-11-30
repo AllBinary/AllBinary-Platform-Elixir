@@ -15,6 +15,7 @@
 
 defmodule GameKeyEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [DownGameKeyEventListenerInterface, UpGameKeyEventListenerInterface, PressGameKeyEventListenerInterface]
 end
 
 

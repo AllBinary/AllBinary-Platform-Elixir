@@ -1,43 +1,58 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('MultiGeographicMapBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MultiGeographicMapBehavior do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-getCellTypeAt(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        Size = array:size(GeographicMapInterfaceArray),
-        put({local, cellType}, get({'GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'})),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, cellType}, (fun(Target_N65719) -> (get({Target_N65719, '$class'})):getCellTypeAt(Target_N65719, GeographicMapCellPosition) end)(array:get(get({local, index}), GeographicMapInterfaceArray))),
-            array:set(get({local, index}), get({local, cellType}), GeographicMapCellTypeArray),
-            Loop();
-        false -> ok end end)(),
-        GeographicMapCellTypeArray.
+  def jm_getCellTypeAt(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :geographicMapInterfaceArray)))
+        JR.lset(f, :cellType, GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE())
+        JR.lset(f, :index, JR.lget(f, :size))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :cellType, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :index)), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
+            JR.aset(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :index), JR.lget(f, :cellType))
+        end)
+        throw({:jreturn, JR.lget(f, :geographicMapCellTypeArray)})
+    end)
+  end
+end
+
 

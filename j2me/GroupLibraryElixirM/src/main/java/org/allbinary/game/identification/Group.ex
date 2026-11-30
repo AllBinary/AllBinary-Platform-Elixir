@@ -15,6 +15,7 @@
 
 defmodule Group do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GroupInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule Group do
   end
 
 
-  def jinit(this, p_teamName, p_teamId) do
+  def jnew(p_teamName, p_teamId) when (is_binary(p_teamName) or is_nil(p_teamName)) and is_integer(p_teamId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_teamName, p_teamId)
+    this
+  end
+
+  def jinit(this, p_teamName, p_teamId) when (is_binary(p_teamName) or is_nil(p_teamName)) and is_integer(p_teamId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +48,6 @@ defmodule Group do
         JR.put(this, :teamId, JR.lget(f, :teamId))
         JR.call(this, :jm_setName, [JR.lget(f, :teamName)])
     end)
-  end
-
-  def jnew(p_teamName, p_teamId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_teamName, p_teamId)
-    this
   end
 
 
@@ -60,7 +61,7 @@ defmodule Group do
   end
 
 
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

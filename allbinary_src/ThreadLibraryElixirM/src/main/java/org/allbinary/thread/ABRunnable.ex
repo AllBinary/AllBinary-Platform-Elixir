@@ -15,6 +15,7 @@
 
 defmodule ABRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [RunnableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -58,7 +59,7 @@ defmodule ABRunnable do
   end
 
 
-  def jm_setRunning(this, p_running) do
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

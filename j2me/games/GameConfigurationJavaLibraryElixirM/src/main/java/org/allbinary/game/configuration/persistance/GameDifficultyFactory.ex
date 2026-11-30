@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameDiffi
   end
 
 
-  def jm_setLevel(this, p_level) do
+  def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

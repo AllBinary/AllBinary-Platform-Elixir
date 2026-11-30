@@ -28,6 +28,12 @@ defmodule MainGameDemoStatePaintable do
   end
 
 
+  def jnew(p_ownershipPaintableInterface, p_menuPaintableInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownershipPaintableInterface, p_menuPaintableInterface)
+    this
+  end
+
   def jinit(this, p_ownershipPaintableInterface, p_menuPaintableInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule MainGameDemoStatePaintable do
         JR.put(this, :ownershipPaintableInterface, JR.lget(f, :ownershipPaintableInterface))
         JR.put(this, :menuPaintableInterface, JR.lget(f, :menuPaintableInterface))
     end)
-  end
-
-  def jnew(p_ownershipPaintableInterface, p_menuPaintableInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownershipPaintableInterface, p_menuPaintableInterface)
-    this
   end
 
 

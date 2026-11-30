@@ -1,78 +1,177 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSLayer2SelectedLogHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RTSLayer2SelectedLogHelper do
+  def jsuper(), do: RTSLayer2LogHelper
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLayer2SelectedLogHelper.jnew() end)
+  def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RTSLayer2LogHelper', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :TRACK_TO_FIRE_OR_MOVE, nil)
+    JR.put(this, :BUILDING_CHASE, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :TRACK_TO_FIRE_OR_MOVE, "trackTo:fireOrMove")
+        JR.put(this, :BUILDING_CHASE, "buildingChase")
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instanceC}, 'RTSLayer2SelectedLogHelper':new()),
-    ok.
+  def jinit(this) do
+    RTSLayer2LogHelper.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'TRACK_TO_FIRE_OR_MOVE'}, "trackTo:fireOrMove"),
-    put({This, 'BUILDING_CHASE'}, "buildingChase"),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'RTSLayer2LogHelper':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'RTSLayer2SelectedLogHelper', instanceC}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, RTSLayer2SelectedLogHelper.jstatic_instanceC()})
+    end)
+  end
 
-steeringUp(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N65928) -> (get({Target_N65928, '$class'})):toString(Target_N65928) end)((fun(Target_N65935) -> (get({Target_N65935, '$class'})):append(Target_N65935, " steering - Up") end)((fun(Target_N65942) -> (get({Target_N65942, '$class'})):append(Target_N65942, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({This, 'TRACK_TO_FIRE_OR_MOVE'})).
 
-steeringFireOrStop(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66093) -> (get({Target_N66093, '$class'})):toString(Target_N66093) end)((fun(Target_N66100) -> (get({Target_N66100, '$class'})):append(Target_N66100, " steering - Fire/All Stop") end)((fun(Target_N66107) -> (get({Target_N66107, '$class'})):append(Target_N66107, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({This, 'TRACK_TO_FIRE_OR_MOVE'})).
+  def jm_steeringUp(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" steering - Up"]), :jm_toString, []), this, JR.get(this, :TRACK_TO_FIRE_OR_MOVE)])
+    end)
+  end
 
-buildingAbove(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66258) -> (get({Target_N66258, '$class'})):toString(Target_N66258) end)((fun(Target_N66265) -> (get({Target_N66265, '$class'})):append(Target_N66265, " Building Above") end)((fun(Target_N66272) -> (get({Target_N66272, '$class'})):append(Target_N66272, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({This, 'BUILDING_CHASE'})).
 
-buildingChaseLeft(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66423) -> (get({Target_N66423, '$class'})):toString(Target_N66423) end)((fun(Target_N66430) -> (get({Target_N66430, '$class'})):appendint(Target_N66430, Angle) end)((fun(Target_N66437) -> (get({Target_N66437, '$class'})):append(Target_N66437, " steering - Going Left: ") end)((fun(Target_N66444) -> (get({Target_N66444, '$class'})):append(Target_N66444, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new())))), This, get({This, 'BUILDING_CHASE'})).
+  def jm_steeringFireOrStop(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" steering - Fire/All Stop"]), :jm_toString, []), this, JR.get(this, :TRACK_TO_FIRE_OR_MOVE)])
+    end)
+  end
 
-buildingChaseRight(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66627) -> (get({Target_N66627, '$class'})):toString(Target_N66627) end)((fun(Target_N66634) -> (get({Target_N66634, '$class'})):appendint(Target_N66634, Angle) end)((fun(Target_N66641) -> (get({Target_N66641, '$class'})):append(Target_N66641, " steering - Going Right: ") end)((fun(Target_N66648) -> (get({Target_N66648, '$class'})):append(Target_N66648, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new())))), This, get({This, 'BUILDING_CHASE'})).
 
-buildingDown(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66831) -> (get({Target_N66831, '$class'})):toString(Target_N66831) end)((fun(Target_N66838) -> (get({Target_N66838, '$class'})):append(Target_N66838, " Building Below") end)((fun(Target_N66845) -> (get({Target_N66845, '$class'})):append(Target_N66845, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({This, 'BUILDING_CHASE'})).
+  def jm_buildingAbove(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" Building Above"]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
 
-buildingChaseDown(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66996) -> (get({Target_N66996, '$class'})):toString(Target_N66996) end)((fun(Target_N67003) -> (get({Target_N67003, '$class'})):appendint(Target_N67003, Angle) end)((fun(Target_N67010) -> (get({Target_N67010, '$class'})):append(Target_N67010, " steering - Going Down: ") end)((fun(Target_N67017) -> (get({Target_N67017, '$class'})):append(Target_N67017, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new())))), This, get({This, 'BUILDING_CHASE'})).
 
-buildingChaseUp(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67200) -> (get({Target_N67200, '$class'})):toString(Target_N67200) end)((fun(Target_N67207) -> (get({Target_N67207, '$class'})):appendint(Target_N67207, Angle) end)((fun(Target_N67214) -> (get({Target_N67214, '$class'})):append(Target_N67214, " steering - Going Up: ") end)((fun(Target_N67221) -> (get({Target_N67221, '$class'})):append(Target_N67221, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new())))), This, get({This, 'BUILDING_CHASE'})).
+  def jm_buildingChaseLeft(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" steering - Going Left: "]), :jm_appendint, [JR.lget(f, :angle)]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
 
-buildingLeft(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67404) -> (get({Target_N67404, '$class'})):toString(Target_N67404) end)((fun(Target_N67411) -> (get({Target_N67411, '$class'})):append(Target_N67411, " Building Left") end)((fun(Target_N67418) -> (get({Target_N67418, '$class'})):append(Target_N67418, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({This, 'BUILDING_CHASE'})).
+  def jm_buildingChaseLeft(this, a1, a2), do: JR.scall(RTSLayer2LogHelper, :jm_buildingChaseLeft, [this, a1, a2])
 
-buildingRight(This, PathFindingLayerInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67558) -> (get({Target_N67558, '$class'})):toString(Target_N67558) end)((fun(Target_N67565) -> (get({Target_N67565, '$class'})):append(Target_N67565, " Building Right") end)((fun(Target_N67572) -> (get({Target_N67572, '$class'})):append(Target_N67572, (get({PathFindingLayerInterface, '$class'})):getName(PathFindingLayerInterface)) end)('StringMaker':new()))), This, get({This, 'BUILDING_CHASE'})).
+
+  def jm_buildingChaseRight(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" steering - Going Right: "]), :jm_appendint, [JR.lget(f, :angle)]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
+
+  def jm_buildingChaseRight(this, a1, a2), do: JR.scall(RTSLayer2LogHelper, :jm_buildingChaseRight, [this, a1, a2])
+
+
+  def jm_buildingDown(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" Building Below"]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
+
+
+  def jm_buildingChaseDown(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" steering - Going Down: "]), :jm_appendint, [JR.lget(f, :angle)]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
+
+  def jm_buildingChaseDown(this, a1, a2), do: JR.scall(RTSLayer2LogHelper, :jm_buildingChaseDown, [this, a1, a2])
+
+
+  def jm_buildingChaseUp(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" steering - Going Up: "]), :jm_appendint, [JR.lget(f, :angle)]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
+
+  def jm_buildingChaseUp(this, a1, a2), do: JR.scall(RTSLayer2LogHelper, :jm_buildingChaseUp, [this, a1, a2])
+
+
+  def jm_buildingLeft(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" Building Left"]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
+
+
+  def jm_buildingRight(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :pathFindingLayerInterface), :jm_getName, [])]), :jm_append, [" Building Right"]), :jm_toString, []), this, JR.get(this, :BUILDING_CHASE)])
+    end)
+  end
+end
+
 

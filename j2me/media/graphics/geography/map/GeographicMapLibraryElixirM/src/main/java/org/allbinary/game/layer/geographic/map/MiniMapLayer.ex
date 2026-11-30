@@ -1,140 +1,172 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.geographic.map
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.animation.vector.CircleFilledAnimation
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.color.ColorCompositeInterface
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.logic.util.event.EventStrings
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent
-% import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler
-% import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventListenerInterface
-% import org.allbinary.view.ViewPositionBase
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geographic.map
 
--module('MiniMapLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements GeographicMapCellPositionEventListenerInterface
+defmodule MiniMapLayer do
+  def jsuper(), do: AllBinaryLayer
+  def jinterfaces(), do: [GeographicMapCellPositionEventListenerInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryLayer', Function, Arguments).
-
-init_fields(This) ->
-    put({This, allBinaryTiledLayer}, undefined),
-    put({This, geographicMapCellPositionFactory}, undefined),
-    put({This, list}, undefined),
-    put({This, basicColorList}, undefined),
-    put({This, positionList}, undefined),
-    put({This, animationInterface}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :allBinaryTiledLayer, nil)
+    JR.put(this, :geographicMapCellPositionFactory, nil)
+    JR.put(this, :list, nil)
+    JR.put(this, :basicColorList, nil)
+    JR.put(this, :positionList, nil)
+    JR.put(this, :animationInterface, nil)
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-new(GeographicMapInterface, ViewPosition) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface, ViewPosition),
-    This.
+  def jnew(p_geographicMapInterface, p_viewPosition) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface, p_viewPosition)
+    this
+  end
 
-'$init'(This, GeographicMapInterface, ViewPosition) ->
-        'AllBinaryLayer':'$init'(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), 'Rectangle':new((fun(Target_N66610) -> (get({Target_N66610, '$class'})):createXY(Target_N66610, 0, (get({ViewPosition, '$class'})):getY(ViewPosition)) end)('PointFactory':getInstance()), (fun(Target_N66657) -> (get({Target_N66657, '$class'})):getWidth(Target_N66657) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)), (fun(Target_N66681) -> (get({Target_N66681, '$class'})):getHeight(Target_N66681) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface))), ViewPosition),
-        init_fields(This),
-        put({This, allBinaryTiledLayer}, (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)),
-        put({This, geographicMapCellPositionFactory}, (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface)),
-        put({This, animationInterface}, 'CircleFilledAnimation':new((get({get({This, allBinaryTiledLayer}), '$class'})):getCellWidth(get({This, allBinaryTiledLayer})), (get({get({This, allBinaryTiledLayer}), '$class'})):getCellHeight(get({This, allBinaryTiledLayer})), get({'BasicColorFactory':getInstance(), 'WHITE'}))),
-        put({This, list}, 'BasicArrayListD':new()),
-        put({This, basicColorList}, 'BasicArrayListD':new()),
-        put({This, positionList}, 'BasicArrayListD':new()),
-        (fun(Target_N66993) -> (get({Target_N66993, '$class'})):addListener(Target_N66993, This) end)('GeographicMapCellPositionEventHandler':getInstance()),
-        (get({This, '$class'})):init(This).
+  def jinit(this, p_geographicMapInterface, p_viewPosition) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :viewPosition, p_viewPosition)
+        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.call(PointFactory.jm_getInstance(), :jm_createXY, [0, JR.call(JR.lget(f, :viewPosition), :jm_getY, [])]), JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getWidth, []), JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getHeight, [])), JR.lget(f, :viewPosition))
+        MiniMapLayer.jinitfields(this)
+        JR.put(this, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.put(this, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+        JR.put(this, :animationInterface, CircleFilledAnimation.jnew(JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getCellWidth, []), JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getCellHeight, []), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
+        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.put(this, :basicColorList, BasicArrayListD.jnew())
+        JR.put(this, :positionList, BasicArrayListD.jnew())
+        JR.call(GeographicMapCellPositionEventHandler.jm_getInstance(), :jm_addListener, [this])
+        JR.call(this, :jm_init, [])
+    end)
+  end
 
-% throws Exception
-init(This) ->
-        (get({get({This, allBinaryTiledLayer}), '$class'})):setPosition(get({This, allBinaryTiledLayer}), get({This, x}), get({This, y}), get({This, z})).
 
-onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :allBinaryTiledLayer), :jm_setPosition, [JR.get(this, :x), JR.get(this, :y), JR.get(this, :z)])
+    end)
+  end
 
-% throws Exception
-onRemoveGeographicMapCellPositionEvent(This, GeographicMapCellPositionEvent) ->
-        ColorCompositeInterface = (get({GeographicMapCellPositionEvent, '$class'})):getSource(GeographicMapCellPositionEvent),
-        Index = (get({get({This, list}), '$class'})):indexOf(get({This, list}), ColorCompositeInterface),
-        case (Index >= 0) of
-            true ->
-            (get({get({This, list}), '$class'})):removeAt(get({This, list}), Index),
-            (get({get({This, basicColorList}), '$class'})):removeAt(get({This, basicColorList}), Index),
-            (get({get({This, positionList}), '$class'})):removeAt(get({This, positionList}), Index);
-            false -> ok
-        end.
 
-% throws Exception
-onGeographicMapCellPositionEvent(This, GeographicMapCellPositionEvent) ->
-        ColorCompositeInterface = (get({GeographicMapCellPositionEvent, '$class'})):getSource(GeographicMapCellPositionEvent),
-        put({local, layerIndex}, (-1)),
-        Size = (get({get({This, list}), '$class'})):size(get({This, list})),
-        put({local, nextColorCompositeInterface}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, nextColorCompositeInterface}, (get({get({This, list}), '$class'})):get(get({This, list}), Index)),
-            case (get({local, nextColorCompositeInterface}) =:= ColorCompositeInterface) of
-                true ->
-                put({local, layerIndex}, Index),
-                throw('$break');
-                false -> ok
+  def jm_onEvent(this, p_eventObject) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+        ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
+    end)
+  end
+
+
+  def jm_onRemoveGeographicMapCellPositionEvent(this, p_geographicMapCellPositionEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPositionEvent, p_geographicMapCellPositionEvent)
+        JR.lset(f, :colorCompositeInterface, JR.call(JR.lget(f, :geographicMapCellPositionEvent), :jm_getSource, []))
+        JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_indexOf, [JR.lget(f, :colorCompositeInterface)]))
+        if (JR.lget(f, :index) >= 0) do
+            JR.call(JR.get(this, :list), :jm_removeAt, [JR.lget(f, :index)])
+            JR.call(JR.get(this, :basicColorList), :jm_removeAt, [JR.lget(f, :index)])
+            JR.call(JR.get(this, :positionList), :jm_removeAt, [JR.lget(f, :index)])
+        end
+    end)
+  end
+
+
+  def jm_onGeographicMapCellPositionEvent(this, p_geographicMapCellPositionEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPositionEvent, p_geographicMapCellPositionEvent)
+        JR.lset(f, :colorCompositeInterface, JR.call(JR.lget(f, :geographicMapCellPositionEvent), :jm_getSource, []))
+        JR.lset(f, :layerIndex, -1)
+        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
+        JR.lset(f, :nextColorCompositeInterface, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :nextColorCompositeInterface, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
+            if (JR.lget(f, :nextColorCompositeInterface) == JR.lget(f, :colorCompositeInterface)) do
+                JR.lset(f, :layerIndex, JR.lget(f, :index))
+                throw(:jbreak)
             end
-        end, lists:seq(0, Size - 1)),
-        GeographicMapCellPosition = (get({get({This, geographicMapCellPositionFactory}), '$class'})):getInstance(get({This, geographicMapCellPositionFactory}), (get({GeographicMapCellPositionEvent, '$class'})):getGeographicMapCellPosition(GeographicMapCellPositionEvent)),
-        Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-        case (get({local, layerIndex}) =:= (-1)) of
-            true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), ColorCompositeInterface),
-            BasicColor = (get({ColorCompositeInterface, '$class'})):getBasicColorP(ColorCompositeInterface),
-            (get({get({This, basicColorList}), '$class'})):add(get({This, basicColorList}), BasicColor),
-            (get({get({This, positionList}), '$class'})):add(get({This, positionList}), Point),
-            put({local, layerIndex}, ((get({get({This, basicColorList}), '$class'})):size(get({This, basicColorList})) - 1));
-            false ->
-            (get({get({This, positionList}), '$class'})):set(get({This, positionList}), get({local, layerIndex}), Point)
-        end.
+        end)
+        JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getInstance, [JR.call(JR.lget(f, :geographicMapCellPositionEvent), :jm_getGeographicMapCellPosition, [])]))
+        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, []))
+        if (JR.lget(f, :layerIndex) == -1) do
+            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :colorCompositeInterface)])
+            JR.lset(f, :basicColor, JR.call(JR.lget(f, :colorCompositeInterface), :jm_getBasicColorP, []))
+            JR.call(JR.get(this, :basicColorList), :jm_add, [JR.lget(f, :basicColor)])
+            JR.call(JR.get(this, :positionList), :jm_add, [JR.lget(f, :point)])
+            JR.lset(f, :layerIndex, JR.int32(JR.call(JR.get(this, :basicColorList), :jm_size, []) - 1))
+        else
+            JR.call(JR.get(this, :positionList), :jm_set, [JR.lget(f, :layerIndex), JR.lget(f, :point)])
+        end
+    end)
+  end
 
-paintDots(This, Graphics) ->
-        LocalPositionList = get({This, positionList}),
-        LocalBasicColorList = get({This, basicColorList}),
-        Length = (get({LocalPositionList, '$class'})):size(LocalPositionList),
-        put({local, point}, undefined),
-        put({local, basicColor}, undefined),
-        put({local, index}, Length),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, point}, (get({LocalPositionList, '$class'})):get(LocalPositionList, get({local, index}))),
-            put({local, basicColor}, (get({LocalBasicColorList, '$class'})):get(LocalBasicColorList, get({local, index}))),
-            (get({Graphics, '$class'})):setColor(Graphics, (get({get({local, basicColor}), '$class'})):intValue(get({local, basicColor}))),
-            (get({get({This, animationInterface}), '$class'})):setBasicColorP(get({This, animationInterface}), get({local, basicColor})),
-            (get({get({This, animationInterface}), '$class'})):paintXY(get({This, animationInterface}), Graphics, ((get({get({local, point}), '$class'})):getX(get({local, point})) + get({This, x})), ((get({get({local, point}), '$class'})):getY(get({local, point})) + get({This, y}))),
-            Loop();
-        false -> ok end end)().
 
-paint(This, Graphics) ->
-        (get({get({This, allBinaryTiledLayer}), '$class'})):paint(get({This, allBinaryTiledLayer}), Graphics),
-        (get({This, '$class'})):paintDots(This, Graphics).
+  def jm_paintDots(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :localPositionList, JR.get(this, :positionList))
+        JR.lset(f, :localBasicColorList, JR.get(this, :basicColorList))
+        JR.lset(f, :length, JR.call(JR.lget(f, :localPositionList), :jm_size, []))
+        JR.lset(f, :point, nil)
+        JR.lset(f, :basicColor, nil)
+        JR.lset(f, :index, JR.lget(f, :length))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :point, JR.call(JR.lget(f, :localPositionList), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :basicColor, JR.call(JR.lget(f, :localBasicColorList), :jm_get, [JR.lget(f, :index)]))
+            JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.lget(f, :basicColor), :jm_intValue, [])])
+            JR.call(JR.get(this, :animationInterface), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+            JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), (JR.call(JR.lget(f, :point), :jm_getX, []) + JR.get(this, :x)), (JR.call(JR.lget(f, :point), :jm_getY, []) + JR.get(this, :y))])
+        end)
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.get(this, :allBinaryTiledLayer), :jm_paint, [JR.lget(f, :graphics)])
+        JR.call(this, :jm_paintDots, [JR.lget(f, :graphics)])
+    end)
+  end
+end
+
 

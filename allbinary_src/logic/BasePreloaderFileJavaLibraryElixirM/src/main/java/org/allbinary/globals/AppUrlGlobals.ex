@@ -60,7 +60,7 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
   end
 
 
-  def jm_setWebappPath(this, p_path) do
+  def jm_setWebappPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -72,6 +72,8 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
         end
     end)
   end
+
+  def jm_setWebappPath(this, a1), do: JR.scall(UrlGlobalsInterface, :jm_setWebappPath, [this, a1])
 
 
   def jm_getTestHtmlPath(this) do

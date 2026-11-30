@@ -49,7 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_getString(this, p_keyCode) do
+  def jm_getString(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

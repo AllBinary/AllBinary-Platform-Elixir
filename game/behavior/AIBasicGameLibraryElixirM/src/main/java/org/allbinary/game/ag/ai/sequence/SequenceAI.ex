@@ -28,6 +28,12 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
   end
 
 
+  def jnew(p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
         ArrayAI.jinit(this, JR.lget(f, :artificialIntelligenceInterfaceArray), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
         SequenceAI.jinitfields(this)
     end)
-  end
-
-  def jnew(p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 
@@ -83,7 +83,7 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
   end
 
 
-  def jm_setIndex(this, p_index) do
+  def jm_setIndex(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -92,6 +92,8 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
         JR.put(this, :index, JR.lget(f, :index))
     end)
   end
+
+  def jm_setIndex(this, a1), do: JR.scall(ArrayAI, :jm_setIndex, [this, a1])
 
 
   def jm_getSelectedArtificialIntelligenceInterface(this) do

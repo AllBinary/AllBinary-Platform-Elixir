@@ -32,6 +32,12 @@ defmodule AllBinaryLayerManager do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule AllBinaryLayerManager do
         LayerManager.jinit(this, LayerManagerNoDebug.jm_getInstance())
         AllBinaryLayerManager.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -97,7 +97,7 @@ defmodule AllBinaryLayerManager do
   end
 
 
-  def jm_appendAt(this, p_layerInterface, p_index) do
+  def jm_appendAt(this, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -110,6 +110,8 @@ defmodule AllBinaryLayerManager do
         end
     end)
   end
+
+  def jm_appendAt(this, a1, a2), do: JR.scall(LayerManager, :jm_appendAt, [this, a1, a2])
 
 
   def jm_appendProcessors(this, p_layerInterface) do

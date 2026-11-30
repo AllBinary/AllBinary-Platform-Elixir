@@ -1,66 +1,95 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.paint
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.graphics.Anchor
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.graphics.font.UpdateMyFontInterface
-% import org.allbinary.graphics.font.UpdateMyFontProcessor
-% import org.allbinary.graphics.paint.Paintable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.paint
 
--module('FullScreenPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UpdateMyFontInterface
+#SwtToJ2ME
+defmodule FullScreenPaintable do
+  def jsuper(), do: Paintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Paintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :displayInfo, nil)
+    JR.put(this, :myFontProcessor, nil)
+    JR.put(this, :FULLSCREEN_TEXT, nil)
+    JR.put(this, :anchor, 0)
+    JR.put(this, :Y, 0)
+    JR.put(this, :beginWidth, 0)
+        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.put(this, :FULLSCREEN_TEXT, "F11 - Toggle Fullscreen")
+        JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
+        JR.put(this, :Y, 0)
+        JR.put(this, :beginWidth, 0)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, displayInfo}, 'DisplayInfoSingleton':getInstance()),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, 'FULLSCREEN_TEXT'}, "F11 - Toggle Fullscreen"),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    put({This, 'Y'}, 0),
-    put({This, beginWidth}, 0),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, FullScreenPaintable.jnew()})
+    end)
+  end
 
 
-getInstance() ->
-        'FullScreenPaintable':new().
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Paintable.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    'Paintable':'$init'(This),
-    init_fields(This),
-        ok.
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, 'Y'}, (4 * (get({Font, '$class'})):getHeight(Font))),
-        put({This, beginWidth}, (((get({Font, '$class'})):stringWidth(Font, get({This, 'FULLSCREEN_TEXT'})) bsr 1))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :Y, (4 * JR.call(JR.lget(f, :font), :jm_getHeight, [])))
+        JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :FULLSCREEN_TEXT)]), 1)))
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
 
-paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        HalfWidth = (get({get({This, displayInfo}), '$class'})):getLastHalfWidth(get({This, displayInfo})),
-        Height = (get({get({This, displayInfo}), '$class'})):getLastHeight(get({This, displayInfo})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'FULLSCREEN_TEXT'}), (HalfWidth - get({This, beginWidth})), (Height - get({This, 'Y'})), get({This, anchor})).
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+        JR.lset(f, :halfWidth, JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []))
+        JR.lset(f, :height, JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []))
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :FULLSCREEN_TEXT), JR.int32(JR.lget(f, :halfWidth) - JR.get(this, :beginWidth)), JR.int32(JR.lget(f, :height) - JR.get(this, :Y)), JR.get(this, :anchor)])
+    end)
+  end
+end
+
 

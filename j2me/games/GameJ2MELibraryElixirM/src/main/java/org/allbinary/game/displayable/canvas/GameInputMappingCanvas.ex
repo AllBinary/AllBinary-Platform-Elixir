@@ -15,6 +15,7 @@
 
 defmodule GameInputMappingCanvas do
   def jsuper(), do: GameCommandCanvas
+  def jinterfaces(), do: [InputMappingInterface]
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMappingCanvas" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 def jstatic_DISPLAY(), do: JR.static_get(__MODULE__, :DISPLAY, fn -> Command.jnew("Controls", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 2) end)
@@ -48,6 +49,12 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   end
 
 
+  def jnew(p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable)
+    this
+  end
+
   def jinit(this, p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable) do
     JR.method(fn ->
       f = JR.frame()
@@ -68,12 +75,6 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
         JR.put(this, :paintable, ProcessPaintable.jnew())
         JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), false]))
     end)
-  end
-
-  def jnew(p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable)
-    this
   end
 
 
@@ -106,7 +107,7 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   end
 
 
-  def jm_keyPressed(this, p_keyCode) do
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -116,8 +117,10 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     end)
   end
 
+  def jm_keyPressed(this, a1), do: JR.scall(GameCommandCanvas, :jm_keyPressed, [this, a1])
 
-  def jm_keyReleased(this, p_keyCode) do
+
+  def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -127,8 +130,10 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     end)
   end
 
+  def jm_keyReleased(this, a1), do: JR.scall(GameCommandCanvas, :jm_keyReleased, [this, a1])
 
-  def jm_keyRepeated(this, p_keyCode) do
+
+  def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -138,8 +143,10 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     end)
   end
 
+  def jm_keyRepeated(this, a1), do: JR.scall(GameCommandCanvas, :jm_keyRepeated, [this, a1])
 
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -151,8 +158,10 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(GameCommandCanvas, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_addGameKey(this, p_keyCode, p_repeated) do
+
+  def jm_addGameKey(this, p_keyCode, p_repeated) when is_integer(p_keyCode) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -171,6 +180,8 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
         end
     end)
   end
+
+  def jm_addGameKey(this, a1, a2), do: JR.scall(GameCommandCanvas, :jm_addGameKey, [this, a1, a2])
 
 
   def jm_processInputMapping(this, p_gameKey, p_input) do

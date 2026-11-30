@@ -1,94 +1,116 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.game.layer.AdvancedRTSGameLayer
-% import org.allbinary.game.layer.waypoint.WaypointLayer
-% import org.allbinary.graphics.CellPosition
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('CustomMapGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CustomMapGenerator do
+  def jsuper(), do: CustomMapGeneratorBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CustomMapGeneratorBase', Function, Arguments).
-
-init_fields(This) ->
-    put({This, customMapArray}, undefined),
-    put({This, raceTrackGeographicMap}, undefined),
-    put({This, geographicMapCellTypeFactory}, undefined),
-    put({This, dropCellPositionHistory}, 'DropCellPositionHistory':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :customMapArray, nil)
+    JR.put(this, :raceTrackGeographicMap, nil)
+    JR.put(this, :geographicMapCellTypeFactory, nil)
+    JR.put(this, :dropCellPositionHistory, nil)
+        
+        
+        
+        JR.put(this, :dropCellPositionHistory, DropCellPositionHistory.jm_getInstance())
+    nil
+  end
 
 
-new(RaceTrackGeographicMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RaceTrackGeographicMap),
-    This.
+  def jnew(p_raceTrackGeographicMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_raceTrackGeographicMap)
+    this
+  end
 
-'$init'(This, RaceTrackGeographicMap) ->
-    'CustomMapGeneratorBase':'$init'(This),
-    init_fields(This),
-        put({This, raceTrackGeographicMap}, RaceTrackGeographicMap),
-        put({This, geographicMapCellTypeFactory}, (get({get({This, raceTrackGeographicMap}), '$class'})):getGeographicMapCellTypeFactory(get({This, raceTrackGeographicMap}))),
-        MapArray = (fun(Target_N66050) -> (get({Target_N66050, '$class'})):getMapArray(Target_N66050) end)((get({RaceTrackGeographicMap, '$class'})):getRaceTrackData(RaceTrackGeographicMap)),
-        Size2 = array:size(array:get(0, MapArray)),
-        put({This, customMapArray}, array:new(array:size(MapArray), {default, array:new(Size2, {default, 0})})),
-        case ((array:size(MapArray) =/= array:size(get({This, customMapArray}))) orelse (array:size(array:get(0, MapArray)) =/= array:size(array:get(0, get({This, customMapArray}))))) of
-            true ->
-            erlang:error({'Exception', "Array Incorrect"});
-            false -> ok
-        end.
+  def jinit(this, p_raceTrackGeographicMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackGeographicMap, p_raceTrackGeographicMap)
+      CustomMapGeneratorBase.jinit(this)
+      jinitfields(this)
+        JR.put(this, :raceTrackGeographicMap, JR.lget(f, :raceTrackGeographicMap))
+        JR.put(this, :geographicMapCellTypeFactory, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellTypeFactory, []))
+        JR.lset(f, :mapArray, JR.call(JR.call(JR.lget(f, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getMapArray, []))
+        JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :mapArray), 0)))
+        JR.put(this, :customMapArray, JR.anew_of(JR.alength(JR.lget(f, :mapArray)), fn -> JR.anew(JR.lget(f, :size2), 0) end))
+        if ((JR.alength(JR.lget(f, :mapArray)) != JR.alength(JR.get(this, :customMapArray))) || (JR.alength(JR.aget(JR.lget(f, :mapArray), 0)) != JR.alength(JR.aget(JR.get(this, :customMapArray), 0)))) do
+            throw({:jexception, JR.exception("Exception", "Array Incorrect")})
+        end
+    end)
+  end
 
-% throws Exception
-copyMapIntoCustomMap(This) ->
-        MapArray = (fun(Target_N66419) -> (get({Target_N66419, '$class'})):getMapArray(Target_N66419) end)((get({get({This, raceTrackGeographicMap}), '$class'})):getRaceTrackData(get({This, raceTrackGeographicMap}))),
-        StartIndex2 = (array:size(array:get(0, MapArray)) - 1),
-        lists:foreach(fun(Index) ->
-            lists:foreach(fun(Index2) ->
-                put({This, customMapArray}, array:set(Index, array:set(Index2, (get({This, '$class'})):getCustomType(This, Index2, Index, array:get(Index2, array:get(Index, MapArray))), array:get(Index, get({This, customMapArray}))), get({This, customMapArray})))
-            end, lists:seq(StartIndex2, 0, -1))
-        end, lists:seq((array:size(MapArray) - 1), 0, -1)).
 
-% throws Exception
-getCustomType(This, Column, Row, CurrentType) when is_integer(Column), is_integer(Row), is_integer(CurrentType) ->
-        try
-        EmptyType = (get({get({This, geographicMapCellTypeFactory}), '$class'})):getEmptyType(get({This, geographicMapCellTypeFactory})),
-        GeographicMapCellPositionFactory = (get({get({This, raceTrackGeographicMap}), '$class'})):getGeographicMapCellPositionFactory(get({This, raceTrackGeographicMap})),
-        CellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, Row),
-        case (get({get({This, dropCellPositionHistory}), '$class'})):isCellPositionWithDrop(get({This, dropCellPositionHistory}), CellPosition) of
-            true ->
-            Layer = (get({get({This, dropCellPositionHistory}), '$class'})):getLayerInterface(get({This, dropCellPositionHistory}), CellPosition),
-            case (Layer =:= get({'AllBinaryLayer', 'NULL_ALLBINARY_LAYER'})) of
-                true ->
-                throw({'$return', EmptyType});
-                false -> ok
-            end,
-            RtsLayer = Layer,
-            case (not (((get({RtsLayer, '$class'})):getType(RtsLayer) =:= 'WaypointLayer':getStaticType()))) of
-                true ->
-                throw({'$return', EmptyType});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        CurrentType
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_copyMapIntoCustomMap(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :mapArray, JR.call(JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getMapArray, []))
+        JR.lset(f, :startIndex2, JR.int32(JR.alength(JR.aget(JR.lget(f, :mapArray), 0)) - 1))
+        JR.lset(f, :index, JR.int32(JR.alength(JR.lget(f, :mapArray)) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :index2, JR.lget(f, :startIndex2))
+            JR.jfor(fn -> (JR.lget(f, :index2) >= 0) end, fn -> JR.lpostinc(f, :index2, -1) end, fn ->
+                JR.aset(JR.aget(JR.get(this, :customMapArray), JR.lget(f, :index)), JR.lget(f, :index2), JR.call(this, :jm_getCustomType, [JR.lget(f, :index2), JR.lget(f, :index), JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2))]))
+            end)
+        end)
+    end)
+  end
 
-getCustomMapArray(This) ->
-        get({This, customMapArray}).
+
+  def jm_getCustomType(this, p_column, p_row, p_currentType) when is_integer(p_column) and is_integer(p_row) and is_integer(p_currentType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :column, p_column)
+      JR.lset(f, :row, p_row)
+      JR.lset(f, :currentType, p_currentType)
+        JR.lset(f, :emptyType, JR.call(JR.get(this, :geographicMapCellTypeFactory), :jm_getEmptyType, []))
+        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellPositionFactory, []))
+        JR.lset(f, :cellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)]))
+        if JR.call(JR.get(this, :dropCellPositionHistory), :jm_isCellPositionWithDrop, [JR.lget(f, :cellPosition)]) do
+            JR.lset(f, :layer, JR.call(JR.get(this, :dropCellPositionHistory), :jm_getLayerInterface, [JR.lget(f, :cellPosition)]))
+            if (JR.lget(f, :layer) == AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER()) do
+                throw({:jreturn, JR.lget(f, :emptyType)})
+            end
+            JR.lset(f, :rtsLayer, JR.lget(f, :layer))
+            if !((JR.call(JR.lget(f, :rtsLayer), :jm_getType, []) == WaypointLayer.jm_getStaticType())) do
+                throw({:jreturn, JR.lget(f, :emptyType)})
+            end
+        end
+        throw({:jreturn, JR.lget(f, :currentType)})
+    end)
+  end
+
+  def jm_getCustomType(this, a1, a2, a3), do: JR.scall(CustomMapGeneratorBase, :jm_getCustomType, [this, a1, a2, a3])
+
+
+  def jm_getCustomMapArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :customMapArray)})
+    end)
+  end
+end
+
 

@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadObj
   end
 
 
-  def jm_waitObjectFor(this, p_anyType, p_delay) do
+  def jm_waitObjectFor(this, p_anyType, p_delay) when is_integer(p_delay) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

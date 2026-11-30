@@ -26,7 +26,13 @@ defmodule PointsLayer do
   end
 
 
-  def jinit(this, p_points) do
+  def jnew(p_points) when is_integer(p_points) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_points)
+    this
+  end
+
+  def jinit(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ defmodule PointsLayer do
         PointsLayer.jinitfields(this)
         JR.put(this, :points, JR.lget(f, :points))
     end)
-  end
-
-  def jnew(p_points) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_points)
-    this
   end
 
 

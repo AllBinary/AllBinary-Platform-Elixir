@@ -87,7 +87,7 @@ defmodule AbeClientInformationInterface do
   end
 
 
-  def jm_getLicenseServer(this, p_index) do
+  def jm_getLicenseServer(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -118,7 +118,7 @@ defmodule AbeClientInformationInterface do
   end
 
 
-  def jm_isSameId(this, p_alicenseId) do
+  def jm_isSameId(this, p_alicenseId) when (is_binary(p_alicenseId) or is_nil(p_alicenseId)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

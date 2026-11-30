@@ -15,6 +15,7 @@
 
 defmodule SpriteIndexedAnimationFactory do
   def jsuper(), do: BaseImageAnimationFactory
+  def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,7 @@ defmodule SpriteIndexedAnimationFactory do
   end
 
 
-  def jm_createCWHDXY(p_image, p_basicColorArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jm_createCWHDXY(p_image, p_basicColorArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,8 +44,10 @@ defmodule SpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_createCWHDXY(a1, a2, a3, a4, a5, a6, a7), do: JR.scall(BaseImageAnimationFactory, :jm_createCWHDXY, [a1, a2, a3, a4, a5, a6, a7])
 
-  def jm_createCWH(p_image, p_basicColorArray, p_width, p_height, p_animationBehaviorFactory) do
+
+  def jm_createCWH(p_image, p_basicColorArray, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,8 +62,10 @@ defmodule SpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_createCWH(a1, a2, a3, a4, a5), do: JR.scall(BaseImageAnimationFactory, :jm_createCWH, [a1, a2, a3, a4, a5])
 
-  def jm_createWH(p_image, p_width, p_height, p_animationBehaviorFactory) do
+
+  def jm_createWH(p_image, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -72,8 +77,16 @@ defmodule SpriteIndexedAnimationFactory do
     end)
   end
 
+  def jm_createWH(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createWH, [a1, a2, a3, a4])
 
-  def jinit(this, p_image, p_basicColorArray, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
+
+  def jnew(p_image, p_basicColorArray, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_basicColorArray, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_image, p_basicColorArray, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -91,12 +104,6 @@ defmodule SpriteIndexedAnimationFactory do
     end)
   end
 
-  def jnew(p_image, p_basicColorArray, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_basicColorArray, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
-    this
-  end
-
 
   def jm_initHWH(this) do
     JR.method(fn ->
@@ -112,7 +119,7 @@ defmodule SpriteIndexedAnimationFactory do
   end
 
 
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -126,6 +133,8 @@ defmodule SpriteIndexedAnimationFactory do
         end
     end)
   end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do

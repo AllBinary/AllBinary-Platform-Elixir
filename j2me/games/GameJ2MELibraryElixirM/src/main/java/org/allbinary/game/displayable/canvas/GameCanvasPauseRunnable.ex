@@ -28,6 +28,12 @@ defmodule GameCanvasPauseRunnable do
   end
 
 
+  def jnew(p_allBinaryGameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_allBinaryGameCanvas)
+    this
+  end
+
   def jinit(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule GameCanvasPauseRunnable do
       jinitfields(this)
         JR.put(this, :allBinaryGameCanvas, JR.lget(f, :allBinaryGameCanvas))
     end)
-  end
-
-  def jnew(p_allBinaryGameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_allBinaryGameCanvas)
-    this
   end
 
 

@@ -15,6 +15,7 @@
 
 defmodule AbstractArrayListPool do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PoolInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule AbstractArrayListPool do
   end
 
 
+  def jnew(p_cacheableInterfaceFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cacheableInterfaceFactoryInterface)
+    this
+  end
+
   def jinit(this, p_cacheableInterfaceFactoryInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +46,6 @@ defmodule AbstractArrayListPool do
       jinitfields(this)
         JR.put(this, :cacheableInterfaceFactoryInterface, JR.lget(f, :cacheableInterfaceFactoryInterface))
     end)
-  end
-
-  def jnew(p_cacheableInterfaceFactoryInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cacheableInterfaceFactoryInterface)
-    this
   end
 
 

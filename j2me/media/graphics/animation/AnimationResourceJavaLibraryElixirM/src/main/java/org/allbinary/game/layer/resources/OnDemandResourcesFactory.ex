@@ -45,7 +45,7 @@ defmodule OnDemandResourcesFactory do
   end
 
 
-  def jm_remove(this, p_layerId) do
+  def jm_remove(this, p_layerId) when is_integer(p_layerId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

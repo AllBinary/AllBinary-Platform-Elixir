@@ -24,7 +24,13 @@ defmodule ImageAnimationSingletonInterfaceFactory do
   end
 
 
-  def jinit(this, p_animationInterface, p_width, p_height) do
+  def jnew(p_animationInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_width, p_height)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule ImageAnimationSingletonInterfaceFactory do
         SingletonAnimationInterfaceFactory.jinit(this, ImageAnimation.jnew(JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceWH, [JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :animationInterface)]), AnimationBehavior.jm_getInstance()))
         ImageAnimationSingletonInterfaceFactory.jinitfields(this)
     end)
-  end
-
-  def jnew(p_animationInterface, p_width, p_height) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_width, p_height)
-    this
   end
 end
 

@@ -46,7 +46,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> DamageF
   end
 
 
-  def jm_add(this, p_damage) do
+  def jm_add(this, p_damage) when is_integer(p_damage) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,6 +55,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> DamageF
         nil
     end)
   end
+
+  def jm_add(this, a1), do: JR.scall(Paintable, :jm_add, [this, a1])
 end
 
 

@@ -1,98 +1,148 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import org.allbinary.graphics.form.item.ABCustomImageItem
-% import org.allbinary.logic.java.character.CharArrayFactory
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.graphics.font.UpdateMyFontInterface
-% import org.allbinary.graphics.font.UpdateMyFontProcessor
-% import org.allbinary.logic.math.PrimitiveLongUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('TechnologyRTSInterfaceImageItem').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UpdateMyFontInterface
+defmodule TechnologyRTSInterfaceImageItem do
+  def jsuper(), do: ABCustomImageItem
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ABCustomImageItem', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :rtsInterface, nil)
+    JR.put(this, :primitiveLongUtil, nil)
+    JR.put(this, :LEVEL, nil)
+    JR.put(this, :COST, nil)
+    JR.put(this, :DOLLAR, nil)
+    JR.put(this, :myFontProcessor, nil)
+    JR.put(this, :costString, nil)
+    JR.put(this, :costLength, 0)
+    JR.put(this, :levelString, nil)
+    JR.put(this, :levelLength, 0)
+    JR.put(this, :adjustedCostLabelY, 0)
+    JR.put(this, :adjustedCostX, 0)
+    JR.put(this, :adjustedCostY, 0)
+    JR.put(this, :adjustedLevelX, 0)
+    JR.put(this, :adjustedLevelY, 0)
+        
+        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(10000))
+        JR.put(this, :LEVEL, "Level")
+        JR.put(this, :COST, "Cost")
+        JR.put(this, :DOLLAR, "$")
+        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.put(this, :costString, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
+        JR.put(this, :costLength, 0)
+        JR.put(this, :levelString, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
+        JR.put(this, :levelLength, 0)
+        JR.put(this, :adjustedCostLabelY, 0)
+        JR.put(this, :adjustedCostX, 0)
+        JR.put(this, :adjustedCostY, 0)
+        JR.put(this, :adjustedLevelX, 0)
+        JR.put(this, :adjustedLevelY, 0)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, rtsInterface}, undefined),
-    put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)),
-    put({This, 'LEVEL'}, "Level"),
-    put({This, 'COST'}, "Cost"),
-    put({This, 'DOLLAR'}, "$"),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, costString}, (fun(Target_N66201) -> (get({Target_N66201, '$class'})):getZeroCharArray(Target_N66201) end)('CharArrayFactory':getInstance())),
-    put({This, costLength}, 0),
-    put({This, levelString}, (fun(Target_N66286) -> (get({Target_N66286, '$class'})):getZeroCharArray(Target_N66286) end)('CharArrayFactory':getInstance())),
-    put({This, levelLength}, 0),
-    put({This, adjustedCostLabelY}, 0),
-    put({This, adjustedCostX}, 0),
-    put({This, adjustedCostY}, 0),
-    put({This, adjustedLevelX}, 0),
-    put({This, adjustedLevelY}, 0),
-    ok.
+
+  def jnew(p_label, p_img, p_layout, p_altText, p_basicColor, p_rtsInterface) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_img, p_layout, p_altText, p_basicColor, p_rtsInterface)
+    this
+  end
+
+  def jinit(this, p_label, p_img, p_layout, p_altText, p_basicColor, p_rtsInterface) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :label, p_label)
+      JR.lset(f, :img, p_img)
+      JR.lset(f, :layout, p_layout)
+      JR.lset(f, :altText, p_altText)
+      JR.lset(f, :basicColor, p_basicColor)
+      JR.lset(f, :rtsInterface, p_rtsInterface)
+        ABCustomImageItem.jinit(this, JR.lget(f, :label), JR.lget(f, :img), JR.lget(f, :layout), JR.lget(f, :altText), JR.lget(f, :basicColor), 0)
+        TechnologyRTSInterfaceImageItem.jinitfields(this)
+        JR.put(this, :rtsInterface, JR.lget(f, :rtsInterface))
+        JR.call(this, :jm_update, [])
+    end)
+  end
 
 
-new(Label, Img, Layout, AltText, BasicColor, RtsInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label, Img, Layout, AltText, BasicColor, RtsInterface),
-    This.
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.lset(f, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+        JR.lset(f, :imageHeight, 0)
+        JR.lset(f, :image, JR.call(this, :jm_getImage, []))
+        if (JR.lget(f, :image) != NullImage.jstatic_NULL_IMAGE()) do
+            JR.lset(f, :imageHeight, JR.call(JR.lget(f, :image), :jm_getHeight, []))
+        end
+        JR.put(this, :adjustedCostLabelY, ((-JR.get(this, :yOffset) + JR.lget(f, :imageHeight)) - (JR.int32(3 * JR.lget(f, :fontHeight)))))
+        JR.put(this, :adjustedCostY, ((-JR.get(this, :yOffset) + JR.lget(f, :imageHeight)) - (JR.int32(2 * JR.lget(f, :fontHeight)))))
+        JR.put(this, :adjustedCostX, JR.int32(2 + (JR.int32(byte_size(JR.get(this, :DOLLAR)) * (JR.int32(JR.lget(f, :fontHeight) - 1))))))
+        JR.put(this, :adjustedLevelY, ((-JR.get(this, :yOffset) + JR.lget(f, :imageHeight)) - JR.lget(f, :fontHeight)))
+        JR.put(this, :adjustedLevelX, JR.int32(2 + (JR.int32(byte_size(JR.get(this, :LEVEL)) * (JR.int32(JR.lget(f, :fontHeight) - 1))))))
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
 
-'$init'(This, Label, Img, Layout, AltText, BasicColor, RtsInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined) ->
-        'ABCustomImageItem':'$init'(This, Label, Img, Layout, AltText, BasicColor, 0),
-        init_fields(This),
-        put({This, rtsInterface}, RtsInterface),
-        (get({This, '$class'})):update(This).
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        FontHeight = (get({Font, '$class'})):getHeight(Font),
-        put({local, imageHeight}, 0),
-        Image = (get({This, '$class'})):getImage(This),
-        case (Image =/= get({'NullImage', 'NULL_IMAGE'})) of
-            true ->
-            put({local, imageHeight}, (get({Image, '$class'})):getHeight(Image));
-            false -> ok
-        end,
-        put({This, adjustedCostLabelY}, (((-get({This, yOffset})) + get({local, imageHeight})) - ((3 * FontHeight)))),
-        put({This, adjustedCostY}, (((-get({This, yOffset})) + get({local, imageHeight})) - ((2 * FontHeight)))),
-        put({This, adjustedCostX}, (2 + ((string:length(get({This, 'DOLLAR'})) * ((FontHeight - 1)))))),
-        put({This, adjustedLevelY}, (((-get({This, yOffset})) + get({local, imageHeight})) - FontHeight)),
-        put({This, adjustedLevelX}, (2 + ((string:length(get({This, 'LEVEL'})) * ((FontHeight - 1)))))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+  def jm_getRtsInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :rtsInterface)})
+    end)
+  end
 
-getRtsInterface(This) ->
-        get({This, rtsInterface}).
 
-update(This) ->
-        put({This, costString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), (fun(Target_N67556) -> (get({Target_N67556, '$class'})):getUpgradeCost(Target_N67556) end)((get({This, '$class'})):getRtsInterface(This)))),
-        put({This, levelString}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), (fun(Target_N67621) -> (get({Target_N67621, '$class'})):getLevel(Target_N67621) end)((get({This, '$class'})):getRtsInterface(This)))).
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :costString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.call(JR.call(this, :jm_getRtsInterface, []), :jm_getUpgradeCost, [])]))
+        JR.put(this, :levelString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.call(JR.call(this, :jm_getRtsInterface, []), :jm_getLevel, [])]))
+    end)
+  end
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        'ABCustomImageItem':paintXY(This, Graphics, X, Y),
-        Xa = (X + 2),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'COST'}), Xa, (Y + get({This, adjustedCostLabelY})), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'DOLLAR'}), Xa, (Y + get({This, adjustedCostY})), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, costString}), 0, get({This, costLength}), (X + get({This, adjustedCostX})), (Y + get({This, adjustedCostY})), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'LEVEL'}), Xa, (Y + get({This, adjustedLevelY})), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, levelString}), 0, get({This, levelLength}), (X + get({This, adjustedLevelX})), (Y + get({This, adjustedLevelY})), 0).
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+        ABCustomImageItem.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.lset(f, :xa, JR.int32(JR.lget(f, :x) + 2))
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :COST), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedCostLabelY)), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :DOLLAR), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedCostY)), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :costString), 0, JR.get(this, :costLength), JR.int32(JR.lget(f, :x) + JR.get(this, :adjustedCostX)), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedCostY)), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :LEVEL), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedLevelY)), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :levelString), 0, JR.get(this, :levelLength), JR.int32(JR.lget(f, :x) + JR.get(this, :adjustedLevelX)), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedLevelY)), 0])
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ABCustomImageItem, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

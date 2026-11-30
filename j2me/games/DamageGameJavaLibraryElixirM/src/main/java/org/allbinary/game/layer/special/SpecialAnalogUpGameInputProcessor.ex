@@ -24,6 +24,12 @@ defmodule SpecialAnalogUpGameInputProcessor do
   end
 
 
+  def jnew(p_collidableDestroyableDamageableLayer) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidableDestroyableDamageableLayer)
+    this
+  end
+
   def jinit(this, p_collidableDestroyableDamageableLayer) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule SpecialAnalogUpGameInputProcessor do
     end)
   end
 
-  def jnew(p_collidableDestroyableDamageableLayer) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_collidableDestroyableDamageableLayer)
-    this
-  end
 
-
-  def jm_processAnalog(this, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) do
+  def jm_processAnalog(this, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) when is_integer(p_yAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -52,6 +52,8 @@ defmodule SpecialAnalogUpGameInputProcessor do
         JR.call(JR.get(this, :collidableDestroyableDamageableLayer), :jm_upAnalog, [JR.lget(f, :yAnalogValue)])
     end)
   end
+
+  def jm_processAnalog(this, a1, a2, a3), do: JR.scall(SpecialGameInputProcessor, :jm_processAnalog, [this, a1, a2, a3])
 end
 
 

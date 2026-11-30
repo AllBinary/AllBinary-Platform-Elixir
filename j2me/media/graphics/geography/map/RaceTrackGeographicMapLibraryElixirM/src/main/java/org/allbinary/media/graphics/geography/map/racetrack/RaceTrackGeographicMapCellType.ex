@@ -1,44 +1,63 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackGeographicMapCellType').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RaceTrackGeographicMapCellType do
+  def jsuper(), do: GeographicMapCellType
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapCellType', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :travelCost, 0)
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, travelCost}, 0),
-    ok.
+
+  def jnew(p_name, p_type, p_travelCost, p_reset) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_type) and is_integer(p_travelCost) and is_integer(p_reset) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_type, p_travelCost, p_reset)
+    this
+  end
+
+  def jinit(this, p_name, p_type, p_travelCost, p_reset) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_type) and is_integer(p_travelCost) and is_integer(p_reset) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :type, p_type)
+      JR.lset(f, :travelCost, p_travelCost)
+      JR.lset(f, :reset, p_reset)
+        GeographicMapCellType.jinit(this, JR.lget(f, :type), JR.lget(f, :reset))
+        RaceTrackGeographicMapCellType.jinitfields(this)
+        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :travelCost, JR.lget(f, :travelCost))
+    end)
+  end
 
 
-new(Name, Type, TravelCost, Reset) when (is_list(Name) orelse Name =:= undefined), is_integer(Type), is_integer(TravelCost), is_integer(Reset) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, Type, TravelCost, Reset),
-    This.
+  def jm_getTravelCost(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :travelCost)})
+    end)
+  end
+end
 
-'$init'(This, Name, Type, TravelCost, Reset) when (is_list(Name) orelse Name =:= undefined), is_integer(Type), is_integer(TravelCost), is_integer(Reset) ->
-        'GeographicMapCellType':'$init'(This, Type, Reset),
-        init_fields(This),
-        put({This, name}, Name),
-        put({This, travelCost}, TravelCost).
-
-getTravelCost(This) ->
-        get({This, travelCost}).
 

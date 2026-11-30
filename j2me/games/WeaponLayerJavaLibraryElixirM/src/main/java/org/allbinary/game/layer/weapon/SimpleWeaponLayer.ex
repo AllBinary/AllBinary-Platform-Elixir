@@ -33,7 +33,13 @@ defmodule SimpleWeaponLayer do
   end
 
 
-  def jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) do
+  def jnew(p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_multiPlayerType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_multiPlayerType) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,12 +55,6 @@ defmodule SimpleWeaponLayer do
         SimpleWeaponLayer.jinitfields(this)
         JR.call(this, :jm_setCollidableInferface, [CollidableWeaponBehavior.jnew(true)])
     end)
-  end
-
-  def jnew(p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
-    this
   end
 end
 

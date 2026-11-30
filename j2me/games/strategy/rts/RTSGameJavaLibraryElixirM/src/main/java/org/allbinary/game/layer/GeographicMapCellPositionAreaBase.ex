@@ -1,53 +1,82 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('GeographicMapCellPositionAreaBase').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements GeographicMapCellPositionAreaInterface
+defmodule GeographicMapCellPositionAreaBase do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [GeographicMapCellPositionAreaInterface]
+def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE__, :NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, fn -> GeographicMapCellPositionAreaBase.jnew() end)
+  def jstatic_set_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(value), do: JR.static_put(__MODULE__, :NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE'}, 'GeographicMapCellPositionAreaBase':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getNextSurroundingGeographicMapCellPosition(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getNextSurroundingGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getOccupyingGeographicMapCellPositionList(This) ->
-        erlang:error({'RuntimeException'}).
 
-getSurroundingGeographicMapCellPositionList(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getOccupyingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-update(This, GeographicMapInterface) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_getSurroundingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_update(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

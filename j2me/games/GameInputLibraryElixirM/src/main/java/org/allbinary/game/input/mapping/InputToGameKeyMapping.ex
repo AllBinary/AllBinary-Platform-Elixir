@@ -46,6 +46,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -55,12 +61,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.call(this, :jm_clear, [])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -173,7 +173,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_getReverseInstance(this, p_id) do
+  def jm_getReverseInstance(this, p_id) when is_integer(p_id) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -193,6 +193,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         throw({:jreturn, JR.lget(f, :list)})
     end)
   end
+
+  def jm_getReverseInstance(this, a1), do: JR.scall(InputMapping, :jm_getReverseInstance, [this, a1])
 
 
   def jm_initGameKey(this, p_canvas, p_gameKey) do
@@ -272,7 +274,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_getInstanceForCanvas(this, p_canvas, p_id) do
+  def jm_getInstanceForCanvas(this, p_canvas, p_id) when is_integer(p_id) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -291,8 +293,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     end)
   end
 
+  def jm_getInstanceForCanvas(this, a1, a2), do: JR.scall(InputMapping, :jm_getInstanceForCanvas, [this, a1, a2])
 
-  def jm_getInstance(this, p_id) do
+
+  def jm_getInstance(this, p_id) when is_integer(p_id) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -309,6 +313,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         end
     end)
   end
+
+  def jm_getInstance(this, a1), do: JR.scall(InputMapping, :jm_getInstance, [this, a1])
 end
 
 

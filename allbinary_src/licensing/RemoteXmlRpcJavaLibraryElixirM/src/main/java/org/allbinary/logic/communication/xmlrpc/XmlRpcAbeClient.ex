@@ -1,151 +1,268 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.xmlrpc
-% import org.allbinary.game.rand.MyRandomFactory
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.apache.xmlrpc.NullXmlRpcHandler
-% import org.apache.xmlrpc.XmlRpcClient
-% import org.apache.xmlrpc.XmlRpcHandler
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.xmlrpc
 
--module('XmlRpcAbeClient').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule XmlRpcAbeClient do
+  def jsuper(), do: JObject
+def jstatic_isOnline(), do: JR.static_get(__MODULE__, :isOnline, fn -> true end)
+  def jstatic_set_isOnline(value), do: JR.static_put(__MODULE__, :isOnline, value)
 
-static_init() ->
-    put({?MODULE, isOnline}, true),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :remoteMethod, nil)
+    JR.put(this, :clientInfo, nil)
+    JR.put(this, :client, nil)
+    JR.put(this, :server, 0)
+    JR.put(this, :start, 0)
+    JR.put(this, :maxServers, 0)
+    JR.put(this, :isDone, false)
+    JR.put(this, :START_SERVER, nil)
+    JR.put(this, :TRYING, nil)
+    JR.put(this, :SEP, nil)
+    JR.put(this, :CLIENT_INFO, nil)
+    JR.put(this, :RESULT, nil)
+    JR.put(this, :INVALID, nil)
+    JR.put(this, :EXCEPTION_IN_CLIENT, nil)
+    JR.put(this, :SERVER_REPORTED_ERROR, nil)
+    JR.put(this, :UNKNOWN_ERROR, nil)
+    JR.put(this, :TRYING_OTHER_SERVERS, nil)
+    JR.put(this, :HOST_NOT_RESOLVED_MSG, nil)
+    JR.put(this, :HOST_NOT_RESOLVED, nil)
+    JR.put(this, :myRandomFactory, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        JR.put(this, :client, NullXmlRpcHandler.jstatic_NULL_XML_RPC_HANDLER())
+        
+        JR.put(this, :start, 0)
+        JR.put(this, :maxServers, 0)
+        
+        JR.put(this, :START_SERVER, "Start With Server \#")
+        JR.put(this, :TRYING, "Trying Server \#")
+        JR.put(this, :SEP, JR.get(CommonLabels.jm_getInstance(), :COLON_SEP))
+        JR.put(this, :CLIENT_INFO, "Client Info: \n")
+        JR.put(this, :RESULT, (JR.get(CommonLabels.jm_getInstance(), :RESULT_) + JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)))
+        JR.put(this, :INVALID, "License data is Invalid Trying Other Servers")
+        JR.put(this, :EXCEPTION_IN_CLIENT, "Exception in client")
+        JR.put(this, :SERVER_REPORTED_ERROR, "Server reported error")
+        JR.put(this, :UNKNOWN_ERROR, "Unknown License Retrieval Failure")
+        JR.put(this, :TRYING_OTHER_SERVERS, "IOException Trying Other Servers")
+        JR.put(this, :HOST_NOT_RESOLVED_MSG, "Not Trying Again Since Host Unresolved")
+        JR.put(this, :HOST_NOT_RESOLVED, "Host is unresolved")
+        JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, remoteMethod}, undefined),
-    put({This, clientInfo}, undefined),
-    put({This, client}, get({'NullXmlRpcHandler', 'NULL_XML_RPC_HANDLER'})),
-    put({This, server}, 0),
-    put({This, start}, 0),
-    put({This, maxServers}, 0),
-    put({This, isDone}, false),
-    put({This, 'START_SERVER'}, "Start With Server #"),
-    put({This, 'TRYING'}, "Trying Server #"),
-    put({This, 'SEP'}, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-    put({This, 'CLIENT_INFO'}, "Client Info: \n"),
-    put({This, 'RESULT'}, (get({'CommonLabels':getInstance(), 'RESULT_'}) + get({'CommonSeps':getInstance(), 'NEW_LINE'}))),
-    put({This, 'INVALID'}, "License data is Invalid Trying Other Servers"),
-    put({This, 'EXCEPTION_IN_CLIENT'}, "Exception in client"),
-    put({This, 'SERVER_REPORTED_ERROR'}, "Server reported error"),
-    put({This, 'UNKNOWN_ERROR'}, "Unknown License Retrieval Failure"),
-    put({This, 'TRYING_OTHER_SERVERS'}, "IOException Trying Other Servers"),
-    put({This, 'HOST_NOT_RESOLVED_MSG'}, "Not Trying Again Since Host Unresolved"),
-    put({This, 'HOST_NOT_RESOLVED'}, "Host is unresolved"),
-    put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
-    ok.
 
+  def jnew(p_clientInfo, p_remoteMethod) when (is_binary(p_remoteMethod) or is_nil(p_remoteMethod)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInfo, p_remoteMethod)
+    this
+  end
 
-new(ClientInfo, RemoteMethod) when (is_list(RemoteMethod) orelse RemoteMethod =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ClientInfo, RemoteMethod),
-    This.
-
-'$init'(This, ClientInfo, RemoteMethod) when (is_list(RemoteMethod) orelse RemoteMethod =:= undefined) ->
-    init_fields(This),
-        put({This, remoteMethod}, RemoteMethod),
-        put({This, clientInfo}, ClientInfo),
-        case ((get({ClientInfo, '$class'})):getNumberOfLicenseServers(ClientInfo) > 1) of
-            true ->
-            put({This, maxServers}, ((get({ClientInfo, '$class'})):getNumberOfLicenseServers(ClientInfo) - 2)),
-            put({This, start}, ((get({get({This, myRandomFactory}), '$class'})):getAbsoluteNextInt(get({This, myRandomFactory}), get({This, maxServers})) + 1));
-            false ->
-            case ((get({ClientInfo, '$class'})):getNumberOfLicenseServers(ClientInfo) =:= 1) of
-            true ->
-            put({This, maxServers}, 0),
-            put({This, start}, 0);
-            false -> ok
+  def jinit(this, p_clientInfo, p_remoteMethod) when (is_binary(p_remoteMethod) or is_nil(p_remoteMethod)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :clientInfo, p_clientInfo)
+      JR.lset(f, :remoteMethod, p_remoteMethod)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :remoteMethod, JR.lget(f, :remoteMethod))
+        JR.put(this, :clientInfo, JR.lget(f, :clientInfo))
+        if (JR.call(JR.lget(f, :clientInfo), :jm_getNumberOfLicenseServers, []) > 1) do
+            JR.put(this, :maxServers, (JR.call(JR.lget(f, :clientInfo), :jm_getNumberOfLicenseServers, []) - 2))
+            JR.put(this, :start, (JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.get(this, :maxServers)]) + 1))
+        else
+            if (JR.call(JR.lget(f, :clientInfo), :jm_getNumberOfLicenseServers, []) == 1) do
+            JR.put(this, :maxServers, 0)
+            JR.put(this, :start, 0)
         end
-        end,
-        put({This, isDone}, false),
-        put({This, server}, get({This, start})),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'START_SERVER'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getServer(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({ClientInfo, '$class'})):getLicenseServer(ClientInfo, (get({This, '$class'})):getServer(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+        end
+        JR.put(this, :isDone, false)
+        JR.put(this, :server, JR.get(this, :start))
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :START_SERVER)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getServer, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SEP)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :clientInfo), :jm_getLicenseServer, [JR.call(this, :jm_getServer, [])])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+    end)
+  end
 
-% throws Exception
-get(This, AnyType) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), This),
-        get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
-% throws Exception
-tryAnother(This, AnyType) ->
-        try
-        case ((get({This, '$class'})):getServer(This) < (get({This, '$class'})):getMaxServers(This)) of
-            true ->
-            (get({This, '$class'})):setServer(This, ((get({This, '$class'})):getServer(This) + 1));
-            false ->
-            (get({This, '$class'})):setServer(This, 0)
-        end,
-        case (((get({This, '$class'})):getServer(This) =/= (get({This, '$class'})):getStart(This)) andalso (not (get({This, '$class'})):isIsDone(This))) of
-            true ->
-            throw({'$return', (get({This, '$class'})):get(This, AnyType)});
-            false ->
-            (get({This, '$class'})):setIsDone(This, true)
-        end,
-        erlang:error({'Exception', "Tried All Servers But Still Failed"})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_get(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+        ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this)
+        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
+    end)
+  end
 
-getClientInfo(This) ->
-        get({This, clientInfo}).
 
-getClient(This) ->
-        get({This, client}).
+  def jm_tryAnother(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+        if (JR.call(this, :jm_getServer, []) < JR.call(this, :jm_getMaxServers, [])) do
+            JR.call(this, :jm_setServer, [JR.int32(JR.call(this, :jm_getServer, []) + 1)])
+        else
+            JR.call(this, :jm_setServer, [0])
+        end
+        if ((JR.call(this, :jm_getServer, []) != JR.call(this, :jm_getStart, [])) && !JR.call(this, :jm_isIsDone, [])) do
+            throw({:jreturn, JR.call(this, :jm_get, [JR.lget(f, :anyType)])})
+        else
+            JR.call(this, :jm_setIsDone, [true])
+        end
+        throw({:jexception, JR.exception("Exception", "Tried All Servers But Still Failed")})
+    end)
+  end
 
-setClient(This, Client) ->
-        put({This, client}, Client).
 
-getServer(This) ->
-        get({This, server}).
+  def jm_getClientInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :clientInfo)})
+    end)
+  end
 
-setServer(This, Server) when is_integer(Server) ->
-        put({This, server}, Server).
 
-getStart(This) ->
-        get({This, start}).
+  def jm_getClient(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :client)})
+    end)
+  end
 
-setStart(This, Start) when is_integer(Start) ->
-        put({This, start}, Start).
 
-getMaxServers(This) ->
-        get({This, maxServers}).
+  def jm_setClient(this, p_client) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :client, p_client)
+        JR.put(this, :client, JR.lget(f, :client))
+    end)
+  end
 
-setMaxServers(This, MaxServers) when is_integer(MaxServers) ->
-        put({This, maxServers}, MaxServers).
 
-isIsDone(This) ->
-        get({This, isDone}).
+  def jm_getServer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :server)})
+    end)
+  end
 
-setIsDone(This, IsDone) when is_boolean(IsDone) ->
-        put({This, isDone}, IsDone).
 
-getRemoteMethod(This) ->
-        get({This, remoteMethod}).
+  def jm_setServer(this, p_server) when is_integer(p_server) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :server, p_server)
+        JR.put(this, :server, JR.lget(f, :server))
+    end)
+  end
+
+
+  def jm_getStart(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :start)})
+    end)
+  end
+
+
+  def jm_setStart(this, p_start) when is_integer(p_start) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :start, p_start)
+        JR.put(this, :start, JR.lget(f, :start))
+    end)
+  end
+
+
+  def jm_getMaxServers(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :maxServers)})
+    end)
+  end
+
+
+  def jm_setMaxServers(this, p_maxServers) when is_integer(p_maxServers) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :maxServers, p_maxServers)
+        JR.put(this, :maxServers, JR.lget(f, :maxServers))
+    end)
+  end
+
+
+  def jm_isIsDone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :isDone)})
+    end)
+  end
+
+
+  def jm_setIsDone(this, p_isDone) when is_boolean(p_isDone) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :isDone, p_isDone)
+        JR.put(this, :isDone, JR.lget(f, :isDone))
+    end)
+  end
+
+
+  def jm_getRemoteMethod(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :remoteMethod)})
+    end)
+  end
+end
+
 

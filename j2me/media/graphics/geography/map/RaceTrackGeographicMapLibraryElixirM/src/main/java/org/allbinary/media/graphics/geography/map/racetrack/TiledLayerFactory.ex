@@ -1,40 +1,62 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import javax.microedition.lcdui.game.TiledLayer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('TiledLayerFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TiledLayerFactory do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance(This, RaceTrackData) ->
-        MapArray = (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData),
-        'TiledLayer':new(array:size(array:get(0, MapArray)), array:size(MapArray), (get({RaceTrackData, '$class'})):getTileSetImage(RaceTrackData), (get({RaceTrackData, '$class'})):getCellWidth(RaceTrackData), (get({RaceTrackData, '$class'})):getCellHeight(RaceTrackData)).
+  def jm_getInstance(this, p_raceTrackData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+        JR.lset(f, :mapArray, JR.call(JR.lget(f, :raceTrackData), :jm_getMapArray, []))
+        throw({:jreturn, TiledLayer.jnew(JR.alength(JR.aget(JR.lget(f, :mapArray), 0)), JR.alength(JR.lget(f, :mapArray)), JR.call(JR.lget(f, :raceTrackData), :jm_getTileSetImage, []), JR.call(JR.lget(f, :raceTrackData), :jm_getCellWidth, []), JR.call(JR.lget(f, :raceTrackData), :jm_getCellHeight, []))})
+    end)
+  end
 
-getMiniInstance(This, RaceTrackData) ->
-        MapArray = (get({RaceTrackData, '$class'})):getMapArray(RaceTrackData),
-        'TiledLayer':new(array:size(array:get(0, MapArray)), array:size(MapArray), (get({RaceTrackData, '$class'})):getMiniTileSetImage(RaceTrackData), (get({RaceTrackData, '$class'})):getMiniCellWidth(RaceTrackData), (get({RaceTrackData, '$class'})):getMiniCellHeight(RaceTrackData)).
+
+  def jm_getMiniInstance(this, p_raceTrackData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+        JR.lset(f, :mapArray, JR.call(JR.lget(f, :raceTrackData), :jm_getMapArray, []))
+        throw({:jreturn, TiledLayer.jnew(JR.alength(JR.aget(JR.lget(f, :mapArray), 0)), JR.alength(JR.lget(f, :mapArray)), JR.call(JR.lget(f, :raceTrackData), :jm_getMiniTileSetImage, []), JR.call(JR.lget(f, :raceTrackData), :jm_getMiniCellWidth, []), JR.call(JR.lget(f, :raceTrackData), :jm_getMiniCellHeight, []))})
+    end)
+  end
+end
+
 

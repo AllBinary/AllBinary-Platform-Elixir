@@ -15,6 +15,7 @@
 
 defmodule LayerManagerEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerManagerEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()

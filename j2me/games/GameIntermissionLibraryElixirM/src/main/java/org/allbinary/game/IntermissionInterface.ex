@@ -37,7 +37,7 @@ defmodule IntermissionInterface do
   end
 
 
-  def jm_setEnabled(this, p_value) do
+  def jm_setEnabled(this, p_value) when is_boolean(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

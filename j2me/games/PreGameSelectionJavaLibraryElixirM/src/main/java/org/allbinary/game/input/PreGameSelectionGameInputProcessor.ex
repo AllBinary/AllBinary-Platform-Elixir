@@ -1,126 +1,167 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import javax.microedition.lcdui.Canvas
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil
-% import org.allbinary.logic.system.security.licensing.LockedUtil
-% import org.allbinary.canvas.Processor
-% import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
-% import org.allbinary.game.displayable.canvas.PreGameSelectorPaintable
-% import org.allbinary.game.input.event.GameKeyEventHandler
-% import org.allbinary.game.input.event.GameKeyEventUtil
-% import org.allbinary.game.state.GameState
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.media.audio.SecondaryPlayerQueueFactory
-% import org.allbinary.media.audio.SelectSound
-% import org.allbinary.thread.ABRunnable
-% import org.allbinary.thread.ThreadObjectUtil
-% import org.allbinary.time.TimeDelayHelper
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('PreGameSelectionGameInputProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements GameInputProcessorInterface
-% implements PlayerGameInputCompositeInterface
+defmodule PreGameSelectionGameInputProcessor do
+  def jsuper(), do: Processor
+  def jinterfaces(), do: [GameInputProcessorInterface, PlayerGameInputCompositeInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Processor', Function, Arguments).
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, gameCanvas}, undefined),
-    put({This, preGameSelectorPaintable}, undefined),
-    put({This, inputTimeHelper}, 'TimeDelayHelper':new(650)),
-    put({This, nextGameState}, undefined),
-    put({This, playerGameInput}, undefined),
-    put({This, lockedIndex}, 0),
-    put({This, abRunnable}, 'PreGameSelectionRunnable':new(This)),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :gameCanvas, nil)
+    JR.put(this, :preGameSelectorPaintable, nil)
+    JR.put(this, :inputTimeHelper, nil)
+    JR.put(this, :nextGameState, nil)
+    JR.put(this, :playerGameInput, nil)
+    JR.put(this, :lockedIndex, 0)
+    JR.put(this, :abRunnable, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        JR.put(this, :inputTimeHelper, TimeDelayHelper.jnew(650))
+        
+        
+        
+        JR.put(this, :abRunnable, PreGameSelectionRunnable.jnew(this))
+    nil
+  end
 
 
-new(GameCanvas, PreGameSelectorPaintable, NextGameState, LockedIndex) when is_integer(LockedIndex) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GameCanvas, PreGameSelectorPaintable, NextGameState, LockedIndex),
-    This.
+  def jnew(p_gameCanvas, p_preGameSelectorPaintable, p_nextGameState, p_lockedIndex) when is_integer(p_lockedIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameCanvas, p_preGameSelectorPaintable, p_nextGameState, p_lockedIndex)
+    this
+  end
 
-'$init'(This, GameCanvas, PreGameSelectorPaintable, NextGameState, LockedIndex) when is_integer(LockedIndex) ->
-    'Processor':'$init'(This),
-    init_fields(This),
-        put({This, gameCanvas}, GameCanvas),
-        put({This, preGameSelectorPaintable}, PreGameSelectorPaintable),
-        put({This, nextGameState}, NextGameState),
-        put({This, playerGameInput}, 'GameInputProcessorComposite':new("Pre Game Selection", This)),
-        put({This, lockedIndex}, LockedIndex).
+  def jinit(this, p_gameCanvas, p_preGameSelectorPaintable, p_nextGameState, p_lockedIndex) when is_integer(p_lockedIndex) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gameCanvas, p_gameCanvas)
+      JR.lset(f, :preGameSelectorPaintable, p_preGameSelectorPaintable)
+      JR.lset(f, :nextGameState, p_nextGameState)
+      JR.lset(f, :lockedIndex, p_lockedIndex)
+      Processor.jinit(this)
+      jinitfields(this)
+        JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
+        JR.put(this, :preGameSelectorPaintable, JR.lget(f, :preGameSelectorPaintable))
+        JR.put(this, :nextGameState, JR.lget(f, :nextGameState))
+        JR.put(this, :playerGameInput, GameInputProcessorComposite.jnew("Pre Game Selection", this))
+        JR.put(this, :lockedIndex, JR.lget(f, :lockedIndex))
+    end)
+  end
 
-% throws Exception
-process(This) ->
-        (fun(Target_N67320) -> (get({Target_N67320, '$class'})):update(Target_N67320) end)((get({This, '$class'})):getPlayerGameInput(This)).
 
-% throws Exception
-onInput(This, List) ->
-        Size = (get({List, '$class'})):size(List),
-        lists:foreach(fun(Index) ->
-            AnyType = (get({List, '$class'})):get(List, Index),
-            Key = 'GameKeyEventUtil':getKey(AnyType),
-            case ((((Key =:= get({'Canvas', 'LEFT'})) orelse (Key =:= get({'Canvas', 'RIGHT'}))) orelse (Key =:= get({'Canvas', 'UP'}))) orelse (Key =:= get({'Canvas', 'DOWN'}))) of
-                true ->
-                case (get({get({This, inputTimeHelper}), '$class'})):isTimeTNT(get({This, inputTimeHelper})) of
-                    true ->
-                    (fun(Target_N68014) -> (get({Target_N68014, '$class'})):add(Target_N68014, 'SelectSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
-                    (fun(Target_N68061) -> (get({Target_N68061, '$class'})):processInputKey(Target_N68061, Key) end)((fun(Target_N68068) -> (get({Target_N68068, '$class'})):getPreGameSelectionForm(Target_N68068) end)((get({This, '$class'})):getPreGameSelectorPaintable(This))),
-                    throw('$break');
-                    false -> ok
-                end;
-                false ->
-                case (Key =:= get({'Canvas', 'KEY_NUM0'})) of
-                true ->
-                SelectedIndex = (fun(Target_N67724) -> (get({Target_N67724, '$class'})):getSelectedIndex(Target_N67724) end)((get({get({This, preGameSelectorPaintable}), '$class'})):getPreGameSelectionForm(get({This, preGameSelectorPaintable}))),
-                case ((SelectedIndex < get({This, lockedIndex})) orelse (not (fun(Target_N67798) -> (get({Target_N67798, '$class'})):isLocked(Target_N67798) end)('LockedUtil':getInstance()))) of
-                    true ->
-                    case (not (get({get({This, abRunnable}), '$class'})):isRunning(get({This, abRunnable}))) of
-                        true ->
-                        (get({get({This, abRunnable}), '$class'})):setRunning(get({This, abRunnable}), true),
-                        (fun(Target_N67923) -> (get({Target_N67923, '$class'})):processThread(Target_N67923, get({This, abRunnable})) end)('ThreadObjectUtil':getInstance());
-                        false -> ok
-                    end,
-                    throw('$break');
-                    false ->
-                    (fun(Target_N67832) -> (get({Target_N67832, '$class'})):fire(Target_N67832) end)('LockedFeatureNotificationUtil':getInstance())
-                end;
-                false -> ok
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.call(this, :jm_getPlayerGameInput, []), :jm_update, [])
+    end)
+  end
+
+
+  def jm_onInput(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :anyType, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :key, GameKeyEventUtil.jm_getKey(JR.lget(f, :anyType)))
+            if ((((JR.lget(f, :key) == Canvas.jstatic_LEFT()) || (JR.lget(f, :key) == Canvas.jstatic_RIGHT())) || (JR.lget(f, :key) == Canvas.jstatic_UP())) || (JR.lget(f, :key) == Canvas.jstatic_DOWN())) do
+                if JR.call(JR.get(this, :inputTimeHelper), :jm_isTimeTNT, []) do
+                    JR.call(SecondaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
+                    JR.call(JR.call(JR.call(this, :jm_getPreGameSelectorPaintable, []), :jm_getPreGameSelectionForm, []), :jm_processInputKey, [JR.lget(f, :key)])
+                    throw(:jbreak)
+                end
+            else
+                if (JR.lget(f, :key) == Canvas.jstatic_KEY_NUM0()) do
+                JR.lset(f, :selectedIndex, JR.call(JR.call(JR.get(this, :preGameSelectorPaintable), :jm_getPreGameSelectionForm, []), :jm_getSelectedIndex, []))
+                if ((JR.lget(f, :selectedIndex) < JR.get(this, :lockedIndex)) || !JR.call(LockedUtil.jm_getInstance(), :jm_isLocked, [])) do
+                    if !JR.call(JR.get(this, :abRunnable), :jm_isRunning, []) do
+                        JR.call(JR.get(this, :abRunnable), :jm_setRunning, [true])
+                        JR.call(ThreadObjectUtil.jm_getInstance(), :jm_processThread, [JR.get(this, :abRunnable)])
+                    end
+                    throw(:jbreak)
+                else
+                    JR.call(LockedFeatureNotificationUtil.jm_getInstance(), :jm_fire, [])
+                end
             end
             end
-        end, lists:seq(0, Size - 1)),
-        (get({List, '$class'})):clear(List).
+        end)
+        JR.call(JR.lget(f, :list), :jm_clear, [])
+    end)
+  end
 
-getPreGameSelectorPaintable(This) ->
-        get({This, preGameSelectorPaintable}).
 
-% throws Exception
-processInput(This, LayerManager) ->
-        ok.
+  def jm_getPreGameSelectorPaintable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :preGameSelectorPaintable)})
+    end)
+  end
 
-initInputProcessors(This) ->
-        ok.
 
-getName(This) ->
-        (get({This, '$class'})):toString(This).
+  def jm_processInput(this, p_layerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerManager, p_layerManager)
+        nil
+    end)
+  end
 
-getPlayerGameInput(This) ->
-        get({This, playerGameInput}).
-% Java nested class PreGameSelectionRunnable: move it to its own module 'PreGameSelectionRunnable'
+
+  def jm_initInputProcessors(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(this, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getPlayerGameInput(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :playerGameInput)})
+    end)
+  end
+end
+
 

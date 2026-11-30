@@ -1,95 +1,124 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.unit
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.ImageItem
-% import org.allbinary.game.layer.RTSGameStrings
-% import org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem
-% import org.allbinary.game.layer.item.RTSLayerTextAnimation
-% import org.allbinary.game.layer.resources.BasicGameResources
-% import org.allbinary.game.layer.waypoint.FlagGameResources
-% import org.allbinary.graphics.form.item.ABCustomItem
-% import org.allbinary.image.GameFeatureImageCacheFactory
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.animation.Animation
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.form.item.CustomItemUtil
-% import org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface
-% import org.allbinary.image.ImageCache
-% import org.allbinary.layer.LayerInterfaceFactoryInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
--module('UnitItemArrayFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements ItemArraySingletonFactoryInterface
+defmodule UnitItemArrayFactory do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ItemArraySingletonFactoryInterface]
+def jstatic_ITEMS(), do: JR.static_get(__MODULE__, :ITEMS, fn -> JR.get(CustomItemUtil.jm_getInstance(), :CUSTOM_ITEM_ARRAY) end)
+  def jstatic_set_ITEMS(value), do: JR.static_put(__MODULE__, :ITEMS, value)
 
-static_init() ->
-    put({?MODULE, 'ITEMS'}, get({'CustomItemUtil':getInstance(), 'CUSTOM_ITEM_ARRAY'})),
-    ok.
-
-init_fields(This) ->
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'WHITE'})),
-    put({This, resources}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :basicColor, nil)
+    JR.put(this, :resources, nil)
+        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        
+    nil
+  end
 
 
-new(Resources) when (is_tuple(Resources) orelse Resources =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Resources),
-    This.
+  def jnew(p_resources) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_resources)
+    this
+  end
 
-'$init'(This, Resources) when (is_tuple(Resources) orelse Resources =:= undefined) ->
-    init_fields(This),
-        put({This, resources}, Resources).
+  def jinit(this, p_resources) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resources, p_resources)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :resources, JR.lget(f, :resources))
+    end)
+  end
 
-% throws Exception
-createFlagItem(This, FlagResources, LayerInterfaceFactoryInterface) ->
-        put({local, name}, get({FlagResources, 'NAME'})),
-        Index = allbinary_java:index_of(get({local, name}), get({get({This, commonSeps}), 'SPACE'})),
-        case (Index >= 0) of
-            true ->
-            put({local, name}, string:slice(get({local, name}), Index));
-            false -> ok
-        end,
-        (get({This, '$class'})):createNamedFlagItem(This, FlagResources, get({local, name}), LayerInterfaceFactoryInterface).
 
-% throws Exception
-createNamedFlagItem(This, FlagResources, Name, LayerInterfaceFactoryInterface) when (is_list(Name) orelse Name =:= undefined) ->
-        IMAGE_CACHE = 'GameFeatureImageCacheFactory':getInstance(),
-        Image = (get({IMAGE_CACHE, '$class'})):getWithKey(IMAGE_CACHE, get({FlagResources, 'RESOURCE_ICON'})),
-        Item = 'LayerInterfaceFactoryImageItem':new(Name, Image, get({'ImageItem', 'LAYOUT_DEFAULT'}), get({FlagResources, 'NAME'}), get({This, basicColor}), array:from_list(['RTSLayerTextAnimation':new(get({'RTSGameStrings':getInstance(), 'DRAGGABLE'}), Image)]), LayerInterfaceFactoryInterface),
-        Item.
+  def jm_createFlagItem(this, p_flagResources, p_layerInterfaceFactoryInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :flagResources, p_flagResources)
+      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
+        JR.lset(f, :name, JR.get(JR.lget(f, :flagResources), :NAME))
+        JR.lset(f, :index, JR.index_of(JR.lget(f, :name), JR.get(JR.get(this, :commonSeps), :SPACE)))
+        if (JR.lget(f, :index) >= 0) do
+            JR.lset(f, :name, JR.substring(JR.lget(f, :name), JR.lget(f, :index)))
+        end
+        throw({:jreturn, JR.call(this, :jm_createNamedFlagItem, [JR.lget(f, :flagResources), JR.lget(f, :name), JR.lget(f, :layerInterfaceFactoryInterface)])})
+    end)
+  end
 
-% throws Exception
-getItems(This) ->
-        get({'UnitItemArrayFactory', 'ITEMS'}).
 
-getResources(This) ->
-        get({This, resources}).
+  def jm_createNamedFlagItem(this, p_flagResources, p_name, p_layerInterfaceFactoryInterface) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :flagResources, p_flagResources)
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
+        JR.lset(f, :IMAGE_CACHE, GameFeatureImageCacheFactory.jm_getInstance())
+        JR.lset(f, :image, JR.call(JR.lget(f, :IMAGE_CACHE), :jm_getWithKey, [JR.get(JR.lget(f, :flagResources), :RESOURCE_ICON)]))
+        JR.lset(f, :item, LayerInterfaceFactoryImageItem.jnew(JR.lget(f, :name), JR.lget(f, :image), ImageItem.jstatic_LAYOUT_DEFAULT(), JR.get(JR.lget(f, :flagResources), :NAME), JR.get(this, :basicColor), JR.afrom([RTSLayerTextAnimation.jnew(JR.get(RTSGameStrings.jm_getInstance(), :DRAGGABLE), JR.lget(f, :image))]), JR.lget(f, :layerInterfaceFactoryInterface)))
+        throw({:jreturn, JR.lget(f, :item)})
+    end)
+  end
 
-indexOf(This, BasicGameResources) ->
-        try
-        lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, resources})) =:= BasicGameResources) of
-                true ->
-                throw({'$return', Index});
-                false -> ok
+
+  def jm_getItems(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, UnitItemArrayFactory.jstatic_ITEMS()})
+    end)
+  end
+
+
+  def jm_getResources(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :resources)})
+    end)
+  end
+
+
+  def jm_indexOf(this, p_basicGameResources) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :basicGameResources, p_basicGameResources)
+        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :resources)) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            if (JR.aget(JR.get(this, :resources), JR.lget(f, :index)) == JR.lget(f, :basicGameResources)) do
+                throw({:jreturn, JR.lget(f, :index)})
             end
-        end, lists:seq((array:size(get({This, resources})) - 1), 0, -1)),
-        (-1)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end)
+        throw({:jreturn, -1})
+    end)
+  end
+end
+
 

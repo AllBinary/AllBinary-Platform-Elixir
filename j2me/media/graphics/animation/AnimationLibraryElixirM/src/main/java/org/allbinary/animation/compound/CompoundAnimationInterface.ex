@@ -15,6 +15,7 @@
 
 defmodule CompoundAnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterface]
 
 
   def jm_nextAnimation(this) do
@@ -37,7 +38,7 @@ defmodule CompoundAnimationInterface do
   end
 
 
-  def jm_setAnimation(this, p_index) do
+  def jm_setAnimation(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

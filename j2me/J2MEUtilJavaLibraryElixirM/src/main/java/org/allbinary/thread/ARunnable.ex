@@ -15,6 +15,7 @@
 
 defmodule ARunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()

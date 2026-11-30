@@ -15,6 +15,7 @@
 
 defmodule SpinnerAIFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule TestingInputSingleton do
   def jsuper(), do: AllBinaryGameLayer
+  def jinterfaces(), do: [GameInputInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingInputSingleton.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -39,6 +40,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,12 +54,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
         TestingInputSingleton.jinitfields(this)
         GameInputProcessorUtil.jm_init(JR.get(this, :inputProcessorArray))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

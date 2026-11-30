@@ -15,6 +15,7 @@
 
 defmodule MotionInputMappingEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [InputMappingEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()

@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Rectangle
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +51,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Rectangle
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_isCollision(this, p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_rect2X1, p_rect2Y1, p_rect2X2, p_rect2Y2) do
+  def jm_isCollision(this, p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_rect2X1, p_rect2Y1, p_rect2X2, p_rect2Y2) when is_integer(p_rectX1) and is_integer(p_rectY1) and is_integer(p_rectX2) and is_integer(p_rectY2) and is_integer(p_rect2X1) and is_integer(p_rect2Y1) and is_integer(p_rect2X2) and is_integer(p_rect2Y2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,7 +74,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Rectangle
   end
 
 
-  def jm_isInside(this, p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_x, p_y) do
+  def jm_isInside(this, p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_x, p_y) when is_integer(p_rectX1) and is_integer(p_rectY1) and is_integer(p_rectX2) and is_integer(p_rectY2) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

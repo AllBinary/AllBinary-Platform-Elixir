@@ -26,6 +26,12 @@ defmodule RelativeLayerRelationship do
   end
 
 
+  def jnew(p_layer, p_point, p_typesAllowedList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layer, p_point, p_typesAllowedList)
+    this
+  end
+
   def jinit(this, p_layer, p_point, p_typesAllowedList) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule RelativeLayerRelationship do
         RelativeLayerRelationship.jinitfields(this)
         JR.put(this, :layer, JR.lget(f, :layer))
     end)
-  end
-
-  def jnew(p_layer, p_point, p_typesAllowedList) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layer, p_point, p_typesAllowedList)
-    this
   end
 
 

@@ -36,7 +36,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLBit
   end
 
 
-  def jm_createBitmap(this, p_width, p_height, p_config) do
+  def jm_createBitmap(this, p_width, p_height, p_config) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -47,6 +47,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLBit
         throw({:jreturn, OpenGLBitmap.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))})
     end)
   end
+
+  def jm_createBitmap(this, a1, a2, a3), do: JR.scall(PlatformBitmapBaseFactory, :jm_createBitmap, [this, a1, a2, a3])
 
 
   def jm_decodeStream(this, p_inputStream) do

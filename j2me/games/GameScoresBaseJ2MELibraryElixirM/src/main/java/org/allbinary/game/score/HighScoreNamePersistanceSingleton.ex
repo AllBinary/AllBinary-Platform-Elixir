@@ -99,7 +99,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
   end
 
 
-  def jm_delete(this, p_abeClientInformation, p_gameInfo, p_deleteId) do
+  def jm_delete(this, p_abeClientInformation, p_gameInfo, p_deleteId) when is_integer(p_deleteId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -187,7 +187,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
   end
 
 
-  def jm_save(this, p_abeClientInformation, p_gameInfo, p_name) do
+  def jm_save(this, p_abeClientInformation, p_gameInfo, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

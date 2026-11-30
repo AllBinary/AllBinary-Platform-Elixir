@@ -30,6 +30,12 @@ def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACT
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACT
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

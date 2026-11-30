@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InitEmula
   end
 
 
-  def jm_setInitEmulator(this, p_initEmulator) do
+  def jm_setInitEmulator(this, p_initEmulator) when is_boolean(p_initEmulator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

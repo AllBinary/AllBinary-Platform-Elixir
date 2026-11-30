@@ -3,6 +3,7 @@
 
 defmodule ABTextItem do
   def jsuper(), do: CustomCustomItem
+  def jinterfaces(), do: [ABCustomItemInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -12,7 +13,13 @@ defmodule ABTextItem do
   end
 
 
-  def jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -26,14 +33,8 @@ defmodule ABTextItem do
     end)
   end
 
-  def jnew(p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
-  end
 
-
-  def jm_keyPressed(this, p_keyCode) do
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -43,8 +44,10 @@ defmodule ABTextItem do
     end)
   end
 
+  def jm_keyPressed(this, a1), do: JR.scall(CustomCustomItem, :jm_keyPressed, [this, a1])
 
-  def jm_paintUnselected(this, p_graphics, p_x, p_y) do
+
+  def jm_paintUnselected(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,6 +58,8 @@ defmodule ABTextItem do
         nil
     end)
   end
+
+  def jm_paintUnselected(this, a1, a2, a3), do: JR.scall(CustomCustomItem, :jm_paintUnselected, [this, a1, a2, a3])
 
 
   def jm_getLabelStringComponent(this) do
@@ -97,7 +102,7 @@ defmodule ABTextItem do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -108,6 +113,8 @@ defmodule ABTextItem do
         CustomCustomItem.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(CustomCustomItem, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

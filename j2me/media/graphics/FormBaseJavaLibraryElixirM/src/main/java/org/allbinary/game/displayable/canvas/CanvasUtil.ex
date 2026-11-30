@@ -24,6 +24,12 @@ defmodule CanvasUtil do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule CanvasUtil do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getKeyName(p_key) do
+  def jm_getKeyName(p_key) when is_integer(p_key) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

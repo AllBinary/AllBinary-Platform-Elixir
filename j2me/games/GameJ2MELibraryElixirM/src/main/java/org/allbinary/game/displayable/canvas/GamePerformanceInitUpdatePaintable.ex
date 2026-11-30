@@ -15,6 +15,7 @@
 
 defmodule GamePerformanceInitUpdatePaintable do
   def jsuper(), do: InitUpdatePaintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()

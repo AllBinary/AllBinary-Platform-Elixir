@@ -57,6 +57,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRole
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -100,12 +106,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRole
         JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WORKFLOWEDITOR)])
         JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :VIEWEDITOR)])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

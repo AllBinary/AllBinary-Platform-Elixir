@@ -1,71 +1,108 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.CircularIndexUtil
-% import org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.CellPositionsUtil
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayListS
-% import org.allbinary.util.BasicArrayListUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('GeographicMapCellPositionArea').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapCellPositionArea do
+  def jsuper(), do: GeographicMapCellPositionAreaBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapCellPositionAreaBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :cellPositionsUtil, nil)
+    JR.put(this, :layerCoveringCellPositionsUtil, nil)
+    JR.put(this, :reusableOccupyingGeographicMapCellPositionList, nil)
+    JR.put(this, :reusableSurroundingGeographicMapCellPositionList, nil)
+    JR.put(this, :surroundingCircularIndexUtil, nil)
+    JR.put(this, :layerInterface, nil)
+    JR.put(this, :LIST, nil)
+    JR.put(this, :occupyingGeographicMapCellPositionList, nil)
+    JR.put(this, :surroundingGeographicMapCellPositionList, nil)
+        JR.put(this, :cellPositionsUtil, CellPositionsUtil.jm_getInstance())
+        JR.put(this, :layerCoveringCellPositionsUtil, LayerCoveringCellPositionsUtil.jm_getInstance())
+        JR.put(this, :reusableOccupyingGeographicMapCellPositionList, BasicArrayListS.jnew(4))
+        JR.put(this, :reusableSurroundingGeographicMapCellPositionList, BasicArrayListS.jnew(12))
+        JR.put(this, :surroundingCircularIndexUtil, CircularIndexUtil.jm_createInstance(0))
+        
+        JR.put(this, :LIST, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
+        JR.put(this, :occupyingGeographicMapCellPositionList, JR.get(this, :LIST))
+        JR.put(this, :surroundingGeographicMapCellPositionList, JR.get(this, :LIST))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, cellPositionsUtil}, 'CellPositionsUtil':getInstance()),
-    put({This, layerCoveringCellPositionsUtil}, 'LayerCoveringCellPositionsUtil':getInstance()),
-    put({This, reusableOccupyingGeographicMapCellPositionList}, 'BasicArrayListS':new(4)),
-    put({This, reusableSurroundingGeographicMapCellPositionList}, 'BasicArrayListS':new(12)),
-    put({This, surroundingCircularIndexUtil}, 'CircularIndexUtil':createInstance(0)),
-    put({This, layerInterface}, undefined),
-    put({This, 'LIST'}, (fun(Target_N66199) -> (get({Target_N66199, '$class'})):getImmutableInstance(Target_N66199) end)('BasicArrayListUtil':getInstance())),
-    put({This, occupyingGeographicMapCellPositionList}, get({This, 'LIST'})),
-    put({This, surroundingGeographicMapCellPositionList}, get({This, 'LIST'})),
-    ok.
+
+  def jnew(p_layerInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface)
+    this
+  end
+
+  def jinit(this, p_layerInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerInterface, p_layerInterface)
+      GeographicMapCellPositionAreaBase.jinit(this)
+      jinitfields(this)
+        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
+    end)
+  end
 
 
-new(LayerInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, LayerInterface),
-    This.
+  def jm_update(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.put(this, :occupyingGeographicMapCellPositionList, JR.call(JR.get(this, :layerCoveringCellPositionsUtil), :jm_getAllXY, [JR.lget(f, :geographicMapInterface), JR.get(this, :layerInterface), JR.call(JR.get(this, :layerInterface), :jm_getXP, []), JR.call(JR.get(this, :layerInterface), :jm_getYP, []), JR.get(this, :reusableOccupyingGeographicMapCellPositionList)]))
+        JR.put(this, :surroundingGeographicMapCellPositionList, JR.call(JR.get(this, :cellPositionsUtil), :jm_getAllSurrounding, [JR.lget(f, :geographicMapInterface), JR.get(this, :occupyingGeographicMapCellPositionList), JR.get(this, :reusableSurroundingGeographicMapCellPositionList)]))
+        JR.call(JR.get(this, :surroundingCircularIndexUtil), :jm_setSize, [JR.call(JR.get(this, :surroundingGeographicMapCellPositionList), :jm_size, [])])
+    end)
+  end
 
-'$init'(This, LayerInterface) ->
-    'GeographicMapCellPositionAreaBase':'$init'(This),
-    init_fields(This),
-        put({This, layerInterface}, LayerInterface).
 
-% throws Exception
-update(This, GeographicMapInterface) ->
-        put({This, occupyingGeographicMapCellPositionList}, (get({get({This, layerCoveringCellPositionsUtil}), '$class'})):getAllXY(get({This, layerCoveringCellPositionsUtil}), GeographicMapInterface, get({This, layerInterface}), (get({get({This, layerInterface}), '$class'})):getXP(get({This, layerInterface})), (get({get({This, layerInterface}), '$class'})):getYP(get({This, layerInterface})), get({This, reusableOccupyingGeographicMapCellPositionList}))),
-        put({This, surroundingGeographicMapCellPositionList}, (get({get({This, cellPositionsUtil}), '$class'})):getAllSurrounding(get({This, cellPositionsUtil}), GeographicMapInterface, get({This, occupyingGeographicMapCellPositionList}), get({This, reusableSurroundingGeographicMapCellPositionList}))),
-        (get({get({This, surroundingCircularIndexUtil}), '$class'})):setSize(get({This, surroundingCircularIndexUtil}), (get({get({This, surroundingGeographicMapCellPositionList}), '$class'})):size(get({This, surroundingGeographicMapCellPositionList}))).
+  def jm_getOccupyingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :occupyingGeographicMapCellPositionList)})
+    end)
+  end
 
-getOccupyingGeographicMapCellPositionList(This) ->
-        get({This, occupyingGeographicMapCellPositionList}).
 
-getSurroundingGeographicMapCellPositionList(This) ->
-        get({This, surroundingGeographicMapCellPositionList}).
+  def jm_getSurroundingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :surroundingGeographicMapCellPositionList)})
+    end)
+  end
 
-getNextSurroundingGeographicMapCellPosition(This) ->
-        GeographicMapCellPosition = (get({get({This, surroundingGeographicMapCellPositionList}), '$class'})):get(get({This, surroundingGeographicMapCellPositionList}), (get({get({This, surroundingCircularIndexUtil}), '$class'})):getIndex(get({This, surroundingCircularIndexUtil}))),
-        (get({get({This, surroundingCircularIndexUtil}), '$class'})):next(get({This, surroundingCircularIndexUtil})),
-        GeographicMapCellPosition.
+
+  def jm_getNextSurroundingGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :surroundingGeographicMapCellPositionList), :jm_get, [JR.call(JR.get(this, :surroundingCircularIndexUtil), :jm_getIndex, [])]))
+        JR.call(JR.get(this, :surroundingCircularIndexUtil), :jm_next, [])
+        throw({:jreturn, JR.lget(f, :geographicMapCellPosition)})
+    end)
+  end
+end
+
 

@@ -1,173 +1,252 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.identification.GroupCommonFactory
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.direction.DirectionFactory
-% import org.allbinary.game.GameInfo
-% import org.allbinary.game.combat.weapon.WeaponProperties
-% import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.part.PartInterface
-% import org.allbinary.game.part.weapon.BasicWeaponPart
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap
-% import org.allbinary.util.ABHashtable
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSLayerUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RTSLayerUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSLayerUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'RTSLayerUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :groupCommonFactory, nil)
+    JR.put(this, :MAX_RELOAD_TIME, 0)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
+        JR.put(this, :MAX_RELOAD_TIME, div(J.Integer.jstatic_MAX_VALUE(), 100000))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
-    put({This, 'MAX_RELOAD_TIME'}, (trunc(get({'Integer', 'MAX_VALUE'})) div 100000)),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'RTSLayerUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, RTSLayerUtil.jstatic_instance()})
+    end)
+  end
 
-createWeaponProperties(This, WeaponProperties, CurrentLevel, LastLevel) when is_integer(CurrentLevel), is_integer(LastLevel) ->
-        put({local, reloadTime}, (get({WeaponProperties, '$class'})):getReloadTime(WeaponProperties)),
-        case (LastLevel > CurrentLevel) of
-            true ->
-            put({local, reloadTime}, (get({local, reloadTime}) + 50));
-            false ->
-            case (LastLevel < CurrentLevel) of
-            true ->
-            put({local, reloadTime}, (get({local, reloadTime}) - 50));
-            false -> ok
+
+  def jm_createWeaponProperties(this, p_weaponProperties, p_currentLevel, p_lastLevel) when is_integer(p_currentLevel) and is_integer(p_lastLevel) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :weaponProperties, p_weaponProperties)
+      JR.lset(f, :currentLevel, p_currentLevel)
+      JR.lset(f, :lastLevel, p_lastLevel)
+        JR.lset(f, :reloadTime, JR.call(JR.lget(f, :weaponProperties), :jm_getReloadTime, []))
+        if (JR.lget(f, :lastLevel) > JR.lget(f, :currentLevel)) do
+            JR.lset(f, :reloadTime, JR.int64(JR.lget(f, :reloadTime) + 50))
+        else
+            if (JR.lget(f, :lastLevel) < JR.lget(f, :currentLevel)) do
+            JR.lset(f, :reloadTime, JR.int64(JR.lget(f, :reloadTime) - 50))
         end
-        end,
-        NewWeaponProperties = 'WeaponProperties':new(get({local, reloadTime}), (get({WeaponProperties, '$class'})):getTargetingTime(WeaponProperties), (fun(Target_N66456) -> (get({Target_N66456, '$class'})):getUnscaled(Target_N66456) end)((get({WeaponProperties, '$class'})):getSpeed(WeaponProperties)), (((get({WeaponProperties, '$class'})):getDamage(WeaponProperties) / LastLevel) * CurrentLevel), (get({WeaponProperties, '$class'})):getDissipation(WeaponProperties)),
-        NewWeaponProperties.
+        end
+        JR.lset(f, :newWeaponProperties, WeaponProperties.jnew(JR.lget(f, :reloadTime), JR.call(JR.lget(f, :weaponProperties), :jm_getTargetingTime, []), JR.call(JR.call(JR.lget(f, :weaponProperties), :jm_getSpeed, []), :jm_getUnscaled, []), ((JR.call(JR.lget(f, :weaponProperties), :jm_getDamage, []) / JR.lget(f, :lastLevel)) * JR.lget(f, :currentLevel)), JR.call(JR.lget(f, :weaponProperties), :jm_getDissipation, [])))
+        throw({:jreturn, JR.lget(f, :newWeaponProperties)})
+    end)
+  end
 
-downgrade(This, RtsLayer) ->
-        (get({RtsLayer, '$class'})):setLevel(RtsLayer, ((get({RtsLayer, '$class'})):getLevel(RtsLayer) - 1)),
-        PartInterfaceArray = (get({RtsLayer, '$class'})):getPartInterfaceArray(RtsLayer),
-        Size = array:size(PartInterfaceArray),
-        put({local, partInterface}, undefined),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, partInterface}, array:get(get({local, index}), PartInterfaceArray)),
-            (get({get({local, partInterface}), '$class'})):setWeaponProperties(get({local, partInterface}), (get({This, '$class'})):createWeaponProperties(This, (get({get({local, partInterface}), '$class'})):getWeaponProperties(get({local, partInterface})), (get({RtsLayer, '$class'})):getLevel(RtsLayer), ((get({RtsLayer, '$class'})):getLevel(RtsLayer) + 1))),
-            Loop();
-        false -> ok end end)(),
-        (get({RtsLayer, '$class'})):select(RtsLayer).
 
-upgrade(This, RtsLayer) ->
-        (get({RtsLayer, '$class'})):setLevel(RtsLayer, ((get({RtsLayer, '$class'})):getLevel(RtsLayer) + 1)),
-        PartInterfaceArray = (get({RtsLayer, '$class'})):getPartInterfaceArray(RtsLayer),
-        Size = array:size(PartInterfaceArray),
-        put({local, partInterface}, undefined),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, partInterface}, array:get(get({local, index}), PartInterfaceArray)),
-            (get({get({local, partInterface}), '$class'})):setWeaponProperties(get({local, partInterface}), (get({This, '$class'})):createWeaponProperties(This, (get({get({local, partInterface}), '$class'})):getWeaponProperties(get({local, partInterface})), (get({RtsLayer, '$class'})):getLevel(RtsLayer), ((get({RtsLayer, '$class'})):getLevel(RtsLayer) - 1))),
-            Loop();
-        false -> ok end end)(),
-        (get({RtsLayer, '$class'})):select(RtsLayer).
+  def jm_downgrade(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.lget(f, :rtsLayer), :jm_setLevel, [(JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []) - 1)])
+        JR.lset(f, :partInterfaceArray, JR.call(JR.lget(f, :rtsLayer), :jm_getPartInterfaceArray, []))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :partInterfaceArray)))
+        JR.lset(f, :partInterface, nil)
+        JR.lset(f, :index, JR.lget(f, :size))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :partInterface, JR.aget(JR.lget(f, :partInterfaceArray), JR.lget(f, :index)))
+            JR.call(JR.lget(f, :partInterface), :jm_setWeaponProperties, [JR.call(this, :jm_createWeaponProperties, [JR.call(JR.lget(f, :partInterface), :jm_getWeaponProperties, []), JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []), (JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []) + 1)])])
+        end)
+        JR.call(JR.lget(f, :rtsLayer), :jm_select, [])
+    end)
+  end
 
-getCostExponential(This, Cost) when is_integer(Cost) ->
-        (((((Cost * Cost) * Cost)) div ((Cost * 1000)))).
 
-getWeaponPropertiesCost(This, WeaponProperties) ->
-        put({local, cost}, ((((get({WeaponProperties, '$class'})):getDamage(WeaponProperties) + (get({WeaponProperties, '$class'})):getRange(WeaponProperties)) + ((((get({This, 'MAX_RELOAD_TIME'}) / (get({WeaponProperties, '$class'})):getReloadTime(WeaponProperties))) bsr 1))))),
-        put({local, cost}, (get({This, '$class'})):getCostExponential(This, get({local, cost}))),
-        get({local, cost}).
+  def jm_upgrade(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.call(JR.lget(f, :rtsLayer), :jm_setLevel, [(JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []) + 1)])
+        JR.lset(f, :partInterfaceArray, JR.call(JR.lget(f, :rtsLayer), :jm_getPartInterfaceArray, []))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :partInterfaceArray)))
+        JR.lset(f, :partInterface, nil)
+        JR.lset(f, :index, JR.lget(f, :size))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :partInterface, JR.aget(JR.lget(f, :partInterfaceArray), JR.lget(f, :index)))
+            JR.call(JR.lget(f, :partInterface), :jm_setWeaponProperties, [JR.call(this, :jm_createWeaponProperties, [JR.call(JR.lget(f, :partInterface), :jm_getWeaponProperties, []), JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []), (JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []) - 1)])])
+        end)
+        JR.call(JR.lget(f, :rtsLayer), :jm_select, [])
+    end)
+  end
 
-getCost(This, RtsLayer) ->
-        put({local, total}, 0),
-        PartInterfaceArray = (get({RtsLayer, '$class'})):getPartInterfaceArray(RtsLayer),
-        Size = array:size(PartInterfaceArray),
-        put({local, partInterface}, undefined),
-        put({local, weaponProperties}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, partInterface}, array:get(Index, PartInterfaceArray)),
-            put({local, weaponProperties}, (get({get({local, partInterface}), '$class'})):getWeaponProperties(get({local, partInterface}))),
-            put({local, total}, (get({local, total}) + (get({This, '$class'})):getWeaponPropertiesCost(This, get({local, weaponProperties}))))
-        end, lists:seq((Size - 1), 0, -1)),
-        get({local, total}).
 
-getDowngradeCost(This, RtsLayer) ->
-        PartInterfaceArray = (get({RtsLayer, '$class'})):getPartInterfaceArray(RtsLayer),
-        Size = array:size(PartInterfaceArray),
-        put({local, downgradeCost}, 0),
-        put({local, partInterface}, undefined),
-        put({local, weaponProperties}, undefined),
-        put({local, downgradeWeaponCost}, 0),
-        put({local, currentWeaponCost}, 0),
-        lists:foreach(fun(Index) ->
-            put({local, partInterface}, array:get(Index, PartInterfaceArray)),
-            put({local, weaponProperties}, (get({get({local, partInterface}), '$class'})):getWeaponProperties(get({local, partInterface}))),
-            put({local, downgradeWeaponCost}, (get({This, '$class'})):getWeaponPropertiesCost(This, (get({This, '$class'})):createWeaponProperties(This, get({local, weaponProperties}), ((get({RtsLayer, '$class'})):getLevel(RtsLayer) - 1), (get({RtsLayer, '$class'})):getLevel(RtsLayer)))),
-            put({local, currentWeaponCost}, (get({This, '$class'})):getWeaponPropertiesCost(This, get({local, weaponProperties}))),
-            put({local, downgradeCost}, (get({local, downgradeCost}) + ((get({local, currentWeaponCost}) - get({local, downgradeWeaponCost})))))
-        end, lists:seq((Size - 1), 0, -1)),
-        put({local, downgradeCost}, ((get({local, downgradeCost}) * 9) div 10)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69089) -> (get({Target_N69089, '$class'})):toString(Target_N69089) end)((fun(Target_N69096) -> (get({Target_N69096, '$class'})):appendint(Target_N69096, get({local, downgradeCost})) end)((fun(Target_N69103) -> (get({Target_N69103, '$class'})):append(Target_N69103, "Total Cost: ") end)('StringMaker':new()))), This, "getDowngradeCost"),
-        get({local, downgradeCost}).
+  def jm_getCostExponential(this, p_cost) when is_integer(p_cost) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cost, p_cost)
+        throw({:jreturn, (div((JR.int64(JR.int64(JR.lget(f, :cost) * JR.lget(f, :cost)) * JR.lget(f, :cost))), (JR.int64(JR.lget(f, :cost) * 1000))))})
+    end)
+  end
 
-getUpgradeCost(This, RtsLayer) ->
-        put({local, upgradeCost}, 0),
-        PartInterfaceArray = (get({RtsLayer, '$class'})):getPartInterfaceArray(RtsLayer),
-        Size = array:size(PartInterfaceArray),
-        put({local, partInterface}, undefined),
-        put({local, weaponProperties}, undefined),
-        put({local, upgradedWeaponCost}, 0),
-        put({local, currentWeaponCost}, 0),
-        lists:foreach(fun(Index) ->
-            put({local, partInterface}, array:get(Index, PartInterfaceArray)),
-            put({local, weaponProperties}, (get({get({local, partInterface}), '$class'})):getWeaponProperties(get({local, partInterface}))),
-            put({local, upgradedWeaponCost}, (get({This, '$class'})):getWeaponPropertiesCost(This, (get({This, '$class'})):createWeaponProperties(This, get({local, weaponProperties}), ((get({RtsLayer, '$class'})):getLevel(RtsLayer) + 1), (get({RtsLayer, '$class'})):getLevel(RtsLayer)))),
-            put({local, currentWeaponCost}, (get({This, '$class'})):getWeaponPropertiesCost(This, get({local, weaponProperties}))),
-            put({local, upgradeCost}, (get({local, upgradeCost}) + ((get({local, upgradedWeaponCost}) - get({local, currentWeaponCost})))))
-        end, lists:seq((Size - 1), 0, -1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69809) -> (get({Target_N69809, '$class'})):toString(Target_N69809) end)((fun(Target_N69816) -> (get({Target_N69816, '$class'})):appendint(Target_N69816, get({local, upgradeCost})) end)((fun(Target_N69823) -> (get({Target_N69823, '$class'})):append(Target_N69823, "Total Cost: ") end)('StringMaker':new()))), This, "getUpgradeCost"),
-        get({local, upgradeCost}).
 
-% throws Exception
-destroyAndClear(This, List) ->
-        put({local, rtsLayer}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, rtsLayer}, (get({List, '$class'})):get(List, Index)),
-            (get({get({local, rtsLayer}), '$class'})):setDestroyed(get({local, rtsLayer}), true)
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        (get({List, '$class'})):clear(List).
+  def jm_getWeaponPropertiesCost(this, p_weaponProperties) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :weaponProperties, p_weaponProperties)
+        JR.lset(f, :cost, (((JR.call(JR.lget(f, :weaponProperties), :jm_getDamage, []) + JR.call(JR.lget(f, :weaponProperties), :jm_getRange, [])) + (Bitwise.bsr(((JR.get(this, :MAX_RELOAD_TIME) / JR.call(JR.lget(f, :weaponProperties), :jm_getReloadTime, []))), 1)))))
+        JR.lset(f, :cost, JR.call(this, :jm_getCostExponential, [JR.lget(f, :cost)]))
+        throw({:jreturn, JR.int32(JR.lget(f, :cost))})
+    end)
+  end
 
-createFakeRTSLayerHashtable(This, BaseRaceTrackGeographicMap) ->
-        Hashtable = (fun(Target_N70237) -> (get({Target_N70237, '$class'})):createHashtable(Target_N70237) end)('StdUtil':getInstance()),
-        LayerManager = 'FakeLayerManager':new(get({'GameInfo', 'NONE'})),
-        (get({LayerManager, '$class'})):setGeographicMapInterface(LayerManager, array:from_list([BaseRaceTrackGeographicMap])),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'AllBinaryGameLayerManager', 'ID'}), LayerManager),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'DirectionFactory':getInstance(), 'NAME'}), get({'DirectionFactory':getInstance(), 'LEFT'})),
-        (get({Hashtable, '$class'})):put(Hashtable, get({get({This, groupCommonFactory}), 'ID'}), get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'})),
-        Hashtable.
+
+  def jm_getCost(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.lset(f, :total, 0)
+        JR.lset(f, :partInterfaceArray, JR.call(JR.lget(f, :rtsLayer), :jm_getPartInterfaceArray, []))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :partInterfaceArray)))
+        JR.lset(f, :partInterface, nil)
+        JR.lset(f, :weaponProperties, nil)
+        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :partInterface, JR.aget(JR.lget(f, :partInterfaceArray), JR.lget(f, :index)))
+            JR.lset(f, :weaponProperties, JR.call(JR.lget(f, :partInterface), :jm_getWeaponProperties, []))
+            JR.lset(f, :total, JR.int32(JR.lget(f, :total) + JR.call(this, :jm_getWeaponPropertiesCost, [JR.lget(f, :weaponProperties)])))
+        end)
+        throw({:jreturn, JR.lget(f, :total)})
+    end)
+  end
+
+
+  def jm_getDowngradeCost(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.lset(f, :partInterfaceArray, JR.call(JR.lget(f, :rtsLayer), :jm_getPartInterfaceArray, []))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :partInterfaceArray)))
+        JR.lset(f, :downgradeCost, 0)
+        JR.lset(f, :partInterface, nil)
+        JR.lset(f, :weaponProperties, nil)
+        JR.lset(f, :downgradeWeaponCost, 0)
+        JR.lset(f, :currentWeaponCost, 0)
+        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :partInterface, JR.aget(JR.lget(f, :partInterfaceArray), JR.lget(f, :index)))
+            JR.lset(f, :weaponProperties, JR.call(JR.lget(f, :partInterface), :jm_getWeaponProperties, []))
+            JR.lset(f, :downgradeWeaponCost, JR.call(this, :jm_getWeaponPropertiesCost, [JR.call(this, :jm_createWeaponProperties, [JR.lget(f, :weaponProperties), (JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []) - 1), JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, [])])]))
+            JR.lset(f, :currentWeaponCost, JR.call(this, :jm_getWeaponPropertiesCost, [JR.lget(f, :weaponProperties)]))
+            JR.lset(f, :downgradeCost, JR.int32(JR.lget(f, :downgradeCost) + (JR.int32(JR.lget(f, :currentWeaponCost) - JR.lget(f, :downgradeWeaponCost)))))
+        end)
+        JR.lset(f, :downgradeCost, div(JR.int32(JR.lget(f, :downgradeCost) * 9), 10))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Total Cost: "]), :jm_appendint, [JR.lget(f, :downgradeCost)]), :jm_toString, []), this, "getDowngradeCost"])
+        throw({:jreturn, JR.lget(f, :downgradeCost)})
+    end)
+  end
+
+
+  def jm_getUpgradeCost(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.lset(f, :upgradeCost, 0)
+        JR.lset(f, :partInterfaceArray, JR.call(JR.lget(f, :rtsLayer), :jm_getPartInterfaceArray, []))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :partInterfaceArray)))
+        JR.lset(f, :partInterface, nil)
+        JR.lset(f, :weaponProperties, nil)
+        JR.lset(f, :upgradedWeaponCost, 0)
+        JR.lset(f, :currentWeaponCost, 0)
+        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :partInterface, JR.aget(JR.lget(f, :partInterfaceArray), JR.lget(f, :index)))
+            JR.lset(f, :weaponProperties, JR.call(JR.lget(f, :partInterface), :jm_getWeaponProperties, []))
+            JR.lset(f, :upgradedWeaponCost, JR.call(this, :jm_getWeaponPropertiesCost, [JR.call(this, :jm_createWeaponProperties, [JR.lget(f, :weaponProperties), (JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, []) + 1), JR.call(JR.lget(f, :rtsLayer), :jm_getLevel, [])])]))
+            JR.lset(f, :currentWeaponCost, JR.call(this, :jm_getWeaponPropertiesCost, [JR.lget(f, :weaponProperties)]))
+            JR.lset(f, :upgradeCost, JR.int32(JR.lget(f, :upgradeCost) + (JR.int32(JR.lget(f, :upgradedWeaponCost) - JR.lget(f, :currentWeaponCost)))))
+        end)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Total Cost: "]), :jm_appendint, [JR.lget(f, :upgradeCost)]), :jm_toString, []), this, "getUpgradeCost"])
+        throw({:jreturn, JR.lget(f, :upgradeCost)})
+    end)
+  end
+
+
+  def jm_destroyAndClear(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :rtsLayer, nil)
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :rtsLayer, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            JR.call(JR.lget(f, :rtsLayer), :jm_setDestroyed, [true])
+        end)
+        JR.call(JR.lget(f, :list), :jm_clear, [])
+    end)
+  end
+
+
+  def jm_createFakeRTSLayerHashtable(this, p_baseRaceTrackGeographicMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :baseRaceTrackGeographicMap, p_baseRaceTrackGeographicMap)
+        JR.lset(f, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.lset(f, :layerManager, FakeLayerManager.jnew(GameInfo.jstatic_NONE()))
+        JR.call(JR.lget(f, :layerManager), :jm_setGeographicMapInterface, [JR.afrom([JR.lget(f, :baseRaceTrackGeographicMap)])])
+        JR.call(JR.lget(f, :hashtable), :jm_put, [AllBinaryGameLayerManager.jstatic_ID(), JR.lget(f, :layerManager)])
+        JR.call(JR.lget(f, :hashtable), :jm_put, [JR.get(DirectionFactory.jm_getInstance(), :NAME), JR.get(DirectionFactory.jm_getInstance(), :LEFT)])
+        JR.call(JR.lget(f, :hashtable), :jm_put, [JR.get(JR.get(this, :groupCommonFactory), :ID), JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY)])
+        throw({:jreturn, JR.lget(f, :hashtable)})
+    end)
+  end
+end
+
 

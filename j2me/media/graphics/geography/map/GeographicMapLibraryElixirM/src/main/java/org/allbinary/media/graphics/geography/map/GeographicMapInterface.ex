@@ -1,70 +1,171 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.layer.Layer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule GeographicMapInterface do
+  def jsuper(), do: JObject
 
 
-getId(This) ->
-    erlang:error({abstract_method, getId}).
+  def jm_getId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getId")})
+    end)
+  end
 
-getName(This) ->
-    erlang:error({abstract_method, getName}).
 
-reset(This) ->
-    erlang:error({abstract_method, reset}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getName")})
+    end)
+  end
 
-getAllBinaryTiledLayer(This) ->
-    erlang:error({abstract_method, getAllBinaryTiledLayer}).
 
-% throws Exception
-getCellPositionsAt(This, Layer, CurrentCellPositionArray, CellPositionArray) when (is_tuple(CurrentCellPositionArray) orelse CurrentCellPositionArray =:= undefined), (is_tuple(CellPositionArray) orelse CellPositionArray =:= undefined) ->
-    erlang:error({abstract_method, getCellPositionsAt}).
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "reset")})
+    end)
+  end
 
-% throws Exception
-getCellPositionAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
-    erlang:error({abstract_method, getCellPositionAtXY}).
 
-% throws Exception
-getCellPositionAtXYNoThrow(This, X, Y) when is_integer(X), is_integer(Y) ->
-    erlang:error({abstract_method, getCellPositionAtXYNoThrow}).
+  def jm_getAllBinaryTiledLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAllBinaryTiledLayer")})
+    end)
+  end
 
-getCellTypeFromMapCellTypeInt(This, CellTypeId) when is_integer(CellTypeId) ->
-    erlang:error({abstract_method, getCellTypeFromMapCellTypeInt}).
 
-% throws Exception
-getCellTypeAtXY(This, X, Y) when is_integer(X), is_integer(Y) ->
-    erlang:error({abstract_method, getCellTypeAtXY}).
+  def jm_getCellPositionsAt(this, p_layer, p_currentCellPositionArray, p_cellPositionArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :currentCellPositionArray, p_currentCellPositionArray)
+      JR.lset(f, :cellPositionArray, p_cellPositionArray)
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellPositionsAt")})
+    end)
+  end
 
-% throws Exception
-getCellTypeAt(This, GeographicMapCellPosition) ->
-    erlang:error({abstract_method, getCellTypeAt}).
 
-getGeographicMapCellPositionFactory(This) ->
-    erlang:error({abstract_method, getGeographicMapCellPositionFactory}).
+  def jm_getCellPositionAtXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellPositionAtXY")})
+    end)
+  end
 
-getGeographicMapCellPositionFactoryInterface(This) ->
-    erlang:error({abstract_method, getGeographicMapCellPositionFactoryInterface}).
 
-getForegroundBasicColor(This) ->
-    erlang:error({abstract_method, getForegroundBasicColor}).
+  def jm_getCellPositionAtXYNoThrow(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellPositionAtXYNoThrow")})
+    end)
+  end
 
-getBackgroundBasicColor(This) ->
-    erlang:error({abstract_method, getBackgroundBasicColor}).
+
+  def jm_getCellTypeFromMapCellTypeInt(this, p_cellTypeId) when is_integer(p_cellTypeId) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellTypeId, p_cellTypeId)
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellTypeFromMapCellTypeInt")})
+    end)
+  end
+
+
+  def jm_getCellTypeAtXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellTypeAtXY")})
+    end)
+  end
+
+
+  def jm_getCellTypeAt(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellTypeAt")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionFactory(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGeographicMapCellPositionFactory")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionFactoryInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGeographicMapCellPositionFactoryInterface")})
+    end)
+  end
+
+
+  def jm_getForegroundBasicColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getForegroundBasicColor")})
+    end)
+  end
+
+
+  def jm_getBackgroundBasicColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getBackgroundBasicColor")})
+    end)
+  end
+end
+
 

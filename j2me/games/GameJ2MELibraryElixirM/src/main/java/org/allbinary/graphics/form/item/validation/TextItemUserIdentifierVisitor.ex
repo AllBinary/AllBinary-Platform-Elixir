@@ -26,6 +26,12 @@ defmodule TextItemUserIdentifierVisitor do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ defmodule TextItemUserIdentifierVisitor do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -77,7 +77,7 @@ defmodule TextItemUserIdentifierVisitor do
   end
 
 
-  def jm_isLetter(this, p_charValue) do
+  def jm_isLetter(this, p_charValue) when is_integer(p_charValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,6 +87,8 @@ defmodule TextItemUserIdentifierVisitor do
         throw({:jreturn, ((((JR.lget(f, :value) > 64) && (JR.lget(f, :value) < 91))) || (((JR.lget(f, :value) > 96) && (JR.lget(f, :value) < 123))))})
     end)
   end
+
+  def jm_isLetter(this, a1), do: JR.scall(Visitor, :jm_isLetter, [this, a1])
 end
 
 

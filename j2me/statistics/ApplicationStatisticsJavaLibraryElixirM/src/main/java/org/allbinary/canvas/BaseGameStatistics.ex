@@ -52,6 +52,12 @@ defmodule BaseGameStatistics do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -60,12 +66,6 @@ defmodule BaseGameStatistics do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -81,7 +81,7 @@ defmodule BaseGameStatistics do
   end
 
 
-  def jm_add(this, p_string) do
+  def jm_add(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -218,7 +218,7 @@ defmodule BaseGameStatistics do
   end
 
 
-  def jm_toStringAt(this, p_totalTime) do
+  def jm_toStringAt(this, p_totalTime) when is_integer(p_totalTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

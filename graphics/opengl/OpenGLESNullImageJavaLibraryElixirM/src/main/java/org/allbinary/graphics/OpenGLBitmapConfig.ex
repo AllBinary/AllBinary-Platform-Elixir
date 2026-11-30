@@ -26,6 +26,12 @@ defmodule OpenGLBitmapConfig do
   end
 
 
+  def jnew(p_bitmapConfig) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bitmapConfig)
+    this
+  end
+
   def jinit(this, p_bitmapConfig) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule OpenGLBitmapConfig do
       jinitfields(this)
         JR.put(this, :bitmapConfig, JR.lget(f, :bitmapConfig))
     end)
-  end
-
-  def jnew(p_bitmapConfig) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_bitmapConfig)
-    this
   end
 end
 

@@ -41,6 +41,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,14 +57,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getInstance(this, p_algorithm, p_keyData) do
+  def jm_getInstance(this, p_algorithm, p_keyData) when (is_binary(p_algorithm) or is_nil(p_algorithm)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

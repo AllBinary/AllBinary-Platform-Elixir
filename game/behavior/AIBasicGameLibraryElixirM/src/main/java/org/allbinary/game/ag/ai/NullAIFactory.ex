@@ -15,6 +15,7 @@
 
 defmodule NullAIFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
 def jstatic_NULL_AI(), do: JR.static_get(__MODULE__, :NULL_AI, fn -> NullAI.jnew() end)
   def jstatic_set_NULL_AI(value), do: JR.static_put(__MODULE__, :NULL_AI, value)
 

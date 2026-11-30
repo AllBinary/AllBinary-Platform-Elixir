@@ -32,6 +32,12 @@ defmodule TouchButtonsMappingPaintable do
   end
 
 
+  def jnew(p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicColor)
+    this
+  end
+
   def jinit(this, p_basicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +48,6 @@ defmodule TouchButtonsMappingPaintable do
         JR.put(this, :foregroundColor, JR.call(JR.lget(f, :basicColor), :jm_intValue, []))
         JR.call(this, :jm_init, [])
     end)
-  end
-
-  def jnew(p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicColor)
-    this
   end
 
 

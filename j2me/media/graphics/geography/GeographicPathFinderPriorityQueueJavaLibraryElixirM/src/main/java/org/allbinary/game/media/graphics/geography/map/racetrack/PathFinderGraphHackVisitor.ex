@@ -1,65 +1,133 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.media.graphics.geography.map.racetrack
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
--module('PathFinderGraphHackVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#1.4.2
+defmodule PathFinderGraphHackVisitor do
+  def jsuper(), do: BasePathFinderGraphVisitor
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasePathFinderGraphVisitor', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+
+  def jnew(p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight) when is_integer(p_edgeMinimum) and is_integer(p_minPathWeight) and is_integer(p_maxPathWeight) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
+    this
+  end
+
+  def jinit(this, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight) when is_integer(p_edgeMinimum) and is_integer(p_minPathWeight) and is_integer(p_maxPathWeight) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :edgeMinimum, p_edgeMinimum)
+      JR.lset(f, :minPathWeight, p_minPathWeight)
+      JR.lset(f, :maxPathWeight, p_maxPathWeight)
+        BasePathFinderGraphVisitor.jinit(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :edgeMinimum), JR.lget(f, :minPathWeight), JR.lget(f, :maxPathWeight))
+        PathFinderGraphHackVisitor.jinitfields(this)
+    end)
+  end
 
 
-new(GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight),
-    This.
+  def jm_visit(this, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graph, p_graph)
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+        JR.call(this, :jm_fixStart, [JR.lget(f, :graph), JR.lget(f, :startPathFindingNodeList)])
+        JR.call(this, :jm_fixEnd, [JR.lget(f, :graph), JR.lget(f, :endPathFindingNodeList)])
+        JR.call(this, :jm_fixOverPassEdges, [JR.lget(f, :graph)])
+    end)
+  end
 
-'$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-        'BasePathFinderGraphVisitor':'$init'(This, GeographicMapInterface, EdgeMinimum, MinPathWeight, MaxPathWeight).
 
-% throws Exception
-visit(This, Graph, StartPathFindingNodeList, EndPathFindingNodeList) ->
-        (get({This, '$class'})):fixStart(This, Graph, StartPathFindingNodeList),
-        (get({This, '$class'})):fixEnd(This, Graph, EndPathFindingNodeList),
-        (get({This, '$class'})):fixOverPassEdges(This, Graph).
+  def jm_fixStart(this, p_graph, p_startPathFindingNodeList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graph, p_graph)
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+        nil
+    end)
+  end
 
-% throws Exception
-fixStart(This, Graph, StartPathFindingNodeList) ->
-        ok.
 
-% throws Exception
-fixEnd(This, Graph, EndPathFindingNodeList) ->
-        ok.
+  def jm_fixEnd(this, p_graph, p_endPathFindingNodeList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graph, p_graph)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+        nil
+    end)
+  end
 
-% throws Exception
-fixOverPassEdges(This, Graph) ->
-        ok.
 
-% throws Exception
-fixPath(This, StartPathFindingNodeList, EndPathFindingNodeList, PathList) ->
-        ok.
+  def jm_fixOverPassEdges(this, p_graph) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graph, p_graph)
+        nil
+    end)
+  end
 
-% throws Exception
-removeOverPassEdges(This, PathList) ->
-        ok.
 
-isValid(This, GraphPath) ->
-        false.
+  def jm_fixPath(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      JR.lset(f, :pathList, p_pathList)
+        nil
+    end)
+  end
+
+
+  def jm_removeOverPassEdges(this, p_pathList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathList, p_pathList)
+        nil
+    end)
+  end
+
+
+  def jm_isValid(this, p_graphPath) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphPath, p_graphPath)
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

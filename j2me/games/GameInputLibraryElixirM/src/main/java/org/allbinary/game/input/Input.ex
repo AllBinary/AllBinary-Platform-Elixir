@@ -28,7 +28,13 @@ defmodule Input do
   end
 
 
-  def jinit(this, p_id, p_name) do
+  def jnew(p_id, p_name) when is_integer(p_id) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id, p_name)
+    this
+  end
+
+  def jinit(this, p_id, p_name) when is_integer(p_id) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule Input do
         JR.call(this, :jm_setId, [JR.lget(f, :id)])
         JR.call(this, :jm_setName, [JR.lget(f, :name)])
     end)
-  end
-
-  def jnew(p_id, p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_id, p_name)
-    this
   end
 
 
@@ -58,7 +58,7 @@ defmodule Input do
   end
 
 
-  def jm_setId(this, p_key) do
+  def jm_setId(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,7 +79,7 @@ defmodule Input do
   end
 
 
-  def jm_setName(this, p_keyName) do
+  def jm_setName(this, p_keyName) when (is_binary(p_keyName) or is_nil(p_keyName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

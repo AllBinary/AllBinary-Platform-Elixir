@@ -15,6 +15,7 @@
 
 defmodule BasicPopupMenuPaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
@@ -46,6 +47,12 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
   end
 
 
+  def jnew(p_rectangle, p_backgroundBasicColor, p_foregroundBasicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rectangle, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
   def jinit(this, p_rectangle, p_backgroundBasicColor, p_foregroundBasicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -65,12 +72,6 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
         end
         JR.call(this, :jm_init, [JR.lget(f, :rectangle)])
     end)
-  end
-
-  def jnew(p_rectangle, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_rectangle, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

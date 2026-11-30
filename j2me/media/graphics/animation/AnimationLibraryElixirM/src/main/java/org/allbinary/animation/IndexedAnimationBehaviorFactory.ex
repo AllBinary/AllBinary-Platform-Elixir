@@ -28,7 +28,13 @@ defmodule IndexedAnimationBehaviorFactory do
   end
 
 
-  def jinit(this, p_loopTotal, p_frameDelayTime) do
+  def jnew(p_loopTotal, p_frameDelayTime) when is_integer(p_loopTotal) and is_integer(p_frameDelayTime) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_loopTotal, p_frameDelayTime)
+    this
+  end
+
+  def jinit(this, p_loopTotal, p_frameDelayTime) when is_integer(p_loopTotal) and is_integer(p_frameDelayTime) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule IndexedAnimationBehaviorFactory do
         JR.put(this, :loopTotal, JR.lget(f, :loopTotal))
         JR.put(this, :frameDelayTime, JR.lget(f, :frameDelayTime))
     end)
-  end
-
-  def jnew(p_loopTotal, p_frameDelayTime) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_loopTotal, p_frameDelayTime)
-    this
   end
 
 

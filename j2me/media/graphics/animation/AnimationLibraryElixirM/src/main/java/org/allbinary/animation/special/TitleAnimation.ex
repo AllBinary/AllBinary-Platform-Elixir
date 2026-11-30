@@ -52,7 +52,7 @@ defmodule TitleAnimation do
   end
 
 
-  def jm_createAnimation(p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width) do
+  def jm_createAnimation(p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width) when is_integer(p_y) and is_integer(p_width) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -66,8 +66,16 @@ defmodule TitleAnimation do
     end)
   end
 
+  def jm_createAnimation(a1, a2, a3, a4, a5, a6), do: JR.scall(SpecialAnimation, :jm_createAnimation, [a1, a2, a3, a4, a5, a6])
 
-  def jinit(this, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior) do
+
+  def jnew(p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior) when is_integer(p_y) and is_integer(p_width) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior) when is_integer(p_y) and is_integer(p_width) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -90,12 +98,6 @@ defmodule TitleAnimation do
         JR.put(this, :widthP, JR.lget(f, :width))
         JR.call(this, :jm_reset, [])
     end)
-  end
-
-  def jnew(p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior)
-    this
   end
 
 
@@ -174,7 +176,7 @@ defmodule TitleAnimation do
   end
 
 
-  def jm_setFrame(this, p_frame) do
+  def jm_setFrame(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -186,6 +188,8 @@ defmodule TitleAnimation do
         end)
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(SpecialAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_setLastFrame(this) do
@@ -223,7 +227,7 @@ defmodule TitleAnimation do
   end
 
 
-  def jm_paintFrameXY(this, p_graphics, p_frame, p_x, p_y) do
+  def jm_paintFrameXY(this, p_graphics, p_frame, p_x, p_y) when is_integer(p_frame) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -237,8 +241,10 @@ defmodule TitleAnimation do
     end)
   end
 
+  def jm_paintFrameXY(this, a1, a2, a3, a4), do: JR.scall(SpecialAnimation, :jm_paintFrameXY, [this, a1, a2, a3, a4])
 
-  def jm_paintXY(this, p_graphics, p_ax, p_ay) do
+
+  def jm_paintXY(this, p_graphics, p_ax, p_ay) when is_integer(p_ax) and is_integer(p_ay) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -263,6 +269,8 @@ defmodule TitleAnimation do
         end)
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(SpecialAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

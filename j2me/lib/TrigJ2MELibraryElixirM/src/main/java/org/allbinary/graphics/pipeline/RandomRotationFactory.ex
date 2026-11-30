@@ -50,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RandomRot
   end
 
 
-  def jm_getInstanceList(this, p_vector, p_howMuch) do
+  def jm_getInstanceList(this, p_vector, p_howMuch) when is_integer(p_howMuch) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -65,7 +65,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RandomRot
   end
 
 
-  def jm_getNextRandomAngle(this, p_howMuch) do
+  def jm_getNextRandomAngle(this, p_howMuch) when is_integer(p_howMuch) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -1,37 +1,47 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('ScrollMapGameInputProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ScrollMapGameInputProcessor do
+  def jsuper(), do: GameInputProcessor
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GameInputProcessor', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :scrollMapPlayerGameInput, nil)
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, scrollMapPlayerGameInput}, undefined),
-    ok.
 
+  def jnew(p_scrollMapPlayerGameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_scrollMapPlayerGameInput)
+    this
+  end
 
-new(ScrollMapPlayerGameInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ScrollMapPlayerGameInput),
-    This.
+  def jinit(this, p_scrollMapPlayerGameInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :scrollMapPlayerGameInput, p_scrollMapPlayerGameInput)
+      GameInputProcessor.jinit(this)
+      jinitfields(this)
+        JR.put(this, :scrollMapPlayerGameInput, JR.lget(f, :scrollMapPlayerGameInput))
+    end)
+  end
+end
 
-'$init'(This, ScrollMapPlayerGameInput) ->
-    'GameInputProcessor':'$init'(This),
-    init_fields(This),
-        put({This, scrollMapPlayerGameInput}, ScrollMapPlayerGameInput).
 

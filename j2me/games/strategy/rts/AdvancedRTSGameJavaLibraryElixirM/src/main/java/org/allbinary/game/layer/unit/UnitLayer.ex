@@ -1,891 +1,1192 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.unit
-% import javax.microedition.lcdui.Canvas
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.J2MEUtil
-% import org.allbinary.ag.weapon.media.audio.ExplosionBasicSound
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationInterfaceFactoryInterface
-% import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
-% import org.allbinary.animation.IndexedAnimation
-% import org.allbinary.animation.NullAnimationFactory
-% import org.allbinary.animation.NullIndexedAnimationFactory
-% import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
-% import org.allbinary.animation.RotationAnimation
-% import org.allbinary.animation.caption.CaptionAnimationHelper
-% import org.allbinary.animation.caption.CaptionAnimationHelperBase
-% import org.allbinary.animation.vector.AdjustedCircleAnimation
-% import org.allbinary.direction.Direction
-% import org.allbinary.game.combat.damage.DamageFloaters
-% import org.allbinary.game.combat.damage.PtsDamageFloaters
-% import org.allbinary.game.combat.weapon.WeaponProperties
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.GameFeatureFactory
-% import org.allbinary.game.graphics.hud.BasicHudFactory
-% import org.allbinary.game.health.Health
-% import org.allbinary.game.health.HealthBar
-% import org.allbinary.game.health.HealthBarTwodAnimation
-% import org.allbinary.game.identification.Group
-% import org.allbinary.game.identification.GroupCommonFactory
-% import org.allbinary.game.input.event.GameKeyEvent
-% import org.allbinary.game.input.event.GameKeyEventFactory
-% import org.allbinary.game.input.event.GameKeyEventUtil
-% import org.allbinary.game.input.form.VisibleCellPositionsSingleton
-% import org.allbinary.game.input.form.WaypointRTSFormInput
-% import org.allbinary.game.layer.AdvancedRTSGameLayer
-% import org.allbinary.game.layer.AdvancedRTSProperties
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.game.layer.LayerCaptionResources
-% import org.allbinary.game.layer.LinePathRelativeAnimation
-% import org.allbinary.game.layer.PathAnimation
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.game.layer.RTSLayer2LogHelper
-% import org.allbinary.game.layer.RTSLayer2SelectedLogHelper
-% import org.allbinary.game.layer.RTSLayerEvent
-% import org.allbinary.game.layer.RTSLayerHudPaintable
-% import org.allbinary.game.layer.RTSLayerLogHelper
-% import org.allbinary.game.layer.RTSLayerSelectedLogHelper
-% import org.allbinary.game.layer.RTSPlayerLayerInterface
-% import org.allbinary.game.layer.SelectionHudPaintable
-% import org.allbinary.game.layer.SensorActionFactory
-% import org.allbinary.game.layer.SteeringVisitor
-% import org.allbinary.game.layer.TiledLayerUtil
-% import org.allbinary.game.layer.VehicleFrictionProperties
-% import org.allbinary.game.layer.VehicleProperties
-% import org.allbinary.game.layer.WaypointBehaviorBase
-% import org.allbinary.game.layer.building.BuildingLayer
-% import org.allbinary.game.layer.building.event.BuildingEventHandler
-% import org.allbinary.game.layer.building.event.BuildingEventListenerInterface
-% import org.allbinary.game.layer.capital.event.CapitalEvent
-% import org.allbinary.game.layer.capital.event.CapitalEventHandlerFactory
-% import org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil
-% import org.allbinary.game.layer.special.SpecialDownGameInputProcessor
-% import org.allbinary.game.layer.special.SpecialFireGameInputProcessor
-% import org.allbinary.game.layer.special.SpecialLeftGameInputProcessor
-% import org.allbinary.game.layer.special.SpecialRightGameInputProcessor
-% import org.allbinary.game.layer.special.SpecialUpGameInputProcessor
-% import org.allbinary.game.layer.waypoint.MultipassNoCacheWaypoint
-% import org.allbinary.game.layer.waypoint.NoCacheWaypoint
-% import org.allbinary.game.layer.waypoint.WaypointBase
-% import org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory
-% import org.allbinary.game.multiplayer.layer.RemoteInfo
-% import org.allbinary.game.part.weapon.BasicWeaponPart
-% import org.allbinary.game.part.weapon.SalvoInterface
-% import org.allbinary.game.physics.velocity.VelocityProperties
-% import org.allbinary.game.tracking.TrackingEvent
-% import org.allbinary.game.tracking.TrackingEventHandler
-% import org.allbinary.game.tracking.TrackingEventListenerInterface
-% import org.allbinary.graphics.CellPositionFactory
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.Rectangle
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.paint.NullPaintable
-% import org.allbinary.graphics.paint.Paintable
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.layer.Layer
-% import org.allbinary.layer.LayerInterfaceFactoryInterface
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.math.BasicDecimal
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.math.FrameUtil
-% import org.allbinary.math.LayerDistanceUtil
-% import org.allbinary.math.NamedAngle
-% import org.allbinary.media.audio.AttackSound
-% import org.allbinary.media.audio.SecondaryPlayerQueueFactory
-% import org.allbinary.media.audio.Sound
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap
-% import org.allbinary.string.CommonPhoneStrings
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.util.BasicArrayListS
-% import org.allbinary.view.ViewPositionBase
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
--module('UnitLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements BuildingEventListenerInterface
-% implements TrackingEventListenerInterface
+defmodule UnitLayer do
+  def jsuper(), do: AdvancedRTSGameLayer
+  def jinterfaces(), do: [BuildingEventListenerInterface, TrackingEventListenerInterface]
+def jstatic_partialPositionList(), do: JR.static_get(__MODULE__, :partialPositionList, fn -> BasicArrayListS.jnew(4) end)
+  def jstatic_set_partialPositionList(value), do: JR.static_put(__MODULE__, :partialPositionList, value)
+def jstatic_SENSOR_RANGE_MULTIPLIER(), do: JR.static_get(__MODULE__, :SENSOR_RANGE_MULTIPLIER, fn -> 6 end)
+  def jstatic_set_SENSOR_RANGE_MULTIPLIER(value), do: JR.static_put(__MODULE__, :SENSOR_RANGE_MULTIPLIER, value)
+def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
+  def jstatic_set_MOVE(value), do: JR.static_put(__MODULE__, :MOVE, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AdvancedRTSGameLayer', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, partialPositionList}, 'BasicArrayListS':new(4)),
-    put({?MODULE, 'SENSOR_RANGE_MULTIPLIER'}, 6),
-    put({?MODULE, 'MOVE'}, "Moving"),
-    ok.
-
-init_fields(This) ->
-    put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
-    put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
-    put({This, layerPartialCellPositionsUtil}, 'LayerPartialCellPositionsUtil':getInstance()),
-    put({This, layerDistanceUtil}, 'LayerDistanceUtil':getInstance()),
-    put({This, angleFactory}, 'AngleFactory':getInstance()),
-    put({This, cellPositionFactory}, 'CellPositionFactory':getInstance()),
-    put({This, maxResourceLoad}, 0),
-    put({This, vehicleProperties}, undefined),
-    put({This, accelerationBasicDecimal}, 'BasicDecimal':new(1600)),
-    put({This, decelerationBasicDecimal}, 'BasicDecimal':new((-1000))),
-    put({This, trackingEvent}, undefined),
-    put({This, damageFloaters}, undefined),
-    put({This, damageFloatersPaintableInterface}, undefined),
-    put({This, healthBar}, undefined),
-    put({This, moveSoundInterface}, undefined),
-    put({This, initResourceAnimation}, undefined),
-    put({This, resourceAnimation}, (fun(Target_N69773) -> (get({Target_N69773, '$class'})):getInstance(Target_N69773, 0) end)('NullIndexedAnimationFactory':getFactoryInstance())),
-    put({This, initPathAnimation}, undefined),
-    put({This, pathAnimation}, (fun(Target_N69877) -> (get({Target_N69877, '$class'})):getInstance(Target_N69877, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    put({This, captionAnimationHelper}, 'CaptionAnimationHelper':new((fun(Target_N69955) -> (get({Target_N69955, '$class'})):getInstance(Target_N69955, 0) end)((fun(Target_N69962) -> (get({Target_N69962, '$class'})):get(Target_N69962, get({'LayerCaptionResources':getInstance(), 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance())), (-23), (-25), 6, 0)),
-    put({This, decalAnimation}, undefined),
-    put({This, waypointLayerInterfaceFactoryInterface}, undefined),
-    put({This, resourceLoad}, 0),
-    put({This, weaponRange}, 0),
-    put({This, rtsLogHelper}, 'RTSLayerLogHelper':getInstance()),
-    put({This, rotationAnimationInterfaceP}, undefined),
-    put({This, movementAngle}, get({get({This, angleFactory}), 'NOT_ANGLE'})),
-    put({This, steeringInsideGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, sensorGeographicMapCellPositionList}, 'BasicArrayListD':new()),
-    put({This, 'CAPITAL_EVENT'}, 'CapitalEvent':new(This)),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :basicColorFactory, nil)
+    JR.put(this, :groupCommonFactory, nil)
+    JR.put(this, :layerPartialCellPositionsUtil, nil)
+    JR.put(this, :layerDistanceUtil, nil)
+    JR.put(this, :angleFactory, nil)
+    JR.put(this, :cellPositionFactory, nil)
+    JR.put(this, :maxResourceLoad, 0)
+    JR.put(this, :vehicleProperties, nil)
+    JR.put(this, :accelerationBasicDecimal, nil)
+    JR.put(this, :decelerationBasicDecimal, nil)
+    JR.put(this, :trackingEvent, nil)
+    JR.put(this, :damageFloaters, nil)
+    JR.put(this, :damageFloatersPaintableInterface, nil)
+    JR.put(this, :healthBar, nil)
+    JR.put(this, :moveSoundInterface, nil)
+    JR.put(this, :initResourceAnimation, nil)
+    JR.put(this, :resourceAnimation, nil)
+    JR.put(this, :initPathAnimation, nil)
+    JR.put(this, :pathAnimation, nil)
+    JR.put(this, :captionAnimationHelper, nil)
+    JR.put(this, :decalAnimation, nil)
+    JR.put(this, :waypointLayerInterfaceFactoryInterface, nil)
+    JR.put(this, :resourceLoad, 0)
+    JR.put(this, :weaponRange, 0)
+    JR.put(this, :rtsLogHelper, nil)
+    JR.put(this, :rotationAnimationInterfaceP, nil)
+    JR.put(this, :movementAngle, nil)
+    JR.put(this, :steeringInsideGeographicMapCellPosition, nil)
+    JR.put(this, :sensorGeographicMapCellPositionList, nil)
+    JR.put(this, :CAPITAL_EVENT, nil)
+        JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
+        JR.put(this, :layerPartialCellPositionsUtil, LayerPartialCellPositionsUtil.jm_getInstance())
+        JR.put(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
+        JR.put(this, :angleFactory, AngleFactory.jm_getInstance())
+        JR.put(this, :cellPositionFactory, CellPositionFactory.jm_getInstance())
+        
+        
+        JR.put(this, :accelerationBasicDecimal, BasicDecimal.jnew(1600))
+        JR.put(this, :decelerationBasicDecimal, BasicDecimal.jnew(-1000))
+        
+        JR.put(this, :damageFloaters, nil)
+        JR.put(this, :damageFloatersPaintableInterface, nil)
+        JR.put(this, :healthBar, nil)
+        
+        
+        JR.put(this, :resourceAnimation, JR.call(NullIndexedAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        
+        JR.put(this, :pathAnimation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.put(this, :captionAnimationHelper, CaptionAnimationHelper.jnew(JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(LayerCaptionResources.jm_getInstance(), :RESOURCE)]), :jm_getInstance, [0]), -23, -25, 6, 0))
+        
+        
+        JR.put(this, :resourceLoad, 0)
+        JR.put(this, :weaponRange, 0)
+        JR.put(this, :rtsLogHelper, RTSLayerLogHelper.jm_getInstance())
+        
+        JR.put(this, :movementAngle, JR.get(JR.get(this, :angleFactory), :NOT_ANGLE))
+        JR.put(this, :steeringInsideGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :sensorGeographicMapCellPositionList, BasicArrayListD.jnew())
+        JR.put(this, :CAPITAL_EVENT, CapitalEvent.jnew(this))
+    nil
+  end
 
 
-new(RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, VehicleProperties, HealthInterface, MaxResourceLoad, MoveSoundInterface, WaypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, DecalAnimationInterfaceFactoryInterface, ResourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, Direction, X, Y, Z, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y), is_integer(Z) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, VehicleProperties, HealthInterface, MaxResourceLoad, MoveSoundInterface, WaypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, DecalAnimationInterfaceFactoryInterface, ResourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, Direction, X, Y, Z, ViewPosition),
-    This.
+  def jnew(p_remoteInfo, p_parentLayer, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_vehicleProperties, p_healthInterface, p_maxResourceLoad, p_moveSoundInterface, p_waypointLayerInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_decalAnimationInterfaceFactoryInterface, p_resourceAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_direction, p_x, p_y, p_z, p_viewPosition) when (is_binary(p_rootName) or is_nil(p_rootName)) and (is_binary(p_name) or is_nil(p_name)) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_remoteInfo, p_parentLayer, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_vehicleProperties, p_healthInterface, p_maxResourceLoad, p_moveSoundInterface, p_waypointLayerInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_decalAnimationInterfaceFactoryInterface, p_resourceAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_direction, p_x, p_y, p_z, p_viewPosition)
+    this
+  end
 
-'$init'(This, RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, VehicleProperties, HealthInterface, MaxResourceLoad, MoveSoundInterface, WaypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, DecalAnimationInterfaceFactoryInterface, ResourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, Direction, X, Y, Z, ViewPosition) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), (is_list(RootName) orelse RootName =:= undefined), (is_list(Name) orelse Name =:= undefined), is_integer(X), is_integer(Y), is_integer(Z) ->
-        'AdvancedRTSGameLayer':'$init'(This, RemoteInfo, ParentLayer, AdvancedRTSProperties, GroupInterface, RootName, Name, HealthInterface, 'WaypointRTSFormInput':new(GroupInterface, true), AnimationInterfaceFactoryInterface, EmptyAnimationInterfaceFactoryInterface, BaseAnimationInterfaceFactoryInterface, BuildAnimationInterfaceFactoryInterface, VerticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, Rectangle, X, Y, ViewPosition),
-        init_fields(This),
-        (get({This, '$class'})):setCollidableInferface(This, 'CollidableUnitBehavior':new(true)),
-        put({This, waypointLayerInterfaceFactoryInterface}, WaypointLayerInterfaceFactoryInterface),
-        put({This, maxResourceLoad}, (get({MaxResourceLoad, '$class'})):shortValue(MaxResourceLoad)),
-        put({This, moveSoundInterface}, MoveSoundInterface),
-        case (fun(Target_N70735) -> (get({Target_N70735, '$class'})):isFeature(Target_N70735, get({'GameFeatureFactory':getInstance(), 'DAMAGE_FLOATERS'})) end)('Features':getInstance()) of
-            true ->
-            put({This, damageFloaters}, 'PtsDamageFloaters':new(This)),
-            put({This, damageFloatersPaintableInterface}, get({This, damageFloaters}));
-            false ->
-            put({This, damageFloatersPaintableInterface}, 'NullPaintable':getInstance()),
-            put({This, damageFloaters}, 'DamageFloaters':new())
-        end,
-        case (fun(Target_N70941) -> (get({Target_N70941, '$class'})):isFeature(Target_N70941, get({'GameFeatureFactory':getInstance(), 'HEALTH_BARS'})) end)('Features':getInstance()) of
-            true ->
-            put({This, healthBar}, 'HealthBar':new(This, (get({This, '$class'})):getHealthInterface(This), 'HealthBarTwodAnimation':new(This, get({'BasicHudFactory':getInstance(), 'BOTTOMLEFT'})), (-1)));
-            false ->
-            put({This, healthBar}, 'NullPaintable':getInstance())
-        end,
-        put({This, decalAnimation}, (get({DecalAnimationInterfaceFactoryInterface, '$class'})):getInstance(DecalAnimationInterfaceFactoryInterface, 0)),
-        put({This, initResourceAnimation}, (get({ResourceAnimationInterfaceFactoryInterface, '$class'})):getInstance(ResourceAnimationInterfaceFactoryInterface, 0)),
-        (get({get({This, initResourceAnimation}), '$class'})):setFrameByDirection(get({This, initResourceAnimation}), Direction),
-        (get({get({This, decalAnimation}), '$class'})):setFrameByDirection(get({This, decalAnimation}), Direction),
-        put({This, rotationAnimationInterfaceP}, get({This, indexedButShouldBeRotationAnimationInterface})),
-        (get({get({This, rotationAnimationInterfaceP}), '$class'})):setFrameByDirection(get({This, rotationAnimationInterfaceP}), Direction),
-        (get({This, '$class'})):setMaxLevel(This, 12),
-        put({This, vehicleProperties}, VehicleProperties),
-        put({This, trackingEvent}, 'TrackingEvent':new(This)),
-        put({This, initPathAnimation}, 'PathAnimation':new(This, 'LinePathRelativeAnimation':getInstance())).
-
-% throws Exception
-setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        'AdvancedRTSGameLayer':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
-        (get({get({This, initPathAnimation}), '$class'})):setAllBinaryGameLayerManager(get({This, initPathAnimation}), AllBinaryGameLayerManager).
-
-% throws Exception
-updateWaypointBehavior(This, GeographicMapInterface) ->
-        Hashtable = (fun(Target_N72345) -> (get({Target_N72345, '$class'})):createHashtable(Target_N72345) end)('StdUtil':getInstance()),
-        (get({Hashtable, '$class'})):put(Hashtable, get({get({This, groupCommonFactory}), 'ID'}), (get({This, '$class'})):getGroupInterface(This)),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'Layer', 'ID'}), This),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'AllBinaryGameLayerManager', 'ID'}), get({This, allBinaryGameLayerManagerP})),
-        (get({This, '$class'})):setWaypointBehavior(This, 'UnitWaypointBehavior2':new(This, (get({get({This, waypointLayerInterfaceFactoryInterface}), '$class'})):getNextInstance(get({This, waypointLayerInterfaceFactoryInterface}), Hashtable, get({This, x}), get({This, y}), get({This, z})))),
-        Features = 'Features':getInstance(),
-        Waypoint = case 'J2MEUtil':isHTML() of true -> 'MultipassNoCacheWaypoint':new(This, 'AttackSound':getInstance()); false -> 'NoCacheWaypoint':new(This, 'AttackSound':getInstance()) end,
-        (fun(Target_N72835) -> (get({Target_N72835, '$class'})):setWaypoint(Target_N72835, Waypoint) end)((get({This, '$class'})):getWaypointBehavior(This)),
-        'AdvancedRTSGameLayer':updateWaypointBehavior(This, GeographicMapInterface),
-        (get({This, '$class'})):initRangeHack(This).
-
-% throws Exception
-construct(This, RtsPlayerLayerInterface) ->
-        'AdvancedRTSGameLayer':construct(This, RtsPlayerLayerInterface),
-        (fun(Target_N73010) -> (get({Target_N73010, '$class'})):addListenerInterface(Target_N73010, This) end)('TrackingEventHandler':getInstance()),
-        (fun(Target_N73044) -> (get({Target_N73044, '$class'})):addListenerInterface(Target_N73044, (get({This, '$class'})):getUnitWaypointBehavior(This)) end)('WaypointEventHandlerFactory':getInstance(array:get(0, (get({This, '$class'})):getGroupInterface(This)))),
-        (fun(Target_N73108) -> (get({Target_N73108, '$class'})):addListenerInterface(Target_N73108, This) end)('BuildingEventHandler':getInstance()),
-        (fun(Target_N73142) -> (get({Target_N73142, '$class'})):setCurrentPathGeographicMapCellPosition(Target_N73142, (get({This, '$class'})):getCurrentGeographicMapCellPosition(This)) end)((get({This, '$class'})):getUnitWaypointBehavior(This)),
-        (get({This, '$class'})):updateSensorGeographicMapCellPositionList(This),
-        (fun(Target_N73194) -> (get({Target_N73194, '$class'})):setLastPathGeographicMapCellPosition(Target_N73194, (fun(Target_N73214) -> (get({Target_N73214, '$class'})):getCurrentPathGeographicMapCellPosition(Target_N73214) end)((get({This, '$class'})):getUnitWaypointBehavior(This))) end)((get({This, '$class'})):getUnitWaypointBehavior(This)).
-
-% throws Exception
-updateSensorGeographicMapCellPositionList(This) ->
-        case (fun(Target_N73352) -> (get({Target_N73352, '$class'})):shouldProcess(Target_N73352) end)('VisibleCellPositionsSingleton':getInstance()) of
-            true ->
-            CurrentGeographicMapCellPosition = (get({This, '$class'})):getCurrentGeographicMapCellPosition(This),
-            (get({get({This, sensorGeographicMapCellPositionList}), '$class'})):clear(get({This, sensorGeographicMapCellPositionList})),
-            (get({get({This, sensorGeographicMapCellPositionList}), '$class'})):add(get({This, sensorGeographicMapCellPositionList}), CurrentGeographicMapCellPosition),
-            SensorRange = (get({This, weaponRange}) * get({'UnitLayer', 'SENSOR_RANGE_MULTIPLIER'})),
-            GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-            GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-            TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-            TotalCells = (((SensorRange / (get({TiledLayer, '$class'})):getCellHeight(TiledLayer))) / 2),
-            GeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-            Column = (get({CurrentGeographicMapCellPosition, '$class'})):getColumn(CurrentGeographicMapCellPosition),
-            Row = (get({CurrentGeographicMapCellPosition, '$class'})):getRow(CurrentGeographicMapCellPosition),
-            put({local, lastColumn}, (Column + TotalCells)),
-            put({local, lastRow}, (Row + TotalCells)),
-            case (get({local, lastColumn}) > (get({TiledLayer, '$class'})):getColumns(TiledLayer)) of
-                true ->
-                put({local, lastColumn}, (get({TiledLayer, '$class'})):getColumns(TiledLayer));
-                false -> ok
-            end,
-            case (get({local, lastRow}) > (get({TiledLayer, '$class'})):getRows(TiledLayer)) of
-                true ->
-                put({local, lastRow}, (get({TiledLayer, '$class'})):getRows(TiledLayer));
-                false -> ok
-            end,
-            put({local, firstColumn}, (Column - TotalCells)),
-            put({local, firstRow}, (Row - TotalCells)),
-            case (get({local, firstColumn}) < 0) of
-                true ->
-                put({local, firstColumn}, 0);
-                false -> ok
-            end,
-            case (get({local, firstRow}) < 0) of
-                true ->
-                put({local, firstRow}, 0);
-                false -> ok
-            end,
-            lists:foreach(fun(Index) ->
-                lists:foreach(fun(Index2) ->
-                    GeographicMapCellPosition = (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Index, Index2),
-                    case (not (get({get({This, sensorGeographicMapCellPositionList}), '$class'})):contains(get({This, sensorGeographicMapCellPositionList}), GeographicMapCellPosition)) of
-                        true ->
-                        (get({get({This, sensorGeographicMapCellPositionList}), '$class'})):add(get({This, sensorGeographicMapCellPositionList}), GeographicMapCellPosition);
-                        false -> ok
-                    end
-                end, lists:seq((get({local, lastRow}) - 1), get({local, firstRow}), -1))
-            end, lists:seq((get({local, lastColumn}) - 1), get({local, firstColumn}), -1));
-            false -> ok
-        end.
-
-getSensorGeographicMapCellPositionList(This) ->
-        get({This, sensorGeographicMapCellPositionList}).
-
-select(This) ->
-        put({This, pathAnimation}, get({This, initPathAnimation})),
-        'AdvancedRTSGameLayer':select(This).
-
-deselect(This) ->
-        put({This, pathAnimation}, (fun(Target_N74863) -> (get({Target_N74863, '$class'})):getInstance(Target_N74863, 0) end)('NullAnimationFactory':getFactoryInstance())),
-        'AdvancedRTSGameLayer':deselect(This).
-
-setSelected(This, Selected) when is_boolean(Selected) ->
-        'AdvancedRTSGameLayer':setSelected(This, Selected),
-        case Selected of
-            true ->
-            case get({This, debug}) of
-                true ->
-                put({This, rtsLogHelper}, 'RTSLayerSelectedLogHelper':getInstance());
-                false -> ok
-            end,
-            put({This, rtsLayer2LogHelper}, 'RTSLayer2SelectedLogHelper':getInstance());
-            false ->
-            case get({This, debug}) of
-                true ->
-                put({This, rtsLogHelper}, 'RTSLayerLogHelper':getInstance());
-                false -> ok
-            end,
-            put({This, rtsLayer2LogHelper}, 'RTSLayer2LogHelper':getInstance())
-        end.
-
-% throws Exception
-setClosestGeographicMapCellHistory(This, PathsList) ->
-        (get({get({This, rtsLogHelper}), '$class'})):setClosestGeographicMapCellHistory(get({This, rtsLogHelper}), This, PathsList),
-        put({local, closestIndex}, (-1)),
-        put({local, shortestDistance}, get({'Integer', 'MAX_VALUE'})),
-        put({local, currentDistance}, get({'Integer', 'MAX_VALUE'})),
-        lists:foreach(fun(Index) ->
-            put({local, geographicMapCellPositionBasicArrayList}, (get({PathsList, '$class'})):get(PathsList, Index)),
-            put({local, geographicMapCellPosition}, (get({get({local, geographicMapCellPositionBasicArrayList}), '$class'})):get(get({local, geographicMapCellPositionBasicArrayList}), ((get({get({local, geographicMapCellPositionBasicArrayList}), '$class'})):size(get({local, geographicMapCellPositionBasicArrayList})) - 1))),
-            put({local, currentDistance}, (get({get({This, layerDistanceUtil}), '$class'})):getDistanceAt(get({This, layerDistanceUtil}), This, (get({get({local, geographicMapCellPosition}), '$class'})):getMidPoint(get({local, geographicMapCellPosition})))),
-            case (get({local, currentDistance}) < get({local, shortestDistance})) of
-                true ->
-                put({local, shortestDistance}, get({local, currentDistance})),
-                put({local, closestIndex}, Index);
-                false -> ok
-            end
-        end, lists:seq(((get({PathsList, '$class'})):size(PathsList) - 1), 0, -1)),
-        case (get({local, closestIndex}) >= 0) of
-            true ->
-            put({local, geographicMapCellPositionBasicArrayList}, (get({PathsList, '$class'})):get(PathsList, get({local, closestIndex}))),
-            put({local, geographicMapCellPosition}, (get({get({local, geographicMapCellPositionBasicArrayList}), '$class'})):get(get({local, geographicMapCellPositionBasicArrayList}), 0)),
-            (get({This, '$class'})):teleportTo(This, get({local, geographicMapCellPosition}));
-            false -> ok
-        end.
-
-% throws Exception
-init(This, GeographicMapCellHistory, GeographicMapCellPositionBasicArrayList) ->
-        (get({GeographicMapCellHistory, '$class'})):trackAll(GeographicMapCellHistory, GeographicMapCellPositionBasicArrayList).
-
-onMovement(This, TrackingEvent) ->
-        try
-            LayerInterface = (get({TrackingEvent, '$class'})):getLayerInterface(TrackingEvent),
-            case (array:get(0, (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface)) =/= array:get(0, (get({This, '$class'})):getGroupInterface(This))) of
-                true ->
-                (fun(Target_N76312) -> (get({Target_N76312, '$class'})):add(Target_N76312, LayerInterface) end)((fun(Target_N76319) -> (get({Target_N76319, '$class'})):getPossibleTargetList(Target_N76319) end)((get({This, '$class'})):getUnitWaypointBehavior(This))),
-                (get({LayerInterface, '$class'})):onMovementFound(LayerInterface, (get({This, '$class'})):getTrackingEvent(This));
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onMovement", E)
-        end.
-
-% throws Exception
-onMovementFound(This, TrackingEvent) ->
-        LayerInterface = (get({TrackingEvent, '$class'})):getLayerInterface(TrackingEvent),
-        case (array:get(0, (get({LayerInterface, '$class'})):getGroupInterface(LayerInterface)) =/= array:get(0, (get({This, '$class'})):getGroupInterface(This))) of
-            true ->
-            (fun(Target_N76674) -> (get({Target_N76674, '$class'})):add(Target_N76674, LayerInterface) end)((fun(Target_N76681) -> (get({Target_N76681, '$class'})):getPossibleTargetList(Target_N76681) end)((get({This, '$class'})):getUnitWaypointBehavior(This)));
-            false -> ok
-        end.
-
-initRangeHack(This) ->
-        BasicWeaponPart = array:get(0, (get({This, '$class'})):getPartInterfaceArray(This)),
-        WeaponProperties = (get({BasicWeaponPart, '$class'})):getWeaponProperties(BasicWeaponPart),
-        put({This, weaponRange}, (get({WeaponProperties, '$class'})):getRange(WeaponProperties)),
-        put({This, initRangeAnimation}, 'AdjustedCircleAnimation':createW(get({This, weaponRange}), get({This, weaponRange}), (get({This, '$class'})):getWidth(This), get({get({This, basicColorFactory}), 'GREEN'}))),
-        SensorRange = (get({This, weaponRange}) * get({'UnitLayer', 'SENSOR_RANGE_MULTIPLIER'})),
-        put({This, initSensorRangeAnimation}, 'AdjustedCircleAnimation':createW(SensorRange, SensorRange, (get({This, '$class'})):getWidth(This), get({get({This, basicColorFactory}), 'RED'}))),
-        (fun(Target_N77228) -> (get({Target_N77228, '$class'})):initRange(Target_N77228, get({This, weaponRange})) end)((get({This, '$class'})):getUnitWaypointBehavior(This)),
-        put({get({This, fireTimeHelper}), delay}, (trunc((get({WeaponProperties, '$class'})):getReloadTime(WeaponProperties)))).
-
-% throws Exception
-processBuiltTick(This, AllBinaryLayerManager) ->
-        case (not (fun(Target_N77350) -> (get({Target_N77350, '$class'})):isAlive(Target_N77350) end)((get({This, '$class'})):getHealthInterface(This))) of
-            true ->
-            case (get({This, '$class'})):isReadyForExplosion(This) of
-                true ->
-                CurrentFrame = (get({get({This, destroyAnimationInterface}), '$class'})):getFrame(get({This, destroyAnimationInterface})),
-                Size = ((get({get({This, destroyAnimationInterface}), '$class'})):getSize(get({This, destroyAnimationInterface})) - 1),
-                case (CurrentFrame =:= Size) of
-                    true ->
-                    case (not (fun(Target_N77797) -> (get({Target_N77797, '$class'})):isAlive(Target_N77797) end)((get({This, '$class'})):getHealthInterface(This))) of
-                        true ->
-                        (get({This, '$class'})):setDestroyed(This, true);
-                        false -> ok
-                    end;
-                    false ->
-                    (get({get({This, destroyAnimationInterface}), '$class'})):nextFrame(get({This, destroyAnimationInterface}))
-                end;
-                false ->
-                (get({This, '$class'})):setAnimationInterface(This, get({This, destroyAnimationInterface})),
-                (fun(Target_N77463) -> (get({Target_N77463, '$class'})):add(Target_N77463, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
-                (get({get({This, shakeListener}), '$class'})):onSmallShakeEvent(get({This, shakeListener})),
-                (get({get({This, vibration}), '$class'})):vibrate(get({This, vibration}), get({This, duration}), 0, 0),
-                (get({This, '$class'})):setReadyForExplosion(This, true)
-            end;
-            false ->
-            'AdvancedRTSGameLayer':processBuiltTick(This, AllBinaryLayerManager)
-        end,
-        (get({get({This, captionAnimationHelper}), '$class'})):tick(get({This, captionAnimationHelper})),
-        (fun(Target_N77890) -> (get({Target_N77890, '$class'})):processTick(Target_N77890, AllBinaryLayerManager) end)((get({This, '$class'})):getUnitWaypointBehavior(This)).
-
-teleportTo(This, GeographicMapCellPosition) ->
-        Point = (get({GeographicMapCellPosition, '$class'})):getMidPoint(GeographicMapCellPosition),
-        (get({This, '$class'})):setPosition(This, ((get({Point, '$class'})):getX(Point) - (get({This, '$class'})):getHalfWidth(This)), ((get({Point, '$class'})):getY(Point) - (get({This, '$class'})):getHalfHeight(This)), get({This, z})).
-
-% throws Exception
-getCurrentGeographicMapCellPosition(This) ->
-        GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        GeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, (get({This, x}) + (get({This, '$class'})):getHalfWidth(This)), (get({This, y}) + (get({This, '$class'})):getHalfHeight(This))),
-        RaceTrackGeographicMap = GeographicMapInterface,
-        case (not (get({RaceTrackGeographicMap, '$class'})):isValid(RaceTrackGeographicMap, GeographicMapCellPosition)) of
-            true ->
-            erlang:error({'Exception', lists:concat(["Position is not really on the map: ", GeographicMapCellPosition])});
-            false -> ok
-        end,
-        GeographicMapCellPosition.
-
-% throws Exception
-fire(This, LayerManager, GameKeyEvent) ->
-        case (get({get({This, fireTimeHelper}), '$class'})):isTimeTNT(get({This, fireTimeHelper})) of
-            true ->
-            (get({This, '$class'})):fireAll(This, LayerManager);
-            false ->
-            (get({This, '$class'})):reload(This)
-        end.
-
-% throws Exception
-left(This) ->
-        (get({get({This, initResourceAnimation}), '$class'})):previousRotation(get({This, initResourceAnimation})),
-        (get({get({This, decalAnimation}), '$class'})):previousRotation(get({This, decalAnimation})),
-        (get({get({This, rotationAnimationInterfaceP}), '$class'})):previousRotation(get({This, rotationAnimationInterfaceP})).
-
-% throws Exception
-right(This) ->
-        (get({get({This, initResourceAnimation}), '$class'})):nextRotation(get({This, initResourceAnimation})),
-        (get({get({This, decalAnimation}), '$class'})):nextRotation(get({This, decalAnimation})),
-        (get({get({This, rotationAnimationInterfaceP}), '$class'})):nextRotation(get({This, rotationAnimationInterfaceP})).
-
-down(This) ->
-        VelocityProperties = (fun(Target_N79062) -> (get({Target_N79062, '$class'})):getVelocityProperties(Target_N79062) end)((get({This, '$class'})):getVehicleProperties(This)),
-        case (not (get({VelocityProperties, '$class'})):isOverXYMaxForwardVelocity(VelocityProperties)) of
-            true ->
-            (get({This, '$class'})):accelerate(This, get({This, decelerationBasicDecimal}));
-            false -> ok
-        end.
-
-up(This) ->
-        VelocityProperties = (fun(Target_N79212) -> (get({Target_N79212, '$class'})):getVelocityProperties(Target_N79212) end)((get({This, '$class'})):getVehicleProperties(This)),
-        case (not (get({VelocityProperties, '$class'})):isOverXYMaxForwardVelocity(VelocityProperties)) of
-            true ->
-            (get({This, '$class'})):accelerate(This, get({This, accelerationBasicDecimal}));
-            false -> ok
-        end.
-
-initInputProcessors(This) ->
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'RIGHT'}), 'SpecialRightGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'LEFT'}), 'SpecialLeftGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM0'}), 'SpecialFireGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_POUND'}), array:get(get({'Canvas', 'KEY_NUM0'}), get({This, inputProcessorArray})), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'DOWN'}), 'SpecialDownGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'UP'}), 'SpecialUpGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        'AdvancedRTSGameLayer':initInputProcessors(This).
-
-% throws Exception
-processInput(This, LayerManager) ->
-        List = (get({This, '$class'})):getGameKeyEventList(This),
-        Size = (get({List, '$class'})):size(List),
-        lists:foreach(fun(Index) ->
-            AnyType = (get({List, '$class'})):get(List, Index),
-            Key = 'GameKeyEventUtil':getKey(AnyType),
-            (fun(Target_N79966) -> (get({Target_N79966, '$class'})):processEvent(Target_N79966, LayerManager, get({'GameKeyEvent', 'NONE'})) end)(array:get(Key, get({This, inputProcessorArray})))
-        end, lists:seq(0, Size - 1)),
-        (get({List, '$class'})):clear(List),
-        (get({This, '$class'})):groundFriction(This),
-        (get({This, '$class'})):move(This).
-
-accelerate(This, Accelerate) ->
-        (fun(Target_N80211) -> (get({Target_N80211, '$class'})):addVelocityi(Target_N80211, (get({Accelerate, '$class'})):getUnscaled(Accelerate), trunc((fun(Target_N80258) -> (get({Target_N80258, '$class'})):getAngle(Target_N80258) end)((get({get({This, rotationAnimationInterfaceP}), '$class'})):getAngleInfoP(get({This, rotationAnimationInterfaceP})))), 90) end)((fun(Target_N80218) -> (get({Target_N80218, '$class'})):getVelocityProperties(Target_N80218) end)((get({This, '$class'})):getVehicleProperties(This))).
-
-% throws Exception
-fireAll(This, LayerManager) ->
-        AngleInfo = (get({get({This, rotationAnimationInterfaceP}), '$class'})):getAngleInfoP(get({This, rotationAnimationInterfaceP})),
-        Angle = trunc((((get({AngleInfo, '$class'})):getAngle(AngleInfo) + get({This, slightAngle})))),
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), (fun(Target_N80499) -> (get({Target_N80499, '$class'})):getAt(Target_N80499, 1) end)('SmallIntegerSingletonFactory':getInstance()), (fun(Target_N80530) -> (get({Target_N80530, '$class'})):getAt(Target_N80530, trunc((fun(Target_N80558) -> (get({Target_N80558, '$class'})):getValue(Target_N80558) end)((fun(Target_N80565) -> (get({Target_N80565, '$class'})):getAt(Target_N80565, Angle) end)('AngleFactory':getInstance())))) end)('SmallIntegerSingletonFactory':getInstance())),
-        SalvoInterface = array:get(0, (get({This, '$class'})):getPartInterfaceArray(This)),
-        (get({SalvoInterface, '$class'})):process(SalvoInterface, LayerManager, Angle, 90).
-
-downgrade(This) ->
-        case ((get({This, '$class'})):getLevel(This) > 1) of
-            true ->
-            'AdvancedRTSGameLayer':downgrade(This);
-            false -> ok
-        end.
-
-upgrade(This) ->
-        'AdvancedRTSGameLayer':upgrade(This),
-        (get({This, '$class'})):initRangeHack(This).
-
-groundFriction(This) ->
-        VehicleFrictionProperties = (fun(Target_N80964) -> (get({Target_N80964, '$class'})):getVehicleFrictionProperties(Target_N80964) end)((get({This, '$class'})):getVehicleProperties(This)),
-        (fun(Target_N81002) -> (get({Target_N81002, '$class'})):friction(Target_N81002, (fun(Target_N81030) -> (get({Target_N81030, '$class'})):getVelocityProperties(Target_N81030) end)((get({This, '$class'})):getVehicleProperties(This)), (get({VehicleFrictionProperties, '$class'})):getTireFrictionNominator(VehicleFrictionProperties)) end)((fun(Target_N81009) -> (get({Target_N81009, '$class'})):getVehicleFrictionProperties(Target_N81009) end)((get({This, '$class'})):getVehicleProperties(This))).
-
-% throws Exception
-trackTo(This, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        WaypointBehaviorBase = get({This, waypointBehaviorBase}),
-        NextUnvisitedPathGeographicMapCellPosition = (get({WaypointBehaviorBase, '$class'})):getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase),
-        Point = (get({NextUnvisitedPathGeographicMapCellPosition, '$class'})):getMidPoint(NextUnvisitedPathGeographicMapCellPosition),
-        Dx = ((((get({This, '$class'})):getXP(This) + (get({This, '$class'})):getHalfWidth(This))) - (get({Point, '$class'})):getX(Point)),
-        Dy = ((((get({This, '$class'})):getYP(This) + (get({This, '$class'})):getHalfHeight(This))) - (get({Point, '$class'})):getY(Point)),
-        (get({get({This, rtsLogHelper}), '$class'})):trackTo(get({This, rtsLogHelper}), This, NextUnvisitedPathGeographicMapCellPosition, Dx, Dy, Reason),
-        (get({This, '$class'})):trackToDXY(This, Dx, Dy).
-
-% throws Exception
-trackToDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        AngleOfTarget = 0,
-        (get({This, '$class'})):trackToDXYTargetAngle(This, Dx, Dy, AngleOfTarget).
-
-% throws Exception
-turnTo(This, Dx, Dy, TargetAngle) when is_integer(Dx), is_integer(Dy), is_integer(TargetAngle) ->
-        put({local, targetAngle}, TargetAngle),
-        try
-        WaypointBehaviorBase = get({This, waypointBehaviorBase}),
-        NextUnvisitedPathGeographicMapCellPosition = (get({WaypointBehaviorBase, '$class'})):getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase),
-        put({local, evading}, false),
-        case ((fun(Target_N81902) -> (get({Target_N81902, '$class'})):getSensorAction(Target_N81902) end)((get({This, '$class'})):getUnitWaypointBehavior(This)) =:= get({'SensorActionFactory':getInstance(), 'EVADE'})) of
-            true ->
-            (get({get({This, rtsLogHelper}), '$class'})):evade(get({This, rtsLogHelper}), This),
-            put({local, evading}, true),
-            put({local, targetAngle}, (get({local, targetAngle}) + 180));
-            false -> ok
-        end,
-        AngleInfo = (get({get({This, rotationAnimationInterfaceP}), '$class'})):getAngleInfoP(get({This, rotationAnimationInterfaceP})),
-        Angle = (fun(Target_N82104) -> (get({Target_N82104, '$class'})):adjustAngleToFrameAngle(Target_N82104, ((get({AngleInfo, '$class'})):getAngle(AngleInfo) - 270)) end)('FrameUtil':getInstance()),
-        (get({get({This, rtsLogHelper}), '$class'})):turnTo(get({This, rtsLogHelper}), This, Dx, Dy, AngleInfo, Angle, get({This, movementAngle}), get({local, evading}), get({local, targetAngle})),
-        GameKeyEventFactory = 'GameKeyEventFactory':getInstance(),
-        case ((Dx =:= 0) andalso (Dy =:= 0)) of
-            true ->
-            (get({get({This, rtsLogHelper}), '$class'})):doneMoving(get({This, rtsLogHelper}), This),
-            throw({'$return', true});
-            false ->
-            case ((trunc((get({get({This, movementAngle}), '$class'})):getValue(get({This, movementAngle})))) =:= Angle) of
-            true ->
-            case ((Dx > 0) andalso (get({This, movementAngle}) =:= get({get({This, angleFactory}), 'LEFT'}))) of
-                true ->
-                (get({get({This, rtsLogHelper}), '$class'})):movingLeft(get({This, rtsLogHelper}), This),
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((Dx < 0) andalso (get({This, movementAngle}) =:= get({get({This, angleFactory}), 'RIGHT'}))) of
-                true ->
-                (get({get({This, rtsLogHelper}), '$class'})):movingRight(get({This, rtsLogHelper}), This),
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((Dy > 0) andalso (get({This, movementAngle}) =:= get({get({This, angleFactory}), 'UP'}))) of
-                true ->
-                (get({get({This, rtsLogHelper}), '$class'})):movingUp(get({This, rtsLogHelper}), This),
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((Dy < 0) andalso (get({This, movementAngle}) =:= get({get({This, angleFactory}), 'DOWN'}))) of
-                true ->
-                (get({get({This, rtsLogHelper}), '$class'})):movingDown(get({This, rtsLogHelper}), This),
-                throw({'$return', false});
-                false -> ok
-            end,
-            (get({get({This, rtsLogHelper}), '$class'})):currentMoveEnded(get({This, rtsLogHelper}), This),
-            case ((get({This, movementAngle}) =:= get({get({This, angleFactory}), 'LEFT'})) orelse (get({This, movementAngle}) =:= get({get({This, angleFactory}), 'RIGHT'}))) of
-                true ->
-                (get({This, '$class'})):handleDeltalY(This, Dx, Dy);
-                false ->
-                case ((get({This, movementAngle}) =:= get({get({This, angleFactory}), 'UP'})) orelse (get({This, movementAngle}) =:= get({get({This, angleFactory}), 'DOWN'}))) of
-                true ->
-                (get({This, '$class'})):handleDeltalX(This, Dx, Dy);
-                false -> ok
-            end
-            end,
-            throw({'$return', true});
-            false ->
-            case (NextUnvisitedPathGeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-                true ->
-                case (get({This, steeringInsideGeographicMapCellPosition}) =/= NextUnvisitedPathGeographicMapCellPosition) of
-                    true ->
-                    case ((erlang:abs(Dx) > erlang:abs(Dy)) andalso (Dy =/= 0)) of
-                        true ->
-                        (get({This, '$class'})):handleDeltalY(This, Dx, Dy);
-                        false ->
-                        case (Dx =/= 0) of
-                        true ->
-                        (get({This, '$class'})):handleDeltalX(This, Dx, Dy);
-                        false ->
-                        (get({This, '$class'})):handleDeltalY(This, Dx, Dy)
-                    end
-                    end;
-                    false -> ok
-                end,
-                DeltaAngle2 = ((get({get({This, movementAngle}), '$class'})):getValue(get({This, movementAngle})) - Angle),
-                case (DeltaAngle2 > 0) of
-                    true ->
-                    (get({get({This, rtsLogHelper}), '$class'})):rotateRight(get({This, rtsLogHelper}), This),
-                    (fun(Target_N82953) -> (get({Target_N82953, '$class'})):add(Target_N82953, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'RIGHT'}))) end)((get({This, '$class'})):getGameKeyEventList(This));
-                    false ->
-                    (get({get({This, rtsLogHelper}), '$class'})):rotateLeft(get({This, rtsLogHelper}), This),
-                    (fun(Target_N82853) -> (get({Target_N82853, '$class'})):add(Target_N82853, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'LEFT'}))) end)((get({This, '$class'})):getGameKeyEventList(This))
-                end,
-                throw({'$return', true});
-                false ->
-                (get({get({This, rtsLogHelper}), '$class'})):noRotation(get({This, rtsLogHelper}), This)
-            end,
-            throw({'$return', false})
+  def jinit(this, p_remoteInfo, p_parentLayer, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_vehicleProperties, p_healthInterface, p_maxResourceLoad, p_moveSoundInterface, p_waypointLayerInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_decalAnimationInterfaceFactoryInterface, p_resourceAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_direction, p_x, p_y, p_z, p_viewPosition) when (is_binary(p_rootName) or is_nil(p_rootName)) and (is_binary(p_name) or is_nil(p_name)) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :remoteInfo, p_remoteInfo)
+      JR.lset(f, :parentLayer, p_parentLayer)
+      JR.lset(f, :advancedRTSProperties, p_advancedRTSProperties)
+      JR.lset(f, :groupInterface, p_groupInterface)
+      JR.lset(f, :rootName, p_rootName)
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :vehicleProperties, p_vehicleProperties)
+      JR.lset(f, :healthInterface, p_healthInterface)
+      JR.lset(f, :maxResourceLoad, p_maxResourceLoad)
+      JR.lset(f, :moveSoundInterface, p_moveSoundInterface)
+      JR.lset(f, :waypointLayerInterfaceFactoryInterface, p_waypointLayerInterfaceFactoryInterface)
+      JR.lset(f, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
+      JR.lset(f, :emptyAnimationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface)
+      JR.lset(f, :baseAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface)
+      JR.lset(f, :buildAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface)
+      JR.lset(f, :verticleBuildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface)
+      JR.lset(f, :decalAnimationInterfaceFactoryInterface, p_decalAnimationInterfaceFactoryInterface)
+      JR.lset(f, :resourceAnimationInterfaceFactoryInterface, p_resourceAnimationInterfaceFactoryInterface)
+      JR.lset(f, :proceduralAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface)
+      JR.lset(f, :rectangle, p_rectangle)
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :z, p_z)
+      JR.lset(f, :viewPosition, p_viewPosition)
+        AdvancedRTSGameLayer.jinit(this, JR.lget(f, :remoteInfo), JR.lget(f, :parentLayer), JR.lget(f, :advancedRTSProperties), JR.lget(f, :groupInterface), JR.lget(f, :rootName), JR.lget(f, :name), JR.lget(f, :healthInterface), WaypointRTSFormInput.jnew(JR.lget(f, :groupInterface), true), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :emptyAnimationInterfaceFactoryInterface), JR.lget(f, :baseAnimationInterfaceFactoryInterface), JR.lget(f, :buildAnimationInterfaceFactoryInterface), JR.lget(f, :verticleBuildAnimationInterfaceFactoryInterface), JR.lget(f, :proceduralAnimationInterfaceFactoryInterface), JR.lget(f, :rectangle), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :viewPosition))
+        UnitLayer.jinitfields(this)
+        JR.call(this, :jm_setCollidableInferface, [CollidableUnitBehavior.jnew(true)])
+        JR.put(this, :waypointLayerInterfaceFactoryInterface, JR.lget(f, :waypointLayerInterfaceFactoryInterface))
+        JR.put(this, :maxResourceLoad, JR.call(JR.lget(f, :maxResourceLoad), :jm_shortValue, []))
+        JR.put(this, :moveSoundInterface, JR.lget(f, :moveSoundInterface))
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :DAMAGE_FLOATERS)]) do
+            JR.put(this, :damageFloaters, PtsDamageFloaters.jnew(this))
+            JR.put(this, :damageFloatersPaintableInterface, JR.get(this, :damageFloaters))
+        else
+            JR.put(this, :damageFloatersPaintableInterface, NullPaintable.jm_getInstance())
+            JR.put(this, :damageFloaters, DamageFloaters.jnew())
         end
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :HEALTH_BARS)]) do
+            JR.put(this, :healthBar, HealthBar.jnew(this, JR.call(this, :jm_getHealthInterface, []), HealthBarTwodAnimation.jnew(this, JR.get(BasicHudFactory.jm_getInstance(), :BOTTOMLEFT)), -1))
+        else
+            JR.put(this, :healthBar, NullPaintable.jm_getInstance())
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.put(this, :decalAnimation, JR.call(JR.lget(f, :decalAnimationInterfaceFactoryInterface), :jm_getInstance, [0]))
+        JR.put(this, :initResourceAnimation, JR.call(JR.lget(f, :resourceAnimationInterfaceFactoryInterface), :jm_getInstance, [0]))
+        JR.call(JR.get(this, :initResourceAnimation), :jm_setFrameByDirection, [JR.lget(f, :direction)])
+        JR.call(JR.get(this, :decalAnimation), :jm_setFrameByDirection, [JR.lget(f, :direction)])
+        JR.put(this, :rotationAnimationInterfaceP, JR.get(this, :indexedButShouldBeRotationAnimationInterface))
+        JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_setFrameByDirection, [JR.lget(f, :direction)])
+        JR.call(this, :jm_setMaxLevel, [12])
+        JR.put(this, :vehicleProperties, JR.lget(f, :vehicleProperties))
+        JR.put(this, :trackingEvent, TrackingEvent.jnew(this))
+        JR.put(this, :initPathAnimation, PathAnimation.jnew(this, LinePathRelativeAnimation.jm_getInstance()))
+    end)
+  end
 
-handleDeltalX(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        WaypointBehaviorBase = get({This, waypointBehaviorBase}),
-        NextUnvisitedPathGeographicMapCellPosition = (get({WaypointBehaviorBase, '$class'})):getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase),
-        case (Dx > 0) of
-            true ->
-            put({This, movementAngle}, get({get({This, angleFactory}), 'LEFT'})),
-            put({This, steeringInsideGeographicMapCellPosition}, NextUnvisitedPathGeographicMapCellPosition);
-            false ->
-            put({This, movementAngle}, get({get({This, angleFactory}), 'RIGHT'})),
-            put({This, steeringInsideGeographicMapCellPosition}, NextUnvisitedPathGeographicMapCellPosition)
-        end,
-        (get({get({This, rtsLogHelper}), '$class'})):handle(get({This, rtsLogHelper}), This, get({This, movementAngle})).
 
-handleDeltalY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        WaypointBehaviorBase = get({This, waypointBehaviorBase}),
-        NextUnvisitedPathGeographicMapCellPosition = (get({WaypointBehaviorBase, '$class'})):getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase),
-        case (Dy > 0) of
-            true ->
-            put({This, movementAngle}, get({get({This, angleFactory}), 'UP'})),
-            put({This, steeringInsideGeographicMapCellPosition}, NextUnvisitedPathGeographicMapCellPosition);
-            false ->
-            put({This, movementAngle}, get({get({This, angleFactory}), 'DOWN'})),
-            put({This, steeringInsideGeographicMapCellPosition}, NextUnvisitedPathGeographicMapCellPosition)
-        end,
-        (get({get({This, rtsLogHelper}), '$class'})):handle(get({This, rtsLogHelper}), This, get({This, movementAngle})).
+  def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+        AdvancedRTSGameLayer.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.call(JR.get(this, :initPathAnimation), :jm_setAllBinaryGameLayerManager, [JR.lget(f, :allBinaryGameLayerManager)])
+    end)
+  end
 
-% throws Exception
-trackToDXYTargetAngle(This, Dx, Dy, TargetAngle) when is_integer(Dx), is_integer(Dy), is_integer(TargetAngle) ->
-        List = (fun(Target_N84675) -> (get({Target_N84675, '$class'})):getSteeringVisitorList(Target_N84675) end)((get({This, '$class'})):getUnitWaypointBehavior(This)),
-        case ((get({List, '$class'})):size(List) > 0) of
-            true ->
-            lists:foreach(fun(Index) ->
-                SteeringVisitor = (get({List, '$class'})):get(List, Index),
-                AnyType = (get({SteeringVisitor, '$class'})):visit(SteeringVisitor, This),
-                case (AnyType =:= undefined) of
-                    true ->
-                    (get({List, '$class'})):removeAt(List, Index);
-                    false -> ok
+
+  def jm_updateWaypointBehavior(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.lset(f, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.call(JR.lget(f, :hashtable), :jm_put, [JR.get(JR.get(this, :groupCommonFactory), :ID), JR.call(this, :jm_getGroupInterface, [])])
+        JR.call(JR.lget(f, :hashtable), :jm_put, [Layer.jstatic_ID(), this])
+        JR.call(JR.lget(f, :hashtable), :jm_put, [AllBinaryGameLayerManager.jstatic_ID(), JR.get(this, :allBinaryGameLayerManagerP)])
+        JR.call(this, :jm_setWaypointBehavior, [UnitWaypointBehavior2.jnew(this, JR.call(JR.get(this, :waypointLayerInterfaceFactoryInterface), :jm_getNextInstance, [JR.lget(f, :hashtable), JR.get(this, :x), JR.get(this, :y), JR.get(this, :z)]))])
+        JR.lset(f, :features, Features.jm_getInstance())
+        JR.lset(f, :waypoint, (if J2MEUtil.jm_isHTML(), do: MultipassNoCacheWaypoint.jnew(this, AttackSound.jm_getInstance()), else: NoCacheWaypoint.jnew(this, AttackSound.jm_getInstance())))
+        JR.call(JR.call(this, :jm_getWaypointBehavior, []), :jm_setWaypoint, [JR.lget(f, :waypoint)])
+        AdvancedRTSGameLayer.jm_updateWaypointBehavior(this, JR.lget(f, :geographicMapInterface))
+        JR.call(this, :jm_initRangeHack, [])
+    end)
+  end
+
+
+  def jm_construct(this, p_rtsPlayerLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+        AdvancedRTSGameLayer.jm_construct(this, JR.lget(f, :rtsPlayerLayerInterface))
+        JR.call(TrackingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
+        JR.call(WaypointEventHandlerFactory.jm_getInstance(JR.aget(JR.call(this, :jm_getGroupInterface, []), 0)), :jm_addListenerInterface, [JR.call(this, :jm_getUnitWaypointBehavior, [])])
+        JR.call(BuildingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
+        JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_setCurrentPathGeographicMapCellPosition, [JR.call(this, :jm_getCurrentGeographicMapCellPosition, [])])
+        JR.call(this, :jm_updateSensorGeographicMapCellPositionList, [])
+        JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_setLastPathGeographicMapCellPosition, [JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_getCurrentPathGeographicMapCellPosition, [])])
+    end)
+  end
+
+
+  def jm_updateSensorGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if JR.call(VisibleCellPositionsSingleton.jm_getInstance(), :jm_shouldProcess, []) do
+            JR.lset(f, :currentGeographicMapCellPosition, JR.call(this, :jm_getCurrentGeographicMapCellPosition, []))
+            JR.call(JR.get(this, :sensorGeographicMapCellPositionList), :jm_clear, [])
+            JR.call(JR.get(this, :sensorGeographicMapCellPositionList), :jm_add, [JR.lget(f, :currentGeographicMapCellPosition)])
+            JR.lset(f, :sensorRange, JR.int32(JR.get(this, :weaponRange) * UnitLayer.jstatic_SENSOR_RANGE_MULTIPLIER()))
+            JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
+            JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+            JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+            JR.lset(f, :totalCells, (((JR.lget(f, :sensorRange) / JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []))) / 2))
+            JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+            JR.lset(f, :column, JR.call(JR.lget(f, :currentGeographicMapCellPosition), :jm_getColumn, []))
+            JR.lset(f, :row, JR.call(JR.lget(f, :currentGeographicMapCellPosition), :jm_getRow, []))
+            JR.lset(f, :lastColumn, JR.int32(JR.lget(f, :column) + JR.lget(f, :totalCells)))
+            JR.lset(f, :lastRow, JR.int32(JR.lget(f, :row) + JR.lget(f, :totalCells)))
+            if (JR.lget(f, :lastColumn) > JR.call(JR.lget(f, :tiledLayer), :jm_getColumns, [])) do
+                JR.lset(f, :lastColumn, JR.call(JR.lget(f, :tiledLayer), :jm_getColumns, []))
+            end
+            if (JR.lget(f, :lastRow) > JR.call(JR.lget(f, :tiledLayer), :jm_getRows, [])) do
+                JR.lset(f, :lastRow, JR.call(JR.lget(f, :tiledLayer), :jm_getRows, []))
+            end
+            JR.lset(f, :firstColumn, JR.int32(JR.lget(f, :column) - JR.lget(f, :totalCells)))
+            JR.lset(f, :firstRow, JR.int32(JR.lget(f, :row) - JR.lget(f, :totalCells)))
+            if (JR.lget(f, :firstColumn) < 0) do
+                JR.lset(f, :firstColumn, 0)
+            end
+            if (JR.lget(f, :firstRow) < 0) do
+                JR.lset(f, :firstRow, 0)
+            end
+            JR.lset(f, :index, JR.int32(JR.lget(f, :lastColumn) - 1))
+            JR.jfor(fn -> (JR.lget(f, :index) >= JR.lget(f, :firstColumn)) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+                JR.lset(f, :index2, JR.int32(JR.lget(f, :lastRow) - 1))
+                JR.jfor(fn -> (JR.lget(f, :index2) >= JR.lget(f, :firstRow)) end, fn -> JR.lpostinc(f, :index2, -1) end, fn ->
+                    JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :index), JR.lget(f, :index2)]))
+                    if !JR.call(JR.get(this, :sensorGeographicMapCellPositionList), :jm_contains, [JR.lget(f, :geographicMapCellPosition)]) do
+                        JR.call(JR.get(this, :sensorGeographicMapCellPositionList), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
+                    end
+                end)
+            end)
+        end
+    end)
+  end
+
+
+  def jm_getSensorGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :sensorGeographicMapCellPositionList)})
+    end)
+  end
+
+
+  def jm_select(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :pathAnimation, JR.get(this, :initPathAnimation))
+        AdvancedRTSGameLayer.jm_select(this)
+    end)
+  end
+
+
+  def jm_deselect(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :pathAnimation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        AdvancedRTSGameLayer.jm_deselect(this)
+    end)
+  end
+
+
+  def jm_setSelected(this, p_selected) when is_boolean(p_selected) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :selected, p_selected)
+        AdvancedRTSGameLayer.jm_setSelected(this, JR.lget(f, :selected))
+        if JR.lget(f, :selected) do
+            if JR.get(this, :debug) do
+                JR.put(this, :rtsLogHelper, RTSLayerSelectedLogHelper.jm_getInstance())
+            end
+            JR.put(this, :rtsLayer2LogHelper, RTSLayer2SelectedLogHelper.jm_getInstance())
+        else
+            if JR.get(this, :debug) do
+                JR.put(this, :rtsLogHelper, RTSLayerLogHelper.jm_getInstance())
+            end
+            JR.put(this, :rtsLayer2LogHelper, RTSLayer2LogHelper.jm_getInstance())
+        end
+    end)
+  end
+
+  def jm_setSelected(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_setSelected, [this, a1])
+
+
+  def jm_setClosestGeographicMapCellHistory(this, p_pathsList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathsList, p_pathsList)
+        JR.call(JR.get(this, :rtsLogHelper), :jm_setClosestGeographicMapCellHistory, [this, JR.lget(f, :pathsList)])
+        JR.lset(f, :closestIndex, -1)
+        JR.lset(f, :shortestDistance, J.Integer.jstatic_MAX_VALUE())
+        JR.lset(f, :currentDistance, J.Integer.jstatic_MAX_VALUE())
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :pathsList), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(JR.lget(f, :pathsList), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionBasicArrayList), :jm_get, [JR.int32(JR.call(JR.lget(f, :geographicMapCellPositionBasicArrayList), :jm_size, []) - 1)]))
+            JR.lset(f, :currentDistance, JR.call(JR.get(this, :layerDistanceUtil), :jm_getDistanceAt, [this, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, [])]))
+            if (JR.lget(f, :currentDistance) < JR.lget(f, :shortestDistance)) do
+                JR.lset(f, :shortestDistance, JR.lget(f, :currentDistance))
+                JR.lset(f, :closestIndex, JR.lget(f, :index))
+            end
+        end)
+        if (JR.lget(f, :closestIndex) >= 0) do
+            JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(JR.lget(f, :pathsList), :jm_get, [JR.lget(f, :closestIndex)]))
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionBasicArrayList), :jm_get, [0]))
+            JR.call(this, :jm_teleportTo, [JR.lget(f, :geographicMapCellPosition)])
+        end
+    end)
+  end
+
+
+  def jm_init(this, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
+        JR.call(JR.lget(f, :geographicMapCellHistory), :jm_trackAll, [JR.lget(f, :geographicMapCellPositionBasicArrayList)])
+    end)
+  end
+
+
+  def jm_onMovement(this, p_trackingEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :trackingEvent, p_trackingEvent)
+        try do
+            JR.lset(f, :layerInterface, JR.call(JR.lget(f, :trackingEvent), :jm_getLayerInterface, []))
+            if (JR.aget(JR.call(JR.lget(f, :layerInterface), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(this, :jm_getGroupInterface, []), 0)) do
+                JR.call(JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_getPossibleTargetList, []), :jm_add, [JR.lget(f, :layerInterface)])
+                JR.call(JR.lget(f, :layerInterface), :jm_onMovementFound, [JR.call(this, :jm_getTrackingEvent, [])])
+            end
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "onMovement", JR.lget(f, :e)])
+        end
+    end)
+  end
+
+
+  def jm_onMovementFound(this, p_trackingEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :trackingEvent, p_trackingEvent)
+        JR.lset(f, :layerInterface, JR.call(JR.lget(f, :trackingEvent), :jm_getLayerInterface, []))
+        if (JR.aget(JR.call(JR.lget(f, :layerInterface), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(this, :jm_getGroupInterface, []), 0)) do
+            JR.call(JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_getPossibleTargetList, []), :jm_add, [JR.lget(f, :layerInterface)])
+        end
+    end)
+  end
+
+
+  def jm_initRangeHack(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :basicWeaponPart, JR.aget(JR.call(this, :jm_getPartInterfaceArray, []), 0))
+        JR.lset(f, :weaponProperties, JR.call(JR.lget(f, :basicWeaponPart), :jm_getWeaponProperties, []))
+        JR.put(this, :weaponRange, JR.call(JR.lget(f, :weaponProperties), :jm_getRange, []))
+        JR.put(this, :initRangeAnimation, AdjustedCircleAnimation.jm_createW(JR.get(this, :weaponRange), JR.get(this, :weaponRange), JR.call(this, :jm_getWidth, []), JR.get(JR.get(this, :basicColorFactory), :GREEN)))
+        JR.lset(f, :sensorRange, JR.int32(JR.get(this, :weaponRange) * UnitLayer.jstatic_SENSOR_RANGE_MULTIPLIER()))
+        JR.put(this, :initSensorRangeAnimation, AdjustedCircleAnimation.jm_createW(JR.lget(f, :sensorRange), JR.lget(f, :sensorRange), JR.call(this, :jm_getWidth, []), JR.get(JR.get(this, :basicColorFactory), :RED)))
+        JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_initRange, [JR.get(this, :weaponRange)])
+        JR.put(JR.get(this, :fireTimeHelper), :delay, (JR.int32(JR.call(JR.lget(f, :weaponProperties), :jm_getReloadTime, []))))
+    end)
+  end
+
+
+  def jm_processBuiltTick(this, p_allBinaryLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+        if !JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_isAlive, []) do
+            if JR.call(this, :jm_isReadyForExplosion, []) do
+                JR.lset(f, :currentFrame, JR.call(JR.get(this, :destroyAnimationInterface), :jm_getFrame, []))
+                JR.lset(f, :size, (JR.call(JR.get(this, :destroyAnimationInterface), :jm_getSize, []) - 1))
+                if (JR.lget(f, :currentFrame) == JR.lget(f, :size)) do
+                    if !JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_isAlive, []) do
+                        JR.call(this, :jm_setDestroyed, [true])
+                    end
+                else
+                    JR.call(JR.get(this, :destroyAnimationInterface), :jm_nextFrame, [])
                 end
-            end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-            (get({This, '$class'})):fireOrMove(This);
-            false ->
-            case (not (get({This, '$class'})):turnTo(This, Dx, Dy, TargetAngle)) of
-            true ->
-            (get({This, '$class'})):fireOrMove(This);
-            false -> ok
-        end
-        end.
-
-% throws Exception
-fireOrMove(This) ->
-        GameKeyEventFactory = 'GameKeyEventFactory':getInstance(),
-        case (fun(Target_N85314) -> (get({Target_N85314, '$class'})):needToMove(Target_N85314) end)((get({This, '$class'})):getUnitWaypointBehavior(This)) of
-            true ->
-            (get({get({This, rtsLayer2LogHelper}), '$class'})):steeringUp(get({This, rtsLayer2LogHelper}), This),
-            case (get({This, showMoreCaptionStates}) andalso (not (get({get({This, captionAnimationHelper}), '$class'})):isShowing(get({This, captionAnimationHelper})))) of
-                true ->
-                (get({get({This, captionAnimationHelper}), '$class'})):update(get({This, captionAnimationHelper}), get({'UnitLayer', 'MOVE'}), get({get({This, basicColorFactory}), 'GREEN'}));
-                false -> ok
-            end,
-            (fun(Target_N85716) -> (get({Target_N85716, '$class'})):add(Target_N85716, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'UP'}))) end)((get({This, '$class'})):getGameKeyEventList(This));
-            false ->
-            (get({get({This, captionAnimationHelper}), '$class'})):update(get({This, captionAnimationHelper}), get({'CommonPhoneStrings':getInstance(), 'FIRE'}), get({get({This, basicColorFactory}), 'RED'})),
-            (get({get({This, rtsLayer2LogHelper}), '$class'})):steeringFireOrStop(get({This, rtsLayer2LogHelper}), This),
-            (get({This, '$class'})):allStop(This),
-            (fun(Target_N85462) -> (get({Target_N85462, '$class'})):add(Target_N85462, (get({GameKeyEventFactory, '$class'})):getInstanceForKey(GameKeyEventFactory, This, get({'Canvas', 'KEY_NUM0'}))) end)((get({This, '$class'})):getGameKeyEventList(This)),
-            (fun(Target_N85526) -> (get({Target_N85526, '$class'})):fireEvent(Target_N85526, (get({This, '$class'})):getTrackingEvent(This)) end)('TrackingEventHandler':getInstance())
-        end.
-
-move(This) ->
-        try
-            VelocityProperties = (fun(Target_N85846) -> (get({Target_N85846, '$class'})):getVelocityProperties(Target_N85846) end)((get({This, '$class'})):getVehicleProperties(This)),
-            VelocityXScaled = trunc((fun(Target_N85902) -> (get({Target_N85902, '$class'})):getScaled(Target_N85902) end)((get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties))),
-            VelocityYScaled = trunc((fun(Target_N85964) -> (get({Target_N85964, '$class'})):getScaled(Target_N85964) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties))),
-            (fun(Target_N86008) -> (get({Target_N86008, '$class'})):move(Target_N86008) end)((get({This, '$class'})):getUnitWaypointBehavior(This)),
-            case ((VelocityXScaled =/= 0) orelse (VelocityYScaled =/= 0)) of
-                true ->
-                (fun(Target_N86078) -> (get({Target_N86078, '$class'})):setMoving(Target_N86078, true) end)((get({This, '$class'})):getUnitWaypointBehavior(This)),
-                GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-                GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-                (get({get({This, layerPartialCellPositionsUtil}), '$class'})):getAllDXY(get({This, layerPartialCellPositionsUtil}), GeographicMapInterface, This, VelocityXScaled, VelocityYScaled, 'UnitLayer':getPartialpositionlist()),
-                CellPosition = (fun(Target_N86326) -> (get({Target_N86326, '$class'})):getCellPositionWithDrop(Target_N86326, 'UnitLayer':getPartialpositionlist()) end)('DropCellPositionHistory':getInstance()),
-                case (CellPosition =:= get({get({This, cellPositionFactory}), 'NONE'})) of
-                    true ->
-                    TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-                    TiledLayerUtil = 'TiledLayerUtil':getInstance(),
-                    put({local, x}, (get({This, x}) + VelocityXScaled)),
-                    put({local, y}, (get({This, y}) + VelocityYScaled)),
-                    put({local, x}, (get({TiledLayerUtil, '$class'})):keepOnMapX(TiledLayerUtil, TiledLayer, get({local, x}), (get({This, '$class'})):getWidth(This))),
-                    put({local, y}, (get({TiledLayerUtil, '$class'})):keepOnMapY(TiledLayerUtil, TiledLayer, get({local, y}), (get({This, '$class'})):getHeight(This))),
-                    (get({This, '$class'})):setPosition(This, get({local, x}), get({local, y}), get({This, z}));
-                    false ->
-                    AllbinaryLayer = (fun(Target_N86456) -> (get({Target_N86456, '$class'})):getLayerInterface(Target_N86456, CellPosition) end)('DropCellPositionHistory':getInstance()),
-                    (fun(Target_N86510) -> (get({Target_N86510, '$class'})):setMovingFromStopped(Target_N86510, false) end)((get({This, '$class'})):getUnitWaypointBehavior(This)),
-                    (fun(Target_N86540) -> (get({Target_N86540, '$class'})):addBuildingChase(Target_N86540, AllbinaryLayer, CellPosition) end)((get({This, '$class'})):getUnitWaypointBehavior(This))
-                end;
-                false -> ok
-            end,
-            case (fun(Target_N86976) -> (get({Target_N86976, '$class'})):isMoving(Target_N86976) end)((get({This, '$class'})):getUnitWaypointBehavior(This)) of
-                true ->
-                (fun(Target_N87040) -> (get({Target_N87040, '$class'})):fireEvent(Target_N87040, (get({This, '$class'})):getTrackingEvent(This)) end)('TrackingEventHandler':getInstance());
-                false ->
-                (fun(Target_N87003) -> (get({Target_N87003, '$class'})):setMovingFromStopped(Target_N87003, false) end)((get({This, '$class'})):getUnitWaypointBehavior(This))
-            end,
-            case ((fun(Target_N87093) -> (get({Target_N87093, '$class'})):isMovingFromStopped(Target_N87093) end)((get({This, '$class'})):getUnitWaypointBehavior(This)) andalso (get({This, '$class'})):isVisible(This)) of
-                true ->
-                (fun(Target_N87132) -> (get({Target_N87132, '$class'})):add(Target_N87132, get({This, moveSoundInterface})) end)('SecondaryPlayerQueueFactory':getInstance());
-                false -> ok
+            else
+                JR.call(this, :jm_setAnimationInterface, [JR.get(this, :destroyAnimationInterface)])
+                JR.call(SecondaryPlayerQueueFactory.jm_getInstance(), :jm_add, [ExplosionBasicSound.jm_getInstance()])
+                JR.call(JR.get(this, :shakeListener), :jm_onSmallShakeEvent, [])
+                JR.call(JR.get(this, :vibration), :jm_vibrate, [JR.get(this, :duration), 0, 0])
+                JR.call(this, :jm_setReadyForExplosion, [true])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "move", E)
-        end.
+        else
+            AdvancedRTSGameLayer.jm_processBuiltTick(this, JR.lget(f, :allBinaryLayerManager))
+        end
+        JR.call(JR.get(this, :captionAnimationHelper), :jm_tick, [])
+        JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_processTick, [JR.lget(f, :allBinaryLayerManager)])
+    end)
+  end
 
-allStop(This) ->
-        VelocityProperties = (fun(Target_N87322) -> (get({Target_N87322, '$class'})):getVelocityProperties(Target_N87322) end)((get({This, '$class'})):getVehicleProperties(This)),
-        (fun(Target_N87360) -> (get({Target_N87360, '$class'})):setint(Target_N87360, 0) end)((get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties)),
-        (fun(Target_N87395) -> (get({Target_N87395, '$class'})):setint(Target_N87395, 0) end)((get({VelocityProperties, '$class'})):getVelocityYBasicDecimalP(VelocityProperties)).
 
-paint(This, Graphics) ->
-        case (get({This, '$class'})):isVisible(This) of
-            true ->
-            'AdvancedRTSGameLayer':paint(This, Graphics),
-            ViewPosition = (get({This, '$class'})):getViewPosition(This),
-            ViewX = (get({ViewPosition, '$class'})):getX(ViewPosition),
-            ViewY = (get({ViewPosition, '$class'})):getY(ViewPosition),
-            (get({get({This, decalAnimation}), '$class'})):paintXY(get({This, decalAnimation}), Graphics, ViewX, ViewY),
-            (get({get({This, rangeAnimation}), '$class'})):paintXY(get({This, rangeAnimation}), Graphics, ViewX, ViewY),
-            (get({get({This, sensorRangeAnimation}), '$class'})):paintXY(get({This, sensorRangeAnimation}), Graphics, ViewX, ViewY),
-            (get({get({This, damageFloatersPaintableInterface}), '$class'})):paint(get({This, damageFloatersPaintableInterface}), Graphics),
-            (get({get({This, healthBar}), '$class'})):paint(get({This, healthBar}), Graphics),
-            (get({get({This, captionAnimationHelper}), '$class'})):paintXY(get({This, captionAnimationHelper}), Graphics, ViewX, ViewY),
-            (get({get({This, pathAnimation}), '$class'})):paintXY(get({This, pathAnimation}), Graphics, ViewX, ViewY),
-            (get({get({This, resourceAnimation}), '$class'})):paintXY(get({This, resourceAnimation}), Graphics, ViewX, ViewY);
-            false -> ok
-        end.
+  def jm_teleportTo(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, []))
+        JR.call(this, :jm_setPosition, [(JR.call(JR.lget(f, :point), :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), (JR.call(JR.lget(f, :point), :jm_getY, []) - JR.call(this, :jm_getHalfHeight, [])), JR.get(this, :z)])
+    end)
+  end
 
-% throws Exception
-onBuildingEvent(This, Event) ->
-        BuildingLayer = (get({Event, '$class'})):getRtsLayer(Event),
-        (fun(Target_N88120) -> (get({Target_N88120, '$class'})):moveAwayFromBuilding(Target_N88120, BuildingLayer) end)((get({This, '$class'})):getUnitWaypointBehavior(This)).
 
-getVehicleProperties(This) ->
-        get({This, vehicleProperties}).
+  def jm_getCurrentGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
+        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+        JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [(JR.get(this, :x) + JR.call(this, :jm_getHalfWidth, [])), (JR.get(this, :y) + JR.call(this, :jm_getHalfHeight, []))]))
+        JR.lset(f, :raceTrackGeographicMap, JR.lget(f, :geographicMapInterface))
+        if !JR.call(JR.lget(f, :raceTrackGeographicMap), :jm_isValid, [JR.lget(f, :geographicMapCellPosition)]) do
+            throw({:jexception, JR.exception("Exception", "Position is not really on the map: " <> JR.str(JR.lget(f, :geographicMapCellPosition)))})
+        end
+        throw({:jreturn, JR.lget(f, :geographicMapCellPosition)})
+    end)
+  end
 
-% throws Exception
-damage(This, Damage, DamageType) when is_integer(Damage), is_integer(DamageType) ->
-        'AdvancedRTSGameLayer':damage(This, Damage, DamageType),
-        (get({get({This, damageFloaters}), '$class'})):add(get({This, damageFloaters}), Damage),
-        case (Damage > 0) of
-            true ->
-            (fun(Target_N88367) -> (get({Target_N88367, '$class'})):damage(Target_N88367, Damage) end)((get({This, '$class'})):getHealthInterface(This));
-            false -> ok
-        end.
 
-% throws Exception
-getDamage(This, DamageType) when is_integer(DamageType) ->
-        0.
+  def jm_fire(this, p_layerManager, p_gameKeyEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerManager, p_layerManager)
+      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+        if JR.call(JR.get(this, :fireTimeHelper), :jm_isTimeTNT, []) do
+            JR.call(this, :jm_fireAll, [JR.lget(f, :layerManager)])
+        else
+            JR.call(this, :jm_reload, [])
+        end
+    end)
+  end
 
-% throws Exception
-setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "setDestroyed"),
-        'AdvancedRTSGameLayer':setDestroyed(This, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
-            true ->
-            (fun(Target_N88670) -> (get({Target_N88670, '$class'})):removeListener(Target_N88670, (get({This, '$class'})):getUnitWaypointBehavior(This)) end)('WaypointEventHandlerFactory':getInstance(array:get(0, (get({This, '$class'})):getGroupInterface(This)))),
-            (fun(Target_N88734) -> (get({Target_N88734, '$class'})):removeListener(Target_N88734, This) end)('TrackingEventHandler':getInstance()),
-            (fun(Target_N88768) -> (get({Target_N88768, '$class'})):removeListener(Target_N88768, This) end)('BuildingEventHandler':getInstance()),
-            case (not (fun(Target_N88806) -> (get({Target_N88806, '$class'})):isAlive(Target_N88806) end)((get({This, '$class'})):getHealthInterface(This))) of
-                true ->
-                Damage = (fun(Target_N88849) -> (get({Target_N88849, '$class'})):getMaxHealth(Target_N88849) end)((get({This, '$class'})):getHealthInterface(This)),
-                case (Damage > 10) of
-                    true ->
-                    (fun(Target_N88908) -> (get({Target_N88908, '$class'})):add(Target_N88908, 'ExplosionBasicSound':getInstance()) end)('SecondaryPlayerQueueFactory':getInstance()),
-                    case (Damage < 100) of
-                        true ->
-                        (get({get({This, shakeListener}), '$class'})):onSmallShakeEvent(get({This, shakeListener})),
-                        (get({get({This, vibration}), '$class'})):vibrate(get({This, vibration}), get({This, duration}), 0, 0);
-                        false ->
-                        case (Damage < 1000) of
-                        true ->
-                        (get({get({This, shakeListener}), '$class'})):onMediumShakeEvent(get({This, shakeListener})),
-                        (get({get({This, vibration}), '$class'})):vibrate(get({This, vibration}), (get({This, duration}) * 2), 0, 0);
-                        false ->
-                        case (Damage < 3000) of
-                        true ->
-                        (get({get({This, shakeListener}), '$class'})):onLargeShakeEvent(get({This, shakeListener})),
-                        (get({get({This, vibration}), '$class'})):vibrate(get({This, vibration}), (get({This, duration}) * 4), 0, 0);
-                        false -> ok
+
+  def jm_left(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :initResourceAnimation), :jm_previousRotation, [])
+        JR.call(JR.get(this, :decalAnimation), :jm_previousRotation, [])
+        JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_previousRotation, [])
+    end)
+  end
+
+
+  def jm_right(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :initResourceAnimation), :jm_nextRotation, [])
+        JR.call(JR.get(this, :decalAnimation), :jm_nextRotation, [])
+        JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_nextRotation, [])
+    end)
+  end
+
+
+  def jm_down(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :velocityProperties, JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []))
+        if !JR.call(JR.lget(f, :velocityProperties), :jm_isOverXYMaxForwardVelocity, []) do
+            JR.call(this, :jm_accelerate, [JR.get(this, :decelerationBasicDecimal)])
+        end
+    end)
+  end
+
+
+  def jm_up(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :velocityProperties, JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []))
+        if !JR.call(JR.lget(f, :velocityProperties), :jm_isOverXYMaxForwardVelocity, []) do
+            JR.call(this, :jm_accelerate, [JR.get(this, :accelerationBasicDecimal)])
+        end
+    end)
+  end
+
+
+  def jm_initInputProcessors(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_RIGHT(), SpecialRightGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_LEFT(), SpecialLeftGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM0(), SpecialFireGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_POUND(), JR.aget(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM0()))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_DOWN(), SpecialDownGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_UP(), SpecialUpGameInputProcessor.jnew(this))
+        AdvancedRTSGameLayer.jm_initInputProcessors(this)
+    end)
+  end
+
+
+  def jm_processInput(this, p_layerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerManager, p_layerManager)
+        JR.lset(f, :list, JR.call(this, :jm_getGameKeyEventList, []))
+        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :anyType, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :key, GameKeyEventUtil.jm_getKey(JR.lget(f, :anyType)))
+            JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [JR.lget(f, :layerManager), GameKeyEvent.jstatic_NONE()])
+        end)
+        JR.call(JR.lget(f, :list), :jm_clear, [])
+        JR.call(this, :jm_groundFriction, [])
+        JR.call(this, :jm_move, [])
+    end)
+  end
+
+
+  def jm_accelerate(this, p_accelerate) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :accelerate, p_accelerate)
+        JR.call(JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []), :jm_addVelocityi, [JR.call(JR.lget(f, :accelerate), :jm_getUnscaled, []), JR.int32(JR.call(JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_getAngleInfoP, []), :jm_getAngle, [])), 90])
+    end)
+  end
+
+
+  def jm_fireAll(this, p_layerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerManager, p_layerManager)
+        JR.lset(f, :angleInfo, JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_getAngleInfoP, []))
+        JR.lset(f, :angle, JR.int32(((JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []) + JR.get(this, :slightAngle)))))
+        JR.call(JR.get(this, :hashtable), :jm_put, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.int32(JR.call(JR.call(AngleFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :angle)]), :jm_getValue, []))])])
+        JR.lset(f, :salvoInterface, JR.aget(JR.call(this, :jm_getPartInterfaceArray, []), 0))
+        JR.call(JR.lget(f, :salvoInterface), :jm_process, [JR.lget(f, :layerManager), JR.int16(JR.lget(f, :angle)), JR.int16(90)])
+    end)
+  end
+
+
+  def jm_downgrade(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.call(this, :jm_getLevel, []) > 1) do
+            AdvancedRTSGameLayer.jm_downgrade(this)
+        end
+    end)
+  end
+
+
+  def jm_upgrade(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        AdvancedRTSGameLayer.jm_upgrade(this)
+        JR.call(this, :jm_initRangeHack, [])
+    end)
+  end
+
+
+  def jm_groundFriction(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :vehicleFrictionProperties, JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []))
+        JR.call(JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []), :jm_friction, [JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []), JR.call(JR.lget(f, :vehicleFrictionProperties), :jm_getTireFrictionNominator, [])])
+    end)
+  end
+
+
+  def jm_trackTo(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :reason, p_reason)
+        JR.lset(f, :waypointBehaviorBase, JR.get(this, :waypointBehaviorBase))
+        JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, JR.call(JR.lget(f, :waypointBehaviorBase), :jm_getNextUnvisitedPathGeographicMapCellPosition, []))
+        JR.lset(f, :point, JR.call(JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition), :jm_getMidPoint, []))
+        JR.lset(f, :dx, (((JR.call(this, :jm_getXP, []) + JR.call(this, :jm_getHalfWidth, []))) - JR.call(JR.lget(f, :point), :jm_getX, [])))
+        JR.lset(f, :dy, (((JR.call(this, :jm_getYP, []) + JR.call(this, :jm_getHalfHeight, []))) - JR.call(JR.lget(f, :point), :jm_getY, [])))
+        JR.call(JR.get(this, :rtsLogHelper), :jm_trackTo, [this, JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition), JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :reason)])
+        JR.call(this, :jm_trackToDXY, [JR.lget(f, :dx), JR.lget(f, :dy)])
+    end)
+  end
+
+  def jm_trackTo(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_trackTo, [this, a1])
+
+
+  def jm_trackToDXY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        JR.lset(f, :angleOfTarget, 0)
+        JR.call(this, :jm_trackToDXYTargetAngle, [JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :angleOfTarget)])
+    end)
+  end
+
+  def jm_trackToDXY(this, a1, a2), do: JR.scall(AdvancedRTSGameLayer, :jm_trackToDXY, [this, a1, a2])
+
+
+  def jm_turnTo(this, p_dx, p_dy, p_targetAngle) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_targetAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+      JR.lset(f, :targetAngle, p_targetAngle)
+        JR.lset(f, :waypointBehaviorBase, JR.get(this, :waypointBehaviorBase))
+        JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, JR.call(JR.lget(f, :waypointBehaviorBase), :jm_getNextUnvisitedPathGeographicMapCellPosition, []))
+        JR.lset(f, :evading, false)
+        if (JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_getSensorAction, []) == JR.get(SensorActionFactory.jm_getInstance(), :EVADE)) do
+            JR.call(JR.get(this, :rtsLogHelper), :jm_evade, [this])
+            JR.lset(f, :evading, true)
+            JR.lset(f, :targetAngle, JR.int32(JR.lget(f, :targetAngle) + 180))
+        end
+        JR.lset(f, :angleInfo, JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_getAngleInfoP, []))
+        JR.lset(f, :angle, JR.call(FrameUtil.jm_getInstance(), :jm_adjustAngleToFrameAngle, [(JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []) - 270)]))
+        JR.call(JR.get(this, :rtsLogHelper), :jm_turnTo, [this, JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :angleInfo), JR.lget(f, :angle), JR.get(this, :movementAngle), JR.lget(f, :evading), JR.lget(f, :targetAngle)])
+        JR.lset(f, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        if ((JR.lget(f, :dx) == 0) && (JR.lget(f, :dy) == 0)) do
+            JR.call(JR.get(this, :rtsLogHelper), :jm_doneMoving, [this])
+            throw({:jreturn, true})
+        else
+            if ((JR.int32(JR.call(JR.get(this, :movementAngle), :jm_getValue, []))) == JR.lget(f, :angle)) do
+            if ((JR.lget(f, :dx) > 0) && (JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :LEFT))) do
+                JR.call(JR.get(this, :rtsLogHelper), :jm_movingLeft, [this])
+                throw({:jreturn, false})
+            end
+            if ((JR.lget(f, :dx) < 0) && (JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :RIGHT))) do
+                JR.call(JR.get(this, :rtsLogHelper), :jm_movingRight, [this])
+                throw({:jreturn, false})
+            end
+            if ((JR.lget(f, :dy) > 0) && (JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :UP))) do
+                JR.call(JR.get(this, :rtsLogHelper), :jm_movingUp, [this])
+                throw({:jreturn, false})
+            end
+            if ((JR.lget(f, :dy) < 0) && (JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :DOWN))) do
+                JR.call(JR.get(this, :rtsLogHelper), :jm_movingDown, [this])
+                throw({:jreturn, false})
+            end
+            JR.call(JR.get(this, :rtsLogHelper), :jm_currentMoveEnded, [this])
+            if ((JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :LEFT)) || (JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :RIGHT))) do
+                JR.call(this, :jm_handleDeltalY, [JR.lget(f, :dx), JR.lget(f, :dy)])
+            else
+                if ((JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :UP)) || (JR.get(this, :movementAngle) == JR.get(JR.get(this, :angleFactory), :DOWN))) do
+                JR.call(this, :jm_handleDeltalX, [JR.lget(f, :dx), JR.lget(f, :dy)])
+            end
+            end
+            throw({:jreturn, true})
+        else
+            if (JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+                if (JR.get(this, :steeringInsideGeographicMapCellPosition) != JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition)) do
+                    if ((abs(JR.lget(f, :dx)) > abs(JR.lget(f, :dy))) && (JR.lget(f, :dy) != 0)) do
+                        JR.call(this, :jm_handleDeltalY, [JR.lget(f, :dx), JR.lget(f, :dy)])
+                    else
+                        if (JR.lget(f, :dx) != 0) do
+                        JR.call(this, :jm_handleDeltalX, [JR.lget(f, :dx), JR.lget(f, :dy)])
+                    else
+                        JR.call(this, :jm_handleDeltalY, [JR.lget(f, :dx), JR.lget(f, :dy)])
                     end
                     end
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end;
-            false -> ok
-        end.
+                end
+                JR.lset(f, :deltaAngle2, (JR.call(JR.get(this, :movementAngle), :jm_getValue, []) - JR.lget(f, :angle)))
+                if (JR.lget(f, :deltaAngle2) > 0) do
+                    JR.call(JR.get(this, :rtsLogHelper), :jm_rotateRight, [this])
+                    JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_add, [JR.call(JR.lget(f, :gameKeyEventFactory), :jm_getInstanceForKey, [this, Canvas.jstatic_RIGHT()])])
+                else
+                    JR.call(JR.get(this, :rtsLogHelper), :jm_rotateLeft, [this])
+                    JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_add, [JR.call(JR.lget(f, :gameKeyEventFactory), :jm_getInstanceForKey, [this, Canvas.jstatic_LEFT()])])
+                end
+                throw({:jreturn, true})
+            else
+                JR.call(JR.get(this, :rtsLogHelper), :jm_noRotation, [this])
+            end
+            throw({:jreturn, false})
+        end
+        end
+    end)
+  end
 
-getLoad(This) ->
-        get({This, resourceLoad}).
+  def jm_turnTo(this, a1, a2, a3), do: JR.scall(AdvancedRTSGameLayer, :jm_turnTo, [this, a1, a2, a3])
 
-% throws Exception
-clearResourceAnimation(This) ->
-        put({This, resourceAnimation}, (fun(Target_N89403) -> (get({Target_N89403, '$class'})):getInstance(Target_N89403, 0) end)('NullIndexedAnimationFactory':getFactoryInstance())).
 
-% throws Exception
-setLoad(This, Resource) when is_integer(Resource) ->
-        case (Resource > 0) of
-            true ->
-            put({This, resourceAnimation}, get({This, initResourceAnimation}));
-            false ->
-            (get({This, '$class'})):clearResourceAnimation(This)
-        end,
-        put({This, resourceLoad}, Resource).
+  def jm_handleDeltalX(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        JR.lset(f, :waypointBehaviorBase, JR.get(this, :waypointBehaviorBase))
+        JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, JR.call(JR.lget(f, :waypointBehaviorBase), :jm_getNextUnvisitedPathGeographicMapCellPosition, []))
+        if (JR.lget(f, :dx) > 0) do
+            JR.put(this, :movementAngle, JR.get(JR.get(this, :angleFactory), :LEFT))
+            JR.put(this, :steeringInsideGeographicMapCellPosition, JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition))
+        else
+            JR.put(this, :movementAngle, JR.get(JR.get(this, :angleFactory), :RIGHT))
+            JR.put(this, :steeringInsideGeographicMapCellPosition, JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition))
+        end
+        JR.call(JR.get(this, :rtsLogHelper), :jm_handle, [this, JR.get(this, :movementAngle)])
+    end)
+  end
 
-addLoad(This, Resource) when is_integer(Resource) ->
-        put({This, resourceLoad}, (get({This, resourceLoad}) + Resource)).
+  def jm_handleDeltalX(this, a1, a2), do: JR.scall(AdvancedRTSGameLayer, :jm_handleDeltalX, [this, a1, a2])
 
-% throws Exception
-handleCost(This, OwnerLayer) ->
-        case ((get({This, '$class'})):getLoad(This) > 0) of
-            true ->
-            (get({get({This, 'CAPITAL_EVENT'}), '$class'})):setValue(get({This, 'CAPITAL_EVENT'}), (get({This, '$class'})):getLoad(This)),
-            (fun(Target_N89858) -> (get({Target_N89858, '$class'})):fireEvent(Target_N89858, get({This, 'CAPITAL_EVENT'})) end)('CapitalEventHandlerFactory':getInstance(array:get(0, (get({OwnerLayer, '$class'})):getGroupInterface(OwnerLayer)))),
-            (get({This, '$class'})):setLoad(This, 0);
-            false -> ok
-        end.
 
-createHudPaintable(This) ->
-        RtsLayerHudPaintable = 'RTSLayerHudPaintable':getInstance(),
-        (get({RtsLayerHudPaintable, '$class'})):setBasicColorP(RtsLayerHudPaintable, (get({get({This, allBinaryGameLayerManagerP}), '$class'})):getForegroundBasicColor(get({This, allBinaryGameLayerManagerP}))),
-        (get({RtsLayerHudPaintable, '$class'})):setRtsLayer(RtsLayerHudPaintable, This),
-        RtsLayerHudPaintable.
+  def jm_handleDeltalY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        JR.lset(f, :waypointBehaviorBase, JR.get(this, :waypointBehaviorBase))
+        JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, JR.call(JR.lget(f, :waypointBehaviorBase), :jm_getNextUnvisitedPathGeographicMapCellPosition, []))
+        if (JR.lget(f, :dy) > 0) do
+            JR.put(this, :movementAngle, JR.get(JR.get(this, :angleFactory), :UP))
+            JR.put(this, :steeringInsideGeographicMapCellPosition, JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition))
+        else
+            JR.put(this, :movementAngle, JR.get(JR.get(this, :angleFactory), :DOWN))
+            JR.put(this, :steeringInsideGeographicMapCellPosition, JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition))
+        end
+        JR.call(JR.get(this, :rtsLogHelper), :jm_handle, [this, JR.get(this, :movementAngle)])
+    end)
+  end
 
-getHudPaintable(This) ->
-        RtsLayerHudPaintable = 'RTSLayerHudPaintable':getInstance(),
-        RtsLayerHudPaintable.
+  def jm_handleDeltalY(this, a1, a2), do: JR.scall(AdvancedRTSGameLayer, :jm_handleDeltalY, [this, a1, a2])
 
-getType(This) ->
-        1.
 
-getStaticType() ->
-        1.
+  def jm_trackToDXYTargetAngle(this, p_dx, p_dy, p_targetAngle) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_targetAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+      JR.lset(f, :targetAngle, p_targetAngle)
+        JR.lset(f, :list, JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_getSteeringVisitorList, []))
+        if (JR.call(JR.lget(f, :list), :jm_size, []) > 0) do
+            JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+                JR.lset(f, :steeringVisitor, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+                JR.lset(f, :anyType, JR.call(JR.lget(f, :steeringVisitor), :jm_visit, [this]))
+                if (JR.lget(f, :anyType) == nil) do
+                    JR.call(JR.lget(f, :list), :jm_removeAt, [JR.lget(f, :index)])
+                end
+            end)
+            JR.call(this, :jm_fireOrMove, [])
+        else
+            if !JR.call(this, :jm_turnTo, [JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :targetAngle)]) do
+            JR.call(this, :jm_fireOrMove, [])
+        end
+        end
+    end)
+  end
 
-getUnitWaypointBehavior(This) ->
-        (get({This, '$class'})):getWaypointBehavior(This).
+  def jm_trackToDXYTargetAngle(this, a1, a2, a3), do: JR.scall(AdvancedRTSGameLayer, :jm_trackToDXYTargetAngle, [this, a1, a2, a3])
 
-getTrackingEvent(This) ->
-        get({This, trackingEvent}).
 
-getCaptionAnimationHelper(This) ->
-        get({This, captionAnimationHelper}).
+  def jm_fireOrMove(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        if JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_needToMove, []) do
+            JR.call(JR.get(this, :rtsLayer2LogHelper), :jm_steeringUp, [this])
+            if (JR.get(this, :showMoreCaptionStates) && !JR.call(JR.get(this, :captionAnimationHelper), :jm_isShowing, [])) do
+                JR.call(JR.get(this, :captionAnimationHelper), :jm_update, [UnitLayer.jstatic_MOVE(), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+            end
+            JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_add, [JR.call(JR.lget(f, :gameKeyEventFactory), :jm_getInstanceForKey, [this, Canvas.jstatic_UP()])])
+        else
+            JR.call(JR.get(this, :captionAnimationHelper), :jm_update, [JR.get(CommonPhoneStrings.jm_getInstance(), :FIRE), JR.get(JR.get(this, :basicColorFactory), :RED)])
+            JR.call(JR.get(this, :rtsLayer2LogHelper), :jm_steeringFireOrStop, [this])
+            JR.call(this, :jm_allStop, [])
+            JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_add, [JR.call(JR.lget(f, :gameKeyEventFactory), :jm_getInstanceForKey, [this, Canvas.jstatic_KEY_NUM0()])])
+            JR.call(TrackingEventHandler.jm_getInstance(), :jm_fireEvent, [JR.call(this, :jm_getTrackingEvent, [])])
+        end
+    end)
+  end
 
-isSelfUpgradeable(This) ->
-        false.
 
-getMaxResourceLoad(This) ->
-        get({This, maxResourceLoad}).
+  def jm_move(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :velocityProperties, JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []))
+            JR.lset(f, :velocityXScaled, JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, []))
+            JR.lset(f, :velocityYScaled, JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, []))
+            JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_move, [])
+            if ((JR.lget(f, :velocityXScaled) != 0) || (JR.lget(f, :velocityYScaled) != 0)) do
+                JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_setMoving, [true])
+                JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
+                JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+                JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :geographicMapInterface), this, JR.int32(JR.lget(f, :velocityXScaled)), JR.int32(JR.lget(f, :velocityYScaled)), UnitLayer.jm_getPartialpositionlist()])
+                JR.lset(f, :cellPosition, JR.call(DropCellPositionHistory.jm_getInstance(), :jm_getCellPositionWithDrop, [UnitLayer.jm_getPartialpositionlist()]))
+                if (JR.lget(f, :cellPosition) == JR.get(JR.get(this, :cellPositionFactory), :NONE)) do
+                    JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+                    JR.lset(f, :tiledLayerUtil, TiledLayerUtil.jm_getInstance())
+                    JR.lset(f, :x, (JR.get(this, :x) + JR.int32(JR.lget(f, :velocityXScaled))))
+                    JR.lset(f, :y, (JR.get(this, :y) + JR.int32(JR.lget(f, :velocityYScaled))))
+                    JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(this, :jm_getWidth, [])]))
+                    JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(this, :jm_getHeight, [])]))
+                    JR.call(this, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :z)])
+                else
+                    JR.lset(f, :allbinaryLayer, JR.call(DropCellPositionHistory.jm_getInstance(), :jm_getLayerInterface, [JR.lget(f, :cellPosition)]))
+                    JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_setMovingFromStopped, [false])
+                    JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_addBuildingChase, [JR.lget(f, :allbinaryLayer), JR.lget(f, :cellPosition)])
+                end
+            end
+            if JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_isMoving, []) do
+                JR.call(TrackingEventHandler.jm_getInstance(), :jm_fireEvent, [JR.call(this, :jm_getTrackingEvent, [])])
+            else
+                JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_setMovingFromStopped, [false])
+            end
+            if (JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_isMovingFromStopped, []) && JR.call(this, :jm_isVisible, [])) do
+                JR.call(SecondaryPlayerQueueFactory.jm_getInstance(), :jm_add, [JR.get(this, :moveSoundInterface)])
+            end
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "move", JR.lget(f, :e)])
+        end
+    end)
+  end
 
-getPartialpositionlist() ->
-        get({'UnitLayer', partialPositionList}).
+
+  def jm_allStop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :velocityProperties, JR.call(JR.call(this, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []))
+        JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
+        JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        if JR.call(this, :jm_isVisible, []) do
+            AdvancedRTSGameLayer.jm_paint(this, JR.lget(f, :graphics))
+            JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
+            JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
+            JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
+            JR.call(JR.get(this, :decalAnimation), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+            JR.call(JR.get(this, :rangeAnimation), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+            JR.call(JR.get(this, :sensorRangeAnimation), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+            JR.call(JR.get(this, :damageFloatersPaintableInterface), :jm_paint, [JR.lget(f, :graphics)])
+            JR.call(JR.get(this, :healthBar), :jm_paint, [JR.lget(f, :graphics)])
+            JR.call(JR.get(this, :captionAnimationHelper), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+            JR.call(JR.get(this, :pathAnimation), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+            JR.call(JR.get(this, :resourceAnimation), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+        end
+    end)
+  end
+
+
+  def jm_onBuildingEvent(this, p_event) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :event, p_event)
+        JR.lset(f, :buildingLayer, JR.call(JR.lget(f, :event), :jm_getRtsLayer, []))
+        JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_moveAwayFromBuilding, [JR.lget(f, :buildingLayer)])
+    end)
+  end
+
+
+  def jm_getVehicleProperties(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :vehicleProperties)})
+    end)
+  end
+
+
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :damage, p_damage)
+      JR.lset(f, :damageType, p_damageType)
+        AdvancedRTSGameLayer.jm_damage(this, JR.lget(f, :damage), JR.lget(f, :damageType))
+        JR.call(JR.get(this, :damageFloaters), :jm_add, [JR.lget(f, :damage)])
+        if (JR.lget(f, :damage) > 0) do
+            JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_damage, [JR.lget(f, :damage)])
+        end
+    end)
+  end
+
+  def jm_damage(this, a1, a2), do: JR.scall(AdvancedRTSGameLayer, :jm_damage, [this, a1, a2])
+
+
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :damageType, p_damageType)
+        throw({:jreturn, 0})
+    end)
+  end
+
+  def jm_getDamage(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_getDamage, [this, a1])
+
+
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :destroyed, p_destroyed)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "setDestroyed"])
+        AdvancedRTSGameLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        if JR.call(this, :jm_isDestroyed, []) do
+            JR.call(WaypointEventHandlerFactory.jm_getInstance(JR.aget(JR.call(this, :jm_getGroupInterface, []), 0)), :jm_removeListener, [JR.call(this, :jm_getUnitWaypointBehavior, [])])
+            JR.call(TrackingEventHandler.jm_getInstance(), :jm_removeListener, [this])
+            JR.call(BuildingEventHandler.jm_getInstance(), :jm_removeListener, [this])
+            if !JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_isAlive, []) do
+                JR.lset(f, :damage, JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_getMaxHealth, []))
+                if (JR.lget(f, :damage) > 10) do
+                    JR.call(SecondaryPlayerQueueFactory.jm_getInstance(), :jm_add, [ExplosionBasicSound.jm_getInstance()])
+                    if (JR.lget(f, :damage) < 100) do
+                        JR.call(JR.get(this, :shakeListener), :jm_onSmallShakeEvent, [])
+                        JR.call(JR.get(this, :vibration), :jm_vibrate, [JR.get(this, :duration), 0, 0])
+                    else
+                        if (JR.lget(f, :damage) < 1000) do
+                        JR.call(JR.get(this, :shakeListener), :jm_onMediumShakeEvent, [])
+                        JR.call(JR.get(this, :vibration), :jm_vibrate, [(JR.get(this, :duration) * 2), 0, 0])
+                    else
+                        if (JR.lget(f, :damage) < 3000) do
+                        JR.call(JR.get(this, :shakeListener), :jm_onLargeShakeEvent, [])
+                        JR.call(JR.get(this, :vibration), :jm_vibrate, [(JR.get(this, :duration) * 4), 0, 0])
+                    end
+                    end
+                    end
+                end
+            end
+        end
+    end)
+  end
+
+  def jm_setDestroyed(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_setDestroyed, [this, a1])
+
+
+  def jm_getLoad(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :resourceLoad)})
+    end)
+  end
+
+
+  def jm_clearResourceAnimation(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :resourceAnimation, JR.call(NullIndexedAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+    end)
+  end
+
+
+  def jm_setLoad(this, p_resource) when is_integer(p_resource) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resource, p_resource)
+        if (JR.lget(f, :resource) > 0) do
+            JR.put(this, :resourceAnimation, JR.get(this, :initResourceAnimation))
+        else
+            JR.call(this, :jm_clearResourceAnimation, [])
+        end
+        JR.put(this, :resourceLoad, JR.lget(f, :resource))
+    end)
+  end
+
+  def jm_setLoad(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_setLoad, [this, a1])
+
+
+  def jm_addLoad(this, p_resource) when is_integer(p_resource) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resource, p_resource)
+        JR.put(this, :resourceLoad, JR.int32(JR.get(this, :resourceLoad) + JR.lget(f, :resource)))
+    end)
+  end
+
+  def jm_addLoad(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_addLoad, [this, a1])
+
+
+  def jm_handleCost(this, p_ownerLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+        if (JR.call(this, :jm_getLoad, []) > 0) do
+            JR.call(JR.get(this, :CAPITAL_EVENT), :jm_setValue, [JR.call(this, :jm_getLoad, [])])
+            JR.call(CapitalEventHandlerFactory.jm_getInstance(JR.aget(JR.call(JR.lget(f, :ownerLayer), :jm_getGroupInterface, []), 0)), :jm_fireEvent, [JR.get(this, :CAPITAL_EVENT)])
+            JR.call(this, :jm_setLoad, [0])
+        end
+    end)
+  end
+
+
+  def jm_createHudPaintable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :rtsLayerHudPaintable, RTSLayerHudPaintable.jm_getInstance())
+        JR.call(JR.lget(f, :rtsLayerHudPaintable), :jm_setBasicColorP, [JR.call(JR.get(this, :allBinaryGameLayerManagerP), :jm_getForegroundBasicColor, [])])
+        JR.call(JR.lget(f, :rtsLayerHudPaintable), :jm_setRtsLayer, [this])
+        throw({:jreturn, JR.lget(f, :rtsLayerHudPaintable)})
+    end)
+  end
+
+
+  def jm_getHudPaintable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :rtsLayerHudPaintable, RTSLayerHudPaintable.jm_getInstance())
+        throw({:jreturn, JR.lget(f, :rtsLayerHudPaintable)})
+    end)
+  end
+
+
+  def jm_getType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 1})
+    end)
+  end
+
+
+  def jm_getStaticType() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 1})
+    end)
+  end
+
+
+  def jm_getUnitWaypointBehavior(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(this, :jm_getWaypointBehavior, [])})
+    end)
+  end
+
+
+  def jm_getTrackingEvent(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :trackingEvent)})
+    end)
+  end
+
+
+  def jm_getCaptionAnimationHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :captionAnimationHelper)})
+    end)
+  end
+
+
+  def jm_isSelfUpgradeable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getMaxResourceLoad(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :maxResourceLoad)})
+    end)
+  end
+
+
+  def jm_getPartialpositionlist() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, UnitLayer.jstatic_partialPositionList()})
+    end)
+  end
+end
+
 

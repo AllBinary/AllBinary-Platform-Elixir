@@ -24,7 +24,13 @@ defmodule CustomTextBox2 do
   end
 
 
-  def jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_maxSize) and is_integer(p_constraints) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_maxSize) and is_integer(p_constraints) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -40,12 +46,6 @@ defmodule CustomTextBox2 do
         CustomTextBox2.jinitfields(this)
         JR.call(JR.call(this, :jm_getTextFieldItem, []), :jm_setFocus, [true])
     end)
-  end
-
-  def jnew(p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 end
 

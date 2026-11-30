@@ -35,7 +35,7 @@ defmodule TouchButtonVisitor do
   end
 
 
-  def jm_process(this, p_touchButtonInput, p_string) do
+  def jm_process(this, p_touchButtonInput, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule CommandCurrentSelectionForm do
   def jsuper(), do: ScrollCurrentSelectionForm
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule CommandCurrentSelectionForm do
   end
 
 
-  def jinit(this, p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_boolean(p_moveForSmallScreen) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_boolean(p_moveForSmallScreen) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +50,6 @@ defmodule CommandCurrentSelectionForm do
         JR.call(this, :jm_initAnimations, [])
         JR.call(this, :jm_addAll, [JR.lget(f, :items)])
     end)
-  end
-
-  def jnew(p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -96,7 +97,7 @@ defmodule CommandCurrentSelectionForm do
   end
 
 
-  def jm_addAt(this, p_index, p_item) do
+  def jm_addAt(this, p_index, p_item) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -126,6 +127,8 @@ defmodule CommandCurrentSelectionForm do
     end)
   end
 
+  def jm_addAt(this, a1, a2), do: JR.scall(ScrollCurrentSelectionForm, :jm_addAt, [this, a1, a2])
+
 
   def jm_updateAll(this, p_graphics, p_items) do
     JR.method(fn ->
@@ -143,7 +146,7 @@ defmodule CommandCurrentSelectionForm do
   end
 
 
-  def jm_updateAt(this, p_index, p_item) do
+  def jm_updateAt(this, p_index, p_item) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -193,6 +196,8 @@ defmodule CommandCurrentSelectionForm do
     end)
   end
 
+  def jm_updateAt(this, a1, a2), do: JR.scall(ScrollCurrentSelectionForm, :jm_updateAt, [this, a1, a2])
+
 
   def jm_getSelectedCommand(this) do
     JR.method(fn ->
@@ -219,7 +224,7 @@ defmodule CommandCurrentSelectionForm do
   end
 
 
-  def jm_delete(this, p_itemNum) do
+  def jm_delete(this, p_itemNum) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -228,6 +233,8 @@ defmodule CommandCurrentSelectionForm do
         ScrollCurrentSelectionForm.jm_delete(this, JR.lget(f, :itemNum))
     end)
   end
+
+  def jm_delete(this, a1), do: JR.scall(ScrollCurrentSelectionForm, :jm_delete, [this, a1])
 
 
   def jm_deleteAll(this) do
@@ -241,7 +248,7 @@ defmodule CommandCurrentSelectionForm do
   end
 
 
-  def jm_insert(this, p_itemNum, p_item) do
+  def jm_insert(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -252,8 +259,10 @@ defmodule CommandCurrentSelectionForm do
     end)
   end
 
+  def jm_insert(this, a1, a2), do: JR.scall(ScrollCurrentSelectionForm, :jm_insert, [this, a1, a2])
 
-  def jm_set(this, p_itemNum, p_item) do
+
+  def jm_set(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -263,6 +272,8 @@ defmodule CommandCurrentSelectionForm do
         ScrollCurrentSelectionForm.jm_set(this, JR.lget(f, :itemNum), JR.lget(f, :item))
     end)
   end
+
+  def jm_set(this, a1, a2), do: JR.scall(ScrollCurrentSelectionForm, :jm_set, [this, a1, a2])
 
 
   def jm_paint(this, p_graphics) do
@@ -277,7 +288,7 @@ defmodule CommandCurrentSelectionForm do
   end
 
 
-  def jm_paintItem(this, p_graphics, p_index, p_item, p_x, p_y) do
+  def jm_paintItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -292,8 +303,10 @@ defmodule CommandCurrentSelectionForm do
     end)
   end
 
+  def jm_paintItem(this, a1, a2, a3, a4, a5), do: JR.scall(ScrollCurrentSelectionForm, :jm_paintItem, [this, a1, a2, a3, a4, a5])
 
-  def jm_paintUnselectedItem(this, p_graphics, p_index, p_item, p_x, p_y) do
+
+  def jm_paintUnselectedItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -307,6 +320,8 @@ defmodule CommandCurrentSelectionForm do
         throw({:jreturn, ScrollCurrentSelectionForm.jm_paintUnselectedItem(this, JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :x), JR.lget(f, :y))})
     end)
   end
+
+  def jm_paintUnselectedItem(this, a1, a2, a3, a4, a5), do: JR.scall(ScrollCurrentSelectionForm, :jm_paintUnselectedItem, [this, a1, a2, a3, a4, a5])
 end
 
 

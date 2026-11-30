@@ -15,6 +15,7 @@
 
 defmodule VectorAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [VectorAnimationFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

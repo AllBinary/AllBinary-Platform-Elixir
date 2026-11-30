@@ -36,13 +36,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
         JR.put(this, :NULL_OBJECT, JObject.jnew())
         JR.put(this, :NULL_CLASS, JR.class_name(JR.get(this, :NULL_OBJECT)))
         JR.put(this, :NULL_OBJECT_ARRAY, JR.anew(0, nil))
-        JR.put(this, :NULL_CHAR_ARRAY, JR.anew(0, 0))
-        JR.put(this, :NULL_BYTE_ARRAY, JR.anew(0, 0))
+        JR.put(this, :NULL_CHAR_ARRAY, JR.anew(0, 0, "C"))
+        JR.put(this, :NULL_BYTE_ARRAY, JR.anew(0, 0, "B"))
         JR.put(this, :NULL_SHORT_ARRAY_ARRAY, JR.anew_of(0, fn -> JR.anew(0, 0) end))
-        JR.put(this, :NULL_INT_ARRAY, JR.anew(0, 0))
+        JR.put(this, :NULL_INT_ARRAY, JR.anew(0, 0, "I"))
         JR.put(this, :NULL_INT_ARRAY_ARRAY, JR.anew_of(0, fn -> JR.anew(0, 0) end))
         JR.put(this, :NULL_INT_ARRAY_ARRAY_ARRAY, JR.anew_of(0, fn -> JR.anew_of(0, fn -> JR.anew(0, 0) end) end))
-        JR.put(this, :NULL_FLOAT_ARRAY, JR.anew(0, 0.0))
+        JR.put(this, :NULL_FLOAT_ARRAY, JR.anew(0, 0.0, "F"))
     nil
   end
 

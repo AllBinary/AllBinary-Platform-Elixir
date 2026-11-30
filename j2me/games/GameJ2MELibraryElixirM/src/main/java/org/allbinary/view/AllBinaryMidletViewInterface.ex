@@ -3,6 +3,7 @@
 
 defmodule AllBinaryMidletViewInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [MidletCompositeInterface, EmulatorViewInterface, DemoGameMidletEventListener, GameInitializedListenerInterface]
 
 
   def jm_onResume(this) do

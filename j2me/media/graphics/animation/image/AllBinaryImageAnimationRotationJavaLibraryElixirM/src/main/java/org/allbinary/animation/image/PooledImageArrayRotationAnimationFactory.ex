@@ -16,6 +16,7 @@
 #TWB - Adjustments should be done in the resource creation and not at the animation level
 defmodule PooledImageArrayRotationAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -42,7 +43,7 @@ defmodule PooledImageArrayRotationAnimationFactory do
   end
 
 
-  def jm_createDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jm_createDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -57,7 +58,13 @@ defmodule PooledImageArrayRotationAnimationFactory do
   end
 
 
-  def jinit(this, p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory) do
+  def jnew(p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) and is_integer(p_angleIncrement) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) and is_integer(p_angleIncrement) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -77,14 +84,8 @@ defmodule PooledImageArrayRotationAnimationFactory do
     end)
   end
 
-  def jnew(p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

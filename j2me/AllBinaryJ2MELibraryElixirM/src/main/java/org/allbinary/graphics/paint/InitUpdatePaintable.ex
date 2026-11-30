@@ -15,6 +15,7 @@
 
 defmodule InitUpdatePaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [InitUpdatePaintableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,6 +25,12 @@ defmodule InitUpdatePaintable do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +39,6 @@ defmodule InitUpdatePaintable do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

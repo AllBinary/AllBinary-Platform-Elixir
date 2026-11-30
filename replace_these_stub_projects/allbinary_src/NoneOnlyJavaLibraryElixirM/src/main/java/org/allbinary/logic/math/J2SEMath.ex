@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.
   end
 
 
-  def jm_round(this, p_value) do
+  def jm_round(this, p_value) when is_number(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,7 +57,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.
   end
 
 
-  def jm_abs(this, p_value) do
+  def jm_abs(this, p_value) when is_number(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,7 +68,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.
   end
 
 
-  def jm_absdouble(this, p_value) do
+  def jm_absdouble(this, p_value) when is_number(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

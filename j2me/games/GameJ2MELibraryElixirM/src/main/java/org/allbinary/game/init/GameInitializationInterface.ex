@@ -17,7 +17,7 @@ defmodule GameInitializationInterface do
   def jsuper(), do: JObject
 
 
-  def jm_init(this, p_abeClientInformation, p_commandListener, p_level) do
+  def jm_init(this, p_abeClientInformation, p_commandListener, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

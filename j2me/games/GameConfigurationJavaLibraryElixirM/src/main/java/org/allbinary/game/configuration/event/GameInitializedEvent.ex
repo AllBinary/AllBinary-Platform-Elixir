@@ -28,6 +28,12 @@ defmodule GameInitializedEvent do
   end
 
 
+  def jnew(p_anyType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType)
+    this
+  end
+
   def jinit(this, p_anyType) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ defmodule GameInitializedEvent do
     end)
   end
 
-  def jnew(p_anyType) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType)
-    this
-  end
 
-
-  def jm_setLevel(this, p_level) do
+  def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,6 +55,8 @@ defmodule GameInitializedEvent do
         JR.put(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
     end)
   end
+
+  def jm_setLevel(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setLevel, [this, a1])
 
 
   def jm_getLevel(this) do

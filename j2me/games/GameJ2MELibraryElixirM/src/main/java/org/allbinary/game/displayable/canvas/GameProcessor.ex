@@ -26,6 +26,12 @@ defmodule GameProcessor do
   end
 
 
+  def jnew(p_gameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameCanvas)
+    this
+  end
+
   def jinit(this, p_gameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule GameProcessor do
       jinitfields(this)
         JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
     end)
-  end
-
-  def jnew(p_gameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameCanvas)
-    this
   end
 
 

@@ -28,7 +28,7 @@ defmodule MotionEventCircularPool do
   end
 
 
-  def jm_createPool(p_id) do
+  def jm_createPool(p_id) when is_integer(p_id) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,7 +38,13 @@ defmodule MotionEventCircularPool do
   end
 
 
-  def jinit(this, p_id) do
+  def jnew(p_id) when is_integer(p_id) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id)
+    this
+  end
+
+  def jinit(this, p_id) when is_integer(p_id) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +53,6 @@ defmodule MotionEventCircularPool do
       jinitfields(this)
         JR.call(JR.get(this, :eventPool), :jm_initAllBinaryEventCircularPool, [MotionEventFactory.jnew(JR.get(this, :eventPool), JR.lget(f, :id))])
     end)
-  end
-
-  def jnew(p_id) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_id)
-    this
   end
 
 

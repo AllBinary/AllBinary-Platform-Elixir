@@ -1,96 +1,243 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.graphics.color.BasicColor
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RaceTrackInfo do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, id}, undefined),
-    put({This, name}, undefined),
-    put({This, raceTrackFrictionProperties}, undefined),
-    put({This, foregroundBasicColor}, undefined),
-    put({This, backgroundBasicColor}, undefined),
-    put({This, qualifyTime}, 0),
-    put({This, worstContinuePosition}, 0),
-    put({This, totalLaps}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :id, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :raceTrackFrictionProperties, nil)
+    JR.put(this, :foregroundBasicColor, nil)
+    JR.put(this, :backgroundBasicColor, nil)
+    JR.put(this, :qualifyTime, 0)
+    JR.put(this, :worstContinuePosition, 0)
+    JR.put(this, :totalLaps, 0)
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-new(Id, Name, RaceTrackFrictionProperties, ForegroundBasicColor, BackgroundBasicColor, QualifyTime, WorstContinuePosition, TotalLaps) when (is_list(Name) orelse Name =:= undefined), is_integer(QualifyTime), is_integer(WorstContinuePosition), is_integer(TotalLaps) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Id, Name, RaceTrackFrictionProperties, ForegroundBasicColor, BackgroundBasicColor, QualifyTime, WorstContinuePosition, TotalLaps),
-    This.
+  def jnew(p_id, p_name, p_raceTrackFrictionProperties, p_foregroundBasicColor, p_backgroundBasicColor, p_qualifyTime, p_worstContinuePosition, p_totalLaps) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_qualifyTime) and is_integer(p_worstContinuePosition) and is_integer(p_totalLaps) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id, p_name, p_raceTrackFrictionProperties, p_foregroundBasicColor, p_backgroundBasicColor, p_qualifyTime, p_worstContinuePosition, p_totalLaps)
+    this
+  end
 
-'$init'(This, Id, Name, RaceTrackFrictionProperties, ForegroundBasicColor, BackgroundBasicColor, QualifyTime, WorstContinuePosition, TotalLaps) when (is_list(Name) orelse Name =:= undefined), is_integer(QualifyTime), is_integer(WorstContinuePosition), is_integer(TotalLaps) ->
-    init_fields(This),
-        put({This, id}, Id),
-        put({This, name}, Name),
-        put({This, raceTrackFrictionProperties}, RaceTrackFrictionProperties),
-        put({This, backgroundBasicColor}, BackgroundBasicColor),
-        put({This, foregroundBasicColor}, ForegroundBasicColor),
-        put({This, qualifyTime}, QualifyTime),
-        put({This, worstContinuePosition}, WorstContinuePosition),
-        put({This, totalLaps}, TotalLaps).
+  def jinit(this, p_id, p_name, p_raceTrackFrictionProperties, p_foregroundBasicColor, p_backgroundBasicColor, p_qualifyTime, p_worstContinuePosition, p_totalLaps) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_qualifyTime) and is_integer(p_worstContinuePosition) and is_integer(p_totalLaps) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :raceTrackFrictionProperties, p_raceTrackFrictionProperties)
+      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
+      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
+      JR.lset(f, :qualifyTime, p_qualifyTime)
+      JR.lset(f, :worstContinuePosition, p_worstContinuePosition)
+      JR.lset(f, :totalLaps, p_totalLaps)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :id, JR.lget(f, :id))
+        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :raceTrackFrictionProperties, JR.lget(f, :raceTrackFrictionProperties))
+        JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
+        JR.put(this, :foregroundBasicColor, JR.lget(f, :foregroundBasicColor))
+        JR.put(this, :qualifyTime, JR.lget(f, :qualifyTime))
+        JR.put(this, :worstContinuePosition, JR.lget(f, :worstContinuePosition))
+        JR.put(this, :totalLaps, JR.lget(f, :totalLaps))
+    end)
+  end
 
-getId(This) ->
-        get({This, id}).
 
-setId(This, Id) ->
-        put({This, id}, Id).
+  def jm_getId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :id)})
+    end)
+  end
 
-getName(This) ->
-        get({This, name}).
 
-setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
+  def jm_setId(this, p_id) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+        JR.put(this, :id, JR.lget(f, :id))
+    end)
+  end
 
-getQualifyTime(This) ->
-        get({This, qualifyTime}).
 
-setQualifyTime(This, QualifyTime) when is_integer(QualifyTime) ->
-        put({This, qualifyTime}, QualifyTime).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :name)})
+    end)
+  end
 
-getWorstContinuePosition(This) ->
-        get({This, worstContinuePosition}).
 
-setWorstContinuePosition(This, WorstContinuePosition) when is_integer(WorstContinuePosition) ->
-        put({This, worstContinuePosition}, WorstContinuePosition).
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+        JR.put(this, :name, JR.lget(f, :name))
+    end)
+  end
 
-getTotalLaps(This) ->
-        get({This, totalLaps}).
 
-setTotalLaps(This, TotalLaps) when is_integer(TotalLaps) ->
-        put({This, totalLaps}, TotalLaps).
+  def jm_getQualifyTime(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :qualifyTime)})
+    end)
+  end
 
-getForegroundBasicColor(This) ->
-        get({This, foregroundBasicColor}).
 
-setForegroundBasicColor(This, ForegroundBasicColor) ->
-        put({This, foregroundBasicColor}, ForegroundBasicColor).
+  def jm_setQualifyTime(this, p_qualifyTime) when is_integer(p_qualifyTime) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :qualifyTime, p_qualifyTime)
+        JR.put(this, :qualifyTime, JR.lget(f, :qualifyTime))
+    end)
+  end
 
-getBackgroundBasicColor(This) ->
-        get({This, backgroundBasicColor}).
 
-setBackgroundBasicColor(This, BackgroundBasicColor) ->
-        put({This, backgroundBasicColor}, BackgroundBasicColor).
+  def jm_getWorstContinuePosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :worstContinuePosition)})
+    end)
+  end
 
-getRaceTrackFrictionProperties(This) ->
-        get({This, raceTrackFrictionProperties}).
 
-setRaceTrackFrictionProperties(This, RaceTrackFrictionProperties) ->
-        put({This, raceTrackFrictionProperties}, RaceTrackFrictionProperties).
+  def jm_setWorstContinuePosition(this, p_worstContinuePosition) when is_integer(p_worstContinuePosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :worstContinuePosition, p_worstContinuePosition)
+        JR.put(this, :worstContinuePosition, JR.lget(f, :worstContinuePosition))
+    end)
+  end
+
+
+  def jm_getTotalLaps(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :totalLaps)})
+    end)
+  end
+
+
+  def jm_setTotalLaps(this, p_totalLaps) when is_integer(p_totalLaps) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :totalLaps, p_totalLaps)
+        JR.put(this, :totalLaps, JR.lget(f, :totalLaps))
+    end)
+  end
+
+
+  def jm_getForegroundBasicColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :foregroundBasicColor)})
+    end)
+  end
+
+
+  def jm_setForegroundBasicColor(this, p_foregroundBasicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
+        JR.put(this, :foregroundBasicColor, JR.lget(f, :foregroundBasicColor))
+    end)
+  end
+
+
+  def jm_getBackgroundBasicColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :backgroundBasicColor)})
+    end)
+  end
+
+
+  def jm_setBackgroundBasicColor(this, p_backgroundBasicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
+        JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
+    end)
+  end
+
+
+  def jm_getRaceTrackFrictionProperties(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :raceTrackFrictionProperties)})
+    end)
+  end
+
+
+  def jm_setRaceTrackFrictionProperties(this, p_raceTrackFrictionProperties) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackFrictionProperties, p_raceTrackFrictionProperties)
+        JR.put(this, :raceTrackFrictionProperties, JR.lget(f, :raceTrackFrictionProperties))
+    end)
+  end
+end
+
 

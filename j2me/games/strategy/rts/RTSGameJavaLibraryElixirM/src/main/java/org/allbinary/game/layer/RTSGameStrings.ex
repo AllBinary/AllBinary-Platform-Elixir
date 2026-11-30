@@ -1,55 +1,81 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSGameStrings').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RTSGameStrings do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameStrings.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'RTSGameStrings':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :DRAG_TO_SPOT, nil)
+    JR.put(this, :NOT_YOURS, nil)
+    JR.put(this, :NEW_UNIT, nil)
+    JR.put(this, :NEW_WAYPOINT, nil)
+    JR.put(this, :BUILDING, nil)
+    JR.put(this, :UPGRADE, nil)
+    JR.put(this, :DOWNGRADE, nil)
+    JR.put(this, :NO_MONEY, nil)
+    JR.put(this, :SPOT_TAKEN, nil)
+    JR.put(this, :BUILDING_COLLISION, nil)
+    JR.put(this, :STRUCTURE_TO_CLOSE, nil)
+    JR.put(this, :MAP_EDGE, nil)
+    JR.put(this, :ROAD_COLLISION, nil)
+    JR.put(this, :SELECT_BUILD_SPOT, nil)
+    JR.put(this, :BUILD_ON_PATH, nil)
+    JR.put(this, :DRAGGABLE, nil)
+        JR.put(this, :DRAG_TO_SPOT, "Please Drag")
+        JR.put(this, :NOT_YOURS, "Not Yours")
+        JR.put(this, :NEW_UNIT, "New Unit")
+        JR.put(this, :NEW_WAYPOINT, "New Waypoint")
+        JR.put(this, :BUILDING, "Building")
+        JR.put(this, :UPGRADE, "Upgrading")
+        JR.put(this, :DOWNGRADE, "Downgrading")
+        JR.put(this, :NO_MONEY, "Not Enough Money")
+        JR.put(this, :SPOT_TAKEN, "Spot Taken")
+        JR.put(this, :BUILDING_COLLISION, "Building Collision")
+        JR.put(this, :STRUCTURE_TO_CLOSE, "Building To Close")
+        JR.put(this, :MAP_EDGE, "Map Edge")
+        JR.put(this, :ROAD_COLLISION, "Road Collision")
+        JR.put(this, :SELECT_BUILD_SPOT, "Select Build Spot")
+        JR.put(this, :BUILD_ON_PATH, "Not On Path")
+        JR.put(this, :DRAGGABLE, "Draggable")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'DRAG_TO_SPOT'}, "Please Drag"),
-    put({This, 'NOT_YOURS'}, "Not Yours"),
-    put({This, 'NEW_UNIT'}, "New Unit"),
-    put({This, 'NEW_WAYPOINT'}, "New Waypoint"),
-    put({This, 'BUILDING'}, "Building"),
-    put({This, 'UPGRADE'}, "Upgrading"),
-    put({This, 'DOWNGRADE'}, "Downgrading"),
-    put({This, 'NO_MONEY'}, "Not Enough Money"),
-    put({This, 'SPOT_TAKEN'}, "Spot Taken"),
-    put({This, 'BUILDING_COLLISION'}, "Building Collision"),
-    put({This, 'STRUCTURE_TO_CLOSE'}, "Building To Close"),
-    put({This, 'MAP_EDGE'}, "Map Edge"),
-    put({This, 'ROAD_COLLISION'}, "Road Collision"),
-    put({This, 'SELECT_BUILD_SPOT'}, "Select Build Spot"),
-    put({This, 'BUILD_ON_PATH'}, "Not On Path"),
-    put({This, 'DRAGGABLE'}, "Draggable"),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'RTSGameStrings', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, RTSGameStrings.jstatic_instance()})
+    end)
+  end
+end
+
 

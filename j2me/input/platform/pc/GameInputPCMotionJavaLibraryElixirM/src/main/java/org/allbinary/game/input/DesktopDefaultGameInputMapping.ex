@@ -24,6 +24,12 @@ defmodule DesktopDefaultGameInputMapping do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -96,12 +102,6 @@ defmodule DesktopDefaultGameInputMapping do
         JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_add, [JR.get(JR.lget(f, :gameKeyFactory), :LEVEL_DOWN), JR.get(JR.lget(f, :pcKeyFactory), :COMMA)])
         JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_add, [JR.get(JR.lget(f, :gameKeyFactory), :LEVEL_UP), JR.get(JR.lget(f, :pcKeyFactory), :PERIOD)])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

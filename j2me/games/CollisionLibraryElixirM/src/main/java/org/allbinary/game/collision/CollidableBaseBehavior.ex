@@ -15,6 +15,7 @@
 
 defmodule CollidableBaseBehavior do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CollidableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -32,7 +33,13 @@ defmodule CollidableBaseBehavior do
   end
 
 
-  def jinit(this, p_collidable) do
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
+
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +48,6 @@ defmodule CollidableBaseBehavior do
       jinitfields(this)
         JR.put(this, :collidable, JR.lget(f, :collidable))
     end)
-  end
-
-  def jnew(p_collidable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_collidable)
-    this
   end
 
 
@@ -70,7 +71,7 @@ defmodule CollidableBaseBehavior do
   end
 
 
-  def jm_setCollidable(this, p_collidable) do
+  def jm_setCollidable(this, p_collidable) when is_boolean(p_collidable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

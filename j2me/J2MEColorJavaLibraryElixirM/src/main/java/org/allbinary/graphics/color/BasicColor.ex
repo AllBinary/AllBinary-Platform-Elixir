@@ -44,7 +44,13 @@ defmodule BasicColor do
   end
 
 
-  def jinit(this, p_alphaValue, p_value, p_name) do
+  def jnew(p_alphaValue, p_value, p_name) when is_integer(p_alphaValue) and is_integer(p_value) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_alphaValue, p_value, p_name)
+    this
+  end
+
+  def jinit(this, p_alphaValue, p_value, p_name) when is_integer(p_alphaValue) and is_integer(p_value) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -79,12 +85,6 @@ defmodule BasicColor do
         JR.put(this, :blueComponent, (((JR.lget(f, :blueInt) * 1.0)) / 255.0))
         JR.put(this, :value, JR.lget(f, :tempValue))
     end)
-  end
-
-  def jnew(p_alphaValue, p_value, p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_alphaValue, p_value, p_name)
-    this
   end
 
 

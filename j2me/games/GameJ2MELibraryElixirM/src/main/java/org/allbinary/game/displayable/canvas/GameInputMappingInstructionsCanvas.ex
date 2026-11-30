@@ -40,6 +40,12 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMapping
   end
 
 
+  def jnew(p_commandListener, p_allBinaryGameLayerManager) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_allBinaryGameLayerManager)
+    this
+  end
+
   def jinit(this, p_commandListener, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +57,6 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMapping
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), false]))
     end)
-  end
-
-  def jnew(p_commandListener, p_allBinaryGameLayerManager) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_allBinaryGameLayerManager)
-    this
   end
 
 

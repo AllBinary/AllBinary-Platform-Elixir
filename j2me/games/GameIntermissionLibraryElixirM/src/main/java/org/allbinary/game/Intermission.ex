@@ -15,6 +15,7 @@
 
 defmodule Intermission do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IntermissionInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule Intermission do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +45,6 @@ defmodule Intermission do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -68,7 +69,7 @@ defmodule Intermission do
   end
 
 
-  def jm_setEnabled(this, p_enabled) do
+  def jm_setEnabled(this, p_enabled) when is_boolean(p_enabled) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

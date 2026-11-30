@@ -15,6 +15,7 @@
 
 defmodule CompleteMotionGestureInputEvent do
   def jsuper(), do: AllBinaryEventObject
+  def jinterfaces(), do: [CompleteMotionGestureInputInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule CompleteMotionGestureInputEvent do
   end
 
 
-  def jinit(this, p_name, p_motionGestureInput) do
+  def jnew(p_name, p_motionGestureInput) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_motionGestureInput)
+    this
+  end
+
+  def jinit(this, p_name, p_motionGestureInput) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,14 +57,8 @@ defmodule CompleteMotionGestureInputEvent do
     end)
   end
 
-  def jnew(p_name, p_motionGestureInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_motionGestureInput)
-    this
-  end
 
-
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -66,6 +67,8 @@ defmodule CompleteMotionGestureInputEvent do
         JR.put(this, :name, JR.lget(f, :name))
     end)
   end
+
+  def jm_setName(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setName, [this, a1])
 
 
   def jm_getName(this) do

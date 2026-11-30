@@ -15,6 +15,7 @@
 
 defmodule AllBinarySpriteRotationAnimationFactory do
   def jsuper(), do: BaseImageAnimationFactory
+  def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,7 +27,7 @@ defmodule AllBinarySpriteRotationAnimationFactory do
   end
 
 
-  def jm_createWHDY(p_image, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jm_createWHDY(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -40,6 +41,8 @@ defmodule AllBinarySpriteRotationAnimationFactory do
     end)
   end
 
+  def jm_createWHDY(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createWHDY, [a1, a2, a3, a4])
+
 
   def jm_createWH(p_image, p_animationBehaviorFactory) do
     JR.method(fn ->
@@ -52,7 +55,7 @@ defmodule AllBinarySpriteRotationAnimationFactory do
   end
 
 
-  def jm_createDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jm_createDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -66,8 +69,10 @@ defmodule AllBinarySpriteRotationAnimationFactory do
     end)
   end
 
+  def jm_createDXY(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createDXY, [a1, a2, a3, a4])
 
-  def jm_createDXYQ(p_image, p_dx, p_dy, p_animationBehaviorFactory) do
+
+  def jm_createDXYQ(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -80,6 +85,8 @@ defmodule AllBinarySpriteRotationAnimationFactory do
         throw({:jreturn, JR.lget(f, :spriteRotationAnimationFactory)})
     end)
   end
+
+  def jm_createDXYQ(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createDXYQ, [a1, a2, a3, a4])
 
 
   def jm_createQ(p_image, p_animationBehaviorFactory) do
@@ -104,7 +111,13 @@ defmodule AllBinarySpriteRotationAnimationFactory do
   end
 
 
-  def jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jnew(p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -123,14 +136,8 @@ defmodule AllBinarySpriteRotationAnimationFactory do
     end)
   end
 
-  def jnew(p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_init(this, p_dx, p_dy) do
+  def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -142,8 +149,10 @@ defmodule AllBinarySpriteRotationAnimationFactory do
     end)
   end
 
+  def jm_init(this, a1, a2), do: JR.scall(BaseImageAnimationFactory, :jm_init, [this, a1, a2])
 
-  def jm_initWH(this, p_dx, p_dy) do
+
+  def jm_initWH(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -156,8 +165,10 @@ defmodule AllBinarySpriteRotationAnimationFactory do
     end)
   end
 
+  def jm_initWH(this, a1, a2), do: JR.scall(BaseImageAnimationFactory, :jm_initWH, [this, a1, a2])
 
-  def jm_getInstance(this, p_instanceId) do
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -171,6 +182,8 @@ defmodule AllBinarySpriteRotationAnimationFactory do
         end
     end)
   end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do

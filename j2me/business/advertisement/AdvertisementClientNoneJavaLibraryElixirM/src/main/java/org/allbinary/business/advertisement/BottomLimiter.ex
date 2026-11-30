@@ -43,6 +43,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLim
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -53,14 +59,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLim
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_lower, p_higher) do
+  def jm_init(this, p_lower, p_higher) when is_integer(p_lower) and is_integer(p_higher) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

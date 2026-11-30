@@ -15,6 +15,7 @@
 
 defmodule PartInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PaintableInterface, AnimationInterfaceCompositeInterface]
 end
 
 

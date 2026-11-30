@@ -15,6 +15,7 @@
 
 defmodule BasicEventHandler do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicEventHandlerInterface]
 def jstatic_PERFORMANCE_MESSAGE(), do: JR.static_get(__MODULE__, :PERFORMANCE_MESSAGE, fn -> "Use Custom onEvent Methods for needed optimization" end)
   def jstatic_set_PERFORMANCE_MESSAGE(value), do: JR.static_put(__MODULE__, :PERFORMANCE_MESSAGE, value)
 
@@ -30,6 +31,12 @@ def jstatic_PERFORMANCE_MESSAGE(), do: JR.static_get(__MODULE__, :PERFORMANCE_ME
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +45,6 @@ def jstatic_PERFORMANCE_MESSAGE(), do: JR.static_get(__MODULE__, :PERFORMANCE_ME
       jinitfields(this)
         JR.put(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
   end
 
 
-  def jm_createImage(this, p_image, p_width, p_height, p_scaleWidth, p_scaleHeight) do
+  def jm_createImage(this, p_image, p_width, p_height, p_scaleWidth, p_scaleHeight) when is_integer(p_width) and is_integer(p_height) and is_integer(p_scaleWidth) and is_integer(p_scaleHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

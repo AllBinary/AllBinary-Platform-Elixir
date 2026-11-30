@@ -1,65 +1,98 @@
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.logic.util.cache.BaseBasicArrayListCache
-% import org.allbinary.util.BasicArrayListS
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('BasicGeographicMapExtractedPathsCacheFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule BasicGeographicMapExtractedPathsCacheFactory do
+  def jsuper(), do: BaseBasicArrayListCache
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeographicMapExtractedPathsCacheFactory.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseBasicArrayListCache', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'BasicGeographicMapExtractedPathsCacheFactory':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, maxConcurrentPaths}, 0),
-    put({This, maxPaths}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :maxConcurrentPaths, 0)
+    JR.put(this, :maxPaths, 0)
+        JR.put(this, :maxConcurrentPaths, 0)
+        JR.put(this, :maxPaths, 0)
+    nil
+  end
 
 
-getInstance() ->
-        get({'BasicGeographicMapExtractedPathsCacheFactory', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, BasicGeographicMapExtractedPathsCacheFactory.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'BaseBasicArrayListCache':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-init(This, MaxConcurrentPaths, MaxPaths) when is_integer(MaxConcurrentPaths), is_integer(MaxPaths) ->
-        case (MaxConcurrentPaths =/= get({This, maxConcurrentPaths})) of
-            true ->
-            lists:foreach(fun(Index) ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), 'BasicArrayListS':new(MaxPaths))
-            end, lists:seq(MaxConcurrentPaths, get({This, maxConcurrentPaths}), -1)),
-            put({This, maxConcurrentPaths}, MaxConcurrentPaths);
-            false -> ok
-        end,
-        put({This, maxPaths}, MaxPaths).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BaseBasicArrayListCache.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getPaths(This) ->
-        try
-        case ((get({get({This, list}), '$class'})):size(get({This, list})) > 0) of
-            true ->
-            throw({'$return', (get({get({This, list}), '$class'})):removeAt(get({This, list}), 0)});
-            false ->
-            throw({'$return', 'BasicArrayListS':new(get({This, maxPaths}))})
+
+  def jm_init(this, p_maxConcurrentPaths, p_maxPaths) when is_integer(p_maxConcurrentPaths) and is_integer(p_maxPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :maxConcurrentPaths, p_maxConcurrentPaths)
+      JR.lset(f, :maxPaths, p_maxPaths)
+        if (JR.lget(f, :maxConcurrentPaths) != JR.get(this, :maxConcurrentPaths)) do
+            JR.lset(f, :index, JR.lget(f, :maxConcurrentPaths))
+            JR.jfor(fn -> (JR.lget(f, :index) >= JR.get(this, :maxConcurrentPaths)) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+                JR.call(JR.get(this, :list), :jm_add, [BasicArrayListS.jnew(JR.lget(f, :maxPaths))])
+            end)
+            JR.put(this, :maxConcurrentPaths, JR.lget(f, :maxConcurrentPaths))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.put(this, :maxPaths, JR.lget(f, :maxPaths))
+    end)
+  end
 
-release(This, List) ->
-        lists:foreach(fun(Index) ->
-            (fun(Target_N66313) -> (get({Target_N66313, '$class'})):release(Target_N66313, (get({List, '$class'})):get(List, Index)) end)('BasicGeographicMapExtractedPathCacheFactory':getInstance())
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        (get({List, '$class'})):clear(List),
-        (get({get({This, list}), '$class'})):add(get({This, list}), List).
+  def jm_init(this, a1, a2), do: JR.scall(BaseBasicArrayListCache, :jm_init, [this, a1, a2])
+
+
+  def jm_getPaths(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.call(JR.get(this, :list), :jm_size, []) > 0) do
+            throw({:jreturn, JR.call(JR.get(this, :list), :jm_removeAt, [0])})
+        else
+            throw({:jreturn, BasicArrayListS.jnew(JR.get(this, :maxPaths))})
+        end
+    end)
+  end
+
+
+  def jm_release(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.call(BasicGeographicMapExtractedPathCacheFactory.jm_getInstance(), :jm_release, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)])])
+        end)
+        JR.call(JR.lget(f, :list), :jm_clear, [])
+        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :list)])
+    end)
+  end
+end
+
 

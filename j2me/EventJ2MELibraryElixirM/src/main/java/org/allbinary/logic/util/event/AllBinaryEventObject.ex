@@ -28,6 +28,12 @@ def jstatic_NULL_EVENT(), do: JR.static_get(__MODULE__, :NULL_EVENT, fn -> AllBi
   end
 
 
+  def jnew(p_anyType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType)
+    this
+  end
+
   def jinit(this, p_anyType) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ def jstatic_NULL_EVENT(), do: JR.static_get(__MODULE__, :NULL_EVENT, fn -> AllBi
       jinitfields(this)
         JR.put(this, :source, JR.lget(f, :anyType))
     end)
-  end
-
-  def jnew(p_anyType) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType)
-    this
   end
 
 

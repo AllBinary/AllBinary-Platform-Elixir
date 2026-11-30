@@ -1,64 +1,76 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.pickup
-% import org.allbinary.animation.NullAnimationFactory
-% import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.game.multiplayer.layer.RemoteInfo
-% import org.allbinary.game.view.TileLayerPositionIntoViewPosition
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.view.ViewPosition
-% import org.allbinary.view.event.ViewPositionEventHandler
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.pickup
 
--module('RaceTrackPickupLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RaceTrackPickupLayer do
+  def jsuper(), do: PickupLayer
+def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupLayer" end)
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PickupLayer', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, 'NAME'}, "RaceTrackPickupLayer"),
-    ok.
-
-init_fields(This) ->
-    put({This, viewPositionEventHandler}, 'ViewPositionEventHandler':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :viewPositionEventHandler, nil)
+        JR.put(this, :viewPositionEventHandler, ViewPositionEventHandler.jm_getInstance())
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-        'PickupLayer':'$init'(This, get({'RaceTrackPickupLayer', 'NAME'}), get({'RemoteInfo', 'REMOTE_INFO'}), 0, get({'CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY'}), (fun(Target_N65979) -> (get({Target_N65979, '$class'})):getInstance(Target_N65979, 0) end)('NullAnimationFactory':getFactoryInstance()), 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), 0, 0), 'TileLayerPositionIntoViewPosition':new()),
-        init_fields(This).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        PickupLayer.jinit(this, RaceTrackPickupLayer.jstatic_NAME(), RemoteInfo.jstatic_REMOTE_INFO(), 0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), TileLayerPositionIntoViewPosition.jnew())
+        RaceTrackPickupLayer.jinitfields(this)
+    end)
+  end
 
-setTiledLayer(This, TiledLayer) ->
-        ViewPosition = (get({This, '$class'})):getViewPosition(This),
-        (get({ViewPosition, '$class'})):setTiledLayer(ViewPosition, TiledLayer),
-        (get({get({This, viewPositionEventHandler}), '$class'})):addListener(get({This, viewPositionEventHandler}), This).
 
-setDestroyed(This, Destroyed) when is_boolean(Destroyed) ->
-        'PickupLayer':setDestroyed(This, Destroyed),
-        case (get({This, '$class'})):isDestroyed(This) of
-            true ->
-            (get({get({This, viewPositionEventHandler}), '$class'})):removeListener(get({This, viewPositionEventHandler}), This);
-            false -> ok
-        end.
+  def jm_setTiledLayer(this, p_tiledLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :tiledLayer, p_tiledLayer)
+        JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
+        JR.call(JR.lget(f, :viewPosition), :jm_setTiledLayer, [JR.lget(f, :tiledLayer)])
+        JR.call(JR.get(this, :viewPositionEventHandler), :jm_addListener, [this])
+    end)
+  end
+
+
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :destroyed, p_destroyed)
+        PickupLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        if JR.call(this, :jm_isDestroyed, []) do
+            JR.call(JR.get(this, :viewPositionEventHandler), :jm_removeListener, [this])
+        end
+    end)
+  end
+
+  def jm_setDestroyed(this, a1), do: JR.scall(PickupLayer, :jm_setDestroyed, [this, a1])
+end
+
 

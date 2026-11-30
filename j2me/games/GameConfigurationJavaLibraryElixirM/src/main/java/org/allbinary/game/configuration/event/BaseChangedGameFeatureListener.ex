@@ -15,6 +15,7 @@
 
 defmodule BaseChangedGameFeatureListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameFeatureListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -89,7 +90,7 @@ defmodule BaseChangedGameFeatureListener do
   end
 
 
-  def jm_setChanged(this, p_initialized) do
+  def jm_setChanged(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

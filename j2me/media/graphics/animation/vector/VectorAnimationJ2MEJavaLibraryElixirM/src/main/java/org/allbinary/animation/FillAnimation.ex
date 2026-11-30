@@ -18,7 +18,13 @@ defmodule FillAnimation do
   end
 
 
-  def jinit(this, p_pixelBuffer, p_width, p_height, p_animationBehavior) do
+  def jnew(p_pixelBuffer, p_width, p_height, p_animationBehavior) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_pixelBuffer, p_width, p_height, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_pixelBuffer, p_width, p_height, p_animationBehavior) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -32,12 +38,6 @@ defmodule FillAnimation do
         JR.put(this, :height, 100)
         JR.put(this, :pixelBuffer, JR.lget(f, :pixelBuffer))
     end)
-  end
-
-  def jnew(p_pixelBuffer, p_width, p_height, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_pixelBuffer, p_width, p_height, p_animationBehavior)
-    this
   end
 
 
@@ -77,7 +77,7 @@ defmodule FillAnimation do
   end
 
 
-  def jm_setAlpha(this, p_alpha) do
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,8 +94,10 @@ defmodule FillAnimation do
     end)
   end
 
+  def jm_setAlpha(this, a1), do: JR.scall(IndexedAnimation, :jm_setAlpha, [this, a1])
 
-  def jm_setScale(this, p_scaleX, p_scaleY) do
+
+  def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -106,8 +108,10 @@ defmodule FillAnimation do
     end)
   end
 
+  def jm_setScale(this, a1, a2), do: JR.scall(IndexedAnimation, :jm_setScale, [this, a1, a2])
 
-  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) do
+
+  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -117,6 +121,8 @@ defmodule FillAnimation do
         nil
     end)
   end
+
+  def jm_setMaxScale(this, a1, a2), do: JR.scall(IndexedAnimation, :jm_setMaxScale, [this, a1, a2])
 
 
   def jm_updateModifiers(this) do

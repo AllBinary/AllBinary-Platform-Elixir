@@ -15,6 +15,7 @@
 
 defmodule GameCanvasRunnableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [RunnableInterface, PaintableInterface, ItemStateListener, GameStateCompositeInterface]
 
 
   def jm_getTitle(this) do
@@ -77,7 +78,7 @@ defmodule GameCanvasRunnableInterface do
   end
 
 
-  def jm_setHighScoreSubmitted(this, p_highScoreSubmitted) do
+  def jm_setHighScoreSubmitted(this, p_highScoreSubmitted) when is_boolean(p_highScoreSubmitted) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

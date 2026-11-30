@@ -15,6 +15,7 @@
 
 defmodule DownGameKeyEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onDownGameKeyEvent(this, p_gameKeyEvent) do

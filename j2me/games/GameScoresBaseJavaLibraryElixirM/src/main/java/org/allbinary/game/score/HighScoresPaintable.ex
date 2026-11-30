@@ -15,6 +15,7 @@
 
 defmodule HighScoresPaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [ColorChangeListener, UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,6 +37,12 @@ defmodule HighScoresPaintable do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,12 +51,6 @@ defmodule HighScoresPaintable do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

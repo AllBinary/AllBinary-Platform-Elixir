@@ -45,7 +45,13 @@ defmodule CommandFormInputProcessor do
   end
 
 
-  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form) do
+  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form)
+    this
+  end
+
+  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,14 +65,8 @@ defmodule CommandFormInputProcessor do
     end)
   end
 
-  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form)
-    this
-  end
 
-
-  def jm_processInput(this, p_key) do
+  def jm_processInput(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -85,6 +85,8 @@ defmodule CommandFormInputProcessor do
         throw({:jreturn, 0})
     end)
   end
+
+  def jm_processInput(this, a1), do: JR.scall(BasicMenuInputProcessor, :jm_processInput, [this, a1])
 
 
   def jm_processCommand(this) do

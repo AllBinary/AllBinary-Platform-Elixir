@@ -12,7 +12,13 @@ defmodule XmlRpcException do
   end
 
 
-  def jinit(this, p_code, p_message) do
+  def jnew(p_code, p_message) when is_integer(p_code) and (is_binary(p_message) or is_nil(p_message)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_code, p_message)
+    this
+  end
+
+  def jinit(this, p_code, p_message) when is_integer(p_code) and (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -21,12 +27,6 @@ defmodule XmlRpcException do
         Exception.jinit(this, JR.lget(f, :message))
         XmlRpcException.jinitfields(this)
     end)
-  end
-
-  def jnew(p_code, p_message) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_code, p_message)
-    this
   end
 end
 

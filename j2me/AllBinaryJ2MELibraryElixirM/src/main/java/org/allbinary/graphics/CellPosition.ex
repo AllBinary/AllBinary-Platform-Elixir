@@ -30,7 +30,13 @@ defmodule CellPosition do
   end
 
 
-  def jinit(this, p_column, p_row, p_columns, p_rows) do
+  def jnew(p_column, p_row, p_columns, p_rows) when is_integer(p_column) and is_integer(p_row) and is_integer(p_columns) and is_integer(p_rows) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_column, p_row, p_columns, p_rows)
+    this
+  end
+
+  def jinit(this, p_column, p_row, p_columns, p_rows) when is_integer(p_column) and is_integer(p_row) and is_integer(p_columns) and is_integer(p_rows) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,12 +50,6 @@ defmodule CellPosition do
         JR.put(this, :row, JR.lget(f, :row))
         JR.put(this, :id, JR.int32((JR.int32(JR.lget(f, :row) * JR.lget(f, :columns))) + JR.lget(f, :column)))
     end)
-  end
-
-  def jnew(p_column, p_row, p_columns, p_rows) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_column, p_row, p_columns, p_rows)
-    this
   end
 
 
@@ -93,7 +93,7 @@ defmodule CellPosition do
   end
 
 
-  def jm_toStringColRow(p_i_column, p_i_row) do
+  def jm_toStringColRow(p_i_column, p_i_row) when is_integer(p_i_column) and is_integer(p_i_row) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -109,6 +109,8 @@ defmodule CellPosition do
         throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
     end)
   end
+
+  def jm_toStringColRow(a1, a2), do: JR.scall(V, :jm_toStringColRow, [a1, a2])
 
 
   def jm_getId(this) do

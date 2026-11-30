@@ -24,6 +24,12 @@ defmodule BasicArrayListPool do
   end
 
 
+  def jnew(p_cacheableInterfaceFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cacheableInterfaceFactoryInterface)
+    this
+  end
+
   def jinit(this, p_cacheableInterfaceFactoryInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule BasicArrayListPool do
         AbstractArrayListPool.jinit(this, JR.lget(f, :cacheableInterfaceFactoryInterface))
         BasicArrayListPool.jinitfields(this)
     end)
-  end
-
-  def jnew(p_cacheableInterfaceFactoryInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cacheableInterfaceFactoryInterface)
-    this
   end
 
 

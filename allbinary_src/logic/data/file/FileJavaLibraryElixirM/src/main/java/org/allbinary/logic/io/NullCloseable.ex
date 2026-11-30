@@ -15,6 +15,7 @@
 
 defmodule NullCloseable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [Closeable]
 def jstatic_NULL_CLOSEABLE(), do: JR.static_get(__MODULE__, :NULL_CLOSEABLE, fn -> NullCloseable.jnew() end)
   def jstatic_set_NULL_CLOSEABLE(value), do: JR.static_put(__MODULE__, :NULL_CLOSEABLE, value)
 

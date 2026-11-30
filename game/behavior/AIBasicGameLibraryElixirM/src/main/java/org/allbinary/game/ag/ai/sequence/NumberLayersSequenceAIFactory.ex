@@ -35,7 +35,7 @@ defmodule NumberLayersSequenceAIFactory do
   end
 
 
-  def jm_getInstance(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
+  def jm_getInstance(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) when is_integer(p_numberOfEnemiesLeft) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

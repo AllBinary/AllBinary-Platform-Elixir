@@ -28,7 +28,13 @@ defmodule CollidableDamageWeaponBehavior do
   end
 
 
-  def jinit(this, p_collidable) do
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
+
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule CollidableDamageWeaponBehavior do
         JR.call(this, :jm_setCollidable, [true])
         JR.put(this, :collisionHelper, CollidableHelperFactory.jm_getInstance())
     end)
-  end
-
-  def jnew(p_collidable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_collidable)
-    this
   end
 
 
@@ -144,7 +144,7 @@ defmodule CollidableDamageWeaponBehavior do
   end
 
 
-  def jm_setCollided(this, p_collided) do
+  def jm_setCollided(this, p_collided) when is_boolean(p_collided) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -153,6 +153,8 @@ defmodule CollidableDamageWeaponBehavior do
         JR.put(this, :collided, JR.lget(f, :collided))
     end)
   end
+
+  def jm_setCollided(this, a1), do: JR.scall(CollidableDestroyableDamageableBehavior, :jm_setCollided, [this, a1])
 end
 
 

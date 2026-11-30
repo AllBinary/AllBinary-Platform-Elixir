@@ -39,6 +39,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OrderedIn
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,12 +53,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OrderedIn
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -83,7 +83,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OrderedIn
   end
 
 
-  def jm_swap(this, p_data, p_a, p_b) do
+  def jm_swap(this, p_data, p_a, p_b) when is_integer(p_a) and is_integer(p_b) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -98,7 +98,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OrderedIn
   end
 
 
-  def jm_factorial(this, p_dataLength) do
+  def jm_factorial(this, p_dataLength) when is_integer(p_dataLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -142,7 +142,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OrderedIn
       _ = f
       JR.lset(f, :args, p_args)
         JR.lset(f, :TOTAL, 3)
-        JR.lset(f, :data, JR.anew(JR.lget(f, :TOTAL), 0))
+        JR.lset(f, :data, JR.anew(JR.lget(f, :TOTAL), 0, "I"))
         JR.lset(f, :i, 0)
         JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :TOTAL)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
             JR.aset(JR.lget(f, :data), JR.lget(f, :i), JR.lget(f, :i))

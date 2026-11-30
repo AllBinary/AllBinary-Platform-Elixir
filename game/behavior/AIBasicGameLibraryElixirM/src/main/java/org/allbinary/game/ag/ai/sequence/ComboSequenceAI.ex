@@ -24,6 +24,12 @@ defmodule ComboSequenceAI do
   end
 
 
+  def jnew(p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ defmodule ComboSequenceAI do
         SequenceAI.jinit(this, JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
         ComboSequenceAI.jinitfields(this)
     end)
-  end
-
-  def jnew(p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

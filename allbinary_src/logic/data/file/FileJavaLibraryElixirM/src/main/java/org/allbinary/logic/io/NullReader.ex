@@ -47,7 +47,7 @@ def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> Nul
   end
 
 
-  def jm_read(this, p_cbuf, p_off, p_len) do
+  def jm_read(this, p_cbuf, p_off, p_len) when is_integer(p_off) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -58,6 +58,8 @@ def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> Nul
         throw({:jreturn, -1})
     end)
   end
+
+  def jm_read(this, a1, a2, a3), do: JR.scall(Reader, :jm_read, [this, a1, a2, a3])
 
 
   def jm_ready(this) do
@@ -70,7 +72,7 @@ def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> Nul
   end
 
 
-  def jm_skip(this, p_n) do
+  def jm_skip(this, p_n) when is_integer(p_n) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,6 +81,8 @@ def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> Nul
         throw({:jreturn, 0})
     end)
   end
+
+  def jm_skip(this, a1), do: JR.scall(Reader, :jm_skip, [this, a1])
 
 
   def jm_close(this) do

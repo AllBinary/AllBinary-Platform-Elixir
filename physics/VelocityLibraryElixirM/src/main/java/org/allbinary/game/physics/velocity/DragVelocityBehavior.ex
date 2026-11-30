@@ -37,7 +37,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
   end
 
 
-  def jm_reduce(this, p_velocityProperties, p_nominator, p_denominator) do
+  def jm_reduce(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -58,8 +58,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
     end)
   end
 
+  def jm_reduce(this, a1, a2, a3), do: JR.scall(VelocityBehaviorBase, :jm_reduce, [this, a1, a2, a3])
 
-  def jm_reduceX(this, p_velocityProperties, p_nominator, p_denominator) do
+
+  def jm_reduceX(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,8 +77,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
     end)
   end
 
+  def jm_reduceX(this, a1, a2, a3), do: JR.scall(VelocityBehaviorBase, :jm_reduceX, [this, a1, a2, a3])
 
-  def jm_reduceY(this, p_velocityProperties, p_nominator, p_denominator) do
+
+  def jm_reduceY(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,6 +95,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
         end
     end)
   end
+
+  def jm_reduceY(this, a1, a2, a3), do: JR.scall(VelocityBehaviorBase, :jm_reduceY, [this, a1, a2, a3])
 end
 
 

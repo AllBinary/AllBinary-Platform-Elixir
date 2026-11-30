@@ -28,6 +28,12 @@ defmodule BasicGraphicsPipeline do
   end
 
 
+  def jnew(p_points) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_points)
+    this
+  end
+
   def jinit(this, p_points) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule BasicGraphicsPipeline do
       jinitfields(this)
         JR.put(this, :pointBasicArrayList, JR.lget(f, :points))
     end)
-  end
-
-  def jnew(p_points) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_points)
-    this
   end
 
 
@@ -67,7 +67,7 @@ defmodule BasicGraphicsPipeline do
   end
 
 
-  def jm_translate(this, p_x, p_y) do
+  def jm_translate(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -103,7 +103,7 @@ defmodule BasicGraphicsPipeline do
   end
 
 
-  def jm_rotate(this, p_angle) do
+  def jm_rotate(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -139,7 +139,7 @@ defmodule BasicGraphicsPipeline do
   end
 
 
-  def jm_mirror(this, p_width) do
+  def jm_mirror(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -1,99 +1,156 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.opengles
-% import java.nio.Buffer
-% import java.nio.ByteBuffer
-% import java.nio.ByteOrder
-% import java.nio.FloatBuffer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.opengles
 
--module('GLUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GLUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'GLUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :BYTES_PER_FLOAT, 0)
+    JR.put(this, :NULL_FLOAT_BUFFER, nil)
+        JR.put(this, :BYTES_PER_FLOAT, 4)
+        JR.put(this, :NULL_FLOAT_BUFFER, JR.call(ByteBuffer.jm_allocateDirect(0), :jm_asFloatBuffer, []))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'BYTES_PER_FLOAT'}, 4),
-    put({This, 'NULL_FLOAT_BUFFER'}, (fun(Target_N65823) -> (get({Target_N65823, '$class'})):asFloatBuffer(Target_N65823) end)('ByteBuffer':allocateDirect(0))),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'GLUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, GLUtil.jstatic_instance()})
+    end)
+  end
 
-makeFloatBuffer3(This, P_a, P_b, P_c) when is_number(P_a), is_number(P_b), is_number(P_c) ->
-        B = 'ByteBuffer':allocateDirect((3 * get({This, 'BYTES_PER_FLOAT'}))),
-        (get({B, '$class'})):order(B, 'ByteOrder':nativeOrder()),
-        Buffer = (get({B, '$class'})):asFloatBuffer(B),
-        (get({Buffer, '$class'})):put(Buffer, P_a),
-        (get({Buffer, '$class'})):put(Buffer, P_b),
-        (get({Buffer, '$class'})):put(Buffer, P_c),
-        (get({This, '$class'})):position(This, Buffer, 0),
-        Buffer.
 
-makeFloatBuffer4(This, P_a, P_b, P_c, P_d) when is_number(P_a), is_number(P_b), is_number(P_c), is_number(P_d) ->
-        B = 'ByteBuffer':allocateDirect((4 * get({This, 'BYTES_PER_FLOAT'}))),
-        (get({B, '$class'})):order(B, 'ByteOrder':nativeOrder()),
-        Buffer = (get({B, '$class'})):asFloatBuffer(B),
-        (get({Buffer, '$class'})):put(Buffer, P_a),
-        (get({Buffer, '$class'})):put(Buffer, P_b),
-        (get({Buffer, '$class'})):put(Buffer, P_c),
-        (get({Buffer, '$class'})):put(Buffer, P_d),
-        (get({This, '$class'})):position(This, Buffer, 0),
-        Buffer.
+  def jm_makeFloatBuffer3(this, p_p_a, p_p_b, p_p_c) when is_number(p_p_a) and is_number(p_p_b) and is_number(p_p_c) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :p_a, p_p_a)
+      JR.lset(f, :p_b, p_p_b)
+      JR.lset(f, :p_c, p_p_c)
+        JR.lset(f, :b, ByteBuffer.jm_allocateDirect(JR.int32(3 * JR.get(this, :BYTES_PER_FLOAT))))
+        JR.call(JR.lget(f, :b), :jm_order, [ByteOrder.jm_nativeOrder()])
+        JR.lset(f, :buffer, JR.call(JR.lget(f, :b), :jm_asFloatBuffer, []))
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_a)])
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_b)])
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_c)])
+        JR.call(this, :jm_position, [JR.lget(f, :buffer), 0])
+        throw({:jreturn, JR.lget(f, :buffer)})
+    end)
+  end
 
-makeFloatBuffer(This, ByteBuffer) ->
-        B = 'ByteBuffer':allocateDirect(((get({ByteBuffer, '$class'})):limit(ByteBuffer) * get({This, 'BYTES_PER_FLOAT'}))),
-        (get({B, '$class'})):order(B, 'ByteOrder':nativeOrder()),
-        Buffer = (get({B, '$class'})):asFloatBuffer(B),
-        put({local, unsigned}, 0),
-        put({local, v}, 0.0),
-        (fun Loop() -> case (get({ByteBuffer, '$class'})):hasRemaining(ByteBuffer) of true ->
-            put({local, unsigned}, ((trunc((get({ByteBuffer, '$class'})):get(ByteBuffer))) band 16#FF)),
-            put({local, v}, ((float(get({local, unsigned}))) / 255.0)),
-            (get({Buffer, '$class'})):put(Buffer, get({local, v})),
-            Loop();
-        false -> ok end end)(),
-        (get({This, '$class'})):position(This, Buffer, 0),
-        Buffer.
 
-position(This, Buffer, NewPosition) when is_integer(NewPosition) ->
-        (get({Buffer, '$class'})):position(Buffer, NewPosition).
+  def jm_makeFloatBuffer4(this, p_p_a, p_p_b, p_p_c, p_p_d) when is_number(p_p_a) and is_number(p_p_b) and is_number(p_p_c) and is_number(p_p_d) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :p_a, p_p_a)
+      JR.lset(f, :p_b, p_p_b)
+      JR.lset(f, :p_c, p_p_c)
+      JR.lset(f, :p_d, p_p_d)
+        JR.lset(f, :b, ByteBuffer.jm_allocateDirect(JR.int32(4 * JR.get(this, :BYTES_PER_FLOAT))))
+        JR.call(JR.lget(f, :b), :jm_order, [ByteOrder.jm_nativeOrder()])
+        JR.lset(f, :buffer, JR.call(JR.lget(f, :b), :jm_asFloatBuffer, []))
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_a)])
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_b)])
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_c)])
+        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_d)])
+        JR.call(this, :jm_position, [JR.lget(f, :buffer), 0])
+        throw({:jreturn, JR.lget(f, :buffer)})
+    end)
+  end
 
-rotateUVs(This, Uvs, AngleDegrees, PivotU, PivotV) when (is_tuple(Uvs) orelse Uvs =:= undefined), is_number(AngleDegrees), is_number(PivotU), is_number(PivotV) ->
-        AngleRad = ((AngleDegrees) * math:pi() / 180),
-        CosA = math:cos(AngleRad),
-        SinA = math:sin(AngleRad),
-        lists:foreach(fun(I) ->
-            U = array:get(I, Uvs),
-            V = array:get((I + 1), Uvs),
-            Du = (U - PivotU),
-            Dv = (V - PivotV),
-            Ru = ((((Du * CosA) - (Dv * SinA))) + PivotU),
-            Rv = ((((Du * SinA) + (Dv * CosA))) + PivotV),
-            array:set(I, Ru, Uvs),
-            array:set((I + 1), Rv, Uvs)
-        end, lists:seq(0, array:size(Uvs) - 1, 2)).
+
+  def jm_makeFloatBuffer(this, p_byteBuffer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :byteBuffer, p_byteBuffer)
+        JR.lset(f, :b, ByteBuffer.jm_allocateDirect((JR.call(JR.lget(f, :byteBuffer), :jm_limit, []) * JR.get(this, :BYTES_PER_FLOAT))))
+        JR.call(JR.lget(f, :b), :jm_order, [ByteOrder.jm_nativeOrder()])
+        JR.lset(f, :buffer, JR.call(JR.lget(f, :b), :jm_asFloatBuffer, []))
+        JR.lset(f, :unsigned, 0)
+        JR.lset(f, :v, 0.0)
+        JR.jwhile(fn -> JR.call(JR.lget(f, :byteBuffer), :jm_hasRemaining, []) end, fn ->
+            JR.lset(f, :unsigned, Bitwise.band((JR.int32(JR.call(JR.lget(f, :byteBuffer), :jm_get, []))), 0xFF))
+            JR.lset(f, :v, (((JR.lget(f, :unsigned) * 1.0)) / 255.0))
+            JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :v)])
+        end)
+        JR.call(this, :jm_position, [JR.lget(f, :buffer), 0])
+        throw({:jreturn, JR.lget(f, :buffer)})
+    end)
+  end
+
+
+  def jm_position(this, p_buffer, p_newPosition) when is_integer(p_newPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buffer, p_buffer)
+      JR.lset(f, :newPosition, p_newPosition)
+        throw({:jreturn, JR.call(JR.lget(f, :buffer), :jm_position, [JR.lget(f, :newPosition)])})
+    end)
+  end
+
+
+  def jm_rotateUVs(this, p_uvs, p_angleDegrees, p_pivotU, p_pivotV) when is_number(p_angleDegrees) and is_number(p_pivotU) and is_number(p_pivotV) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :uvs, p_uvs)
+      JR.lset(f, :angleDegrees, p_angleDegrees)
+      JR.lset(f, :pivotU, p_pivotU)
+      JR.lset(f, :pivotV, p_pivotV)
+        JR.lset(f, :angleRad, :math.toRadians((JR.lget(f, :angleDegrees) * 1.0)))
+        JR.lset(f, :cosA, :math.cos(JR.lget(f, :angleRad)))
+        JR.lset(f, :sinA, :math.sin(JR.lget(f, :angleRad)))
+        JR.lset(f, :i, 0)
+        JR.jfor(fn -> (JR.lget(f, :i) < JR.alength(JR.lget(f, :uvs))) end, fn -> JR.lset(f, :i, JR.int32(JR.lget(f, :i) + 2)) end, fn ->
+            JR.lset(f, :u, JR.aget(JR.lget(f, :uvs), JR.lget(f, :i)))
+            JR.lset(f, :v, JR.aget(JR.lget(f, :uvs), JR.int32(JR.lget(f, :i) + 1)))
+            JR.lset(f, :du, (JR.lget(f, :u) - JR.lget(f, :pivotU)))
+            JR.lset(f, :dv, (JR.lget(f, :v) - JR.lget(f, :pivotV)))
+            JR.lset(f, :ru, ((((((JR.lget(f, :du) * 1.0) * JR.lget(f, :cosA)) - ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :sinA)))) * 1.0) + JR.lget(f, :pivotU)))
+            JR.lset(f, :rv, ((((((JR.lget(f, :du) * 1.0) * JR.lget(f, :sinA)) + ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :cosA)))) * 1.0) + JR.lget(f, :pivotV)))
+            JR.aset(JR.lget(f, :uvs), JR.lget(f, :i), JR.lget(f, :ru))
+            JR.aset(JR.lget(f, :uvs), JR.int32(JR.lget(f, :i) + 1), JR.lget(f, :rv))
+        end)
+    end)
+  end
+end
+
 

@@ -1,155 +1,160 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack.drop
-% import org.allbinary.game.identification.GroupCommonFactory
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.direction.Direction
-% import org.allbinary.direction.DirectionFactory
-% import org.allbinary.game.identification.BasicGroupFactory
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface
-% import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
-% import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
 
--module('RaceTrackAdjacentDropCellPositionGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RaceTrackAdjacentDropCellPositionGenerator do
+  def jsuper(), do: RaceTrackDropCellPositionGenerator
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTrackAdjacentDropCellPositionGenerator.jnew() end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RaceTrackDropCellPositionGenerator', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'RaceTrackAdjacentDropCellPositionGenerator':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, layerCoveringCellPositionsUtil}, 'LayerCoveringCellPositionsUtil':getInstance()),
-    put({This, groupCommonFactory}, 'GroupCommonFactory':getInstance()),
-    put({This, surroundingCellPositions}, array:new(4, {default, undefined})),
-    put({This, hashtable}, (fun(Target_N67650) -> (get({Target_N67650, '$class'})):createHashtable(Target_N67650) end)('StdUtil':getInstance())),
-    put({This, geographicMapDirectionUtil}, 'GeographicMapDirectionUtil':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :layerCoveringCellPositionsUtil, nil)
+    JR.put(this, :groupCommonFactory, nil)
+    JR.put(this, :surroundingCellPositions, nil)
+    JR.put(this, :hashtable, nil)
+    JR.put(this, :geographicMapDirectionUtil, nil)
+        JR.put(this, :layerCoveringCellPositionsUtil, LayerCoveringCellPositionsUtil.jm_getInstance())
+        JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
+        JR.put(this, :surroundingCellPositions, JR.anew(4, nil))
+        JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.put(this, :geographicMapDirectionUtil, GeographicMapDirectionUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'RaceTrackAdjacentDropCellPositionGenerator', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, RaceTrackAdjacentDropCellPositionGenerator.jstatic_SINGLETON()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'RaceTrackDropCellPositionGenerator':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getFirstNonRoadAdjacentCellPosition(This, Column, Row) when is_integer(Column), is_integer(Row) ->
-        put({local, nonRoadGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-        GeographicMapCellPositionFactory = (get({get({This, raceTrackGeographicMap}), '$class'})):getGeographicMapCellPositionFactory(get({This, raceTrackGeographicMap})),
-        put({This, surroundingCellPositions}, array:set(0, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, (Row - 1)), get({This, surroundingCellPositions}))),
-        put({This, surroundingCellPositions}, array:set(1, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, (Row + 1)), get({This, surroundingCellPositions}))),
-        put({This, surroundingCellPositions}, array:set(2, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (Column - 1), Row), get({This, surroundingCellPositions}))),
-        put({This, surroundingCellPositions}, array:set(3, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, (Column + 1), Row), get({This, surroundingCellPositions}))),
-        BaseRaceTrackGeographicMap = get({This, raceTrackGeographicMap}),
-        RaceTrackGeographicMapCellTypeFactory = (get({BaseRaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(BaseRaceTrackGeographicMap),
-        put({local, geographicMapCellPosition}, undefined),
-        put({local, raceTrackGeographicMapCellType}, undefined),
-        put({local, index}, array:size(get({This, surroundingCellPositions}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, geographicMapCellPosition}, array:get(get({local, index}), get({This, surroundingCellPositions}))),
-            put({local, raceTrackGeographicMapCellType}, (get({get({This, raceTrackGeographicMap}), '$class'})):getCellTypeAt(get({This, raceTrackGeographicMap}), get({local, geographicMapCellPosition}))),
-            case (not (get({RaceTrackGeographicMapCellTypeFactory, '$class'})):isPath(RaceTrackGeographicMapCellTypeFactory, get({local, raceTrackGeographicMapCellType}))) of
-                true ->
-                put({local, nonRoadGeographicMapCellPosition}, get({local, geographicMapCellPosition})),
-                throw('$break');
-                false -> ok
-            end,
-            Loop();
-        false -> ok end end)(),
-        get({local, nonRoadGeographicMapCellPosition}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      RaceTrackDropCellPositionGenerator.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({'AllBinaryGameLayerManager', 'ID'}), AllBinaryGameLayerManager),
-        'RaceTrackDropCellPositionGenerator':update(This, AllBinaryGameLayerManager, GeographicMapInterface).
 
-% throws Exception
-drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
-        try
-        GeographicMapCellPosition = (get({get({This, list}), '$class'})):get(get({This, list}), Index),
-        RandomGeographicMapCellPosition = (get({This, '$class'})):getFirstNonRoadAdjacentCellPosition(This, (get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)),
-        case (RandomGeographicMapCellPosition =:= undefined) of
-            true ->
-            throw({'$return', ok});
-            false -> ok
-        end,
-        DropCellPositionHistory = 'DropCellPositionHistory':getInstance(),
-        case (not (get({DropCellPositionHistory, '$class'})):isCellPositionWithDrop(DropCellPositionHistory, GeographicMapCellPosition)) of
-            true ->
-            Direction = (get({get({This, geographicMapDirectionUtil}), '$class'})):getDirectionFromCellPositionToAdjacentCellPosition(get({This, geographicMapDirectionUtil}), RandomGeographicMapCellPosition, GeographicMapCellPosition),
-            ObjectCanBeNull = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), get({get({This, groupCommonFactory}), 'ID'})),
-            case (ObjectCanBeNull =/= undefined) of
-                true ->
-                ok;
-                false ->
-                (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({get({This, groupCommonFactory}), 'ID'}), get({'BasicGroupFactory':getInstance(), 'NONE_ARRAY'}))
-            end,
-            (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), get({'DirectionFactory':getInstance(), 'NAME'}), Direction),
-            Point = (get({RandomGeographicMapCellPosition, '$class'})):getPoint(RandomGeographicMapCellPosition),
-            X = (get({Point, '$class'})):getX(Point),
-            Y = (get({Point, '$class'})):getY(Point),
-            Z = (get({Point, '$class'})):getZ(Point),
-            LayerInterface = (fun(Target_N68742) -> (get({Target_N68742, '$class'})):getNextInstance(Target_N68742, get({This, hashtable}), X, Y, Z) end)((fun(Target_N68749) -> (get({Target_N68749, '$class'})):getRandomInstance(Target_N68749) end)('RaceTrackAdjacentDropLayerFactory':getInstance())),
-            BaseRaceTrackGeographicMap = get({This, raceTrackGeographicMap}),
-            List = (get({get({This, layerCoveringCellPositionsUtil}), '$class'})):getAll(get({This, layerCoveringCellPositionsUtil}), BaseRaceTrackGeographicMap, RandomGeographicMapCellPosition, LayerInterface, 'BasicArrayListD':new()),
-            case (get({DropCellPositionHistory, '$class'})):anyCellPositionWithDrop(DropCellPositionHistory, List) of
-                true ->
-                throw({'$return', ok});
-                false -> ok
-            end,
-            put({local, geographicMapCellType}, undefined),
-            put({local, index2}, (get({List, '$class'})):size(List)),
-            (fun Loop() -> case (begin put({local, index2}, get({local, index2}) - 1), get({local, index2}) end >= 0) of true ->
-                put({local, geographicMapCellType}, (get({get({This, raceTrackGeographicMap}), '$class'})):getCellTypeAt(get({This, raceTrackGeographicMap}), (get({List, '$class'})):get(List, get({local, index2})))),
-                case (get({get({This, raceTrackGeographicMapCellTypeFactory}), '$class'})):isPath(get({This, raceTrackGeographicMapCellTypeFactory}), get({local, geographicMapCellType})) of
-                    true ->
-                    throw({'$return', ok});
-                    false -> ok
-                end,
-                Loop();
-            false -> ok end end)(),
-            (get({DropCellPositionHistory, '$class'})):addAll(DropCellPositionHistory, List, LayerInterface),
-            (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, LayerInterface);
-            false -> ok
+  def jm_getFirstNonRoadAdjacentCellPosition(this, p_column, p_row) when is_integer(p_column) and is_integer(p_row) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :column, p_column)
+      JR.lset(f, :row, p_row)
+        JR.lset(f, :nonRoadGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellPositionFactory, []))
+        JR.aset(JR.get(this, :surroundingCellPositions), 0, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.int32(JR.lget(f, :row) - 1)]))
+        JR.aset(JR.get(this, :surroundingCellPositions), 1, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.int32(JR.lget(f, :row) + 1)]))
+        JR.aset(JR.get(this, :surroundingCellPositions), 2, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.int32(JR.lget(f, :column) - 1), JR.lget(f, :row)]))
+        JR.aset(JR.get(this, :surroundingCellPositions), 3, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.int32(JR.lget(f, :column) + 1), JR.lget(f, :row)]))
+        JR.lset(f, :baseRaceTrackGeographicMap, JR.get(this, :raceTrackGeographicMap))
+        JR.lset(f, :raceTrackGeographicMapCellTypeFactory, JR.call(JR.lget(f, :baseRaceTrackGeographicMap), :jm_getGeographicMapCellTypeFactory, []))
+        JR.lset(f, :geographicMapCellPosition, nil)
+        JR.lset(f, :raceTrackGeographicMapCellType, nil)
+        JR.lset(f, :index, JR.alength(JR.get(this, :surroundingCellPositions)))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :geographicMapCellPosition, JR.aget(JR.get(this, :surroundingCellPositions), JR.lget(f, :index)))
+            JR.lset(f, :raceTrackGeographicMapCellType, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
+            if !JR.call(JR.lget(f, :raceTrackGeographicMapCellTypeFactory), :jm_isPath, [JR.lget(f, :raceTrackGeographicMapCellType)]) do
+                JR.lset(f, :nonRoadGeographicMapCellPosition, JR.lget(f, :geographicMapCellPosition))
+                throw(:jbreak)
+            end
+        end)
+        throw({:jreturn, JR.lget(f, :nonRoadGeographicMapCellPosition)})
+    end)
+  end
+
+  def jm_getFirstNonRoadAdjacentCellPosition(this, a1, a2), do: JR.scall(RaceTrackDropCellPositionGenerator, :jm_getFirstNonRoadAdjacentCellPosition, [this, a1, a2])
+
+
+  def jm_update(this, p_allBinaryGameLayerManager, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.call(JR.get(this, :hashtable), :jm_put, [AllBinaryGameLayerManager.jstatic_ID(), JR.lget(f, :allBinaryGameLayerManager)])
+        RaceTrackDropCellPositionGenerator.jm_update(this, JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :geographicMapInterface))
+    end)
+  end
+
+
+  def jm_drop(this, p_allBinaryLayerManager, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      JR.lset(f, :index, p_index)
+        JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
+        JR.lset(f, :randomGeographicMapCellPosition, JR.call(this, :jm_getFirstNonRoadAdjacentCellPosition, [JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, [])]))
+        if (JR.lget(f, :randomGeographicMapCellPosition) == nil) do
+            throw({:jreturn, nil})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.lset(f, :dropCellPositionHistory, DropCellPositionHistory.jm_getInstance())
+        if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_isCellPositionWithDrop, [JR.lget(f, :geographicMapCellPosition)]) do
+            JR.lset(f, :direction, JR.call(JR.get(this, :geographicMapDirectionUtil), :jm_getDirectionFromCellPositionToAdjacentCellPosition, [JR.lget(f, :randomGeographicMapCellPosition), JR.lget(f, :geographicMapCellPosition)]))
+            JR.lset(f, :objectCanBeNull, JR.call(JR.get(this, :hashtable), :jm_get, [JR.get(JR.get(this, :groupCommonFactory), :ID)]))
+            if (JR.lget(f, :objectCanBeNull) != nil) do
+                nil
+            else
+                JR.call(JR.get(this, :hashtable), :jm_put, [JR.get(JR.get(this, :groupCommonFactory), :ID), JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY)])
+            end
+            JR.call(JR.get(this, :hashtable), :jm_put, [JR.get(DirectionFactory.jm_getInstance(), :NAME), JR.lget(f, :direction)])
+            JR.lset(f, :point, JR.call(JR.lget(f, :randomGeographicMapCellPosition), :jm_getPoint, []))
+            JR.lset(f, :x, JR.call(JR.lget(f, :point), :jm_getX, []))
+            JR.lset(f, :y, JR.call(JR.lget(f, :point), :jm_getY, []))
+            JR.lset(f, :z, JR.call(JR.lget(f, :point), :jm_getZ, []))
+            JR.lset(f, :layerInterface, JR.call(JR.call(RaceTrackAdjacentDropLayerFactory.jm_getInstance(), :jm_getRandomInstance, []), :jm_getNextInstance, [JR.get(this, :hashtable), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)]))
+            JR.lset(f, :baseRaceTrackGeographicMap, JR.get(this, :raceTrackGeographicMap))
+            JR.lset(f, :list, JR.call(JR.get(this, :layerCoveringCellPositionsUtil), :jm_getAll, [JR.lget(f, :baseRaceTrackGeographicMap), JR.lget(f, :randomGeographicMapCellPosition), JR.lget(f, :layerInterface), BasicArrayListD.jnew()]))
+            if JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :list)]) do
+                throw({:jreturn, nil})
+            end
+            JR.lset(f, :geographicMapCellType, nil)
+            JR.lset(f, :index2, JR.call(JR.lget(f, :list), :jm_size, []))
+            JR.jfor(fn -> (JR.lpreinc(f, :index2, -1) >= 0) end, fn -> nil end, fn ->
+                JR.lset(f, :geographicMapCellType, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getCellTypeAt, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index2)])]))
+                if JR.call(JR.get(this, :raceTrackGeographicMapCellTypeFactory), :jm_isPath, [JR.lget(f, :geographicMapCellType)]) do
+                    throw({:jreturn, nil})
+                end
+            end)
+            JR.call(JR.lget(f, :dropCellPositionHistory), :jm_addAll, [JR.lget(f, :list), JR.lget(f, :layerInterface)])
+            JR.call(JR.lget(f, :allBinaryLayerManager), :jm_append, [JR.lget(f, :layerInterface)])
+        end
+    end)
+  end
+
+  def jm_drop(this, a1, a2), do: JR.scall(RaceTrackDropCellPositionGenerator, :jm_drop, [this, a1, a2])
+end
+
 

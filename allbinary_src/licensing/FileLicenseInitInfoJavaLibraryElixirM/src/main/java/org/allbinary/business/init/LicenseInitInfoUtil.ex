@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LicenseIn
   end
 
 
-  def jm_setFilePath(this, p_filePath) do
+  def jm_setFilePath(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -112,7 +112,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LicenseIn
   end
 
 
-  def jm_readAgain(this, p_initializeCounter) do
+  def jm_readAgain(this, p_initializeCounter) when is_integer(p_initializeCounter) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

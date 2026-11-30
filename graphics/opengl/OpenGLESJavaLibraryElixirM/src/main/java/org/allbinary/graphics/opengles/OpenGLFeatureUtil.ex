@@ -1,48 +1,70 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import org.allbinary.game.configuration.feature.Features
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('OpenGLFeatureUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLFeatureUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLFeatureUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLFeatureUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :anyThreed, false)
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, anyThreed}, false),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLFeatureUtil.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'OpenGLFeatureUtil', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :openGLConfiguration, OpenGLConfiguration.jm_getInstance())
+        JR.lset(f, :features, Features.jm_getInstance())
+        JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
+        JR.put(this, :anyThreed, (JR.call(JR.lget(f, :openGLConfiguration), :jm_isOpenGL, []) && ((JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_2D_AND_3D)]) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_3D)])))))
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        OpenGLConfiguration = 'OpenGLConfiguration':getInstance(),
-        Features = 'Features':getInstance(),
-        OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        put({This, anyThreed}, ((get({OpenGLConfiguration, '$class'})):isOpenGL(OpenGLConfiguration) andalso (((get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_2D_AND_3D'})) orelse (get({Features, '$class'})):isFeature(Features, get({OpenGLFeatureFactory, 'OPENGL_3D'})))))).
 
-isAnyThreed(This) ->
-        get({This, anyThreed}).
+  def jm_isAnyThreed(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :anyThreed)})
+    end)
+  end
+end
+
 

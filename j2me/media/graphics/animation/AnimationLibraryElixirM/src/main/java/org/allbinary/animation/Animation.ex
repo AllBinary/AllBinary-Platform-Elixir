@@ -15,6 +15,7 @@
 
 defmodule Animation do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterface, OpenGLSurfaceChangedInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,6 +37,12 @@ defmodule Animation do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,14 +53,8 @@ defmodule Animation do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_setAlpha(this, p_alpha) do
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,7 +75,7 @@ defmodule Animation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,7 +88,7 @@ defmodule Animation do
   end
 
 
-  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) do
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -186,7 +187,7 @@ defmodule Animation do
   end
 
 
-  def jm_setScale(this, p_scaleX, p_scaleY) do
+  def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -198,7 +199,7 @@ defmodule Animation do
   end
 
 
-  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) do
+  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -221,7 +222,7 @@ defmodule Animation do
   end
 
 
-  def jm_setDx(this, p_dx) do
+  def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -242,7 +243,7 @@ defmodule Animation do
   end
 
 
-  def jm_setDy(this, p_dy) do
+  def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

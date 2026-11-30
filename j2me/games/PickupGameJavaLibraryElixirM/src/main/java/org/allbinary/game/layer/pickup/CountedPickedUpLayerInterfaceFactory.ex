@@ -15,6 +15,7 @@
 
 defmodule CountedPickedUpLayerInterfaceFactory do
   def jsuper(), do: PickedUpLayerInterfaceFactory
+  def jinterfaces(), do: [CountedPickedUpLayerInterfaceFactoryInterface]
 def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :NULL_COUNTED_PICKUP_LAYER_FACTORY, fn -> CountedPickedUpLayerInterfaceFactory.jnew(JR.get(PickedUpLayerTypeFactory.jm_getInstance(), :NONE), IconLayer.jstatic_NULL_ICON_LAYER(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])) end)
   def jstatic_set_NULL_COUNTED_PICKUP_LAYER_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_COUNTED_PICKUP_LAYER_FACTORY, value)
 
@@ -27,6 +28,12 @@ def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :
     nil
   end
 
+
+  def jnew(p_pickeUpLayerType, p_iconLayer, p_animationInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
+    this
+  end
 
   def jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface) do
     JR.method(fn ->
@@ -43,14 +50,8 @@ def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :
     end)
   end
 
-  def jnew(p_pickeUpLayerType, p_iconLayer, p_animationInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
-    this
-  end
 
-
-  def jm_getNextInstance(this, p_hashtable, p_x, p_y, p_z) do
+  def jm_getNextInstance(this, p_hashtable, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -62,6 +63,8 @@ def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :
         throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
     end)
   end
+
+  def jm_getNextInstance(this, a1, a2, a3, a4), do: JR.scall(PickedUpLayerInterfaceFactory, :jm_getNextInstance, [this, a1, a2, a3, a4])
 
 
   def jm_getTotal(this) do

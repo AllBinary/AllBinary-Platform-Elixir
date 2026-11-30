@@ -3,6 +3,7 @@
 
 defmodule GL10 do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GL]
 def jstatic_GL_ADD(), do: JR.static_get(__MODULE__, :GL_ADD, fn -> 260 end)
   def jstatic_set_GL_ADD(value), do: JR.static_put(__MODULE__, :GL_ADD, value)
 def jstatic_GL_ALIASED_LINE_WIDTH_RANGE(), do: JR.static_get(__MODULE__, :GL_ALIASED_LINE_WIDTH_RANGE, fn -> 33902 end)
@@ -479,7 +480,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   def jstatic_set_GL_ZERO(value), do: JR.static_put(__MODULE__, :GL_ZERO, value)
 
 
-  def jm_glActiveTexture(this, p_texture) do
+  def jm_glActiveTexture(this, p_texture) when is_integer(p_texture) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -490,7 +491,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glAlphaFunc(this, p_func, p_ref) do
+  def jm_glAlphaFunc(this, p_func, p_ref) when is_integer(p_func) and is_number(p_ref) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -502,7 +503,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glBindTexture(this, p_target, p_texture) do
+  def jm_glBindTexture(this, p_target, p_texture) when is_integer(p_target) and is_integer(p_texture) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -514,7 +515,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glBlendFunc(this, p_sfactor, p_dfactor) do
+  def jm_glBlendFunc(this, p_sfactor, p_dfactor) when is_integer(p_sfactor) and is_integer(p_dfactor) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -526,7 +527,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glClear(this, p_mask) do
+  def jm_glClear(this, p_mask) when is_integer(p_mask) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -537,7 +538,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glClearColor(this, p_red, p_green, p_blue, p_alpha) do
+  def jm_glClearColor(this, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -551,7 +552,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glClearDepthf(this, p_depth) do
+  def jm_glClearDepthf(this, p_depth) when is_number(p_depth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -562,7 +563,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glClearStencil(this, p_s) do
+  def jm_glClearStencil(this, p_s) when is_integer(p_s) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -573,7 +574,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glClientActiveTexture(this, p_texture) do
+  def jm_glClientActiveTexture(this, p_texture) when is_integer(p_texture) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -584,7 +585,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glColor4f(this, p_red, p_green, p_blue, p_alpha) do
+  def jm_glColor4f(this, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -598,7 +599,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glColorMask(this, p_red, p_green, p_blue, p_alpha) do
+  def jm_glColorMask(this, p_red, p_green, p_blue, p_alpha) when is_boolean(p_red) and is_boolean(p_green) and is_boolean(p_blue) and is_boolean(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -612,7 +613,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glColorPointer(this, p_size, p_type, p_stride, p_pointer) do
+  def jm_glColorPointer(this, p_size, p_type, p_stride, p_pointer) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -626,7 +627,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glCompressedTexImage2D(this, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_imageSize, p_data) do
+  def jm_glCompressedTexImage2D(this, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_imageSize, p_data) when is_integer(p_target) and is_integer(p_level) and is_integer(p_internalformat) and is_integer(p_width) and is_integer(p_height) and is_integer(p_border) and is_integer(p_imageSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -644,7 +645,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glCompressedTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_imageSize, p_data) do
+  def jm_glCompressedTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_imageSize, p_data) when is_integer(p_target) and is_integer(p_level) and is_integer(p_xoffset) and is_integer(p_yoffset) and is_integer(p_width) and is_integer(p_height) and is_integer(p_format) and is_integer(p_imageSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -663,7 +664,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glCopyTexImage2D(this, p_target, p_level, p_internalformat, p_x, p_y, p_width, p_height, p_border) do
+  def jm_glCopyTexImage2D(this, p_target, p_level, p_internalformat, p_x, p_y, p_width, p_height, p_border) when is_integer(p_target) and is_integer(p_level) and is_integer(p_internalformat) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) and is_integer(p_border) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -681,7 +682,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glCopyTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_x, p_y, p_width, p_height) do
+  def jm_glCopyTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_x, p_y, p_width, p_height) when is_integer(p_target) and is_integer(p_level) and is_integer(p_xoffset) and is_integer(p_yoffset) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -699,7 +700,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glCullFace(this, p_mode) do
+  def jm_glCullFace(this, p_mode) when is_integer(p_mode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -710,7 +711,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDeleteTextures(this, p_n, p_textures, p_offset) do
+  def jm_glDeleteTextures(this, p_n, p_textures, p_offset) when is_integer(p_n) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -723,7 +724,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDeleteTextures(this, p_n, p_textures) do
+  def jm_glDeleteTextures(this, p_n, p_textures) when is_integer(p_n) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -735,7 +736,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDepthFunc(this, p_func) do
+  def jm_glDepthFunc(this, p_func) when is_integer(p_func) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -746,7 +747,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDepthMask(this, p_flag) do
+  def jm_glDepthMask(this, p_flag) when is_boolean(p_flag) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -757,7 +758,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDepthRangef(this, p_zNear, p_zFar) do
+  def jm_glDepthRangef(this, p_zNear, p_zFar) when is_number(p_zNear) and is_number(p_zFar) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -769,7 +770,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDisable(this, p_cap) do
+  def jm_glDisable(this, p_cap) when is_integer(p_cap) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -780,7 +781,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDisableClientState(this, p_array) do
+  def jm_glDisableClientState(this, p_array) when is_integer(p_array) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -791,7 +792,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDrawArrays(this, p_mode, p_first, p_count) do
+  def jm_glDrawArrays(this, p_mode, p_first, p_count) when is_integer(p_mode) and is_integer(p_first) and is_integer(p_count) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -804,7 +805,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glDrawElements(this, p_mode, p_count, p_type, p_indices) do
+  def jm_glDrawElements(this, p_mode, p_count, p_type, p_indices) when is_integer(p_mode) and is_integer(p_count) and is_integer(p_type) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -818,7 +819,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glEnable(this, p_cap) do
+  def jm_glEnable(this, p_cap) when is_integer(p_cap) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -829,7 +830,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glEnableClientState(this, p_array) do
+  def jm_glEnableClientState(this, p_array) when is_integer(p_array) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -860,7 +861,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glFogf(this, p_pname, p_param) do
+  def jm_glFogf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -872,7 +873,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glFogfv(this, p_pname, p_params, p_offset) do
+  def jm_glFogfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -885,7 +886,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glFogfv(this, p_pname, p_params) do
+  def jm_glFogfv(this, p_pname, p_params) when is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -897,7 +898,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glFrontFace(this, p_mode) do
+  def jm_glFrontFace(this, p_mode) when is_integer(p_mode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -908,7 +909,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glFrustumf(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) do
+  def jm_glFrustumf(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) when is_number(p_left) and is_number(p_right) and is_number(p_bottom) and is_number(p_top) and is_number(p_zNear) and is_number(p_zFar) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -924,7 +925,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glGenTextures(this, p_n, p_textures, p_offset) do
+  def jm_glGenTextures(this, p_n, p_textures, p_offset) when is_integer(p_n) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -937,7 +938,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glGenTextures(this, p_n, p_textures) do
+  def jm_glGenTextures(this, p_n, p_textures) when is_integer(p_n) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -959,7 +960,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glGetIntegerv(this, p_pname, p_params, p_offset) do
+  def jm_glGetIntegerv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -972,7 +973,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glGetIntegerv(this, p_pname, p_params) do
+  def jm_glGetIntegerv(this, p_pname, p_params) when is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -984,7 +985,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glGetString(this, p_name) do
+  def jm_glGetString(this, p_name) when is_integer(p_name) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -995,7 +996,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glHint(this, p_target, p_mode) do
+  def jm_glHint(this, p_target, p_mode) when is_integer(p_target) and is_integer(p_mode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1007,7 +1008,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLightModelf(this, p_pname, p_param) do
+  def jm_glLightModelf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1019,7 +1020,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLightModelfv(this, p_pname, p_params, p_offset) do
+  def jm_glLightModelfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1032,7 +1033,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLightModelfv(this, p_pname, p_params) do
+  def jm_glLightModelfv(this, p_pname, p_params) when is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1044,7 +1045,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLightf(this, p_light, p_pname, p_param) do
+  def jm_glLightf(this, p_light, p_pname, p_param) when is_integer(p_light) and is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1057,7 +1058,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLightfv(this, p_light, p_pname, p_params, p_offset) do
+  def jm_glLightfv(this, p_light, p_pname, p_params, p_offset) when is_integer(p_light) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1071,7 +1072,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLightfv(this, p_light, p_pname, p_params) do
+  def jm_glLightfv(this, p_light, p_pname, p_params) when is_integer(p_light) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1084,7 +1085,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLineWidth(this, p_width) do
+  def jm_glLineWidth(this, p_width) when is_number(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1105,7 +1106,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLoadMatrixf(this, p_m, p_offset) do
+  def jm_glLoadMatrixf(this, p_m, p_offset) when is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1128,7 +1129,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glLogicOp(this, p_opcode) do
+  def jm_glLogicOp(this, p_opcode) when is_integer(p_opcode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1139,7 +1140,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glMaterialf(this, p_face, p_pname, p_param) do
+  def jm_glMaterialf(this, p_face, p_pname, p_param) when is_integer(p_face) and is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1152,7 +1153,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glMaterialfv(this, p_face, p_pname, p_params, p_offset) do
+  def jm_glMaterialfv(this, p_face, p_pname, p_params, p_offset) when is_integer(p_face) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1166,7 +1167,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glMaterialfv(this, p_face, p_pname, p_params) do
+  def jm_glMaterialfv(this, p_face, p_pname, p_params) when is_integer(p_face) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1179,7 +1180,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glMatrixMode(this, p_mode) do
+  def jm_glMatrixMode(this, p_mode) when is_integer(p_mode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1190,7 +1191,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glMultMatrixf(this, p_m, p_offset) do
+  def jm_glMultMatrixf(this, p_m, p_offset) when is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1213,7 +1214,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glMultiTexCoord4f(this, p_target, p_s, p_t, p_r, p_q) do
+  def jm_glMultiTexCoord4f(this, p_target, p_s, p_t, p_r, p_q) when is_integer(p_target) and is_number(p_s) and is_number(p_t) and is_number(p_r) and is_number(p_q) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1228,7 +1229,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glNormal3f(this, p_nx, p_ny, p_nz) do
+  def jm_glNormal3f(this, p_nx, p_ny, p_nz) when is_number(p_nx) and is_number(p_ny) and is_number(p_nz) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1241,7 +1242,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glNormalPointer(this, p_type, p_stride, p_pointer) do
+  def jm_glNormalPointer(this, p_type, p_stride, p_pointer) when is_integer(p_type) and is_integer(p_stride) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1254,7 +1255,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glOrthof(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) do
+  def jm_glOrthof(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) when is_number(p_left) and is_number(p_right) and is_number(p_bottom) and is_number(p_top) and is_number(p_zNear) and is_number(p_zFar) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1270,7 +1271,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glPixelStorei(this, p_pname, p_param) do
+  def jm_glPixelStorei(this, p_pname, p_param) when is_integer(p_pname) and is_integer(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1282,7 +1283,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glPointSize(this, p_size) do
+  def jm_glPointSize(this, p_size) when is_number(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1293,7 +1294,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glPolygonOffset(this, p_factor, p_units) do
+  def jm_glPolygonOffset(this, p_factor, p_units) when is_number(p_factor) and is_number(p_units) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1325,7 +1326,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glReadPixels(this, p_x, p_y, p_width, p_height, p_format, p_type, p_pixels) do
+  def jm_glReadPixels(this, p_x, p_y, p_width, p_height, p_format, p_type, p_pixels) when is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) and is_integer(p_format) and is_integer(p_type) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1342,7 +1343,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glRotatef(this, p_angle, p_x, p_y, p_z) do
+  def jm_glRotatef(this, p_angle, p_x, p_y, p_z) when is_number(p_angle) and is_number(p_x) and is_number(p_y) and is_number(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1356,7 +1357,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glRotatex(this, p_angle, p_x, p_y, p_z) do
+  def jm_glRotatex(this, p_angle, p_x, p_y, p_z) when is_integer(p_angle) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1370,7 +1371,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glSampleCoverage(this, p_value, p_invert) do
+  def jm_glSampleCoverage(this, p_value, p_invert) when is_number(p_value) and is_boolean(p_invert) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1382,7 +1383,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glScalef(this, p_x, p_y, p_z) do
+  def jm_glScalef(this, p_x, p_y, p_z) when is_number(p_x) and is_number(p_y) and is_number(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1395,7 +1396,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glScalex(this, p_x, p_y, p_z) do
+  def jm_glScalex(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1408,7 +1409,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glScissor(this, p_x, p_y, p_width, p_height) do
+  def jm_glScissor(this, p_x, p_y, p_width, p_height) when is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1422,7 +1423,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glShadeModel(this, p_mode) do
+  def jm_glShadeModel(this, p_mode) when is_integer(p_mode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1433,7 +1434,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glStencilFunc(this, p_func, p_ref, p_mask) do
+  def jm_glStencilFunc(this, p_func, p_ref, p_mask) when is_integer(p_func) and is_integer(p_ref) and is_integer(p_mask) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1446,7 +1447,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glStencilMask(this, p_mask) do
+  def jm_glStencilMask(this, p_mask) when is_integer(p_mask) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1457,7 +1458,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glStencilOp(this, p_fail, p_zfail, p_zpass) do
+  def jm_glStencilOp(this, p_fail, p_zfail, p_zpass) when is_integer(p_fail) and is_integer(p_zfail) and is_integer(p_zpass) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1470,7 +1471,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_pointer) do
+  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_pointer) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1484,7 +1485,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexEnvf(this, p_target, p_pname, p_param) do
+  def jm_glTexEnvf(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1497,7 +1498,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexEnvfv(this, p_target, p_pname, p_params, p_offset) do
+  def jm_glTexEnvfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1511,7 +1512,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexEnvfv(this, p_target, p_pname, p_params) do
+  def jm_glTexEnvfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1524,7 +1525,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexImage2D(this, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_format, p_type, p_pixels) do
+  def jm_glTexImage2D(this, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_format, p_type, p_pixels) when is_integer(p_target) and is_integer(p_level) and is_integer(p_internalformat) and is_integer(p_width) and is_integer(p_height) and is_integer(p_border) and is_integer(p_format) and is_integer(p_type) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1543,7 +1544,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexParameterf(this, p_target, p_pname, p_param) do
+  def jm_glTexParameterf(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_number(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1556,7 +1557,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexParameteri(this, p_target, p_pname, p_param) do
+  def jm_glTexParameteri(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1569,7 +1570,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_type, p_pixels) do
+  def jm_glTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_type, p_pixels) when is_integer(p_target) and is_integer(p_level) and is_integer(p_xoffset) and is_integer(p_yoffset) and is_integer(p_width) and is_integer(p_height) and is_integer(p_format) and is_integer(p_type) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1588,7 +1589,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glTranslatef(this, p_x, p_y, p_z) do
+  def jm_glTranslatef(this, p_x, p_y, p_z) when is_number(p_x) and is_number(p_y) and is_number(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1601,7 +1602,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_pointer) do
+  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_pointer) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1615,7 +1616,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glViewport(this, p_x, p_y, p_width, p_height) do
+  def jm_glViewport(this, p_x, p_y, p_width, p_height) when is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1629,7 +1630,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glBegin(this, p_i) do
+  def jm_glBegin(this, p_i) when is_integer(p_i) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1650,7 +1651,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glVertex3f(this, p_f, p_f2, p_f3) do
+  def jm_glVertex3f(this, p_f, p_f2, p_f3) when is_number(p_f) and is_number(p_f2) and is_number(p_f3) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1663,7 +1664,7 @@ def jstatic_GL_ZERO(), do: JR.static_get(__MODULE__, :GL_ZERO, fn -> 0 end)
   end
 
 
-  def jm_glPolygonMode(this, p_i, p_i1) do
+  def jm_glPolygonMode(this, p_i, p_i1) when is_integer(p_i) and is_integer(p_i1) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

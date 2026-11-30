@@ -15,6 +15,7 @@
 
 defmodule StoreAppClientInformation do
   def jsuper(), do: AbeClientInformation
+  def jinterfaces(), do: [LongArrayIdentifierInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,7 +27,13 @@ defmodule StoreAppClientInformation do
   end
 
 
-  def jinit(this, p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier) do
+  def jnew(p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_version) or is_nil(p_version)) and (is_binary(p_specialName) or is_nil(p_specialName)) and (is_binary(p_shortName) or is_nil(p_shortName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier)
+    this
+  end
+
+  def jinit(this, p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_version) or is_nil(p_version)) and (is_binary(p_specialName) or is_nil(p_specialName)) and (is_binary(p_shortName) or is_nil(p_shortName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +46,6 @@ defmodule StoreAppClientInformation do
         StoreAppClientInformation.jinitfields(this)
         JR.put(this, :longArrayIdentifier, JR.lget(f, :longArrayIdentifier))
     end)
-  end
-
-  def jnew(p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier)
-    this
   end
 
 

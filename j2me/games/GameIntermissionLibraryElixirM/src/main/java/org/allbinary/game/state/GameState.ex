@@ -26,7 +26,13 @@ defmodule GameState do
   end
 
 
-  def jinit(this, p_name, p_state) do
+  def jnew(p_name, p_state) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_state) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_state)
+    this
+  end
+
+  def jinit(this, p_name, p_state) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_state) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -36,12 +42,6 @@ defmodule GameState do
       jinitfields(this)
         JR.put(this, :name, JR.lget(f, :name))
     end)
-  end
-
-  def jnew(p_name, p_state) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_state)
-    this
   end
 
 

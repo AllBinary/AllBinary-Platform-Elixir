@@ -36,6 +36,12 @@ defmodule ImageArrayBaseRotationAnimation do
   end
 
 
+  def jnew(p_originalImageArray, p_angleInfo, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_originalImageArray, p_angleInfo, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_originalImageArray, p_angleInfo, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +57,6 @@ defmodule ImageArrayBaseRotationAnimation do
     end)
   end
 
-  def jnew(p_originalImageArray, p_angleInfo, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_originalImageArray, p_angleInfo, p_animationBehavior)
-    this
-  end
-
 
   def jm_getAnimationSize(this) do
     JR.method(fn ->
@@ -68,7 +68,7 @@ defmodule ImageArrayBaseRotationAnimation do
   end
 
 
-  def jm_setAlpha(this, p_alpha) do
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -82,6 +82,8 @@ defmodule ImageArrayBaseRotationAnimation do
         end
     end)
   end
+
+  def jm_setAlpha(this, a1), do: JR.scall(RotationAnimation, :jm_setAlpha, [this, a1])
 
 
   def jm_nextRotation(this) do
@@ -110,7 +112,7 @@ defmodule ImageArrayBaseRotationAnimation do
   end
 
 
-  def jm_setFrame(this, p_index2) do
+  def jm_setFrame(this, p_index2) when is_integer(p_index2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -122,6 +124,8 @@ defmodule ImageArrayBaseRotationAnimation do
         JR.put(this, :currentImage, JR.aget(JR.get(this, :imageArray), JR.lget(f, :index)))
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(RotationAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_setSequence(this, p_sequence) do
@@ -158,7 +162,7 @@ defmodule ImageArrayBaseRotationAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -169,6 +173,8 @@ defmodule ImageArrayBaseRotationAnimation do
         JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.get(this, :currentImage), JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :anchor)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(RotationAnimation, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_close(this) do

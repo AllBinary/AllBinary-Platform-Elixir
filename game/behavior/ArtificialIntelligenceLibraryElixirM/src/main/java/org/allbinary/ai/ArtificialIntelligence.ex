@@ -15,6 +15,7 @@
 
 defmodule ArtificialIntelligence do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ArtificialIntelligenceInterface]
 def jstatic_AI_ID(), do: JR.static_get(__MODULE__, :AI_ID, fn -> 2 end)
   def jstatic_set_AI_ID(value), do: JR.static_put(__MODULE__, :AI_ID, value)
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ArtificialIntelligence.jnew() end)
@@ -37,6 +38,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Artificia
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,12 +52,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Artificia
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

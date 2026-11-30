@@ -15,6 +15,7 @@
 
 defmodule LevelHudWidget do
   def jsuper(), do: BasicHud
+  def jinterfaces(), do: [PaintableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,7 +39,7 @@ defmodule LevelHudWidget do
   end
 
 
-  def jm_createHud(p_maxlevel, p_location, p_direction) do
+  def jm_createHud(p_maxlevel, p_location, p_direction) when is_integer(p_maxlevel) and is_integer(p_location) and is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,8 +50,16 @@ defmodule LevelHudWidget do
     end)
   end
 
+  def jm_createHud(a1, a2, a3), do: JR.scall(BasicHud, :jm_createHud, [a1, a2, a3])
 
-  def jinit(this, p_maxlevel, p_location, p_direction) do
+
+  def jnew(p_maxlevel, p_location, p_direction) when is_integer(p_maxlevel) and is_integer(p_location) and is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxlevel, p_location, p_direction)
+    this
+  end
+
+  def jinit(this, p_maxlevel, p_location, p_direction) when is_integer(p_maxlevel) and is_integer(p_location) and is_integer(p_direction) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -67,12 +76,6 @@ defmodule LevelHudWidget do
         JR.call(this, :jm_update, [])
         JR.put(this, :updateMaxHeight, 14)
     end)
-  end
-
-  def jnew(p_maxlevel, p_location, p_direction) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_maxlevel, p_location, p_direction)
-    this
   end
 
 
@@ -101,7 +104,7 @@ defmodule LevelHudWidget do
   end
 
 
-  def jm_setLevel(this, p_level) do
+  def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,6 +114,8 @@ defmodule LevelHudWidget do
         JR.call(this, :jm_update, [])
     end)
   end
+
+  def jm_setLevel(this, a1), do: JR.scall(BasicHud, :jm_setLevel, [this, a1])
 
 
   def jm_nextLevel(this) do

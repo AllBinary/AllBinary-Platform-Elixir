@@ -32,7 +32,13 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   end
 
 
-  def jinit(this, p_index, p_size) do
+  def jnew(p_index, p_size) when is_integer(p_index) and is_integer(p_size) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_index, p_size)
+    this
+  end
+
+  def jinit(this, p_index, p_size) when is_integer(p_index) and is_integer(p_size) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +49,6 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
         JR.call(this, :jm_setSize, [JR.lget(f, :size)])
         JR.call(this, :jm_setIndex, [JR.lget(f, :index)])
     end)
-  end
-
-  def jnew(p_index, p_size) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_index, p_size)
-    this
   end
 
 
@@ -82,7 +82,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   end
 
 
-  def jm_setIndex(this, p_index) do
+  def jm_setIndex(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -106,7 +106,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   end
 
 
-  def jm_createInstance(p_max) do
+  def jm_createInstance(p_max) when is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -116,7 +116,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   end
 
 
-  def jm_createInstanceAt(p_index, p_max) do
+  def jm_createInstanceAt(p_index, p_max) when is_integer(p_index) and is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -127,7 +127,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   end
 
 
-  def jm_setSize(this, p_size) do
+  def jm_setSize(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

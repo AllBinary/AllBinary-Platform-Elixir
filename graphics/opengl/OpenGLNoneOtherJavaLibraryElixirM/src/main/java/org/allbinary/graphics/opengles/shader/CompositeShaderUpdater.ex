@@ -37,6 +37,12 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
   end
 
 
+  def jnew(p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
+    this
+  end
+
   def jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,14 +57,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
     end)
   end
 
-  def jnew(p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
-    this
-  end
 
-
-  def jm_onSurfaceCreated(this, p_gl, p_eglConfig, p_programHandle) do
+  def jm_onSurfaceCreated(this, p_gl, p_eglConfig, p_programHandle) when is_integer(p_programHandle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,6 +69,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
         nil
     end)
   end
+
+  def jm_onSurfaceCreated(this, a1, a2, a3), do: JR.scall(ShaderUpdater, :jm_onSurfaceCreated, [this, a1, a2, a3])
 
 
   def jm_onSurfaceDestroyed(this, p_gl) do

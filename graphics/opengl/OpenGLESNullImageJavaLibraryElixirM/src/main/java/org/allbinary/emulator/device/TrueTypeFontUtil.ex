@@ -37,6 +37,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,14 +52,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getAsTextureSize(this, p_textureSize) do
+  def jm_getAsTextureSize(this, p_textureSize) when is_integer(p_textureSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,8 +63,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
     end)
   end
 
+  def jm_getAsTextureSize(this, a1), do: JR.scall(TrueTypeFontUtilBase, :jm_getAsTextureSize, [this, a1])
 
-  def jm_getCellSize(this, p_cellSize) do
+
+  def jm_getCellSize(this, p_cellSize) when is_integer(p_cellSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,8 +76,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
     end)
   end
 
+  def jm_getCellSize(this, a1), do: JR.scall(TrueTypeFontUtilBase, :jm_getCellSize, [this, a1])
 
-  def jm_getFontBitmap(this, p_filename, p_fontSize, p_cellSize, p_basicColor) do
+
+  def jm_getFontBitmap(this, p_filename, p_fontSize, p_cellSize, p_basicColor) when (is_binary(p_filename) or is_nil(p_filename)) and is_integer(p_fontSize) and is_integer(p_cellSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,6 +91,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
+
+  def jm_getFontBitmap(this, a1, a2, a3, a4), do: JR.scall(TrueTypeFontUtilBase, :jm_getFontBitmap, [this, a1, a2, a3, a4])
 
 
   def jm_saveFontAtlasAsFile(this) do
@@ -99,7 +105,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
   end
 
 
-  def jm_getFontBitmapGL(this, p_gl, p_filename, p_cellSize, p_basicColor) do
+  def jm_getFontBitmapGL(this, p_gl, p_filename, p_cellSize, p_basicColor) when (is_binary(p_filename) or is_nil(p_filename)) and is_integer(p_cellSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -112,8 +118,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
     end)
   end
 
+  def jm_getFontBitmapGL(this, a1, a2, a3, a4), do: JR.scall(TrueTypeFontUtilBase, :jm_getFontBitmapGL, [this, a1, a2, a3, a4])
 
-  def jm_getFontWidths(this, p_filename, p_fontSize) do
+
+  def jm_getFontWidths(this, p_filename, p_fontSize) when (is_binary(p_filename) or is_nil(p_filename)) and is_integer(p_fontSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -123,6 +131,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
+
+  def jm_getFontWidths(this, a1, a2), do: JR.scall(TrueTypeFontUtilBase, :jm_getFontWidths, [this, a1, a2])
 end
 
 

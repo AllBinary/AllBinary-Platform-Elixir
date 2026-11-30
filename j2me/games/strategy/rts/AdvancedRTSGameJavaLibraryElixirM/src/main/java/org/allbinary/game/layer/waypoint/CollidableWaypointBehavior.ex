@@ -1,51 +1,92 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.waypoint
-% import org.allbinary.game.layer.CollidableCompositeLayer
-% import org.allbinary.game.layer.CollidableRTSBehavior
-% import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--module('CollidableWaypointBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CollidableWaypointBehavior do
+  def jsuper(), do: CollidableRTSBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CollidableRTSBehavior', Function, Arguments).
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(Collidable) when is_boolean(Collidable) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Collidable),
-    This.
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
 
-'$init'(This, Collidable) when is_boolean(Collidable) ->
-        'CollidableRTSBehavior':'$init'(This, Collidable).
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :collidable, p_collidable)
+        CollidableRTSBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableWaypointBehavior.jinitfields(this)
+    end)
+  end
 
-isCollision(This, OwnerLayer, CollisionLayer) ->
-        false.
 
-% throws Exception
-collide(This, OwnerLayer, CollisionLayer) ->
-        ok.
+  def jm_isCollision(this, p_ownerLayer, p_collisionLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collisionLayer, p_collisionLayer)
+        throw({:jreturn, false})
+    end)
+  end
 
-isCollisionInterface(This, OwnerLayer, CollidableInterface) ->
-        false.
 
-% throws Exception
-collideInterface(This, OwnerLayer, CollidableInterface) ->
-        ok.
+  def jm_collide(this, p_ownerLayer, p_collisionLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collisionLayer, p_collisionLayer)
+        nil
+    end)
+  end
+
+
+  def jm_isCollisionInterface(this, p_ownerLayer, p_collidableInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterface, p_collidableInterface)
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_collideInterface(this, p_ownerLayer, p_collidableInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+      JR.lset(f, :collidableInterface, p_collidableInterface)
+        nil
+    end)
+  end
+end
+
 

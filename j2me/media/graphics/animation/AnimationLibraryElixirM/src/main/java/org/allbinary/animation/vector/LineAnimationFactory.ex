@@ -15,6 +15,7 @@
 
 defmodule LineAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -25,6 +26,12 @@ defmodule LineAnimationFactory do
     nil
   end
 
+
+  def jnew(p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicColor)
+    this
+  end
 
   def jinit(this, p_basicColor) do
     JR.method(fn ->
@@ -37,14 +44,8 @@ defmodule LineAnimationFactory do
     end)
   end
 
-  def jnew(p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicColor)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

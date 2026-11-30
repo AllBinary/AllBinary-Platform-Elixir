@@ -15,6 +15,7 @@
 
 defmodule DestroyEventFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,6 +27,12 @@ defmodule DestroyEventFactory do
   end
 
 
+  def jnew(p_combatGameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_combatGameCanvas)
+    this
+  end
+
   def jinit(this, p_combatGameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +42,6 @@ defmodule DestroyEventFactory do
       jinitfields(this)
         JR.put(this, :combatGameCanvas, JR.lget(f, :combatGameCanvas))
     end)
-  end
-
-  def jnew(p_combatGameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_combatGameCanvas)
-    this
   end
 
 

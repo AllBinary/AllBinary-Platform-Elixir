@@ -50,7 +50,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
   end
 
 
-  def jm_createForm(p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jm_createForm(p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -80,6 +80,8 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_createForm(a1, a2, a3, a4, a5, a6), do: JR.scall(PaintableForm, :jm_createForm, [a1, a2, a3, a4, a5, a6])
+
 
   def jm_getNullScrollSelectionForm() do
     JR.method(fn ->
@@ -105,7 +107,13 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
   end
 
 
-  def jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_integer(p_adjustedExtraBorder) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_integer(p_adjustedExtraBorder) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -124,12 +132,6 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
         JR.put(this, :halfBorder, (Bitwise.bsr(JR.lget(f, :border), 1)))
         JR.put(this, :paintable, JR.call(JR.lget(f, :formPaintableFactory), :jm_getInstanceItemPaintable, [this]))
     end)
-  end
-
-  def jnew(p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -166,7 +168,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
   end
 
 
-  def jm_paintItemHorizontal(this, p_graphics, p_index, p_item, p_x, p_y) do
+  def jm_paintItemHorizontal(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -181,8 +183,10 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_paintItemHorizontal(this, a1, a2, a3, a4, a5), do: JR.scall(PaintableForm, :jm_paintItemHorizontal, [this, a1, a2, a3, a4, a5])
 
-  def jm_paintItemVertical(this, p_graphics, p_index, p_item, p_x, p_y) do
+
+  def jm_paintItemVertical(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -197,8 +201,10 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_paintItemVertical(this, a1, a2, a3, a4, a5), do: JR.scall(PaintableForm, :jm_paintItemVertical, [this, a1, a2, a3, a4, a5])
 
-  def jm_paintItemTempHorizontal(this, p_graphics, p_index, p_item, p_x, p_y) do
+
+  def jm_paintItemTempHorizontal(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -212,8 +218,10 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_paintItemTempHorizontal(this, a1, a2, a3, a4, a5), do: JR.scall(PaintableForm, :jm_paintItemTempHorizontal, [this, a1, a2, a3, a4, a5])
 
-  def jm_getSelectedIndexForPointHorizontalDx(this, p_index, p_item, p_dx, p_dy) do
+
+  def jm_getSelectedIndexForPointHorizontalDx(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -226,8 +234,10 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_getSelectedIndexForPointHorizontalDx(this, a1, a2, a3, a4), do: JR.scall(PaintableForm, :jm_getSelectedIndexForPointHorizontalDx, [this, a1, a2, a3, a4])
 
-  def jm_getSelectedIndexForPointVerticalDx(this, p_index, p_item, p_dx, p_dy) do
+
+  def jm_getSelectedIndexForPointVerticalDx(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -240,8 +250,10 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_getSelectedIndexForPointVerticalDx(this, a1, a2, a3, a4), do: JR.scall(PaintableForm, :jm_getSelectedIndexForPointVerticalDx, [this, a1, a2, a3, a4])
 
-  def jm_getSelectedIndexForPointTempHorizontalDx(this, p_index, p_item, p_dx, p_dy) do
+
+  def jm_getSelectedIndexForPointTempHorizontalDx(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -253,6 +265,8 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
         throw({:jreturn, JR.int32(JR.lget(f, :dx) + JR.call(this, :jm_getDiffX, [JR.lget(f, :item)]))})
     end)
   end
+
+  def jm_getSelectedIndexForPointTempHorizontalDx(this, a1, a2, a3, a4), do: JR.scall(PaintableForm, :jm_getSelectedIndexForPointTempHorizontalDx, [this, a1, a2, a3, a4])
 
 
   def jm_append(this, p_item) do
@@ -376,7 +390,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
   end
 
 
-  def jm_processInputKey(this, p_gameKeyCode) do
+  def jm_processInputKey(this, p_gameKeyCode) when is_integer(p_gameKeyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -426,6 +440,8 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_processInputKey(this, a1), do: JR.scall(PaintableForm, :jm_processInputKey, [this, a1])
+
 
   def jm_isInForm(this, p_point) do
     JR.method(fn ->
@@ -442,7 +458,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
   end
 
 
-  def jm_paintItem(this, p_graphics, p_index, p_item, p_x, p_y) do
+  def jm_paintItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -462,8 +478,10 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     end)
   end
 
+  def jm_paintItem(this, a1, a2, a3, a4, a5), do: JR.scall(PaintableForm, :jm_paintItem, [this, a1, a2, a3, a4, a5])
 
-  def jm_paintUnselectedItem(this, p_graphics, p_index, p_item, p_x, p_y) do
+
+  def jm_paintUnselectedItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -478,6 +496,8 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
         throw({:jreturn, JR.call(JR.get(this, :scrollSelectionFormFormTypeItemIndexPaintable), :jm_paint, [JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :x), JR.lget(f, :y)])})
     end)
   end
+
+  def jm_paintUnselectedItem(this, a1, a2, a3, a4, a5), do: JR.scall(PaintableForm, :jm_paintUnselectedItem, [this, a1, a2, a3, a4, a5])
 
 
   def jm_getDiffX(this, p_item) do

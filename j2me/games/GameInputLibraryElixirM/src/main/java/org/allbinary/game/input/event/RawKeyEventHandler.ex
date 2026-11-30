@@ -43,6 +43,12 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +57,6 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
       jinitfields(this)
         JR.put(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -135,7 +135,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
   end
 
 
-  def jm_fireEvent(this, p_keyCode, p_deviceId, p_repeated) do
+  def jm_fireEvent(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -161,7 +161,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
   end
 
 
-  def jm_process(this, p_keyCode, p_deviceId, p_repeated, p_eventListenerInterface) do
+  def jm_process(this, p_keyCode, p_deviceId, p_repeated, p_eventListenerInterface) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

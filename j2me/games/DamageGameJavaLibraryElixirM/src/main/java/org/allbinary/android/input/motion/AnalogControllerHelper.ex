@@ -36,7 +36,13 @@ defmodule AnalogControllerHelper do
   end
 
 
-  def jinit(this, p_reduceTimeFactor) do
+  def jnew(p_reduceTimeFactor) when is_integer(p_reduceTimeFactor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_reduceTimeFactor)
+    this
+  end
+
+  def jinit(this, p_reduceTimeFactor) when is_integer(p_reduceTimeFactor) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,14 +53,8 @@ defmodule AnalogControllerHelper do
     end)
   end
 
-  def jnew(p_reduceTimeFactor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_reduceTimeFactor)
-    this
-  end
 
-
-  def jm_right(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) do
+  def jm_right(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,7 +69,7 @@ defmodule AnalogControllerHelper do
   end
 
 
-  def jm_left(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) do
+  def jm_left(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -84,7 +84,7 @@ defmodule AnalogControllerHelper do
   end
 
 
-  def jm_up(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) do
+  def jm_up(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,7 +99,7 @@ defmodule AnalogControllerHelper do
   end
 
 
-  def jm_down(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) do
+  def jm_down(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

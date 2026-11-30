@@ -35,7 +35,7 @@ defmodule OpenGLImageUtilBase do
   end
 
 
-  def jm_paint(this, p_alphaBitmap, p_originalBitmap, p_index) do
+  def jm_paint(this, p_alphaBitmap, p_originalBitmap, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,7 +48,7 @@ defmodule OpenGLImageUtilBase do
   end
 
 
-  def jm_paint(this, p_colorBitmap, p_originalBitmap, p_alpha, p_basicColor) do
+  def jm_paint(this, p_colorBitmap, p_originalBitmap, p_alpha, p_basicColor) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -62,7 +62,7 @@ defmodule OpenGLImageUtilBase do
   end
 
 
-  def jm_createImage(this, p_name) do
+  def jm_createImage(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

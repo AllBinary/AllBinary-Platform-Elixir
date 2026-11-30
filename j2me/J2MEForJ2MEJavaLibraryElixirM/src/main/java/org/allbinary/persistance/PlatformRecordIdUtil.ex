@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PlatformR
   end
 
 
-  def jm_getRecordId(this, p_abeClientInformation, p_baseRecordId) do
+  def jm_getRecordId(this, p_abeClientInformation, p_baseRecordId) when (is_binary(p_baseRecordId) or is_nil(p_baseRecordId)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

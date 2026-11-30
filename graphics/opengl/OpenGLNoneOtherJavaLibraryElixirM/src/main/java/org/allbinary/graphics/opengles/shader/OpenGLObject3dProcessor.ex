@@ -37,7 +37,7 @@ defmodule OpenGLObject3dProcessor do
   end
 
 
-  def jm_process(this, p_gl, p_object3d, p_index) do
+  def jm_process(this, p_gl, p_object3d, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

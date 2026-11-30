@@ -62,7 +62,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> LayerIn
   end
 
 
-  def jm_getNexInstance(this, p_hashtable, p_x, p_y, p_z) do
+  def jm_getNexInstance(this, p_hashtable, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

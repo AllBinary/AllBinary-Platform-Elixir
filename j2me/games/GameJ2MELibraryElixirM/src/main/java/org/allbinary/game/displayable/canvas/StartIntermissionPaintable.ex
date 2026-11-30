@@ -15,6 +15,7 @@
 
 defmodule StartIntermissionPaintable do
   def jsuper(), do: InitUpdatePaintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -58,6 +59,12 @@ defmodule StartIntermissionPaintable do
   end
 
 
+  def jnew(p_gameCanvas, p_stringArray, p_basicColor, p_font) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameCanvas, p_stringArray, p_basicColor, p_font)
+    this
+  end
+
   def jinit(this, p_gameCanvas, p_stringArray, p_basicColor, p_font) do
     JR.method(fn ->
       f = JR.frame()
@@ -70,18 +77,12 @@ defmodule StartIntermissionPaintable do
       jinitfields(this)
         JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
         JR.put(this, :stringArray, JR.lget(f, :stringArray))
-        JR.put(this, :lastWidth, JR.anew(JR.alength(JR.get(this, :stringArray)), 0))
+        JR.put(this, :lastWidth, JR.anew(JR.alength(JR.get(this, :stringArray)), 0, "I"))
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
         JR.put(this, :color, JR.call(JR.lget(f, :basicColor), :jm_intValue, []))
         JR.put(this, :fontSize, JR.call(JR.lget(f, :font), :jm_getSize, []))
         JR.put(this, :font, JR.lget(f, :font))
     end)
-  end
-
-  def jnew(p_gameCanvas, p_stringArray, p_basicColor, p_font) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameCanvas, p_stringArray, p_basicColor, p_font)
-    this
   end
 
 

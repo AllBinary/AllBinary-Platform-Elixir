@@ -17,7 +17,7 @@ defmodule MovementInterface do
   def jsuper(), do: JObject
 
 
-  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) do
+  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

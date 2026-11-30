@@ -15,6 +15,7 @@
 
 defmodule ReverseVelocityBoundsVisitor do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BoundsVisitorInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule ReverseVelocityBoundsVisitor do
   end
 
 
+  def jnew(p_layerInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface)
+    this
+  end
+
   def jinit(this, p_layerInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,12 +48,6 @@ defmodule ReverseVelocityBoundsVisitor do
         JR.lset(f, :velocityInterfaceCompositeInterface, JR.lget(f, :layerInterface))
         JR.put(this, :velocityInterface, JR.call(JR.lget(f, :velocityInterfaceCompositeInterface), :jm_getVelocityProperties, []))
     end)
-  end
-
-  def jnew(p_layerInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterface)
-    this
   end
 
 

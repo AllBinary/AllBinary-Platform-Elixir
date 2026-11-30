@@ -16,7 +16,13 @@ defmodule TempExplosionWeaponLayer do
   end
 
 
-  def jinit(this, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay) do
+  def jnew(p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_timeDelay) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay)
+    this
+  end
+
+  def jinit(this, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_timeDelay) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -30,12 +36,6 @@ defmodule TempExplosionWeaponLayer do
         TempExplosionWeaponLayer.jinitfields(this)
         JR.put(JR.get(this, :timeDelayHelper), :delay, JR.lget(f, :timeDelay))
     end)
-  end
-
-  def jnew(p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay)
-    this
   end
 
 

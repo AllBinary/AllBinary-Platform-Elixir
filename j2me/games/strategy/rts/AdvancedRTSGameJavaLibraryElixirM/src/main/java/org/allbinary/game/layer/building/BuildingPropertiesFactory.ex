@@ -1,83 +1,116 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.building
-% import org.allbinary.game.combat.damage.DamageFloaters
-% import org.allbinary.game.combat.damage.PtsDamageFloaters
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.GameFeatureFactory
-% import org.allbinary.game.graphics.hud.BasicHudFactory
-% import org.allbinary.game.health.HealthBar
-% import org.allbinary.game.health.HealthBarTwodAnimation
-% import org.allbinary.game.tracking.TrackingEvent
-% import org.allbinary.graphics.paint.NullPaintable
-% import org.allbinary.graphics.paint.Paintable
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.util.ABHashtable
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
 
--module('BuildingPropertiesFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule BuildingPropertiesFactory do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingPropertiesFactory.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'BuildingPropertiesFactory':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :damageFloatersPaintableInterface, nil)
+        JR.put(this, :damageFloatersPaintableInterface, NullPaintable.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, damageFloatersPaintableInterface}, 'NullPaintable':getInstance()),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'BuildingPropertiesFactory', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, BuildingPropertiesFactory.jstatic_instance()})
+    end)
+  end
 
-getEfficiencyPerLevel(This, BuildingLayer) ->
-        ((10000 / (get({BuildingLayer, '$class'})):getMaxLevel(BuildingLayer)) + (10000 rem (get({BuildingLayer, '$class'})):getMaxLevel(BuildingLayer))).
 
-getDamageFloaters(This, BuildingLayer) ->
-        put({local, damageFloaters}, 'DamageFloaters':getInstance()),
-        case (fun(Target_N66312) -> (get({Target_N66312, '$class'})):isFeature(Target_N66312, get({'GameFeatureFactory':getInstance(), 'DAMAGE_FLOATERS'})) end)('Features':getInstance()) of
-            true ->
-            put({local, damageFloaters}, 'PtsDamageFloaters':new(BuildingLayer)),
-            put({This, damageFloatersPaintableInterface}, get({local, damageFloaters}));
-            false ->
-            put({local, damageFloaters}, 'DamageFloaters':new())
-        end,
-        get({local, damageFloaters}).
+  def jm_getEfficiencyPerLevel(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        throw({:jreturn, ((10000 / JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])) + JR.jrem(10000, JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])))})
+    end)
+  end
 
-% throws Exception
-getHealthBar(This, BuildingLayer) ->
-        put({local, healthBar}, 'NullPaintable':getInstance()),
-        case (fun(Target_N66590) -> (get({Target_N66590, '$class'})):isFeature(Target_N66590, get({'GameFeatureFactory':getInstance(), 'HEALTH_BARS'})) end)('Features':getInstance()) of
-            true ->
-            put({local, healthBar}, 'HealthBar':new(BuildingLayer, (get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer), 'HealthBarTwodAnimation':new(BuildingLayer, get({'BasicHudFactory':getInstance(), 'BOTTOMLEFT'})), (-1)));
-            false -> ok
-        end,
-        get({local, healthBar}).
 
-getHashtable(This) ->
-        (fun(Target_N66856) -> (get({Target_N66856, '$class'})):createHashtable(Target_N66856) end)('StdUtil':getInstance()).
+  def jm_getDamageFloaters(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        JR.lset(f, :damageFloaters, DamageFloaters.jm_getInstance())
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :DAMAGE_FLOATERS)]) do
+            JR.lset(f, :damageFloaters, PtsDamageFloaters.jnew(JR.lget(f, :buildingLayer)))
+            JR.put(this, :damageFloatersPaintableInterface, JR.lget(f, :damageFloaters))
+        else
+            JR.lset(f, :damageFloaters, DamageFloaters.jnew())
+        end
+        throw({:jreturn, JR.lget(f, :damageFloaters)})
+    end)
+  end
 
-getTrackingEvent(This, BuildingLayer) ->
-        'TrackingEvent':new(BuildingLayer).
+
+  def jm_getHealthBar(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        JR.lset(f, :healthBar, NullPaintable.jm_getInstance())
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :HEALTH_BARS)]) do
+            JR.lset(f, :healthBar, HealthBar.jnew(JR.lget(f, :buildingLayer), JR.call(JR.lget(f, :buildingLayer), :jm_getHealthInterface, []), HealthBarTwodAnimation.jnew(JR.lget(f, :buildingLayer), JR.get(BasicHudFactory.jm_getInstance(), :BOTTOMLEFT)), -1))
+        end
+        throw({:jreturn, JR.lget(f, :healthBar)})
+    end)
+  end
+
+
+  def jm_getHashtable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])})
+    end)
+  end
+
+
+  def jm_getTrackingEvent(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        throw({:jreturn, TrackingEvent.jnew(JR.lget(f, :buildingLayer))})
+    end)
+  end
+end
+
 

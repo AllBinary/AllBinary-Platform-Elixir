@@ -37,7 +37,7 @@ def jstatic_NO_VIBRATION(), do: JR.static_get(__MODULE__, :NO_VIBRATION, fn -> A
   end
 
 
-  def jm_vibrate(this, p_duration, p_type, p_volume) do
+  def jm_vibrate(this, p_duration, p_type, p_volume) when is_integer(p_duration) and is_integer(p_type) and is_integer(p_volume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,6 +48,8 @@ def jstatic_NO_VIBRATION(), do: JR.static_get(__MODULE__, :NO_VIBRATION, fn -> A
         nil
     end)
   end
+
+  def jm_vibrate(this, a1, a2, a3), do: JR.scall(AllBinaryVibrationME, :jm_vibrate, [this, a1, a2, a3])
 end
 
 

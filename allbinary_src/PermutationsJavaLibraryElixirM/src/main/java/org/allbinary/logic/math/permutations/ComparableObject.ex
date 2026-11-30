@@ -15,6 +15,7 @@
 
 defmodule ComparableObject do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [Comparable]
 
   def jinitfields(this) do
     f = JR.frame()

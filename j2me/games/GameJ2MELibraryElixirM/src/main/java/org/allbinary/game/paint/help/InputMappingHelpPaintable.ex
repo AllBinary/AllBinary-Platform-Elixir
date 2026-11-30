@@ -56,6 +56,12 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
   end
 
 
+  def jnew(p_gameInputMappingArray, p_backgroundBasicColor, p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameInputMappingArray, p_backgroundBasicColor, p_basicColor)
+    this
+  end
+
   def jinit(this, p_gameInputMappingArray, p_backgroundBasicColor, p_basicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -75,12 +81,6 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
     end)
   end
 
-  def jnew(p_gameInputMappingArray, p_backgroundBasicColor, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameInputMappingArray, p_backgroundBasicColor, p_basicColor)
-    this
-  end
-
 
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
@@ -95,8 +95,8 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         JR.lset(f, :inputInfo, JR.get(this, :inputInfo))
         JR.lset(f, :size, JR.alength(JR.lget(f, :inputInfo)))
         JR.put(JR.lget(f, :updateMyFontProperties), :actionStringArray, JR.anew(JR.lget(f, :size), nil))
-        JR.put(JR.lget(f, :updateMyFontProperties), :keymappingBeginWidthArray, JR.anew(JR.lget(f, :size), 0))
-        JR.put(JR.lget(f, :updateMyFontProperties), :actionStringDeltaXArray, JR.anew(JR.lget(f, :size), 0))
+        JR.put(JR.lget(f, :updateMyFontProperties), :keymappingBeginWidthArray, JR.anew(JR.lget(f, :size), 0, "I"))
+        JR.put(JR.lget(f, :updateMyFontProperties), :actionStringDeltaXArray, JR.anew(JR.lget(f, :size), 0, "I"))
         JR.put(JR.lget(f, :updateMyFontProperties), :inputDeltaXArray, JR.anew_of(JR.lget(f, :size), fn -> JR.anew(0, 0) end))
         JR.put(JR.lget(f, :updateMyFontProperties), :sepArray, JR.anew_of(JR.lget(f, :size), fn -> JR.anew(0, nil) end))
         JR.put(JR.lget(f, :updateMyFontProperties), :sepWidthArray, JR.anew_of(JR.lget(f, :size), fn -> JR.anew(0, 0) end))
@@ -116,9 +116,9 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
             JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :keymappingBeginWidthArray), JR.lget(f, :index), (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.aget(JR.get(JR.lget(f, :updateMyFontProperties), :actionStringArray), JR.lget(f, :index))]), :jm_append, [JR.lget(f, :keyMappings)]), :jm_toString, [])]), 1)))
             JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :actionStringDeltaXArray), JR.lget(f, :index), JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.lget(f, :actionString)]))
             JR.lset(f, :size2, JR.call(JR.lget(f, :list), :jm_size, []))
-            JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :inputDeltaXArray), JR.lget(f, :index), JR.anew(JR.lget(f, :size2), 0))
+            JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :inputDeltaXArray), JR.lget(f, :index), JR.anew(JR.lget(f, :size2), 0, "I"))
             JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :sepArray), JR.lget(f, :index), JR.anew(JR.lget(f, :size2), nil))
-            JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :sepWidthArray), JR.lget(f, :index), JR.anew(JR.lget(f, :size2), 0))
+            JR.aset(JR.get(JR.lget(f, :updateMyFontProperties), :sepWidthArray), JR.lget(f, :index), JR.anew(JR.lget(f, :size2), 0, "I"))
             JR.lset(f, :index2, 0)
             JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
                 JR.lset(f, :input, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index2)))

@@ -24,6 +24,12 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,14 +39,8 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_startIndex) do
+  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_startIndex) when is_integer(p_startIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -67,6 +67,8 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
         end
     end)
   end
+
+  def jm_processAt(this, a1, a2, a3), do: JR.scall(LayerProcessor, :jm_processAt, [this, a1, a2, a3])
 
 
   def jm_isProcessorLayer(this, p_layerInterface) do

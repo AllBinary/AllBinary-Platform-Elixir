@@ -41,7 +41,13 @@ defmodule StraightMultiProjectileWeaponPart do
   end
 
 
-  def jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) do
+  def jnew(p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) when is_integer(p_total) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) when is_integer(p_total) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,14 +65,8 @@ defmodule StraightMultiProjectileWeaponPart do
     end)
   end
 
-  def jnew(p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
-    this
-  end
 
-
-  def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) do
+  def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -100,6 +100,8 @@ defmodule StraightMultiProjectileWeaponPart do
         end)
     end)
   end
+
+  def jm_processScore(this, a1, a2, a3, a4, a5), do: JR.scall(BasicWeaponPart, :jm_processScore, [this, a1, a2, a3, a4, a5])
 end
 
 

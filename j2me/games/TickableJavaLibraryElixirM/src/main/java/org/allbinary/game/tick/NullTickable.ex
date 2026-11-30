@@ -15,6 +15,7 @@
 
 defmodule NullTickable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [TickableInterface]
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullTickable.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 

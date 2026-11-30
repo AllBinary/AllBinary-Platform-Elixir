@@ -24,6 +24,12 @@ defmodule FrictionProperties do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule FrictionProperties do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_friction(this, p_velocityProperties, p_nominator) do
+  def jm_friction(this, p_velocityProperties, p_nominator) when is_integer(p_nominator) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

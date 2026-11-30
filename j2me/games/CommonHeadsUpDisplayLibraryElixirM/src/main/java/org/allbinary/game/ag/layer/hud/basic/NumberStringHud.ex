@@ -15,6 +15,7 @@
 
 defmodule NumberStringHud do
   def jsuper(), do: BasicHud
+  def jinterfaces(), do: [PaintableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -40,7 +41,13 @@ defmodule NumberStringHud do
   end
 
 
-  def jinit(this, p_prependString, p_max, p_location, p_direction, p_bufferZone, p_basicColor) do
+  def jnew(p_prependString, p_max, p_location, p_direction, p_bufferZone, p_basicColor) when (is_binary(p_prependString) or is_nil(p_prependString)) and is_integer(p_max) and is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_prependString, p_max, p_location, p_direction, p_bufferZone, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_prependString, p_max, p_location, p_direction, p_bufferZone, p_basicColor) when (is_binary(p_prependString) or is_nil(p_prependString)) and is_integer(p_max) and is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -62,12 +69,6 @@ defmodule NumberStringHud do
             throw({:jexception, JR.exception("RuntimeException", JR.get(BasicHudFactory.jm_getInstance(), :DIRECTION_EXCEPTION))})
         end
     end)
-  end
-
-  def jnew(p_prependString, p_max, p_location, p_direction, p_bufferZone, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_prependString, p_max, p_location, p_direction, p_bufferZone, p_basicColor)
-    this
   end
 
 
@@ -94,7 +95,7 @@ defmodule NumberStringHud do
   end
 
 
-  def jm_add(this, p_value) do
+  def jm_add(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -104,8 +105,10 @@ defmodule NumberStringHud do
     end)
   end
 
+  def jm_add(this, a1), do: JR.scall(BasicHud, :jm_add, [this, a1])
 
-  def jm_set(this, p_value) do
+
+  def jm_set(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -120,8 +123,10 @@ defmodule NumberStringHud do
     end)
   end
 
+  def jm_set(this, a1), do: JR.scall(BasicHud, :jm_set, [this, a1])
 
-  def jm_reduce(this, p_value) do
+
+  def jm_reduce(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -130,6 +135,8 @@ defmodule NumberStringHud do
         JR.call(this, :jm_set, [JR.int32(JR.get(this, :value) - JR.lget(f, :value))])
     end)
   end
+
+  def jm_reduce(this, a1), do: JR.scall(BasicHud, :jm_reduce, [this, a1])
 
 
   def jm_paint(this, p_graphics) do
@@ -143,7 +150,7 @@ defmodule NumberStringHud do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -161,6 +168,8 @@ defmodule NumberStringHud do
         JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.lget(f, :charArray2), 0, JR.lget(f, :len2), JR.int32(JR.lget(f, :x) - JR.get(this, :offset)), JR.lget(f, :y), 0])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(BasicHud, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_paintThreed(this, p_graphics) do

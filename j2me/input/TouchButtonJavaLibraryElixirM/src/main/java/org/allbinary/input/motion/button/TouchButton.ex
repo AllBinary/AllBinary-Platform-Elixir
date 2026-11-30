@@ -50,7 +50,7 @@ defmodule TouchButton do
   end
 
 
-  def jm_createButton(p_touchButtonInput, p_touchButtonResource, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) do
+  def jm_createButton(p_touchButtonInput, p_touchButtonResource, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) when is_integer(p_xBorder) and is_integer(p_yBorder) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -64,8 +64,16 @@ defmodule TouchButton do
     end)
   end
 
+  def jm_createButton(a1, a2, a3, a4, a5, a6), do: JR.scall(Paintable, :jm_createButton, [a1, a2, a3, a4, a5, a6])
 
-  def jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) do
+
+  def jnew(p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) when is_integer(p_xBorder) and is_integer(p_yBorder) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder)
+    this
+  end
+
+  def jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) when is_integer(p_xBorder) and is_integer(p_yBorder) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -88,12 +96,6 @@ defmodule TouchButton do
         JR.call(this, :jm_updateRectangle, [])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Created: "]), :jm_append, [JR.call(this, :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
     end)
-  end
-
-  def jnew(p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder)
-    this
   end
 
 

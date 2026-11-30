@@ -34,7 +34,13 @@ defmodule HealthBarAnimation do
   end
 
 
-  def jinit(this, p_layerInterface, p_location) do
+  def jnew(p_layerInterface, p_location) when is_integer(p_location) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface, p_location)
+    this
+  end
+
+  def jinit(this, p_layerInterface, p_location) when is_integer(p_location) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -60,14 +66,8 @@ defmodule HealthBarAnimation do
     end)
   end
 
-  def jnew(p_layerInterface, p_location) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterface, p_location)
-    this
-  end
 
-
-  def jm_onHealthChange(this, p_newX2) do
+  def jm_onHealthChange(this, p_newX2) when is_integer(p_newX2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,6 +94,8 @@ defmodule HealthBarAnimation do
         end
     end)
   end
+
+  def jm_onHealthChange(this, a1), do: JR.scall(Animation, :jm_onHealthChange, [this, a1])
 
 
   def jm_getY(this) do

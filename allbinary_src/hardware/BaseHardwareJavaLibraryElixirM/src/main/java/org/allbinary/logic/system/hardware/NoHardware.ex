@@ -15,6 +15,7 @@
 
 defmodule NoHardware do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HardwareInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHardware.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -46,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHardwar
   end
 
 
-  def jm_getComponent(this, p_index) do
+  def jm_getComponent(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

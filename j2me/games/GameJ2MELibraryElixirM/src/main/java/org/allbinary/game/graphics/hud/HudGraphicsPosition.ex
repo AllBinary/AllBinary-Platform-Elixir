@@ -30,7 +30,13 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
   end
 
 
-  def jinit(this, p_point, p_anchor) do
+  def jnew(p_point, p_anchor) when is_integer(p_anchor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_point, p_anchor)
+    this
+  end
+
+  def jinit(this, p_point, p_anchor) when is_integer(p_anchor) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +47,6 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
         JR.call(this, :jm_setAnchor, [JR.lget(f, :anchor)])
         JR.call(this, :jm_setPoint, [JR.lget(f, :point)])
     end)
-  end
-
-  def jnew(p_point, p_anchor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_point, p_anchor)
-    this
   end
 
 
@@ -60,7 +60,7 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
   end
 
 
-  def jm_setAnchor(this, p_anchor) do
+  def jm_setAnchor(this, p_anchor) when is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

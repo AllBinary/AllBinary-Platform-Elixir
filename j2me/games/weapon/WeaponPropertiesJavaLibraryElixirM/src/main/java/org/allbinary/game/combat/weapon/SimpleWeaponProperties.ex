@@ -54,7 +54,7 @@ defmodule SimpleWeaponProperties do
   end
 
 
-  def jm_setDamage(this, p_damage) do
+  def jm_setDamage(this, p_damage) when is_integer(p_damage) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,7 +75,7 @@ defmodule SimpleWeaponProperties do
   end
 
 
-  def jm_setDissipation(this, p_dissipation) do
+  def jm_setDissipation(this, p_dissipation) when is_integer(p_dissipation) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -106,7 +106,7 @@ defmodule SimpleWeaponProperties do
   end
 
 
-  def jm_setRange(this, p_range) do
+  def jm_setRange(this, p_range) when is_integer(p_range) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

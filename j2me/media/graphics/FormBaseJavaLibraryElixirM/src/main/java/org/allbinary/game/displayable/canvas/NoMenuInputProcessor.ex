@@ -35,6 +35,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoMenuI
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +48,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoMenuI
         BasicMenuInputProcessor.jinit(this, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []), -1, NullCanvas.jstatic_NULL_CANVAS())
         NoMenuInputProcessor.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

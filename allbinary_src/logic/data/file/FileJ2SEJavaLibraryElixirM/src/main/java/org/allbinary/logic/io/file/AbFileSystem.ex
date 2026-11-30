@@ -51,7 +51,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
   end
 
 
-  def jm_isDirectoryOrFile(this, p_path) do
+  def jm_isDirectoryOrFile(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,7 +63,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
   end
 
 
-  def jm_isDirectory(this, p_path) do
+  def jm_isDirectory(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -74,7 +74,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
   end
 
 
-  def jm_getFilesAsStringArrayForPath(this, p_currentDirPath) do
+  def jm_getFilesAsStringArrayForPath(this, p_currentDirPath) when (is_binary(p_currentDirPath) or is_nil(p_currentDirPath)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,19 +90,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
   end
 
 
-  def jm_readAsString(this, p_fileName) do
+  def jm_readAsString(this, p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :fileName, p_fileName)
-        JR.lset(f, :bytes, JR.anew(1000000, 0))
+        JR.lset(f, :bytes, JR.anew(1000000, 0, "B"))
         throw({:jreturn, JR.call(this, :jm_readAsString, [JR.lget(f, :fileName), JR.lget(f, :bytes)])})
     end)
   end
 
 
-  def jm_readAsString(this, p_fileName, p_bytes) do
+  def jm_readAsString(this, p_fileName, p_bytes) when (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

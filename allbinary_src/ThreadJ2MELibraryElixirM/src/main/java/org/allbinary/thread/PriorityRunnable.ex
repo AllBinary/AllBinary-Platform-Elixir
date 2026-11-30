@@ -15,6 +15,7 @@
 
 defmodule PriorityRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
 
   def jm_getPriority(this) do

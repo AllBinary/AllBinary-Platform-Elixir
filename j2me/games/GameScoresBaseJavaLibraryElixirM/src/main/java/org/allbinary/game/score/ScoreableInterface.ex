@@ -27,7 +27,7 @@ defmodule ScoreableInterface do
   end
 
 
-  def jm_addPoints(this, p_points) do
+  def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -38,7 +38,7 @@ defmodule ScoreableInterface do
   end
 
 
-  def jm_removePoints(this, p_points) do
+  def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -35,7 +35,13 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
   end
 
 
-  def jinit(this, p_poolName, p_numThreads, p_priority) do
+  def jnew(p_poolName, p_numThreads, p_priority) when (is_binary(p_poolName) or is_nil(p_poolName)) and is_integer(p_numThreads) and is_integer(p_priority) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_poolName, p_numThreads, p_priority)
+    this
+  end
+
+  def jinit(this, p_poolName, p_numThreads, p_priority) when (is_binary(p_poolName) or is_nil(p_poolName)) and is_integer(p_numThreads) and is_integer(p_priority) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,12 +51,6 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
         ThreadPool.jinit(this, JR.lget(f, :poolName), JR.lget(f, :numThreads), JR.lget(f, :priority))
         PrimaryThreadPool.jinitfields(this)
     end)
-  end
-
-  def jnew(p_poolName, p_numThreads, p_priority) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_poolName, p_numThreads, p_priority)
-    this
   end
 
 

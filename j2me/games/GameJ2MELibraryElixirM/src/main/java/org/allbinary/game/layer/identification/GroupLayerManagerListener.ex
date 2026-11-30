@@ -39,6 +39,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,12 +53,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       jinitfields(this)
         JR.call(LayerManagerEventHandler.jm_getInstance(), :jm_addListener, [this])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -108,7 +108,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   end
 
 
-  def jm_getListById(this, p_groupId) do
+  def jm_getListById(this, p_groupId) when is_integer(p_groupId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -119,8 +119,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
     end)
   end
 
+  def jm_getListById(this, a1), do: JR.scall(LayerManagerEventListener, :jm_getListById, [this, a1])
 
-  def jm_getGroupSizeById(this, p_groupId) do
+
+  def jm_getGroupSizeById(this, p_groupId) when is_integer(p_groupId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -131,6 +133,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
         throw({:jreturn, JR.lget(f, :size)})
     end)
   end
+
+  def jm_getGroupSizeById(this, a1), do: JR.scall(LayerManagerEventListener, :jm_getGroupSizeById, [this, a1])
 
 
   def jm_areAllOtherGroupsEmpty(this, p_groupInterface) do
@@ -156,7 +160,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   end
 
 
-  def jm_isIdInList(this, p_id, p_excludeGroupList) do
+  def jm_isIdInList(this, p_id, p_excludeGroupList) when is_integer(p_id) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -184,8 +188,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
     end)
   end
 
+  def jm_isIdInList(this, a1, a2), do: JR.scall(LayerManagerEventListener, :jm_isIdInList, [this, a1, a2])
 
-  def jm_areAllOtherGroupsLessThan(this, p_excludeGroupList, p_maxSize) do
+
+  def jm_areAllOtherGroupsLessThan(this, p_excludeGroupList, p_maxSize) when is_integer(p_maxSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -206,8 +212,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
     end)
   end
 
+  def jm_areAllOtherGroupsLessThan(this, a1, a2), do: JR.scall(LayerManagerEventListener, :jm_areAllOtherGroupsLessThan, [this, a1, a2])
 
-  def jm_init(this, p_total) do
+
+  def jm_init(this, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -218,6 +226,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
         end)
     end)
   end
+
+  def jm_init(this, a1), do: JR.scall(LayerManagerEventListener, :jm_init, [this, a1])
 
 
   def jm_onEvent(this, p_eventObject) do

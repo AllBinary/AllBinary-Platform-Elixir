@@ -27,7 +27,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
     JR.put(this, :BASIC_COLOR_ARRAY, nil)
     JR.put(this, :colorIndex, 0)
         JR.put(this, :SIZE, 255)
-        JR.put(this, :INDEX_TO_COLOR, JR.anew(JR.get(this, :SIZE), 0))
+        JR.put(this, :INDEX_TO_COLOR, JR.anew(JR.get(this, :SIZE), 0, "I"))
         JR.put(this, :BASIC_COLOR_ARRAY, JR.anew(JR.get(this, :SIZE), nil))
         JR.put(this, :colorIndex, 0)
     nil
@@ -43,6 +43,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +57,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -73,7 +73,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
   end
 
 
-  def jm_getAndOrCreate(this, p_colorAsInt) do
+  def jm_getAndOrCreate(this, p_colorAsInt) when is_integer(p_colorAsInt) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

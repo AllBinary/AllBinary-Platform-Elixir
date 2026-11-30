@@ -30,6 +30,12 @@ defmodule AdConfiguration do
   end
 
 
+  def jnew(p_advertIdArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_advertIdArray)
+    this
+  end
+
   def jinit(this, p_advertIdArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,12 +47,6 @@ defmodule AdConfiguration do
         JR.put(this, :ADMOB, JR.aget(JR.lget(f, :advertIdArray), 1))
         JR.put(this, :LEADBOLT, JR.aget(JR.lget(f, :advertIdArray), 2))
     end)
-  end
-
-  def jnew(p_advertIdArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_advertIdArray)
-    this
   end
 
 
@@ -71,7 +71,7 @@ defmodule AdConfiguration do
   end
 
 
-  def jm_processDemo(this, p_state) do
+  def jm_processDemo(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -92,7 +92,7 @@ defmodule AdConfiguration do
   end
 
 
-  def jm_setToggleAds(this, p_showAds) do
+  def jm_setToggleAds(this, p_showAds) when is_boolean(p_showAds) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -28,6 +28,12 @@ defmodule KeyPressesAI do
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,12 +51,6 @@ defmodule KeyPressesAI do
             JR.aset(JR.get(this, :keys), JR.lget(f, :index), JR.call(JR.lget(f, :hashtable), :jm_get, [JR.aget(JR.lget(f, :objectArray), JR.lget(f, :index))]))
         end)
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 
@@ -104,7 +104,7 @@ defmodule KeyPressesAI do
   end
 
 
-  def jm_setOn(this, p_on) do
+  def jm_setOn(this, p_on) when is_boolean(p_on) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -113,6 +113,8 @@ defmodule KeyPressesAI do
         JR.put(this, :on, JR.lget(f, :on))
     end)
   end
+
+  def jm_setOn(this, a1), do: JR.scall(BasicAI, :jm_setOn, [this, a1])
 
 
   def jm_isOn(this) do

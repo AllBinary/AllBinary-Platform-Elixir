@@ -1,17 +1,31 @@
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.game.layer.AllBinaryTiledLayer
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('AllBinaryTiledLayerFactoryInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule AllBinaryTiledLayerFactoryInterface do
+  def jsuper(), do: JObject
 
 
-% throws Exception
-getInstance(This, RaceTrackInfo, RaceTrackData) ->
-    erlang:error({abstract_method, getInstance}).
+  def jm_getInstance(this, p_raceTrackInfo, p_raceTrackData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackInfo, p_raceTrackInfo)
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+      throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
+    end)
+  end
 
-% throws Exception
-getMiniInstance(This, RaceTrackData) ->
-    erlang:error({abstract_method, getMiniInstance}).
+
+  def jm_getMiniInstance(this, p_raceTrackData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+      throw({:jexception, JR.exception("AbstractMethodError", "getMiniInstance")})
+    end)
+  end
+end
+
 

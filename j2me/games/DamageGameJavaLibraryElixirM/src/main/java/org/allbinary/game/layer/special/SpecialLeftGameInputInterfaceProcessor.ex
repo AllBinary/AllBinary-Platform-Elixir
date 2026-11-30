@@ -24,6 +24,12 @@ defmodule SpecialLeftGameInputInterfaceProcessor do
   end
 
 
+  def jnew(p_collidableDestroyableDamageableLayer) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidableDestroyableDamageableLayer)
+    this
+  end
+
   def jinit(this, p_collidableDestroyableDamageableLayer) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule SpecialLeftGameInputInterfaceProcessor do
         SpecialGameInputInterfaceProcessor.jinit(this, JR.lget(f, :collidableDestroyableDamageableLayer))
         SpecialLeftGameInputInterfaceProcessor.jinitfields(this)
     end)
-  end
-
-  def jnew(p_collidableDestroyableDamageableLayer) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_collidableDestroyableDamageableLayer)
-    this
   end
 
 

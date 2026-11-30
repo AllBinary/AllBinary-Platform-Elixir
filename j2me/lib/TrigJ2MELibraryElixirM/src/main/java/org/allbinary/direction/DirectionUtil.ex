@@ -39,6 +39,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -56,12 +62,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
         JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(JR.lget(f, :directionFactory), :UP), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :UP))
         JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(JR.lget(f, :directionFactory), :DOWN), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :DOWN))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

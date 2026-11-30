@@ -15,6 +15,7 @@
 
 defmodule NullGameCanvasRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameCanvasRunnableInterface]
 def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, fn -> NullGameCanvasRunnable.jnew() end)
   def jstatic_set_NULL_GAME_CANVAS_RUNNABLE(value), do: JR.static_put(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, value)
 
@@ -99,7 +100,7 @@ def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAM
   end
 
 
-  def jm_setHighScoreSubmitted(this, p_highScoreSubmitted) do
+  def jm_setHighScoreSubmitted(this, p_highScoreSubmitted) when is_boolean(p_highScoreSubmitted) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -246,7 +247,7 @@ def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAM
   end
 
 
-  def jm_setRunning(this, p_isRunning) do
+  def jm_setRunning(this, p_isRunning) when is_boolean(p_isRunning) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

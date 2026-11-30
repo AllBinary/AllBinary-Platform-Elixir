@@ -59,6 +59,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -67,12 +73,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -127,7 +127,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   end
 
 
-  def jm_isTextureSizeValid(this, p_widthAndHeight) do
+  def jm_isTextureSizeValid(this, p_widthAndHeight) when is_integer(p_widthAndHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

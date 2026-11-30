@@ -15,6 +15,7 @@
 
 defmodule DestroyedEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onDestroyed(this, p_destroyedEvent) do

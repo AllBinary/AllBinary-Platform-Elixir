@@ -28,6 +28,12 @@ def jstatic_NULL_ON_DEMAND_RESOURCES(), do: JR.static_get(__MODULE__, :NULL_ON_D
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ def jstatic_NULL_ON_DEMAND_RESOURCES(), do: JR.static_get(__MODULE__, :NULL_ON_D
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -65,7 +65,7 @@ def jstatic_NULL_ON_DEMAND_RESOURCES(), do: JR.static_get(__MODULE__, :NULL_ON_D
   end
 
 
-  def jm_initAt(this, p_imageCache, p_resourceAnimationInterfaceFactoryInterfaceFactory, p_portion, p_loadingString, p_index) do
+  def jm_initAt(this, p_imageCache, p_resourceAnimationInterfaceFactoryInterfaceFactory, p_portion, p_loadingString, p_index) when is_integer(p_portion) and (is_binary(p_loadingString) or is_nil(p_loadingString)) and is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -26,7 +26,13 @@ defmodule GameFeatureEvent do
   end
 
 
-  def jinit(this, p_anyType, p_whatChanged) do
+  def jnew(p_anyType, p_whatChanged) when (is_binary(p_whatChanged) or is_nil(p_whatChanged)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_whatChanged)
+    this
+  end
+
+  def jinit(this, p_anyType, p_whatChanged) when (is_binary(p_whatChanged) or is_nil(p_whatChanged)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -36,12 +42,6 @@ defmodule GameFeatureEvent do
         GameFeatureEvent.jinitfields(this)
         JR.put(this, :whatChanged, JR.lget(f, :whatChanged))
     end)
-  end
-
-  def jnew(p_anyType, p_whatChanged) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType, p_whatChanged)
-    this
   end
 
 

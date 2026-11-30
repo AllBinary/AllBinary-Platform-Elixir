@@ -26,6 +26,12 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -52,7 +52,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
   end
 
 
-  def jm_getRectangle(this, p_resource) do
+  def jm_getRectangle(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -62,8 +62,10 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
     end)
   end
 
+  def jm_getRectangle(this, a1), do: JR.scall(FeaturedResourceFactory, :jm_getRectangle, [this, a1])
 
-  def jm_getRectangleXY(this, p_resource, p_x, p_y) do
+
+  def jm_getRectangleXY(this, p_resource, p_x, p_y) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -89,8 +91,10 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
     end)
   end
 
+  def jm_getRectangleXY(this, a1, a2, a3), do: JR.scall(FeaturedResourceFactory, :jm_getRectangleXY, [this, a1, a2, a3])
 
-  def jm_getProcedural(this, p_resource) do
+
+  def jm_getProcedural(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -100,8 +104,10 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
     end)
   end
 
+  def jm_getProcedural(this, a1), do: JR.scall(FeaturedResourceFactory, :jm_getProcedural, [this, a1])
 
-  def jm_get(this, p_resource) do
+
+  def jm_get(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,8 +117,10 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
     end)
   end
 
+  def jm_get(this, a1), do: JR.scall(FeaturedResourceFactory, :jm_get, [this, a1])
 
-  def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) do
+
+  def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -180,6 +188,8 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
         end
     end)
   end
+
+  def jm_getBasicAnimationInterfaceFactoryInstance(this, a1), do: JR.scall(FeaturedResourceFactory, :jm_getBasicAnimationInterfaceFactoryInstance, [this, a1])
 end
 
 

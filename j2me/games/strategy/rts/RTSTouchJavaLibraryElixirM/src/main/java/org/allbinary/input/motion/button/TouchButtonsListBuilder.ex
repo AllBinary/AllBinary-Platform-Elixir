@@ -1,49 +1,68 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2007 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.input.motion.button
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2007 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
 
--module('TouchButtonsListBuilder').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TouchButtonsListBuilder do
+  def jsuper(), do: BaseTouchInput
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseTouchInput', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :baseTouchInputList, nil)
+        JR.put(this, :baseTouchInputList, BasicArrayListD.jnew())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, baseTouchInputList}, 'BasicArrayListD':new()),
-    ok.
+  def jinit(this) do
+    BaseTouchInput.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'BaseTouchInput':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-addList(This, List) ->
-        Size = (get({get({This, baseTouchInputList}), '$class'})):size(get({This, baseTouchInputList})),
-        put({local, baseTouchInput}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, baseTouchInput}, (get({get({This, baseTouchInputList}), '$class'})):get(get({This, baseTouchInputList}), Index)),
-            (get({List, '$class'})):addAllList(List, (get({get({local, baseTouchInput}), '$class'})):getList(get({local, baseTouchInput})))
-        end, lists:seq(0, Size - 1)).
+  def jm_addList(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :size, JR.call(JR.get(this, :baseTouchInputList), :jm_size, []))
+        JR.lset(f, :baseTouchInput, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :baseTouchInput, JR.call(JR.get(this, :baseTouchInputList), :jm_get, [JR.lget(f, :index)]))
+            JR.call(JR.lget(f, :list), :jm_addAllList, [JR.call(JR.lget(f, :baseTouchInput), :jm_getList, [])])
+        end)
+    end)
+  end
 
-add(This, BaseTouchInput) ->
-        (get({get({This, baseTouchInputList}), '$class'})):add(get({This, baseTouchInputList}), BaseTouchInput).
+
+  def jm_add(this, p_baseTouchInput) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :baseTouchInput, p_baseTouchInput)
+        JR.call(JR.get(this, :baseTouchInputList), :jm_add, [JR.lget(f, :baseTouchInput)])
+    end)
+  end
+end
+
 

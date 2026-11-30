@@ -63,7 +63,7 @@
         <module>../../../../workelixir/j2me/media/graphics/FormJSEJavaLibraryElixirM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryElixirM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryElixirM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryElixirM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryElixirM</module>-->
 

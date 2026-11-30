@@ -24,6 +24,12 @@ defmodule MotionJ2MEDefaultGameInputMapping do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -71,12 +77,6 @@ defmodule MotionJ2MEDefaultGameInputMapping do
         JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_add, [JR.get(JR.lget(f, :gameKeyFactory), :KEY_NUM3), JR.get(JR.lget(f, :basicTouchInputFactory), :SPECIAL_BUTTON_ONE)])
         JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_add, [JR.get(JR.lget(f, :gameKeyFactory), :KEY_NUM2), JR.get(JR.lget(f, :basicTouchInputFactory), :SPECIAL_BUTTON_SIX)])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

@@ -26,6 +26,12 @@ def jstatic_NO_PLAYER(), do: JR.static_get(__MODULE__, :NO_PLAYER, fn -> NoPlaye
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_NO_PLAYER(), do: JR.static_get(__MODULE__, :NO_PLAYER, fn -> NoPlaye
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -63,7 +63,7 @@ def jstatic_NO_PLAYER(), do: JR.static_get(__MODULE__, :NO_PLAYER, fn -> NoPlaye
   end
 
 
-  def jm_getControl(this, p_controlType) do
+  def jm_getControl(this, p_controlType) when (is_binary(p_controlType) or is_nil(p_controlType)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -72,6 +72,8 @@ def jstatic_NO_PLAYER(), do: JR.static_get(__MODULE__, :NO_PLAYER, fn -> NoPlaye
         throw({:jreturn, NullControl.jnew()})
     end)
   end
+
+  def jm_getControl(this, a1), do: JR.scall(BasicPlayer, :jm_getControl, [this, a1])
 
 
   def jm_getControls(this) do

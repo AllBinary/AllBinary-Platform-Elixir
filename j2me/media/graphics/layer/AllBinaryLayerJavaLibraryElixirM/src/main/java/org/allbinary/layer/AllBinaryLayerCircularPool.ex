@@ -24,6 +24,12 @@ defmodule AllBinaryLayerCircularPool do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule AllBinaryLayerCircularPool do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_initAllBinaryLayerCircularPool(this, p_allbinaryLayerFactoryInterface, p_total) do
+  def jm_initAllBinaryLayerCircularPool(this, p_allbinaryLayerFactoryInterface, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -56,6 +56,8 @@ defmodule AllBinaryLayerCircularPool do
         end)
     end)
   end
+
+  def jm_initAllBinaryLayerCircularPool(this, a1, a2), do: JR.scall(BaseCircularPool, :jm_initAllBinaryLayerCircularPool, [this, a1, a2])
 end
 
 

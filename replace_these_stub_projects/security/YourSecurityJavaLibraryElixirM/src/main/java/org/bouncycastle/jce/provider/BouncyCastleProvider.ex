@@ -16,6 +16,12 @@ def jstatic_PROVIDER_NAME(), do: JR.static_get(__MODULE__, :PROVIDER_NAME, fn ->
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -25,14 +31,8 @@ def jstatic_PROVIDER_NAME(), do: JR.static_get(__MODULE__, :PROVIDER_NAME, fn ->
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_setParameter(this, p_parameterName, p_parameter) do
+  def jm_setParameter(this, p_parameterName, p_parameter) when (is_binary(p_parameterName) or is_nil(p_parameterName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -42,6 +42,8 @@ def jstatic_PROVIDER_NAME(), do: JR.static_get(__MODULE__, :PROVIDER_NAME, fn ->
         nil
     end)
   end
+
+  def jm_setParameter(this, a1, a2), do: JR.scall(Provider, :jm_setParameter, [this, a1, a2])
 end
 
 

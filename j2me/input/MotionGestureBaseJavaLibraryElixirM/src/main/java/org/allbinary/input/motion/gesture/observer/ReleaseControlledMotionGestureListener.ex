@@ -15,6 +15,7 @@
 
 defmodule ReleaseControlledMotionGestureListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [MotionGestureEventListener]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,6 +37,12 @@ defmodule ReleaseControlledMotionGestureListener do
   end
 
 
+  def jnew(p_signed) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_signed)
+    this
+  end
+
   def jinit(this, p_signed) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,12 +53,6 @@ defmodule ReleaseControlledMotionGestureListener do
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.put(this, :signed, JR.lget(f, :signed))
     end)
-  end
-
-  def jnew(p_signed) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_signed)
-    this
   end
 
 

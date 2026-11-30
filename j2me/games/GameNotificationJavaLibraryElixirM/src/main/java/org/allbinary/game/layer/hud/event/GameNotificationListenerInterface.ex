@@ -15,6 +15,7 @@
 
 defmodule GameNotificationListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onGameNotificationEvent(this, p_gameNotificationEvent) do

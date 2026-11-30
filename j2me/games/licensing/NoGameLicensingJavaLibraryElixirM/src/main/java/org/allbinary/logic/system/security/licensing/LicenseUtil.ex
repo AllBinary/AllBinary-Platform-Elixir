@@ -66,7 +66,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LicenseUt
   end
 
 
-  def jm_setRunning(this, p_running) do
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

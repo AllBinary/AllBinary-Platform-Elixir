@@ -35,7 +35,7 @@ defmodule ABCharacter do
   end
 
 
-  def jm_toString(p_ch) do
+  def jm_toString(p_ch) when is_integer(p_ch) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

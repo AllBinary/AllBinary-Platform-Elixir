@@ -15,6 +15,7 @@
 
 defmodule ViewPositionFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ViewPositionFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

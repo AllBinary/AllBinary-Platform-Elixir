@@ -28,7 +28,13 @@ defmodule AdjustedSpriteIndexedAnimation do
   end
 
 
-  def jinit(this, p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior) do
+  def jnew(p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior) when is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,14 +51,8 @@ defmodule AdjustedSpriteIndexedAnimation do
     end)
   end
 
-  def jnew(p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_sprite, p_image, p_basicColorArray, p_dx, p_dy, p_animationBehavior)
-    this
-  end
 
-
-  def jm_paintFrame(this, p_graphics, p_frame, p_x, p_y) do
+  def jm_paintFrame(this, p_graphics, p_frame, p_x, p_y) when is_integer(p_frame) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -67,8 +67,10 @@ defmodule AdjustedSpriteIndexedAnimation do
     end)
   end
 
+  def jm_paintFrame(this, a1, a2, a3, a4), do: JR.scall(SpriteIndexedAnimation, :jm_paintFrame, [this, a1, a2, a3, a4])
 
-  def jm_paintXY(this, p_g, p_x, p_y) do
+
+  def jm_paintXY(this, p_g, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,6 +82,8 @@ defmodule AdjustedSpriteIndexedAnimation do
         SpriteIndexedAnimation.jm_paint(this, JR.lget(f, :g))
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(SpriteIndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_paint(this, p_g) do

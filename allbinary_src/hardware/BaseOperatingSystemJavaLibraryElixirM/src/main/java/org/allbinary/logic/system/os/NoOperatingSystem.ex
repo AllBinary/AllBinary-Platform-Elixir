@@ -26,6 +26,12 @@ def jstatic_NO_OPERATING_SYSTEM(), do: JR.static_get(__MODULE__, :NO_OPERATING_S
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_NO_OPERATING_SYSTEM(), do: JR.static_get(__MODULE__, :NO_OPERATING_S
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

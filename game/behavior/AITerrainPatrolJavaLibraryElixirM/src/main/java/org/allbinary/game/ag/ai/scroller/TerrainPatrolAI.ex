@@ -30,6 +30,12 @@ defmodule TerrainPatrolAI do
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +48,6 @@ defmodule TerrainPatrolAI do
         JR.call(TerrainEventHandler.jm_getInstance(JR.lget(f, :ownerLayerInterface)), :jm_addListener, [JR.get(this, :terrainEventListener)])
         JR.call(JR.get(this, :terrainEventListener), :jm_onTerrainEvent, [JR.call(TerrainEventCircularStaticPool.jm_getInstance(), :jm_getNext, [JR.get(this, :CLIFF)])])
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

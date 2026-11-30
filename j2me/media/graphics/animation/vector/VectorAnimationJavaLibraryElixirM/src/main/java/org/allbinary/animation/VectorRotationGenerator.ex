@@ -41,6 +41,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -49,12 +55,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -69,7 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
   end
 
 
-  def jm_getInstanceFrames(this, p_width, p_height, p_points, p_frames) do
+  def jm_getInstanceFrames(this, p_width, p_height, p_points, p_frames) when is_integer(p_width) and is_integer(p_height) and is_integer(p_frames) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -107,7 +107,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
   end
 
 
-  def jm_getListAtAngle(this, p_width, p_height, p_pointBasicArrayList, p_angle) do
+  def jm_getListAtAngle(this, p_width, p_height, p_pointBasicArrayList, p_angle) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

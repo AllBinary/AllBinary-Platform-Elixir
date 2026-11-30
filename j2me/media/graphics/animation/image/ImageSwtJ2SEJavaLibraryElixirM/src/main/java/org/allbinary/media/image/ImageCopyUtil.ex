@@ -1,338 +1,343 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.GameFeatureFactory
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.opengles.OpenGLFeatureFactory
-% import org.allbinary.graphics.opengles.OpenGLUtil
-% import org.allbinary.image.opengles.OpenGLESDeviceImageTranslate
-% import org.allbinary.image.opengles.OpenGLESImage
-% import org.allbinary.image.opengles.OpenGLESImageExclusionUtil
-% import org.allbinary.image.opengles.OpenGLESImageProperties
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.eclipse.swt.graphics.ImageData
-% import org.microemu.app.ui.swt.SwtDeviceComponent
-% import org.microemu.device.swt.PostLoadSwtImmutableImageProcessor
-% import org.microemu.device.swt.PostLoadSwtMutableImageProcessor
-% import org.microemu.device.swt.SwtImmutableImage
-% import org.microemu.device.swt.SwtMutableImage
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageCopyUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageCopyUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopyUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageCopyUtil':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameFeatureFactory}, 'GameFeatureFactory':getInstance()),
-    put({This, features}, 'Features':getInstance()),
-    put({This, openGLFeatureFactory}, 'OpenGLFeatureFactory':getInstance()),
-    put({This, openGLUtil}, 'OpenGLUtil':getInstance()),
-    put({This, openGLESImageExclusionUtil}, 'OpenGLESImageExclusionUtil':getInstance()),
-    put({This, 'NO_COPY'}, "SWT should not copy images after initial loading as the alpha is not honored"),
-    put({This, 'UNABLE'}, "Unable to scale image without dimensions"),
-    put({This, 'INFORMATION'}, "about_"),
-    put({This, 'LEADERBOARD'}, "leaderboard"),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :gameFeatureFactory, nil)
+    JR.put(this, :features, nil)
+    JR.put(this, :openGLFeatureFactory, nil)
+    JR.put(this, :openGLUtil, nil)
+    JR.put(this, :openGLESImageExclusionUtil, nil)
+    JR.put(this, :NO_COPY, nil)
+    JR.put(this, :UNABLE, nil)
+    JR.put(this, :INFORMATION, nil)
+    JR.put(this, :LEADERBOARD, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
+        JR.put(this, :features, Features.jm_getInstance())
+        JR.put(this, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
+        JR.put(this, :openGLUtil, OpenGLUtil.jm_getInstance())
+        JR.put(this, :openGLESImageExclusionUtil, OpenGLESImageExclusionUtil.jm_getInstance())
+        JR.put(this, :NO_COPY, "SWT should not copy images after initial loading as the alpha is not honored")
+        JR.put(this, :UNABLE, "Unable to scale image without dimensions")
+        JR.put(this, :INFORMATION, "about_")
+        JR.put(this, :LEADERBOARD, "leaderboard")
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageCopyUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ImageCopyUtil.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-createImageForRotation(This, OriginalImage) ->
-        try
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
-            true ->
-            put({local, image}, OriginalImage),
-            put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
-            throw({'$return', get({local, image})});
-            false ->
-            throw({'$return', (get({This, '$class'})):createImage(This, OriginalImage)})
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_createImageForRotation(this, p_originalImage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
+            JR.lset(f, :image, JR.lget(f, :originalImage))
+            JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
+            throw({:jreturn, JR.lget(f, :image)})
+        else
+            throw({:jreturn, JR.call(this, :jm_createImage, [JR.lget(f, :originalImage)])})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-createImage(This, OriginalImage) ->
-        try
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', OriginalImage});
-            false -> ok
-        end,
-        put({local, originalImage2}, OriginalImage),
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
-            true ->
-            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get({'OpenGLESImage', 'TYPE'})) of
-                true ->
-                OpenGLESImage = (OriginalImage),
-                put({local, originalImage2}, (get({get({OpenGLESImage, openGLBitmap}), '$class'})):getImage(get({OpenGLESImage, openGLBitmap})));
-                false -> ok
-            end;
-            false -> ok
-        end,
-        put({local, image}, undefined),
-        case (get({get({local, originalImage2}), '$class'})):isMutable(get({local, originalImage2})) of
-            true ->
-            OriginalMutableImage = get({local, originalImage2}),
-            put({local, image}, 'SwtMutableImage':new('SwtDeviceComponent':createImage((get({get({OriginalMutableImage, image}), '$class'})):getImageData(get({OriginalMutableImage, image})))));
-            false ->
-            OriginalImmutableImage = get({local, originalImage2}),
-            put({local, image}, 'SwtMutableImage':new('SwtDeviceComponent':createImage((get({get({OriginalImmutableImage, image}), '$class'})):getImageData(get({OriginalImmutableImage, image})))))
-        end,
-        put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
-        get({local, image})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-createImageWH(This, OriginalImage, Width, Height, Mutable) when is_integer(Width), is_integer(Height), is_boolean(Mutable) ->
-        try
-        put({local, originalImage2}, OriginalImage),
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', OriginalImage});
-            false -> ok
-        end,
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
-            true ->
-            case (get({get({This, openGLESImageExclusionUtil}), '$class'})):isCustomScaling(get({This, openGLESImageExclusionUtil}), OriginalImage) of
-                true ->
-                throw({'$return', (get({This, '$class'})):createImage2(This, OriginalImage, Width, Height, Mutable)});
-                false -> ok
-            end,
-            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get({'OpenGLESImage', 'TYPE'})) of
-                true ->
-                OpenGLESImage = (OriginalImage),
-                put({local, originalImage2}, (get({get({OpenGLESImage, openGLBitmap}), '$class'})):getImage(get({OpenGLESImage, openGLBitmap})));
-                false -> ok
-            end;
-            false -> ok
-        end,
-        put({local, image}, undefined),
-        case ((get({get({local, originalImage2}), '$class'})):isMutable(get({local, originalImage2})) andalso Mutable) of
-            true ->
-            OriginalMutableImage = get({local, originalImage2}),
-            case ((get({OriginalMutableImage, '$class'})):getImage(OriginalMutableImage) =/= undefined) of
-                true ->
-                put({local, imageData2}, (get({get({OriginalMutableImage, image}), '$class'})):getImageData(get({OriginalMutableImage, image}))),
-                put({local, imageData}, (get({get({local, imageData2}), '$class'})):scaledTo(get({local, imageData2}), Width, Height)),
-                put({local, image}, 'SwtMutableImage':new('SwtDeviceComponent':createImage(get({local, imageData}))));
-                false ->
-                put({local, image}, 'SwtMutableImage':new((get({OriginalMutableImage, '$class'})):getName(OriginalMutableImage), 'PostLoadSwtMutableImageProcessor':new(OriginalMutableImage)))
-            end;
-            false ->
-            OriginalImmutableImage = get({local, originalImage2}),
-            case ((get({OriginalImmutableImage, '$class'})):getImage(OriginalImmutableImage) =/= undefined) of
-                true ->
-                put({local, imageData2}, (get({get({OriginalImmutableImage, image}), '$class'})):getImageData(get({OriginalImmutableImage, image}))),
-                case ((Width > 0) andalso (Height > 0)) of
-                    true ->
-                    put({local, imageData}, (get({get({local, imageData2}), '$class'})):scaledTo(get({local, imageData2}), Width, Height)),
-                    put({local, image}, 'SwtImmutableImage':new((get({OriginalImage, '$class'})):getName(OriginalImage), 'SwtDeviceComponent':createImage(get({local, imageData}))));
-                    false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'UNABLE'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-                    put({local, image}, 'SwtImmutableImage':new((get({OriginalImmutableImage, '$class'})):getName(OriginalImmutableImage), 'PostLoadSwtImmutableImageProcessor':new(OriginalImmutableImage)))
-                end;
-                false ->
-                put({local, image}, 'SwtImmutableImage':new((get({OriginalImmutableImage, '$class'})):getName(OriginalImmutableImage), 'PostLoadSwtImmutableImageProcessor':new(OriginalImmutableImage)))
+  def jm_createImage(this, p_originalImage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :originalImage)})
+        end
+        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
+            if (JR.call(JR.lget(f, :originalImage), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :originalImage)))
+                JR.lset(f, :originalImage2, SwtOpenGLESImageBridge.jm_getBitmapImage(JR.lget(f, :openGLESImage)))
             end
-        end,
-        put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
-        get({local, image})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-createImage2(This, OriginalImage, Width, Height, Mutable) when is_integer(Width), is_integer(Height), is_boolean(Mutable) ->
-        try
-        OriginalImage2 = OriginalImage,
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', OriginalImage});
-            false -> ok
-        end,
-        put({local, image}, undefined),
-        case (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, openGLFeatureFactory}), 'OPENGL'})) of
-            true ->
-            DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-            case ((get({OriginalImage, '$class'})):getType(OriginalImage) >= get({'OpenGLESImage', 'TYPE'})) of
-                true ->
-                put({local, openGLESImage}, (OriginalImage)),
-                put({local, openGLESImageProperties}, get({get({local, openGLESImage}), openGLESImageProperties})),
-                OpenGLWidth = (get({get({get({local, openGLESImage}), openGLBitmap}), '$class'})):getWidth(get({get({local, openGLESImage}), openGLBitmap})),
-                OpenGLHeight = (get({get({get({local, openGLESImage}), openGLBitmap}), '$class'})):getHeight(get({get({local, openGLESImage}), openGLBitmap})),
-                put({get({local, openGLESImageProperties}), scaleX2}, (((float(Width)) / float(OpenGLWidth)))),
-                put({get({local, openGLESImageProperties}), scaleX}, get({get({local, openGLESImageProperties}), scaleX2})),
-                put({get({local, openGLESImageProperties}), scaleY2}, (((float(Height)) / float(OpenGLHeight)))),
-                put({get({local, openGLESImageProperties}), scaleY}, get({get({local, openGLESImageProperties}), scaleY2})),
-                put({get({local, openGLESImageProperties}), scaleX}, (get({get({local, openGLESImageProperties}), scaleX}) * 0.75)),
-                put({get({local, openGLESImageProperties}), scaleY}, (get({get({local, openGLESImageProperties}), scaleY}) * 0.75)),
-                case (((get({OriginalImage, '$class'})):getHeight(OriginalImage) rem 2) =/= 0) of
-                    true ->
-                    put({get({local, openGLESImageProperties}), scaleX2}, (get({get({local, openGLESImageProperties}), scaleX2}) + (1.0 / float(OpenGLWidth)))),
-                    put({get({local, openGLESImageProperties}), scaleY2}, (get({get({local, openGLESImageProperties}), scaleY2}) + (1.0 / float(OpenGLHeight))));
-                    false -> ok
-                end,
-                put({local, image}, get({local, openGLESImage}));
-                false ->
-                put({local, image}, OriginalImage),
-                put({local, openGLESImage}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image}))),
-                put({local, openGLESImageProperties}, get({get({local, openGLESImage}), openGLESImageProperties})),
-                put({get({local, openGLESImageProperties}), scaleX2}, float((((float(Width)) / (get({get({local, openGLESImage}), '$class'})):getWidth(get({local, openGLESImage})))))),
-                put({get({local, openGLESImageProperties}), scaleX}, get({get({local, openGLESImageProperties}), scaleX2})),
-                put({get({local, openGLESImageProperties}), scaleY2}, float((((float(Height)) / (get({get({local, openGLESImage}), '$class'})):getHeight(get({local, openGLESImage})))))),
-                put({get({local, openGLESImageProperties}), scaleY}, get({get({local, openGLESImageProperties}), scaleY2})),
-                case (fun(Target_N71034) -> (get({Target_N71034, '$class'})):startsWith(Target_N71034, get({This, 'INFORMATION'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
-                    true ->
-                    put({get({local, openGLESImage}), openGLESImageTranslate}, 'OpenGLESDeviceImageTranslate':new()),
-                    put({local, openGLESDeviceImageTranslate}, get({get({local, openGLESImage}), openGLESImageTranslate})),
-                    put({get({local, openGLESDeviceImageTranslate}), translateX}, (((get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) / 1.4) / get({get({local, openGLESImageProperties}), scaleX}))),
-                    put({get({local, openGLESDeviceImageTranslate}), translateY}, (((get({DisplayInfoSingleton, '$class'})):getLastHeight(DisplayInfoSingleton) / 4) / get({get({local, openGLESImageProperties}), scaleY}))),
-                    put({get({local, openGLESImageProperties}), scaleX}, (get({get({local, openGLESImageProperties}), scaleX}) * 0.25)),
-                    put({get({local, openGLESImageProperties}), scaleY}, (get({get({local, openGLESImageProperties}), scaleY}) * 0.25));
-                    false ->
-                    put({get({local, openGLESImageProperties}), scaleX}, (get({get({local, openGLESImageProperties}), scaleX}) * 0.75)),
-                    put({get({local, openGLESImageProperties}), scaleY}, (get({get({local, openGLESImageProperties}), scaleY}) * 0.75)),
-                    case (fun(Target_N71184) -> (get({Target_N71184, '$class'})):startsWith(Target_N71184, get({This, 'LEADERBOARD'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
-                        true ->
-                        put({get({local, openGLESImage}), openGLESImageTranslate}, 'OpenGLESDeviceImageTranslate':new()),
-                        put({local, openGLESDeviceImageTranslate}, get({get({local, openGLESImage}), openGLESImageTranslate})),
-                        put({get({local, openGLESDeviceImageTranslate}), translateX}, (((-(get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton)) / 40) / get({get({local, openGLESImageProperties}), scaleX})));
-                        false -> ok
-                    end,
-                    case (fun(Target_N71412) -> (get({Target_N71412, '$class'})):startsWith(Target_N71412, get({This, 'LEADERBOARD'})) end)((get({get({local, image}), '$class'})):getName(get({local, image}))) of
-                        true ->
-                        ok;
-                        false ->
-                        put({get({local, openGLESImageProperties}), scaleX}, 1.0),
-                        put({get({local, openGLESImageProperties}), scaleY}, 1.0)
-                    end
-                end,
-                put({local, image}, get({local, openGLESImage}))
-            end;
-            false ->
-            case ((get({OriginalImage2, '$class'})):isMutable(OriginalImage2) andalso Mutable) of
-                true ->
-                OriginalMutableImage = OriginalImage2,
-                case ((get({OriginalMutableImage, '$class'})):getImage(OriginalMutableImage) =/= undefined) of
-                    true ->
-                    put({local, imageData2}, (get({get({OriginalMutableImage, image}), '$class'})):getImageData(get({OriginalMutableImage, image}))),
-                    put({local, imageData}, (get({get({local, imageData2}), '$class'})):scaledTo(get({local, imageData2}), Width, Height)),
-                    put({local, image}, 'SwtMutableImage':new('SwtDeviceComponent':createImage(get({local, imageData}))));
-                    false ->
-                    put({local, image}, 'SwtMutableImage':new((get({OriginalMutableImage, '$class'})):getName(OriginalMutableImage), 'PostLoadSwtMutableImageProcessor':new(OriginalMutableImage)))
-                end;
-                false ->
-                OriginalImmutableImage = OriginalImage2,
-                case ((get({OriginalImmutableImage, '$class'})):getImage(OriginalImmutableImage) =/= undefined) of
-                    true ->
-                    put({local, imageData2}, (get({get({OriginalImmutableImage, image}), '$class'})):getImageData(get({OriginalImmutableImage, image}))),
-                    put({local, imageData}, (get({get({local, imageData2}), '$class'})):scaledTo(get({local, imageData2}), Width, Height)),
-                    put({local, image}, 'SwtImmutableImage':new((get({OriginalImage, '$class'})):getName(OriginalImage), 'SwtDeviceComponent':createImage(get({local, imageData}))));
-                    false ->
-                    put({local, image}, 'SwtImmutableImage':new((get({OriginalImmutableImage, '$class'})):getName(OriginalImmutableImage), 'PostLoadSwtImmutableImageProcessor':new(OriginalImmutableImage)))
-                end
-            end,
-            put({local, image}, (get({get({This, openGLUtil}), '$class'})):addImage(get({This, openGLUtil}), get({local, image})))
-        end,
-        get({local, image})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-createImageScale(This, OriginalImage, CanvasScale, Resize) when is_number(CanvasScale), is_boolean(Resize) ->
-        try
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', OriginalImage});
-            false -> ok
-        end,
-        put({local, newWidth}, trunc((((get({OriginalImage, '$class'})):getWidth(OriginalImage) * CanvasScale)))),
-        put({local, newHeight}, trunc((((get({OriginalImage, '$class'})):getHeight(OriginalImage) * CanvasScale)))),
-        case Resize of
-            true ->
-            case (get({local, newWidth}) < get({local, newHeight})) of
-                true ->
-                put({local, newWidth}, get({local, newHeight}));
-                false -> ok
-            end,
-            case (get({local, newHeight}) < get({local, newWidth})) of
-                true ->
-                put({local, newHeight}, get({local, newWidth}));
-                false -> ok
-            end;
-            false -> ok
-        end,
-        Image = (get({This, '$class'})):createImageWH(This, OriginalImage, get({local, newWidth}), get({local, newHeight}), true),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            put({local, originalImageData}, (fun(Target_N74378) -> (get({Target_N74378, '$class'})):getImageData(Target_N74378) end)(((get({OriginalImage, '$class'})):getImage(OriginalImage)))),
-            MutableImage2 = Image,
-            put({local, halfWidthDelta}, (((get({local, newWidth}) - (get({OriginalImage, '$class'})):getWidth(OriginalImage))) / 2)),
-            put({local, halfHeightDelta}, (((get({local, newHeight}) - (get({OriginalImage, '$class'})):getHeight(OriginalImage))) / 2)),
-            put({local, originalPixelArray}, array:new(((get({OriginalImage, '$class'})):getWidth(OriginalImage) * (get({OriginalImage, '$class'})):getHeight(OriginalImage)), {default, 0})),
-            put({local, newPixelArray}, array:new(((get({Image, '$class'})):getWidth(Image) * (get({Image, '$class'})):getHeight(Image)), {default, 0})),
-            put({local, width}, (get({OriginalImage, '$class'})):getWidth(OriginalImage)),
-            put({local, height}, (get({OriginalImage, '$class'})):getHeight(OriginalImage)),
-            lists:foreach(fun(I) ->
-                (get({get({local, originalImageData}), '$class'})):getPixels(get({local, originalImageData}), 0, I, get({local, width}), get({local, originalPixelArray}), ((I * get({local, width}))))
-            end, lists:seq(0, get({local, height}) - 1)),
-            lists:foreach(fun(Index) ->
-                lists:foreach(fun(Index2) ->
-                    put({local, newPixelArray}, array:set((Index + ((Index2 * get({local, width})))), array:get((((Index - get({local, halfWidthDelta}))) + ((((Index2 - get({local, halfHeightDelta}))) * get({local, width})))), get({local, originalPixelArray})), get({local, newPixelArray})))
-                end, lists:seq(get({local, halfHeightDelta}), get({local, height}) - 1))
-            end, lists:seq(get({local, halfWidthDelta}), get({local, width}) - 1)),
-            (fun(Target_N75382) -> (get({Target_N75382, '$class'})):setPixels(Target_N75382, 0, 0, (get({Image, '$class'})):getWidth(Image), get({local, newPixelArray}), 0) end)((fun(Target_N75389) -> (get({Target_N75389, '$class'})):getImageData(Target_N75389) end)(((get({MutableImage2, '$class'})):getImage(MutableImage2)))),
-            throw({'$return', Image});
-            false ->
-            OriginalImmutableImage = Image,
-            put({local, originalImageData}, (fun(Target_N73278) -> (get({Target_N73278, '$class'})):getImageData(Target_N73278) end)(((get({OriginalImage, '$class'})):getImage(OriginalImage)))),
-            put({local, halfWidthDelta}, (((get({local, newWidth}) - (get({OriginalImage, '$class'})):getWidth(OriginalImage))) / 2)),
-            put({local, halfHeightDelta}, (((get({local, newHeight}) - (get({OriginalImage, '$class'})):getHeight(OriginalImage))) / 2)),
-            put({local, originalPixelArray}, array:new(((get({OriginalImage, '$class'})):getWidth(OriginalImage) * (get({OriginalImage, '$class'})):getHeight(OriginalImage)), {default, 0})),
-            put({local, newPixelArray}, array:new(((get({Image, '$class'})):getWidth(Image) * (get({Image, '$class'})):getHeight(Image)), {default, 0})),
-            put({local, width}, (get({OriginalImage, '$class'})):getWidth(OriginalImage)),
-            put({local, height}, (get({OriginalImage, '$class'})):getHeight(OriginalImage)),
-            lists:foreach(fun(I) ->
-                (get({get({local, originalImageData}), '$class'})):getPixels(get({local, originalImageData}), 0, I, get({local, width}), get({local, originalPixelArray}), ((I * get({local, width}))))
-            end, lists:seq(0, get({local, height}) - 1)),
-            lists:foreach(fun(Index) ->
-                lists:foreach(fun(Index2) ->
-                    put({local, newPixelArray}, array:set((Index + ((Index2 * get({local, width})))), array:get((((Index - get({local, halfWidthDelta}))) + ((((Index2 - get({local, halfHeightDelta}))) * get({local, width})))), get({local, originalPixelArray})), get({local, newPixelArray})))
-                end, lists:seq(get({local, halfHeightDelta}), get({local, height}) - 1))
-            end, lists:seq(get({local, halfWidthDelta}), get({local, width}) - 1)),
-            (fun(Target_N74228) -> (get({Target_N74228, '$class'})):setPixels(Target_N74228, 0, 0, (get({Image, '$class'})):getWidth(Image), get({local, newPixelArray}), 0) end)((fun(Target_N74235) -> (get({Target_N74235, '$class'})):getImageData(Target_N74235) end)(((get({OriginalImmutableImage, '$class'})):getImage(OriginalImmutableImage)))),
-            throw({'$return', Image})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.lset(f, :image, nil)
+        if JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) do
+            JR.lset(f, :originalMutableImage, JR.lget(f, :originalImage2))
+            JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.call(JR.get(JR.lget(f, :originalMutableImage), :image), :jm_getImageData, []))))
+        else
+            JR.lset(f, :originalImmutableImage, JR.lget(f, :originalImage2))
+            JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.call(JR.get(JR.lget(f, :originalImmutableImage), :image), :jm_getImageData, []))))
+        end
+        JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
+        throw({:jreturn, JR.lget(f, :image)})
+    end)
+  end
+
+
+  def jm_createImageWH(this, p_originalImage, p_width, p_height, p_mutable) when is_integer(p_width) and is_integer(p_height) and is_boolean(p_mutable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+      JR.lset(f, :mutable, p_mutable)
+        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :originalImage)})
+        end
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
+            if SwtOpenGLESImageBridge.jm_isCustomScaling(JR.get(this, :openGLESImageExclusionUtil), JR.lget(f, :originalImage)) do
+                throw({:jreturn, JR.call(this, :jm_createImage2, [JR.lget(f, :originalImage), JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :mutable)])})
+            end
+            if (JR.call(JR.lget(f, :originalImage), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :originalImage)))
+                JR.lset(f, :originalImage2, SwtOpenGLESImageBridge.jm_getBitmapImage(JR.lget(f, :openGLESImage)))
+            end
+        end
+        JR.lset(f, :image, nil)
+        if (JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) && JR.lget(f, :mutable)) do
+            JR.lset(f, :originalMutableImage, JR.lget(f, :originalImage2))
+            if (JR.call(JR.lget(f, :originalMutableImage), :jm_getImage, []) != nil) do
+                JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalMutableImage), :image), :jm_getImageData, []))
+                JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
+                JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
+            else
+                JR.lset(f, :image, SwtMutableImage.jnew(JR.call(JR.lget(f, :originalMutableImage), :jm_getName, []), PostLoadSwtMutableImageProcessor.jnew(JR.lget(f, :originalMutableImage))))
+            end
+        else
+            JR.lset(f, :originalImmutableImage, JR.lget(f, :originalImage2))
+            if (JR.call(JR.lget(f, :originalImmutableImage), :jm_getImage, []) != nil) do
+                JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalImmutableImage), :image), :jm_getImageData, []))
+                if ((JR.lget(f, :width) > 0) && (JR.lget(f, :height) > 0)) do
+                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImage), :jm_getName, []), SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
+                else
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :UNABLE), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImmutableImage), :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(JR.lget(f, :originalImmutableImage))))
+                end
+            else
+                JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImmutableImage), :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(JR.lget(f, :originalImmutableImage))))
+            end
+        end
+        JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
+        throw({:jreturn, JR.lget(f, :image)})
+    end)
+  end
+
+
+  def jm_createImage2(this, p_originalImage, p_width, p_height, p_mutable) when is_integer(p_width) and is_integer(p_height) and is_boolean(p_mutable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+      JR.lset(f, :mutable, p_mutable)
+        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :originalImage)})
+        end
+        JR.lset(f, :image, nil)
+        if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
+            JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+            if (JR.call(JR.lget(f, :originalImage), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :originalImage)))
+                JR.lset(f, :openGLESImageProperties, JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties))
+                JR.lset(f, :openGLWidth, JR.call(JR.get(JR.lget(f, :openGLESImage), :openGLBitmap), :jm_getWidth, []))
+                JR.lset(f, :openGLHeight, JR.call(JR.get(JR.lget(f, :openGLESImage), :openGLBitmap), :jm_getHeight, []))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, ((((JR.lget(f, :width) * 1.0)) / (JR.lget(f, :openGLWidth) * 1.0))))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, ((((JR.lget(f, :height) * 1.0)) / (JR.lget(f, :openGLHeight) * 1.0))))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.75))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.75))
+                if (JR.jrem(JR.call(JR.lget(f, :originalImage), :jm_getHeight, []), 2) != 0) do
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2) + (1.0 / (JR.lget(f, :openGLWidth) * 1.0))))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2) + (1.0 / (JR.lget(f, :openGLHeight) * 1.0))))
+                end
+                JR.lset(f, :image, SwtOpenGLESImageBridge.jm_asImage(JR.lget(f, :openGLESImage)))
+            else
+                JR.lset(f, :image, JR.lget(f, :originalImage))
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image))))
+                JR.lset(f, :openGLESImageProperties, JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, (((((JR.lget(f, :width) * 1.0)) / JR.call(JR.lget(f, :openGLESImage), :jm_getWidth, []))) * 1.0))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, (((((JR.lget(f, :height) * 1.0)) / JR.call(JR.lget(f, :openGLESImage), :jm_getHeight, []))) * 1.0))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2))
+                if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :INFORMATION)]) do
+                    JR.put(JR.lget(f, :openGLESImage), :openGLESImageTranslate, OpenGLESDeviceImageTranslate.jnew())
+                    JR.lset(f, :openGLESDeviceImageTranslate, JR.get(JR.lget(f, :openGLESImage), :openGLESImageTranslate))
+                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, ((JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) / 1.4) / JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
+                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateY, ((JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastHeight, []) / 4) / JR.get(JR.lget(f, :openGLESImageProperties), :scaleY)))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.25))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.25))
+                else
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.75))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.75))
+                    if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :LEADERBOARD)]) do
+                        JR.put(JR.lget(f, :openGLESImage), :openGLESImageTranslate, OpenGLESDeviceImageTranslate.jnew())
+                        JR.lset(f, :openGLESDeviceImageTranslate, JR.get(JR.lget(f, :openGLESImage), :openGLESImageTranslate))
+                        JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, ((-JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) / 40) / JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
+                    end
+                    if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :LEADERBOARD)]) do
+                        nil
+                    else
+                        JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, 1.0)
+                        JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, 1.0)
+                    end
+                end
+                JR.lset(f, :image, SwtOpenGLESImageBridge.jm_asImage(JR.lget(f, :openGLESImage)))
+            end
+        else
+            if (JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) && JR.lget(f, :mutable)) do
+                JR.lset(f, :originalMutableImage, JR.lget(f, :originalImage2))
+                if (JR.call(JR.lget(f, :originalMutableImage), :jm_getImage, []) != nil) do
+                    JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalMutableImage), :image), :jm_getImageData, []))
+                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
+                    JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
+                else
+                    JR.lset(f, :image, SwtMutableImage.jnew(JR.call(JR.lget(f, :originalMutableImage), :jm_getName, []), PostLoadSwtMutableImageProcessor.jnew(JR.lget(f, :originalMutableImage))))
+                end
+            else
+                JR.lset(f, :originalImmutableImage, JR.lget(f, :originalImage2))
+                if (JR.call(JR.lget(f, :originalImmutableImage), :jm_getImage, []) != nil) do
+                    JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalImmutableImage), :image), :jm_getImageData, []))
+                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImage), :jm_getName, []), SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
+                else
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImmutableImage), :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(JR.lget(f, :originalImmutableImage))))
+                end
+            end
+            JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
+        end
+        throw({:jreturn, JR.lget(f, :image)})
+    end)
+  end
+
+
+  def jm_createImageScale(this, p_originalImage, p_canvasScale, p_resize) when is_number(p_canvasScale) and is_boolean(p_resize) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :canvasScale, p_canvasScale)
+      JR.lset(f, :resize, p_resize)
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :originalImage)})
+        end
+        JR.lset(f, :newWidth, JR.int32(((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.lget(f, :canvasScale)))))
+        JR.lset(f, :newHeight, JR.int32(((JR.call(JR.lget(f, :originalImage), :jm_getHeight, []) * JR.lget(f, :canvasScale)))))
+        if JR.lget(f, :resize) do
+            if (JR.lget(f, :newWidth) < JR.lget(f, :newHeight)) do
+                JR.lset(f, :newWidth, JR.lget(f, :newHeight))
+            end
+            if (JR.lget(f, :newHeight) < JR.lget(f, :newWidth)) do
+                JR.lset(f, :newHeight, JR.lget(f, :newWidth))
+            end
+        end
+        JR.lset(f, :image, JR.call(this, :jm_createImageWH, [JR.lget(f, :originalImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), true]))
+        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
+            JR.lset(f, :originalImageData, JR.call((JR.call(JR.lget(f, :originalImage), :jm_getImage, [])), :jm_getImageData, []))
+            JR.lset(f, :mutableImage2, JR.lget(f, :image))
+            JR.lset(f, :halfWidthDelta, (((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))) / 2))
+            JR.lset(f, :halfHeightDelta, (((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))) / 2))
+            JR.lset(f, :originalPixelArray, JR.anew((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :newPixelArray, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
+            JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
+            JR.lset(f, :i, 0)
+            JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
+                JR.call(JR.lget(f, :originalImageData), :jm_getPixels, [0, JR.lget(f, :i), JR.lget(f, :width), JR.lget(f, :originalPixelArray), (JR.int32(JR.lget(f, :i) * JR.lget(f, :width)))])
+            end)
+            JR.lset(f, :index, JR.lget(f, :halfWidthDelta))
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :index2, JR.lget(f, :halfHeightDelta))
+                JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
+                    JR.aset(JR.lget(f, :newPixelArray), JR.int32(JR.lget(f, :index) + (JR.int32(JR.lget(f, :index2) * JR.lget(f, :width)))), JR.aget(JR.lget(f, :originalPixelArray), JR.int32((JR.int32(JR.lget(f, :index) - JR.lget(f, :halfWidthDelta))) + (JR.int32((JR.int32(JR.lget(f, :index2) - JR.lget(f, :halfHeightDelta))) * JR.lget(f, :width))))))
+                end)
+            end)
+            JR.call(JR.call((JR.call(JR.lget(f, :mutableImage2), :jm_getImage, [])), :jm_getImageData, []), :jm_setPixels, [0, 0, JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.lget(f, :newPixelArray), 0])
+            throw({:jreturn, JR.lget(f, :image)})
+        else
+            JR.lset(f, :originalImmutableImage, JR.lget(f, :image))
+            JR.lset(f, :originalImageData, JR.call((JR.call(JR.lget(f, :originalImage), :jm_getImage, [])), :jm_getImageData, []))
+            JR.lset(f, :halfWidthDelta, (((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))) / 2))
+            JR.lset(f, :halfHeightDelta, (((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))) / 2))
+            JR.lset(f, :originalPixelArray, JR.anew((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :newPixelArray, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
+            JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
+            JR.lset(f, :i, 0)
+            JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
+                JR.call(JR.lget(f, :originalImageData), :jm_getPixels, [0, JR.lget(f, :i), JR.lget(f, :width), JR.lget(f, :originalPixelArray), (JR.int32(JR.lget(f, :i) * JR.lget(f, :width)))])
+            end)
+            JR.lset(f, :index, JR.lget(f, :halfWidthDelta))
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :index2, JR.lget(f, :halfHeightDelta))
+                JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
+                    JR.aset(JR.lget(f, :newPixelArray), JR.int32(JR.lget(f, :index) + (JR.int32(JR.lget(f, :index2) * JR.lget(f, :width)))), JR.aget(JR.lget(f, :originalPixelArray), JR.int32((JR.int32(JR.lget(f, :index) - JR.lget(f, :halfWidthDelta))) + (JR.int32((JR.int32(JR.lget(f, :index2) - JR.lget(f, :halfHeightDelta))) * JR.lget(f, :width))))))
+                end)
+            end)
+            JR.call(JR.call((JR.call(JR.lget(f, :originalImmutableImage), :jm_getImage, [])), :jm_getImageData, []), :jm_setPixels, [0, 0, JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.lget(f, :newPixelArray), 0])
+            throw({:jreturn, JR.lget(f, :image)})
+        end
+    end)
+  end
+end
+
 

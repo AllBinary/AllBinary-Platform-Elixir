@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorUti
   end
 
 
-  def jm_elementAt(this, p_anyType, p_index) do
+  def jm_elementAt(this, p_anyType, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -1,58 +1,70 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles.renderer
-% import javax.microedition.khronos.egl.EGLConfig
-% import javax.microedition.khronos.opengles.GL10
-% import org.allbinary.emulator.InitEmulatorFactory
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.renderer
 
--module('EmulatorCustomRenderer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule EmulatorCustomRenderer do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, renderStrings}, 'RendererStrings':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :renderStrings, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :renderStrings, RendererStrings.jm_getInstance())
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-onSurfaceCreated(This, Gl, EglConfig) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'})),
-        InitEmulatorFactory = 'InitEmulatorFactory':getInstance(),
-        case (not (get({InitEmulatorFactory, '$class'})):isInitEmulator(InitEmulatorFactory)) of
-            true ->
-            try
-                WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization",
-                (fun Loop() -> case (not (get({InitEmulatorFactory, '$class'})):isInitEmulator(InitEmulatorFactory)) of true ->
-                    'PreLogUtil':put(WAIT_FOR_EMULATOR, This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'})),
-                    timer:sleep(180),
-                    Loop();
-                false -> ok end end)()
-            catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E)
-            end;
-            false -> ok
-        end.
+  def jm_onSurfaceCreated(this, p_gl, p_eglConfig) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :eglConfig, p_eglConfig)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED)])
+        JR.lset(f, :initEmulatorFactory, InitEmulatorFactory.jm_getInstance())
+        if !JR.call(JR.lget(f, :initEmulatorFactory), :jm_isInitEmulator, []) do
+            try do
+                JR.lset(f, :WAIT_FOR_EMULATOR, "Waiting on Emulator Initialization")
+                JR.jwhile(fn -> !JR.call(JR.lget(f, :initEmulatorFactory), :jm_isInitEmulator, []) end, fn ->
+                    PreLogUtil.jm_put(JR.lget(f, :WAIT_FOR_EMULATOR), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED))
+                    J.Thread.jm_sleep(180)
+                end)
+            catch
+                {:jexception, jexception} ->
+                    JR.lset(f, :e, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED), JR.lget(f, :e)])
+            end
+        end
+    end)
+  end
+end
+
 

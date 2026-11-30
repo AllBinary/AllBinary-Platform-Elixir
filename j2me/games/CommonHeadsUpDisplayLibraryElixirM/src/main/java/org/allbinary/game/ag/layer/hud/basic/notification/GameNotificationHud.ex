@@ -15,6 +15,7 @@
 
 defmodule GameNotificationHud do
   def jsuper(), do: BasicHud
+  def jinterfaces(), do: [GameNotificationListenerInterface]
 def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_NOTIFICATION, fn -> GameNotificationHud.jnew(JR.get(BasicHudFactory.jm_getInstance(), :TOPCENTER), JR.get(BasicHudFactory.jm_getInstance(), :HORIZONTAL), 0, JR.get(BasicColorFactory.jm_getInstance(), :RED)) end)
   def jstatic_set_NULL_GAME_NOTIFICATION(value), do: JR.static_put(__MODULE__, :NULL_GAME_NOTIFICATION, value)
 
@@ -30,7 +31,13 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   end
 
 
-  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor) do
+  def jnew(p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +48,6 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
         BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), JR.lget(f, :bufferZone), JR.lget(f, :basicColor))
         GameNotificationHud.jinitfields(this)
     end)
-  end
-
-  def jnew(p_location, p_direction, p_bufferZone, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
-    this
   end
 
 
@@ -76,7 +77,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   end
 
 
-  def jm_add(this, p_string, p_seconds, p_basicColor, p_permanent) do
+  def jm_add(this, p_string, p_seconds, p_basicColor, p_permanent) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,6 +89,8 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
         nil
     end)
   end
+
+  def jm_add(this, a1, a2, a3, a4), do: JR.scall(BasicHud, :jm_add, [this, a1, a2, a3, a4])
 
 
   def jm_processTick(this) do

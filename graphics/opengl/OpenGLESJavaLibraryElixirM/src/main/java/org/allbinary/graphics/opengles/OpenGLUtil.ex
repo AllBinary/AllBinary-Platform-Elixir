@@ -1,143 +1,203 @@
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import org.allbinary.device.LoadTextures
-% import org.allbinary.device.OpenGLESGraphics
-% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
-% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
-% import org.allbinary.graphics.displayable.CanvasStrings
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.opengles.renderer.RendererStrings
-% import org.allbinary.image.PreResourceImageUtil
-% import org.allbinary.image.opengles.OpenGLESImage
-% import org.allbinary.image.opengles.OpenGLImageCache
-% import org.allbinary.image.opengles.OpenGLImageCacheFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.thread.SynchObject
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('OpenGLUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :renderStrings, nil)
+    JR.put(this, :canvasStrings, nil)
+    JR.put(this, :displayInfoSingleton, nil)
+    JR.put(this, :preResourceImageUtil, nil)
+    JR.put(this, :lockObject, nil)
+    JR.put(this, :anyType, nil)
+    JR.put(this, :list, nil)
+    JR.put(this, :runnableList, nil)
+    JR.put(this, :created, false)
+    JR.put(this, :surfaceCreatedAndInitialized, false)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :renderStrings, RendererStrings.jm_getInstance())
+        JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
+        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.put(this, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
+        JR.put(this, :lockObject, SynchObject.jnew())
+        JR.put(this, :anyType, SynchObject.jnew())
+        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.put(this, :runnableList, BasicArrayListD.jnew())
+        JR.put(this, :created, false)
+        JR.put(this, :surfaceCreatedAndInitialized, false)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, renderStrings}, 'RendererStrings':getInstance()),
-    put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, displayInfoSingleton}, 'DisplayInfoSingleton':getInstance()),
-    put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, lockObject}, 'SynchObject':new()),
-    put({This, anyType}, 'SynchObject':new()),
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, runnableList}, 'BasicArrayListD':new()),
-    put({This, created}, false),
-    put({This, surfaceCreatedAndInitialized}, false),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLUtil.jstatic_instance()})
+    end)
+  end
 
-onSurfaceCreated(This, Gl) ->
-        try
-            case (not get({This, created})) of
-                true ->
-                put({This, created}, true),
-                'PreLogUtil':put(lists:concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), (fun(Target_N66899) -> (get({Target_N66899, '$class'})):toString(Target_N66899) end)('OpenGLCapabilities':getInstance())]), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}));
-                false -> ok
+
+  def jm_onSurfaceCreated(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        try do
+            if !JR.get(this, :created) do
+                JR.put(this, :created, true)
+                PreLogUtil.jm_put(JR.str(JR.get(CommonLabels.jm_getInstance(), :START_LABEL)) <> JR.call(OpenGLCapabilities.jm_getInstance(), :jm_toString, []), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED))
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E)
-        end.
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED), JR.lget(f, :e)])
+        end
+    end)
+  end
 
-onSurfaceCreated(This, Gl, LoadTextures) ->
-        try
-            (get({LoadTextures, '$class'})):load(LoadTextures, Gl),
-            (fun(Target_N67159) -> (get({Target_N67159, '$class'})):logError(Target_N67159, Gl) end)('OpenGLLogUtil':getInstance())
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, renderStrings}), 'ON_SURFACE_CREATED'}), E)
-        end.
 
-% throws Exception
-onSurfaceChanged(This, Gl, Graphics) ->
-        case (not get({This, surfaceCreatedAndInitialized})) of
-            true ->
-            (get({Graphics, '$class'})):init(Graphics),
-            put({This, surfaceCreatedAndInitialized}, true);
-            false -> ok
-        end,
-        (get({Graphics, '$class'})):update(Graphics),
-        ProgressCanvas = 'ProgressCanvasFactory':getInstance(),
-        (get({ProgressCanvas, '$class'})):update(ProgressCanvas, Graphics),
-        (fun(Target_N67589) -> (get({Target_N67589, '$class'})):update(Target_N67589, Gl) end)(('OpenGLImageCacheFactory':getInstance())),
-        (get({This, '$class'})):processRunnables(This),
-        (get({This, '$class'})):set(This, Gl).
+  def jm_onSurfaceCreated(this, p_gl, p_loadTextures) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :loadTextures, p_loadTextures)
+        try do
+            JR.call(JR.lget(f, :loadTextures), :jm_load, [JR.lget(f, :gl)])
+            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [JR.lget(f, :gl)])
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED), JR.lget(f, :e)])
+        end
+    end)
+  end
 
-addImage(This, Image) ->
-        try
-        EncapsulateImage = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), Image),
-        case (EncapsulateImage =/= Image) of
-            true ->
-            begin % synchronized
-                (get({get({This, list}), '$class'})):add(get({This, list}), EncapsulateImage)
-            end,
-            throw({'$return', EncapsulateImage});
-            false -> ok
-        end,
-        Image
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-clear(This) ->
-        begin % synchronized
-            (get({get({This, list}), '$class'})):clear(get({This, list}))
-        end.
+  def jm_onSurfaceChanged(this, p_gl, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :graphics, p_graphics)
+        if !JR.get(this, :surfaceCreatedAndInitialized) do
+            JR.call(JR.lget(f, :graphics), :jm_init, [])
+            JR.put(this, :surfaceCreatedAndInitialized, true)
+        end
+        JR.call(JR.lget(f, :graphics), :jm_update, [])
+        JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
+        JR.call(JR.lget(f, :progressCanvas), :jm_update, [JR.lget(f, :graphics)])
+        JR.call((OpenGLImageCacheFactory.jm_getInstance()), :jm_update, [JR.lget(f, :gl)])
+        JR.call(this, :jm_processRunnables, [])
+        JR.call(this, :jm_set, [JR.lget(f, :gl)])
+    end)
+  end
 
-addRunnable(This, Runnable) ->
-        begin % synchronized
-            case (not (get({get({This, runnableList}), '$class'})):contains(get({This, runnableList}), Runnable)) of
-                true ->
-                (get({get({This, runnableList}), '$class'})):add(get({This, runnableList}), Runnable),
-                (get({get({This, displayInfoSingleton}), '$class'})):add(get({This, displayInfoSingleton}), get({get({This, canvasStrings}), 'SCALED_IMAGES'}));
-                false -> ok
+
+  def jm_addImage(this, p_image) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+        JR.lset(f, :encapsulateImage, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [JR.lget(f, :image)]))
+        if (JR.lget(f, :encapsulateImage) != JR.lget(f, :image)) do
+            (
+                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :encapsulateImage)])
+            )
+            throw({:jreturn, JR.lget(f, :encapsulateImage)})
+        end
+        throw({:jreturn, JR.lget(f, :image)})
+    end)
+  end
+
+
+  def jm_clear(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        (
+            JR.call(JR.get(this, :list), :jm_clear, [])
+        )
+    end)
+  end
+
+
+  def jm_addRunnable(this, p_runnable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :runnable, p_runnable)
+        (
+            if !JR.call(JR.get(this, :runnableList), :jm_contains, [JR.lget(f, :runnable)]) do
+                JR.call(JR.get(this, :runnableList), :jm_add, [JR.lget(f, :runnable)])
+                JR.call(JR.get(this, :displayInfoSingleton), :jm_add, [JR.get(JR.get(this, :canvasStrings), :SCALED_IMAGES)])
             end
-        end.
+        )
+    end)
+  end
 
-processRunnables(This) ->
-        begin % synchronized
-            put({local, runnable}, undefined),
-            Size = (get({get({This, runnableList}), '$class'})):size(get({This, runnableList})),
-            lists:foreach(fun(Index) ->
-                put({local, runnable}, (get({get({This, runnableList}), '$class'})):get(get({This, runnableList}), Index)),
-                (get({get({local, runnable}), '$class'})):run(get({local, runnable}))
-            end, lists:seq(0, Size - 1)),
-            (get({get({This, runnableList}), '$class'})):clear(get({This, runnableList}))
-        end.
 
-% throws Exception
-set(This, Gl) ->
-        Size = (get({get({This, list}), '$class'})):size(get({This, list})),
-        put({local, image}, undefined),
-        lists:foreach(fun(Index2) ->
-            put({local, image}, (get({get({This, list}), '$class'})):get(get({This, list}), Index2)),
-            (get({get({local, image}), '$class'})):set(get({local, image}), Gl)
-        end, lists:seq(0, Size - 1)).
+  def jm_processRunnables(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        (
+            JR.lset(f, :runnable, nil)
+            JR.lset(f, :size, JR.call(JR.get(this, :runnableList), :jm_size, []))
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :runnable, JR.call(JR.get(this, :runnableList), :jm_get, [JR.lget(f, :index)]))
+                JR.call(JR.lget(f, :runnable), :jm_run, [])
+            end)
+            JR.call(JR.get(this, :runnableList), :jm_clear, [])
+        )
+    end)
+  end
+
+
+  def jm_set(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
+        JR.lset(f, :image, nil)
+        JR.lset(f, :index2, 0)
+        JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
+            JR.lset(f, :image, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index2)]))
+            JR.call(JR.lget(f, :image), :jm_set, [JR.lget(f, :gl)])
+        end)
+    end)
+  end
+end
+
 

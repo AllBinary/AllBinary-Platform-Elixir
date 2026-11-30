@@ -15,6 +15,7 @@
 
 defmodule NullPlayerGameInputComposite do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PlayerGameInputCompositeInterface]
 def jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE(), do: JR.static_get(__MODULE__, :NULL_PLAYER_GAME_INPUT_COMPOSITE, fn -> NullPlayerGameInputComposite.jnew() end)
   def jstatic_set_NULL_PLAYER_GAME_INPUT_COMPOSITE(value), do: JR.static_put(__MODULE__, :NULL_PLAYER_GAME_INPUT_COMPOSITE, value)
 

@@ -15,6 +15,7 @@
 
 defmodule CompoundAnimationInterfaceFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -27,6 +28,12 @@ defmodule CompoundAnimationInterfaceFactory do
     nil
   end
 
+
+  def jnew(p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
+    this
+  end
 
   def jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) do
     JR.method(fn ->
@@ -41,14 +48,8 @@ defmodule CompoundAnimationInterfaceFactory do
     end)
   end
 
-  def jnew(p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -65,7 +66,7 @@ defmodule CompoundAnimationInterfaceFactory do
   end
 
 
-  def jm_createArray(this, p_size) do
+  def jm_createArray(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

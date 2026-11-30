@@ -15,6 +15,7 @@
 
 defmodule LayerProcessor do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerProcessorInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,6 +29,12 @@ defmodule LayerProcessor do
   end
 
 
+  def jnew(p_layerManager) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerManager)
+    this
+  end
+
   def jinit(this, p_layerManager) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,14 +46,8 @@ defmodule LayerProcessor do
     end)
   end
 
-  def jnew(p_layerManager) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerManager)
-    this
-  end
 
-
-  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) do
+  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

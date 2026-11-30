@@ -15,6 +15,7 @@
 
 defmodule Scoreable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ScoreableInterface]
 def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [3]) end)
   def jstatic_set_ID(value), do: JR.static_put(__MODULE__, :ID, value)
 
@@ -28,7 +29,13 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jinit(this, p_points) do
+  def jnew(p_points) when is_integer(p_points) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_points)
+    this
+  end
+
+  def jinit(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,14 +46,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     end)
   end
 
-  def jnew(p_points) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_points)
-    this
-  end
 
-
-  def jm_addPoints(this, p_points) do
+  def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,7 +58,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_removePoints(this, p_points) do
+  def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,7 +69,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_setPoints(this, p_points) do
+  def jm_setPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

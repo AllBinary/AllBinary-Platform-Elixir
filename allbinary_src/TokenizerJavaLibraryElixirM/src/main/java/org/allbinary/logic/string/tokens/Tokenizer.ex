@@ -28,7 +28,13 @@ defmodule Tokenizer do
   end
 
 
-  def jinit(this, p_sep) do
+  def jnew(p_sep) when (is_binary(p_sep) or is_nil(p_sep)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_sep)
+    this
+  end
+
+  def jinit(this, p_sep) when (is_binary(p_sep) or is_nil(p_sep)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -42,14 +48,8 @@ defmodule Tokenizer do
     end)
   end
 
-  def jnew(p_sep) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_sep)
-    this
-  end
 
-
-  def jm_setSep(this, p_sep) do
+  def jm_setSep(this, p_sep) when (is_binary(p_sep) or is_nil(p_sep)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,7 +60,7 @@ defmodule Tokenizer do
   end
 
 
-  def jm_setEndSep(this, p_endSep) do
+  def jm_setEndSep(this, p_endSep) when (is_binary(p_endSep) or is_nil(p_endSep)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,7 +71,7 @@ defmodule Tokenizer do
   end
 
 
-  def jm_getInsideSep(this, p_string) do
+  def jm_getInsideSep(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,7 +99,7 @@ defmodule Tokenizer do
   end
 
 
-  def jm_getTokensFromString(this, p_string, p_tokenVector) do
+  def jm_getTokensFromString(this, p_string, p_tokenVector) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule MenuListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameKeyEventSourceInterface]
 
 
   def jm_open(this) do

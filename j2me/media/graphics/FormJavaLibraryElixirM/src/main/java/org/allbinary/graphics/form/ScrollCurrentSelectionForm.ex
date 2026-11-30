@@ -15,6 +15,7 @@
 
 defmodule ScrollCurrentSelectionForm do
   def jsuper(), do: ScrollSelectionForm
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -40,7 +41,13 @@ defmodule ScrollCurrentSelectionForm do
   end
 
 
-  def jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_integer(p_adjustedExtraBorder) and is_boolean(p_moveForSmallScreen) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_integer(p_adjustedExtraBorder) and is_boolean(p_moveForSmallScreen) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -56,12 +63,6 @@ defmodule ScrollCurrentSelectionForm do
         ScrollCurrentSelectionForm.jinitfields(this)
         JR.put(this, :moveForSmallScreen, JR.lget(f, :moveForSmallScreen))
     end)
-  end
-
-  def jnew(p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -178,7 +179,7 @@ defmodule ScrollCurrentSelectionForm do
   end
 
 
-  def jm_getXTempHorizontalForm(this, p_index, p_item, p_dx, p_dy) do
+  def jm_getXTempHorizontalForm(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -191,8 +192,10 @@ defmodule ScrollCurrentSelectionForm do
     end)
   end
 
+  def jm_getXTempHorizontalForm(this, a1, a2, a3, a4), do: JR.scall(ScrollSelectionForm, :jm_getXTempHorizontalForm, [this, a1, a2, a3, a4])
 
-  def jm_getXHorizontalForm(this, p_index, p_item, p_dx, p_dy) do
+
+  def jm_getXHorizontalForm(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -205,8 +208,10 @@ defmodule ScrollCurrentSelectionForm do
     end)
   end
 
+  def jm_getXHorizontalForm(this, a1, a2, a3, a4), do: JR.scall(ScrollSelectionForm, :jm_getXHorizontalForm, [this, a1, a2, a3, a4])
 
-  def jm_getXVerticalForm(this, p_index, p_item, p_dx, p_dy) do
+
+  def jm_getXVerticalForm(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -218,6 +223,8 @@ defmodule ScrollCurrentSelectionForm do
         throw({:jreturn, (JR.call(this, :jm_getDiffX, [JR.lget(f, :item)]) + JR.get(this, :halfBorder))})
     end)
   end
+
+  def jm_getXVerticalForm(this, a1, a2, a3, a4), do: JR.scall(ScrollSelectionForm, :jm_getXVerticalForm, [this, a1, a2, a3, a4])
 
 
   def jm_getDiffX(this, p_item) do

@@ -49,6 +49,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -57,12 +63,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -98,7 +98,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
   end
 
 
-  def jm_createImageScale(this, p_originalImage, p_canvasScale, p_resize) do
+  def jm_createImageScale(this, p_originalImage, p_canvasScale, p_resize) when is_number(p_canvasScale) and is_boolean(p_resize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

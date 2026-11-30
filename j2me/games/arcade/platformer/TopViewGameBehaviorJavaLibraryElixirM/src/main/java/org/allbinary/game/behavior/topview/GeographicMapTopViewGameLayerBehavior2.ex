@@ -1,240 +1,365 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview
-% import org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.game.physics.acceleration.GravityUtil
-% import org.allbinary.game.physics.velocity.VelocityProperties
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
--module('GeographicMapTopViewGameLayerBehavior2').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapTopViewGameLayerBehavior2 do
+  def jsuper(), do: GeographicMapTopViewLayerBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapTopViewLayerBehavior', Function, Arguments).
-
-init_fields(This) ->
-    put({This, gravityUtil}, 'GravityUtil':getInstance()),
-    put({This, geographicMapBehavior}, 'MultiGeographicMapBehavior':new()),
-    put({This, autoStepBlocks}, false),
-    put({This, offsetY}, 0),
-    put({This, previousGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :gravityUtil, nil)
+    JR.put(this, :geographicMapBehavior, nil)
+    JR.put(this, :autoStepBlocks, false)
+    JR.put(this, :offsetY, 0)
+    JR.put(this, :previousGeographicMapCellPosition, nil)
+        JR.put(this, :gravityUtil, GravityUtil.jm_getInstance())
+        JR.put(this, :geographicMapBehavior, MultiGeographicMapBehavior.jnew())
+        
+        
+        JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+    nil
+  end
 
 
-new(MaxGravityActionIndex, AutoStepBlocks, OffsetY) when is_integer(MaxGravityActionIndex), is_boolean(AutoStepBlocks), is_integer(OffsetY) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MaxGravityActionIndex, AutoStepBlocks, OffsetY),
-    This.
+  def jnew(p_maxGravityActionIndex, p_autoStepBlocks, p_offsetY) when is_integer(p_maxGravityActionIndex) and is_boolean(p_autoStepBlocks) and is_integer(p_offsetY) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxGravityActionIndex, p_autoStepBlocks, p_offsetY)
+    this
+  end
 
-'$init'(This, MaxGravityActionIndex, AutoStepBlocks, OffsetY) when is_integer(MaxGravityActionIndex), is_boolean(AutoStepBlocks), is_integer(OffsetY) ->
-        'GeographicMapTopViewLayerBehavior':'$init'(This, MaxGravityActionIndex),
-        init_fields(This),
-        put({This, autoStepBlocks}, AutoStepBlocks),
-        put({This, offsetY}, OffsetY).
+  def jinit(this, p_maxGravityActionIndex, p_autoStepBlocks, p_offsetY) when is_integer(p_maxGravityActionIndex) and is_boolean(p_autoStepBlocks) and is_integer(p_offsetY) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :maxGravityActionIndex, p_maxGravityActionIndex)
+      JR.lset(f, :autoStepBlocks, p_autoStepBlocks)
+      JR.lset(f, :offsetY, p_offsetY)
+        GeographicMapTopViewLayerBehavior.jinit(this, JR.lget(f, :maxGravityActionIndex))
+        GeographicMapTopViewGameLayerBehavior2.jinitfields(this)
+        JR.put(this, :autoStepBlocks, JR.lget(f, :autoStepBlocks))
+        JR.put(this, :offsetY, JR.lget(f, :offsetY))
+    end)
+  end
 
-% throws Exception
-gravity(This, VelocityProperties, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            (get({get({This, geographicMapBehavior}), '$class'})):getCellTypeAt(get({This, geographicMapBehavior}), GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition),
-            HasSolidBlock = (get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
-            case (not HasSolidBlock) of
-                true ->
-                (get({get({This, gravityUtil}), '$class'})):process(get({This, gravityUtil}), VelocityProperties, get({get({This, gravityUtil}), 'GAME_GRAVITY_VELOCITY'})),
-                (get({VelocityProperties, '$class'})):limitXYToForwardAndReverseMaxVelocity(VelocityProperties),
-                (get({This, '$class'})):gravity(This);
-                false ->
-                ok
-            end;
-            false -> ok
-        end.
 
-% throws Exception
-getPositionTopLeft(This, GeographicMapInterfaceArray, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        XCellPosition = ((get({Layer, '$class'})):getXP(Layer) + (-X)),
-        YCellPosition = ((get({Layer, '$class'})):getYP(Layer) + (-Y)),
-        (fun(Target_N66867) -> (get({Target_N66867, '$class'})):getCellPositionAtXYNoThrow(Target_N66867, XCellPosition, YCellPosition) end)(array:get(0, GeographicMapInterfaceArray)).
-
-% throws Exception
-getPositionTopRight(This, GeographicMapInterfaceArray, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        XCellPosition = (((get({Layer, '$class'})):getXP(Layer) + (-X)) + (get({Layer, '$class'})):getWidth(Layer)),
-        YCellPosition = ((get({Layer, '$class'})):getYP(Layer) + (-Y)),
-        (fun(Target_N67204) -> (get({Target_N67204, '$class'})):getCellPositionAtXYNoThrow(Target_N67204, XCellPosition, YCellPosition) end)(array:get(0, GeographicMapInterfaceArray)).
-
-% throws Exception
-getPositionBottomLeft(This, GeographicMapInterfaceArray, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        XCellPosition = ((get({Layer, '$class'})):getXP(Layer) + (-X)),
-        YCellPosition = (((get({Layer, '$class'})):getYP(Layer) + (-Y)) + (get({Layer, '$class'})):getHeight(Layer)),
-        (fun(Target_N67541) -> (get({Target_N67541, '$class'})):getCellPositionAtXYNoThrow(Target_N67541, XCellPosition, YCellPosition) end)(array:get(0, GeographicMapInterfaceArray)).
-
-% throws Exception
-getPositionBottomRight(This, GeographicMapInterfaceArray, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        XCellPosition = (((get({Layer, '$class'})):getXP(Layer) + (-X)) + (get({Layer, '$class'})):getWidth(Layer)),
-        YCellPosition = (((get({Layer, '$class'})):getYP(Layer) + (-Y)) + (get({Layer, '$class'})):getHeight(Layer)),
-        (fun(Target_N67899) -> (get({Target_N67899, '$class'})):getCellPositionAtXYNoThrow(Target_N67899, XCellPosition, YCellPosition) end)(array:get(0, GeographicMapInterfaceArray)).
-
-% throws Exception
-getLeftPosition(This, GeographicMapInterfaceArray, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        XCellPosition = (get({Layer, '$class'})):getXP(Layer),
-        YCellPosition = ((get({Layer, '$class'})):getYP(Layer) + (get({Layer, '$class'})):getHeight(Layer)),
-        (fun(Target_N68196) -> (get({Target_N68196, '$class'})):getCellPositionAtXYNoThrow(Target_N68196, XCellPosition, YCellPosition) end)(array:get(0, GeographicMapInterfaceArray)).
-
-% throws Exception
-getRightPosition(This, GeographicMapInterfaceArray, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        XCellPosition = ((get({Layer, '$class'})):getXP(Layer) + (get({Layer, '$class'})):getWidth(Layer)),
-        YCellPosition = ((get({Layer, '$class'})):getYP(Layer) + (get({Layer, '$class'})):getHeight(Layer)),
-        (fun(Target_N68474) -> (get({Target_N68474, '$class'})):getCellPositionAtXYNoThrow(Target_N68474, XCellPosition, YCellPosition) end)(array:get(0, GeographicMapInterfaceArray)).
-
-% throws Exception
-getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        try
-        put({local, geographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-        TopLeftGeographicMapCellPosition = (get({This, '$class'})):getPositionTopLeft(This, GeographicMapInterfaceArray, Layer, X, Y),
-        put({local, geographicMapCellPosition}, (get({This, '$class'})):getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, TopLeftGeographicMapCellPosition, VelocityProperties, Layer)),
-        case (get({local, geographicMapCellPosition}) =:= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})});
-            false -> ok
-        end,
-        TopRightGeographicMapCellPosition = (get({This, '$class'})):getPositionTopRight(This, GeographicMapInterfaceArray, Layer, X, Y),
-        put({local, geographicMapCellPosition}, (get({This, '$class'})):getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, TopRightGeographicMapCellPosition, VelocityProperties, Layer)),
-        case (get({local, geographicMapCellPosition}) =:= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})});
-            false -> ok
-        end,
-        BottomLeftGeographicMapCellPosition = (get({This, '$class'})):getPositionBottomLeft(This, GeographicMapInterfaceArray, Layer, X, Y),
-        put({local, geographicMapCellPosition}, (get({This, '$class'})):getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, BottomLeftGeographicMapCellPosition, VelocityProperties, Layer)),
-        case (get({local, geographicMapCellPosition}) =:= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})});
-            false -> ok
-        end,
-        BottomRightGeographicMapCellPosition = (get({This, '$class'})):getPositionBottomRight(This, GeographicMapInterfaceArray, Layer, X, Y),
-        put({local, geographicMapCellPosition}, (get({This, '$class'})):getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, BottomRightGeographicMapCellPosition, VelocityProperties, Layer)),
-        case (get({local, geographicMapCellPosition}) =:= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            ok;
-            false ->
-            ok
-        end,
-        get({local, geographicMapCellPosition})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-getGeographicMapCellPositionIfNotSolidBlockOrOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        try
-        case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            PossibleStepGeographicMapCellPosition = GeographicMapCellPosition,
-            TiledLayer = (fun(Target_N69799) -> (get({Target_N69799, '$class'})):getAllBinaryTiledLayer(Target_N69799) end)(array:get(0, GeographicMapInterfaceArray)),
-            case (((((get({PossibleStepGeographicMapCellPosition, '$class'})):getColumn(PossibleStepGeographicMapCellPosition) > 0) andalso ((get({PossibleStepGeographicMapCellPosition, '$class'})):getRow(PossibleStepGeographicMapCellPosition) > 0)) andalso ((get({PossibleStepGeographicMapCellPosition, '$class'})):getColumn(PossibleStepGeographicMapCellPosition) < (get({TiledLayer, '$class'})):getColumns(TiledLayer))) andalso ((get({PossibleStepGeographicMapCellPosition, '$class'})):getRow(PossibleStepGeographicMapCellPosition) < (get({TiledLayer, '$class'})):getRows(TiledLayer))) of
-                true ->
-                (get({get({This, geographicMapBehavior}), '$class'})):getCellTypeAt(get({This, geographicMapBehavior}), GeographicMapInterfaceArray, GeographicMapCellTypeArray, PossibleStepGeographicMapCellPosition),
-                HasSolidBlock = (get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
-                HasOffMap = (get({This, '$class'})):isOffMap(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
-                case (HasSolidBlock orelse HasOffMap) of
-                    true ->
-                    put({This, previousGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-                    throw({'$return', get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})});
-                    false ->
-                    put({This, previousGeographicMapCellPosition}, PossibleStepGeographicMapCellPosition),
-                    throw({'$return', PossibleStepGeographicMapCellPosition})
-                end;
-                false -> ok
-            end;
-            false ->
-            ok
-        end,
-        put({This, previousGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-        get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-moveAndLand(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            TopViewCharacterInterface = (Layer),
-            (get({TopViewCharacterInterface, '$class'})):terrainMove(TopViewCharacterInterface, GeographicMapInterfaceArray, GeographicMapCellTypeArray, X, Y);
-            false ->
-            ok
-        end.
-
-% throws Exception
-move(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined), is_integer(X), is_integer(Y) ->
-        try
-        GeographicMapCellPosition = (get({This, '$class'})):getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer, X, Y),
-        (get({This, '$class'})):moveAndLand(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition, VelocityProperties, Layer, X, Y),
-        case (GeographicMapCellPosition =:= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+  def jm_gravity(this, p_velocityProperties, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        if (JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            JR.call(JR.get(this, :geographicMapBehavior), :jm_getCellTypeAt, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :geographicMapCellPosition)])
+            JR.lset(f, :hasSolidBlock, JR.call(this, :jm_hasSolidBlock, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray)]))
+            if !JR.lget(f, :hasSolidBlock) do
+                JR.call(JR.get(this, :gravityUtil), :jm_process, [JR.lget(f, :velocityProperties), JR.get(JR.get(this, :gravityUtil), :GAME_GRAVITY_VELOCITY)])
+                JR.call(JR.lget(f, :velocityProperties), :jm_limitXYToForwardAndReverseMaxVelocity, [])
+                JR.call(this, :jm_gravity, [])
+            else
+                nil
+            end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-left(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        GeographicMapCellPosition = (get({This, '$class'})):getLeftPosition(This, GeographicMapInterfaceArray, Layer),
-        case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            PossibleStepGeographicMapCellPosition = (fun(Target_N71499) -> (get({Target_N71499, '$class'})):getAt(Target_N71499, (get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) - 1)) end)((fun(Target_N71506) -> (get({Target_N71506, '$class'})):getGeographicMapCellPositionFactory(Target_N71506) end)(array:get(0, GeographicMapInterfaceArray))),
-            (get({get({This, geographicMapBehavior}), '$class'})):getCellTypeAt(get({This, geographicMapBehavior}), GeographicMapInterfaceArray, GeographicMapCellTypeArray, PossibleStepGeographicMapCellPosition),
-            HasSolidBlock = (get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
-            case HasSolidBlock of
-                true ->
-                case get({This, autoStepBlocks}) of
-                    true ->
-                    put({local, topViewCharacterInterface}, (Layer)),
-                    (get({get({local, topViewCharacterInterface}), '$class'})):leftp(get({local, topViewCharacterInterface}));
-                    false ->
-                    (fun(Target_N71824) -> (get({Target_N71824, '$class'})):setint(Target_N71824, 0) end)((get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties))
-                end;
-                false ->
-                put({local, topViewCharacterInterface}, (Layer)),
-                (get({get({local, topViewCharacterInterface}), '$class'})):leftp(get({local, topViewCharacterInterface}))
-            end;
-            false -> ok
-        end.
 
-% throws Exception
-right(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray, VelocityProperties, Layer) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        GeographicMapCellPosition = (get({This, '$class'})):getRightPosition(This, GeographicMapInterfaceArray, Layer),
-        case (GeographicMapCellPosition =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            PossibleStepGeographicMapCellPosition = (fun(Target_N72225) -> (get({Target_N72225, '$class'})):getAt(Target_N72225, (get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition), ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) - 1)) end)((fun(Target_N72232) -> (get({Target_N72232, '$class'})):getGeographicMapCellPositionFactory(Target_N72232) end)(array:get(0, GeographicMapInterfaceArray))),
-            (get({get({This, geographicMapBehavior}), '$class'})):getCellTypeAt(get({This, geographicMapBehavior}), GeographicMapInterfaceArray, GeographicMapCellTypeArray, PossibleStepGeographicMapCellPosition),
-            HasSolidBlock = (get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
-            case HasSolidBlock of
-                true ->
-                case get({This, autoStepBlocks}) of
-                    true ->
-                    put({local, topViewCharacterInterface}, (Layer)),
-                    (get({get({local, topViewCharacterInterface}), '$class'})):rightp(get({local, topViewCharacterInterface}));
-                    false ->
-                    (fun(Target_N72550) -> (get({Target_N72550, '$class'})):setint(Target_N72550, 0) end)((get({VelocityProperties, '$class'})):getVelocityXBasicDecimalP(VelocityProperties))
-                end;
-                false ->
-                put({local, topViewCharacterInterface}, (Layer)),
-                (get({get({local, topViewCharacterInterface}), '$class'})):rightp(get({local, topViewCharacterInterface}))
-            end;
-            false -> ok
-        end.
+  def jm_getPositionTopLeft(this, p_geographicMapInterfaceArray, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :xCellPosition, (JR.call(JR.lget(f, :layer), :jm_getXP, []) + -JR.lget(f, :x)))
+        JR.lset(f, :yCellPosition, (JR.call(JR.lget(f, :layer), :jm_getYP, []) + -JR.lget(f, :y)))
+        throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
+    end)
+  end
+
+  def jm_getPositionTopLeft(this, a1, a2, a3, a4), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_getPositionTopLeft, [this, a1, a2, a3, a4])
+
+
+  def jm_getPositionTopRight(this, p_geographicMapInterfaceArray, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :xCellPosition, ((JR.call(JR.lget(f, :layer), :jm_getXP, []) + -JR.lget(f, :x)) + JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
+        JR.lset(f, :yCellPosition, (JR.call(JR.lget(f, :layer), :jm_getYP, []) + -JR.lget(f, :y)))
+        throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
+    end)
+  end
+
+  def jm_getPositionTopRight(this, a1, a2, a3, a4), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_getPositionTopRight, [this, a1, a2, a3, a4])
+
+
+  def jm_getPositionBottomLeft(this, p_geographicMapInterfaceArray, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :xCellPosition, (JR.call(JR.lget(f, :layer), :jm_getXP, []) + -JR.lget(f, :x)))
+        JR.lset(f, :yCellPosition, ((JR.call(JR.lget(f, :layer), :jm_getYP, []) + -JR.lget(f, :y)) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
+    end)
+  end
+
+  def jm_getPositionBottomLeft(this, a1, a2, a3, a4), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_getPositionBottomLeft, [this, a1, a2, a3, a4])
+
+
+  def jm_getPositionBottomRight(this, p_geographicMapInterfaceArray, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :xCellPosition, ((JR.call(JR.lget(f, :layer), :jm_getXP, []) + -JR.lget(f, :x)) + JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
+        JR.lset(f, :yCellPosition, ((JR.call(JR.lget(f, :layer), :jm_getYP, []) + -JR.lget(f, :y)) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
+    end)
+  end
+
+  def jm_getPositionBottomRight(this, a1, a2, a3, a4), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_getPositionBottomRight, [this, a1, a2, a3, a4])
+
+
+  def jm_getLeftPosition(this, p_geographicMapInterfaceArray, p_layer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :layer, p_layer)
+        JR.lset(f, :xCellPosition, JR.call(JR.lget(f, :layer), :jm_getXP, []))
+        JR.lset(f, :yCellPosition, (JR.call(JR.lget(f, :layer), :jm_getYP, []) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
+    end)
+  end
+
+
+  def jm_getRightPosition(this, p_geographicMapInterfaceArray, p_layer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :layer, p_layer)
+        JR.lset(f, :xCellPosition, (JR.call(JR.lget(f, :layer), :jm_getXP, []) + JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
+        JR.lset(f, :yCellPosition, (JR.call(JR.lget(f, :layer), :jm_getYP, []) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.lset(f, :topLeftGeographicMapCellPosition, JR.call(this, :jm_getPositionTopLeft, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :layer), JR.lget(f, :x), JR.lget(f, :y)]))
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :topLeftGeographicMapCellPosition), JR.lget(f, :velocityProperties), JR.lget(f, :layer)]))
+        if (JR.lget(f, :geographicMapCellPosition) == SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
+        end
+        JR.lset(f, :topRightGeographicMapCellPosition, JR.call(this, :jm_getPositionTopRight, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :layer), JR.lget(f, :x), JR.lget(f, :y)]))
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :topRightGeographicMapCellPosition), JR.lget(f, :velocityProperties), JR.lget(f, :layer)]))
+        if (JR.lget(f, :geographicMapCellPosition) == SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
+        end
+        JR.lset(f, :bottomLeftGeographicMapCellPosition, JR.call(this, :jm_getPositionBottomLeft, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :layer), JR.lget(f, :x), JR.lget(f, :y)]))
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :bottomLeftGeographicMapCellPosition), JR.lget(f, :velocityProperties), JR.lget(f, :layer)]))
+        if (JR.lget(f, :geographicMapCellPosition) == SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
+        end
+        JR.lset(f, :bottomRightGeographicMapCellPosition, JR.call(this, :jm_getPositionBottomRight, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :layer), JR.lget(f, :x), JR.lget(f, :y)]))
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :bottomRightGeographicMapCellPosition), JR.lget(f, :velocityProperties), JR.lget(f, :layer)]))
+        if (JR.lget(f, :geographicMapCellPosition) == SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            nil
+        else
+            nil
+        end
+        throw({:jreturn, JR.lget(f, :geographicMapCellPosition)})
+    end)
+  end
+
+  def jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(this, a1, a2, a3, a4, a5, a6), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation, [this, a1, a2, a3, a4, a5, a6])
+
+
+  def jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition, p_velocityProperties, p_layer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :layer, p_layer)
+        if (JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            JR.lset(f, :possibleStepGeographicMapCellPosition, JR.lget(f, :geographicMapCellPosition))
+            JR.lset(f, :tiledLayer, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getAllBinaryTiledLayer, []))
+            if ((((JR.call(JR.lget(f, :possibleStepGeographicMapCellPosition), :jm_getColumn, []) > 0) && (JR.call(JR.lget(f, :possibleStepGeographicMapCellPosition), :jm_getRow, []) > 0)) && (JR.call(JR.lget(f, :possibleStepGeographicMapCellPosition), :jm_getColumn, []) < JR.call(JR.lget(f, :tiledLayer), :jm_getColumns, []))) && (JR.call(JR.lget(f, :possibleStepGeographicMapCellPosition), :jm_getRow, []) < JR.call(JR.lget(f, :tiledLayer), :jm_getRows, []))) do
+                JR.call(JR.get(this, :geographicMapBehavior), :jm_getCellTypeAt, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :possibleStepGeographicMapCellPosition)])
+                JR.lset(f, :hasSolidBlock, JR.call(this, :jm_hasSolidBlock, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray)]))
+                JR.lset(f, :hasOffMap, JR.call(this, :jm_isOffMap, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray)]))
+                if (JR.lget(f, :hasSolidBlock) || JR.lget(f, :hasOffMap)) do
+                    JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+                    throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
+                else
+                    JR.put(this, :previousGeographicMapCellPosition, JR.lget(f, :possibleStepGeographicMapCellPosition))
+                    throw({:jreturn, JR.lget(f, :possibleStepGeographicMapCellPosition)})
+                end
+            end
+        else
+            nil
+        end
+        JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
+    end)
+  end
+
+
+  def jm_moveAndLand(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition, p_velocityProperties, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        if (JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            JR.lset(f, :topViewCharacterInterface, (JR.lget(f, :layer)))
+            JR.call(JR.lget(f, :topViewCharacterInterface), :jm_terrainMove, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :x), JR.lget(f, :y)])
+        else
+            nil
+        end
+    end)
+  end
+
+  def jm_moveAndLand(this, a1, a2, a3, a4, a5, a6, a7), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_moveAndLand, [this, a1, a2, a3, a4, a5, a6, a7])
+
+
+  def jm_move(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :velocityProperties), JR.lget(f, :layer), JR.lget(f, :x), JR.lget(f, :y)]))
+        JR.call(this, :jm_moveAndLand, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :geographicMapCellPosition), JR.lget(f, :velocityProperties), JR.lget(f, :layer), JR.lget(f, :x), JR.lget(f, :y)])
+        if (JR.lget(f, :geographicMapCellPosition) == SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
+        end
+    end)
+  end
+
+  def jm_move(this, a1, a2, a3, a4, a5, a6), do: JR.scall(GeographicMapTopViewLayerBehavior, :jm_move, [this, a1, a2, a3, a4, a5, a6])
+
+
+  def jm_left(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :layer, p_layer)
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getLeftPosition, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :layer)]))
+        if (JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            JR.lset(f, :possibleStepGeographicMapCellPosition, JR.call(JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getGeographicMapCellPositionFactory, []), :jm_getAt, [JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []), (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) - 1)]))
+            JR.call(JR.get(this, :geographicMapBehavior), :jm_getCellTypeAt, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :possibleStepGeographicMapCellPosition)])
+            JR.lset(f, :hasSolidBlock, JR.call(this, :jm_hasSolidBlock, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray)]))
+            if JR.lget(f, :hasSolidBlock) do
+                if JR.get(this, :autoStepBlocks) do
+                    JR.lset(f, :topViewCharacterInterface, (JR.lget(f, :layer)))
+                    JR.call(JR.lget(f, :topViewCharacterInterface), :jm_leftp, [])
+                else
+                    JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
+                end
+            else
+                JR.lset(f, :topViewCharacterInterface, (JR.lget(f, :layer)))
+                JR.call(JR.lget(f, :topViewCharacterInterface), :jm_leftp, [])
+            end
+        end
+    end)
+  end
+
+
+  def jm_right(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :velocityProperties, p_velocityProperties)
+      JR.lset(f, :layer, p_layer)
+        JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getRightPosition, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :layer)]))
+        if (JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            JR.lset(f, :possibleStepGeographicMapCellPosition, JR.call(JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getGeographicMapCellPositionFactory, []), :jm_getAt, [JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []), (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) - 1)]))
+            JR.call(JR.get(this, :geographicMapBehavior), :jm_getCellTypeAt, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :possibleStepGeographicMapCellPosition)])
+            JR.lset(f, :hasSolidBlock, JR.call(this, :jm_hasSolidBlock, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray)]))
+            if JR.lget(f, :hasSolidBlock) do
+                if JR.get(this, :autoStepBlocks) do
+                    JR.lset(f, :topViewCharacterInterface, (JR.lget(f, :layer)))
+                    JR.call(JR.lget(f, :topViewCharacterInterface), :jm_rightp, [])
+                else
+                    JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
+                end
+            else
+                JR.lset(f, :topViewCharacterInterface, (JR.lget(f, :layer)))
+                JR.call(JR.lget(f, :topViewCharacterInterface), :jm_rightp, [])
+            end
+        end
+    end)
+  end
+end
+
 

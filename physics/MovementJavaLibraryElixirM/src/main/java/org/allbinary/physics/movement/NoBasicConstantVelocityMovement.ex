@@ -24,6 +24,12 @@ defmodule NoBasicConstantVelocityMovement do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,12 +37,6 @@ defmodule NoBasicConstantVelocityMovement do
         BasicConstantVelocityMovement.jinit(this, BasicDecimal.jstatic_ZERO_BIGDECIMAL(), BasicVelocityProperties.jnew())
         NoBasicConstantVelocityMovement.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

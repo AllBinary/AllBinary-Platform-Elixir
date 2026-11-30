@@ -15,6 +15,7 @@
 
 defmodule InitUpdatePaintableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [InitInterface, UpdateInterface, PaintableInterface]
 end
 
 

@@ -63,6 +63,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -75,12 +81,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
         JR.call(JR.get(this, :DEFAULT_CHILD_NAME_LIST), :jm_add, [GameInputMappingInstructionsCanvas.jstatic_NAME()])
         JR.call(JR.get(this, :DEFAULT_CHILD_NAME_LIST), :jm_add, [HighScoresCanvas.jstatic_NAME()])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

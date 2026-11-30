@@ -30,7 +30,13 @@ defmodule GameInputProcessorComposite do
   end
 
 
-  def jinit(this, p_name, p_gameInputProcessorInterface) do
+  def jnew(p_name, p_gameInputProcessorInterface) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_gameInputProcessorInterface)
+    this
+  end
+
+  def jinit(this, p_name, p_gameInputProcessorInterface) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +47,6 @@ defmodule GameInputProcessorComposite do
         JR.put(this, :name, JR.lget(f, :name))
         JR.put(this, :gameInputProcessorInterface, JR.lget(f, :gameInputProcessorInterface))
     end)
-  end
-
-  def jnew(p_name, p_gameInputProcessorInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_gameInputProcessorInterface)
-    this
   end
 
 

@@ -1,107 +1,133 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.platform
-% import java.util.Enumeration
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.EnumerationUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.platform
 
--module('BasicPlatormGeographicMapCellTypeFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicPlatormGeographicMapCellTypeFactory do
+  def jsuper(), do: GeographicMapCellTypeFactory
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapCellTypeFactory', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :enumerationUtil, nil)
+    JR.put(this, :BLOCK_CELL_TYPE, nil)
+    JR.put(this, :JUMP_THRU_CELL_TYPE, nil)
+    JR.put(this, :LADDER_CELL_TYPE, nil)
+    JR.put(this, :maxTileId, 0)
+        JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
+        
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
-    put({This, 'BLOCK_CELL_TYPE'}, undefined),
-    put({This, 'JUMP_THRU_CELL_TYPE'}, undefined),
-    put({This, 'LADDER_CELL_TYPE'}, undefined),
-    put({This, maxTileId}, 0),
-    ok.
+
+  def jnew(p_tileTypeToTileIdsMap, p_maxTileId) when is_integer(p_maxTileId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_tileTypeToTileIdsMap, p_maxTileId)
+    this
+  end
+
+  def jinit(this, p_tileTypeToTileIdsMap, p_maxTileId) when is_integer(p_maxTileId) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :tileTypeToTileIdsMap, p_tileTypeToTileIdsMap)
+      JR.lset(f, :maxTileId, p_maxTileId)
+      GeographicMapCellTypeFactory.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
+        JR.put(this, :maxTileId, JR.lget(f, :maxTileId))
+        GeographicMapCellType.jnew(0, 0)
+        JR.lset(f, :BLOCK_CELL_TYPE, BasicPlatormGeographicMapCellType.jm_createType(1))
+        JR.lset(f, :JUMP_THRU_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :LADDER_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :PLATFORM, "Platform")
+        JR.lset(f, :JUMP_TRHU, "JumpThru")
+        JR.lset(f, :LADDER, "Ladder")
+        JR.lset(f, :enumeration, JR.call(JR.lget(f, :tileTypeToTileIdsMap), :jm_keys, []))
+        JR.lset(f, :idsWithTypeList, nil)
+        JR.lset(f, :key, nil)
+        JR.lset(f, :basicPlatormGeographicMapCellType, nil)
+        JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [JR.lget(f, :enumeration)]) end, fn ->
+            JR.lset(f, :key, JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [JR.lget(f, :enumeration)]))
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.lget(f, :key), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
+            JR.lset(f, :idsWithTypeList, JR.call(JR.lget(f, :tileTypeToTileIdsMap), :jm_get, [JR.lget(f, :key)]))
+            JR.lset(f, :basicPlatormGeographicMapCellType, BasicPlatormGeographicMapCellType.jnew(JR.lget(f, :idsWithTypeList)))
+            if (JR.lget(f, :key) == JR.lget(f, :PLATFORM)) do
+                JR.lset(f, :BLOCK_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            end
+            if (JR.lget(f, :key) == JR.lget(f, :JUMP_TRHU)) do
+                JR.lset(f, :JUMP_THRU_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            end
+            if (JR.lget(f, :key) == JR.lget(f, :LADDER)) do
+                JR.lset(f, :LADDER_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            end
+        end)
+        JR.put(this, :BLOCK_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.put(this, :JUMP_THRU_CELL_TYPE, JR.lget(f, :JUMP_THRU_CELL_TYPE))
+        JR.put(this, :LADDER_CELL_TYPE, JR.lget(f, :LADDER_CELL_TYPE))
+        GeographicMapCellType.jnew(JR.int32(JR.get(this, :maxTileId) - 1), 0)
+        GeographicMapCellType.jnew(JR.int32(JR.get(this, :maxTileId) - 2), 0)
+    end)
+  end
 
 
-new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TileTypeToTileIdsMap, MaxTileId),
-    This.
+  def jm_getStartType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(JR.get(this, :maxTileId) - 1)})
+    end)
+  end
 
-'$init'(This, TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
-    'GeographicMapCellTypeFactory':'$init'(This),
-    init_fields(This),
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'INIT'})),
-        put({This, maxTileId}, MaxTileId),
-        'GeographicMapCellType':new(0, 0),
-        put({local, 'BLOCK_CELL_TYPE'}, 'BasicPlatormGeographicMapCellType':createType(1)),
-        put({local, 'JUMP_THRU_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'LADDER_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        PLATFORM = "Platform",
-        JUMP_TRHU = "JumpThru",
-        LADDER = "Ladder",
-        Enumeration = (get({TileTypeToTileIdsMap, '$class'})):keys(TileTypeToTileIdsMap),
-        put({local, idsWithTypeList}, undefined),
-        put({local, key}, undefined),
-        put({local, basicPlatormGeographicMapCellType}, undefined),
-        (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
-            put({local, key}, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({local, key}), This, get({CommonStrings, 'INIT'})),
-            put({local, idsWithTypeList}, (get({TileTypeToTileIdsMap, '$class'})):get(TileTypeToTileIdsMap, get({local, key}))),
-            put({local, basicPlatormGeographicMapCellType}, 'BasicPlatormGeographicMapCellType':new(get({local, idsWithTypeList}))),
-            case (get({local, key}) =:= PLATFORM) of
-                true ->
-                put({local, 'BLOCK_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false -> ok
-            end,
-            case (get({local, key}) =:= JUMP_TRHU) of
-                true ->
-                put({local, 'JUMP_THRU_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false -> ok
-            end,
-            case (get({local, key}) =:= LADDER) of
-                true ->
-                put({local, 'LADDER_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false -> ok
-            end,
-            Loop();
-        false -> ok end end)(),
-        put({This, 'BLOCK_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({This, 'JUMP_THRU_CELL_TYPE'}, get({local, 'JUMP_THRU_CELL_TYPE'})),
-        put({This, 'LADDER_CELL_TYPE'}, get({local, 'LADDER_CELL_TYPE'})),
-        'GeographicMapCellType':new((get({This, maxTileId}) - 1), 0),
-        'GeographicMapCellType':new((get({This, maxTileId}) - 2), 0).
 
-getStartType(This) ->
-        (get({This, maxTileId}) - 1).
+  def jm_getEndType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(JR.get(this, :maxTileId) - 2)})
+    end)
+  end
 
-getEndType(This) ->
-        (get({This, maxTileId}) - 2).
 
-getEmptyType(This) ->
-        0.
+  def jm_getEmptyType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
 
-isPath(This, CellType) ->
-        try
-        case ((get({CellType, '$class'})):getType(CellType) =:= 0) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+  def jm_isPath(this, p_cellType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellType, p_cellType)
+        if (JR.call(JR.lget(f, :cellType), :jm_getType, []) == 0) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

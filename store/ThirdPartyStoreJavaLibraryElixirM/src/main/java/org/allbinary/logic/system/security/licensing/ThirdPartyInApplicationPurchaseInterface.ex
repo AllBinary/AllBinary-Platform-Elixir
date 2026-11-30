@@ -60,7 +60,7 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
   end
 
 
-  def jm_onActivityResult(this, p_requestCode, p_resultCode, p_dataObject) do
+  def jm_onActivityResult(this, p_requestCode, p_resultCode, p_dataObject) when is_integer(p_requestCode) and is_integer(p_resultCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

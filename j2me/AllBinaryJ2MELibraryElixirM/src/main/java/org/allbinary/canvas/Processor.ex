@@ -56,7 +56,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Process
   end
 
 
-  def jm_processt(this, p_timeDelta) do
+  def jm_processt(this, p_timeDelta) when is_integer(p_timeDelta) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

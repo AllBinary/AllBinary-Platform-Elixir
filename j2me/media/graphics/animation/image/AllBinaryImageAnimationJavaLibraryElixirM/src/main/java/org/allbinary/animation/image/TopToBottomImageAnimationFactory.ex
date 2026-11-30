@@ -24,6 +24,12 @@ defmodule TopToBottomImageAnimationFactory do
   end
 
 
+  def jnew(p_image, p_sequenceArray, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_sequenceArray, p_animationBehaviorFactory)
+    this
+  end
+
   def jinit(this, p_image, p_sequenceArray, p_animationBehaviorFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,14 +42,8 @@ defmodule TopToBottomImageAnimationFactory do
     end)
   end
 
-  def jnew(p_image, p_sequenceArray, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_sequenceArray, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -53,6 +53,8 @@ defmodule TopToBottomImageAnimationFactory do
         throw({:jreturn, TopToBottomImageAnimation.jnew(JR.lget(f, :scaledImage), JR.call(this, :jm_getSequenceArray, []), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
     end)
   end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
 end
 
 

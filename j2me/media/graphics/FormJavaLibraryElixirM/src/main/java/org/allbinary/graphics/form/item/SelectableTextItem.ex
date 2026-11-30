@@ -24,7 +24,13 @@ defmodule SelectableTextItem do
   end
 
 
-  def jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ defmodule SelectableTextItem do
     end)
   end
 
-  def jnew(p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
-  end
-
 
   def jm_isFocusable(this) do
     JR.method(fn ->
@@ -55,7 +55,7 @@ defmodule SelectableTextItem do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,6 +71,8 @@ defmodule SelectableTextItem do
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getLabel, []), JR.int32(JR.lget(f, :x) + 2), JR.lget(f, :y), 0])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ABTextItem, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

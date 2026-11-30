@@ -1,99 +1,160 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.hud.basic
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.graphics.opengles.OpenGLFeatureUtil
-% import org.allbinary.game.graphics.hud.BasicHud
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.logic.math.MathUtil
-% import org.allbinary.logic.math.PrimitiveLongSingleton
-% import org.allbinary.logic.math.PrimitiveLongUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
 
--module('VelocityWidget').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule VelocityWidget do
+  def jsuper(), do: BasicHud
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicHud', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :KILOMETERS_PER_HOUR_STR, nil)
+    JR.put(this, :totalChars, 0)
+    JR.put(this, :velocity, 0)
+    JR.put(this, :maxVelocity, 0)
+    JR.put(this, :string, nil)
+    JR.put(this, :totalDigits, 0)
+    JR.put(this, :powerOfTenVelocity, 0)
+    JR.put(this, :primitiveLongUtil, nil)
+    JR.put(this, :offset, 0)
+    JR.put(this, :offset2, 0)
+        JR.put(this, :KILOMETERS_PER_HOUR_STR, JR.afrom([?\s, ?k, ?m, ?/, ?h]))
+        JR.put(this, :totalChars, JR.alength(JR.get(this, :KILOMETERS_PER_HOUR_STR)))
+        
+        
+        JR.put(this, :string, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
+        JR.put(this, :totalDigits, 1)
+        
+        
+        JR.put(this, :offset, 0)
+        JR.put(this, :offset2, 0)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'KILOMETERS_PER_HOUR_STR'}, array:from_list([$\s, $k, $m, $/, $h])),
-    put({This, totalChars}, array:size(get({This, 'KILOMETERS_PER_HOUR_STR'}))),
-    put({This, velocity}, 0),
-    put({This, maxVelocity}, 0),
-    put({This, string}, get({'PrimitiveLongSingleton':getInstance(), 'ZERO'})),
-    put({This, totalDigits}, 1),
-    put({This, powerOfTenVelocity}, 0),
-    put({This, primitiveLongUtil}, undefined),
-    put({This, offset}, 0),
-    put({This, offset2}, 0),
-    ok.
+
+  def jnew(p_powerOfTenVelocity, p_location, p_direction, p_basicColor) when is_integer(p_powerOfTenVelocity) and is_integer(p_location) and is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_powerOfTenVelocity, p_location, p_direction, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_powerOfTenVelocity, p_location, p_direction, p_basicColor) when is_integer(p_powerOfTenVelocity) and is_integer(p_location) and is_integer(p_direction) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :powerOfTenVelocity, p_powerOfTenVelocity)
+      JR.lset(f, :location, p_location)
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :basicColor, p_basicColor)
+        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), 2, JR.lget(f, :basicColor))
+        VelocityWidget.jinitfields(this)
+        JR.put(this, :powerOfTenVelocity, JR.lget(f, :powerOfTenVelocity))
+        JR.put(this, :maxVelocity, JR.lget(f, :powerOfTenVelocity))
+        JR.put(this, :velocity, 0)
+        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.lget(f, :powerOfTenVelocity)))
+        JR.put(this, :updateMaxHeight, 14)
+    end)
+  end
 
 
-new(PowerOfTenVelocity, Location, Direction, BasicColor) when is_integer(PowerOfTenVelocity), is_integer(Location), is_integer(Direction) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PowerOfTenVelocity, Location, Direction, BasicColor),
-    This.
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * (((5 + JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.get(this, :powerOfTenVelocity)])) + 1))))
+        BasicHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.put(this, :offset, (MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.call(JR.get(this, :primitiveLongUtil), :jm_getMaxDigits, [])) + MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 2)))
+        JR.put(this, :offset2, ((JR.get(this, :offset) - MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.get(this, :totalDigits))) - MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 2)))
+    end)
+  end
 
-'$init'(This, PowerOfTenVelocity, Location, Direction, BasicColor) when is_integer(PowerOfTenVelocity), is_integer(Location), is_integer(Direction) ->
-        'BasicHud':'$init'(This, Location, Direction, 2, BasicColor),
-        init_fields(This),
-        put({This, powerOfTenVelocity}, PowerOfTenVelocity),
-        put({This, maxVelocity}, PowerOfTenVelocity),
-        put({This, velocity}, 0),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(PowerOfTenVelocity)),
-        put({This, updateMaxHeight}, 14).
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, updateMaxWidth}, ((get({Font, '$class'})):getSize(Font) * (((5 + (fun(Target_N66639) -> (get({Target_N66639, '$class'})):getTotalDigits(Target_N66639, get({This, powerOfTenVelocity})) end)('MathUtil':getInstance())) + 1)))),
-        'BasicHud':updateMeasurement(This, Graphics),
-        put({This, offset}, ('MyFontProcessor':defaultStringWidth(Font, (get({get({This, primitiveLongUtil}), '$class'})):getMaxDigits(get({This, primitiveLongUtil}))) + 'MyFontProcessor':defaultStringWidth(Font, 2))),
-        put({This, offset2}, ((get({This, offset}) - 'MyFontProcessor':defaultStringWidth(Font, get({This, totalDigits}))) - 'MyFontProcessor':defaultStringWidth(Font, 2))).
+  def jm_get(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :velocity)})
+    end)
+  end
 
-get(This) ->
-        get({This, velocity}).
 
-add(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, velocity}) + Value)).
+  def jm_add(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+        JR.call(this, :jm_set, [JR.int32(JR.get(this, :velocity) + JR.lget(f, :value))])
+    end)
+  end
 
-set(This, Value) when is_integer(Value) ->
-        LastVelocity = get({This, velocity}),
-        put({This, velocity}, Value),
-        case (get({This, velocity}) > get({This, maxVelocity})) of
-            true ->
-            put({This, velocity}, 0);
-            false -> ok
-        end,
-        case (LastVelocity =/= get({This, velocity})) of
-            true ->
-            put({This, string}, (get({get({This, primitiveLongUtil}), '$class'})):getCharArray(get({This, primitiveLongUtil}), (get({This, velocity}) * 18))),
-            case (fun(Target_N67337) -> (get({Target_N67337, '$class'})):isAnyThreed(Target_N67337) end)('OpenGLFeatureUtil':getInstance()) of
-                true ->
-                put({This, totalDigits}, ((get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})) + 1));
-                false ->
-                put({This, totalDigits}, (get({get({This, primitiveLongUtil}), '$class'})):getCurrentTotalDigits(get({This, primitiveLongUtil})))
-            end,
-            put({This, myFontProcessor}, get({This, updateMyFontProcessor}));
-            false -> ok
-        end.
+  def jm_add(this, a1), do: JR.scall(BasicHud, :jm_add, [this, a1])
 
-reduce(This, Value) when is_integer(Value) ->
-        (get({This, '$class'})):set(This, (get({This, velocity}) - Value)).
 
-paint(This, Graphics) ->
-        'BasicHud':paintDXY(This, Graphics, get({This, string}), 0, get({This, totalDigits}), get({This, 'KILOMETERS_PER_HOUR_STR'}), 0, get({This, totalChars}), get({This, offset2}), get({This, offset})).
+  def jm_set(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+        JR.lset(f, :lastVelocity, JR.get(this, :velocity))
+        JR.put(this, :velocity, JR.lget(f, :value))
+        if (JR.get(this, :velocity) > JR.get(this, :maxVelocity)) do
+            JR.put(this, :velocity, 0)
+        end
+        if (JR.lget(f, :lastVelocity) != JR.get(this, :velocity)) do
+            JR.put(this, :string, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.int32(JR.get(this, :velocity) * 18)]))
+            if JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) do
+                JR.put(this, :totalDigits, (JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []) + 1))
+            else
+                JR.put(this, :totalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
+            end
+            JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        end
+    end)
+  end
+
+  def jm_set(this, a1), do: JR.scall(BasicHud, :jm_set, [this, a1])
+
+
+  def jm_reduce(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+        JR.call(this, :jm_set, [JR.int32(JR.get(this, :velocity) - JR.lget(f, :value))])
+    end)
+  end
+
+  def jm_reduce(this, a1), do: JR.scall(BasicHud, :jm_reduce, [this, a1])
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        BasicHud.jm_paintDXY(this, JR.lget(f, :graphics), JR.get(this, :string), 0, JR.get(this, :totalDigits), JR.get(this, :KILOMETERS_PER_HOUR_STR), 0, JR.get(this, :totalChars), JR.get(this, :offset2), JR.get(this, :offset))
+    end)
+  end
+end
+
 

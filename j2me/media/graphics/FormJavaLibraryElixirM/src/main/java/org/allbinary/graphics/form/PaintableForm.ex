@@ -36,7 +36,13 @@ def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE
   end
 
 
-  def jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -48,12 +54,6 @@ def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE
         PaintableForm.jinitfields(this)
         JR.call(this, :jm_setSelectedIndex, [0])
     end)
-  end
-
-  def jnew(p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

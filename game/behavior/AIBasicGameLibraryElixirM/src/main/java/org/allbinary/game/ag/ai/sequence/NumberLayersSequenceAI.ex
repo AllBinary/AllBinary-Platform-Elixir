@@ -26,7 +26,13 @@ defmodule NumberLayersSequenceAI do
   end
 
 
-  def jinit(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
+  def jnew(p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) when is_integer(p_numberOfEnemiesLeft) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
+  def jinit(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) when is_integer(p_numberOfEnemiesLeft) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ defmodule NumberLayersSequenceAI do
         NumberLayersSequenceAI.jinitfields(this)
         JR.put(this, :numberOfLayersLeft, JR.lget(f, :numberOfEnemiesLeft))
     end)
-  end
-
-  def jnew(p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

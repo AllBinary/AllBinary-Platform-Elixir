@@ -28,7 +28,13 @@ defmodule PlayerType do
   end
 
 
-  def jinit(this, p_name, p_value) do
+  def jnew(p_name, p_value) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_value) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_value)
+    this
+  end
+
+  def jinit(this, p_name, p_value) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_value) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule PlayerType do
         JR.put(this, :name, JR.lget(f, :name))
         JR.put(this, :id, JR.lget(f, :value))
     end)
-  end
-
-  def jnew(p_name, p_value) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_value)
-    this
   end
 
 

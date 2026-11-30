@@ -15,6 +15,7 @@
 
 defmodule Movement do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [MovementInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,6 +24,12 @@ defmodule Movement do
     nil
   end
 
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -34,14 +41,8 @@ defmodule Movement do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) do
+  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

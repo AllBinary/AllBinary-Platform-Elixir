@@ -1,70 +1,112 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.hud
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud
 
--module('LapInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LapInfo do
+  def jsuper(), do: JObject
+def jstatic_NULL_LAP_INFO(), do: JR.static_get(__MODULE__, :NULL_LAP_INFO, fn -> LapInfo.jnew(-1) end)
+  def jstatic_set_NULL_LAP_INFO(value), do: JR.static_put(__MODULE__, :NULL_LAP_INFO, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_LAP_INFO'}, 'LapInfo':new((-1))),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :numberOfLaps, 0)
+    JR.put(this, :totalLaps, 0)
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, numberOfLaps}, 0),
-    put({This, totalLaps}, 0),
-    ok.
+
+  def jnew(p_totalLaps) when is_integer(p_totalLaps) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_totalLaps)
+    this
+  end
+
+  def jinit(this, p_totalLaps) when is_integer(p_totalLaps) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :totalLaps, p_totalLaps)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :totalLaps, JR.lget(f, :totalLaps))
+        JR.put(this, :numberOfLaps, 1)
+    end)
+  end
 
 
-new(TotalLaps) when is_integer(TotalLaps) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TotalLaps),
-    This.
+  def jm_add(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.postinc(this, :numberOfLaps, 1)
+    end)
+  end
 
-'$init'(This, TotalLaps) when is_integer(TotalLaps) ->
-    init_fields(This),
-        put({This, totalLaps}, TotalLaps),
-        put({This, numberOfLaps}, 1).
 
-add(This) ->
-        put({This, numberOfLaps}, get({This, numberOfLaps}) + 1).
+  def jm_getCurrentLap(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :numberOfLaps)})
+    end)
+  end
 
-getCurrentLap(This) ->
-        get({This, numberOfLaps}).
 
-getTotalLaps(This) ->
-        get({This, totalLaps}).
+  def jm_getTotalLaps(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :totalLaps)})
+    end)
+  end
 
-isDone(This) ->
-        try
-        case (get({This, numberOfLaps}) >= get({This, totalLaps})) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "isDone: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isDone(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " CurrentLap: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getCurrentLap(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Total Laps: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getTotalLaps(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_isDone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :numberOfLaps) >= JR.get(this, :totalLaps)) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["isDone: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(this, :jm_isDone, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" CurrentLap: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getCurrentLap, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Total Laps: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getTotalLaps, [])])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+end
+
 

@@ -3,6 +3,7 @@
 
 defmodule GL11 do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GL10]
 end
 
 

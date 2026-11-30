@@ -15,6 +15,7 @@
 
 defmodule PlayerGameInputCompositeInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameInputInterface]
 
 
   def jm_getPlayerGameInput(this) do

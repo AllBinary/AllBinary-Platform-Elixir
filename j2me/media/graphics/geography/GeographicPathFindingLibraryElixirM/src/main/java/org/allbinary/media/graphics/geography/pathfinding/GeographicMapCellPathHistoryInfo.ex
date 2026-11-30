@@ -1,68 +1,153 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('GeographicMapCellPathHistoryInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapCellPathHistoryInfo do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, previousGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, previousOnPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, nextUnvisitedOnPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, nextOnPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, nextChosenOnPathGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :previousGeographicMapCellPosition, nil)
+    JR.put(this, :previousOnPathGeographicMapCellPosition, nil)
+    JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, nil)
+    JR.put(this, :nextOnPathGeographicMapCellPosition, nil)
+    JR.put(this, :nextChosenOnPathGeographicMapCellPosition, nil)
+        JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :previousOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :nextOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :nextChosenOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getPreviousGeographicMapCellPosition(This) ->
-        get({This, previousGeographicMapCellPosition}).
+  def jm_getPreviousGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :previousGeographicMapCellPosition)})
+    end)
+  end
 
-setPreviousGeographicMapCellPosition(This, PreviousGeographicMapCellPosition) ->
-        put({This, previousGeographicMapCellPosition}, PreviousGeographicMapCellPosition).
 
-getPreviousOnPathGeographicMapCellPosition(This) ->
-        get({This, previousOnPathGeographicMapCellPosition}).
+  def jm_setPreviousGeographicMapCellPosition(this, p_previousGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :previousGeographicMapCellPosition, p_previousGeographicMapCellPosition)
+        JR.put(this, :previousGeographicMapCellPosition, JR.lget(f, :previousGeographicMapCellPosition))
+    end)
+  end
 
-setPreviousOnPathGeographicMapCellPosition(This, PreviousOnPathGeographicMapCellPosition) ->
-        put({This, previousOnPathGeographicMapCellPosition}, PreviousOnPathGeographicMapCellPosition).
 
-getNextUnvisitedOnPathGeographicMapCellPosition(This) ->
-        get({This, nextUnvisitedOnPathGeographicMapCellPosition}).
+  def jm_getPreviousOnPathGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :previousOnPathGeographicMapCellPosition)})
+    end)
+  end
 
-setNextUnvisitedOnPathGeographicMapCellPosition(This, NextUnvisitedOnPathGeographicMapCellPosition) ->
-        put({This, nextUnvisitedOnPathGeographicMapCellPosition}, NextUnvisitedOnPathGeographicMapCellPosition).
 
-getNextOnPathGeographicMapCellPosition(This) ->
-        get({This, nextOnPathGeographicMapCellPosition}).
+  def jm_setPreviousOnPathGeographicMapCellPosition(this, p_previousOnPathGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :previousOnPathGeographicMapCellPosition, p_previousOnPathGeographicMapCellPosition)
+        JR.put(this, :previousOnPathGeographicMapCellPosition, JR.lget(f, :previousOnPathGeographicMapCellPosition))
+    end)
+  end
 
-setNextOnPathGeographicMapCellPosition(This, NextOnPathGeographicMapCellPosition) ->
-        put({This, nextOnPathGeographicMapCellPosition}, NextOnPathGeographicMapCellPosition).
 
-getNextChosenOnPathGeographicMapCellPosition(This) ->
-        get({This, nextChosenOnPathGeographicMapCellPosition}).
+  def jm_getNextUnvisitedOnPathGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :nextUnvisitedOnPathGeographicMapCellPosition)})
+    end)
+  end
 
-setNextChosenOnPathGeographicMapCellPosition(This, NextChosenOnPathGeographicMapCellPosition) ->
-        put({This, nextChosenOnPathGeographicMapCellPosition}, NextChosenOnPathGeographicMapCellPosition).
+
+  def jm_setNextUnvisitedOnPathGeographicMapCellPosition(this, p_nextUnvisitedOnPathGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :nextUnvisitedOnPathGeographicMapCellPosition, p_nextUnvisitedOnPathGeographicMapCellPosition)
+        JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, JR.lget(f, :nextUnvisitedOnPathGeographicMapCellPosition))
+    end)
+  end
+
+
+  def jm_getNextOnPathGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :nextOnPathGeographicMapCellPosition)})
+    end)
+  end
+
+
+  def jm_setNextOnPathGeographicMapCellPosition(this, p_nextOnPathGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :nextOnPathGeographicMapCellPosition, p_nextOnPathGeographicMapCellPosition)
+        JR.put(this, :nextOnPathGeographicMapCellPosition, JR.lget(f, :nextOnPathGeographicMapCellPosition))
+    end)
+  end
+
+
+  def jm_getNextChosenOnPathGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :nextChosenOnPathGeographicMapCellPosition)})
+    end)
+  end
+
+
+  def jm_setNextChosenOnPathGeographicMapCellPosition(this, p_nextChosenOnPathGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :nextChosenOnPathGeographicMapCellPosition, p_nextChosenOnPathGeographicMapCellPosition)
+        JR.put(this, :nextChosenOnPathGeographicMapCellPosition, JR.lget(f, :nextChosenOnPathGeographicMapCellPosition))
+    end)
+  end
+end
+
 

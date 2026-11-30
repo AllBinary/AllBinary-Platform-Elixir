@@ -34,6 +34,12 @@ def jstatic_NULL_RELATIVE_RELATIONSHIP(), do: JR.static_get(__MODULE__, :NULL_RE
   end
 
 
+  def jnew(p_point, p_typesAllowedList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_point, p_typesAllowedList)
+    this
+  end
+
   def jinit(this, p_point, p_typesAllowedList) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,12 +53,6 @@ def jstatic_NULL_RELATIVE_RELATIONSHIP(), do: JR.static_get(__MODULE__, :NULL_RE
         JR.put(this, :z, JR.call(JR.lget(f, :point), :jm_getZ, []))
         JR.put(this, :typesAllowedList, JR.lget(f, :typesAllowedList))
     end)
-  end
-
-  def jnew(p_point, p_typesAllowedList) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_point, p_typesAllowedList)
-    this
   end
 
 

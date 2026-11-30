@@ -45,7 +45,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenRel
   end
 
 
-  def jm_getScaleWH(this, p_aWidth, p_aHeight) do
+  def jm_getScaleWH(this, p_aWidth, p_aHeight) when is_integer(p_aWidth) and is_integer(p_aHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,7 +57,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenRel
   end
 
 
-  def jm_getScaleWHA(this, p_aWidth, p_aHeight, p_add) do
+  def jm_getScaleWHA(this, p_aWidth, p_aHeight, p_add) when is_integer(p_aWidth) and is_integer(p_aHeight) and is_integer(p_add) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,7 +79,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenRel
   end
 
 
-  def jm_getScaledHeight(this, p_aWidth, p_aHeight) do
+  def jm_getScaledHeight(this, p_aWidth, p_aHeight) when is_integer(p_aWidth) and is_integer(p_aHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,7 +91,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenRel
   end
 
 
-  def jm_getScaledHeightAdd(this, p_aWidth, p_aHeight, p_add) do
+  def jm_getScaledHeightAdd(this, p_aWidth, p_aHeight, p_add) when is_integer(p_aWidth) and is_integer(p_aHeight) and is_integer(p_add) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

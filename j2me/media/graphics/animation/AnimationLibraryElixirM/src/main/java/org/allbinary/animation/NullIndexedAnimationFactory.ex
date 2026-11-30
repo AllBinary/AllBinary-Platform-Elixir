@@ -15,6 +15,7 @@
 
 defmodule NullIndexedAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
 def jstatic_NULL_INDEXED_ANIMATION_ARRAY(), do: JR.static_get(__MODULE__, :NULL_INDEXED_ANIMATION_ARRAY, fn -> JR.anew(0, nil) end)
   def jstatic_set_NULL_INDEXED_ANIMATION_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_INDEXED_ANIMATION_ARRAY, value)
 def jstatic_NULL_INDEXED_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_INDEXED_ANIMATION_FACTORY, fn -> NullIndexedAnimationFactory.jnew() end)
@@ -30,6 +31,12 @@ def jstatic_NULL_INDEXED_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NUL
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +45,6 @@ def jstatic_NULL_INDEXED_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NUL
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -56,7 +57,7 @@ def jstatic_NULL_INDEXED_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NUL
   end
 
 
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

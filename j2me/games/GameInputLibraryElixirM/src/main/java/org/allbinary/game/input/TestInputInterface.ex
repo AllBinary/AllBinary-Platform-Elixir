@@ -15,6 +15,7 @@
 
 defmodule TestInputInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PaintableInterface]
 
 
   def jm_up(this) do

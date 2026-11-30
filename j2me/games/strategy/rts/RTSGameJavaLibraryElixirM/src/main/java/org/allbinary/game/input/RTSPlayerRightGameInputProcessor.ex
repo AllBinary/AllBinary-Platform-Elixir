@@ -1,40 +1,56 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import org.allbinary.game.input.event.GameKeyEvent
-% import org.allbinary.layer.AllBinaryLayerManager
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('RTSPlayerRightGameInputProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RTSPlayerRightGameInputProcessor do
+  def jsuper(), do: RTSPlayerGameInputProcessor
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RTSPlayerGameInputProcessor', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+
+  def jnew(p_rtsPlayerGameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rtsPlayerGameInput)
+    this
+  end
+
+  def jinit(this, p_rtsPlayerGameInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsPlayerGameInput, p_rtsPlayerGameInput)
+        RTSPlayerGameInputProcessor.jinit(this, JR.lget(f, :rtsPlayerGameInput))
+        RTSPlayerRightGameInputProcessor.jinitfields(this)
+    end)
+  end
 
 
-new(RtsPlayerGameInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RtsPlayerGameInput),
-    This.
+  def jm_processEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
+      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+        JR.call(JR.get(this, :rtsPlayerGameInput), :jm_right, [])
+    end)
+  end
+end
 
-'$init'(This, RtsPlayerGameInput) ->
-        'RTSPlayerGameInputProcessor':'$init'(This, RtsPlayerGameInput).
-
-% throws Exception
-processEvent(This, AllbinaryLayerManager, GameKeyEvent) ->
-        (get({get({This, rtsPlayerGameInput}), '$class'})):right(get({This, rtsPlayerGameInput})).
 

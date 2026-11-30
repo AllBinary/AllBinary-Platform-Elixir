@@ -30,6 +30,12 @@ defmodule CompositeGroup do
   end
 
 
+  def jnew(p_groupInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_groupInterface)
+    this
+  end
+
   def jinit(this, p_groupInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule CompositeGroup do
       jinitfields(this)
         JR.put(this, :groupInterface, JR.lget(f, :groupInterface))
     end)
-  end
-
-  def jnew(p_groupInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_groupInterface)
-    this
   end
 
 

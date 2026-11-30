@@ -32,7 +32,13 @@ defmodule TextFieldItemValidator do
   end
 
 
-  def jinit(this, p_textFieldItem, p_min, p_max, p_allowOnEmpty) do
+  def jnew(p_textFieldItem, p_min, p_max, p_allowOnEmpty) when is_integer(p_min) and is_integer(p_max) and is_boolean(p_allowOnEmpty) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_textFieldItem, p_min, p_max, p_allowOnEmpty)
+    this
+  end
+
+  def jinit(this, p_textFieldItem, p_min, p_max, p_allowOnEmpty) when is_integer(p_min) and is_integer(p_max) and is_boolean(p_allowOnEmpty) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +53,6 @@ defmodule TextFieldItemValidator do
         JR.put(this, :max, JR.lget(f, :max))
         JR.put(this, :allowOnEmpty, JR.lget(f, :allowOnEmpty))
     end)
-  end
-
-  def jnew(p_textFieldItem, p_min, p_max, p_allowOnEmpty) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_textFieldItem, p_min, p_max, p_allowOnEmpty)
-    this
   end
 
 

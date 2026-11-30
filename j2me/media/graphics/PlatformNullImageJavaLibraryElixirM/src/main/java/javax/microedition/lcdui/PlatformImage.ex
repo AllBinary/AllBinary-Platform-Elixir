@@ -47,7 +47,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_getSurfaceWidth(this, p_graphicsSurface2, p_width) do
+  def jm_getSurfaceWidth(this, p_graphicsSurface2, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,7 +59,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_getSurfaceHeight(this, p_graphicsSurface2, p_height) do
+  def jm_getSurfaceHeight(this, p_graphicsSurface2, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,7 +71,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_getWidth(this, p_image, p_width) do
+  def jm_getWidth(this, p_image, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,7 +83,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_getHeight(this, p_image, p_height) do
+  def jm_getHeight(this, p_image, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -95,7 +95,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_getGraphics(this, p_graphicsSurface, p_width, p_height, p_image) do
+  def jm_getGraphics(this, p_graphicsSurface, p_width, p_height, p_image) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -109,7 +109,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_drawImage(this, p_image, p_x, p_y, p_anchor, p_g2, p_g) do
+  def jm_drawImage(this, p_image, p_x, p_y, p_anchor, p_g2, p_g) when is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -125,7 +125,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_drawRegion(this, p_image, p_x_src, p_y_src, p_width, p_height, p_transform, p_x_dst, p_y_dst, p_anchor, p_g) do
+  def jm_drawRegion(this, p_image, p_x_src, p_y_src, p_width, p_height, p_transform, p_x_dst, p_y_dst, p_anchor, p_g) when is_integer(p_x_src) and is_integer(p_y_src) and is_integer(p_width) and is_integer(p_height) and is_integer(p_transform) and is_integer(p_x_dst) and is_integer(p_y_dst) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -145,7 +145,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_getRGB(this, p_argb, p_offset, p_scanlength, p_x, p_y, p_width, p_height, p_image) do
+  def jm_getRGB(this, p_argb, p_offset, p_scanlength, p_x, p_y, p_width, p_height, p_image) when is_integer(p_offset) and is_integer(p_scanlength) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -163,7 +163,7 @@ defmodule PlatformImage do
   end
 
 
-  def jm_setRGB(this, p_argb, p_offset, p_scanlength, p_x, p_y, p_width, p_height, p_image) do
+  def jm_setRGB(this, p_argb, p_offset, p_scanlength, p_x, p_y, p_width, p_height, p_image) when is_integer(p_offset) and is_integer(p_scanlength) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

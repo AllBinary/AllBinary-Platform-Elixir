@@ -1,64 +1,115 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2006 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2006 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathFindingNodeCostInfoFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PathFindingNodeCostInfoFactory do
+  def jsuper(), do: PathFindingNodeCostInfoFactoryBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PathFindingNodeCostInfoFactoryBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :pathFindingNodeCostInfoAdjacencyList, nil)
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, pathFindingNodeCostInfoAdjacencyList}, undefined),
-    ok.
+
+  def jnew(p_max) when is_integer(p_max) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_max)
+    this
+  end
+
+  def jinit(this, p_max) when is_integer(p_max) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :max, p_max)
+      PathFindingNodeCostInfoFactoryBase.jinit(this)
+      jinitfields(this)
+        JR.put(this, :pathFindingNodeCostInfoAdjacencyList, JR.anew_of(JR.lget(f, :max), fn -> JR.anew(JR.lget(f, :max), nil) end))
+    end)
+  end
 
 
-new(Max) when is_integer(Max) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Max),
-    This.
+  def jm_create(this, p_geographicMapInterface, p_goingToGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) when is_integer(p_costFromStart) and is_integer(p_costToEnd) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :goingToGeographicMapCellPosition, p_goingToGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :costFromStart, p_costFromStart)
+      JR.lset(f, :costToEnd, p_costToEnd)
+        JR.call(this, :jm_getInstance, [JR.lget(f, :goingToGeographicMapCellPosition), JR.lget(f, :geographicMapCellPosition), JR.lget(f, :costFromStart), JR.lget(f, :costToEnd)])
+    end)
+  end
 
-'$init'(This, Max) when is_integer(Max) ->
-    'PathFindingNodeCostInfoFactoryBase':'$init'(This),
-    init_fields(This),
-        put({This, pathFindingNodeCostInfoAdjacencyList}, array:new(Max, {default, array:new(Max, {default, undefined})})).
+  def jm_create(this, a1, a2, a3, a4, a5), do: JR.scall(PathFindingNodeCostInfoFactoryBase, :jm_create, [this, a1, a2, a3, a4, a5])
 
-% throws Exception
-create(This, GeographicMapInterface, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
-        (get({This, '$class'})):getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd).
 
-% throws Exception
-getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition, CostFromStart, CostToEnd) when is_integer(CostFromStart), is_integer(CostToEnd) ->
-        put({local, pathFindingNodeCostInfo}, (get({This, '$class'})):getInstance(This, GoingToGeographicMapCellPosition, GeographicMapCellPosition)),
-        case (get({local, pathFindingNodeCostInfo}) =:= undefined) of
-            true ->
-            put({local, pathFindingNodeCostInfo}, 'PathFindingNodeCostInfo':new(CostFromStart, CostToEnd)),
-            (get({get({local, pathFindingNodeCostInfo}), '$class'})):setCalculatedTotalCost(get({local, pathFindingNodeCostInfo})),
-            put({This, pathFindingNodeCostInfoAdjacencyList}, array:set((get({GeographicMapCellPosition, '$class'})):getId(GeographicMapCellPosition), array:set((get({GoingToGeographicMapCellPosition, '$class'})):getId(GoingToGeographicMapCellPosition), get({local, pathFindingNodeCostInfo}), array:get((get({GeographicMapCellPosition, '$class'})):getId(GeographicMapCellPosition), get({This, pathFindingNodeCostInfoAdjacencyList}))), get({This, pathFindingNodeCostInfoAdjacencyList})));
-            false ->
-            (get({get({local, pathFindingNodeCostInfo}), '$class'})):setCostFromStart(get({local, pathFindingNodeCostInfo}), CostFromStart),
-            (get({get({local, pathFindingNodeCostInfo}), '$class'})):setCostToEnd(get({local, pathFindingNodeCostInfo}), CostToEnd),
-            (get({get({local, pathFindingNodeCostInfo}), '$class'})):setCalculatedTotalCost(get({local, pathFindingNodeCostInfo}))
-        end,
-        get({local, pathFindingNodeCostInfo}).
+  def jm_getInstance(this, p_goingToGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) when is_integer(p_costFromStart) and is_integer(p_costToEnd) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :goingToGeographicMapCellPosition, p_goingToGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :costFromStart, p_costFromStart)
+      JR.lset(f, :costToEnd, p_costToEnd)
+        JR.lset(f, :pathFindingNodeCostInfo, JR.call(this, :jm_getInstance, [JR.lget(f, :goingToGeographicMapCellPosition), JR.lget(f, :geographicMapCellPosition)]))
+        if (JR.lget(f, :pathFindingNodeCostInfo) == nil) do
+            JR.lset(f, :pathFindingNodeCostInfo, PathFindingNodeCostInfo.jnew(JR.lget(f, :costFromStart), JR.lget(f, :costToEnd)))
+            JR.call(JR.lget(f, :pathFindingNodeCostInfo), :jm_setCalculatedTotalCost, [])
+            JR.aset(JR.aget(JR.get(this, :pathFindingNodeCostInfoAdjacencyList), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getId, [])), JR.call(JR.lget(f, :goingToGeographicMapCellPosition), :jm_getId, []), JR.lget(f, :pathFindingNodeCostInfo))
+        else
+            JR.call(JR.lget(f, :pathFindingNodeCostInfo), :jm_setCostFromStart, [JR.lget(f, :costFromStart)])
+            JR.call(JR.lget(f, :pathFindingNodeCostInfo), :jm_setCostToEnd, [JR.lget(f, :costToEnd)])
+            JR.call(JR.lget(f, :pathFindingNodeCostInfo), :jm_setCalculatedTotalCost, [])
+        end
+        throw({:jreturn, JR.lget(f, :pathFindingNodeCostInfo)})
+    end)
+  end
 
-getInstance(This, GoingToFromGeographicMapCellPosition, GeographicMapCellPosition) ->
-        array:get((get({GoingToFromGeographicMapCellPosition, '$class'})):getId(GoingToFromGeographicMapCellPosition), array:get((get({GeographicMapCellPosition, '$class'})):getId(GeographicMapCellPosition), get({This, pathFindingNodeCostInfoAdjacencyList}))).
+  def jm_getInstance(this, a1, a2, a3, a4), do: JR.scall(PathFindingNodeCostInfoFactoryBase, :jm_getInstance, [this, a1, a2, a3, a4])
 
-getTotalCost(This, GeographicMapInterface, ComingFromGeographicMapCellPosition, GeographicMapCellPosition) ->
-        get({(get({This, '$class'})):getInstance(This, ComingFromGeographicMapCellPosition, GeographicMapCellPosition), totalCostP}).
+
+  def jm_getInstance(this, p_goingToFromGeographicMapCellPosition, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :goingToFromGeographicMapCellPosition, p_goingToFromGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jreturn, JR.aget(JR.aget(JR.get(this, :pathFindingNodeCostInfoAdjacencyList), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getId, [])), JR.call(JR.lget(f, :goingToFromGeographicMapCellPosition), :jm_getId, []))})
+    end)
+  end
+
+
+  def jm_getTotalCost(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jreturn, JR.get(JR.call(this, :jm_getInstance, [JR.lget(f, :comingFromGeographicMapCellPosition), JR.lget(f, :geographicMapCellPosition)]), :totalCostP)})
+    end)
+  end
+end
+
 

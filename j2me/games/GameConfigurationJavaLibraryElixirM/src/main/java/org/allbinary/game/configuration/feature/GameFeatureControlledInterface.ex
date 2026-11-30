@@ -17,7 +17,7 @@ defmodule GameFeatureControlledInterface do
   def jsuper(), do: JObject
 
 
-  def jm_init(this, p_level) do
+  def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -38,7 +38,7 @@ defmodule GameFeatureControlledInterface do
   end
 
 
-  def jm_isLoadingLevel(this, p_level) do
+  def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

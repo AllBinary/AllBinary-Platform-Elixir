@@ -72,6 +72,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -95,12 +101,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
         JR.put(this, :MAX_GAME_OBJECTS, GameConfiguration.jnew("Max Game Objects", JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [20]), JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [1]), JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [50])))
         JR.put(this, :MAX_LAYERS, GameConfiguration.jnew("Max Layers", JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [20]), JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [1]), JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [50])))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -134,7 +134,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   end
 
 
-  def jm_setGameControlFidelity(this, p_gameControlFidelity) do
+  def jm_setGameControlFidelity(this, p_gameControlFidelity) when is_integer(p_gameControlFidelity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

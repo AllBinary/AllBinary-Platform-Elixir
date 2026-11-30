@@ -42,6 +42,12 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -56,12 +62,6 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
             throw({:jexception, JR.exception("Exception", "No Sound Provided!!")})
         end
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

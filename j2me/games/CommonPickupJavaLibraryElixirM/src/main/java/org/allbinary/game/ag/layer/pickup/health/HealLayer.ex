@@ -15,6 +15,7 @@
 
 defmodule HealLayer do
   def jsuper(), do: AllBinaryLayer
+  def jinterfaces(), do: [HealthVisitorInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,6 +25,12 @@ defmodule HealLayer do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,12 +38,6 @@ defmodule HealLayer do
         AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
         HealLayer.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

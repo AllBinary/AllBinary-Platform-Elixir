@@ -15,6 +15,7 @@
 
 defmodule LineAnimation do
   def jsuper(), do: Animation
+  def jinterfaces(), do: [ColorCompositeInterface, PositionInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule LineAnimation do
   end
 
 
+  def jnew(p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicColor)
+    this
+  end
+
   def jinit(this, p_basicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,14 +48,8 @@ defmodule LineAnimation do
     end)
   end
 
-  def jnew(p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicColor)
-    this
-  end
 
-
-  def jm_init(this, p_x, p_y) do
+  def jm_init(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -65,8 +66,10 @@ defmodule LineAnimation do
     end)
   end
 
+  def jm_init(this, a1, a2), do: JR.scall(Animation, :jm_init, [this, a1, a2])
 
-  def jm_setPosition(this, p_x, p_y, p_z) do
+
+  def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -84,8 +87,10 @@ defmodule LineAnimation do
     end)
   end
 
+  def jm_setPosition(this, a1, a2, a3), do: JR.scall(Animation, :jm_setPosition, [this, a1, a2, a3])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -98,6 +103,8 @@ defmodule LineAnimation do
         JR.call(JR.lget(f, :graphics), :jm_drawLine, [JR.aget(JR.aget(JR.lget(f, :currentLine), 0), 0), JR.aget(JR.aget(JR.lget(f, :currentLine), 0), 1), JR.aget(JR.aget(JR.lget(f, :currentLine), 1), 0), JR.aget(JR.aget(JR.lget(f, :currentLine), 1), 1)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_nextFrame(this) do

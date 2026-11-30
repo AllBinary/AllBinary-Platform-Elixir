@@ -28,7 +28,13 @@ defmodule CacheType do
   end
 
 
-  def jinit(this, p_vendor, p_type) do
+  def jnew(p_vendor, p_type) when (is_binary(p_vendor) or is_nil(p_vendor)) and (is_binary(p_type) or is_nil(p_type)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_vendor, p_type)
+    this
+  end
+
+  def jinit(this, p_vendor, p_type) when (is_binary(p_vendor) or is_nil(p_vendor)) and (is_binary(p_type) or is_nil(p_type)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule CacheType do
         JR.put(this, :vendor, JR.lget(f, :vendor))
         JR.put(this, :type, JR.lget(f, :type))
     end)
-  end
-
-  def jnew(p_vendor, p_type) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_vendor, p_type)
-    this
   end
 
 

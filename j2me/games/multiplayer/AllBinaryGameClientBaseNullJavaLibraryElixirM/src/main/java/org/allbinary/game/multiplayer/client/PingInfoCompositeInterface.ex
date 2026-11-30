@@ -17,7 +17,7 @@ defmodule PingInfoCompositeInterface do
   def jsuper(), do: JObject
 
 
-  def jm_setPingInfo(this, p_show) do
+  def jm_setPingInfo(this, p_show) when is_boolean(p_show) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -32,6 +32,12 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,14 +49,8 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+  def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -66,8 +66,10 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
     end)
   end
 
+  def jm_processStartMotionEvent(this, a1, a2, a3, a4), do: JR.scall(MotionRecognizer, :jm_processStartMotionEvent, [this, a1, a2, a3, a4])
 
-  def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+
+  def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,8 +85,10 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
     end)
   end
 
+  def jm_processEndMotionEvent(this, a1, a2, a3, a4), do: JR.scall(MotionRecognizer, :jm_processEndMotionEvent, [this, a1, a2, a3, a4])
 
-  def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) do
+
+  def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,6 +103,8 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
         JR.call(JR.get(this, :motionGestureRecognizer), :jm_processDraggedMotionEvent, [JR.lget(f, :point), JR.lget(f, :deviceId), JR.lget(f, :modifiers)])
     end)
   end
+
+  def jm_processDraggedMotionEvent(this, a1, a2, a3, a4), do: JR.scall(MotionRecognizer, :jm_processDraggedMotionEvent, [this, a1, a2, a3, a4])
 end
 
 

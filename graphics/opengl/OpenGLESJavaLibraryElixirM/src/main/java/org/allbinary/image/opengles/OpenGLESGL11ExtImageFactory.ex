@@ -1,41 +1,51 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import javax.microedition.lcdui.Image
-% import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
-% import org.allbinary.platform.opengles.PlatformTextureBaseFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLESGL11ExtImageFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OpenGLESGL11ExtImageFactory do
+  def jsuper(), do: OpenGLImageFactory
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('OpenGLImageFactory', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    OpenGLImageFactory.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'OpenGLImageFactory':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance(This, Image, BitmapFactory, TextureFactory) ->
-        'OpenGLESGL11ExtImage':new(Image, BitmapFactory, TextureFactory).
+  def jm_getInstance(this, p_image, p_bitmapFactory, p_textureFactory) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+      JR.lset(f, :bitmapFactory, p_bitmapFactory)
+      JR.lset(f, :textureFactory, p_textureFactory)
+        throw({:jreturn, OpenGLESGL11ExtImage.jnew(JR.lget(f, :image), JR.lget(f, :bitmapFactory), JR.lget(f, :textureFactory))})
+    end)
+  end
+end
+
 

@@ -15,6 +15,7 @@
 
 defmodule UpKeyEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onUpKeyEvent(this, p_keyAsInteger) do

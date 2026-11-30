@@ -1,41 +1,48 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.game.configuration.feature.GameFeature
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackGameFeature').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RaceTrackGameFeature do
+  def jsuper(), do: GameFeature
+def jstatic_MINI_MAP(), do: JR.static_get(__MODULE__, :MINI_MAP, fn -> RaceTrackGameFeature.jnew("Mini Map") end)
+  def jstatic_set_MINI_MAP(value), do: JR.static_put(__MODULE__, :MINI_MAP, value)
+def jstatic_AUTO_FINISH_AI(), do: JR.static_get(__MODULE__, :AUTO_FINISH_AI, fn -> RaceTrackGameFeature.jnew("Auto Finish AI") end)
+  def jstatic_set_AUTO_FINISH_AI(value), do: JR.static_put(__MODULE__, :AUTO_FINISH_AI, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GameFeature', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, 'MINI_MAP'}, 'RaceTrackGameFeature':new("Mini Map")),
-    put({?MODULE, 'AUTO_FINISH_AI'}, 'RaceTrackGameFeature':new("Auto Finish AI")),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(Name) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name),
-    This.
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
 
-'$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'GameFeature':'$init'(This, Name).
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+        GameFeature.jinit(this, JR.lget(f, :name))
+        RaceTrackGameFeature.jinitfields(this)
+    end)
+  end
+end
+
 

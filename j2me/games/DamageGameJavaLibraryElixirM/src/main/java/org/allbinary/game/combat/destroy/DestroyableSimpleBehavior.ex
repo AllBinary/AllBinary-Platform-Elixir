@@ -28,6 +28,12 @@ defmodule DestroyableSimpleBehavior do
   end
 
 
+  def jnew(p_ownerLayer) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayer)
+    this
+  end
+
   def jinit(this, p_ownerLayer) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule DestroyableSimpleBehavior do
       jinitfields(this)
         JR.put(this, :ownerLayer, JR.lget(f, :ownerLayer))
     end)
-  end
-
-  def jnew(p_ownerLayer) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayer)
-    this
   end
 
 
@@ -56,7 +56,7 @@ defmodule DestroyableSimpleBehavior do
   end
 
 
-  def jm_setDestroyed(this, p_destroyed) do
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,6 +68,8 @@ defmodule DestroyableSimpleBehavior do
         end
     end)
   end
+
+  def jm_setDestroyed(this, a1), do: JR.scall(DestroyableBaseBehavior, :jm_setDestroyed, [this, a1])
 end
 
 

@@ -26,6 +26,12 @@ defmodule GLHolder do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ defmodule GLHolder do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -54,7 +54,7 @@ defmodule GLHolder do
   end
 
 
-  def jm_runOnSurfaceChanged(this, p_renderer, p_width, p_height) do
+  def jm_runOnSurfaceChanged(this, p_renderer, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

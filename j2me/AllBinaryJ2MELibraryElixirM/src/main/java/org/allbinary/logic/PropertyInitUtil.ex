@@ -37,7 +37,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PropertyI
   end
 
 
-  def jm_getInstance(p_value) do
+  def jm_getInstance(p_value) when is_integer(p_value) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

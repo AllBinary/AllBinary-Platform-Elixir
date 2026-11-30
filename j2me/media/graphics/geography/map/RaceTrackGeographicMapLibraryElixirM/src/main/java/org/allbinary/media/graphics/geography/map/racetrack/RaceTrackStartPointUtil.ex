@@ -1,46 +1,54 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackStartPointUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RaceTrackStartPointUtil do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-get(GeographicMapInterface, PathFindingInfo, Index) when is_integer(Index) ->
-        List = (get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
-        StartPathFindingNode = (get({List, '$class'})):get(List, Index),
-        GeographicMapCellPosition = get({StartPathFindingNode, geographicMapCellPosition}),
-        Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-        (fun(Target_N66067) -> (get({Target_N66067, '$class'})):createXY(Target_N66067, (get({Point, '$class'})):getX(Point), ((get({Point, '$class'})):getY(Point) + (fun(Target_N66128) -> (get({Target_N66128, '$class'})):getHalfCellHeight(Target_N66128) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))) end)('PointFactory':getInstance()).
+  def jm_get(p_geographicMapInterface, p_pathFindingInfo, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :index, p_index)
+        JR.lset(f, :list, JR.call(JR.lget(f, :pathFindingInfo), :jm_getStartPathFindingNodeList, []))
+        JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+        JR.lset(f, :geographicMapCellPosition, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition))
+        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, []))
+        throw({:jreturn, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(JR.lget(f, :point), :jm_getX, []), (JR.call(JR.lget(f, :point), :jm_getY, []) + JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getHalfCellHeight, []))])})
+    end)
+  end
+end
+
 

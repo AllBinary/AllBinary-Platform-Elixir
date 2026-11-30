@@ -28,7 +28,13 @@ def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call
   end
 
 
-  def jinit(this, p_name) do
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,14 +47,8 @@ def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call
     end)
   end
 
-  def jnew(p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name)
-    this
-  end
 
-
-  def jm_getInstance(p_name) do
+  def jm_getInstance(p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -58,7 +58,7 @@ def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call
   end
 
 
-  def jm_add(p_name, p_gameFeature) do
+  def jm_add(p_name, p_gameFeature) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

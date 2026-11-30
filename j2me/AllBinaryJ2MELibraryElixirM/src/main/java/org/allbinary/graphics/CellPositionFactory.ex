@@ -45,6 +45,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -55,14 +61,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_columns, p_rows) do
+  def jm_init(this, p_columns, p_rows) when is_integer(p_columns) and is_integer(p_rows) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,7 +90,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
   end
 
 
-  def jm_getInstanceColRow(this, p_i_column, p_i_row) do
+  def jm_getInstanceColRow(this, p_i_column, p_i_row) when is_integer(p_i_column) and is_integer(p_i_row) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -110,7 +110,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
   end
 
 
-  def jm_createInstance(this, p_i_column, p_i_row) do
+  def jm_createInstance(this, p_i_column, p_i_row) when is_integer(p_i_column) and is_integer(p_i_row) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

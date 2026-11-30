@@ -24,6 +24,12 @@ defmodule AbFileLocalInputStream do
   end
 
 
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
+
   def jinit(this, p_file) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule AbFileLocalInputStream do
         AbFileInputStream.jinit(this, JR.call(AbFileNativeUtil.jm_get(JR.lget(f, :file)), :jm_getPath, []))
         AbFileLocalInputStream.jinitfields(this)
     end)
-  end
-
-  def jnew(p_file) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_file)
-    this
   end
 end
 

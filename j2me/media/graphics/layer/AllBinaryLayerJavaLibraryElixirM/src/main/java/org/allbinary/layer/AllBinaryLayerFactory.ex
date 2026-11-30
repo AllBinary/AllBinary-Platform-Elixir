@@ -15,6 +15,7 @@
 
 defmodule AllBinaryLayerFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,6 +27,12 @@ defmodule AllBinaryLayerFactory do
   end
 
 
+  def jnew(p_rectangle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rectangle)
+    this
+  end
+
   def jinit(this, p_rectangle) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +42,6 @@ defmodule AllBinaryLayerFactory do
       jinitfields(this)
         JR.put(this, :rectangle, JR.lget(f, :rectangle))
     end)
-  end
-
-  def jnew(p_rectangle) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_rectangle)
-    this
   end
 
 

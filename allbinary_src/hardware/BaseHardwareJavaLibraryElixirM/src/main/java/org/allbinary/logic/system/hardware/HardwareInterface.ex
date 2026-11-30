@@ -17,7 +17,7 @@ defmodule HardwareInterface do
   def jsuper(), do: JObject
 
 
-  def jm_getComponent(this, p_index) do
+  def jm_getComponent(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -30,6 +30,12 @@ defmodule GameAdStateBase do
   end
 
 
+  def jnew(p_adConfiguration) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_adConfiguration)
+    this
+  end
+
   def jinit(this, p_adConfiguration) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule GameAdStateBase do
       jinitfields(this)
         JR.put(this, :adConfigurationP, JR.lget(f, :adConfiguration))
     end)
-  end
-
-  def jnew(p_adConfiguration) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_adConfiguration)
-    this
   end
 
 
@@ -80,7 +80,7 @@ defmodule GameAdStateBase do
   end
 
 
-  def jm_isShowingAtLocation(this, p_location) do
+  def jm_isShowingAtLocation(this, p_location) when is_integer(p_location) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -164,7 +164,7 @@ defmodule GameAdStateBase do
   end
 
 
-  def jm_playingAdStateWH(this, p_width, p_height) do
+  def jm_playingAdStateWH(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -186,7 +186,7 @@ defmodule GameAdStateBase do
   end
 
 
-  def jm_setGameIsReady(this, p_gameIsReady) do
+  def jm_setGameIsReady(this, p_gameIsReady) when is_boolean(p_gameIsReady) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -237,7 +237,7 @@ defmodule GameAdStateBase do
   end
 
 
-  def jm_setOkayToShowAds(this, p_okayToShowAds) do
+  def jm_setOkayToShowAds(this, p_okayToShowAds) when is_boolean(p_okayToShowAds) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

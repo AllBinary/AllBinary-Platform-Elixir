@@ -36,6 +36,12 @@ defmodule ImageSegmentAnimation do
   end
 
 
+  def jnew(p_image, p_sequenceArray, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_sequenceArray, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_image, p_sequenceArray, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -52,12 +58,6 @@ defmodule ImageSegmentAnimation do
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :drawHeight)))
         JR.put(this, :sequenceArray, JR.lget(f, :sequenceArray))
     end)
-  end
-
-  def jnew(p_image, p_sequenceArray, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_sequenceArray, p_animationBehavior)
-    this
   end
 
 
@@ -81,7 +81,7 @@ defmodule ImageSegmentAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,6 +90,8 @@ defmodule ImageSegmentAnimation do
         JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [JR.lget(f, :index)])
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(ImageAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do
@@ -133,7 +135,7 @@ defmodule ImageSegmentAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -144,6 +146,8 @@ defmodule ImageSegmentAnimation do
         nil
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageAnimation, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_getStartX(this) do
@@ -156,7 +160,7 @@ defmodule ImageSegmentAnimation do
   end
 
 
-  def jm_setStartX(this, p_startX) do
+  def jm_setStartX(this, p_startX) when is_integer(p_startX) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -165,6 +169,8 @@ defmodule ImageSegmentAnimation do
         JR.put(this, :startX, JR.lget(f, :startX))
     end)
   end
+
+  def jm_setStartX(this, a1), do: JR.scall(ImageAnimation, :jm_setStartX, [this, a1])
 
 
   def jm_getStartY(this) do
@@ -177,7 +183,7 @@ defmodule ImageSegmentAnimation do
   end
 
 
-  def jm_setStartY(this, p_startY) do
+  def jm_setStartY(this, p_startY) when is_integer(p_startY) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -186,6 +192,8 @@ defmodule ImageSegmentAnimation do
         JR.put(this, :startY, JR.lget(f, :startY))
     end)
   end
+
+  def jm_setStartY(this, a1), do: JR.scall(ImageAnimation, :jm_setStartY, [this, a1])
 
 
   def jm_getDrawWidth(this) do
@@ -198,7 +206,7 @@ defmodule ImageSegmentAnimation do
   end
 
 
-  def jm_setDrawWidth(this, p_drawWidth) do
+  def jm_setDrawWidth(this, p_drawWidth) when is_integer(p_drawWidth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -207,6 +215,8 @@ defmodule ImageSegmentAnimation do
         JR.put(this, :drawWidth, JR.lget(f, :drawWidth))
     end)
   end
+
+  def jm_setDrawWidth(this, a1), do: JR.scall(ImageAnimation, :jm_setDrawWidth, [this, a1])
 
 
   def jm_getDrawHeight(this) do
@@ -219,7 +229,7 @@ defmodule ImageSegmentAnimation do
   end
 
 
-  def jm_setDrawHeight(this, p_drawHeight) do
+  def jm_setDrawHeight(this, p_drawHeight) when is_integer(p_drawHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -228,6 +238,8 @@ defmodule ImageSegmentAnimation do
         JR.put(this, :drawHeight, JR.lget(f, :drawHeight))
     end)
   end
+
+  def jm_setDrawHeight(this, a1), do: JR.scall(ImageAnimation, :jm_setDrawHeight, [this, a1])
 end
 
 

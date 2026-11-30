@@ -1,93 +1,141 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.topview
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListS
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.topview
 
--module('BasicTopViewGeographicMapCellType').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicTopViewGeographicMapCellType do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, name}, undefined),
-    put({This, cost}, 0),
-    put({This, types}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :cost, 0)
+    JR.put(this, :types, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
 
-createType(Name, Type, Cost) when (is_list(Name) orelse Name =:= undefined), is_integer(Type), is_integer(Cost) ->
-        Types = 'BasicArrayListS':new(1),
-        (get({Types, '$class'})):add(Types, Type),
-        'BasicTopViewGeographicMapCellType':new(Name, Types, Cost).
+  def jm_createType(p_name, p_type, p_cost) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_type) and is_integer(p_cost) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :type, p_type)
+      JR.lset(f, :cost, p_cost)
+        JR.lset(f, :types, BasicArrayListS.jnew(1))
+        JR.call(JR.lget(f, :types), :jm_add, [JR.lget(f, :type)])
+        throw({:jreturn, BasicTopViewGeographicMapCellType.jnew(JR.lget(f, :name), JR.lget(f, :types), JR.lget(f, :cost))})
+    end)
+  end
 
-new(Name, Types, Cost) when (is_list(Name) orelse Name =:= undefined), is_integer(Cost) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, Types, Cost),
-    This.
 
-'$init'(This, Name, Types, Cost) when (is_list(Name) orelse Name =:= undefined), is_integer(Cost) ->
-    init_fields(This),
-        Size = (get({Types, '$class'})):size(Types),
-        TypeArray = array:new(Size, {default, 0}),
-        put({local, typeAsInteger}, undefined),
-        put({local, type}, 0),
-        lists:foreach(fun(Index) ->
-            put({local, typeAsInteger}, ((get({Types, '$class'})):get(Types, Index))),
-            put({local, type}, (get({get({local, typeAsInteger}), '$class'})):intValue(get({local, typeAsInteger}))),
-            case (array:get(get({local, type}), (fun(Target_N66538) -> (get({Target_N66538, '$class'})):getGeographicMapCellTypeArray(Target_N66538) end)('GeographicMapCellTypeFactory':getInstance())) =:= undefined) of
-                true ->
-                'RaceTrackGeographicMapCellType':new(Name, get({local, type}), Cost, 0);
-                false ->
-                ok
-            end,
-            array:set(Index, get({local, type}), TypeArray)
-        end, lists:seq(0, Size - 1)),
-        put({This, name}, Name),
-        put({This, cost}, Cost),
-        put({This, types}, TypeArray).
+  def jnew(p_name, p_types, p_cost) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_cost) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_types, p_cost)
+    this
+  end
 
-isType(This, Type) ->
-        (get({This, '$class'})):hasType(This, (get({Type, '$class'})):getType(Type)).
-
-hasType(This, Type) when is_integer(Type) ->
-        try
-        Size = array:size(get({This, types})),
-        lists:foreach(fun(Index) ->
-            case (array:get(Index, get({This, types})) =:= Type) of
-                true ->
-                throw({'$return', true});
-                false -> ok
+  def jinit(this, p_name, p_types, p_cost) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_cost) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :types, p_types)
+      JR.lset(f, :cost, p_cost)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :size, JR.call(JR.lget(f, :types), :jm_size, []))
+        JR.lset(f, :typeArray, JR.anew(JR.lget(f, :size), 0, "I"))
+        JR.lset(f, :typeAsInteger, nil)
+        JR.lset(f, :type, 0)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :typeAsInteger, (JR.call(JR.lget(f, :types), :jm_get, [JR.lget(f, :index)])))
+            JR.lset(f, :type, JR.call(JR.lget(f, :typeAsInteger), :jm_intValue, []))
+            if (JR.aget(JR.call(GeographicMapCellTypeFactory.jm_getInstance(), :jm_getGeographicMapCellTypeArray, []), JR.lget(f, :type)) == nil) do
+                RaceTrackGeographicMapCellType.jnew(JR.lget(f, :name), JR.lget(f, :type), JR.lget(f, :cost), 0)
+            else
+                nil
             end
-        end, lists:seq(0, Size - 1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            JR.aset(JR.lget(f, :typeArray), JR.lget(f, :index), JR.lget(f, :type))
+        end)
+        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :cost, JR.lget(f, :cost))
+        JR.put(this, :types, JR.lget(f, :typeArray))
+    end)
+  end
 
-getTypes(This) ->
-        get({This, types}).
 
-toString(This) ->
-        StringMaker = 'StringMaker':new(),
-        Size = array:size(get({This, types})),
-        lists:foreach(fun(Index) ->
-            (fun(Target_N67383) -> (get({Target_N67383, '$class'})):append(Target_N67383, get({'CommonSeps':getInstance(), 'COMMA'})) end)((get({StringMaker, '$class'})):appendint(StringMaker, array:get(Index, get({This, types}))))
-        end, lists:seq(0, Size - 1)),
-        (get({StringMaker, '$class'})):toString(StringMaker).
+  def jm_isType(this, p_type) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :type, p_type)
+        throw({:jreturn, JR.call(this, :jm_hasType, [JR.call(JR.lget(f, :type), :jm_getType, [])])})
+    end)
+  end
+
+
+  def jm_hasType(this, p_type) when is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :type, p_type)
+        JR.lset(f, :size, JR.alength(JR.get(this, :types)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            if (JR.aget(JR.get(this, :types), JR.lget(f, :index)) == JR.lget(f, :type)) do
+                throw({:jreturn, true})
+            end
+        end)
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getTypes(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :types)})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringMaker, StringMaker.jnew())
+        JR.lset(f, :size, JR.alength(JR.get(this, :types)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.call(JR.call(JR.lget(f, :stringMaker), :jm_appendint, [JR.aget(JR.get(this, :types), JR.lget(f, :index))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA)])
+        end)
+        throw({:jreturn, JR.call(JR.lget(f, :stringMaker), :jm_toString, [])})
+    end)
+  end
+end
+
 

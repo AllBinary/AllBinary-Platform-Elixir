@@ -27,7 +27,7 @@ defmodule LifeInterface do
   end
 
 
-  def jm_set(this, p_lives) do
+  def jm_set(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -48,7 +48,7 @@ defmodule LifeInterface do
   end
 
 
-  def jm_add(this, p_lives) do
+  def jm_add(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,7 +59,7 @@ defmodule LifeInterface do
   end
 
 
-  def jm_deaths(this, p_lives) do
+  def jm_deaths(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

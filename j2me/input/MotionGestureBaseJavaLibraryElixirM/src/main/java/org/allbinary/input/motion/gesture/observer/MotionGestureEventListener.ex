@@ -15,6 +15,7 @@
 
 defmodule MotionGestureEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BaseMotionGestureEventListener]
 
 
   def jm_onPressedMotionGestureEvent(this, p_ev) do

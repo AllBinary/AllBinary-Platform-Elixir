@@ -35,7 +35,7 @@ defmodule ForcedLogUtil do
   end
 
 
-  def jm_log(p_message, p_anyType) do
+  def jm_log(p_message, p_anyType) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

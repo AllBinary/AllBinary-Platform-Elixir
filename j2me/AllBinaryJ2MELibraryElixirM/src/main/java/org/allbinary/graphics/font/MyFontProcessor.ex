@@ -47,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyFontPro
   end
 
 
-  def jm_defaultStringWidth(p_font, p_size) do
+  def jm_defaultStringWidth(p_font, p_size) when is_integer(p_size) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

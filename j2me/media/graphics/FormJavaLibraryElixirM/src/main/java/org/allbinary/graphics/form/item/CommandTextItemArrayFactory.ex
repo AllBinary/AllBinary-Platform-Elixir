@@ -28,6 +28,12 @@ defmodule CommandTextItemArrayFactory do
   end
 
 
+  def jnew(p_visitorInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_visitorInterface)
+    this
+  end
+
   def jinit(this, p_visitorInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule CommandTextItemArrayFactory do
       jinitfields(this)
         JR.put(this, :visitorInterface, JR.lget(f, :visitorInterface))
     end)
-  end
-
-  def jnew(p_visitorInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_visitorInterface)
-    this
   end
 
 

@@ -30,6 +30,12 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,14 +47,8 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) do
+  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -62,8 +62,10 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
     end)
   end
 
+  def jm_init(this, a1, a2, a3), do: JR.scall(Movement, :jm_init, [this, a1, a2, a3])
 
-  def jm_moveOutsideRadius(this, p_layer, p_radius, p_angle, p_otherAngle) do
+
+  def jm_moveOutsideRadius(this, p_layer, p_radius, p_angle, p_otherAngle) when is_integer(p_radius) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,6 +81,8 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
         JR.call(JR.lget(f, :layer), :jm_moveDXYZ, [JR.lget(f, :xVector), JR.lget(f, :yVector), JR.lget(f, :zVector)])
     end)
   end
+
+  def jm_moveOutsideRadius(this, a1, a2, a3, a4), do: JR.scall(Movement, :jm_moveOutsideRadius, [this, a1, a2, a3, a4])
 
 
   def jm_process(this, p_layer) do

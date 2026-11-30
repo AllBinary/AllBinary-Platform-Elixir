@@ -46,7 +46,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Notific
   end
 
 
-  def jm_notify(this, p_command, p_resource, p_message) do
+  def jm_notify(this, p_command, p_resource, p_message) when (is_binary(p_resource) or is_nil(p_resource)) and (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

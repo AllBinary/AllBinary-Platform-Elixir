@@ -1,106 +1,313 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.waypoint
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.game.layer.WaypointBehaviorBase
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--module('Waypoint2LogHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule Waypoint2LogHelper do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Waypoint2LogHelper.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'Waypoint2LogHelper':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'Waypoint2LogHelper', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, Waypoint2LogHelper.jstatic_instance()})
+    end)
+  end
 
-initRange(This, AssociatedAdvancedRTSGameLayer, CloseRange, SensorRange) when is_integer(CloseRange), is_integer(SensorRange) ->
-        ok.
 
-processPossibleTarget(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, LayerInterface, AnotherTargetDistance, IsShorterThanCurrentTargetDistance, IsCurrentTargetDestroyed) when is_integer(AnotherTargetDistance), is_boolean(IsShorterThanCurrentTargetDistance), is_boolean(IsCurrentTargetDestroyed) ->
-        ok.
+  def jm_initRange(this, p_associatedAdvancedRTSGameLayer, p_closeRange, p_sensorRange) when is_integer(p_closeRange) and is_integer(p_sensorRange) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :closeRange, p_closeRange)
+      JR.lset(f, :sensorRange, p_sensorRange)
+        nil
+    end)
+  end
 
-processSetTarget(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
-        ok.
 
-processPossibleTargetCloser(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
-        ok.
+  def jm_processPossibleTarget(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_layerInterface, p_anotherTargetDistance, p_isShorterThanCurrentTargetDistance, p_isCurrentTargetDestroyed) when is_integer(p_anotherTargetDistance) and is_boolean(p_isShorterThanCurrentTargetDistance) and is_boolean(p_isCurrentTargetDestroyed) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+      JR.lset(f, :isShorterThanCurrentTargetDistance, p_isShorterThanCurrentTargetDistance)
+      JR.lset(f, :isCurrentTargetDestroyed, p_isCurrentTargetDestroyed)
+        nil
+    end)
+  end
 
-setTarget(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, LayerInterface, AnotherTargetDistance) when is_integer(AnotherTargetDistance) ->
-        ok.
 
-setTargetPath(This, AssociatedAdvancedRTSGameLayer) ->
-        ok.
+  def jm_processSetTarget(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_layerInterface, p_anotherTargetDistance) when is_integer(p_anotherTargetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+        nil
+    end)
+  end
 
-setTargetPathIgnoreNewPath(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2) ->
-        ok.
 
-processWaypoint(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, TargetLayer, Size) when is_integer(Size) ->
-        ok.
+  def jm_processPossibleTargetCloser(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_layerInterface, p_anotherTargetDistance) when is_integer(p_anotherTargetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+        nil
+    end)
+  end
 
-processWaypointTracked(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2) ->
-        ok.
 
-processWaypointTrackedVisit(This, AssociatedAdvancedRTSGameLayer, GeographicMapCellPosition) ->
-        ok.
+  def jm_setTarget(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_layerInterface, p_anotherTargetDistance) when is_integer(p_anotherTargetDistance) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+        nil
+    end)
+  end
 
-processWaypointTrackedWithoutProgress(This, AssociatedAdvancedRTSGameLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        ok.
 
-wander(This, AssociatedAdvancedRTSGameLayer) ->
-        ok.
+  def jm_setTargetPath(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        nil
+    end)
+  end
 
-targetDestroyed(This, AssociatedAdvancedRTSGameLayer) ->
-        ok.
 
-processTargeting(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        ok.
+  def jm_setTargetPathIgnoreNewPath(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+        nil
+    end)
+  end
 
-processTargetingNonWayPoint(This, AssociatedAdvancedRTSGameLayer, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        ok.
 
-removeWaypoint(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, WaypointLayer, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        ok.
+  def jm_processWaypoint(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_targetLayer, p_size) when is_integer(p_size) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :targetLayer, p_targetLayer)
+      JR.lset(f, :size, p_size)
+        nil
+    end)
+  end
 
-removeWaypointList(This, AssociatedAdvancedRTSGameLayer, UnitWaypointBehavior2, List) ->
-        ok.
 
-removeWaypointClear(This, AssociatedAdvancedRTSGameLayer) ->
-        ok.
+  def jm_processWaypointTracked(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+        nil
+    end)
+  end
 
-clearTarget(This, AssociatedAdvancedRTSGameLayer) ->
-        ok.
 
-addWaypointFromUser(This, AssociatedAdvancedRTSGameLayer, AdvancedRTSGameLayer) ->
-        ok.
+  def jm_processWaypointTrackedVisit(this, p_associatedAdvancedRTSGameLayer, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        nil
+    end)
+  end
 
-targetMovedSoRetarget(This, AssociatedAdvancedRTSGameLayer) ->
-        ok.
+
+  def jm_processWaypointTrackedWithoutProgress(this, p_associatedAdvancedRTSGameLayer, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :reason, p_reason)
+        nil
+    end)
+  end
+
+
+  def jm_wander(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        nil
+    end)
+  end
+
+
+  def jm_targetDestroyed(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        nil
+    end)
+  end
+
+
+  def jm_processTargeting(this, p_associatedAdvancedRTSGameLayer, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        nil
+    end)
+  end
+
+
+  def jm_processTargetingNonWayPoint(this, p_associatedAdvancedRTSGameLayer, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        nil
+    end)
+  end
+
+
+  def jm_removeWaypoint(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_waypointLayer, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :waypointLayer, p_waypointLayer)
+      JR.lset(f, :reason, p_reason)
+        nil
+    end)
+  end
+
+
+  def jm_removeWaypointList(this, p_associatedAdvancedRTSGameLayer, p_unitWaypointBehavior2, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :unitWaypointBehavior2, p_unitWaypointBehavior2)
+      JR.lset(f, :list, p_list)
+        nil
+    end)
+  end
+
+
+  def jm_removeWaypointClear(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        nil
+    end)
+  end
+
+
+  def jm_clearTarget(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        nil
+    end)
+  end
+
+
+  def jm_addWaypointFromUser(this, p_associatedAdvancedRTSGameLayer, p_advancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+      JR.lset(f, :advancedRTSGameLayer, p_advancedRTSGameLayer)
+        nil
+    end)
+  end
+
+
+  def jm_targetMovedSoRetarget(this, p_associatedAdvancedRTSGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
+        nil
+    end)
+  end
+end
+
 

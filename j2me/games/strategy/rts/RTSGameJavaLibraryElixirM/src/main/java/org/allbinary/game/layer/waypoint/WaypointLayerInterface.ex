@@ -1,102 +1,251 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.waypoint
-% import org.allbinary.animation.caption.CaptionAnimationHelperBase
-% import org.allbinary.game.layer.WaypointBehaviorBase
-% import org.allbinary.game.tracking.TrackingEvent
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--module('WaypointLayerInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule WaypointLayerInterface do
+  def jsuper(), do: JObject
 
 
-% throws Exception
-init(This, GeographicMapCellHistory, GeographicMapCellPositionBasicArrayList) ->
-    erlang:error({abstract_method, init}).
+  def jm_init(this, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
+      throw({:jexception, JR.exception("AbstractMethodError", "init")})
+    end)
+  end
 
-getMoveOutOfBuildAreaPath(This, GeographicMapCellPosition) ->
-    erlang:error({abstract_method, getMoveOutOfBuildAreaPath}).
 
-% throws Exception
-setClosestGeographicMapCellHistory(This, PathsList) ->
-    erlang:error({abstract_method, setClosestGeographicMapCellHistory}).
+  def jm_getMoveOutOfBuildAreaPath(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      throw({:jexception, JR.exception("AbstractMethodError", "getMoveOutOfBuildAreaPath")})
+    end)
+  end
 
-teleportTo(This, GeographicMapCellPosition) ->
-    erlang:error({abstract_method, teleportTo}).
 
-% throws Exception
-setLoad(This, Resource) when is_integer(Resource) ->
-    erlang:error({abstract_method, setLoad}).
+  def jm_setClosestGeographicMapCellHistory(this, p_pathsList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathsList, p_pathsList)
+      throw({:jexception, JR.exception("AbstractMethodError", "setClosestGeographicMapCellHistory")})
+    end)
+  end
 
-% throws Exception
-getSurroundingGeographicMapCellPositionList(This) ->
-    erlang:error({abstract_method, getSurroundingGeographicMapCellPositionList}).
 
-isSelected(This) ->
-    erlang:error({abstract_method, isSelected}).
+  def jm_teleportTo(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      throw({:jexception, JR.exception("AbstractMethodError", "teleportTo")})
+    end)
+  end
 
-shouldAddWaypointFromBuilding(This) ->
-    erlang:error({abstract_method, shouldAddWaypointFromBuilding}).
 
-isShowMoreCaptionStates(This) ->
-    erlang:error({abstract_method, isShowMoreCaptionStates}).
+  def jm_setLoad(this, p_resource) when is_integer(p_resource) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resource, p_resource)
+      throw({:jexception, JR.exception("AbstractMethodError", "setLoad")})
+    end)
+  end
 
-% throws Exception
-trackTo(This, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-    erlang:error({abstract_method, trackTo}).
 
-% throws Exception
-trackToDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-    erlang:error({abstract_method, trackToDXY}).
+  def jm_getSurroundingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSurroundingGeographicMapCellPositionList")})
+    end)
+  end
 
-% throws Exception
-buildingChase(This, AllbinaryLayer, CellPosition) ->
-    erlang:error({abstract_method, buildingChase}).
 
-getTrackingEvent(This) ->
-    erlang:error({abstract_method, getTrackingEvent}).
+  def jm_isSelected(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isSelected")})
+    end)
+  end
 
-allStop(This) ->
-    erlang:error({abstract_method, allStop}).
 
-isWaypointListEmptyOrOnlyTargets(This) ->
-    erlang:error({abstract_method, isWaypointListEmptyOrOnlyTargets}).
+  def jm_shouldAddWaypointFromBuilding(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "shouldAddWaypointFromBuilding")})
+    end)
+  end
 
-% throws Exception
-getCurrentGeographicMapCellPosition(This) ->
-    erlang:error({abstract_method, getCurrentGeographicMapCellPosition}).
 
-% throws Exception
-getTopLeftGeographicMapCellPosition(This) ->
-    erlang:error({abstract_method, getTopLeftGeographicMapCellPosition}).
+  def jm_isShowMoreCaptionStates(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isShowMoreCaptionStates")})
+    end)
+  end
 
-getCaptionAnimationHelper(This) ->
-    erlang:error({abstract_method, getCaptionAnimationHelper}).
 
-getWaypointBehavior(This) ->
-    erlang:error({abstract_method, getWaypointBehavior}).
+  def jm_trackTo(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :reason, p_reason)
+      throw({:jexception, JR.exception("AbstractMethodError", "trackTo")})
+    end)
+  end
 
-getWaypointLogHelper(This) ->
-    erlang:error({abstract_method, getWaypointLogHelper}).
 
-getWaypoint2LogHelper(This) ->
-    erlang:error({abstract_method, getWaypoint2LogHelper}).
+  def jm_trackToDXY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+      throw({:jexception, JR.exception("AbstractMethodError", "trackToDXY")})
+    end)
+  end
 
-getWaypointRunnableLogHelper(This) ->
-    erlang:error({abstract_method, getWaypointRunnableLogHelper}).
+
+  def jm_buildingChase(this, p_allbinaryLayer, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
+      JR.lset(f, :cellPosition, p_cellPosition)
+      throw({:jexception, JR.exception("AbstractMethodError", "buildingChase")})
+    end)
+  end
+
+
+  def jm_getTrackingEvent(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTrackingEvent")})
+    end)
+  end
+
+
+  def jm_allStop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "allStop")})
+    end)
+  end
+
+
+  def jm_isWaypointListEmptyOrOnlyTargets(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isWaypointListEmptyOrOnlyTargets")})
+    end)
+  end
+
+
+  def jm_getCurrentGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCurrentGeographicMapCellPosition")})
+    end)
+  end
+
+
+  def jm_getTopLeftGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTopLeftGeographicMapCellPosition")})
+    end)
+  end
+
+
+  def jm_getCaptionAnimationHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCaptionAnimationHelper")})
+    end)
+  end
+
+
+  def jm_getWaypointBehavior(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWaypointBehavior")})
+    end)
+  end
+
+
+  def jm_getWaypointLogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWaypointLogHelper")})
+    end)
+  end
+
+
+  def jm_getWaypoint2LogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWaypoint2LogHelper")})
+    end)
+  end
+
+
+  def jm_getWaypointRunnableLogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWaypointRunnableLogHelper")})
+    end)
+  end
+end
+
 

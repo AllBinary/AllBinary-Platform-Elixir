@@ -50,7 +50,7 @@ defmodule DirectionalInterface do
   end
 
 
-  def jm_adjustFrame(this, p_angle) do
+  def jm_adjustFrame(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

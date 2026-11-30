@@ -15,6 +15,7 @@
 
 defmodule TextAnimation do
   def jsuper(), do: IndexedAnimation
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,7 +39,13 @@ defmodule TextAnimation do
   end
 
 
-  def jinit(this, p_text, p_animationBehavior) do
+  def jnew(p_text, p_animationBehavior) when (is_binary(p_text) or is_nil(p_text)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_text, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_text, p_animationBehavior) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -48,12 +55,6 @@ defmodule TextAnimation do
         TextAnimation.jinitfields(this)
         JR.call(this, :jm_setText, [JR.lget(f, :text)])
     end)
-  end
-
-  def jnew(p_text, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_text, p_animationBehavior)
-    this
   end
 
 
@@ -84,7 +85,7 @@ defmodule TextAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,8 +98,10 @@ defmodule TextAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_paintXYNoUpdate(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXYNoUpdate(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,8 +118,10 @@ defmodule TextAnimation do
     end)
   end
 
+  def jm_paintXYNoUpdate(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXYNoUpdate, [this, a1, a2, a3])
 
-  def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) do
+
+  def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -128,8 +133,10 @@ defmodule TextAnimation do
     end)
   end
 
+  def jm_setTextWithOnMeasure(this, a1, a2), do: JR.scall(IndexedAnimation, :jm_setTextWithOnMeasure, [this, a1, a2])
 
-  def jm_setText(this, p_text) do
+
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -168,6 +175,8 @@ defmodule TextAnimation do
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
+
+  def jm_setText(this, a1), do: JR.scall(IndexedAnimation, :jm_setText, [this, a1])
 
 
   def jm_getTextArray(this) do

@@ -15,6 +15,7 @@
 
 defmodule SaveHighScoreRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule SaveHighScoreRunnable do
   end
 
 
-  def jinit(this, p_isLast, p_textBox) do
+  def jnew(p_isLast, p_textBox) when is_boolean(p_isLast) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_isLast, p_textBox)
+    this
+  end
+
+  def jinit(this, p_isLast, p_textBox) when is_boolean(p_isLast) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +48,6 @@ defmodule SaveHighScoreRunnable do
         JR.put(this, :isLast, JR.lget(f, :isLast))
         JR.put(this, :textBox, JR.lget(f, :textBox))
     end)
-  end
-
-  def jnew(p_isLast, p_textBox) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_isLast, p_textBox)
-    this
   end
 
 

@@ -33,21 +33,21 @@
 
         <!--
         -->
-        <module>../../AllBinary-Platform-Integration</module>
+        <module>../../AllBinary-Platform-Integrationelixir</module>
         
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryElixirM</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryElixirM</module>
         
-        <!--<module>../j2me/FullScreenJavaLibraryElixirM</module>-->
+        <module>../j2me/FullScreenJavaLibraryElixirM</module>
 
-        <!--<module>../j2me/SWTToJ2MELibraryElixirM</module>-->
+        <module>../j2me/SWTToJ2MELibraryElixirM</module>
         
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryElixirM</module>
         <module>../graphics/opengl/Min3dForNullJavaLibraryElixirM</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryElixirM</module>
         <module>../graphics/opengl/OpenGLESJavaLibraryElixirM</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryElixirM</module>
-        <!--<module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryElixirM</module>-->
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryElixirM</module>
 
         <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryElixirM</module>        
         <module>../j2me/media/graphics/geography/map/GeographicMapLibraryElixirM</module>

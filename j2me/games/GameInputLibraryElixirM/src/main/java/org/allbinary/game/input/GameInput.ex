@@ -34,6 +34,12 @@ defmodule GameInput do
   end
 
 
+  def jnew(p_gameKeyEventList, p_removalGameKeyEventList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_removalGameKeyEventList)
+    this
+  end
+
   def jinit(this, p_gameKeyEventList, p_removalGameKeyEventList) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,12 +52,6 @@ defmodule GameInput do
         JR.put(this, :removalGameKeyEventList, JR.lget(f, :removalGameKeyEventList))
         JR.put(this, :isRemoveDuplicateKeyPresses, JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :REMOVE_DUPLICATE_KEY_PRESSES)]))
     end)
-  end
-
-  def jnew(p_gameKeyEventList, p_removalGameKeyEventList) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_removalGameKeyEventList)
-    this
   end
 
 

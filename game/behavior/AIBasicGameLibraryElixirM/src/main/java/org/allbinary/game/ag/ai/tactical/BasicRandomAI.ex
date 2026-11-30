@@ -34,6 +34,12 @@ defmodule BasicRandomAI do
   end
 
 
+  def jnew(p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor)
+    this
+  end
+
   def jinit(this, p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,12 +53,6 @@ defmodule BasicRandomAI do
         JR.put(this, :inputProbability, JR.lget(f, :inputProbability))
         JR.put(this, :visitor, JR.lget(f, :visitor))
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor)
-    this
   end
 
 

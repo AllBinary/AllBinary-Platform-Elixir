@@ -43,7 +43,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
   end
 
 
-  def jinit(this, p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER) do
+  def jnew(p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER) when is_integer(p_GL_VERTEX_SHADER) and is_integer(p_GL_FRAGMENT_SHADER) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER)
+    this
+  end
+
+  def jinit(this, p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER) when is_integer(p_GL_VERTEX_SHADER) and is_integer(p_GL_FRAGMENT_SHADER) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -56,14 +62,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
     end)
   end
 
-  def jnew(p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER)
-    this
-  end
 
-
-  def jm_load(this, p_gl, p_resource, p_shaderAsStringArray, p_shaderType) do
+  def jm_load(this, p_gl, p_resource, p_shaderAsStringArray, p_shaderType) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_shaderType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -77,7 +77,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
   end
 
 
-  def jm_loadShader(this, p_gl, p_resource, p_stringList, p_shaderType) do
+  def jm_loadShader(this, p_gl, p_resource, p_stringList, p_shaderType) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_shaderType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule CollidableCompositeLayer do
   def jsuper(), do: AllBinaryGameLayer
+  def jinterfaces(), do: [CollidableInterfaceCompositeInterface]
 def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, value)
 
@@ -40,7 +41,13 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
   end
 
 
-  def jinit(this, p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory) do
+  def jnew(p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -54,12 +61,6 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
             JR.call(this, :jm_setCollidableInferface, [JR.call(JR.lget(f, :collidableBaseBehaviorFactory), :jm_createBehavior, [])])
         end
     end)
-  end
-
-  def jnew(p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory)
-    this
   end
 
 

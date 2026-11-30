@@ -45,7 +45,7 @@ defmodule DemoCanvasProgressUtil do
   end
 
 
-  def jm_showProgressOptionallyInTheBackground(p_demoCanvas, p_background) do
+  def jm_showProgressOptionallyInTheBackground(p_demoCanvas, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

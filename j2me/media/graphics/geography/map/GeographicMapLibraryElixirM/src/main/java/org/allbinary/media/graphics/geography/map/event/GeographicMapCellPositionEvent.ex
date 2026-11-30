@@ -1,59 +1,94 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.event
-% import org.allbinary.graphics.CellPosition
-% import org.allbinary.graphics.CellPositionFactory
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
 
--module('GeographicMapCellPositionEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapCellPositionEvent do
+  def jsuper(), do: AllBinaryEventObject
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryEventObject', Function, Arguments).
-
-init_fields(This) ->
-    put({This, geographicMapCellPosition}, get({'CellPositionFactory':getInstance(), 'NONE'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :geographicMapCellPosition, nil)
+        JR.put(this, :geographicMapCellPosition, JR.get(CellPositionFactory.jm_getInstance(), :NONE))
+    nil
+  end
 
 
-new(AnyType, GeographicMapCellPosition) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AnyType, GeographicMapCellPosition),
-    This.
+  def jnew(p_anyType, p_geographicMapCellPosition) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_geographicMapCellPosition)
+    this
+  end
 
-'$init'(This, AnyType, GeographicMapCellPosition) ->
-        'AllBinaryEventObject':'$init'(This, AnyType),
-        init_fields(This),
-        put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+  def jinit(this, p_anyType, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        GeographicMapCellPositionEvent.jinitfields(this)
+        JR.put(this, :geographicMapCellPosition, JR.lget(f, :geographicMapCellPosition))
+    end)
+  end
 
-init(This, AnyType) ->
-        (get({This, '$class'})):setSource(This, AnyType).
 
-setGeographicMapCellPosition(This, GeographicMapCellPosition) ->
-        put({This, geographicMapCellPosition}, GeographicMapCellPosition).
+  def jm_init(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+        JR.call(this, :jm_setSource, [JR.lget(f, :anyType)])
+    end)
+  end
 
-getGeographicMapCellPosition(This) ->
-        get({This, geographicMapCellPosition}).
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CellPositionEvent: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nGeographicMapCellPosition: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66294) -> (get({Target_N66294, '$class'})):toString(Target_N66294, (get({This, '$class'})):getGeographicMapCellPosition(This)) end)('StringUtil':getInstance())),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setGeographicMapCellPosition(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.put(this, :geographicMapCellPosition, JR.lget(f, :geographicMapCellPosition))
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :geographicMapCellPosition)})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["CellPositionEvent: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nGeographicMapCellPosition: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getGeographicMapCellPosition, [])])])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+end
+
 

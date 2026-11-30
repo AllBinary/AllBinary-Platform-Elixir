@@ -15,6 +15,7 @@
 
 defmodule Life do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LifeInterface]
 def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_createLife() end)
   def jstatic_set_NO_LIFE(value), do: JR.static_put(__MODULE__, :NO_LIFE, value)
 
@@ -47,7 +48,13 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   end
 
 
-  def jinit(this, p_lives, p_maxlives) do
+  def jnew(p_lives, p_maxlives) when is_integer(p_lives) and is_integer(p_maxlives) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_lives, p_maxlives)
+    this
+  end
+
+  def jinit(this, p_lives, p_maxlives) when is_integer(p_lives) and is_integer(p_maxlives) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -64,12 +71,6 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
     end)
   end
 
-  def jnew(p_lives, p_maxlives) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_lives, p_maxlives)
-    this
-  end
-
 
   def jm_get(this) do
     JR.method(fn ->
@@ -81,7 +82,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   end
 
 
-  def jm_set(this, p_lives) do
+  def jm_set(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -102,7 +103,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   end
 
 
-  def jm_add(this, p_lives) do
+  def jm_add(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -157,7 +158,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   end
 
 
-  def jm_deaths(this, p_lives) do
+  def jm_deaths(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -184,7 +185,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   end
 
 
-  def jm_setStartLives(this, p_startLives) do
+  def jm_setStartLives(this, p_startLives) when is_integer(p_startLives) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

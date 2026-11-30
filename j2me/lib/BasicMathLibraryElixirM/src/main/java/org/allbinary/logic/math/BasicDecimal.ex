@@ -44,7 +44,13 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jinit(this, p_units) do
+  def jnew(p_units) when is_integer(p_units) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_units)
+    this
+  end
+
+  def jinit(this, p_units) when is_integer(p_units) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -56,14 +62,8 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
     end)
   end
 
-  def jnew(p_units) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_units)
-    this
-  end
 
-
-  def jm_setint(this, p_value) do
+  def jm_setint(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,7 +75,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_setlong(this, p_value) do
+  def jm_setlong(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,7 +99,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_addint(this, p_value) do
+  def jm_addint(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,7 +111,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_addlong(this, p_value) do
+  def jm_addlong(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -135,7 +135,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_subtractint(this, p_value) do
+  def jm_subtractint(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -147,7 +147,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_subtractlong(this, p_value) do
+  def jm_subtractlong(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -171,7 +171,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_multiplyint(this, p_value) do
+  def jm_multiplyint(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,7 +183,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_multiplylong(this, p_value) do
+  def jm_multiplylong(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -207,7 +207,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_divideint(this, p_value) do
+  def jm_divideint(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -219,7 +219,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
   end
 
 
-  def jm_dividelong(this, p_value) do
+  def jm_dividelong(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

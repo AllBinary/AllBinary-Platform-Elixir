@@ -15,9 +15,10 @@
 
 defmodule ResourceRelativeRelationshipFactoryInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameFeatureControlledInterface]
 
 
-  def jm_getResourceRelativeRelationshipList(this, p_resource) do
+  def jm_getResourceRelativeRelationshipList(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -28,7 +29,7 @@ defmodule ResourceRelativeRelationshipFactoryInterface do
   end
 
 
-  def jm_addResourceRelativeRelationship(this, p_resource, p_relativeRelationship) do
+  def jm_addResourceRelativeRelationship(this, p_resource, p_relativeRelationship) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

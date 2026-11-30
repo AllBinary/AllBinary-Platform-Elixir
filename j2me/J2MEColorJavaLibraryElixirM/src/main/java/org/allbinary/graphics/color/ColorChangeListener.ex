@@ -15,6 +15,7 @@
 
 defmodule ColorChangeListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 end
 
 

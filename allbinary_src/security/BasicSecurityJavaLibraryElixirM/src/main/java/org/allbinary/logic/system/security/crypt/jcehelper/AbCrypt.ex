@@ -15,6 +15,7 @@
 
 defmodule AbCrypt do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CryptInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule AbCrypt do
   end
 
 
-  def jinit(this, p_algorithm) do
+  def jnew(p_algorithm) when (is_binary(p_algorithm) or is_nil(p_algorithm)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_algorithm)
+    this
+  end
+
+  def jinit(this, p_algorithm) when (is_binary(p_algorithm) or is_nil(p_algorithm)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,14 +48,8 @@ defmodule AbCrypt do
     end)
   end
 
-  def jnew(p_algorithm) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_algorithm)
-    this
-  end
 
-
-  def jm_init(this, p_keyAsString) do
+  def jm_init(this, p_keyAsString) when (is_binary(p_keyAsString) or is_nil(p_keyAsString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

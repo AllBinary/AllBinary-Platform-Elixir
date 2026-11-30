@@ -70,6 +70,12 @@ defmodule BasicTouchButtonCellPositionFactory do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -122,12 +128,6 @@ defmodule BasicTouchButtonCellPositionFactory do
             JR.put(this, :TOP_SECOND_FROM_RIGHT, JR.get(JR.lget(f, :cellPositionFactory), :NONE))
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

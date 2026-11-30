@@ -30,7 +30,13 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jinit(this, p_delay) do
+  def jnew(p_delay) when is_integer(p_delay) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_delay)
+    this
+  end
+
+  def jinit(this, p_delay) when is_integer(p_delay) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -40,12 +46,6 @@ defmodule TimeDelayHelper do
         JR.put(this, :delay, JR.lget(f, :delay))
         JR.call(this, :jm_setStartTimeTNT, [])
     end)
-  end
-
-  def jnew(p_delay) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_delay)
-    this
   end
 
 
@@ -64,7 +64,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_isTimeSinceTNT(this, p_delay) do
+  def jm_isTimeSinceTNT(this, p_delay) when is_integer(p_delay) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,7 +80,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_isTime(this, p_currentTime) do
+  def jm_isTime(this, p_currentTime) when is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -95,7 +95,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_isTimeWithoutReset(this, p_currentTime) do
+  def jm_isTimeWithoutReset(this, p_currentTime) when is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -109,7 +109,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_isTimeSince(this, p_delay, p_currentTime) do
+  def jm_isTimeSince(this, p_delay, p_currentTime) when is_integer(p_delay) and is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -135,7 +135,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_getElapsed(this, p_currentTime) do
+  def jm_getElapsed(this, p_currentTime) when is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -146,7 +146,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_isElapsed(this, p_currentTime, p_time) do
+  def jm_isElapsed(this, p_currentTime, p_time) when is_integer(p_currentTime) and is_integer(p_time) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -162,7 +162,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_isElapsedTNT(this, p_time) do
+  def jm_isElapsedTNT(this, p_time) when is_integer(p_time) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,7 +177,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_setStartTime(this, p_startTime) do
+  def jm_setStartTime(this, p_startTime) when is_integer(p_startTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -235,7 +235,7 @@ defmodule TimeDelayHelper do
   end
 
 
-  def jm_toStringAt(this, p_currentTime) do
+  def jm_toStringAt(this, p_currentTime) when is_integer(p_currentTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

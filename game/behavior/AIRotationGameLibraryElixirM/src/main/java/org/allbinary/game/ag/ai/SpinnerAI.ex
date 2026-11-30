@@ -28,6 +28,12 @@ defmodule SpinnerAI do
   end
 
 
+  def jnew(p_direction, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_direction, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_direction, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule SpinnerAI do
         SpinnerAI.jinitfields(this)
         JR.put(this, :direction, JR.lget(f, :direction))
     end)
-  end
-
-  def jnew(p_direction, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_direction, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

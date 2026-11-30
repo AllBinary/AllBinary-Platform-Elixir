@@ -1,68 +1,84 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary
-% import javax.microedition.lcdui.Image
-% import org.allbinary.string.CommonStrings
-% import org.eclipse.swt.graphics.Resource
-% import org.microemu.device.swt.SwtMutableImage
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary
 
--module('DisposalUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule DisposalUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DisposalUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'DisposalUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :commonStrings, nil)
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'DisposalUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, DisposalUtil.jstatic_instance()})
+    end)
+  end
 
-disposeImage(This, Image) ->
-        try
-        case (Image =:= undefined) of
-            true ->
-            throw({'$return', ok});
-            false -> ok
-        end,
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            MutableImage = Image,
-            (get({This, '$class'})):disposeResource(This, (get({MutableImage, '$class'})):getImage(MutableImage));
-            false ->
-            ok
+
+  def jm_disposeImage(this, p_image) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+        if (JR.lget(f, :image) == nil) do
+            throw({:jreturn, nil})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
+            JR.lset(f, :mutableImage, JR.lget(f, :image))
+            JR.call(this, :jm_disposeResource, [JR.call(JR.lget(f, :mutableImage), :jm_getImage, [])])
+        else
+            nil
+        end
+    end)
+  end
 
-disposeResource(This, Resource) ->
-        case (not (get({Resource, '$class'})):isDisposed(Resource)) of
-            true ->
-            io:format("~ts~n", [allbinary_java:to_string(get({get({This, commonStrings}), 'CLOSE'}))]),
-            (get({Resource, '$class'})):dispose(Resource);
-            false -> ok
-        end.
+
+  def jm_disposeResource(this, p_resource) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resource, p_resource)
+        if !JR.call(JR.lget(f, :resource), :jm_isDisposed, []) do
+            IO.puts(JR.str(JR.get(JR.get(this, :commonStrings), :CLOSE)))
+            JR.call(JR.lget(f, :resource), :jm_dispose, [])
+        end
+    end)
+  end
+end
+
 

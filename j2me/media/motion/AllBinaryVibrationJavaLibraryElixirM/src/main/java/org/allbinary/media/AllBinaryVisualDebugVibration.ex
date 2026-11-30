@@ -15,6 +15,7 @@
 
 defmodule AllBinaryVisualDebugVibration do
   def jsuper(), do: AllBinaryVibrationME
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -60,7 +61,7 @@ defmodule AllBinaryVisualDebugVibration do
   end
 
 
-  def jm_vibrate(this, p_duration, p_type, p_volume) do
+  def jm_vibrate(this, p_duration, p_type, p_volume) when is_integer(p_duration) and is_integer(p_type) and is_integer(p_volume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,6 +72,8 @@ defmodule AllBinaryVisualDebugVibration do
         JR.put(JR.get(this, :timeDelayHelper), :delay, JR.lget(f, :duration))
     end)
   end
+
+  def jm_vibrate(this, a1, a2, a3), do: JR.scall(AllBinaryVibrationME, :jm_vibrate, [this, a1, a2, a3])
 
 
   def jm_paint(this, p_graphics) do

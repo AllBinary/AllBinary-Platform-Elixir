@@ -34,7 +34,13 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
   end
 
 
-  def jinit(this, p_label, p_text) do
+  def jnew(p_label, p_text) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_text) or is_nil(p_text)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_text)
+    this
+  end
+
+  def jinit(this, p_label, p_text) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -46,12 +52,6 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
         JR.call(this, :jm_setLabel, [JR.lget(f, :label)])
         JR.call(GameConfigurationTextInput.jstatic_hashtable(), :jm_put, [JR.call(this, :jm_getLabel, []), this])
     end)
-  end
-
-  def jnew(p_label, p_text) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_text)
-    this
   end
 
 
@@ -67,7 +67,7 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
   end
 
 
-  def jm_setText(this, p_text) do
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,7 +88,7 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
   end
 
 
-  def jm_setLabel(this, p_label) do
+  def jm_setLabel(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

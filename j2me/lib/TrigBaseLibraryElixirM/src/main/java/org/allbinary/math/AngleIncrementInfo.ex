@@ -38,7 +38,13 @@ def jstatic_INCREMENT(), do: JR.static_get(__MODULE__, :INCREMENT, fn -> "Inc: "
   end
 
 
-  def jinit(this, p_angleIncrement) do
+  def jnew(p_angleIncrement) when is_integer(p_angleIncrement) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_angleIncrement)
+    this
+  end
+
+  def jinit(this, p_angleIncrement) when is_integer(p_angleIncrement) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -55,14 +61,8 @@ def jstatic_INCREMENT(), do: JR.static_get(__MODULE__, :INCREMENT, fn -> "Inc: "
     end)
   end
 
-  def jnew(p_angleIncrement) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_angleIncrement)
-    this
-  end
 
-
-  def jm_getFrameAngle(this, p_frame) do
+  def jm_getFrameAngle(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -93,7 +93,7 @@ def jstatic_INCREMENT(), do: JR.static_get(__MODULE__, :INCREMENT, fn -> "Inc: "
   end
 
 
-  def jm_getClosestGeneralDirection(this, p_angle) do
+  def jm_getClosestGeneralDirection(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

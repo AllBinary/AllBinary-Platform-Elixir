@@ -24,6 +24,12 @@ defmodule SourceCollisionHelper do
   end
 
 
+  def jnew(p_layerInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface)
+    this
+  end
+
   def jinit(this, p_layerInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule SourceCollisionHelper do
         CollisionHelper.jinit(this, JR.lget(f, :layerInterface))
         SourceCollisionHelper.jinitfields(this)
     end)
-  end
-
-  def jnew(p_layerInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterface)
-    this
   end
 
 

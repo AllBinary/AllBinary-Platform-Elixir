@@ -15,6 +15,7 @@
 
 defmodule DemoGameMidletEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onDemoStart(this) do

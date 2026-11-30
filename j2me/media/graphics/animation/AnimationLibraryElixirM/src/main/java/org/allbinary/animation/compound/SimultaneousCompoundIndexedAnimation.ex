@@ -26,6 +26,12 @@ defmodule SimultaneousCompoundIndexedAnimation do
   end
 
 
+  def jnew(p_animationInterfaceArray, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterfaceArray, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_animationInterfaceArray, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ defmodule SimultaneousCompoundIndexedAnimation do
     end)
   end
 
-  def jnew(p_animationInterfaceArray, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterfaceArray, p_animationBehavior)
-    this
-  end
 
-
-  def jm_setFrame(this, p_frameIndex) do
+  def jm_setFrame(this, p_frameIndex) when is_integer(p_frameIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,6 +59,8 @@ defmodule SimultaneousCompoundIndexedAnimation do
         end)
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do
@@ -132,7 +134,7 @@ defmodule SimultaneousCompoundIndexedAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -148,8 +150,10 @@ defmodule SimultaneousCompoundIndexedAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) do
+
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -165,6 +169,8 @@ defmodule SimultaneousCompoundIndexedAnimation do
         end)
     end)
   end
+
+  def jm_paintThreedXYZ(this, a1, a2, a3, a4), do: JR.scall(IndexedAnimation, :jm_paintThreedXYZ, [this, a1, a2, a3, a4])
 
 
   def jm_getAnimationInterfaceArray(this) do

@@ -15,6 +15,7 @@
 
 defmodule GameInputInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface]
 
 
   def jm_processInput(this, p_layerManager) do

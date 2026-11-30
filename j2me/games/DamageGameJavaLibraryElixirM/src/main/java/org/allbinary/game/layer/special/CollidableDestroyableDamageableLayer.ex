@@ -15,6 +15,7 @@
 
 defmodule CollidableDestroyableDamageableLayer do
   def jsuper(), do: CollidableCompositeLayer
+  def jinterfaces(), do: [DestroyableInterface, DamageableInterface, PickupCompositeInterface, SpecialGameInputInterface]
 def jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, value)
 def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSION, fn -> "ReadyForExplosion: " end)
@@ -66,7 +67,13 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   end
 
 
-  def jinit(this, p_groupInterface, p_name, p_layerInfo, p_viewPosition) do
+  def jnew(p_groupInterface, p_name, p_layerInfo, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_groupInterface, p_name, p_layerInfo, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -83,12 +90,6 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
-  def jnew(p_groupInterface, p_name, p_layerInfo, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
-    this
-  end
-
 
   def jm_initPosition(this) do
     JR.method(fn ->
@@ -100,7 +101,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   end
 
 
-  def jm_initPositionXYZ(this, p_x, p_y, p_z) do
+  def jm_initPositionXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -114,6 +115,8 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_initPositionXYZ(this, a1, a2, a3), do: JR.scall(CollidableCompositeLayer, :jm_initPositionXYZ, [this, a1, a2, a3])
+
 
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
@@ -126,7 +129,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   end
 
 
-  def jm_damage(this, p_damage, p_damageType) do
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -137,8 +140,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_damage(this, a1, a2), do: JR.scall(CollidableCompositeLayer, :jm_damage, [this, a1, a2])
 
-  def jm_getDamage(this, p_damageType) do
+
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -147,6 +152,8 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
+
+  def jm_getDamage(this, a1), do: JR.scall(CollidableCompositeLayer, :jm_getDamage, [this, a1])
 
 
   def jm_isDestroyed(this) do
@@ -204,7 +211,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   end
 
 
-  def jm_setReadyForExplosion(this, p_isReadyForExplosion) do
+  def jm_setReadyForExplosion(this, p_isReadyForExplosion) when is_boolean(p_isReadyForExplosion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -213,6 +220,8 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
         JR.put(this, :readyForExplosion, JR.lget(f, :isReadyForExplosion))
     end)
   end
+
+  def jm_setReadyForExplosion(this, a1), do: JR.scall(CollidableCompositeLayer, :jm_setReadyForExplosion, [this, a1])
 
 
   def jm_getInitWidth(this) do
@@ -387,7 +396,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   end
 
 
-  def jm_upAnalog(this, p_yAnalogValue) do
+  def jm_upAnalog(this, p_yAnalogValue) when is_integer(p_yAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -397,8 +406,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_upAnalog(this, a1), do: JR.scall(CollidableCompositeLayer, :jm_upAnalog, [this, a1])
 
-  def jm_downAnalog(this, p_yAnalogValue) do
+
+  def jm_downAnalog(this, p_yAnalogValue) when is_integer(p_yAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -408,8 +419,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_downAnalog(this, a1), do: JR.scall(CollidableCompositeLayer, :jm_downAnalog, [this, a1])
 
-  def jm_rightAnalog(this, p_xAnalogValue) do
+
+  def jm_rightAnalog(this, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -419,8 +432,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_rightAnalog(this, a1), do: JR.scall(CollidableCompositeLayer, :jm_rightAnalog, [this, a1])
 
-  def jm_leftAnalog(this, p_xAnalogValue) do
+
+  def jm_leftAnalog(this, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -430,8 +445,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_leftAnalog(this, a1), do: JR.scall(CollidableCompositeLayer, :jm_leftAnalog, [this, a1])
 
-  def jm_rightTrigger(this, p_layerManager, p_gameKeyEvent, p_xAnalogValue) do
+
+  def jm_rightTrigger(this, p_layerManager, p_gameKeyEvent, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -443,8 +460,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     end)
   end
 
+  def jm_rightTrigger(this, a1, a2, a3), do: JR.scall(CollidableCompositeLayer, :jm_rightTrigger, [this, a1, a2, a3])
 
-  def jm_leftTrigger(this, p_layerManager, p_gameKeyEvent, p_xAnalogValue) do
+
+  def jm_leftTrigger(this, p_layerManager, p_gameKeyEvent, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -455,6 +474,8 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
         nil
     end)
   end
+
+  def jm_leftTrigger(this, a1, a2, a3), do: JR.scall(CollidableCompositeLayer, :jm_leftTrigger, [this, a1, a2, a3])
 
 
   def jm_onDestroyed(this, p_destroyedEvent) do

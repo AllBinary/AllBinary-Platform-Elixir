@@ -28,6 +28,12 @@ defmodule DestroyedEvent do
   end
 
 
+  def jnew(p_combatGameCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_combatGameCanvas)
+    this
+  end
+
   def jinit(this, p_combatGameCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule DestroyedEvent do
         DestroyedEvent.jinitfields(this)
         JR.call(this, :jm_setAllBinaryGameCanvas, [JR.lget(f, :combatGameCanvas)])
     end)
-  end
-
-  def jnew(p_combatGameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_combatGameCanvas)
-    this
   end
 
 

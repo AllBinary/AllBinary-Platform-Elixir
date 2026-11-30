@@ -15,6 +15,7 @@
 
 defmodule MultiPlayerGameLayer do
   def jsuper(), do: CollidableDestroyableDamageableLayer
+  def jinterfaces(), do: [MultiPlayerGameLayerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,7 +25,13 @@ defmodule MultiPlayerGameLayer do
   end
 
 
-  def jinit(this, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition) do
+  def jnew(p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +45,6 @@ defmodule MultiPlayerGameLayer do
     end)
   end
 
-  def jnew(p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
-    this
-  end
-
 
   def jm_getMultiplayerBehavior(this) do
     JR.method(fn ->
@@ -55,7 +56,7 @@ defmodule MultiPlayerGameLayer do
   end
 
 
-  def jm_setPingInfo(this, p_show) do
+  def jm_setPingInfo(this, p_show) when is_boolean(p_show) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -65,8 +66,10 @@ defmodule MultiPlayerGameLayer do
     end)
   end
 
+  def jm_setPingInfo(this, a1), do: JR.scall(CollidableDestroyableDamageableLayer, :jm_setPingInfo, [this, a1])
 
-  def jm_setFiring(this, p_firing) do
+
+  def jm_setFiring(this, p_firing) when is_integer(p_firing) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,6 +78,8 @@ defmodule MultiPlayerGameLayer do
         nil
     end)
   end
+
+  def jm_setFiring(this, a1), do: JR.scall(CollidableDestroyableDamageableLayer, :jm_setFiring, [this, a1])
 
 
   def jm_getFiring(this) do

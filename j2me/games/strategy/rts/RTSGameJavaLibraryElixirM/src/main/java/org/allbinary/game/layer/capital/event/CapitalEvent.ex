@@ -1,49 +1,81 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.capital.event
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.util.event.AllBinaryEventObject
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
 
--module('CapitalEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CapitalEvent do
+  def jsuper(), do: AllBinaryEventObject
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryEventObject', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :value, 0)
+        JR.put(this, :value, 0)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, value}, 0),
-    ok.
+
+  def jnew(p_anyType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType)
+    this
+  end
+
+  def jinit(this, p_anyType) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        CapitalEvent.jinitfields(this)
+    end)
+  end
 
 
-new(AnyType) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AnyType),
-    This.
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["CapitalEvent: Value: \n"])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getValue, [])])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
 
-'$init'(This, AnyType) ->
-        'AllBinaryEventObject':'$init'(This, AnyType),
-        init_fields(This).
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CapitalEvent: Value: \n"),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getValue(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getValue(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :value)})
+    end)
+  end
 
-getValue(This) ->
-        get({This, value}).
 
-setValue(This, Value) when is_integer(Value) ->
-        put({This, value}, Value).
+  def jm_setValue(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+        JR.put(this, :value, JR.lget(f, :value))
+    end)
+  end
+
+  def jm_setValue(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setValue, [this, a1])
+end
+
 

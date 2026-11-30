@@ -1,59 +1,68 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.media.graphics.geography.map.racetrack
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterfaceFactoryInterface
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
-% import org.allbinary.media.graphics.geography.pathfinding.PathGenerator
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
--module('DynamicRaceTracksPathPrinter').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DynamicRaceTracksPathPrinter do
+  def jsuper(), do: RaceTracksPathPrinter
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RaceTracksPathPrinter', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jinit(this) do
+    RaceTracksPathPrinter.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'RaceTracksPathPrinter':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-printAllPaths(This, RaceTrackGeographicMapInterfaceFactoryInterface, PathFindingInfo, Size) when is_integer(Size) ->
-        try
-            lists:foreach(fun(Index) ->
-                GeographicMapInterface = (get({RaceTrackGeographicMapInterfaceFactoryInterface, '$class'})):getTrackInstance(RaceTrackGeographicMapInterfaceFactoryInterface, (fun(Target_N66090) -> (get({Target_N66090, '$class'})):getAt(Target_N66090, Index) end)('SmallIntegerSingletonFactory':getInstance())),
-                List = (fun(Target_N66154) -> (get({Target_N66154, '$class'})):createList(Target_N66154, GeographicMapInterface, 'RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance(), PathFindingInfo, 10) end)('PathGenerator':getInstance()),
-                io:format("~ts~n", [allbinary_java:to_string(lists:concat(["Track ", Index]))]),
-                (get({This, '$class'})):printPaths(This, List)
-            end, lists:seq(0, Size - 1))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'PROCESS'}), E)
-        end.
+  def jm_printAllPaths(this, p_raceTrackGeographicMapInterfaceFactoryInterface, p_pathFindingInfo, p_size) when is_integer(p_size) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackGeographicMapInterfaceFactoryInterface, p_raceTrackGeographicMapInterfaceFactoryInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :size, p_size)
+        try do
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :geographicMapInterface, JR.call(JR.lget(f, :raceTrackGeographicMapInterfaceFactoryInterface), :jm_getTrackInstance, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :index)])]))
+                JR.lset(f, :list, JR.call(PathGenerator.jm_getInstance(), :jm_createList, [JR.lget(f, :geographicMapInterface), RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance(), JR.lget(f, :pathFindingInfo), 10]))
+                IO.puts(JR.str("Track " <> JR.str(JR.lget(f, :index))))
+                JR.call(this, :jm_printPaths, [JR.lget(f, :list)])
+            end)
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :PROCESS), JR.lget(f, :e)])
+        end
+    end)
+  end
+
+  def jm_printAllPaths(this, a1, a2, a3), do: JR.scall(RaceTracksPathPrinter, :jm_printAllPaths, [this, a1, a2, a3])
+end
+
 

@@ -67,9 +67,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
         JR.put(this, :ORIENTATION, "ORIENTATION")
         JR.put(this, :ADJUSTING_FOR_SCALING_IN_PORTRAIT, "Adjusting for Scaling in portrait display ratio: ")
         JR.put(this, :ADJUSTING_FOR_SCALING_IN_LANDSCAPE, "Adjusting for Scaling in landscape display ratio: ")
-        JR.put(this, :last, JR.anew(4, 0))
-        JR.put(this, :lastHalf, JR.anew(4, 0))
-        JR.put(this, :full, JR.anew(4, 0))
+        JR.put(this, :last, JR.anew(4, 0, "I"))
+        JR.put(this, :lastHalf, JR.anew(4, 0, "I"))
+        JR.put(this, :full, JR.anew(4, 0, "I"))
         JR.put(this, :top, 0)
         JR.put(this, :left, 0)
         JR.put(this, :xOffset, 0)
@@ -111,6 +111,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -130,12 +136,6 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
             JR.put(this, :scaleLargestTo, 1080.0)
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -179,7 +179,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_setScaleLargestTo(this, p_scaleLargestTo) do
+  def jm_setScaleLargestTo(this, p_scaleLargestTo) when is_integer(p_scaleLargestTo) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -190,7 +190,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_setLastSize(this, p_aLastWidth, p_aLastHeight, p_reason) do
+  def jm_setLastSize(this, p_aLastWidth, p_aLastHeight, p_reason) when is_integer(p_aLastWidth) and is_integer(p_aLastHeight) and (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -205,7 +205,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_setLastSizeForce(this, p_aLastWidth, p_aLastHeight, p_reason) do
+  def jm_setLastSizeForce(this, p_aLastWidth, p_aLastHeight, p_reason) when is_integer(p_aLastWidth) and is_integer(p_aLastHeight) and (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -271,7 +271,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_isPortraitWH(this, p_lastWidth, p_lastHeight) do
+  def jm_isPortraitWH(this, p_lastWidth, p_lastHeight) when is_integer(p_lastWidth) and is_integer(p_lastHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -297,7 +297,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_add(this, p_reason) do
+  def jm_add(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -351,7 +351,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_update(this, p_displayable, p_reason) do
+  def jm_update(this, p_displayable, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -572,7 +572,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_setCustom(this, p_width, p_height) do
+  def jm_setCustom(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -628,7 +628,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
   end
 
 
-  def jm_setOffset(this, p_left, p_top) do
+  def jm_setOffset(this, p_left, p_top) when is_integer(p_left) and is_integer(p_top) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

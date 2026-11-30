@@ -16,6 +16,12 @@ defmodule ObjectPermutationVisitor do
   end
 
 
+  def jnew(p_data) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_data)
+    this
+  end
+
   def jinit(this, p_data) do
     JR.method(fn ->
       f = JR.frame()
@@ -25,12 +31,6 @@ defmodule ObjectPermutationVisitor do
       jinitfields(this)
         JR.put(this, :data, JR.lget(f, :data))
     end)
-  end
-
-  def jnew(p_data) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_data)
-    this
   end
 
 

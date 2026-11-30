@@ -21,6 +21,12 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   end
 
 
+  def jnew(p_objectArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_objectArray)
+    this
+  end
+
   def jinit(this, p_objectArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,14 +38,8 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
     end)
   end
 
-  def jnew(p_objectArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_objectArray)
-    this
-  end
 
-
-  def jm_addAt(this, p_index, p_element) do
+  def jm_addAt(this, p_index, p_element) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,7 +75,7 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   end
 
 
-  def jm_removeAt(this, p_index) do
+  def jm_removeAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -201,7 +201,7 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   end
 
 
-  def jm_ensureCapacity(this, p_minSize) do
+  def jm_ensureCapacity(this, p_minSize) when is_integer(p_minSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -284,7 +284,7 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   end
 
 
-  def jm_get(this, p_index) do
+  def jm_get(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -303,7 +303,7 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   end
 
 
-  def jm_set(this, p_index, p_element) do
+  def jm_set(this, p_index, p_element) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

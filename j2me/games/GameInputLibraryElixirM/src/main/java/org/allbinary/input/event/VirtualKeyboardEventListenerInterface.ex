@@ -15,6 +15,7 @@
 
 defmodule VirtualKeyboardEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onVirtualKeyboardEvent(this, p_virtualKeyboardEvent) do

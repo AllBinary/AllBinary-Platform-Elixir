@@ -1,74 +1,81 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.drop
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.game.rand.MyRandomFactory
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
 
--module('AnyRandomDropCellPositionGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AnyRandomDropCellPositionGenerator do
+  def jsuper(), do: BaseDropCellPositionGenerator
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseDropCellPositionGenerator', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :geographicMapInterface, nil)
+        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.put(this, :geographicMapInterface, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, geographicMapInterface}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    ok.
+  def jinit(this) do
+    BaseDropCellPositionGenerator.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'BaseDropCellPositionGenerator':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        RandomFactory = 'MyRandomFactory':getInstance(),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        Total = ((get({TiledLayer, '$class'})):getColumns(TiledLayer) * (get({TiledLayer, '$class'})):getRows(TiledLayer)),
-        put({local, randomColumn}, 0),
-        put({local, randomRow}, 0),
-        put({local, geographicMapCellPosition}, undefined),
-        put({local, index}, Total),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, randomColumn}, (get({RandomFactory, '$class'})):getAbsoluteNextInt(RandomFactory, (get({TiledLayer, '$class'})):getColumns(TiledLayer))),
-            put({local, randomRow}, (get({RandomFactory, '$class'})):getAbsoluteNextInt(RandomFactory, (get({TiledLayer, '$class'})):getRows(TiledLayer))),
-            put({local, geographicMapCellPosition}, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, get({local, randomColumn}), get({local, randomRow}))),
-            case (get({This, '$class'})):isDropAllowedAt(This, get({local, geographicMapCellPosition})) of
-                true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), get({local, geographicMapCellPosition}));
-                false -> ok
-            end,
-            Loop();
-        false -> ok end end)().
+  def jm_update(this, p_allBinaryGameLayerManager, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
+        JR.lset(f, :basicGeographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+        JR.lset(f, :randomFactory, MyRandomFactory.jm_getInstance())
+        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :total, (JR.call(JR.lget(f, :tiledLayer), :jm_getColumns, []) * JR.call(JR.lget(f, :tiledLayer), :jm_getRows, [])))
+        JR.lset(f, :randomColumn, 0)
+        JR.lset(f, :randomRow, 0)
+        JR.lset(f, :geographicMapCellPosition, nil)
+        JR.lset(f, :index, JR.lget(f, :total))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :randomColumn, JR.call(JR.lget(f, :randomFactory), :jm_getAbsoluteNextInt, [JR.call(JR.lget(f, :tiledLayer), :jm_getColumns, [])]))
+            JR.lset(f, :randomRow, JR.call(JR.lget(f, :randomFactory), :jm_getAbsoluteNextInt, [JR.call(JR.lget(f, :tiledLayer), :jm_getRows, [])]))
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :randomColumn), JR.lget(f, :randomRow)]))
+            if JR.call(this, :jm_isDropAllowedAt, [JR.lget(f, :geographicMapCellPosition)]) do
+                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
+            end
+        end)
+    end)
+  end
 
-% throws Exception
-processTick(This, AllBinaryLayerManager) ->
-        ok.
+
+  def jm_processTick(this, p_allBinaryLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+        nil
+    end)
+  end
+end
+
 

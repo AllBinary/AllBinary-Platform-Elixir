@@ -1,111 +1,137 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.animation.Animation
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.displayable.CanvasStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('PathAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PathAnimation do
+  def jsuper(), do: Animation
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Animation', Function, Arguments).
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, linePathAnimation}, undefined),
-    put({This, pathFindingLayer}, undefined),
-    put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
-    put({This, startColor}, get({'BasicColorFactory':getInstance(), 'RED'})),
-    put({This, middleColor}, get({'BasicColorFactory':getInstance(), 'BLUE'})),
-    put({This, endColor}, get({'BasicColorFactory':getInstance(), 'GREEN'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :linePathAnimation, nil)
+    JR.put(this, :pathFindingLayer, nil)
+    JR.put(this, :allBinaryGameLayerManagerP, nil)
+    JR.put(this, :startColor, nil)
+    JR.put(this, :middleColor, nil)
+    JR.put(this, :endColor, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        JR.put(this, :allBinaryGameLayerManagerP, AllBinaryGameLayerManager.jm_getNullInstance())
+        JR.put(this, :startColor, JR.get(BasicColorFactory.jm_getInstance(), :RED))
+        JR.put(this, :middleColor, JR.get(BasicColorFactory.jm_getInstance(), :BLUE))
+        JR.put(this, :endColor, JR.get(BasicColorFactory.jm_getInstance(), :GREEN))
+    nil
+  end
 
 
-new(PathFindingLayer, LinePathAnimation) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PathFindingLayer, LinePathAnimation),
-    This.
+  def jnew(p_pathFindingLayer, p_linePathAnimation) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_pathFindingLayer, p_linePathAnimation)
+    this
+  end
 
-'$init'(This, PathFindingLayer, LinePathAnimation) ->
-    'Animation':'$init'(This),
-    init_fields(This),
-        put({This, pathFindingLayer}, PathFindingLayer),
-        put({This, linePathAnimation}, LinePathAnimation).
+  def jinit(this, p_pathFindingLayer, p_linePathAnimation) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayer, p_pathFindingLayer)
+      JR.lset(f, :linePathAnimation, p_linePathAnimation)
+      Animation.jinit(this)
+      jinitfields(this)
+        JR.put(this, :pathFindingLayer, JR.lget(f, :pathFindingLayer))
+        JR.put(this, :linePathAnimation, JR.lget(f, :linePathAnimation))
+    end)
+  end
 
-% throws Exception
-setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        put({This, allBinaryGameLayerManagerP}, AllBinaryGameLayerManager).
 
-% throws Exception
-nextFrame(This) ->
-        ok.
+  def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+        JR.put(this, :allBinaryGameLayerManagerP, JR.lget(f, :allBinaryGameLayerManager))
+    end)
+  end
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        try
-            WaypointBehaviorBase = (get({get({This, pathFindingLayer}), '$class'})):getWaypointBehavior(get({This, pathFindingLayer})),
-            case (WaypointBehaviorBase =/= undefined) of
-                true ->
-                GeographicMapCellHistory = (get({WaypointBehaviorBase, '$class'})):getCurrentGeographicMapCellHistory(WaypointBehaviorBase),
-                List = (get({GeographicMapCellHistory, '$class'})):getTracked(GeographicMapCellHistory),
-                Size = (get({List, '$class'})):size(List),
-                case (Size > 0) of
-                    true ->
-                    GeographicMapCompositeInterface = get({This, allBinaryGameLayerManagerP}),
-                    GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-                    TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-                    put({local, geographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-                    put({local, nextPoint}, undefined),
-                    put({local, point}, undefined),
-                    Start = (Size - 2),
-                    lists:foreach(fun(Index) ->
-                        case (Index =:= Start) of
-                            true ->
-                            (get({This, '$class'})):setBasicColorP(This, get({This, startColor})),
-                            (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This));
-                            false ->
-                            case (get({GeographicMapCellHistory, '$class'})):isVisited(GeographicMapCellHistory, get({local, geographicMapCellPosition})) of
-                            true ->
-                            (get({This, '$class'})):setBasicColorP(This, get({This, endColor})),
-                            (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This));
-                            false ->
-                            (get({This, '$class'})):setBasicColorP(This, get({This, middleColor})),
-                            (get({get({This, basicSetColorUtil}), '$class'})):setBasicColorP3(get({This, basicSetColorUtil}), Graphics, (get({This, '$class'})):getBasicColorP(This), (get({This, '$class'})):getColor(This))
+
+  def jm_nextFrame(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        try do
+            JR.lset(f, :waypointBehaviorBase, JR.call(JR.get(this, :pathFindingLayer), :jm_getWaypointBehavior, []))
+            if (JR.lget(f, :waypointBehaviorBase) != nil) do
+                JR.lset(f, :geographicMapCellHistory, JR.call(JR.lget(f, :waypointBehaviorBase), :jm_getCurrentGeographicMapCellHistory, []))
+                JR.lset(f, :list, JR.call(JR.lget(f, :geographicMapCellHistory), :jm_getTracked, []))
+                JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+                if (JR.lget(f, :size) > 0) do
+                    JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
+                    JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+                    JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+                    JR.lset(f, :geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+                    JR.lset(f, :nextPoint, nil)
+                    JR.lset(f, :point, nil)
+                    JR.lset(f, :start, JR.int32(JR.lget(f, :size) - 2))
+                    JR.lset(f, :index, 0)
+                    JR.jfor(fn -> (JR.lget(f, :index) < JR.int32(JR.lget(f, :size) - 1)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                        if (JR.lget(f, :index) == JR.lget(f, :start)) do
+                            JR.call(this, :jm_setBasicColorP, [JR.get(this, :startColor)])
+                            JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+                        else
+                            if JR.call(JR.lget(f, :geographicMapCellHistory), :jm_isVisited, [JR.lget(f, :geographicMapCellPosition)]) do
+                            JR.call(this, :jm_setBasicColorP, [JR.get(this, :endColor)])
+                            JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+                        else
+                            JR.call(this, :jm_setBasicColorP, [JR.get(this, :middleColor)])
+                            JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
                         end
-                        end,
-                        put({local, geographicMapCellPosition}, (get({List, '$class'})):get(List, Index)),
-                        put({local, point}, (get({get({local, geographicMapCellPosition}), '$class'})):getMidPoint(get({local, geographicMapCellPosition}))),
-                        put({local, geographicMapCellPosition}, (get({List, '$class'})):get(List, (Index + 1))),
-                        put({local, nextPoint}, (get({get({local, geographicMapCellPosition}), '$class'})):getMidPoint(get({local, geographicMapCellPosition}))),
-                        (get({get({This, linePathAnimation}), '$class'})):paint(get({This, linePathAnimation}), Graphics, get({local, point}), get({local, nextPoint}), TiledLayer)
-                    end, lists:seq(0, (Size - 1) - 1));
-                    false -> ok
-                end;
-                false -> ok
+                        end
+                        JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+                        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, []))
+                        JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.int32(JR.lget(f, :index) + 1)]))
+                        JR.lset(f, :nextPoint, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, []))
+                        JR.call(JR.get(this, :linePathAnimation), :jm_paint, [JR.lget(f, :graphics), JR.lget(f, :point), JR.lget(f, :nextPoint), JR.lget(f, :tiledLayer)])
+                    end)
+                end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Cleared Target", This, get({'CanvasStrings':getInstance(), 'PAINT'}))
-        end.
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Cleared Target", this, JR.get(CanvasStrings.jm_getInstance(), :PAINT)])
+        end
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

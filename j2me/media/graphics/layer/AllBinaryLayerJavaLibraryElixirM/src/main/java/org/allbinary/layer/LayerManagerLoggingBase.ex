@@ -46,7 +46,7 @@ defmodule LayerManagerLoggingBase do
   end
 
 
-  def jm_appendAt(this, p_layerInterface, p_index) do
+  def jm_appendAt(this, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,7 +69,7 @@ defmodule LayerManagerLoggingBase do
   end
 
 
-  def jm_removeResult(this, p_layerManager, p_layerInterface, p_result) do
+  def jm_removeResult(this, p_layerManager, p_layerInterface, p_result) when is_boolean(p_result) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
   end
 
 
-  def jm_adjustXY(this, p_points, p_x, p_y) do
+  def jm_adjustXY(this, p_points, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
   end
 
 
-  def jm_adjust(this, p_points, p_both) do
+  def jm_adjust(this, p_points, p_both) when is_integer(p_both) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,7 +88,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
   end
 
 
-  def jm_adjust(this, p_points, p_x, p_y) do
+  def jm_adjust(this, p_points, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

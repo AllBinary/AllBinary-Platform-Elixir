@@ -15,6 +15,7 @@
 
 defmodule ExitRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,7 +35,13 @@ defmodule ExitRunnable do
   end
 
 
-  def jinit(this, p_midlet, p_processor, p_isProgress) do
+  def jnew(p_midlet, p_processor, p_isProgress) when is_boolean(p_isProgress) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_midlet, p_processor, p_isProgress)
+    this
+  end
+
+  def jinit(this, p_midlet, p_processor, p_isProgress) when is_boolean(p_isProgress) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +54,6 @@ defmodule ExitRunnable do
         JR.put(this, :isProgress, JR.lget(f, :isProgress))
         JR.put(this, :processor, JR.lget(f, :processor))
     end)
-  end
-
-  def jnew(p_midlet, p_processor, p_isProgress) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_midlet, p_processor, p_isProgress)
-    this
   end
 
 

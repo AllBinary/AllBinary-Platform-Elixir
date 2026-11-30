@@ -1,61 +1,120 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('Driver').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule Driver do
+  def jsuper(), do: JObject
+def jstatic_NULL_DRIVER(), do: JR.static_get(__MODULE__, :NULL_DRIVER, fn -> Driver.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), Aggression.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))) end)
+  def jstatic_set_NULL_DRIVER(value), do: JR.static_put(__MODULE__, :NULL_DRIVER, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_DRIVER'}, 'Driver':new((fun(Target_N65653) -> (get({Target_N65653, '$class'})):getAt(Target_N65653, 0) end)('SmallIntegerSingletonFactory':getInstance()), (fun(Target_N65684) -> (get({Target_N65684, '$class'})):getAt(Target_N65684, 0) end)('SmallIntegerSingletonFactory':getInstance()), 'Aggression':new((fun(Target_N65728) -> (get({Target_N65728, '$class'})):getAt(Target_N65728, 0) end)('SmallIntegerSingletonFactory':getInstance()), (fun(Target_N65759) -> (get({Target_N65759, '$class'})):getAt(Target_N65759, 0) end)('SmallIntegerSingletonFactory':getInstance()), (fun(Target_N65790) -> (get({Target_N65790, '$class'})):getAt(Target_N65790, 0) end)('SmallIntegerSingletonFactory':getInstance())))),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :turnSpeed, nil)
+    JR.put(this, :trackPathSelectionSkill, nil)
+    JR.put(this, :aggression, nil)
+        JR.put(this, :turnSpeed, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.put(this, :trackPathSelectionSkill, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, turnSpeed}, (fun(Target_N65859) -> (get({Target_N65859, '$class'})):getAt(Target_N65859, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, trackPathSelectionSkill}, (fun(Target_N65920) -> (get({Target_N65920, '$class'})):getAt(Target_N65920, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, aggression}, undefined),
-    ok.
+
+  def jnew(p_turnSpeed, p_trackPathSelectionSkill, p_aggression) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_turnSpeed, p_trackPathSelectionSkill, p_aggression)
+    this
+  end
+
+  def jinit(this, p_turnSpeed, p_trackPathSelectionSkill, p_aggression) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :turnSpeed, p_turnSpeed)
+      JR.lset(f, :trackPathSelectionSkill, p_trackPathSelectionSkill)
+      JR.lset(f, :aggression, p_aggression)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setTurnSpeed, [JR.lget(f, :turnSpeed)])
+        JR.call(this, :jm_setTrackPathSelectionSkill, [JR.lget(f, :trackPathSelectionSkill)])
+        JR.put(this, :aggression, JR.lget(f, :aggression))
+    end)
+  end
 
 
-new(TurnSpeed, TrackPathSelectionSkill, Aggression) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TurnSpeed, TrackPathSelectionSkill, Aggression),
-    This.
+  def jm_getTurnSpeed(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :turnSpeed)})
+    end)
+  end
 
-'$init'(This, TurnSpeed, TrackPathSelectionSkill, Aggression) ->
-    init_fields(This),
-        (get({This, '$class'})):setTurnSpeed(This, TurnSpeed),
-        (get({This, '$class'})):setTrackPathSelectionSkill(This, TrackPathSelectionSkill),
-        put({This, aggression}, Aggression).
 
-getTurnSpeed(This) ->
-        get({This, turnSpeed}).
+  def jm_setTurnSpeed(this, p_turnSpeed) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :turnSpeed, p_turnSpeed)
+        JR.put(this, :turnSpeed, JR.lget(f, :turnSpeed))
+    end)
+  end
 
-setTurnSpeed(This, TurnSpeed) ->
-        put({This, turnSpeed}, TurnSpeed).
 
-getTrackPathSelectionSkill(This) ->
-        get({This, trackPathSelectionSkill}).
+  def jm_getTrackPathSelectionSkill(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :trackPathSelectionSkill)})
+    end)
+  end
 
-setTrackPathSelectionSkill(This, TrackPathSelectionSkill) ->
-        put({This, trackPathSelectionSkill}, TrackPathSelectionSkill).
 
-getAggression(This) ->
-        get({This, aggression}).
+  def jm_setTrackPathSelectionSkill(this, p_trackPathSelectionSkill) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :trackPathSelectionSkill, p_trackPathSelectionSkill)
+        JR.put(this, :trackPathSelectionSkill, JR.lget(f, :trackPathSelectionSkill))
+    end)
+  end
 
-setAggression(This, Aggression) ->
-        put({This, aggression}, Aggression).
+
+  def jm_getAggression(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :aggression)})
+    end)
+  end
+
+
+  def jm_setAggression(this, p_aggression) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :aggression, p_aggression)
+        JR.put(this, :aggression, JR.lget(f, :aggression))
+    end)
+  end
+end
+
 

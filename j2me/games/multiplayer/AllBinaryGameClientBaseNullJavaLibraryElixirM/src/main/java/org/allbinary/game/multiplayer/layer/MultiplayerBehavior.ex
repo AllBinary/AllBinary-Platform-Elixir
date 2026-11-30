@@ -26,7 +26,13 @@ def jstatic_NULL_MULTIPLAYER_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_MUL
   end
 
 
-  def jinit(this, p_username) do
+  def jnew(p_username) when (is_binary(p_username) or is_nil(p_username)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_username)
+    this
+  end
+
+  def jinit(this, p_username) when (is_binary(p_username) or is_nil(p_username)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ def jstatic_NULL_MULTIPLAYER_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_MUL
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_username) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_username)
-    this
   end
 
 

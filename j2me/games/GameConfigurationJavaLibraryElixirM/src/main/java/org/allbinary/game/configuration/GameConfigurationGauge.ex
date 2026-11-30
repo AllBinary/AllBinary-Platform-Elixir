@@ -24,6 +24,12 @@ defmodule GameConfigurationGauge do
   end
 
 
+  def jnew(p_gameConfiguration) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameConfiguration)
+    this
+  end
+
   def jinit(this, p_gameConfiguration) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule GameConfigurationGauge do
         Gauge.jinit(this, JR.call(JR.lget(f, :gameConfiguration), :jm_getName, []), JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_isModifiable, []), :jm_booleanValue, []), (JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_getMinValue, []), :jm_intValue, [])), (JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_getValue, []), :jm_intValue, []) - JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_getMinValue, []), :jm_intValue, [])))
         GameConfigurationGauge.jinitfields(this)
     end)
-  end
-
-  def jnew(p_gameConfiguration) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameConfiguration)
-    this
   end
 end
 

@@ -59,7 +59,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PartnerId
             JR.lset(f, :resourceUtil, ResourceUtil.jm_getInstance())
             JR.lset(f, :inputStream, JR.call(JR.lget(f, :resourceUtil), :jm_getResourceAsStream, [JR.get(this, :FILE_NAME)]))
             JR.lset(f, :inputStreamReader, InputStreamReader.jnew(JR.lget(f, :inputStream)))
-            JR.lset(f, :chars, JR.anew(30, 0))
+            JR.lset(f, :chars, JR.anew(30, 0, "C"))
             JR.lset(f, :size, JR.call(JR.lget(f, :inputStreamReader), :jm_read, [JR.lget(f, :chars)]))
             JR.lset(f, :partnerString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
             if (JR.lget(f, :size) > 0) do

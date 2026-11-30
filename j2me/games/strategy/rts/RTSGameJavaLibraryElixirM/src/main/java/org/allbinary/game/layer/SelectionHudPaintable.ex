@@ -1,136 +1,282 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.NullAnimationFactory
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.graphics.font.UpdateMyFontInterface
-% import org.allbinary.graphics.font.UpdateMyFontProcessor
-% import org.allbinary.graphics.paint.InitUpdatePaintable
-% import org.allbinary.input.motion.button.CommonButtons
-% import org.allbinary.input.motion.button.TouchButtonLocationHelper
-% import org.allbinary.logic.math.PrimitiveLongUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('SelectionHudPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UpdateMyFontInterface
+defmodule SelectionHudPaintable do
+  def jsuper(), do: InitUpdatePaintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InitUpdatePaintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :y, 0)
+    JR.put(this, :primitiveLongUtil, nil)
+    JR.put(this, :updateMyFontProcessor, nil)
+    JR.put(this, :myFontProcessor, nil)
+    JR.put(this, :x, 0)
+    JR.put(this, :textX, 0)
+    JR.put(this, :imageX, 0)
+    JR.put(this, :basicColor, nil)
+    JR.put(this, :color, 0)
+    JR.put(this, :width, 0)
+    JR.put(this, :height, 0)
+    JR.put(this, :name, nil)
+    JR.put(this, :animationInterface, nil)
+    JR.put(this, :backgroundColor, 0)
+        JR.put(this, :y, (JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE) + 17))
+        
+        JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.put(this, :x, 0)
+        JR.put(this, :textX, 0)
+        JR.put(this, :imageX, 0)
+        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
+        JR.put(this, :color, 0)
+        JR.put(this, :width, 0)
+        JR.put(this, :height, 0)
+        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.put(this, :backgroundColor, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :GREY), :jm_intValue, []))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, y}, (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) + 17)),
-    put({This, primitiveLongUtil}, undefined),
-    put({This, updateMyFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-    put({This, x}, 0),
-    put({This, textX}, 0),
-    put({This, imageX}, 0),
-    put({This, basicColor}, get({'BasicColorFactory':getInstance(), 'BLACK'})),
-    put({This, color}, 0),
-    put({This, width}, 0),
-    put({This, height}, 0),
-    put({This, name}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, animationInterface}, (fun(Target_N66522) -> (get({Target_N66522, '$class'})):getInstance(Target_N66522, 0) end)('NullAnimationFactory':getFactoryInstance())),
-    put({This, backgroundColor}, (fun(Target_N66587) -> (get({Target_N66587, '$class'})):intValue(Target_N66587) end)(get({'BasicColorFactory':getInstance(), 'GREY'}))),
-    ok.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InitUpdatePaintable.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_update, [])
+        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(10000))
+    end)
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.call(this, :jm_setHeight, [(JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE) + JR.call(JR.lget(f, :font), :jm_getHeight, []))])
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
 
-'$init'(This) ->
-    'InitUpdatePaintable':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):update(This),
-        put({This, primitiveLongUtil}, 'PrimitiveLongUtil':createPowerOfTen(10000)).
 
-updateMeasurement(This, Graphics) ->
-        CommonButtons = 'CommonButtons':getInstance(),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        (get({This, '$class'})):setHeight(This, (get({CommonButtons, 'STANDARD_BUTTON_SIZE'}) + (get({Font, '$class'})):getHeight(Font))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
+        JR.lset(f, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
+        JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.put(this, :x, (JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE) + JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])))
+        JR.put(this, :textX, JR.int32(JR.call(this, :jm_getX, []) + 4))
+        JR.put(this, :width, (JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) - JR.int32(JR.call(this, :jm_getX, []) * 2)))
+        JR.put(this, :imageX, ((JR.call(this, :jm_getWidth, []) + JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])) - 10))
+        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+    end)
+  end
 
-update(This) ->
-        CommonButtons = 'CommonButtons':getInstance(),
-        TouchButtonLocationHelper = 'TouchButtonLocationHelper':new(),
-        DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        put({This, x}, (get({CommonButtons, 'STANDARD_BUTTON_SIZE'}) + (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper))),
-        put({This, textX}, ((get({This, '$class'})):getX(This) + 4)),
-        put({This, width}, ((get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) - ((get({This, '$class'})):getX(This) * 2))),
-        put({This, imageX}, (((get({This, '$class'})):getWidth(This) + (get({TouchButtonLocationHelper, '$class'})):getColumnsRemainderHalf(TouchButtonLocationHelper)) - 10)),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})).
 
-updateSelectionInfo(This) ->
-        ok.
+  def jm_updateSelectionInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-updateInfo(This) ->
-        ok.
 
-getPrimitiveLongUtil(This) ->
-        get({This, primitiveLongUtil}).
+  def jm_updateInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-setAnimationInterface(This, AnimationInterface) ->
-        put({This, animationInterface}, AnimationInterface).
 
-getAnimationInterface(This) ->
-        get({This, animationInterface}).
+  def jm_getPrimitiveLongUtil(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :primitiveLongUtil)})
+    end)
+  end
 
-setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
 
-getName(This) ->
-        get({This, name}).
+  def jm_setAnimationInterface(this, p_animationInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :animationInterface, p_animationInterface)
+        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+    end)
+  end
 
-setBasicColorP(This, BasicColor) ->
-        put({This, basicColor}, BasicColor),
-        (get({This, '$class'})):setColor(This, (get({BasicColor, '$class'})):intValue(BasicColor)).
 
-getBasicColorP(This) ->
-        get({This, basicColor}).
+  def jm_getAnimationInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :animationInterface)})
+    end)
+  end
 
-setColor(This, Color) when is_integer(Color) ->
-        put({This, color}, Color).
 
-getColor(This) ->
-        get({This, color}).
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+        JR.put(this, :name, JR.lget(f, :name))
+    end)
+  end
 
-getWidth(This) ->
-        get({This, width}).
+  def jm_setName(this, a1), do: JR.scall(InitUpdatePaintable, :jm_setName, [this, a1])
 
-setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
 
-getHeight(This) ->
-        get({This, height}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :name)})
+    end)
+  end
 
-getX(This) ->
-        get({This, x}).
 
-paint(This, Graphics) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, backgroundColor})),
-        (get({Graphics, '$class'})):drawRect(Graphics, (get({This, '$class'})):getX(This), get({This, y}), (get({This, '$class'})):getWidth(This), (get({This, '$class'})):getHeight(This)),
-        (get({Graphics, '$class'})):setColor(Graphics, (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getName(This), get({This, textX}), get({This, y}), 0).
+  def jm_setBasicColorP(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :basicColor, p_basicColor)
+        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+        JR.call(this, :jm_setColor, [JR.call(JR.lget(f, :basicColor), :jm_intValue, [])])
+    end)
+  end
+
+
+  def jm_getBasicColorP(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :basicColor)})
+    end)
+  end
+
+
+  def jm_setColor(this, p_color) when is_integer(p_color) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :color, p_color)
+        JR.put(this, :color, JR.lget(f, :color))
+    end)
+  end
+
+  def jm_setColor(this, a1), do: JR.scall(InitUpdatePaintable, :jm_setColor, [this, a1])
+
+
+  def jm_getColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :color)})
+    end)
+  end
+
+
+  def jm_getWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :width)})
+    end)
+  end
+
+
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :height, p_height)
+        JR.put(this, :height, JR.lget(f, :height))
+    end)
+  end
+
+  def jm_setHeight(this, a1), do: JR.scall(InitUpdatePaintable, :jm_setHeight, [this, a1])
+
+
+  def jm_getHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :height)})
+    end)
+  end
+
+
+  def jm_getX(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :x)})
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :backgroundColor)])
+        JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.call(this, :jm_getX, []), JR.get(this, :y), JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
+        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(this, :jm_getColor, [])])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getName, []), JR.get(this, :textX), JR.get(this, :y), 0])
+    end)
+  end
+end
+
 

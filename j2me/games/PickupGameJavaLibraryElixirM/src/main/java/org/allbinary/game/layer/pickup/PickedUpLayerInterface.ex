@@ -15,6 +15,7 @@
 
 defmodule PickedUpLayerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerInterface]
 
 
   def jm_getPickedUpLayerInterfaceFactoryInterface(this) do

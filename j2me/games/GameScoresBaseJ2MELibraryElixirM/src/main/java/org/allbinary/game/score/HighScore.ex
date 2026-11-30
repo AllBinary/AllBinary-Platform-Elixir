@@ -34,7 +34,13 @@ defmodule HighScore do
   end
 
 
-  def jinit(this, p_id, p_name, p_gameInfo, p_score) do
+  def jnew(p_id, p_name, p_gameInfo, p_score) when is_integer(p_id) and (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id, p_name, p_gameInfo, p_score)
+    this
+  end
+
+  def jinit(this, p_id, p_name, p_gameInfo, p_score) when is_integer(p_id) and (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,12 +56,6 @@ defmodule HighScore do
         JR.put(this, :score, JR.lget(f, :score))
         JR.put(this, :scoreString, JR.str(JR.get(this, :score)))
     end)
-  end
-
-  def jnew(p_id, p_name, p_gameInfo, p_score) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_id, p_name, p_gameInfo, p_score)
-    this
   end
 
 
@@ -123,7 +123,7 @@ defmodule HighScore do
   end
 
 
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

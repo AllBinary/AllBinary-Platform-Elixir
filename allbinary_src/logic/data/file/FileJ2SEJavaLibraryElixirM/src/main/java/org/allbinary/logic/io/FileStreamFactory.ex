@@ -38,6 +38,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -48,14 +54,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getFileInputStreamInstance(this, p_path, p_fileName) do
+  def jm_getFileInputStreamInstance(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,7 +69,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   end
 
 
-  def jm_getFileOutputStreamInstance(this, p_path, p_fileName) do
+  def jm_getFileOutputStreamInstance(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,7 +87,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   end
 
 
-  def jm_delete(this, p_path, p_fileName) do
+  def jm_delete(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

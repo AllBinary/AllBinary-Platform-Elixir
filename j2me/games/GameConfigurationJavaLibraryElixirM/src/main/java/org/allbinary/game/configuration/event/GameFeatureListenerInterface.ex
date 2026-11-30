@@ -15,6 +15,7 @@
 
 defmodule GameFeatureListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onGameFeatureChange(this, p_gameFeatureEvent) do

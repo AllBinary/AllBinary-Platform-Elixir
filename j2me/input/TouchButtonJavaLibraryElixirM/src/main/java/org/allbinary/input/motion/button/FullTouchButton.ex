@@ -24,7 +24,7 @@ defmodule FullTouchButton do
   end
 
 
-  def jm_createButton(p_touchButtonInput, p_touchButtonResource, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) do
+  def jm_createButton(p_touchButtonInput, p_touchButtonResource, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) when is_integer(p_xBorder) and is_integer(p_yBorder) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,8 +38,16 @@ defmodule FullTouchButton do
     end)
   end
 
+  def jm_createButton(a1, a2, a3, a4, a5, a6), do: JR.scall(TouchButton, :jm_createButton, [a1, a2, a3, a4, a5, a6])
 
-  def jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) do
+
+  def jnew(p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) when is_integer(p_xBorder) and is_integer(p_yBorder) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder)
+    this
+  end
+
+  def jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) when is_integer(p_xBorder) and is_integer(p_yBorder) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -53,12 +61,6 @@ defmodule FullTouchButton do
         TouchButton.jinit(this, JR.lget(f, :touchButtonInput), JR.lget(f, :animationInterface), JR.lget(f, :hintAnimationInterface), JR.lget(f, :rawRectangle), JR.lget(f, :cellPosition), JR.lget(f, :xBorder), JR.lget(f, :yBorder))
         FullTouchButton.jinitfields(this)
     end)
-  end
-
-  def jnew(p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder)
-    this
   end
 
 

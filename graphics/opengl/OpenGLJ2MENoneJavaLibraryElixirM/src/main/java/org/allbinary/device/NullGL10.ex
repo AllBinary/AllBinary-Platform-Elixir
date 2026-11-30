@@ -15,6 +15,7 @@
 
 defmodule NullGL10 do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GL10]
 def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL10.jnew() end)
   def jstatic_set_NULL_GL10(value), do: JR.static_put(__MODULE__, :NULL_GL10, value)
 

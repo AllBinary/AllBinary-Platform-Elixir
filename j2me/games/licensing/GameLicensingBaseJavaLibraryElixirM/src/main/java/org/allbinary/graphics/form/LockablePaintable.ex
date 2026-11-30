@@ -28,7 +28,13 @@ defmodule LockablePaintable do
   end
 
 
-  def jinit(this, p_lockedIndex) do
+  def jnew(p_lockedIndex) when is_integer(p_lockedIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_lockedIndex)
+    this
+  end
+
+  def jinit(this, p_lockedIndex) when is_integer(p_lockedIndex) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,14 +45,8 @@ defmodule LockablePaintable do
     end)
   end
 
-  def jnew(p_lockedIndex) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_lockedIndex)
-    this
-  end
 
-
-  def jm_paint(this, p_graphics, p_currentIndex, p_x, p_y) do
+  def jm_paint(this, p_graphics, p_currentIndex, p_x, p_y) when is_integer(p_currentIndex) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,6 +60,8 @@ defmodule LockablePaintable do
         end
     end)
   end
+
+  def jm_paint(this, a1, a2, a3, a4), do: JR.scall(ItemPaintable, :jm_paint, [this, a1, a2, a3, a4])
 
 
   def jm_getLockedIndex(this) do

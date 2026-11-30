@@ -15,6 +15,7 @@
 
 defmodule GameScrollMenuPaintable do
   def jsuper(), do: BasicGameDemoPaintable
+  def jinterfaces(), do: [ColorChangeListener]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,6 +24,12 @@ defmodule GameScrollMenuPaintable do
     nil
   end
 
+
+  def jnew(p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface, p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface, p_basicColor)
+    this
+  end
 
   def jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface, p_basicColor) do
     JR.method(fn ->
@@ -39,14 +46,8 @@ defmodule GameScrollMenuPaintable do
     end)
   end
 
-  def jnew(p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface, p_basicColor)
-    this
-  end
 
-
-  def jm_setState(this, p_state) do
+  def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,6 +56,8 @@ defmodule GameScrollMenuPaintable do
         JR.call(this, :jm_setCurrentStatePaintable, [JR.call(this, :jm_getMainDemoStatePaintable, [])])
     end)
   end
+
+  def jm_setState(this, a1), do: JR.scall(BasicGameDemoPaintable, :jm_setState, [this, a1])
 
 
   def jm_onEvent(this, p_eventObject) do

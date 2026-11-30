@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorAni
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +51,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorAni
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_toAnimationArrayFromListOfPointListWithPointsPerFrame(this, p_vector, p_pointsPerFrame) do
+  def jm_toAnimationArrayFromListOfPointListWithPointsPerFrame(this, p_vector, p_pointsPerFrame) when is_integer(p_pointsPerFrame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

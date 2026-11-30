@@ -20,7 +20,13 @@ defmodule TouchButtonResource do
   end
 
 
-  def jinit(this, p_resource, p_hint) do
+  def jnew(p_resource, p_hint) when (is_binary(p_resource) or is_nil(p_resource)) and (is_binary(p_hint) or is_nil(p_hint)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_resource, p_hint)
+    this
+  end
+
+  def jinit(this, p_resource, p_hint) when (is_binary(p_resource) or is_nil(p_resource)) and (is_binary(p_hint) or is_nil(p_hint)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -31,12 +37,6 @@ defmodule TouchButtonResource do
         JR.put(this, :RESOURCE, JR.lget(f, :resource))
         JR.put(this, :HINT, JR.lget(f, :hint))
     end)
-  end
-
-  def jnew(p_resource, p_hint) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_resource, p_hint)
-    this
   end
 end
 

@@ -30,6 +30,12 @@ defmodule OnDemandLoader do
   end
 
 
+  def jnew(p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory)
+    this
+  end
+
   def jinit(this, p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +51,8 @@ defmodule OnDemandLoader do
     end)
   end
 
-  def jnew(p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory)
-    this
-  end
 
-
-  def jm_init(this, p_imageCache, p_level, p_loadingString) do
+  def jm_init(this, p_imageCache, p_level, p_loadingString) when is_integer(p_level) and (is_binary(p_loadingString) or is_nil(p_loadingString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ defmodule OnDemandLoader do
   end
 
 
-  def jm_initAll(this, p_imageCache, p_loadingString) do
+  def jm_initAll(this, p_imageCache, p_loadingString) when (is_binary(p_loadingString) or is_nil(p_loadingString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,7 +97,7 @@ defmodule OnDemandLoader do
   end
 
 
-  def jm_initLevel(this, p_layerPlacementInterfaceBasicArrayListFactoryInterface, p_imageCache, p_level, p_loadingString) do
+  def jm_initLevel(this, p_layerPlacementInterfaceBasicArrayListFactoryInterface, p_imageCache, p_level, p_loadingString) when is_integer(p_level) and (is_binary(p_loadingString) or is_nil(p_loadingString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

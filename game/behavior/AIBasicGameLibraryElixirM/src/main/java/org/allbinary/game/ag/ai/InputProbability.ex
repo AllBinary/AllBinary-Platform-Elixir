@@ -34,7 +34,13 @@ def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILIT
   end
 
 
-  def jinit(this, p_likelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray, p_max, p_timeDelayHelper) do
+  def jnew(p_likelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray, p_max, p_timeDelayHelper) when is_integer(p_max) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_likelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray, p_max, p_timeDelayHelper)
+    this
+  end
+
+  def jinit(this, p_likelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray, p_max, p_timeDelayHelper) when is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -49,12 +55,6 @@ def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILIT
         JR.put(this, :max, JR.lget(f, :max))
         JR.put(this, :timeDelayHelper, JR.lget(f, :timeDelayHelper))
     end)
-  end
-
-  def jnew(p_likelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray, p_max, p_timeDelayHelper) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_likelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray, p_max, p_timeDelayHelper)
-    this
   end
 
 

@@ -38,7 +38,13 @@ def jstatic_MIN_VALUE(), do: JR.static_get(__MODULE__, :MIN_VALUE, fn -> J.Integ
   end
 
 
-  def jinit(this, p_name, p_defaultValue, p_minValue, p_maxValue) do
+  def jnew(p_name, p_defaultValue, p_minValue, p_maxValue) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_defaultValue, p_minValue, p_maxValue)
+    this
+  end
+
+  def jinit(this, p_name, p_defaultValue, p_minValue, p_maxValue) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -55,12 +61,6 @@ def jstatic_MIN_VALUE(), do: JR.static_get(__MODULE__, :MIN_VALUE, fn -> J.Integ
         JR.call(this, :jm_setMaxValue, [JR.lget(f, :maxValue)])
         JR.call(JR.call(GameConfigurationSingleton.jm_getInstance(), :jm_getHashtable, []), :jm_put, [JR.call(this, :jm_getName, []), this])
     end)
-  end
-
-  def jnew(p_name, p_defaultValue, p_minValue, p_maxValue) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_defaultValue, p_minValue, p_maxValue)
-    this
   end
 
 
@@ -131,7 +131,7 @@ def jstatic_MIN_VALUE(), do: JR.static_get(__MODULE__, :MIN_VALUE, fn -> J.Integ
   end
 
 
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

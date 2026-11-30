@@ -85,7 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
   end
 
 
-  def jm_loadFileAsList(this, p_inputStream, p_max, p_byteArray1) do
+  def jm_loadFileAsList(this, p_inputStream, p_max, p_byteArray1) when is_integer(p_max) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -98,7 +98,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
   end
 
 
-  def jm_loadFileAsListReturnLine(this, p_inputStream, p_max, p_byteArray1, p_includeReturnLine) do
+  def jm_loadFileAsListReturnLine(this, p_inputStream, p_max, p_byteArray1, p_includeReturnLine) when is_integer(p_max) and is_integer(p_includeReturnLine) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

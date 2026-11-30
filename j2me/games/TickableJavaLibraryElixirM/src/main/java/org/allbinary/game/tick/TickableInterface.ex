@@ -15,6 +15,7 @@
 
 defmodule TickableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface]
 
 
   def jm_processTick(this, p_allBinaryLayerManager) do

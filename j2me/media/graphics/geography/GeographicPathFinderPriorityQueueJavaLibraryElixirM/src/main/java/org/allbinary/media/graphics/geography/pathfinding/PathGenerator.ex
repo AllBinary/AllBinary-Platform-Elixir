@@ -1,77 +1,143 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements PathGeneratorInterface
+defmodule PathGenerator do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [PathGeneratorInterface]
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGenerator.jnew() end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'PathGenerator':new()),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'PathGenerator', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, PathGenerator.jstatic_SINGLETON()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-init(This, GeographicMapInterface, TotalPaths) when is_integer(TotalPaths) ->
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-getInstanceNoCache(This, GeographicMapInterface, PathFindingInfo, TotalPaths) when is_integer(TotalPaths) ->
-        GeographicMapCellPositionBasicArrayList = (get({This, '$class'})):create(This, GeographicMapInterface, PathFindingInfo, TotalPaths),
-        GeographicMapCellPositionBasicArrayList.
 
-% throws Exception
-createList(This, GeographicMapInterface, GeographicMapCellHistory, PathFindingInfo, TotalPaths) when is_integer(TotalPaths) ->
-        erlang:error({'RuntimeException'}).
+  def jm_init(this, p_geographicMapInterface, p_totalPaths) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :totalPaths, p_totalPaths)
+        nil
+    end)
+  end
 
-% throws Exception
-create(This, GeographicMapInterface, PathFindingInfo, TotalPaths) when is_integer(TotalPaths) ->
-        StartPathFindingNodeList = (get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
-        EndPathFindingNodeList = (get({PathFindingInfo, '$class'})):getEndPathFindingNodeList(PathFindingInfo),
-        GeographicPathFinderInterface = (get({PathFindingInfo, '$class'})):getPathFinder(PathFindingInfo),
-        GeographicMapCellPositionBasicArrayList = (get({GeographicPathFinderInterface, '$class'})):searchTotalPath(GeographicPathFinderInterface, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths),
-        GeographicMapCellPositionBasicArrayList.
 
-% throws Exception
-createN(This, GeographicMapInterface, PathFindingInfo, TotalPaths, MultipassState) when is_integer(TotalPaths) ->
-        StartPathFindingNodeList = (get({PathFindingInfo, '$class'})):getStartPathFindingNodeList(PathFindingInfo),
-        EndPathFindingNodeList = (get({PathFindingInfo, '$class'})):getEndPathFindingNodeList(PathFindingInfo),
-        GeographicPathFinderInterface = (get({PathFindingInfo, '$class'})):getPathFinder(PathFindingInfo),
-        GeographicMapCellPositionBasicArrayList = (get({GeographicPathFinderInterface, '$class'})):searchTotalPathN(GeographicPathFinderInterface, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths, MultipassState),
-        GeographicMapCellPositionBasicArrayList.
+  def jm_getInstanceNoCache(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :totalPaths, p_totalPaths)
+        JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(this, :jm_create, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :totalPaths)]))
+        throw({:jreturn, JR.lget(f, :geographicMapCellPositionBasicArrayList)})
+    end)
+  end
 
-% throws Exception
-isValid(This, PathList, GeographicMapCellHistory) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_createList(this, p_geographicMapInterface, p_geographicMapCellHistory, p_pathFindingInfo, p_totalPaths) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :totalPaths, p_totalPaths)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_create(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :totalPaths, p_totalPaths)
+        JR.lset(f, :startPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getStartPathFindingNodeList, []))
+        JR.lset(f, :endPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getEndPathFindingNodeList, []))
+        JR.lset(f, :geographicPathFinderInterface, JR.call(JR.lget(f, :pathFindingInfo), :jm_getPathFinder, []))
+        JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(JR.lget(f, :geographicPathFinderInterface), :jm_searchTotalPath, [JR.lget(f, :startPathFindingNodeList), JR.lget(f, :endPathFindingNodeList), JR.lget(f, :totalPaths)]))
+        throw({:jreturn, JR.lget(f, :geographicMapCellPositionBasicArrayList)})
+    end)
+  end
+
+
+  def jm_createN(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths, p_multipassState) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :totalPaths, p_totalPaths)
+      JR.lset(f, :multipassState, p_multipassState)
+        JR.lset(f, :startPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getStartPathFindingNodeList, []))
+        JR.lset(f, :endPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getEndPathFindingNodeList, []))
+        JR.lset(f, :geographicPathFinderInterface, JR.call(JR.lget(f, :pathFindingInfo), :jm_getPathFinder, []))
+        JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(JR.lget(f, :geographicPathFinderInterface), :jm_searchTotalPathN, [JR.lget(f, :startPathFindingNodeList), JR.lget(f, :endPathFindingNodeList), JR.lget(f, :totalPaths), JR.lget(f, :multipassState)]))
+        throw({:jreturn, JR.lget(f, :geographicMapCellPositionBasicArrayList)})
+    end)
+  end
+
+
+  def jm_isValid(this, p_pathList, p_geographicMapCellHistory) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathList, p_pathList)
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

@@ -1,59 +1,89 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview
-% import org.allbinary.direction.Direction
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
--module('TopViewCharacterBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TopViewCharacterBehavior do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, GeographicMapCellPosition) when is_integer(X), is_integer(Y), (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        ok.
+  def jm_terrainEvent(this, p_layer, p_direction, p_x, p_y, p_geographicMapInterfaceArray, p_geographicMapCellPosition) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        nil
+    end)
+  end
 
-terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        ok.
 
-hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        try
-        Size = array:size(GeographicMapInterfaceArray),
-        put({local, basicTopViewGeographicMapCellTypeFactory}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, basicTopViewGeographicMapCellTypeFactory}, (fun(Target_N66207) -> (get({Target_N66207, '$class'})):getGeographicMapCellTypeFactory(Target_N66207) end)(array:get(Index, GeographicMapInterfaceArray))),
-            case (get({get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'}), '$class'})):isType(get({get({local, basicTopViewGeographicMapCellTypeFactory}), 'BLOCK_CELL_TYPE'}), array:get(Index, GeographicMapCellTypeArray)) of
-                true ->
-                throw({'$return', true});
-                false -> ok
+  def jm_terrainMove(this, p_layer, p_geographicMapInterfaceArray, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        nil
+    end)
+  end
+
+
+  def jm_hasSolidBlock(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :geographicMapInterfaceArray)))
+        JR.lset(f, :basicTopViewGeographicMapCellTypeFactory, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :basicTopViewGeographicMapCellTypeFactory, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :index)), :jm_getGeographicMapCellTypeFactory, []))
+            if JR.call(JR.get(JR.lget(f, :basicTopViewGeographicMapCellTypeFactory), :BLOCK_CELL_TYPE), :jm_isType, [JR.aget(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :index))]) do
+                throw({:jreturn, true})
             end
-        end, lists:seq(0, Size - 1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end)
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

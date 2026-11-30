@@ -1,126 +1,211 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.input.form
-% import org.allbinary.game.layer.RTSPlayerLayerInterface
-% import org.allbinary.graphics.form.item.ABCustomItem
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.game.identification.Group
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.form.ScrollSelectionForm
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
-% import org.allbinary.string.CommonLabels
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
--module('CompositeRTSFormInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CompositeRTSFormInput do
+  def jsuper(), do: RTSFormInput
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RTSFormInput', Function, Arguments).
-
-init_fields(This) ->
-    put({This, rtsFormInputArray}, undefined),
-    put({This, itemIndex}, undefined),
-    put({This, isPrimaryWaypointCreator}, false),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :rtsFormInputArray, nil)
+    JR.put(this, :itemIndex, nil)
+    JR.put(this, :isPrimaryWaypointCreator, false)
+        
+        
+        
+    nil
+  end
 
 
-new(GroupInterface, IsPrimaryWaypointCreator, ItemIndex) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsPrimaryWaypointCreator), (is_tuple(ItemIndex) orelse ItemIndex =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GroupInterface, IsPrimaryWaypointCreator, ItemIndex),
-    This.
+  def jnew(p_groupInterface, p_isPrimaryWaypointCreator, p_itemIndex) when is_boolean(p_isPrimaryWaypointCreator) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_groupInterface, p_isPrimaryWaypointCreator, p_itemIndex)
+    this
+  end
 
-'$init'(This, GroupInterface, IsPrimaryWaypointCreator, ItemIndex) when (is_tuple(GroupInterface) orelse GroupInterface =:= undefined), is_boolean(IsPrimaryWaypointCreator), (is_tuple(ItemIndex) orelse ItemIndex =:= undefined) ->
-        'RTSFormInput':'$init'(This, GroupInterface),
-        init_fields(This),
-        put({This, itemIndex}, ItemIndex),
-        put({This, isPrimaryWaypointCreator}, IsPrimaryWaypointCreator),
-        put({This, rtsFormInputArray}, array:new(2, {default, undefined})),
-        put({This, rtsFormInputArray}, array:set(0, 'WaypointRTSFormInput':new(get({This, groupInterfaceArray}), IsPrimaryWaypointCreator), get({This, rtsFormInputArray}))),
-        put({This, rtsFormInputArray}, array:set(1, 'UnitRTSFormInput':new(get({This, groupInterfaceArray})), get({This, rtsFormInputArray}))).
+  def jinit(this, p_groupInterface, p_isPrimaryWaypointCreator, p_itemIndex) when is_boolean(p_isPrimaryWaypointCreator) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :groupInterface, p_groupInterface)
+      JR.lset(f, :isPrimaryWaypointCreator, p_isPrimaryWaypointCreator)
+      JR.lset(f, :itemIndex, p_itemIndex)
+        RTSFormInput.jinit(this, JR.lget(f, :groupInterface))
+        CompositeRTSFormInput.jinitfields(this)
+        JR.put(this, :itemIndex, JR.lget(f, :itemIndex))
+        JR.put(this, :isPrimaryWaypointCreator, JR.lget(f, :isPrimaryWaypointCreator))
+        JR.put(this, :rtsFormInputArray, JR.anew(2, nil))
+        JR.aset(JR.get(this, :rtsFormInputArray), 0, WaypointRTSFormInput.jnew(JR.get(this, :groupInterfaceArray), JR.lget(f, :isPrimaryWaypointCreator)))
+        JR.aset(JR.get(this, :rtsFormInputArray), 1, UnitRTSFormInput.jnew(JR.get(this, :groupInterfaceArray)))
+    end)
+  end
 
-% throws Exception
-setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        'RTSFormInput':setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager),
-        GeographicMapCompositeInterface = AllBinaryGameLayerManager,
-        GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-        Size = array:size(get({This, rtsFormInputArray})),
-        lists:foreach(fun(Index) ->
-            (fun(Target_N66613) -> (get({Target_N66613, '$class'})):setAllBinaryGameLayerManager(Target_N66613, AllBinaryGameLayerManager) end)(array:get(Index, get({This, rtsFormInputArray})))
-        end, lists:seq(0, Size - 1)).
 
-% throws Exception
-processAtPoint(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) ->
-        ScrollSelectionForm = (get({RtsPlayerLayerInterface, '$class'})):getCurrentScrollSelectionForm(RtsPlayerLayerInterface),
-        Index = (get({ScrollSelectionForm, '$class'})):getSelectedIndexForPoint(ScrollSelectionForm, Point),
-        case ((get({This, '$class'})):isStickyItemSelected(This) andalso (AssociatedRtsLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
-            true ->
-            case ((get({This, '$class'})):getSelectedStickyItemIndex(This) =< array:get(0, get({This, itemIndex}))) of
-                true ->
-                (fun(Target_N67097) -> (get({Target_N67097, '$class'})):processAtPoint(Target_N67097, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(0, get({This, rtsFormInputArray})));
-                false -> ok
-            end;
-            false ->
-            case (Index > array:get(0, get({This, itemIndex}))) of
-            true ->
-            (fun(Target_N66980) -> (get({Target_N66980, '$class'})):processAtPoint(Target_N66980, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(1, get({This, rtsFormInputArray})));
-            false -> ok
+  def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+        RTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
+        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+        JR.lset(f, :size, JR.alength(JR.get(this, :rtsFormInputArray)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), JR.lget(f, :index)), :jm_setAllBinaryGameLayerManager, [JR.lget(f, :allBinaryGameLayerManager)])
+        end)
+    end)
+  end
+
+
+  def jm_processAtPoint(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
+      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+      JR.lset(f, :layerManager, p_layerManager)
+      JR.lset(f, :point, p_point)
+        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCurrentScrollSelectionForm, []))
+        JR.lset(f, :index, JR.call(JR.lget(f, :scrollSelectionForm), :jm_getSelectedIndexForPoint, [JR.lget(f, :point)]))
+        if (JR.call(this, :jm_isStickyItemSelected, []) && (JR.lget(f, :associatedRtsLayer) == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
+            if (JR.call(this, :jm_getSelectedStickyItemIndex, []) <= JR.aget(JR.get(this, :itemIndex), 0)) do
+                JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processAtPoint, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :point)])
+            end
+        else
+            if (JR.lget(f, :index) > JR.aget(JR.get(this, :itemIndex), 0)) do
+            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 1), :jm_processAtPoint, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :point)])
         end
-        end.
-
-% throws Exception
-processGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) when is_integer(Index) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([(get({'CommonLabels':getInstance(), 'INDEX_LABEL'}) + Index), " > "]), array:get(0, get({This, itemIndex}))]), This, get({CommonStrings, 'PROCESS'})),
-        case ((get({This, '$class'})):isStickyItemSelected(This) andalso (AssociatedRtsLayer =:= 'CollidableDestroyableDamageableLayer':getNullInstance())) of
-            true ->
-            case ((get({This, '$class'})):getSelectedStickyItemIndex(This) =< array:get(0, get({This, itemIndex}))) of
-                true ->
-                (fun(Target_N67680) -> (get({Target_N67680, '$class'})):processGameSpecific(Target_N67680, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(0, get({This, rtsFormInputArray})));
-                false -> ok
-            end;
-            false ->
-            case (Index > array:get(0, get({This, itemIndex}))) of
-            true ->
-            (fun(Target_N67555) -> (get({Target_N67555, '$class'})):processGameSpecific(Target_N67555, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(1, get({This, rtsFormInputArray})));
-            false -> ok
         end
-        end.
+    end)
+  end
 
-% throws Exception
-processSticky(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) ->
-        (fun(Target_N67902) -> (get({Target_N67902, '$class'})):processSticky(Target_N67902, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Point) end)(array:get(0, get({This, rtsFormInputArray}))).
 
-% throws Exception
-processStickyGameSpecific(This, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) when is_integer(Index) ->
-        (fun(Target_N68094) -> (get({Target_N68094, '$class'})):processStickyGameSpecific(Target_N68094, AssociatedRtsLayer, RtsPlayerLayerInterface, LayerManager, Item, Index) end)(array:get(0, get({This, rtsFormInputArray}))).
+  def jm_processGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
+      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+      JR.lset(f, :layerManager, p_layerManager)
+      JR.lset(f, :item, p_item)
+      JR.lset(f, :index, p_index)
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str((JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL) + JR.lget(f, :index))) <> " > " <> JR.str(JR.aget(JR.get(this, :itemIndex), 0)), this, JR.get(JR.lget(f, :commonStrings), :PROCESS)])
+        if (JR.call(this, :jm_isStickyItemSelected, []) && (JR.lget(f, :associatedRtsLayer) == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
+            if (JR.call(this, :jm_getSelectedStickyItemIndex, []) <= JR.aget(JR.get(this, :itemIndex), 0)) do
+                JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+            end
+        else
+            if (JR.lget(f, :index) > JR.aget(JR.get(this, :itemIndex), 0)) do
+            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 1), :jm_processGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+        end
+        end
+    end)
+  end
 
-getSelectedStickyItemIndex(This) ->
-        (fun(Target_N68306) -> (get({Target_N68306, '$class'})):getSelectedStickyItemIndex(Target_N68306) end)(array:get(0, get({This, rtsFormInputArray}))).
+  def jm_processGameSpecific(this, a1, a2, a3, a4, a5), do: JR.scall(RTSFormInput, :jm_processGameSpecific, [this, a1, a2, a3, a4, a5])
 
-isStickyItemSelected(This) ->
-        (fun(Target_N68374) -> (get({Target_N68374, '$class'})):isStickyItemSelected(Target_N68374) end)(array:get(0, get({This, rtsFormInputArray}))).
 
-setStickyItemSelected(This, StickyItemSelected) when is_boolean(StickyItemSelected) ->
-        (fun(Target_N68446) -> (get({Target_N68446, '$class'})):setStickyItemSelected(Target_N68446, StickyItemSelected) end)(array:get(0, get({This, rtsFormInputArray}))).
+  def jm_processSticky(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
+      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+      JR.lset(f, :layerManager, p_layerManager)
+      JR.lset(f, :point, p_point)
+        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processSticky, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :point)])})
+    end)
+  end
 
-getSelectedStickyItem(This) ->
-        (fun(Target_N68544) -> (get({Target_N68544, '$class'})):getSelectedStickyItem(Target_N68544) end)(array:get(0, get({This, rtsFormInputArray}))).
 
-setSelectedStickyItem(This, SelectedStickyItem) ->
-        (fun(Target_N68620) -> (get({Target_N68620, '$class'})):setSelectedStickyItem(Target_N68620, SelectedStickyItem) end)(array:get(0, get({This, rtsFormInputArray}))).
+  def jm_processStickyGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
+      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+      JR.lset(f, :layerManager, p_layerManager)
+      JR.lset(f, :item, p_item)
+      JR.lset(f, :index, p_index)
+        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processStickyGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+    end)
+  end
+
+  def jm_processStickyGameSpecific(this, a1, a2, a3, a4, a5), do: JR.scall(RTSFormInput, :jm_processStickyGameSpecific, [this, a1, a2, a3, a4, a5])
+
+
+  def jm_getSelectedStickyItemIndex(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_getSelectedStickyItemIndex, [])})
+    end)
+  end
+
+
+  def jm_isStickyItemSelected(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_isStickyItemSelected, [])})
+    end)
+  end
+
+
+  def jm_setStickyItemSelected(this, p_stickyItemSelected) when is_boolean(p_stickyItemSelected) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :stickyItemSelected, p_stickyItemSelected)
+        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_setStickyItemSelected, [JR.lget(f, :stickyItemSelected)])
+    end)
+  end
+
+  def jm_setStickyItemSelected(this, a1), do: JR.scall(RTSFormInput, :jm_setStickyItemSelected, [this, a1])
+
+
+  def jm_getSelectedStickyItem(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_getSelectedStickyItem, [])})
+    end)
+  end
+
+
+  def jm_setSelectedStickyItem(this, p_selectedStickyItem) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :selectedStickyItem, p_selectedStickyItem)
+        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_setSelectedStickyItem, [JR.lget(f, :selectedStickyItem)])
+    end)
+  end
+end
+
 

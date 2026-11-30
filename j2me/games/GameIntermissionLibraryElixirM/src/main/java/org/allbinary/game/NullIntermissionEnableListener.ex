@@ -15,6 +15,7 @@
 
 defmodule NullIntermissionEnableListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IntermissionEnableListenerInterface]
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullIntermissionEnableListener.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
@@ -35,6 +36,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullInt
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +52,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullInt
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_notifyIntermission(this, p_enable) do
+  def jm_notifyIntermission(this, p_enable) when is_boolean(p_enable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

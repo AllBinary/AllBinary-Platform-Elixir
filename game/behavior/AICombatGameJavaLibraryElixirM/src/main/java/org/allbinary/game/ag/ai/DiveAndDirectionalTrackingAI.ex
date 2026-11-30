@@ -15,6 +15,7 @@
 
 defmodule DiveAndDirectionalTrackingAI do
   def jsuper(), do: BasicAI
+  def jinterfaces(), do: [TrackingEventListenerInterface, DestroyedEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -56,6 +57,12 @@ defmodule DiveAndDirectionalTrackingAI do
   end
 
 
+  def jnew(p_ownerLayerInterface, p_artificialIntelligenceInterface, p_gameInput, p_visitor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_artificialIntelligenceInterface, p_gameInput, p_visitor)
+    this
+  end
+
   def jinit(this, p_ownerLayerInterface, p_artificialIntelligenceInterface, p_gameInput, p_visitor) do
     JR.method(fn ->
       f = JR.frame()
@@ -75,12 +82,6 @@ defmodule DiveAndDirectionalTrackingAI do
         JR.call(DestroyedEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
         JR.call(this, :jm_init, [])
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_artificialIntelligenceInterface, p_gameInput, p_visitor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_artificialIntelligenceInterface, p_gameInput, p_visitor)
-    this
   end
 
 
@@ -175,7 +176,7 @@ defmodule DiveAndDirectionalTrackingAI do
   end
 
 
-  def jm_verticalTargeting(this, p_x) do
+  def jm_verticalTargeting(this, p_x) when is_integer(p_x) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -194,8 +195,10 @@ defmodule DiveAndDirectionalTrackingAI do
     end)
   end
 
+  def jm_verticalTargeting(this, a1), do: JR.scall(BasicAI, :jm_verticalTargeting, [this, a1])
 
-  def jm_horizontalTargeting(this, p_y) do
+
+  def jm_horizontalTargeting(this, p_y) when is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -213,6 +216,8 @@ defmodule DiveAndDirectionalTrackingAI do
         end
     end)
   end
+
+  def jm_horizontalTargeting(this, a1), do: JR.scall(BasicAI, :jm_horizontalTargeting, [this, a1])
 
 
   def jm_setDive(this) do
@@ -402,7 +407,7 @@ defmodule DiveAndDirectionalTrackingAI do
   end
 
 
-  def jm_setLastKey(this, p_lastKey) do
+  def jm_setLastKey(this, p_lastKey) when is_integer(p_lastKey) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -426,6 +431,8 @@ defmodule DiveAndDirectionalTrackingAI do
         end
     end)
   end
+
+  def jm_setLastKey(this, a1), do: JR.scall(BasicAI, :jm_setLastKey, [this, a1])
 
 
   def jm_getLastDirection(this) do

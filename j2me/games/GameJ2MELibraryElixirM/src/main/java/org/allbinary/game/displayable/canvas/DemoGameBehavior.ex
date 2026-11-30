@@ -158,7 +158,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DemoGameB
   end
 
 
-  def jm_setHighScore(this, p_abeClientInformation, p_allBinaryGameCanvas, p_name, p_score, p_autoSubmit, p_isLast) do
+  def jm_setHighScore(this, p_abeClientInformation, p_allBinaryGameCanvas, p_name, p_score, p_autoSubmit, p_isLast) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) and is_boolean(p_autoSubmit) and is_boolean(p_isLast) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

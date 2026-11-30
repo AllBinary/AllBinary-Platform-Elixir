@@ -15,6 +15,7 @@
 
 defmodule NullRecordFilter do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [RecordFilter]
 def jstatic_NULL_RECORD_FILTER(), do: JR.static_get(__MODULE__, :NULL_RECORD_FILTER, fn -> NullRecordFilter.jnew() end)
   def jstatic_set_NULL_RECORD_FILTER(value), do: JR.static_put(__MODULE__, :NULL_RECORD_FILTER, value)
 

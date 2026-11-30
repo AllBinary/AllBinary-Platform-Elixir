@@ -15,6 +15,7 @@
 
 defmodule LayerProcessorInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicLayerProcessorInterface]
 
 
   def jm_getLayerManager(this) do
@@ -27,7 +28,7 @@ defmodule LayerProcessorInterface do
   end
 
 
-  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) do
+  def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

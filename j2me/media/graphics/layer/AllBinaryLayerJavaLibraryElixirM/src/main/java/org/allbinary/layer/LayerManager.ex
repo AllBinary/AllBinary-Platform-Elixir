@@ -26,6 +26,12 @@ defmodule LayerManager do
   end
 
 
+  def jnew(p_layerManagerLogging) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerManagerLogging)
+    this
+  end
+
   def jinit(this, p_layerManagerLogging) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ defmodule LayerManager do
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.put(this, :layerManagerLogging, JR.lget(f, :layerManagerLogging))
     end)
-  end
-
-  def jnew(p_layerManagerLogging) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerManagerLogging)
-    this
   end
 
 
@@ -113,7 +113,7 @@ defmodule LayerManager do
   end
 
 
-  def jm_appendAt(this, p_layerInterface, p_index) do
+  def jm_appendAt(this, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -141,7 +141,7 @@ defmodule LayerManager do
   end
 
 
-  def jm_getLayerAt(this, p_index) do
+  def jm_getLayerAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,7 +177,7 @@ defmodule LayerManager do
   end
 
 
-  def jm_paint(this, p_g, p_x, p_y) do
+  def jm_paint(this, p_g, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

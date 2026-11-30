@@ -63,6 +63,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -79,12 +85,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
         JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
         JR.put(this, :DOWN_RIGHT, Direction.jnew("DOWN RIGHT", JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :DOWN), :jm_getOtherName, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.call(JR.get(this, :RIGHT), :jm_getOtherName, [])]), :jm_toString, []), 7, 0))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

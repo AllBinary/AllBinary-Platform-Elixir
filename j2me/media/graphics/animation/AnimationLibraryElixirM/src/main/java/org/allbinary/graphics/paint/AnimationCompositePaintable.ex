@@ -26,6 +26,12 @@ defmodule AnimationCompositePaintable do
   end
 
 
+  def jnew(p_animationInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface)
+    this
+  end
+
   def jinit(this, p_animationInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule AnimationCompositePaintable do
       jinitfields(this)
         JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
     end)
-  end
-
-  def jnew(p_animationInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface)
-    this
   end
 
 

@@ -28,6 +28,12 @@ defmodule OrientationToGameKeyEvent do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -40,12 +46,6 @@ defmodule OrientationToGameKeyEvent do
             throw({:jexception, JR.exception("Exception", "Not Such Feature")})
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -80,7 +80,7 @@ defmodule OrientationToGameKeyEvent do
   end
 
 
-  def jm_updateGameKeyEvents(this, p_orientation, p_yaw, p_pitch, p_roll) do
+  def jm_updateGameKeyEvents(this, p_orientation, p_yaw, p_pitch, p_roll) when is_integer(p_yaw) and is_integer(p_pitch) and is_integer(p_roll) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

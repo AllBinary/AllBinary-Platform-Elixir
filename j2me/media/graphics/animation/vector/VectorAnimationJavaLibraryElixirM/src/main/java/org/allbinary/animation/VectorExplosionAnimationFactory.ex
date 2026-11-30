@@ -15,6 +15,7 @@
 
 defmodule VectorExplosionAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule VectorExplosionAnimationFactory do
   end
 
 
+  def jnew(p_basicColor, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicColor, p_animationBehaviorFactory)
+    this
+  end
+
   def jinit(this, p_basicColor, p_animationBehaviorFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,12 +48,6 @@ defmodule VectorExplosionAnimationFactory do
         JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
     end)
-  end
-
-  def jnew(p_basicColor, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicColor, p_animationBehaviorFactory)
-    this
   end
 
 

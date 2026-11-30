@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_waitFor(this, p_any, p_timeoutMillis) do
+  def jm_waitFor(this, p_any, p_timeoutMillis) when is_integer(p_timeoutMillis) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,7 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_getRecord(this, p_anyType, p_recordId) do
+  def jm_getRecord(this, p_anyType, p_recordId) when is_integer(p_recordId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -81,7 +81,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
         JR.lset(f, :recordStore, JR.lget(f, :anyType))
         JR.lset(f, :data, nil)
         (
-            JR.lset(f, :data, JR.anew(JR.call(JR.lget(f, :recordStore), :jm_getRecordSize, [JR.lget(f, :recordId)]), 0))
+            JR.lset(f, :data, JR.anew(JR.call(JR.lget(f, :recordStore), :jm_getRecordSize, [JR.lget(f, :recordId)]), 0, "B"))
             JR.call(JR.lget(f, :recordStore), :jm_getRecord, [JR.lget(f, :recordId), JR.lget(f, :data), 0])
         )
         throw({:jreturn, (if (JR.alength(JR.lget(f, :data)) < 1), do: JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY), else: JR.lget(f, :data))})
@@ -89,7 +89,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_compareTo(this, p_a, p_b) do
+  def jm_compareTo(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -101,7 +101,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_equalIgnoreCase(this, p_a, p_b) do
+  def jm_equalIgnoreCase(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -125,7 +125,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_toNumberFromChar(this, p_value) do
+  def jm_toNumberFromChar(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -136,7 +136,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_toNumber(this, p_value) do
+  def jm_toNumber(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -147,7 +147,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   end
 
 
-  def jm_getByteArray(this, p_string) do
+  def jm_getByteArray(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

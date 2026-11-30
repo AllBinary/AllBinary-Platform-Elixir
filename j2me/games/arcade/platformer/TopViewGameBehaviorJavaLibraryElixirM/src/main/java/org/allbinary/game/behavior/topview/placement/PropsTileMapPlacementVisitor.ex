@@ -1,175 +1,167 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview.placement
-% import org.allbinary.game.rand.MyRandomFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.mapeditor.core.TileLayer
-% import org.mapeditor.core.TiledMap
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview.placement
 
--module('PropsTileMapPlacementVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PropsTileMapPlacementVisitor do
+  def jsuper(), do: TileMapPlacementVisitor
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TileMapPlacementVisitor', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :randomFactory, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :randomFactory, MyRandomFactory.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, randomFactory}, 'MyRandomFactory':getInstance()),
-    ok.
+  def jinit(this) do
+    TileMapPlacementVisitor.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'TileMapPlacementVisitor':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-visit(This, LastMap, MapData) when (is_tuple(MapData) orelse MapData =:= undefined) ->
-        LayerIndex = 0,
-        TileLayer = ((get({LastMap, '$class'})):getLayer(LastMap, LayerIndex)),
-        MapArray = (get({TileLayer, '$class'})):getMapArray(TileLayer),
-        Size = array:size(MapData),
-        Size2 = array:size(array:get(0, MapData)),
-        lists:foreach(fun(Index) ->
-            lists:foreach(fun(Index2) ->
-                case (array:get(Index2, array:get(Index, MapArray)) =:= 14) of
-                    true ->
-                    ok;
-                    false ->
-                    (get({This, '$class'})):visit2(This, MapArray, MapData, Index, Index2)
-                end,
-                case ((Index rem 7) =:= 0) of
-                    true ->
-                    case (array:get(Index2, array:get(Index, MapArray)) =:= 19) of
-                        true ->
-                        put({local, randomInt}, (get({get({This, randomFactory}), '$class'})):getAbsoluteNextIntAllowZero(get({This, randomFactory}), 3)),
-                        case (get({local, randomInt}) =:= 0) of
-                            true ->
-                            array:set(Index, array:set(Index2, 1, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 1) of
-                            true ->
-                            array:set(Index, array:set(Index2, 81, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 2) of
-                            true ->
-                            array:set(Index, array:set(Index2, 97, array:get(Index, MapData)), MapData);
-                            false -> ok
-                        end
-                        end
-                        end;
-                        false ->
-                        case (array:get(Index2, array:get(Index, MapArray)) =:= 17) of
-                        true ->
-                        put({local, randomInt}, (get({get({This, randomFactory}), '$class'})):getAbsoluteNextIntAllowZero(get({This, randomFactory}), 3)),
-                        case (get({local, randomInt}) =:= 0) of
-                            true ->
-                            array:set(Index, array:set(Index2, 17, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 1) of
-                            true ->
-                            array:set(Index, array:set(Index2, 81, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 2) of
-                            true ->
-                            array:set(Index, array:set(Index2, 97, array:get(Index, MapData)), MapData);
-                            false -> ok
-                        end
-                        end
-                        end;
-                        false -> ok
-                    end
-                    end;
-                    false -> ok
-                end,
-                case ((Index2 rem 7) =:= 0) of
-                    true ->
-                    case (array:get(Index2, array:get(Index, MapArray)) =:= 34) of
-                        true ->
-                        put({local, randomInt}, (get({get({This, randomFactory}), '$class'})):getAbsoluteNextIntAllowZero(get({This, randomFactory}), 4)),
-                        case (get({local, randomInt}) =:= 0) of
-                            true ->
-                            array:set(Index, array:set(Index2, 33, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 1) of
-                            true ->
-                            array:set(Index, array:set(Index2, 65, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 2) of
-                            true ->
-                            array:set(Index, array:set(Index2, 81, array:get(Index, MapData)), MapData);
-                            false ->
-                            case (get({local, randomInt}) =:= 3) of
-                            true ->
-                            array:set(Index, array:set(Index2, 97, array:get(Index, MapData)), MapData);
-                            false -> ok
-                        end
-                        end
-                        end
-                        end;
-                        false -> ok
-                    end;
-                    false -> ok
+  def jm_visit(this, p_lastMap, p_mapData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :lastMap, p_lastMap)
+      JR.lset(f, :mapData, p_mapData)
+        JR.lset(f, :layerIndex, 0)
+        JR.lset(f, :tileLayer, (JR.call(JR.lget(f, :lastMap), :jm_getLayer, [JR.lget(f, :layerIndex)])))
+        JR.lset(f, :mapArray, JR.call(JR.lget(f, :tileLayer), :jm_getMapArray, []))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :mapData)))
+        JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :mapData), 0)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :index2, 0)
+            JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
+                if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 14) do
+                    nil
+                else
+                    JR.call(this, :jm_visit2, [JR.lget(f, :mapArray), JR.lget(f, :mapData), JR.lget(f, :index), JR.lget(f, :index2)])
                 end
-            end, lists:seq(0, Size2 - 1))
-        end, lists:seq(0, Size - 1)).
+                if (rem(JR.lget(f, :index), 7) == 0) do
+                    if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 19) do
+                        JR.lset(f, :randomInt, JR.call(JR.get(this, :randomFactory), :jm_getAbsoluteNextIntAllowZero, [3]))
+                        if (JR.lget(f, :randomInt) == 0) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 1)
+                        else
+                            if (JR.lget(f, :randomInt) == 1) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 81)
+                        else
+                            if (JR.lget(f, :randomInt) == 2) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 97)
+                        end
+                        end
+                        end
+                    else
+                        if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 17) do
+                        JR.lset(f, :randomInt, JR.call(JR.get(this, :randomFactory), :jm_getAbsoluteNextIntAllowZero, [3]))
+                        if (JR.lget(f, :randomInt) == 0) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 17)
+                        else
+                            if (JR.lget(f, :randomInt) == 1) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 81)
+                        else
+                            if (JR.lget(f, :randomInt) == 2) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 97)
+                        end
+                        end
+                        end
+                    end
+                    end
+                end
+                if (rem(JR.lget(f, :index2), 7) == 0) do
+                    if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 34) do
+                        JR.lset(f, :randomInt, JR.call(JR.get(this, :randomFactory), :jm_getAbsoluteNextIntAllowZero, [4]))
+                        if (JR.lget(f, :randomInt) == 0) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 33)
+                        else
+                            if (JR.lget(f, :randomInt) == 1) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 65)
+                        else
+                            if (JR.lget(f, :randomInt) == 2) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 81)
+                        else
+                            if (JR.lget(f, :randomInt) == 3) do
+                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 97)
+                        end
+                        end
+                        end
+                        end
+                    end
+                end
+            end)
+        end)
+    end)
+  end
 
-visit2(This, MapArray, MapData, Index, Index2) when (is_tuple(MapArray) orelse MapArray =:= undefined), (is_tuple(MapData) orelse MapData =:= undefined), is_integer(Index), is_integer(Index2) ->
-        try
-        CommonStrings = 'CommonStrings':getInstance(),
-        put({local, countX}, 0),
-        put({local, countY}, 0),
-        put({local, index3}, (Index - 1)),
-        lists:foreach(fun(Index4) ->
-            put({local, index3}, get({local, index3}) - 1),
-            case ((get({local, index3}) < 0) orelse (Index4 < 0)) of
-                true ->
-                throw({'$return', ok});
-                false -> ok
-            end,
-            case ((array:get(Index4, array:get(get({local, index3}), MapArray)) =/= 14) orelse (array:get(Index4, array:get(get({local, index3}), MapData)) =/= 0)) of
-                true ->
-                case ((get({local, countX}) > 10) andalso (get({local, countY}) > 10)) of
-                    true ->
-                    lists:foreach(fun(Index5) ->
-                        lists:foreach(fun(Index6) ->
-                            case ((array:get(Index6, array:get(Index5, MapArray)) =/= 14) orelse (array:get(Index6, array:get(Index5, MapData)) =/= 0)) of
-                                true ->
-                                throw({'$return', ok});
-                                false -> ok
+
+  def jm_visit2(this, p_mapArray, p_mapData, p_index, p_index2) when is_integer(p_index) and is_integer(p_index2) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :mapArray, p_mapArray)
+      JR.lset(f, :mapData, p_mapData)
+      JR.lset(f, :index, p_index)
+      JR.lset(f, :index2, p_index2)
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.lset(f, :countX, 0)
+        JR.lset(f, :countY, 0)
+        JR.lset(f, :index3, JR.int32(JR.lget(f, :index) - 1))
+        JR.lset(f, :index4, JR.int32(JR.lget(f, :index2) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index4) > 0) end, fn -> JR.lpostinc(f, :index4, -1) end, fn ->
+            JR.lpostinc(f, :index3, -1)
+            if ((JR.lget(f, :index3) < 0) || (JR.lget(f, :index4) < 0)) do
+                throw({:jreturn, nil})
+            end
+            if ((JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index3)), JR.lget(f, :index4)) != 14) || (JR.aget(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index3)), JR.lget(f, :index4)) != 0)) do
+                if ((JR.lget(f, :countX) > 10) && (JR.lget(f, :countY) > 10)) do
+                    JR.lset(f, :index5, JR.int32(JR.lget(f, :index3) + 1))
+                    JR.jfor(fn -> (JR.lget(f, :index5) < JR.int32(JR.lget(f, :index) - 1)) end, fn -> JR.lpostinc(f, :index5, 1) end, fn ->
+                        JR.lset(f, :index6, JR.int32(JR.lget(f, :index4) + 1))
+                        JR.jfor(fn -> (JR.lget(f, :index6) < JR.int32(JR.lget(f, :index2) - 1)) end, fn -> JR.lpostinc(f, :index6, 1) end, fn ->
+                            if ((JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index5)), JR.lget(f, :index6)) != 14) || (JR.aget(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index5)), JR.lget(f, :index6)) != 0)) do
+                                throw({:jreturn, nil})
                             end
-                        end, lists:seq((Index4 + 1), (Index2 - 1) - 1))
-                    end, lists:seq((get({local, index3}) + 1), (Index - 1) - 1)),
-                    X = (Index - ((get({local, countX}) div 2))),
-                    Y = (Index2 - ((get({local, countY}) div 2))),
-                    case ((((X >= 0) andalso (Y >= 0)) andalso (X < array:size(MapData))) andalso (Y < array:size(array:get(0, MapData)))) of
-                        true ->
-                        ok;
-                        false -> ok
-                    end;
-                    false -> ok
-                end,
-                throw({'$return', ok});
-                false -> ok
-            end,
-            put({local, countY}, get({local, countY}) + 1),
-            put({local, countX}, get({local, countX}) + 1)
-        end, lists:seq((Index2 - 1), 0 + 1, -1))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+                        end)
+                    end)
+                    JR.lset(f, :x, JR.int32(JR.lget(f, :index) - (div(JR.lget(f, :countX), 2))))
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :index2) - (div(JR.lget(f, :countY), 2))))
+                    if ((((JR.lget(f, :x) >= 0) && (JR.lget(f, :y) >= 0)) && (JR.lget(f, :x) < JR.alength(JR.lget(f, :mapData)))) && (JR.lget(f, :y) < JR.alength(JR.aget(JR.lget(f, :mapData), 0)))) do
+                        nil
+                    end
+                end
+                throw({:jreturn, nil})
+            end
+            JR.lpostinc(f, :countY, 1)
+            JR.lpostinc(f, :countX, 1)
+        end)
+    end)
+  end
+
+  def jm_visit2(this, a1, a2, a3, a4), do: JR.scall(TileMapPlacementVisitor, :jm_visit2, [this, a1, a2, a3, a4])
+end
+
 

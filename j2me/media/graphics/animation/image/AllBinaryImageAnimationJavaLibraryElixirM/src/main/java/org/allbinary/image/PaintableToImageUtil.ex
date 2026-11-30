@@ -37,7 +37,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Paintable
   end
 
 
-  def jm_getImage(p_paintableInterface, p_width, p_height) do
+  def jm_getImage(p_paintableInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

@@ -26,7 +26,13 @@ defmodule LockableFormPaintableFactory do
   end
 
 
-  def jinit(this, p_lockedIndex) do
+  def jnew(p_lockedIndex) when is_integer(p_lockedIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_lockedIndex)
+    this
+  end
+
+  def jinit(this, p_lockedIndex) when is_integer(p_lockedIndex) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ defmodule LockableFormPaintableFactory do
       jinitfields(this)
         JR.put(this, :lockedIndex, JR.lget(f, :lockedIndex))
     end)
-  end
-
-  def jnew(p_lockedIndex) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_lockedIndex)
-    this
   end
 
 

@@ -15,6 +15,7 @@
 
 defmodule NullEmulatorView do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EmulatorViewInterface]
 def jstatic_NULL_EMULATOR_VIEW(), do: JR.static_get(__MODULE__, :NULL_EMULATOR_VIEW, fn -> NullEmulatorView.jnew() end)
   def jstatic_set_NULL_EMULATOR_VIEW(value), do: JR.static_put(__MODULE__, :NULL_EMULATOR_VIEW, value)
 

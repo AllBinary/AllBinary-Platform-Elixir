@@ -1,75 +1,116 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.hud.basic
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.game.graphics.hud.BasicHud
-% import org.allbinary.graphics.color.BasicColor
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
 
--module('PositionWidget').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#super.paint(graphics, positionString, currentPostString, offset2, offset);
+defmodule PositionWidget do
+  def jsuper(), do: BasicHud
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicHud', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :position, 0)
+    JR.put(this, :positionString, nil)
+        JR.put(this, :position, 0)
+        JR.put(this, :positionString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, position}, 0),
-    put({This, positionString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    ok.
+
+  def jnew(p_position, p_location, p_direction, p_basicColor) when is_integer(p_position) and is_integer(p_location) and is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_position, p_location, p_direction, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_position, p_location, p_direction, p_basicColor) when is_integer(p_position) and is_integer(p_location) and is_integer(p_direction) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :position, p_position)
+      JR.lset(f, :location, p_location)
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :basicColor, p_basicColor)
+        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), 2, JR.lget(f, :basicColor))
+        PositionWidget.jinitfields(this)
+        JR.put(this, :updateMaxHeight, 10)
+        JR.put(this, :updateMaxWidth, 40)
+    end)
+  end
 
 
-new(Position, Location, Direction, BasicColor) when is_integer(Position), is_integer(Location), is_integer(Direction) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Position, Location, Direction, BasicColor),
-    This.
+  def jm_get(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :position)})
+    end)
+  end
 
-'$init'(This, Position, Location, Direction, BasicColor) when is_integer(Position), is_integer(Location), is_integer(Direction) ->
-        'BasicHud':'$init'(This, Location, Direction, 2, BasicColor),
-        init_fields(This),
-        put({This, updateMaxHeight}, 10),
-        put({This, updateMaxWidth}, 40).
 
-get(This) ->
-        get({This, position}).
+  def jm_set(this, p_position) when is_integer(p_position) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :position, p_position)
+        JR.put(this, :position, JR.lget(f, :position))
+        JR.put(this, :positionString, PositionWidget.jm_toString(JR.call(this, :jm_get, [])))
+    end)
+  end
 
-set(This, Position) when is_integer(Position) ->
-        put({This, position}, Position),
-        put({This, positionString}, 'PositionWidget':toString((get({This, '$class'})):get(This))).
+  def jm_set(this, a1), do: JR.scall(BasicHud, :jm_set, [this, a1])
 
-paint(This, Graphics) ->
-        'BasicHud':paintString(This, Graphics, get({This, positionString})).
 
-toString(Position) when is_integer(Position) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, allbinary_java:to_string(Position)),
-        case (Position =:= 1) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "st");
-            false ->
-            case (Position =:= 2) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "nd");
-            false ->
-            case (Position =:= 3) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "rd");
-            false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "th")
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        BasicHud.jm_paintString(this, JR.lget(f, :graphics), JR.get(this, :positionString))
+    end)
+  end
+
+
+  def jm_toString(p_position) when is_integer(p_position) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :position, p_position)
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.str(JR.lget(f, :position))])
+        if (JR.lget(f, :position) == 1) do
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["st"])
+        else
+            if (JR.lget(f, :position) == 2) do
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["nd"])
+        else
+            if (JR.lget(f, :position) == 3) do
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["rd"])
+        else
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["th"])
         end
         end
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+        end
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+
+  def jm_toString(a1), do: JR.scall(BasicHud, :jm_toString, [a1])
+end
+
 

@@ -27,6 +27,12 @@ defmodule ProgressMidlet do
   end
 
 
+  def jnew(p_clientInformationFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInformationFactory)
+    this
+  end
+
   def jinit(this, p_clientInformationFactory) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule ProgressMidlet do
         JR.call(this, :jm_preInit, [])
         JR.put(this, :abeClientInformation, JR.call(JR.lget(f, :clientInformationFactory), :jm_getInstance, []))
     end)
-  end
-
-  def jnew(p_clientInformationFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_clientInformationFactory)
-    this
   end
 
 
@@ -56,7 +56,7 @@ defmodule ProgressMidlet do
   end
 
 
-  def jm_exitProgress(this, p_isProgress) do
+  def jm_exitProgress(this, p_isProgress) when is_boolean(p_isProgress) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -81,6 +81,8 @@ defmodule ProgressMidlet do
         end
     end)
   end
+
+  def jm_exitProgress(this, a1), do: JR.scall(AllBinaryMidlet, :jm_exitProgress, [this, a1])
 end
 
 

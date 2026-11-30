@@ -28,6 +28,12 @@ defmodule LicenseInitInfo do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ defmodule LicenseInitInfo do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -55,7 +55,7 @@ defmodule LicenseInitInfo do
   end
 
 
-  def jm_getServer(this, p_index) do
+  def jm_getServer(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ defmodule LicenseInitInfo do
   end
 
 
-  def jm_setLicenseId(this, p_value) do
+  def jm_setLicenseId(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,7 +97,7 @@ defmodule LicenseInitInfo do
   end
 
 
-  def jm_setServer(this, p_value, p_index) do
+  def jm_setServer(this, p_value, p_index) when (is_binary(p_value) or is_nil(p_value)) and is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -109,7 +109,7 @@ defmodule LicenseInitInfo do
   end
 
 
-  def jm_addServer(this, p_value) do
+  def jm_addServer(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

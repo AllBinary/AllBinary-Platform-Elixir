@@ -28,6 +28,12 @@ defmodule BasicInputMappingHelpPaintable do
   end
 
 
+  def jnew(p_gameInputMappingArray, p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameInputMappingArray, p_basicColor)
+    this
+  end
+
   def jinit(this, p_gameInputMappingArray, p_basicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule BasicInputMappingHelpPaintable do
         JR.put(this, :gameInputMappingArray, JR.lget(f, :gameInputMappingArray))
         JR.call(this, :jm_update, [JR.get(this, :NONE), JR.get(this, :NONE)])
     end)
-  end
-
-  def jnew(p_gameInputMappingArray, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameInputMappingArray, p_basicColor)
-    this
   end
 
 

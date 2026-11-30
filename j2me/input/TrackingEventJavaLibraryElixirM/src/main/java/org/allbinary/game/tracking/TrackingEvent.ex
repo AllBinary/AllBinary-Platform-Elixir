@@ -26,6 +26,12 @@ defmodule TrackingEvent do
   end
 
 
+  def jnew(p_allBinaryLayerInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_allBinaryLayerInterface)
+    this
+  end
+
   def jinit(this, p_allBinaryLayerInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ defmodule TrackingEvent do
             JR.call(this, :jm_setLayerInterface, [JR.lget(f, :allBinaryLayerInterface)])
         end
     end)
-  end
-
-  def jnew(p_allBinaryLayerInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_allBinaryLayerInterface)
-    this
   end
 
 

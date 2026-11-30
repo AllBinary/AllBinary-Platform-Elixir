@@ -1,162 +1,394 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.animation.caption.CaptionAnimationHelperBase
-% import org.allbinary.game.identification.Group
-% import org.allbinary.game.layer.waypoint.Waypoint2LogHelper
-% import org.allbinary.game.layer.waypoint.WaypointLogHelper
-% import org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper
-% import org.allbinary.game.tracking.TrackingEvent
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.util.BasicArrayList
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('NullPathFindingLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements PathFindingLayerInterface
+defmodule NullPathFindingLayer do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [PathFindingLayerInterface]
+def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_LAYER, fn -> NullPathFindingLayer.jnew() end)
+  def jstatic_set_NULL_PATH_FINDING_LAYER(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_LAYER, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_PATH_FINDING_LAYER'}, 'NullPathFindingLayer':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getName(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-getEndGeographicMapCellPositionList(This) ->
-        erlang:error({'RuntimeException'}).
 
-shouldHandleStartSameAsEnd(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getEndGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getGeographicMapCellPositionArea(This) ->
-        erlang:error({'RuntimeException'}).
 
-getHudPaintable(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_shouldHandleStartSameAsEnd(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-handleCost(This, OwnerLayer) ->
-        erlang:error({'RuntimeException'}).
 
-getParentLayer(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getGeographicMapCellPositionArea(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getRTSLayer2LogHelper(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-setTarget(This, TargetGameLayer) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getHudPaintable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-init(This, GeographicMapCellHistory, GeographicMapCellPositionBasicArrayList) ->
-        erlang:error({'RuntimeException'}).
 
-getMoveOutOfBuildAreaPath(This, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
+  def jm_handleCost(this, p_ownerLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ownerLayer, p_ownerLayer)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-setClosestGeographicMapCellHistory(This, PathsList) ->
-        erlang:error({'RuntimeException'}).
 
-teleportTo(This, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getParentLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-setLoad(This, Resource) when is_integer(Resource) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getSurroundingGeographicMapCellPositionList(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getRTSLayer2LogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-isSelected(This) ->
-        erlang:error({'RuntimeException'}).
 
-shouldAddWaypointFromBuilding(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_setTarget(this, p_targetGameLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :targetGameLayer, p_targetGameLayer)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-isShowMoreCaptionStates(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-trackTo(This, Reason) when (is_list(Reason) orelse Reason =:= undefined) ->
-        erlang:error({'RuntimeException'}).
+  def jm_init(this, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-trackToDXY(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-buildingChase(This, AllbinaryLayer, CellPosition) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getMoveOutOfBuildAreaPath(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getTrackingEvent(This) ->
-        erlang:error({'RuntimeException'}).
 
-allStop(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_setClosestGeographicMapCellHistory(this, p_pathsList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathsList, p_pathsList)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-isWaypointListEmptyOrOnlyTargets(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getCurrentGeographicMapCellPosition(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_teleportTo(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-getTopLeftGeographicMapCellPosition(This) ->
-        erlang:error({'RuntimeException'}).
 
-getCaptionAnimationHelper(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_setLoad(this, p_resource) when is_integer(p_resource) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resource, p_resource)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getWaypointBehavior(This) ->
-        erlang:error({'RuntimeException'}).
 
-getWaypointLogHelper(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getSurroundingGeographicMapCellPositionList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getWaypoint2LogHelper(This) ->
-        erlang:error({'RuntimeException'}).
 
-getWaypointRunnableLogHelper(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_isSelected(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getGroupInterface(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-isDestroyed(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_shouldAddWaypointFromBuilding(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getSourceId(This) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_isShowMoreCaptionStates(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_trackTo(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :reason, p_reason)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_trackToDXY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_buildingChase(this, p_allbinaryLayer, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
+      JR.lset(f, :cellPosition, p_cellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getTrackingEvent(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_allStop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_isWaypointListEmptyOrOnlyTargets(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getCurrentGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getTopLeftGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getCaptionAnimationHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getWaypointBehavior(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getWaypointLogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getWaypoint2LogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getWaypointRunnableLogHelper(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getGroupInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_isDestroyed(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getSourceId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

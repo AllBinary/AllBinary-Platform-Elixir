@@ -15,6 +15,7 @@
 
 defmodule RotationAnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IndexedAnimationInterface, DirectionalInterface]
 
 
   def jm_getAngleInfoP(this) do

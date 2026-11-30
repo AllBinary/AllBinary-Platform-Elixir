@@ -1,89 +1,151 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2006 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonLabels
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2006 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathFindingNodeCostInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements Comparable
+defmodule PathFindingNodeCostInfo do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [Comparable]
 
-init_fields(This) ->
-    put({This, pathFindingNodeCostInfoData}, 'PathFindingNodeCostInfoData':getInstance()),
-    put({This, costFromStartP}, 0),
-    put({This, costToEndP}, 0),
-    put({This, totalCostP}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :pathFindingNodeCostInfoData, nil)
+    JR.put(this, :costFromStartP, 0)
+    JR.put(this, :costToEndP, 0)
+    JR.put(this, :totalCostP, 0)
+        JR.put(this, :pathFindingNodeCostInfoData, PathFindingNodeCostInfoData.jm_getInstance())
+        
+        
+        JR.put(this, :totalCostP, 0)
+    nil
+  end
 
 
-new(CostFromStart, CostToGoal) when is_integer(CostFromStart), is_integer(CostToGoal) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CostFromStart, CostToGoal),
-    This.
+  def jnew(p_costFromStart, p_costToGoal) when is_integer(p_costFromStart) and is_integer(p_costToGoal) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_costFromStart, p_costToGoal)
+    this
+  end
 
-'$init'(This, CostFromStart, CostToGoal) when is_integer(CostFromStart), is_integer(CostToGoal) ->
-    init_fields(This),
-        put({This, costFromStartP}, CostFromStart),
-        put({This, costToEndP}, CostToGoal),
-        (get({This, '$class'})):setCalculatedTotalCost(This).
+  def jinit(this, p_costFromStart, p_costToGoal) when is_integer(p_costFromStart) and is_integer(p_costToGoal) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :costFromStart, p_costFromStart)
+      JR.lset(f, :costToGoal, p_costToGoal)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :costFromStartP, JR.lget(f, :costFromStart))
+        JR.put(this, :costToEndP, JR.lget(f, :costToGoal))
+        JR.call(this, :jm_setCalculatedTotalCost, [])
+    end)
+  end
 
-setCostToEnd(This, CostToEnd) when is_integer(CostToEnd) ->
-        put({This, costToEndP}, CostToEnd).
 
-setTotalCost(This, TotalCost) when is_integer(TotalCost) ->
-        put({This, totalCostP}, TotalCost).
+  def jm_setCostToEnd(this, p_costToEnd) when is_integer(p_costToEnd) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :costToEnd, p_costToEnd)
+        JR.put(this, :costToEndP, JR.lget(f, :costToEnd))
+    end)
+  end
 
-% throws Exception
-setCalculatedTotalCost(This) ->
-        put({This, totalCostP}, (get({This, costFromStartP}) + get({This, costToEndP}))),
-        case (get({This, totalCostP}) > get({get({This, pathFindingNodeCostInfoData}), 'MAX_NODE_COST'})) of
-            true ->
-            erlang:error({'Exception', "Max Cost Exceeded"});
-            false -> ok
-        end.
 
-setCostFromStart(This, Cost) when is_integer(Cost) ->
-        put({This, costFromStartP}, Cost).
+  def jm_setTotalCost(this, p_totalCost) when is_integer(p_totalCost) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :totalCost, p_totalCost)
+        JR.put(this, :totalCostP, JR.lget(f, :totalCost))
+    end)
+  end
 
-addCostFromStart(This, Cost) when is_integer(Cost) ->
-        put({This, costFromStartP}, (get({This, costFromStartP}) + Cost)).
 
-compareTo(This, PathFindingNodeCostInfo) ->
-        try
-        case (get({This, totalCostP}) < get({PathFindingNodeCostInfo, totalCostP})) of
-            true ->
-            throw({'$return', (-1)});
-            false ->
-            case (get({This, totalCostP}) > get({PathFindingNodeCostInfo, totalCostP})) of
-            true ->
-            throw({'$return', 1});
-            false -> ok
+  def jm_setCalculatedTotalCost(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :totalCostP, JR.int64(JR.get(this, :costFromStartP) + JR.get(this, :costToEndP)))
+        if (JR.get(this, :totalCostP) > JR.get(JR.get(this, :pathFindingNodeCostInfoData), :MAX_NODE_COST)) do
+            throw({:jexception, JR.exception("Exception", "Max Cost Exceeded")})
         end
-        end,
-        0
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CostFromStart: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({This, costFromStartP})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " CostToEnd: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({This, costToEndP})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " TotalCost: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, get({This, totalCostP})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_setCostFromStart(this, p_cost) when is_integer(p_cost) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cost, p_cost)
+        JR.put(this, :costFromStartP, JR.lget(f, :cost))
+    end)
+  end
+
+
+  def jm_addCostFromStart(this, p_cost) when is_integer(p_cost) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cost, p_cost)
+        JR.put(this, :costFromStartP, JR.int64(JR.get(this, :costFromStartP) + JR.lget(f, :cost)))
+    end)
+  end
+
+
+  def jm_compareTo(this, p_pathFindingNodeCostInfo) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingNodeCostInfo, p_pathFindingNodeCostInfo)
+        if (JR.get(this, :totalCostP) < JR.get(JR.lget(f, :pathFindingNodeCostInfo), :totalCostP)) do
+            throw({:jreturn, -1})
+        else
+            if (JR.get(this, :totalCostP) > JR.get(JR.lget(f, :pathFindingNodeCostInfo), :totalCostP)) do
+            throw({:jreturn, 1})
+        end
+        end
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.class_name(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["CostFromStart: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.get(this, :costFromStartP)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" CostToEnd: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.get(this, :costToEndP)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" TotalCost: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.get(this, :totalCostP)])
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+end
+
 

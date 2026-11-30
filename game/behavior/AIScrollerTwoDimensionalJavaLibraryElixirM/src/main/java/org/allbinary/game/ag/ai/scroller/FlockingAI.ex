@@ -26,6 +26,12 @@ defmodule FlockingAI do
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +44,6 @@ defmodule FlockingAI do
         JR.lset(f, :allowedDistance, JR.call(JR.lget(f, :hashtable), :jm_get, [BasePatrolAI.jstatic_MAX_DISTANCE()]))
         JR.put(this, :allowedDistance, JR.call(JR.lget(f, :allowedDistance), :jm_intValue, []))
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

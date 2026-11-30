@@ -15,6 +15,7 @@
 
 defmodule CustomTextBox do
   def jsuper(), do: GameCommandCanvas
+  def jinterfaces(), do: [RawKeyEventListener]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule CustomTextBox do
   end
 
 
-  def jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_maxSize) and is_integer(p_constraints) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_maxSize) and is_integer(p_constraints) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,12 +57,6 @@ defmodule CustomTextBox do
     end)
   end
 
-  def jnew(p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
-  end
-
 
   def jm_submit(this) do
     JR.method(fn ->
@@ -67,7 +68,7 @@ defmodule CustomTextBox do
   end
 
 
-  def jm_onEventRaw(this, p_keyCode, p_deviceId, p_repeated) do
+  def jm_onEventRaw(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,8 +81,10 @@ defmodule CustomTextBox do
     end)
   end
 
+  def jm_onEventRaw(this, a1, a2, a3), do: JR.scall(GameCommandCanvas, :jm_onEventRaw, [this, a1, a2, a3])
 
-  def jm_keyPressed(this, p_keyCode) do
+
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,8 +94,10 @@ defmodule CustomTextBox do
     end)
   end
 
+  def jm_keyPressed(this, a1), do: JR.scall(GameCommandCanvas, :jm_keyPressed, [this, a1])
 
-  def jm_keyReleased(this, p_keyCode) do
+
+  def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -102,8 +107,10 @@ defmodule CustomTextBox do
     end)
   end
 
+  def jm_keyReleased(this, a1), do: JR.scall(GameCommandCanvas, :jm_keyReleased, [this, a1])
 
-  def jm_keyRepeated(this, p_keyCode) do
+
+  def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -113,8 +120,10 @@ defmodule CustomTextBox do
     end)
   end
 
+  def jm_keyRepeated(this, a1), do: JR.scall(GameCommandCanvas, :jm_keyRepeated, [this, a1])
 
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -138,8 +147,10 @@ defmodule CustomTextBox do
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(GameCommandCanvas, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -149,6 +160,8 @@ defmodule CustomTextBox do
         nil
     end)
   end
+
+  def jm_keyReleasedByDevice(this, a1, a2), do: JR.scall(GameCommandCanvas, :jm_keyReleasedByDevice, [this, a1, a2])
 
 
   def jm_paint(this, p_graphics) do
@@ -169,7 +182,7 @@ defmodule CustomTextBox do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -180,6 +193,8 @@ defmodule CustomTextBox do
         JR.call(JR.get(this, :textFieldItem), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(GameCommandCanvas, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_getTextFieldItem(this) do

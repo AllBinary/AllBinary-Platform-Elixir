@@ -73,7 +73,7 @@ defmodule BasicVelocityInterface do
   end
 
 
-  def jm_setVelocityWithDirection(this, p_magnitude, p_direction, p_otherDirection) do
+  def jm_setVelocityWithDirection(this, p_magnitude, p_direction, p_otherDirection) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -86,7 +86,7 @@ defmodule BasicVelocityInterface do
   end
 
 
-  def jm_addVelocityWithDirection(this, p_magnitude, p_direction, p_otherDirection) do
+  def jm_addVelocityWithDirection(this, p_magnitude, p_direction, p_otherDirection) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -125,7 +125,7 @@ defmodule BasicVelocityInterface do
   end
 
 
-  def jm_setVelocity(this, p_magnitude, p_angle, p_otherAngle) do
+  def jm_setVelocity(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -138,7 +138,7 @@ defmodule BasicVelocityInterface do
   end
 
 
-  def jm_addVelocity(this, p_magnitude, p_angle, p_otherAngle) do
+  def jm_addVelocity(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -151,7 +151,7 @@ defmodule BasicVelocityInterface do
   end
 
 
-  def jm_addVelocityi(this, p_magnitude, p_angle, p_otherAngle) do
+  def jm_addVelocityi(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

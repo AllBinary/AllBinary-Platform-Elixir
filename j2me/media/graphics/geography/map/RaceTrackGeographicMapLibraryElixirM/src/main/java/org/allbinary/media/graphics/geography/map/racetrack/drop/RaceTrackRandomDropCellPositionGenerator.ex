@@ -1,84 +1,109 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack.drop
-% import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.game.layer.drop.DropLayerFactory
-% import org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool
-% import org.allbinary.game.layer.pickup.RaceTrackPickupLayer
-% import org.allbinary.game.rand.MyRandomFactory
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
 
--module('RaceTrackRandomDropCellPositionGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RaceTrackRandomDropCellPositionGenerator do
+  def jsuper(), do: RaceTrackDropCellPositionGenerator
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTrackRandomDropCellPositionGenerator.jnew() end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RaceTrackDropCellPositionGenerator', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'RaceTrackRandomDropCellPositionGenerator':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, myRandomFactory}, 'MyRandomFactory':getInstance()),
-    put({This, cellsPerRowOrColumn}, 3),
-    put({This, totalCells}, (get({This, cellsPerRowOrColumn}) * get({This, cellsPerRowOrColumn}))),
-    put({This, rowArray}, array:from_list([0, 1, 2, 0, 1, 2, 0, 1, 2])),
-    put({This, columnArray}, array:from_list([0, 0, 0, 1, 1, 1, 2, 2, 2])),
-    put({This, cellWidth}, 0),
-    put({This, cellHeight}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :myRandomFactory, nil)
+    JR.put(this, :cellsPerRowOrColumn, 0)
+    JR.put(this, :totalCells, 0)
+    JR.put(this, :rowArray, nil)
+    JR.put(this, :columnArray, nil)
+    JR.put(this, :cellWidth, 0)
+    JR.put(this, :cellHeight, 0)
+        JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
+        JR.put(this, :cellsPerRowOrColumn, 3)
+        JR.put(this, :totalCells, JR.int32(JR.get(this, :cellsPerRowOrColumn) * JR.get(this, :cellsPerRowOrColumn)))
+        JR.put(this, :rowArray, JR.afrom([0, 1, 2, 0, 1, 2, 0, 1, 2]))
+        JR.put(this, :columnArray, JR.afrom([0, 0, 0, 1, 1, 1, 2, 2, 2]))
+        JR.put(this, :cellWidth, 0)
+        JR.put(this, :cellHeight, 0)
+    nil
+  end
 
 
-getInstance() ->
-        get({'RaceTrackRandomDropCellPositionGenerator', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, RaceTrackRandomDropCellPositionGenerator.jstatic_SINGLETON()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'RaceTrackDropCellPositionGenerator':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        'RaceTrackDropCellPositionGenerator':update(This, AllBinaryGameLayerManager, GeographicMapInterface),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({This, cellWidth}, ((get({TiledLayer, '$class'})):getCellWidth(TiledLayer) / get({This, cellsPerRowOrColumn}))),
-        put({This, cellHeight}, ((get({TiledLayer, '$class'})):getCellHeight(TiledLayer) / get({This, cellsPerRowOrColumn}))).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      RaceTrackDropCellPositionGenerator.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
-        GeographicMapCellPosition = (get({get({This, list}), '$class'})):get(get({This, list}), Index),
-        Point = (get({GeographicMapCellPosition, '$class'})):getPoint(GeographicMapCellPosition),
-        RandomCell = (get({get({This, myRandomFactory}), '$class'})):getAbsoluteNextInt(get({This, myRandomFactory}), get({This, totalCells})),
-        Row = array:get(RandomCell, get({This, rowArray})),
-        Column = array:get(RandomCell, get({This, columnArray})),
-        X = ((get({Point, '$class'})):getX(Point) + ((Row * get({This, cellWidth})))),
-        Y = ((get({Point, '$class'})):getY(Point) + ((Column * get({This, cellHeight})))),
-        PickedUpLayerInterfaceFactory = (fun(Target_N67141) -> (get({Target_N67141, '$class'})):getRandomInstance(Target_N67141) end)('DropLayerFactory':getInstance()),
-        TiledLayer = (get({get({This, raceTrackGeographicMap}), '$class'})):getAllBinaryTiledLayer(get({This, raceTrackGeographicMap})),
-        PickupLayer = (fun(Target_N67241) -> (get({Target_N67241, '$class'})):getInstanceXYZ(Target_N67241, PickedUpLayerInterfaceFactory, X, Y, ((get({TiledLayer, '$class'})):getZP(TiledLayer) + 3)) end)('PickupLayerCircularStaticPool':getInstance()),
-        (get({PickupLayer, '$class'})):setTiledLayer(PickupLayer, TiledLayer),
-        (get({AllBinaryLayerManager, '$class'})):append(AllBinaryLayerManager, PickupLayer).
+
+  def jm_update(this, p_allBinaryGameLayerManager, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        RaceTrackDropCellPositionGenerator.jm_update(this, JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :geographicMapInterface))
+        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.put(this, :cellWidth, (JR.call(JR.lget(f, :tiledLayer), :jm_getCellWidth, []) / JR.get(this, :cellsPerRowOrColumn)))
+        JR.put(this, :cellHeight, (JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []) / JR.get(this, :cellsPerRowOrColumn)))
+    end)
+  end
+
+
+  def jm_drop(this, p_allBinaryLayerManager, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      JR.lset(f, :index, p_index)
+        JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
+        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, []))
+        JR.lset(f, :randomCell, JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.get(this, :totalCells)]))
+        JR.lset(f, :row, JR.aget(JR.get(this, :rowArray), JR.lget(f, :randomCell)))
+        JR.lset(f, :column, JR.aget(JR.get(this, :columnArray), JR.lget(f, :randomCell)))
+        JR.lset(f, :x, (JR.call(JR.lget(f, :point), :jm_getX, []) + (JR.int32(JR.lget(f, :row) * JR.get(this, :cellWidth)))))
+        JR.lset(f, :y, (JR.call(JR.lget(f, :point), :jm_getY, []) + (JR.int32(JR.lget(f, :column) * JR.get(this, :cellHeight)))))
+        JR.lset(f, :pickedUpLayerInterfaceFactory, JR.call(DropLayerFactory.jm_getInstance(), :jm_getRandomInstance, []))
+        JR.lset(f, :tiledLayer, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :pickupLayer, JR.call(PickupLayerCircularStaticPool.jm_getInstance(), :jm_getInstanceXYZ, [JR.lget(f, :pickedUpLayerInterfaceFactory), JR.lget(f, :x), JR.lget(f, :y), (JR.call(JR.lget(f, :tiledLayer), :jm_getZP, []) + 3)]))
+        JR.call(JR.lget(f, :pickupLayer), :jm_setTiledLayer, [JR.lget(f, :tiledLayer)])
+        JR.call(JR.lget(f, :allBinaryLayerManager), :jm_append, [JR.lget(f, :pickupLayer)])
+    end)
+  end
+
+  def jm_drop(this, a1, a2), do: JR.scall(RaceTrackDropCellPositionGenerator, :jm_drop, [this, a1, a2])
+end
+
 

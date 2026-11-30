@@ -28,7 +28,13 @@ defmodule ImmediateCommandFormInputProcessor do
   end
 
 
-  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form) do
+  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form)
+    this
+  end
+
+  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -40,12 +46,6 @@ defmodule ImmediateCommandFormInputProcessor do
         ImmediateCommandFormInputProcessor.jinitfields(this)
         JR.put(this, :gameCommandCanvas, JR.lget(f, :gameCommandCanvas))
     end)
-  end
-
-  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form)
-    this
   end
 
 

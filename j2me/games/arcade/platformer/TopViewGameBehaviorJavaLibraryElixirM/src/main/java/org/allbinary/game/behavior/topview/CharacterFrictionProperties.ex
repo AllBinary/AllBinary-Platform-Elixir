@@ -1,52 +1,85 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview
-% import org.allbinary.game.physics.FrictionProperties
-% import org.allbinary.game.physics.friction.FrictionData
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
--module('CharacterFrictionProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CharacterFrictionProperties do
+  def jsuper(), do: FrictionProperties
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('FrictionProperties', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :WATER_FRICTION_NOMINATOR, 0)
+    JR.put(this, :AIR_FRICTION_NOMINATOR, 0)
+    JR.put(this, :COLLISION_FRICTION_NOMINATOR, 0)
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'WATER_FRICTION_NOMINATOR'}, 0),
-    put({This, 'AIR_FRICTION_NOMINATOR'}, 0),
-    put({This, 'COLLISION_FRICTION_NOMINATOR'}, 0),
-    ok.
+
+  def jnew(p_airFriction, p_waterFriction, p_collisionFriction) when is_integer(p_airFriction) and is_integer(p_waterFriction) and is_integer(p_collisionFriction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_airFriction, p_waterFriction, p_collisionFriction)
+    this
+  end
+
+  def jinit(this, p_airFriction, p_waterFriction, p_collisionFriction) when is_integer(p_airFriction) and is_integer(p_waterFriction) and is_integer(p_collisionFriction) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :airFriction, p_airFriction)
+      JR.lset(f, :waterFriction, p_waterFriction)
+      JR.lset(f, :collisionFriction, p_collisionFriction)
+      FrictionProperties.jinit(this)
+      jinitfields(this)
+        JR.put(this, :AIR_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :airFriction)))
+        JR.put(this, :COLLISION_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :collisionFriction)))
+        JR.put(this, :WATER_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :waterFriction)))
+    end)
+  end
 
 
-new(AirFriction, WaterFriction, CollisionFriction) when is_integer(AirFriction), is_integer(WaterFriction), is_integer(CollisionFriction) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AirFriction, WaterFriction, CollisionFriction),
-    This.
+  def jm_getWATER_FRICTION_NOMINATOR(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :WATER_FRICTION_NOMINATOR)})
+    end)
+  end
 
-'$init'(This, AirFriction, WaterFriction, CollisionFriction) when is_integer(AirFriction), is_integer(WaterFriction), is_integer(CollisionFriction) ->
-    'FrictionProperties':'$init'(This),
-    init_fields(This),
-        put({This, 'AIR_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - AirFriction)),
-        put({This, 'COLLISION_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - CollisionFriction)),
-        put({This, 'WATER_FRICTION_NOMINATOR'}, ('FrictionData':getFrictionDenominator() - WaterFriction)).
 
-getWATER_FRICTION_NOMINATOR(This) ->
-        get({This, 'WATER_FRICTION_NOMINATOR'}).
+  def jm_getAIR_FRICTION_NOMINATOR(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :AIR_FRICTION_NOMINATOR)})
+    end)
+  end
 
-getAIR_FRICTION_NOMINATOR(This) ->
-        get({This, 'AIR_FRICTION_NOMINATOR'}).
 
-getCOLLISION_FRICTION_NOMINATOR(This) ->
-        get({This, 'COLLISION_FRICTION_NOMINATOR'}).
+  def jm_getCOLLISION_FRICTION_NOMINATOR(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :COLLISION_FRICTION_NOMINATOR)})
+    end)
+  end
+end
+
 

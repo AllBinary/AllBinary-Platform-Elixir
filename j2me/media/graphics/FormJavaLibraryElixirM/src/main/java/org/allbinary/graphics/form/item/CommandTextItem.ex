@@ -26,7 +26,13 @@ defmodule CommandTextItem do
   end
 
 
-  def jinit(this, p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) when is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) when is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule CommandTextItem do
         CommandTextItem.jinitfields(this)
         JR.put(this, :command, JR.lget(f, :command))
     end)
-  end
-
-  def jnew(p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

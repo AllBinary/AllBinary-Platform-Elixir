@@ -44,7 +44,13 @@ defmodule CaptionIndexedAnimation do
   end
 
 
-  def jinit(this, p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior) do
+  def jnew(p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior) when is_integer(p_captionDx) and is_integer(p_captionDy) and is_integer(p_dx) and is_integer(p_dy) and is_integer(p_time) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior) when is_integer(p_captionDx) and is_integer(p_captionDy) and is_integer(p_dx) and is_integer(p_dy) and is_integer(p_time) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -72,12 +78,6 @@ defmodule CaptionIndexedAnimation do
         JR.put(this, :player, JR.lget(f, :player))
         JR.call(JR.get(this, :player), :jm_start, [])
     end)
-  end
-
-  def jnew(p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior)
-    this
   end
 
 
@@ -120,7 +120,7 @@ defmodule CaptionIndexedAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -129,6 +129,8 @@ defmodule CaptionIndexedAnimation do
         JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_setFrame, [JR.lget(f, :index)])
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(IndexedAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_getFrame(this) do
@@ -172,7 +174,7 @@ defmodule CaptionIndexedAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -185,8 +187,10 @@ defmodule CaptionIndexedAnimation do
     end)
   end
 
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(IndexedAnimation, :jm_paintXY, [this, a1, a2, a3])
 
-  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) do
+
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -199,6 +203,8 @@ defmodule CaptionIndexedAnimation do
         JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.int32(JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)) + JR.get(this, :dy)), JR.lget(f, :z)])
     end)
   end
+
+  def jm_paintThreedXYZ(this, a1, a2, a3, a4), do: JR.scall(IndexedAnimation, :jm_paintThreedXYZ, [this, a1, a2, a3, a4])
 end
 
 

@@ -15,6 +15,7 @@
 
 defmodule DirectionalAnalogLocationInputProcessor do
   def jsuper(), do: AnalogLocationInputProcessor
+  def jinterfaces(), do: [GameKeyEventSourceInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -42,6 +43,12 @@ defmodule DirectionalAnalogLocationInputProcessor do
   end
 
 
+  def jnew(p_inputProcessorArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputProcessorArray)
+    this
+  end
+
   def jinit(this, p_inputProcessorArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -64,12 +71,6 @@ defmodule DirectionalAnalogLocationInputProcessor do
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
         end
     end)
-  end
-
-  def jnew(p_inputProcessorArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_inputProcessorArray)
-    this
   end
 
 

@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,21 +51,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_xor(this, p_array, p_mask) do
+  def jm_xor(this, p_array, p_mask) when is_integer(p_mask) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
       _ = f
       JR.lset(f, :array, p_array)
       JR.lset(f, :mask, p_mask)
-        JR.lset(f, :bytes, JR.anew(JR.alength(JR.lget(f, :array)), 0))
+        JR.lset(f, :bytes, JR.anew(JR.alength(JR.lget(f, :array)), 0, "B"))
         JR.lset(f, :size, JR.alength(JR.lget(f, :array)))
         JR.lset(f, :index, 0)
         JR.lset(f, :currentByte, 0)
@@ -79,7 +79,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
       f = JR.frame()
       _ = f
       JR.lset(f, :array, p_array)
-        JR.lset(f, :bytes, JR.anew(JR.alength(JR.lget(f, :array)), 0))
+        JR.lset(f, :bytes, JR.anew(JR.alength(JR.lget(f, :array)), 0, "B"))
         JR.lset(f, :size, JR.alength(JR.lget(f, :array)))
         JR.lset(f, :index, 0)
         JR.jwhile(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn ->
@@ -91,7 +91,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
   end
 
 
-  def jm_xorByte(this, p_array, p_index) do
+  def jm_xorByte(this, p_array, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -152,7 +152,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
   end
 
 
-  def jm_compareWithStats(this, p_newByteArray, p_newSize, p_oldByteArray, p_stats) do
+  def jm_compareWithStats(this, p_newByteArray, p_newSize, p_oldByteArray, p_stats) when is_integer(p_newSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

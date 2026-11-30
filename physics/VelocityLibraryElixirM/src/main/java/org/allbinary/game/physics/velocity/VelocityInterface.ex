@@ -15,6 +15,7 @@
 
 defmodule VelocityInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicVelocityInterface]
 
 
   def jm_getMaxForwardVelocity(this) do
@@ -67,7 +68,7 @@ defmodule VelocityInterface do
   end
 
 
-  def jm_limitMaxXYVelocity(this, p_maxVelocity) do
+  def jm_limitMaxXYVelocity(this, p_maxVelocity) when is_integer(p_maxVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -78,7 +79,7 @@ defmodule VelocityInterface do
   end
 
 
-  def jm_setMaxForwardVelocity(this, p_maxForwardVelocity) do
+  def jm_setMaxForwardVelocity(this, p_maxForwardVelocity) when is_integer(p_maxForwardVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -89,7 +90,7 @@ defmodule VelocityInterface do
   end
 
 
-  def jm_setMaxReverseVelocity(this, p_maxReverseVelocity) do
+  def jm_setMaxReverseVelocity(this, p_maxReverseVelocity) when is_integer(p_maxReverseVelocity) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

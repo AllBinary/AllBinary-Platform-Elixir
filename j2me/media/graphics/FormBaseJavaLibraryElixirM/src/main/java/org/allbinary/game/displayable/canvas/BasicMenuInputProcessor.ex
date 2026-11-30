@@ -15,6 +15,7 @@
 
 defmodule BasicMenuInputProcessor do
   def jsuper(), do: PlayerGameInput
+  def jinterfaces(), do: [BaseMotionGestureEventListener]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule BasicMenuInputProcessor do
   end
 
 
-  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas) do
+  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCanvas) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas)
+    this
+  end
+
+  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +46,6 @@ defmodule BasicMenuInputProcessor do
         BasicMenuInputProcessor.jinitfields(this)
         JR.put(this, :canvas, JR.lget(f, :gameCanvas))
     end)
-  end
-
-  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas)
-    this
   end
 
 

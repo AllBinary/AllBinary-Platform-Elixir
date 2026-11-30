@@ -26,6 +26,12 @@ defmodule BufferedLineReader do
   end
 
 
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
+
   def jinit(this, p_file) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,14 +43,8 @@ defmodule BufferedLineReader do
     end)
   end
 
-  def jnew(p_file) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_file)
-    this
-  end
 
-
-  def jm_readUpToLines(this, p_readAheadIndex) do
+  def jm_readUpToLines(this, p_readAheadIndex) when is_integer(p_readAheadIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

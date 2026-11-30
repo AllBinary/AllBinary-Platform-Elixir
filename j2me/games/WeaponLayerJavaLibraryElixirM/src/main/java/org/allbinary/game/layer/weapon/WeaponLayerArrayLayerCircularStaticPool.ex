@@ -29,9 +29,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WeaponLay
     JR.put(this, :THREE_WEAPONLAYER_ARRAY, nil)
         JR.put(this, :MAX, 5)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :MAX)))
-        JR.put(this, :WEAPONLAYER_ARRAY, nil)
-        JR.put(this, :TWO_WEAPONLAYER_ARRAY, nil)
-        JR.put(this, :THREE_WEAPONLAYER_ARRAY, nil)
+        JR.put(this, :WEAPONLAYER_ARRAY, JR.anew(JR.int32(JR.get(this, :MAX) * 2), nil))
+        JR.put(this, :TWO_WEAPONLAYER_ARRAY, JR.anew(JR.get(this, :MAX), nil))
+        JR.put(this, :THREE_WEAPONLAYER_ARRAY, JR.anew(JR.get(this, :MAX), nil))
     nil
   end
 
@@ -61,23 +61,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WeaponLay
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :WEAPONLAYER_ARRAY, JR.anew(JR.int32(JR.get(this, :MAX) * 2), nil))
-        JR.lset(f, :TWO_WEAPONLAYER_ARRAY, JR.anew(JR.get(this, :MAX), nil))
-        JR.lset(f, :THREE_WEAPONLAYER_ARRAY, JR.anew(JR.get(this, :MAX), nil))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :MAX)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :WEAPONLAYER_ARRAY), JR.lget(f, :index), JR.anew(1, nil))
-            JR.aset(JR.lget(f, :TWO_WEAPONLAYER_ARRAY), JR.lget(f, :index), JR.anew(2, nil))
-            JR.aset(JR.lget(f, :THREE_WEAPONLAYER_ARRAY), JR.lget(f, :index), JR.anew(3, nil))
+            JR.aset(JR.get(this, :WEAPONLAYER_ARRAY), JR.lget(f, :index), JR.anew(1, nil))
+            JR.aset(JR.get(this, :TWO_WEAPONLAYER_ARRAY), JR.lget(f, :index), JR.anew(2, nil))
+            JR.aset(JR.get(this, :THREE_WEAPONLAYER_ARRAY), JR.lget(f, :index), JR.anew(3, nil))
         end)
-        JR.put(this, :WEAPONLAYER_ARRAY, JR.lget(f, :WEAPONLAYER_ARRAY))
-        JR.put(this, :TWO_WEAPONLAYER_ARRAY, JR.lget(f, :TWO_WEAPONLAYER_ARRAY))
-        JR.put(this, :THREE_WEAPONLAYER_ARRAY, JR.lget(f, :THREE_WEAPONLAYER_ARRAY))
+        JR.put(this, :WEAPONLAYER_ARRAY, JR.get(this, :WEAPONLAYER_ARRAY))
+        JR.put(this, :TWO_WEAPONLAYER_ARRAY, JR.get(this, :TWO_WEAPONLAYER_ARRAY))
+        JR.put(this, :THREE_WEAPONLAYER_ARRAY, JR.get(this, :THREE_WEAPONLAYER_ARRAY))
     end)
   end
 
 
-  def jm_getWeaponLayerArrays(this, p_size) do
+  def jm_getWeaponLayerArrays(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -99,7 +96,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WeaponLay
   end
 
 
-  def jm_getInstanceArray(this, p_size) do
+  def jm_getInstanceArray(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

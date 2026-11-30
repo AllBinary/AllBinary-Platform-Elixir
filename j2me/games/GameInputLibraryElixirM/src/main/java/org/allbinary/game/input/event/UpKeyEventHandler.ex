@@ -39,7 +39,7 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
   end
 
 
-  def jm_getInstanceForDevice(this, p_deviceId) do
+  def jm_getInstanceForDevice(this, p_deviceId) when is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -50,8 +50,10 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
     end)
   end
 
+  def jm_getInstanceForDevice(this, a1), do: JR.scall(UpKeyEventHandlerBase, :jm_getInstanceForDevice, [this, a1])
 
-  def jm_getInstanceForPlayer(this, p_playerInputId) do
+
+  def jm_getInstanceForPlayer(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -61,6 +63,14 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
     end)
   end
 
+  def jm_getInstanceForPlayer(this, a1), do: JR.scall(UpKeyEventHandlerBase, :jm_getInstanceForPlayer, [this, a1])
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -70,12 +80,6 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

@@ -43,6 +43,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -53,14 +59,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_createList(this, p_list, p_howMuch, p_type) do
+  def jm_createList(this, p_list, p_howMuch, p_type) when is_integer(p_howMuch) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -82,7 +82,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
   end
 
 
-  def jm_getInstance(this, p_points, p_howMuch, p_type) do
+  def jm_getInstance(this, p_points, p_howMuch, p_type) when is_integer(p_howMuch) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -98,7 +98,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
   end
 
 
-  def jm_getInstanceStartFrame(this, p_points, p_howMuch, p_type, p_startFrame) do
+  def jm_getInstanceStartFrame(this, p_points, p_howMuch, p_type, p_startFrame) when is_integer(p_howMuch) and is_boolean(p_startFrame) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -132,7 +132,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
   end
 
 
-  def jm_createListFromPoints(this, p_tempBasicArrayList, p_points, p_howMuch, p_type) do
+  def jm_createListFromPoints(this, p_tempBasicArrayList, p_points, p_howMuch, p_type) when is_integer(p_howMuch) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

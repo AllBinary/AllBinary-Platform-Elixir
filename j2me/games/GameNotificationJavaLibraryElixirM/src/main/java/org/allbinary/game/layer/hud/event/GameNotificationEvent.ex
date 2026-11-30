@@ -32,7 +32,13 @@ defmodule GameNotificationEvent do
   end
 
 
-  def jinit(this, p_anyType, p_string, p_seconds, p_basicColor, p_permanent) do
+  def jnew(p_anyType, p_string, p_seconds, p_basicColor, p_permanent) when (is_binary(p_string) or is_nil(p_string)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_string, p_seconds, p_basicColor, p_permanent)
+    this
+  end
+
+  def jinit(this, p_anyType, p_string, p_seconds, p_basicColor, p_permanent) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -48,12 +54,6 @@ defmodule GameNotificationEvent do
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
         JR.put(this, :removeable, JR.lget(f, :permanent))
     end)
-  end
-
-  def jnew(p_anyType, p_string, p_seconds, p_basicColor, p_permanent) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType, p_string, p_seconds, p_basicColor, p_permanent)
-    this
   end
 
 
@@ -97,7 +97,7 @@ defmodule GameNotificationEvent do
   end
 
 
-  def jm_setString(this, p_string) do
+  def jm_setString(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -106,6 +106,8 @@ defmodule GameNotificationEvent do
         JR.put(this, :string, JR.lget(f, :string))
     end)
   end
+
+  def jm_setString(this, a1), do: JR.scall(AllBinaryEventObject, :jm_setString, [this, a1])
 
 
   def jm_setBasicColorP(this, p_basicColor) do

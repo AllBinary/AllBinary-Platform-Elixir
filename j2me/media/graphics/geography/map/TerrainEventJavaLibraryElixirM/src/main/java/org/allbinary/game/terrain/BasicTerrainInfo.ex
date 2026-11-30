@@ -28,6 +28,12 @@ def jstatic_NULL_BASIC_TERRAIN_INFO(), do: JR.static_get(__MODULE__, :NULL_BASIC
   end
 
 
+  def jnew(p_angle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_angle)
+    this
+  end
+
   def jinit(this, p_angle) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +43,6 @@ def jstatic_NULL_BASIC_TERRAIN_INFO(), do: JR.static_get(__MODULE__, :NULL_BASIC
       jinitfields(this)
         JR.put(this, :angle, JR.lget(f, :angle))
     end)
-  end
-
-  def jnew(p_angle) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_angle)
-    this
   end
 
 

@@ -28,6 +28,12 @@ defmodule MotionGestureToMotionGestureActionAssociation do
   end
 
 
+  def jnew(p_list, p_commandAction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_list, p_commandAction)
+    this
+  end
+
   def jinit(this, p_list, p_commandAction) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ defmodule MotionGestureToMotionGestureActionAssociation do
         JR.put(this, :list, JR.lget(f, :list))
         JR.put(this, :motionGestureAction, JR.lget(f, :commandAction))
     end)
-  end
-
-  def jnew(p_list, p_commandAction) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_list, p_commandAction)
-    this
   end
 
 

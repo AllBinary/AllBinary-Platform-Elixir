@@ -42,7 +42,13 @@ defmodule HudTimer do
   end
 
 
-  def jinit(this, p_maxTime) do
+  def jnew(p_maxTime) when is_integer(p_maxTime) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_maxTime)
+    this
+  end
+
+  def jinit(this, p_maxTime) when is_integer(p_maxTime) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -52,12 +58,6 @@ defmodule HudTimer do
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.lget(f, :maxTime)))
         JR.put(this, :maxTime, JR.lget(f, :maxTime))
     end)
-  end
-
-  def jnew(p_maxTime) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_maxTime)
-    this
   end
 
 
@@ -107,7 +107,7 @@ defmodule HudTimer do
   end
 
 
-  def jm_reduce(this, p_value) do
+  def jm_reduce(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -118,7 +118,7 @@ defmodule HudTimer do
   end
 
 
-  def jm_add(this, p_value) do
+  def jm_add(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

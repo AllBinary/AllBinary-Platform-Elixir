@@ -1,50 +1,68 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.graphics.CellPosition
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('CachingGeographicMapCellPositionFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CachingGeographicMapCellPositionFactory do
+  def jsuper(), do: BasicGeographicMapCellPositionFactory
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicGeographicMapCellPositionFactory', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+
+  def jnew(p_geographicMapInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface)
+    this
+  end
+
+  def jinit(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        BasicGeographicMapCellPositionFactory.jinit(this, JR.lget(f, :geographicMapInterface))
+        CachingGeographicMapCellPositionFactory.jinitfields(this)
+    end)
+  end
 
 
-new(GeographicMapInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface),
-    This.
+  def jm_createInstance(this, p_i_column, p_i_row, p_width, p_height) when is_integer(p_i_column) and is_integer(p_i_row) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :i_column, p_i_column)
+      JR.lset(f, :i_row, p_i_row)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        JR.lset(f, :hashtable, GeographicMapCellPositionFactory.jm_getHashtable())
+        JR.lset(f, :cellPositionKey, CellPosition.jm_toStringColRow(JR.lget(f, :i_column), JR.lget(f, :i_row)))
+        JR.lset(f, :cellPositionCanBeNull, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.lget(f, :cellPositionKey)]))
+        if (JR.lget(f, :cellPositionCanBeNull) == nil) do
+            JR.lset(f, :cellPositionCanBeNull, JR.call(JR.get(this, :geographicMapCellPositionFactoryInterface), :jm_getInstance, [JR.get(this, :geographicMapInterface), JR.lget(f, :i_column), JR.lget(f, :i_row), JR.call(this, :jm_getColumns, []), JR.call(this, :jm_getRows, []), JR.lget(f, :width), JR.lget(f, :height)]))
+            JR.aset(JR.aget(JR.get(this, :geographicMapCellPositionArray), JR.lget(f, :i_row)), JR.lget(f, :i_column), JR.lget(f, :cellPositionCanBeNull))
+            JR.call(JR.lget(f, :hashtable), :jm_put, [JR.lget(f, :cellPositionKey), JR.lget(f, :cellPositionCanBeNull)])
+        end
+        throw({:jreturn, JR.lget(f, :cellPositionCanBeNull)})
+    end)
+  end
 
-'$init'(This, GeographicMapInterface) ->
-        'BasicGeographicMapCellPositionFactory':'$init'(This, GeographicMapInterface).
+  def jm_createInstance(this, a1, a2, a3, a4), do: JR.scall(BasicGeographicMapCellPositionFactory, :jm_createInstance, [this, a1, a2, a3, a4])
+end
 
-% throws Exception
-createInstance(This, I_column, I_row, Width, Height) when is_integer(I_column), is_integer(I_row), is_integer(Width), is_integer(Height) ->
-        Hashtable = 'GeographicMapCellPositionFactory':getHashtable(),
-        CellPositionKey = 'CellPosition':toStringColRow(I_column, I_row),
-        put({local, cellPositionCanBeNull}, (get({Hashtable, '$class'})):get(Hashtable, CellPositionKey)),
-        case (get({local, cellPositionCanBeNull}) =:= undefined) of
-            true ->
-            put({local, cellPositionCanBeNull}, (get({get({This, geographicMapCellPositionFactoryInterface}), '$class'})):getInstance(get({This, geographicMapCellPositionFactoryInterface}), get({This, geographicMapInterface}), I_column, I_row, (get({This, '$class'})):getColumns(This), (get({This, '$class'})):getRows(This), Width, Height)),
-            put({This, geographicMapCellPositionArray}, array:set(I_row, array:set(I_column, get({local, cellPositionCanBeNull}), array:get(I_row, get({This, geographicMapCellPositionArray}))), get({This, geographicMapCellPositionArray}))),
-            (get({Hashtable, '$class'})):put(Hashtable, CellPositionKey, get({local, cellPositionCanBeNull}));
-            false -> ok
-        end,
-        get({local, cellPositionCanBeNull}).
 

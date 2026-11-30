@@ -17,7 +17,7 @@ defmodule Controllable2 do
   def jsuper(), do: JObject
 
 
-  def jm_setVolume(this, p_leftVolume, p_rightVolume) do
+  def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

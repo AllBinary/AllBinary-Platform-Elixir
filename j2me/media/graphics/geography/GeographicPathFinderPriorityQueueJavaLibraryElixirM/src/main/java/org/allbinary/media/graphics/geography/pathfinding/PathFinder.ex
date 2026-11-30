@@ -1,305 +1,356 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.pathfinding
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.math.MathUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
-% import org.allbinary.util.ABHashSet
-% import org.allbinary.util.ABPriorityQueue
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.util.BasicArrayListUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
--module('PathFinder').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PathFinder do
+  def jsuper(), do: GeographicPathFinderBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicPathFinderBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+    JR.put(this, :mathUtil, nil)
+    JR.put(this, :openPriorityQueue, nil)
+    JR.put(this, :closedSet, nil)
+    JR.put(this, :geographicMapInterface, nil)
+    JR.put(this, :costArray, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.put(this, :mathUtil, MathUtil.jm_getInstance())
+        JR.put(this, :openPriorityQueue, ABPriorityQueue.jnew())
+        JR.put(this, :closedSet, ABHashSet.jnew())
+        JR.put(this, :geographicMapInterface, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+        JR.put(this, :costArray, PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    put({This, mathUtil}, 'MathUtil':getInstance()),
-    put({This, openPriorityQueue}, 'ABPriorityQueue':new()),
-    put({This, closedSet}, 'ABHashSet':new()),
-    put({This, geographicMapInterface}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, costArray}, get({'PathFindingNodeCost', 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'})),
-    ok.
+  def jinit(this) do
+    GeographicPathFinderBase.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'GeographicPathFinderBase':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-init(This, GeographicMapInterface) ->
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        TiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({This, costArray}, array:new((get({TiledLayer, '$class'})):getColumns(TiledLayer), {default, array:new((get({TiledLayer, '$class'})):getRows(TiledLayer), {default, undefined})})),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        put({local, node}, undefined),
-        SizeX = array:size(get({This, costArray})),
-        SizeY = array:size(array:get(0, get({This, costArray}))),
-        lists:foreach(fun(Column) ->
-            lists:foreach(fun(Row) ->
-                GeographicMapCellType = (get({GeographicMapInterface, '$class'})):getCellTypeAt(GeographicMapInterface, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row)),
-                RaceTrackGeographicMapCellType = GeographicMapCellType,
-                put({local, node}, 'PathFindingNodeCost':new(get({'NullUtil':getInstance(), 'NULL_OBJECT'}), (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row), 'PathFindingNodeCostInfo':new(trunc((get({RaceTrackGeographicMapCellType, '$class'})):getTravelCost(RaceTrackGeographicMapCellType)), (-1)))),
-                put({This, costArray}, array:set(Column, array:set(Row, get({local, node}), array:get(Column, get({This, costArray}))), get({This, costArray})))
-            end, lists:seq(0, SizeY - 1))
-        end, lists:seq(0, SizeX - 1)).
+  def jm_init(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
+        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.put(this, :costArray, JR.anew_of(JR.call(JR.lget(f, :tiledLayer), :jm_getColumns, []), fn -> JR.anew(JR.call(JR.lget(f, :tiledLayer), :jm_getRows, []), nil) end))
+        JR.lset(f, :basicGeographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+        JR.lset(f, :node, nil)
+        JR.lset(f, :sizeX, JR.alength(JR.get(this, :costArray)))
+        JR.lset(f, :sizeY, JR.alength(JR.aget(JR.get(this, :costArray), 0)))
+        JR.lset(f, :column, 0)
+        JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :sizeX)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :sizeY)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.lset(f, :geographicMapCellType, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellTypeAt, [JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)])]))
+                JR.lset(f, :raceTrackGeographicMapCellType, JR.lget(f, :geographicMapCellType))
+                JR.lset(f, :node, PathFindingNodeCost.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)]), PathFindingNodeCostInfo.jnew(JR.call(JR.lget(f, :raceTrackGeographicMapCellType), :jm_getTravelCost, []), -1)))
+                JR.aset(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row), JR.lget(f, :node))
+            end)
+        end)
+    end)
+  end
 
-searchTotalPath(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths) when is_integer(TotalPaths) ->
-        try
-            (get({This, '$class'})):search(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "search", E),
-            (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))
-        end.
 
-% throws Exception
-searchTotalPathN(This, StartPathFindingNodeList, EndPathFindingNodeList, TotalPaths, MultipassState) when is_integer(TotalPaths) ->
-        try
-        case (get({MultipassState, step}) =:= 0) of
-            true ->
-            put({MultipassState, step}, get({MultipassState, step}) + 1);
-            false ->
-            case (get({MultipassState, step}) =:= 1) of
-            true ->
-            (get({This, '$class'})):searchStart(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0), MultipassState);
-            false ->
-            case (get({MultipassState, step}) =:= 2) of
-            true ->
-            throw({'$return', (get({This, '$class'})):searchN(This, (get({StartPathFindingNodeList, '$class'})):get(StartPathFindingNodeList, 0), (get({EndPathFindingNodeList, '$class'})):get(EndPathFindingNodeList, 0), MultipassState)});
-            false -> ok
+  def jm_searchTotalPath(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_totalPaths) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      JR.lset(f, :totalPaths, p_totalPaths)
+        try do
+            throw({:jreturn, JR.call(this, :jm_search, [JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [0]), JR.call(JR.lget(f, :endPathFindingNodeList), :jm_get, [0])])})
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "search", JR.lget(f, :e)])
+            throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
+        end
+    end)
+  end
+
+  def jm_searchTotalPath(this, a1, a2, a3), do: JR.scall(GeographicPathFinderBase, :jm_searchTotalPath, [this, a1, a2, a3])
+
+
+  def jm_searchTotalPathN(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_totalPaths, p_multipassState) when is_integer(p_totalPaths) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
+      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      JR.lset(f, :totalPaths, p_totalPaths)
+      JR.lset(f, :multipassState, p_multipassState)
+        if (JR.get(JR.lget(f, :multipassState), :step) == 0) do
+            JR.postinc(JR.lget(f, :multipassState), :step, 1)
+        else
+            if (JR.get(JR.lget(f, :multipassState), :step) == 1) do
+            JR.call(this, :jm_searchStart, [JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [0]), JR.call(JR.lget(f, :endPathFindingNodeList), :jm_get, [0]), JR.lget(f, :multipassState)])
+        else
+            if (JR.get(JR.lget(f, :multipassState), :step) == 2) do
+            throw({:jreturn, JR.call(this, :jm_searchN, [JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [0]), JR.call(JR.lget(f, :endPathFindingNodeList), :jm_get, [0]), JR.lget(f, :multipassState)])})
         end
         end
-        end,
-        (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end
+        throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
+    end)
+  end
 
-% throws Exception
-search(This, StartPathFindingNode, EndPathFindingNode) ->
-        List = (get({This, '$class'})):findPath(This, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition})),
-        PathList = 'BasicArrayListD':new(),
-        (get({PathList, '$class'})):add(PathList, List),
-        PathList.
+  def jm_searchTotalPathN(this, a1, a2, a3, a4), do: JR.scall(GeographicPathFinderBase, :jm_searchTotalPathN, [this, a1, a2, a3, a4])
 
-% throws Exception
-searchStart(This, StartPathFindingNode, EndPathFindingNode, MultipassState) ->
-        (get({This, '$class'})):findPathStart(This, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition}), MultipassState).
 
-% throws Exception
-searchN(This, StartPathFindingNode, EndPathFindingNode, MultipassState) ->
-        try
-        List = (get({This, '$class'})):findPathEnd(This, get({StartPathFindingNode, geographicMapCellPosition}), get({EndPathFindingNode, geographicMapCellPosition}), MultipassState),
-        case (List =:= undefined) of
-            true ->
-            throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
-            false -> ok
-        end,
-        PathList = 'BasicArrayListD':new(),
-        (get({PathList, '$class'})):add(PathList, List),
-        put({MultipassState, iteration}, 0),
-        put({MultipassState, step}, 0),
-        PathList
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_search(this, p_startPathFindingNode, p_endPathFindingNode) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNode, p_startPathFindingNode)
+      JR.lset(f, :endPathFindingNode, p_endPathFindingNode)
+        JR.lset(f, :list, JR.call(this, :jm_findPath, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition), JR.get(JR.lget(f, :endPathFindingNode), :geographicMapCellPosition)]))
+        JR.lset(f, :pathList, BasicArrayListD.jnew())
+        JR.call(JR.lget(f, :pathList), :jm_add, [JR.lget(f, :list)])
+        throw({:jreturn, JR.lget(f, :pathList)})
+    end)
+  end
 
-% throws Exception
-findPath(This, Start, Target) ->
-        try
-        (get({get({This, openPriorityQueue}), '$class'})):clear(get({This, openPriorityQueue})),
-        (get({get({This, closedSet}), '$class'})):clear(get({This, closedSet})),
-        put({local, discoveryCalculation}, 0),
-        put({local, node}, undefined),
-        TargetColumn = (get({Target, '$class'})):getColumn(Target),
-        TargetRow = (get({Target, '$class'})):getRow(Target),
-        SizeX = array:size(get({This, costArray})),
-        SizeY = array:size(array:get(0, get({This, costArray}))),
-        lists:foreach(fun(Column) ->
-            lists:foreach(fun(Row) ->
-                put({local, discoveryCalculation}, (trunc((get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Column - TargetColumn))) + (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Row - TargetRow)))),
-                put({local, node}, array:get(Row, array:get(Column, get({This, costArray})))),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), totalCostP}, 0),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), costToEndP}, get({local, discoveryCalculation}))
-            end, lists:seq(0, SizeY - 1))
-        end, lists:seq(0, SizeX - 1)),
-        StartNode = array:get((get({Start, '$class'})):getRow(Start), array:get((get({Start, '$class'})):getColumn(Start), get({This, costArray}))),
-        (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), StartNode),
-        GeographicMapInterface = get({This, geographicMapInterface}),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        TargetNode = array:get((get({Target, '$class'})):getRow(Target), array:get((get({Target, '$class'})):getColumn(Target), get({This, costArray}))),
-        put({local, current}, undefined),
-        (fun Loop() ->
-            put({local, current}, (get({get({This, openPriorityQueue}), '$class'})):poll(get({This, openPriorityQueue}))),
-            (get({get({This, closedSet}), '$class'})):add(get({This, closedSet}), get({local, current})),
-            case (get({get({local, current}), '$class'})):equals(get({local, current}), TargetNode) of
-                true ->
-                throw({'$return', (get({This, '$class'})):extractPath(This, Start, get({local, current}))});
-                false -> ok
-            end,
-            put({local, neighbor}, undefined),
-            put({local, neighborInfo}, undefined),
-            put({local, calculatedCost}, 0),
-            lists:foreach(fun(Column) ->
-                lists:foreach(fun(Row) ->
-                    try
-                    case (((((Column > 0) andalso (Row > 0)) andalso (Column < (get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer))) andalso (Row < (get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer))) andalso (get({GeographicMapInterface, '$class'})):isOnMap(GeographicMapInterface, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row))) of
-                        true ->
-                        put({local, neighbor}, array:get(Row, array:get(Column, get({This, costArray})))),
-                        case (get({get({This, closedSet}), '$class'})):contains(get({This, closedSet}), get({local, neighbor})) of
-                            true ->
-                            throw('$continue');
-                            false -> ok
-                        end,
-                        put({local, neighborInfo}, get({get({local, neighbor}), pathFindingNodeCostInfoP})),
-                        put({local, calculatedCost}, ((get({get({local, neighborInfo}), costToEndP}) + get({get({local, neighborInfo}), costFromStartP})) + get({get({get({local, current}), pathFindingNodeCostInfoP}), totalCostP}))),
-                        case ((get({local, calculatedCost}) < get({get({local, neighborInfo}), totalCostP})) orelse (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor})))) of
-                            true ->
-                            put({get({local, neighborInfo}), totalCostP}, get({local, calculatedCost})),
-                            put({get({local, neighbor}), parent}, get({local, current})),
-                            case (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor}))) of
-                                true ->
-                                case (get({GeographicMapInterface, '$class'})):isOfFourDirections(GeographicMapInterface, get({get({local, current}), geographicMapCellPosition}), get({get({local, neighbor}), geographicMapCellPosition})) of
-                                    true ->
-                                    (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), get({local, neighbor}));
-                                    false -> ok
-                                end;
-                                false -> ok
-                            end;
-                            false -> ok
-                        end;
-                        false -> ok
+
+  def jm_searchStart(this, p_startPathFindingNode, p_endPathFindingNode, p_multipassState) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNode, p_startPathFindingNode)
+      JR.lset(f, :endPathFindingNode, p_endPathFindingNode)
+      JR.lset(f, :multipassState, p_multipassState)
+        JR.call(this, :jm_findPathStart, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition), JR.get(JR.lget(f, :endPathFindingNode), :geographicMapCellPosition), JR.lget(f, :multipassState)])
+    end)
+  end
+
+
+  def jm_searchN(this, p_startPathFindingNode, p_endPathFindingNode, p_multipassState) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :startPathFindingNode, p_startPathFindingNode)
+      JR.lset(f, :endPathFindingNode, p_endPathFindingNode)
+      JR.lset(f, :multipassState, p_multipassState)
+        JR.lset(f, :list, JR.call(this, :jm_findPathEnd, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition), JR.get(JR.lget(f, :endPathFindingNode), :geographicMapCellPosition), JR.lget(f, :multipassState)]))
+        if (JR.lget(f, :list) == nil) do
+            throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
+        end
+        JR.lset(f, :pathList, BasicArrayListD.jnew())
+        JR.call(JR.lget(f, :pathList), :jm_add, [JR.lget(f, :list)])
+        JR.put(JR.lget(f, :multipassState), :iteration, 0)
+        JR.put(JR.lget(f, :multipassState), :step, 0)
+        throw({:jreturn, JR.lget(f, :pathList)})
+    end)
+  end
+
+
+  def jm_findPath(this, p_start, p_target) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :start, p_start)
+      JR.lset(f, :target, p_target)
+        JR.call(JR.get(this, :openPriorityQueue), :jm_clear, [])
+        JR.call(JR.get(this, :closedSet), :jm_clear, [])
+        JR.lset(f, :discoveryCalculation, 0)
+        JR.lset(f, :node, nil)
+        JR.lset(f, :targetColumn, JR.call(JR.lget(f, :target), :jm_getColumn, []))
+        JR.lset(f, :targetRow, JR.call(JR.lget(f, :target), :jm_getRow, []))
+        JR.lset(f, :sizeX, JR.alength(JR.get(this, :costArray)))
+        JR.lset(f, :sizeY, JR.alength(JR.aget(JR.get(this, :costArray), 0)))
+        JR.lset(f, :column, 0)
+        JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :sizeX)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :sizeY)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.lset(f, :discoveryCalculation, (JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :column) - JR.lget(f, :targetColumn))]) + JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :row) - JR.lget(f, :targetRow))])))
+                JR.lset(f, :node, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
+                JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :totalCostP, 0)
+                JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :costToEndP, JR.lget(f, :discoveryCalculation))
+            end)
+        end)
+        JR.lset(f, :startNode, JR.aget(JR.aget(JR.get(this, :costArray), JR.call(JR.lget(f, :start), :jm_getColumn, [])), JR.call(JR.lget(f, :start), :jm_getRow, [])))
+        JR.call(JR.get(this, :openPriorityQueue), :jm_add, [JR.lget(f, :startNode)])
+        JR.lset(f, :geographicMapInterface, JR.get(this, :geographicMapInterface))
+        JR.lset(f, :basicGeographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+        JR.lset(f, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :targetNode, JR.aget(JR.aget(JR.get(this, :costArray), JR.call(JR.lget(f, :target), :jm_getColumn, [])), JR.call(JR.lget(f, :target), :jm_getRow, [])))
+        JR.lset(f, :current, nil)
+        JR.jdo(fn ->
+            JR.lset(f, :current, JR.call(JR.get(this, :openPriorityQueue), :jm_poll, []))
+            JR.call(JR.get(this, :closedSet), :jm_add, [JR.lget(f, :current)])
+            if JR.call(JR.lget(f, :current), :jm_equals, [JR.lget(f, :targetNode)]) do
+                throw({:jreturn, JR.call(this, :jm_extractPath, [JR.lget(f, :start), JR.lget(f, :current)])})
+            end
+            JR.lset(f, :neighbor, nil)
+            JR.lset(f, :neighborInfo, nil)
+            JR.lset(f, :calculatedCost, 0)
+            JR.lset(f, :column, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) - 1))
+            JR.jfor(fn -> (JR.lget(f, :column) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) + 2)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+                JR.lset(f, :row, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) - 1))
+                JR.jfor(fn -> (JR.lget(f, :row) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) + 2)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                    if (((((JR.lget(f, :column) > 0) && (JR.lget(f, :row) > 0)) && (JR.lget(f, :column) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getColumns, []))) && (JR.lget(f, :row) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getRows, []))) && JR.call(JR.lget(f, :geographicMapInterface), :jm_isOnMap, [JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)])])) do
+                        JR.lset(f, :neighbor, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
+                        if JR.call(JR.get(this, :closedSet), :jm_contains, [JR.lget(f, :neighbor)]) do
+                            throw(:jcontinue)
+                        end
+                        JR.lset(f, :neighborInfo, JR.get(JR.lget(f, :neighbor), :pathFindingNodeCostInfoP))
+                        JR.lset(f, :calculatedCost, ((JR.get(JR.lget(f, :neighborInfo), :costToEndP) + JR.get(JR.lget(f, :neighborInfo), :costFromStartP)) + JR.get(JR.get(JR.lget(f, :current), :pathFindingNodeCostInfoP), :totalCostP)))
+                        if ((JR.lget(f, :calculatedCost) < JR.get(JR.lget(f, :neighborInfo), :totalCostP)) || !JR.call(JR.get(this, :openPriorityQueue), :jm_contains, [JR.lget(f, :neighbor)])) do
+                            JR.put(JR.lget(f, :neighborInfo), :totalCostP, JR.lget(f, :calculatedCost))
+                            JR.put(JR.lget(f, :neighbor), :parent, JR.lget(f, :current))
+                            if !JR.call(JR.get(this, :openPriorityQueue), :jm_contains, [JR.lget(f, :neighbor)]) do
+                                if JR.call(JR.lget(f, :geographicMapInterface), :jm_isOfFourDirections, [JR.get(JR.lget(f, :current), :geographicMapCellPosition), JR.get(JR.lget(f, :neighbor), :geographicMapCellPosition)]) do
+                                    JR.call(JR.get(this, :openPriorityQueue), :jm_add, [JR.lget(f, :neighbor)])
+                                end
+                            end
+                        end
                     end
-                    catch throw:'$continue' -> ok end
-                end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) + 2) - 1))
-            end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) + 2) - 1)),
-            case (not (get({get({This, openPriorityQueue}), '$class'})):isEmpty(get({This, openPriorityQueue}))) of true -> Loop(); false -> ok end
-        end)(),
-        erlang:error({'RuntimeException'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+                end)
+            end)
+        end, fn -> !JR.call(JR.get(this, :openPriorityQueue), :jm_isEmpty, []) end)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-findPathStart(This, Start, Target, MultipassState) ->
-        (get({get({This, openPriorityQueue}), '$class'})):clear(get({This, openPriorityQueue})),
-        (get({get({This, closedSet}), '$class'})):clear(get({This, closedSet})),
-        put({local, discoveryCalculation}, 0),
-        put({local, node}, undefined),
-        TargetColumn = (get({Target, '$class'})):getColumn(Target),
-        TargetRow = (get({Target, '$class'})):getRow(Target),
-        SizeX = array:size(get({This, costArray})),
-        SizeY = array:size(array:get(0, get({This, costArray}))),
-        lists:foreach(fun(Column) ->
-            lists:foreach(fun(Row) ->
-                put({local, discoveryCalculation}, (trunc((get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Column - TargetColumn))) + (get({get({This, mathUtil}), '$class'})):abs(get({This, mathUtil}), (Row - TargetRow)))),
-                put({local, node}, array:get(Row, array:get(Column, get({This, costArray})))),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), totalCostP}, 0),
-                put({get({get({local, node}), pathFindingNodeCostInfoP}), costToEndP}, get({local, discoveryCalculation}))
-            end, lists:seq(0, SizeY - 1))
-        end, lists:seq(0, SizeX - 1)),
-        StartNode = array:get((get({Start, '$class'})):getRow(Start), array:get((get({Start, '$class'})):getColumn(Start), get({This, costArray}))),
-        (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), StartNode),
-        put({MultipassState, step}, get({MultipassState, step}) + 1).
 
-% throws Exception
-findPathEnd(This, Start, Target, MultipassState) ->
-        try
-        GeographicMapInterface = get({This, geographicMapInterface}),
-        BasicGeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        TargetNode = array:get((get({Target, '$class'})):getRow(Target), array:get((get({Target, '$class'})):getColumn(Target), get({This, costArray}))),
-        put({local, current}, undefined),
-        put({local, total}, 0),
-        (fun Loop() ->
-            put({local, current}, (get({get({This, openPriorityQueue}), '$class'})):poll(get({This, openPriorityQueue}))),
-            (get({get({This, closedSet}), '$class'})):add(get({This, closedSet}), get({local, current})),
-            case (get({get({local, current}), '$class'})):equals(get({local, current}), TargetNode) of
-                true ->
-                throw({'$return', (get({This, '$class'})):extractPath(This, Start, get({local, current}))});
-                false -> ok
-            end,
-            put({local, neighbor}, undefined),
-            put({local, neighborInfo}, undefined),
-            put({local, calculatedCost}, 0),
-            lists:foreach(fun(Column) ->
-                lists:foreach(fun(Row) ->
-                    try
-                    case (((((Column > 0) andalso (Row > 0)) andalso (Column < (get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer))) andalso (Row < (get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer))) andalso (get({GeographicMapInterface, '$class'})):isOnMap(GeographicMapInterface, (get({BasicGeographicMapCellPositionFactory, '$class'})):getAt(BasicGeographicMapCellPositionFactory, Column, Row))) of
-                        true ->
-                        put({local, neighbor}, array:get(Row, array:get(Column, get({This, costArray})))),
-                        case (get({get({This, closedSet}), '$class'})):contains(get({This, closedSet}), get({local, neighbor})) of
-                            true ->
-                            throw('$continue');
-                            false -> ok
-                        end,
-                        put({local, neighborInfo}, get({get({local, neighbor}), pathFindingNodeCostInfoP})),
-                        put({local, calculatedCost}, ((get({get({local, neighborInfo}), costToEndP}) + get({get({local, neighborInfo}), costFromStartP})) + get({get({get({local, current}), pathFindingNodeCostInfoP}), totalCostP}))),
-                        case ((get({local, calculatedCost}) < get({get({local, neighborInfo}), totalCostP})) orelse (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor})))) of
-                            true ->
-                            put({get({local, neighborInfo}), totalCostP}, get({local, calculatedCost})),
-                            put({get({local, neighbor}), parent}, get({local, current})),
-                            case (not (get({get({This, openPriorityQueue}), '$class'})):contains(get({This, openPriorityQueue}), get({local, neighbor}))) of
-                                true ->
-                                case (get({GeographicMapInterface, '$class'})):isOfFourDirections(GeographicMapInterface, get({get({local, current}), geographicMapCellPosition}), get({get({local, neighbor}), geographicMapCellPosition})) of
-                                    true ->
-                                    (get({get({This, openPriorityQueue}), '$class'})):add(get({This, openPriorityQueue}), get({local, neighbor}));
-                                    false -> ok
-                                end;
-                                false -> ok
-                            end;
-                            false -> ok
-                        end;
-                        false -> ok
+  def jm_findPathStart(this, p_start, p_target, p_multipassState) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :start, p_start)
+      JR.lset(f, :target, p_target)
+      JR.lset(f, :multipassState, p_multipassState)
+        JR.call(JR.get(this, :openPriorityQueue), :jm_clear, [])
+        JR.call(JR.get(this, :closedSet), :jm_clear, [])
+        JR.lset(f, :discoveryCalculation, 0)
+        JR.lset(f, :node, nil)
+        JR.lset(f, :targetColumn, JR.call(JR.lget(f, :target), :jm_getColumn, []))
+        JR.lset(f, :targetRow, JR.call(JR.lget(f, :target), :jm_getRow, []))
+        JR.lset(f, :sizeX, JR.alength(JR.get(this, :costArray)))
+        JR.lset(f, :sizeY, JR.alength(JR.aget(JR.get(this, :costArray), 0)))
+        JR.lset(f, :column, 0)
+        JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :sizeX)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :sizeY)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.lset(f, :discoveryCalculation, (JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :column) - JR.lget(f, :targetColumn))]) + JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :row) - JR.lget(f, :targetRow))])))
+                JR.lset(f, :node, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
+                JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :totalCostP, 0)
+                JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :costToEndP, JR.lget(f, :discoveryCalculation))
+            end)
+        end)
+        JR.lset(f, :startNode, JR.aget(JR.aget(JR.get(this, :costArray), JR.call(JR.lget(f, :start), :jm_getColumn, [])), JR.call(JR.lget(f, :start), :jm_getRow, [])))
+        JR.call(JR.get(this, :openPriorityQueue), :jm_add, [JR.lget(f, :startNode)])
+        JR.postinc(JR.lget(f, :multipassState), :step, 1)
+    end)
+  end
+
+
+  def jm_findPathEnd(this, p_start, p_target, p_multipassState) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :start, p_start)
+      JR.lset(f, :target, p_target)
+      JR.lset(f, :multipassState, p_multipassState)
+        JR.lset(f, :geographicMapInterface, JR.get(this, :geographicMapInterface))
+        JR.lset(f, :basicGeographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+        JR.lset(f, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :targetNode, JR.aget(JR.aget(JR.get(this, :costArray), JR.call(JR.lget(f, :target), :jm_getColumn, [])), JR.call(JR.lget(f, :target), :jm_getRow, [])))
+        JR.lset(f, :current, nil)
+        JR.lset(f, :total, 0)
+        JR.jdo(fn ->
+            JR.lset(f, :current, JR.call(JR.get(this, :openPriorityQueue), :jm_poll, []))
+            JR.call(JR.get(this, :closedSet), :jm_add, [JR.lget(f, :current)])
+            if JR.call(JR.lget(f, :current), :jm_equals, [JR.lget(f, :targetNode)]) do
+                throw({:jreturn, JR.call(this, :jm_extractPath, [JR.lget(f, :start), JR.lget(f, :current)])})
+            end
+            JR.lset(f, :neighbor, nil)
+            JR.lset(f, :neighborInfo, nil)
+            JR.lset(f, :calculatedCost, 0)
+            JR.lset(f, :column, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) - 1))
+            JR.jfor(fn -> (JR.lget(f, :column) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) + 2)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+                JR.lset(f, :row, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) - 1))
+                JR.jfor(fn -> (JR.lget(f, :row) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) + 2)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                    if (((((JR.lget(f, :column) > 0) && (JR.lget(f, :row) > 0)) && (JR.lget(f, :column) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getColumns, []))) && (JR.lget(f, :row) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getRows, []))) && JR.call(JR.lget(f, :geographicMapInterface), :jm_isOnMap, [JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)])])) do
+                        JR.lset(f, :neighbor, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
+                        if JR.call(JR.get(this, :closedSet), :jm_contains, [JR.lget(f, :neighbor)]) do
+                            throw(:jcontinue)
+                        end
+                        JR.lset(f, :neighborInfo, JR.get(JR.lget(f, :neighbor), :pathFindingNodeCostInfoP))
+                        JR.lset(f, :calculatedCost, ((JR.get(JR.lget(f, :neighborInfo), :costToEndP) + JR.get(JR.lget(f, :neighborInfo), :costFromStartP)) + JR.get(JR.get(JR.lget(f, :current), :pathFindingNodeCostInfoP), :totalCostP)))
+                        if ((JR.lget(f, :calculatedCost) < JR.get(JR.lget(f, :neighborInfo), :totalCostP)) || !JR.call(JR.get(this, :openPriorityQueue), :jm_contains, [JR.lget(f, :neighbor)])) do
+                            JR.put(JR.lget(f, :neighborInfo), :totalCostP, JR.lget(f, :calculatedCost))
+                            JR.put(JR.lget(f, :neighbor), :parent, JR.lget(f, :current))
+                            if !JR.call(JR.get(this, :openPriorityQueue), :jm_contains, [JR.lget(f, :neighbor)]) do
+                                if JR.call(JR.lget(f, :geographicMapInterface), :jm_isOfFourDirections, [JR.get(JR.lget(f, :current), :geographicMapCellPosition), JR.get(JR.lget(f, :neighbor), :geographicMapCellPosition)]) do
+                                    JR.call(JR.get(this, :openPriorityQueue), :jm_add, [JR.lget(f, :neighbor)])
+                                end
+                            end
+                        end
                     end
-                    catch throw:'$continue' -> ok end
-                end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getRow(get({get({local, current}), geographicMapCellPosition})) + 2) - 1))
-            end, lists:seq(((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) - 1), ((get({get({get({local, current}), geographicMapCellPosition}), '$class'})):getColumn(get({get({local, current}), geographicMapCellPosition})) + 2) - 1)),
-            put({local, total}, get({local, total}) + 1),
-            case (get({local, total}) > 10) of
-                true ->
-                throw({'$return', (get({get({This, basicArrayListUtil}), '$class'})):getImmutableInstance(get({This, basicArrayListUtil}))});
-                false -> ok
-            end,
-            case (not (get({get({This, openPriorityQueue}), '$class'})):isEmpty(get({This, openPriorityQueue}))) of true -> Loop(); false -> ok end
-        end)(),
-        erlang:error({'RuntimeException'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+                end)
+            end)
+            JR.lpostinc(f, :total, 1)
+            if (JR.lget(f, :total) > 10) do
+                throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
+            end
+        end, fn -> !JR.call(JR.get(this, :openPriorityQueue), :jm_isEmpty, []) end)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-extractPath(This, Start, Current) ->
-        put({local, current}, Current),
-        Path = 'BasicArrayListD':new(),
-        (fun Loop() -> case (get({get({local, current}), parent}) =/= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of true ->
-            (get({Path, '$class'})):add(Path, get({get({local, current}), geographicMapCellPosition})),
-            put({local, current}, get({get({local, current}), parent})),
-            Loop();
-        false -> ok end end)(),
-        (get({Path, '$class'})):add(Path, Start),
-        (get({get({This, basicArrayListUtil}), '$class'})):reverse(get({This, basicArrayListUtil}), Path),
-        Path.
+
+  def jm_extractPath(this, p_start, p_current) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :start, p_start)
+      JR.lset(f, :current, p_current)
+        JR.lset(f, :path, BasicArrayListD.jnew())
+        JR.jwhile(fn -> (JR.get(JR.lget(f, :current), :parent) != JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end, fn ->
+            JR.call(JR.lget(f, :path), :jm_add, [JR.get(JR.lget(f, :current), :geographicMapCellPosition)])
+            JR.lset(f, :current, JR.get(JR.lget(f, :current), :parent))
+        end)
+        JR.call(JR.lget(f, :path), :jm_add, [JR.lget(f, :start)])
+        JR.call(JR.get(this, :basicArrayListUtil), :jm_reverse, [JR.lget(f, :path)])
+        throw({:jreturn, JR.lget(f, :path)})
+    end)
+  end
+end
+
 

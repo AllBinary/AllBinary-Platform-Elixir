@@ -15,6 +15,7 @@
 
 defmodule RunnableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
 
   def jm_isRunning(this) do
@@ -27,7 +28,7 @@ defmodule RunnableInterface do
   end
 
 
-  def jm_setRunning(this, p_isRunning) do
+  def jm_setRunning(this, p_isRunning) when is_boolean(p_isRunning) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule PacePatrolAI do
   def jsuper(), do: BasePatrolAI
+  def jinterfaces(), do: [TrackingEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule PacePatrolAI do
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +49,6 @@ defmodule PacePatrolAI do
         JR.call(TrackingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
         JR.put(this, :trackingList, BasicArrayListD.jnew())
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 
@@ -168,7 +169,7 @@ defmodule PacePatrolAI do
   end
 
 
-  def jm_setFiringDistance(this, p_firingDistance) do
+  def jm_setFiringDistance(this, p_firingDistance) when is_integer(p_firingDistance) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,6 +178,8 @@ defmodule PacePatrolAI do
         JR.put(this, :firingDistance, JR.lget(f, :firingDistance))
     end)
   end
+
+  def jm_setFiringDistance(this, a1), do: JR.scall(BasePatrolAI, :jm_setFiringDistance, [this, a1])
 end
 
 

@@ -38,7 +38,13 @@ defmodule BasicPersitance do
   end
 
 
-  def jinit(this, p_recordId) do
+  def jnew(p_recordId) when (is_binary(p_recordId) or is_nil(p_recordId)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_recordId)
+    this
+  end
+
+  def jinit(this, p_recordId) when (is_binary(p_recordId) or is_nil(p_recordId)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +53,6 @@ defmodule BasicPersitance do
       jinitfields(this)
         JR.put(this, :recordId, JR.lget(f, :recordId))
     end)
-  end
-
-  def jnew(p_recordId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_recordId)
-    this
   end
 
 
@@ -84,7 +84,7 @@ defmodule BasicPersitance do
   end
 
 
-  def jm_delete(this, p_abeClientInformation, p_deleteId) do
+  def jm_delete(this, p_abeClientInformation, p_deleteId) when is_integer(p_deleteId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

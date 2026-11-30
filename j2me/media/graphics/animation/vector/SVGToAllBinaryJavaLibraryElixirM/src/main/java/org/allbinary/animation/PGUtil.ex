@@ -1,48 +1,76 @@
-% Generated Code Do Not Modify
-% package org.allbinary.animation
+# Generated Code Do Not Modify
+# package org.allbinary.animation
 
--module('PGUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PGUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PGUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'PGUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'PGUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, PGUtil.jstatic_instance()})
+    end)
+  end
 
-flattenCubicBezier(This, X0, Y0, X1, Y1, X2, Y2, X3, Y3, OutX, OutY, Count, MaxPoints) when is_integer(X0), is_integer(Y0), is_integer(X1), is_integer(Y1), is_integer(X2), is_integer(Y2), is_integer(X3), is_integer(Y3), (is_tuple(OutX) orelse OutX =:= undefined), (is_tuple(OutY) orelse OutY =:= undefined), (is_tuple(Count) orelse Count =:= undefined), is_integer(MaxPoints) ->
-        FixedPoint = 'FixedPoint':getInstance(),
-        Steps = 10,
-        lists:foreach(fun(I) ->
-            T = (get({FixedPoint, '$class'})):'div'(FixedPoint, (get({FixedPoint, '$class'})):toFixed(FixedPoint, float(I)), (get({FixedPoint, '$class'})):toFixed(FixedPoint, Steps)),
-            Mt = (get({FixedPoint, 'ONE'}) - T),
-            Mt3 = (get({FixedPoint, '$class'})):mul(FixedPoint, (get({FixedPoint, '$class'})):mul(FixedPoint, Mt, Mt), Mt),
-            Mt2t3 = (3 * (get({FixedPoint, '$class'})):mul(FixedPoint, (get({FixedPoint, '$class'})):mul(FixedPoint, Mt, Mt), T)),
-            Mtt23 = (3 * (get({FixedPoint, '$class'})):mul(FixedPoint, (get({FixedPoint, '$class'})):mul(FixedPoint, Mt, T), T)),
-            T3 = (get({FixedPoint, '$class'})):mul(FixedPoint, (get({FixedPoint, '$class'})):mul(FixedPoint, T, T), T),
-            X = ((((get({FixedPoint, '$class'})):mul(FixedPoint, Mt3, X0) + (get({FixedPoint, '$class'})):mul(FixedPoint, Mt2t3, X1)) + (get({FixedPoint, '$class'})):mul(FixedPoint, Mtt23, X2)) + (get({FixedPoint, '$class'})):mul(FixedPoint, T3, X3)),
-            Y = ((((get({FixedPoint, '$class'})):mul(FixedPoint, Mt3, Y0) + (get({FixedPoint, '$class'})):mul(FixedPoint, Mt2t3, Y1)) + (get({FixedPoint, '$class'})):mul(FixedPoint, Mtt23, Y2)) + (get({FixedPoint, '$class'})):mul(FixedPoint, T3, Y3)),
-            case (array:get(0, Count) < MaxPoints) of
-                true ->
-                array:set(array:get(0, Count), X, OutX),
-                array:set(array:get(0, Count), Y, OutY),
-                array:set(0, array:get(0, Count) + 1, Count);
-                false -> ok
+
+  def jm_flattenCubicBezier(this, p_x0, p_y0, p_x1, p_y1, p_x2, p_y2, p_x3, p_y3, p_outX, p_outY, p_count, p_maxPoints) when is_integer(p_x0) and is_integer(p_y0) and is_integer(p_x1) and is_integer(p_y1) and is_integer(p_x2) and is_integer(p_y2) and is_integer(p_x3) and is_integer(p_y3) and is_integer(p_maxPoints) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :x0, p_x0)
+      JR.lset(f, :y0, p_y0)
+      JR.lset(f, :x1, p_x1)
+      JR.lset(f, :y1, p_y1)
+      JR.lset(f, :x2, p_x2)
+      JR.lset(f, :y2, p_y2)
+      JR.lset(f, :x3, p_x3)
+      JR.lset(f, :y3, p_y3)
+      JR.lset(f, :outX, p_outX)
+      JR.lset(f, :outY, p_outY)
+      JR.lset(f, :count, p_count)
+      JR.lset(f, :maxPoints, p_maxPoints)
+        JR.lset(f, :fixedPoint, FixedPoint.jm_getInstance())
+        JR.lset(f, :steps, 10)
+        JR.lset(f, :i, 1)
+        JR.jfor(fn -> (JR.lget(f, :i) <= JR.lget(f, :steps)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
+            JR.lset(f, :t, JR.call(JR.lget(f, :fixedPoint), :jm_div, [JR.call(JR.lget(f, :fixedPoint), :jm_toFixed, [(JR.lget(f, :i) * 1.0)]), JR.call(JR.lget(f, :fixedPoint), :jm_toFixed, [JR.lget(f, :steps)])]))
+            JR.lset(f, :mt, (JR.get(JR.lget(f, :fixedPoint), :ONE) - JR.lget(f, :t)))
+            JR.lset(f, :mt3, JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt), JR.lget(f, :mt)]), JR.lget(f, :mt)]))
+            JR.lset(f, :mt2t3, (3 * JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt), JR.lget(f, :mt)]), JR.lget(f, :t)])))
+            JR.lset(f, :mtt23, (3 * JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt), JR.lget(f, :t)]), JR.lget(f, :t)])))
+            JR.lset(f, :t3, JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t), JR.lget(f, :t)]), JR.lget(f, :t)]))
+            JR.lset(f, :x, (((JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt3), JR.lget(f, :x0)]) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt2t3), JR.lget(f, :x1)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mtt23), JR.lget(f, :x2)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t3), JR.lget(f, :x3)])))
+            JR.lset(f, :y, (((JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt3), JR.lget(f, :y0)]) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt2t3), JR.lget(f, :y1)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mtt23), JR.lget(f, :y2)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t3), JR.lget(f, :y3)])))
+            if (JR.aget(JR.lget(f, :count), 0) < JR.lget(f, :maxPoints)) do
+                JR.aset(JR.lget(f, :outX), JR.aget(JR.lget(f, :count), 0), JR.lget(f, :x))
+                JR.aset(JR.lget(f, :outY), JR.aget(JR.lget(f, :count), 0), JR.lget(f, :y))
+                JR.apostinc(JR.lget(f, :count), 0, 1)
             end
-        end, lists:seq(1, Steps)).
+        end)
+    end)
+  end
+end
+
 

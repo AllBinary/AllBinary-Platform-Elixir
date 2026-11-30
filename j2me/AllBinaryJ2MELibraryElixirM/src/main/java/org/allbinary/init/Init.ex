@@ -15,6 +15,7 @@
 
 defmodule Init do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [InitInterface]
 
   def jinitfields(this) do
     f = JR.frame()

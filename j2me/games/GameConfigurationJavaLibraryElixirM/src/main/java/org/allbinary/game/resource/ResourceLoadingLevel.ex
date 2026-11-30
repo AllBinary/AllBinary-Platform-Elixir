@@ -28,7 +28,13 @@ defmodule ResourceLoadingLevel do
   end
 
 
-  def jinit(this, p_name, p_level) do
+  def jnew(p_name, p_level) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_level) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_level)
+    this
+  end
+
+  def jinit(this, p_name, p_level) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_level) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule ResourceLoadingLevel do
         JR.put(this, :name, JR.lget(f, :name))
         JR.put(this, :level, JR.lget(f, :level))
     end)
-  end
-
-  def jnew(p_name, p_level) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_level)
-    this
   end
 
 

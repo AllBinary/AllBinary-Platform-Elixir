@@ -15,6 +15,7 @@
 
 defmodule NullAllBinaryGameCanvas do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryGameCanvasInterface]
 def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_GAME_CANVAS, fn -> NullAllBinaryGameCanvas.jnew() end)
   def jstatic_set_NULL_ALLBINARY_GAME_CANVAS(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_GAME_CANVAS, value)
 

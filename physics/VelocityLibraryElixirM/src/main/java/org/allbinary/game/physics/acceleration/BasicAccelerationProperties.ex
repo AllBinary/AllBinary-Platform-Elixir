@@ -28,7 +28,13 @@ defmodule BasicAccelerationProperties do
   end
 
 
-  def jinit(this, p_forward, p_reverse) do
+  def jnew(p_forward, p_reverse) when is_integer(p_forward) and is_integer(p_reverse) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_forward, p_reverse)
+    this
+  end
+
+  def jinit(this, p_forward, p_reverse) when is_integer(p_forward) and is_integer(p_reverse) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,14 +47,8 @@ defmodule BasicAccelerationProperties do
     end)
   end
 
-  def jnew(p_forward, p_reverse) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_forward, p_reverse)
-    this
-  end
 
-
-  def jm_setReverse(this, p_reverse) do
+  def jm_setReverse(this, p_reverse) when is_integer(p_reverse) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,7 +69,7 @@ defmodule BasicAccelerationProperties do
   end
 
 
-  def jm_setForward(this, p_forward) do
+  def jm_setForward(this, p_forward) when is_integer(p_forward) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

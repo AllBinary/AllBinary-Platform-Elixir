@@ -39,14 +39,33 @@ if [ -d "$dependency_dir/src" ]; then
 fi
 cp -R "$source_dir/." "$all_dir/src/"
 find "$all_dir" -type f ! -name '*.ex' -delete
+# An Elixir module is named by the simple Java class name (the file name), so two Java classes of the same simple name in
+# different packages (org.allbinary...CustomCustomItem and org.microemu...CustomCustomItem) would define one module twice in
+# one elixirc run, which fails. Like the flat Erlang modules, one of them is kept: this project's class first, then the first
+# dependency class.
+declare -A module_files
+while IFS= read -r file; do
+    key="$(basename "$file" | tr '[:upper:]' '[:lower:]')"
+    if [ -n "${module_files[$key]:-}" ]; then
+        rm -f "$file"
+    else
+        module_files[$key]=1
+    fi
+done < <(find "$all_dir/src" "$all_dir/dependencies" -type f -name '*.ex')
 echo "Elixir sources: $(find "$source_dir" -type f -name '*.ex' | wc -l)"
 
 cmd_flag="/c"
 if [ "$(uname -o)" = "Msys" ]; then
     cmd_flag="//c"
 fi
-cmd "$cmd_flag" "$compiler" "${compiler_flags[@]}" -o "$(cygpath -w "$object_dir/ebin")" "$(cygpath -w "$all_dir")" < /dev/null
+# elixirc.bat exits with 0 even when a file does not compile, so the output is also checked for the compiler's error report
+compile_log="$object_dir/elixirc.log"
+cmd "$cmd_flag" "$compiler" "${compiler_flags[@]}" -o "$(cygpath -w "$object_dir/ebin")" "$(cygpath -w "$all_dir")" < /dev/null > "$compile_log" 2>&1
 status=$?
+cat "$compile_log"
+if grep -q -E '^== Compilation error|^\*\* \(' "$compile_log"; then
+    status=1
+fi
 if [ "$status" = "0" ]; then
     cp "$object_dir"/ebin/*.beam "$output_dir/ebin/" 2>/dev/null
     echo "Elixir compiled: $artifact"

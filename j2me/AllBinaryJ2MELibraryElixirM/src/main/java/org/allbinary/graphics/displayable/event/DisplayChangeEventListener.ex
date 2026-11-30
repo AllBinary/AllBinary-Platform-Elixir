@@ -15,6 +15,7 @@
 
 defmodule DisplayChangeEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onDisplayChangeEvent(this, p_displayChangeEvent) do

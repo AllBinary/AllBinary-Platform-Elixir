@@ -26,7 +26,13 @@ defmodule CommonGameInitialization do
   end
 
 
-  def jinit(this, p_resourceInitializationArray, p_portion) do
+  def jnew(p_resourceInitializationArray, p_portion) when is_integer(p_portion) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_resourceInitializationArray, p_portion)
+    this
+  end
+
+  def jinit(this, p_resourceInitializationArray, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,14 +43,8 @@ defmodule CommonGameInitialization do
     end)
   end
 
-  def jnew(p_resourceInitializationArray, p_portion) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_resourceInitializationArray, p_portion)
-    this
-  end
 
-
-  def jm_init(this, p_abeClientInformation, p_commandListener, p_level) do
+  def jm_init(this, p_abeClientInformation, p_commandListener, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -69,6 +69,8 @@ defmodule CommonGameInitialization do
         BaseGameInitialization.jm_resourceInitialization(this, JR.lget(f, :level))
     end)
   end
+
+  def jm_init(this, a1, a2, a3), do: JR.scall(BaseGameInitialization, :jm_init, [this, a1, a2, a3])
 
 
   def jm_initGame(this) do

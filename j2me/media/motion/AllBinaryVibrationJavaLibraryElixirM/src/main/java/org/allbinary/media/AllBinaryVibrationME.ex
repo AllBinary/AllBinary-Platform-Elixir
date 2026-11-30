@@ -35,7 +35,7 @@ defmodule AllBinaryVibrationME do
   end
 
 
-  def jm_vibrate(this, p_duration, p_type, p_volume) do
+  def jm_vibrate(this, p_duration, p_type, p_volume) when is_integer(p_duration) and is_integer(p_type) and is_integer(p_volume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

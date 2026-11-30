@@ -47,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.
   end
 
 
-  def jm_createImageWH(this, p_width, p_height) do
+  def jm_createImageWH(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,7 +59,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.
   end
 
 
-  def jm_createImageFromByteArray(this, p_imageData, p_imageOffset, p_imageLength) do
+  def jm_createImageFromByteArray(this, p_imageData, p_imageOffset, p_imageLength) when is_integer(p_imageOffset) and is_integer(p_imageLength) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,7 +83,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.
   end
 
 
-  def jm_createPlayerFromInputStream(this, p_inputStream, p_type) do
+  def jm_createPlayerFromInputStream(this, p_inputStream, p_type) when (is_binary(p_type) or is_nil(p_type)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

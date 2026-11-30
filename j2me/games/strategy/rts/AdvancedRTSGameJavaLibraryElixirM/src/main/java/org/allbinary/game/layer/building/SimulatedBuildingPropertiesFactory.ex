@@ -1,68 +1,105 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.building
-% import org.allbinary.game.combat.damage.DamageFloaters
-% import org.allbinary.game.tracking.TrackingEvent
-% import org.allbinary.game.tracking.TrackingEventHandler
-% import org.allbinary.graphics.paint.NullPaintable
-% import org.allbinary.graphics.paint.Paintable
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.util.ABHashtable
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
 
--module('SimulatedBuildingPropertiesFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule SimulatedBuildingPropertiesFactory do
+  def jsuper(), do: BuildingPropertiesFactory
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> SimulatedBuildingPropertiesFactory.jnew() end)
+  def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BuildingPropertiesFactory', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instanceC}, 'SimulatedBuildingPropertiesFactory':new()),
-    ok.
+  def jinit(this) do
+    BuildingPropertiesFactory.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'BuildingPropertiesFactory':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'SimulatedBuildingPropertiesFactory', instanceC}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, SimulatedBuildingPropertiesFactory.jstatic_instanceC()})
+    end)
+  end
 
-getEfficiencyPerLevel(This, BuildingLayer) ->
-        0.
 
-getDamageFloaters(This, BuildingLayer) ->
-        DamageFloaters = 'DamageFloaters':getInstance(),
-        put({This, damageFloatersPaintableInterface}, DamageFloaters),
-        DamageFloaters.
+  def jm_getEfficiencyPerLevel(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        throw({:jreturn, 0})
+    end)
+  end
 
-% throws Exception
-getHealthBar(This, BuildingLayer) ->
-        'NullPaintable':getInstance().
 
-getHashtable(This) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+  def jm_getDamageFloaters(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        JR.lset(f, :damageFloaters, DamageFloaters.jm_getInstance())
+        JR.put(this, :damageFloatersPaintableInterface, JR.lget(f, :damageFloaters))
+        throw({:jreturn, JR.lget(f, :damageFloaters)})
+    end)
+  end
 
-getTrackingEvent(This, BuildingLayer) ->
-        'TrackingEvent':new('TrackingEventHandler':getInstance()).
+
+  def jm_getHealthBar(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        throw({:jreturn, NullPaintable.jm_getInstance()})
+    end)
+  end
+
+
+  def jm_getHashtable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)})
+    end)
+  end
+
+
+  def jm_getTrackingEvent(this, p_buildingLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :buildingLayer, p_buildingLayer)
+        throw({:jreturn, TrackingEvent.jnew(TrackingEventHandler.jm_getInstance())})
+    end)
+  end
+end
+
 

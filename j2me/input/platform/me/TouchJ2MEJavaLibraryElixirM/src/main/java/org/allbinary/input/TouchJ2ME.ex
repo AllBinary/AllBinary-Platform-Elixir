@@ -31,6 +31,12 @@ defmodule TouchJ2ME do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,14 +48,8 @@ defmodule TouchJ2ME do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_pointerDragged(this, p_x, p_y) do
+  def jm_pointerDragged(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,7 +68,7 @@ defmodule TouchJ2ME do
   end
 
 
-  def jm_pointerPressed(this, p_x, p_y) do
+  def jm_pointerPressed(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,7 +87,7 @@ defmodule TouchJ2ME do
   end
 
 
-  def jm_pointerReleased(this, p_x, p_y) do
+  def jm_pointerReleased(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

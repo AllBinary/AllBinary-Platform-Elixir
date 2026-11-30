@@ -16,7 +16,13 @@ defmodule ABCustomForm do
   end
 
 
-  def jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -28,12 +34,6 @@ defmodule ABCustomForm do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -57,7 +57,7 @@ defmodule ABCustomForm do
   end
 
 
-  def jm_setSelectedIndex(this, p_index) do
+  def jm_setSelectedIndex(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -66,6 +66,8 @@ defmodule ABCustomForm do
         nil
     end)
   end
+
+  def jm_setSelectedIndex(this, a1), do: JR.scall(CustomScreen, :jm_setSelectedIndex, [this, a1])
 
 
   def jm_getSelectedIndex(this) do
@@ -88,7 +90,7 @@ defmodule ABCustomForm do
   end
 
 
-  def jm_delete(this, p_itemNum) do
+  def jm_delete(this, p_itemNum) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,6 +99,8 @@ defmodule ABCustomForm do
         nil
     end)
   end
+
+  def jm_delete(this, a1), do: JR.scall(CustomScreen, :jm_delete, [this, a1])
 
 
   def jm_append(this, p_item) do
@@ -110,7 +114,7 @@ defmodule ABCustomForm do
   end
 
 
-  def jm_insert(this, p_itemNum, p_item) do
+  def jm_insert(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -121,8 +125,10 @@ defmodule ABCustomForm do
     end)
   end
 
+  def jm_insert(this, a1, a2), do: JR.scall(CustomScreen, :jm_insert, [this, a1, a2])
 
-  def jm_set(this, p_itemNum, p_item) do
+
+  def jm_set(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -133,8 +139,10 @@ defmodule ABCustomForm do
     end)
   end
 
+  def jm_set(this, a1, a2), do: JR.scall(CustomScreen, :jm_set, [this, a1, a2])
 
-  def jm_get(this, p_itemNum) do
+
+  def jm_get(this, p_itemNum) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -143,6 +151,8 @@ defmodule ABCustomForm do
         throw({:jreturn, ABCustomItem.jm_getNullInstance()})
     end)
   end
+
+  def jm_get(this, a1), do: JR.scall(CustomScreen, :jm_get, [this, a1])
 
 
   def jm_getWidth(this) do

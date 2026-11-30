@@ -1,112 +1,165 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.event
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.game.layer.geographic.map.MiniMapLayer
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.logic.util.event.EventListenerInterface
-% import org.allbinary.logic.util.event.EventStrings
-% import org.allbinary.logic.util.event.handler.BasicEventHandler
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
 
--module('GeographicMapCellPositionEventHandler').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GeographicMapCellPositionEventHandler do
+  def jsuper(), do: BasicEventHandler
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GeographicMapCellPositionEventHandler.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicEventHandler', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'GeographicMapCellPositionEventHandler':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :list, nil)
+        JR.put(this, :list, BasicArrayListD.jnew())
+    nil
+  end
 
 
-getInstance() ->
-        get({'GeographicMapCellPositionEventHandler', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, GeographicMapCellPositionEventHandler.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'BasicEventHandler':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-addListener(This, MiniMapLayer) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), MiniMapLayer)) of
-            true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), MiniMapLayer);
-            false -> ok
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasicEventHandler.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-removeAllListeners(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
-        'BasicEventHandler':removeAllListeners(This).
 
-removeListener(This, EventListenerInterface) ->
-        (get({get({This, list}), '$class'})):remove(get({This, list}), EventListenerInterface),
-        'BasicEventHandler':removeListener(This, EventListenerInterface).
+  def jm_addListener(this, p_miniMapLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :miniMapLayer, p_miniMapLayer)
+        if !JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :miniMapLayer)]) do
+            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :miniMapLayer)])
+        end
+    end)
+  end
 
-% throws Exception
-fireEvent(This, EventObject) ->
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            try
-                MiniMapLayer = (get({get({This, list}), '$class'})):get(get({This, list}), get({local, index})),
-                (get({MiniMapLayer, '$class'})):onGeographicMapCellPositionEvent(MiniMapLayer, EventObject)
-            catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
-            end,
-            Loop();
-        false -> ok end end)(),
-        'BasicEventHandler':fireEvent(This, EventObject).
 
-% throws Exception
-fireRemoveEvent(This, EventObject) ->
-        List = get({This, eventListenerInterfaceList}),
-        put({local, index}, (get({get({This, list}), '$class'})):size(get({This, list}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            try
-                MiniMapLayer = (get({get({This, list}), '$class'})):get(get({This, list}), get({local, index})),
-                (get({MiniMapLayer, '$class'})):onRemoveGeographicMapCellPositionEvent(MiniMapLayer, EventObject)
-            catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E)
-            end,
-            Loop();
-        false -> ok end end)(),
-        put({local, eventListenerInterface}, undefined),
-        put({local, geographicMapCellPositionEventListenerInterface}, undefined),
-        Size = (get({List, '$class'})):size(List),
-        lists:foreach(fun(Index) ->
-            try
-                put({local, eventListenerInterface}, (get({List, '$class'})):get(List, Index)),
-                put({local, geographicMapCellPositionEventListenerInterface}, (get({local, eventListenerInterface}))),
-                (get({get({local, geographicMapCellPositionEventListenerInterface}), '$class'})):onRemoveGeographicMapCellPositionEvent(get({local, geographicMapCellPositionEventListenerInterface}), EventObject)
-            catch _:E_N67338 when E_N67338 =/= '$break', E_N67338 =/= '$continue', (not is_tuple(E_N67338) orelse element(1, E_N67338) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'EventStrings':getInstance(), 'FIRE_EVENT'}), E_N67338)
+  def jm_removeAllListeners(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :list), :jm_clear, [])
+        BasicEventHandler.jm_removeAllListeners(this)
+    end)
+  end
+
+
+  def jm_removeListener(this, p_eventListenerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
+        JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
+        BasicEventHandler.jm_removeListener(this, JR.lget(f, :eventListenerInterface))
+    end)
+  end
+
+
+  def jm_fireEvent(this, p_eventObject) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+        JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            try do
+                JR.lset(f, :miniMapLayer, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
+                JR.call(JR.lget(f, :miniMapLayer), :jm_onGeographicMapCellPositionEvent, [JR.lget(f, :eventObject)])
+            catch
+                {:jexception, jexception} ->
+                    JR.lset(f, :e, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
             end
-        end, lists:seq(0, Size - 1)).
+        end)
+        BasicEventHandler.jm_fireEvent(this, JR.lget(f, :eventObject))
+    end)
+  end
 
-% throws Exception
-process(This, EventObject, EventListenerInterface) ->
-        GeographicMapCellPositionEventListenerInterface = (EventListenerInterface),
-        (get({GeographicMapCellPositionEventListenerInterface, '$class'})):onGeographicMapCellPositionEvent(GeographicMapCellPositionEventListenerInterface, EventObject).
+
+  def jm_fireRemoveEvent(this, p_eventObject) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+        JR.lset(f, :list, JR.get(this, :eventListenerInterfaceList))
+        JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            try do
+                JR.lset(f, :miniMapLayer, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
+                JR.call(JR.lget(f, :miniMapLayer), :jm_onRemoveGeographicMapCellPositionEvent, [JR.lget(f, :eventObject)])
+            catch
+                {:jexception, jexception} ->
+                    JR.lset(f, :e, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
+            end
+        end)
+        JR.lset(f, :eventListenerInterface, nil)
+        JR.lset(f, :geographicMapCellPositionEventListenerInterface, nil)
+        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            try do
+                JR.lset(f, :eventListenerInterface, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+                JR.lset(f, :geographicMapCellPositionEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
+                JR.call(JR.lget(f, :geographicMapCellPositionEventListenerInterface), :jm_onRemoveGeographicMapCellPositionEvent, [JR.lget(f, :eventObject)])
+            catch
+                {:jexception, jexception} ->
+                    JR.lset(f, :e, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
+            end
+        end)
+    end)
+  end
+
+
+  def jm_process(this, p_eventObject, p_eventListenerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
+        JR.lset(f, :geographicMapCellPositionEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
+        JR.call(JR.lget(f, :geographicMapCellPositionEventListenerInterface), :jm_onGeographicMapCellPositionEvent, [JR.lget(f, :eventObject)])
+    end)
+  end
+end
+
 

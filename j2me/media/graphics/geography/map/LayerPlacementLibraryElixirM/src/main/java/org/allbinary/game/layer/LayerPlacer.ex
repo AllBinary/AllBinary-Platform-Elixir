@@ -30,6 +30,12 @@ defmodule LayerPlacer do
   end
 
 
+  def jnew(p_layerInterfaceVisitor, p_dimension) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterfaceVisitor, p_dimension)
+    this
+  end
+
   def jinit(this, p_layerInterfaceVisitor, p_dimension) do
     JR.method(fn ->
       f = JR.frame()
@@ -41,12 +47,6 @@ defmodule LayerPlacer do
         JR.put(this, :layerInterfaceVisitor, JR.lget(f, :layerInterfaceVisitor))
         JR.put(this, :dimension, JR.lget(f, :dimension))
     end)
-  end
-
-  def jnew(p_layerInterfaceVisitor, p_dimension) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerInterfaceVisitor, p_dimension)
-    this
   end
 
 

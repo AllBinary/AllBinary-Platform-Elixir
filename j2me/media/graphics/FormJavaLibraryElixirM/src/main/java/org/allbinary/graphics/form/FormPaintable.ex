@@ -26,6 +26,12 @@ defmodule FormPaintable do
   end
 
 
+  def jnew(p_form) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_form)
+    this
+  end
+
   def jinit(this, p_form) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule FormPaintable do
       jinitfields(this)
         JR.put(this, :form, JR.lget(f, :form))
     end)
-  end
-
-  def jnew(p_form) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_form)
-    this
   end
 
 

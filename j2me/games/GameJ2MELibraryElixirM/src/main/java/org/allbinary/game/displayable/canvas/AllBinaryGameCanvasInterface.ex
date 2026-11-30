@@ -15,6 +15,7 @@
 
 defmodule AllBinaryGameCanvasInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [DisplayableInterface]
 
 
   def jm_getLayerManager(this) do

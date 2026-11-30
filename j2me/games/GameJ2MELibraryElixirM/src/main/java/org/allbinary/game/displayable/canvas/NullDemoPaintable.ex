@@ -15,6 +15,7 @@
 
 defmodule NullDemoPaintable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [DemoPaintableInterface]
 def jstatic_NULL_DEMO_PAINTABLE(), do: JR.static_get(__MODULE__, :NULL_DEMO_PAINTABLE, fn -> NullDemoPaintable.jnew() end)
   def jstatic_set_NULL_DEMO_PAINTABLE(value), do: JR.static_put(__MODULE__, :NULL_DEMO_PAINTABLE, value)
 

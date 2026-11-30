@@ -1,69 +1,191 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('OpenGLESStrings').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OpenGLESStrings do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-set(This, Gl) ->
-        erlang:error({'RuntimeException'}).
+  def jm_set(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-initFont(This, Gl, Width, Height) when is_integer(Width), is_integer(Height) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-update(This, Gl, Width, Height) when is_integer(Width), is_integer(Height) ->
-        erlang:error({'RuntimeException'}).
+  def jm_initFont(this, p_gl, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-drawChar(This, Gl, Graphics, Character, X, Y, Anchor) when is_integer(Character), is_integer(X), is_integer(Y), is_integer(Anchor) ->
-        erlang:error({'RuntimeException'}).
 
-drawChars(This, Gl, Graphics, Data, Offset, Length, X, Y, Anchor) when (is_tuple(Data) orelse Data =:= undefined), is_integer(Offset), is_integer(Length), is_integer(X), is_integer(Y), is_integer(Anchor) ->
-        erlang:error({'RuntimeException'}).
+  def jm_update(this, p_gl, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-drawString(This, Gl, Graphics, String, X, Y, Anchor) when (is_list(String) orelse String =:= undefined), is_integer(X), is_integer(Y), is_integer(Anchor) ->
-        erlang:error({'RuntimeException'}).
 
-drawSubstring(This, Gl, Graphics, String, Offset, Len, X, Y, Anchor) when (is_list(String) orelse String =:= undefined), is_integer(Offset), is_integer(Len), is_integer(X), is_integer(Y), is_integer(Anchor) ->
-        erlang:error({'RuntimeException'}).
+  def jm_drawChar(this, p_gl, p_graphics, p_character, p_x, p_y, p_anchor) when is_integer(p_character) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :character, p_character)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :anchor, p_anchor)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-charWidth(This, Ch) when is_integer(Ch) ->
-        erlang:error({'RuntimeException'}).
 
-charsWidth(This, Ch, Offset, Length) when (is_tuple(Ch) orelse Ch =:= undefined), is_integer(Offset), is_integer(Length) ->
-        erlang:error({'RuntimeException'}).
+  def jm_drawChars(this, p_gl, p_graphics, p_data, p_offset, p_length, p_x, p_y, p_anchor) when is_integer(p_offset) and is_integer(p_length) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :data, p_data)
+      JR.lset(f, :offset, p_offset)
+      JR.lset(f, :length, p_length)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :anchor, p_anchor)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-stringWidth(This, String) when (is_list(String) orelse String =:= undefined) ->
-        erlang:error({'RuntimeException'}).
 
-stringWidth(This, String, Offset, Len) when (is_list(String) orelse String =:= undefined), is_integer(Offset), is_integer(Len) ->
-        erlang:error({'RuntimeException'}).
+  def jm_drawString(this, p_gl, p_graphics, p_string, p_x, p_y, p_anchor) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :string, p_string)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :anchor, p_anchor)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_drawSubstring(this, p_gl, p_graphics, p_string, p_offset, p_len, p_x, p_y, p_anchor) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_offset) and is_integer(p_len) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :string, p_string)
+      JR.lset(f, :offset, p_offset)
+      JR.lset(f, :len, p_len)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :anchor, p_anchor)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_charWidth(this, p_ch) when is_integer(p_ch) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ch, p_ch)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_charsWidth(this, p_ch, p_offset, p_length) when is_integer(p_offset) and is_integer(p_length) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ch, p_ch)
+      JR.lset(f, :offset, p_offset)
+      JR.lset(f, :length, p_length)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_stringWidth(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :string, p_string)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_stringWidth(this, p_string, p_offset, p_len) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_offset) and is_integer(p_len) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :string, p_string)
+      JR.lset(f, :offset, p_offset)
+      JR.lset(f, :len, p_len)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

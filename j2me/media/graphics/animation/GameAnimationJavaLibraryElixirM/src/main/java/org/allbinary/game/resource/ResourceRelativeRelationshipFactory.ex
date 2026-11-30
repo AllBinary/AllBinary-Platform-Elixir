@@ -15,6 +15,7 @@
 
 defmodule ResourceRelativeRelationshipFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ResourceRelativeRelationshipFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -41,7 +42,7 @@ defmodule ResourceRelativeRelationshipFactory do
   end
 
 
-  def jm_init(this, p_level) do
+  def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -52,7 +53,7 @@ defmodule ResourceRelativeRelationshipFactory do
   end
 
 
-  def jm_getResourceRelativeRelationshipList(this, p_resource) do
+  def jm_getResourceRelativeRelationshipList(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -67,7 +68,7 @@ defmodule ResourceRelativeRelationshipFactory do
   end
 
 
-  def jm_addResourceRelativeRelationship(this, p_resource, p_hardPoint) do
+  def jm_addResourceRelativeRelationship(this, p_resource, p_hardPoint) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -84,7 +85,7 @@ defmodule ResourceRelativeRelationshipFactory do
   end
 
 
-  def jm_isLoadingLevel(this, p_level) do
+  def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -105,7 +106,7 @@ defmodule ResourceRelativeRelationshipFactory do
   end
 
 
-  def jm_setInitialized(this, p_initialized) do
+  def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

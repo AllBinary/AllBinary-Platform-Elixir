@@ -1,91 +1,143 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.media.graphics.geography.map.racetrack
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory
-% import org.allbinary.media.graphics.geography.pathfinding.PathFinder
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory
-% import org.allbinary.util.BasicArrayListS
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
--module('PathFindingInfoFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#1.4.2
+defmodule PathFindingInfoFactory do
+  def jsuper(), do: BasePathFindingInfoFactory
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindingInfoFactory.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+def jstatic_MAX(), do: JR.static_get(__MODULE__, :MAX, fn -> 32768 end)
+  def jstatic_set_MAX(value), do: JR.static_put(__MODULE__, :MAX, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasePathFindingInfoFactory', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'PathFindingInfoFactory':new()),
-    put({?MODULE, 'MAX'}, 32768),
-    ok.
-
-init_fields(This) ->
-    put({This, pathFindingInfo}, undefined),
-    put({This, pathFinder}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :pathFindingInfo, nil)
+    JR.put(this, :pathFinder, nil)
+        
+        
+    nil
+  end
 
 
-getInstance() ->
-        get({'PathFindingInfoFactory', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, PathFindingInfoFactory.jstatic_instance()})
+    end)
+  end
 
-initMax(Max) when is_integer(Max) ->
-        put({'PathFindingInfoFactory', 'MAX'}, Max).
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jm_initMax(p_max) when is_integer(p_max) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :max, p_max)
+        PathFindingInfoFactory.jstatic_set_MAX(JR.lget(f, :max))
+    end)
+  end
 
-'$init'(This) ->
-    'BasePathFindingInfoFactory':'$init'(This),
-    init_fields(This),
-        put({This, pathFindingInfo}, 'PathFindingInfo':new('PathFindingNodeCostInfoFactory':new(get({'PathFindingInfoFactory', 'MAX'})), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1))),
-        put({This, pathFinder}, 'PathFinder':new()).
+  def jm_initMax(a1), do: JR.scall(BasePathFindingInfoFactory, :jm_initMax, [a1])
 
-% throws Exception
-getInstancePathFindingInfo(This, GeographicMapInterface, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        PathFindingInfo = 'PathFindingInfo':new((get({get({This, pathFindingInfo}), '$class'})):getPathFindingNodeCostInfoFactoryInterface(get({This, pathFindingInfo})), 'BasicArrayListS':new(1), 'BasicArrayListS':new(1)),
-        (fun(Target_N66582) -> (get({Target_N66582, '$class'})):init(Target_N66582) end)('RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance()),
-        (get({This, '$class'})):init(This, GeographicMapInterface, PathFindingInfo, MapArray),
-        (get({get({This, pathFinder}), '$class'})):init(get({This, pathFinder}), GeographicMapInterface),
-        (get({PathFindingInfo, '$class'})):setPathFinder(PathFindingInfo, get({This, pathFinder})),
-        PathFindingInfo.
 
-% throws Exception
-init(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        'BasePathFindingInfoFactory':init(This, GeographicMapInterface, PathFindingInfo, MapArray),
-        (get({This, '$class'})):buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingInfo, MapArray, CellPosition) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasePathFindingInfoFactory.jinit(this)
+      jinitfields(this)
+        JR.put(this, :pathFindingInfo, PathFindingInfo.jnew(PathFindingNodeCostInfoFactory.jnew(PathFindingInfoFactory.jstatic_MAX()), BasicArrayListS.jnew(1), BasicArrayListS.jnew(1)))
+        JR.put(this, :pathFinder, PathFinder.jnew())
+    end)
+  end
 
-% throws Exception
-buildPathFindingNodes(This, GeographicMapInterface, PathFindingInfo, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        GeographicMapCellPositionFactory = (get({GeographicMapInterface, '$class'})):getGeographicMapCellPositionFactory(GeographicMapInterface),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        TotalColumns = (get({AllBinaryTiledLayer, '$class'})):getColumns(AllBinaryTiledLayer),
-        TotalRows = (get({AllBinaryTiledLayer, '$class'})):getRows(AllBinaryTiledLayer),
-        lists:foreach(fun(Column) ->
-            lists:foreach(fun(Row) ->
-                (get({This, '$class'})):buildPathFindingNodesForCellPosition(This, GeographicMapInterface, PathFindingInfo, MapArray, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, Column, Row))
-            end, lists:seq(0, TotalRows - 1))
-        end, lists:seq(0, TotalColumns - 1)).
+
+  def jm_getInstancePathFindingInfo(this, p_geographicMapInterface, p_mapArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :mapArray, p_mapArray)
+        JR.lset(f, :pathFindingInfo, PathFindingInfo.jnew(JR.call(JR.get(this, :pathFindingInfo), :jm_getPathFindingNodeCostInfoFactoryInterface, []), BasicArrayListS.jnew(1), BasicArrayListS.jnew(1)))
+        JR.call(RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance(), :jm_init, [])
+        JR.call(this, :jm_init, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray)])
+        JR.call(JR.get(this, :pathFinder), :jm_init, [JR.lget(f, :geographicMapInterface)])
+        JR.call(JR.lget(f, :pathFindingInfo), :jm_setPathFinder, [JR.get(this, :pathFinder)])
+        throw({:jreturn, JR.lget(f, :pathFindingInfo)})
+    end)
+  end
+
+
+  def jm_init(this, p_geographicMapInterface, p_pathFindingInfo, p_mapArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :mapArray, p_mapArray)
+        BasePathFindingInfoFactory.jm_init(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray))
+        JR.call(this, :jm_buildPathFindingNodes, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray)])
+    end)
+  end
+
+
+  def jm_buildPathFindingNodesForCellPosition(this, p_geographicMapInterface, p_pathFindingInfo, p_mapArray, p_cellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :mapArray, p_mapArray)
+      JR.lset(f, :cellPosition, p_cellPosition)
+        nil
+    end)
+  end
+
+
+  def jm_buildPathFindingNodes(this, p_geographicMapInterface, p_pathFindingInfo, p_mapArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :mapArray, p_mapArray)
+        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
+        JR.lset(f, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :totalColumns, JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getColumns, []))
+        JR.lset(f, :totalRows, JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getRows, []))
+        JR.lset(f, :column, 0)
+        JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :totalColumns)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :totalRows)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.call(this, :jm_buildPathFindingNodesForCellPosition, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray), JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)])])
+            end)
+        end)
+    end)
+  end
+end
+
 

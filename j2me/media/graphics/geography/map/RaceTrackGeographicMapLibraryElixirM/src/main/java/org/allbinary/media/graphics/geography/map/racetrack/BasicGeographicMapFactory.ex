@@ -1,41 +1,53 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('BasicGeographicMapFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicGeographicMapFactory do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-getInstance(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory) ->
-        'BasicGeographicMap':new((fun(Target_N65846) -> (get({Target_N65846, '$class'})):getAt(Target_N65846, (((fun(Target_N65879) -> (get({Target_N65879, '$class'})):intValue(Target_N65879) end)((get({RaceTrackInfo, '$class'})):getId(RaceTrackInfo)) + 100) + 1)) end)('SmallIntegerSingletonFactory':getInstance()), (get({RaceTrackInfo, '$class'})):getName(RaceTrackInfo), (get({RaceTrackData, '$class'})):getCellTypeIdToGeographicMapCellTypeArray(RaceTrackData), (get({TiledLayerFactoryInterface, '$class'})):getMiniInstance(TiledLayerFactoryInterface, RaceTrackData), get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'}), get({'BasicColorFactory':getInstance(), 'CLEAR_COLOR'}), GeographicMapCellPositionFactoryInterface, 'GeographicMapCellPositionBaseFactory':new(), GeographicMapCellTypeFactory).
+  def jm_getInstance(this, p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellTypeFactory) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackInfo, p_raceTrackInfo)
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+      JR.lset(f, :tiledLayerFactoryInterface, p_tiledLayerFactoryInterface)
+      JR.lset(f, :geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionFactoryInterface)
+      JR.lset(f, :geographicMapCellTypeFactory, p_geographicMapCellTypeFactory)
+        throw({:jreturn, BasicGeographicMap.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [((JR.call(JR.call(JR.lget(f, :raceTrackInfo), :jm_getId, []), :jm_intValue, []) + 100) + 1)]), JR.call(JR.lget(f, :raceTrackInfo), :jm_getName, []), JR.call(JR.lget(f, :raceTrackData), :jm_getCellTypeIdToGeographicMapCellTypeArray, []), JR.call(JR.lget(f, :tiledLayerFactoryInterface), :jm_getMiniInstance, [JR.lget(f, :raceTrackData)]), JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR), JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR), JR.lget(f, :geographicMapCellPositionFactoryInterface), GeographicMapCellPositionBaseFactory.jnew(), JR.lget(f, :geographicMapCellTypeFactory))})
+    end)
+  end
+end
+
 

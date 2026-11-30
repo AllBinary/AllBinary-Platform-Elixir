@@ -24,6 +24,12 @@ defmodule TopULayerBounds do
   end
 
 
+  def jnew(p_rectangle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rectangle)
+    this
+  end
+
   def jinit(this, p_rectangle) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule TopULayerBounds do
         LayerBounds.jinit(this, JR.lget(f, :rectangle))
         TopULayerBounds.jinitfields(this)
     end)
-  end
-
-  def jnew(p_rectangle) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_rectangle)
-    this
   end
 
 

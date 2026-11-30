@@ -44,7 +44,13 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
   end
 
 
-  def jinit(this, p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation) do
+  def jnew(p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation) when is_integer(p_reloadTime) and is_integer(p_targetingTime) and is_integer(p_speed) and is_integer(p_damage) and is_integer(p_dissipation) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation)
+    this
+  end
+
+  def jinit(this, p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation) when is_integer(p_reloadTime) and is_integer(p_targetingTime) and is_integer(p_speed) and is_integer(p_damage) and is_integer(p_dissipation) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -75,14 +81,8 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
     end)
   end
 
-  def jnew(p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation)
-    this
-  end
 
-
-  def jm_setReloadTime(this, p_reloadTime) do
+  def jm_setReloadTime(this, p_reloadTime) when is_integer(p_reloadTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,6 +91,8 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
         JR.put(this, :reloadTime, JR.lget(f, :reloadTime))
     end)
   end
+
+  def jm_setReloadTime(this, a1), do: JR.scall(SimpleWeaponProperties, :jm_setReloadTime, [this, a1])
 
 
   def jm_getReloadTime(this) do
@@ -103,7 +105,7 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
   end
 
 
-  def jm_setTargetingTime(this, p_targetingTime) do
+  def jm_setTargetingTime(this, p_targetingTime) when is_integer(p_targetingTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -112,6 +114,8 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
         JR.put(this, :targetingTime, JR.lget(f, :targetingTime))
     end)
   end
+
+  def jm_setTargetingTime(this, a1), do: JR.scall(SimpleWeaponProperties, :jm_setTargetingTime, [this, a1])
 
 
   def jm_getTargetingTime(this) do
@@ -145,7 +149,7 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
   end
 
 
-  def jm_getDamageI(this, p_range) do
+  def jm_getDamageI(this, p_range) when is_integer(p_range) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -154,6 +158,8 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
         throw({:jreturn, (JR.call(this, :jm_getDamage, []) - ((((JR.call(this, :jm_getDissipation, []) * JR.lget(f, :range))) / JR.call(JR.get(this, :speed), :jm_getScaled, []))))})
     end)
   end
+
+  def jm_getDamageI(this, a1), do: JR.scall(SimpleWeaponProperties, :jm_getDamageI, [this, a1])
 
 
   def jm_toStringArray(this) do

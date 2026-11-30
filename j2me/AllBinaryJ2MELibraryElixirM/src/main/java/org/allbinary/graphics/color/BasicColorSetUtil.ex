@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +49,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -64,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_setBasicColorP3(this, p_graphics, p_basicColor, p_value) do
+  def jm_setBasicColorP3(this, p_graphics, p_basicColor, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule DefaultGameInitializationListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameInitializedListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,6 +31,12 @@ defmodule DefaultGameInitializationListener do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -40,12 +47,6 @@ defmodule DefaultGameInitializationListener do
         JR.call(JR.lget(f, :gameInitializedEventHandler), :jm_removeAllListeners, [])
         JR.call(JR.lget(f, :gameInitializedEventHandler), :jm_addListenerInterface, [this])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

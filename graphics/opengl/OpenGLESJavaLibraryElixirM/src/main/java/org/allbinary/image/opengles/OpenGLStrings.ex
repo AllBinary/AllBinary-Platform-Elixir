@@ -1,29 +1,41 @@
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLStrings').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLStrings do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLStrings.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLStrings':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :GL_ERROR_LABEL, nil)
+    JR.put(this, :SET, nil)
+        JR.put(this, :GL_ERROR_LABEL, "GLError: ")
+        JR.put(this, :SET, "set(GL10)")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'GL_ERROR_LABEL'}, "GLError: "),
-    put({This, 'SET'}, "set(GL10)"),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLStrings', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLStrings.jstatic_instance()})
+    end)
+  end
+end
+
 

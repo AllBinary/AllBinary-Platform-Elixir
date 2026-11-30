@@ -40,6 +40,12 @@ defmodule MotionGestureConfiguration do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -48,12 +54,6 @@ defmodule MotionGestureConfiguration do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -109,7 +109,7 @@ defmodule MotionGestureConfiguration do
   end
 
 
-  def jm_setExecutingActionsAllowed(this, p_executingActionAllowed) do
+  def jm_setExecutingActionsAllowed(this, p_executingActionAllowed) when is_boolean(p_executingActionAllowed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -120,7 +120,7 @@ defmodule MotionGestureConfiguration do
   end
 
 
-  def jm_setDiagonalMotionGestureAllowed(this, p_diagonalMotionGestureAllowed) do
+  def jm_setDiagonalMotionGestureAllowed(this, p_diagonalMotionGestureAllowed) when is_boolean(p_diagonalMotionGestureAllowed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -141,7 +141,7 @@ defmodule MotionGestureConfiguration do
   end
 
 
-  def jm_setDiagonalTolerance(this, p_diagonalTolerance) do
+  def jm_setDiagonalTolerance(this, p_diagonalTolerance) when is_integer(p_diagonalTolerance) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -162,7 +162,7 @@ defmodule MotionGestureConfiguration do
   end
 
 
-  def jm_setMinimumMotionGesture(this, p_minimumMotionGesture) do
+  def jm_setMinimumMotionGesture(this, p_minimumMotionGesture) when is_integer(p_minimumMotionGesture) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,7 +183,7 @@ defmodule MotionGestureConfiguration do
   end
 
 
-  def jm_setButton(this, p_button) do
+  def jm_setButton(this, p_button) when (is_binary(p_button) or is_nil(p_button)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -225,7 +225,7 @@ defmodule MotionGestureConfiguration do
   end
 
 
-  def jm_setMouseButtonMask(this, p_mouseButtonMask) do
+  def jm_setMouseButtonMask(this, p_mouseButtonMask) when is_integer(p_mouseButtonMask) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

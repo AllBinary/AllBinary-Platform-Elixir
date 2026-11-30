@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DistanceU
   end
 
 
-  def jm_getDistance(this, p_x1, p_y1, p_x2, p_y2) do
+  def jm_getDistance(this, p_x1, p_y1, p_x2, p_y2) when is_integer(p_x1) and is_integer(p_y1) and is_integer(p_x2) and is_integer(p_y2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

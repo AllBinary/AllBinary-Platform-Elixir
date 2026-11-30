@@ -1,54 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.graphics.CellPosition
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellPosition').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapCellPosition do
+  def jsuper(), do: CellPosition
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CellPosition', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :point, nil)
+    JR.put(this, :midPoint, nil)
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, point}, undefined),
-    put({This, midPoint}, undefined),
-    ok.
+
+  def jnew(p_column, p_row, p_columns, p_rows, p_width, p_height) when is_integer(p_column) and is_integer(p_row) and is_integer(p_columns) and is_integer(p_rows) and is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_column, p_row, p_columns, p_rows, p_width, p_height)
+    this
+  end
+
+  def jinit(this, p_column, p_row, p_columns, p_rows, p_width, p_height) when is_integer(p_column) and is_integer(p_row) and is_integer(p_columns) and is_integer(p_rows) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :column, p_column)
+      JR.lset(f, :row, p_row)
+      JR.lset(f, :columns, p_columns)
+      JR.lset(f, :rows, p_rows)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        CellPosition.jinit(this, JR.lget(f, :column), JR.lget(f, :row), JR.lget(f, :columns), JR.lget(f, :rows))
+        GeographicMapCellPosition.jinitfields(this)
+        JR.lset(f, :x, (JR.call(this, :jm_getColumn, []) * JR.lget(f, :width)))
+        JR.lset(f, :y, (JR.call(this, :jm_getRow, []) * JR.lget(f, :height)))
+        JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
+        JR.put(this, :point, JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.lget(f, :x), JR.lget(f, :y)]))
+        JR.put(this, :midPoint, JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.int32(JR.lget(f, :x) + (Bitwise.bsr(JR.lget(f, :width), 1))), JR.int32(JR.lget(f, :y) + (Bitwise.bsr(JR.lget(f, :height), 1)))]))
+    end)
+  end
 
 
-new(Column, Row, Columns, Rows, Width, Height) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Column, Row, Columns, Rows, Width, Height),
-    This.
+  def jm_getPoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :point)})
+    end)
+  end
 
-'$init'(This, Column, Row, Columns, Rows, Width, Height) when is_integer(Column), is_integer(Row), is_integer(Columns), is_integer(Rows), is_integer(Width), is_integer(Height) ->
-        'CellPosition':'$init'(This, Column, Row, Columns, Rows),
-        init_fields(This),
-        X = ((get({This, '$class'})):getColumn(This) * Width),
-        Y = ((get({This, '$class'})):getRow(This) * Height),
-        PointFactory = 'PointFactory':getInstance(),
-        put({This, point}, (get({PointFactory, '$class'})):createXY(PointFactory, X, Y)),
-        put({This, midPoint}, (get({PointFactory, '$class'})):createXY(PointFactory, (X + ((Width bsr 1))), (Y + ((Height bsr 1))))).
 
-getPoint(This) ->
-        get({This, point}).
+  def jm_getMidPoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :midPoint)})
+    end)
+  end
 
-getMidPoint(This) ->
-        get({This, midPoint}).
 
-setMidPoint(This, MidPoint) ->
-        put({This, midPoint}, MidPoint).
+  def jm_setMidPoint(this, p_midPoint) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :midPoint, p_midPoint)
+        JR.put(this, :midPoint, JR.lget(f, :midPoint))
+    end)
+  end
+end
+
 

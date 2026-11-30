@@ -15,6 +15,7 @@
 
 defmodule GameAdState do
   def jsuper(), do: GameAdStateBase
+  def jinterfaces(), do: [VirtualKeyboardEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,6 +24,12 @@ defmodule GameAdState do
     nil
   end
 
+
+  def jnew(p_adConfiguration) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_adConfiguration)
+    this
+  end
 
   def jinit(this, p_adConfiguration) do
     JR.method(fn ->
@@ -33,12 +40,6 @@ defmodule GameAdState do
         GameAdState.jinitfields(this)
         JR.call(VirtualKeyboardEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
-  end
-
-  def jnew(p_adConfiguration) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_adConfiguration)
-    this
   end
 
 

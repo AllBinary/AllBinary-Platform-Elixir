@@ -23,7 +23,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CharArray
     _ = f
     _ = this
     JR.put(this, :zeroCharArray, nil)
-        JR.put(this, :zeroCharArray, JR.anew(0, 0))
+        JR.put(this, :zeroCharArray, JR.anew(0, 0, "C"))
     nil
   end
 

@@ -3,6 +3,7 @@
 
 defmodule NullCommandListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CommandListener]
 def jstatic_NULL_COMMAND_LISTENER(), do: JR.static_get(__MODULE__, :NULL_COMMAND_LISTENER, fn -> NullCommandListener.jnew() end)
   def jstatic_set_NULL_COMMAND_LISTENER(value), do: JR.static_put(__MODULE__, :NULL_COMMAND_LISTENER, value)
 

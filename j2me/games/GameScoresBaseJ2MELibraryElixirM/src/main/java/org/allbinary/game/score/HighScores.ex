@@ -15,6 +15,7 @@
 
 defmodule HighScores do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HighScoresInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,7 +35,13 @@ defmodule HighScores do
   end
 
 
-  def jinit(this, p_name, p_heading, p_columnTwoHeading) do
+  def jnew(p_name, p_heading, p_columnTwoHeading) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_heading, p_columnTwoHeading)
+    this
+  end
+
+  def jinit(this, p_name, p_heading, p_columnTwoHeading) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +54,6 @@ defmodule HighScores do
         JR.put(this, :heading, JR.lget(f, :heading))
         JR.put(this, :columnTwoHeading, JR.lget(f, :columnTwoHeading))
     end)
-  end
-
-  def jnew(p_name, p_heading, p_columnTwoHeading) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_heading, p_columnTwoHeading)
-    this
   end
 
 

@@ -15,6 +15,7 @@
 
 defmodule CircleFilledAnimation do
   def jsuper(), do: Animation
+  def jinterfaces(), do: [ColorCompositeInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule CircleFilledAnimation do
   end
 
 
-  def jinit(this, p_width, p_height, p_basicColor) do
+  def jnew(p_width, p_height, p_basicColor) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_width, p_height, p_basicColor) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +50,6 @@ defmodule CircleFilledAnimation do
     end)
   end
 
-  def jnew(p_width, p_height, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_width, p_height, p_basicColor)
-    this
-  end
-
 
   def jm_nextFrame(this) do
     JR.method(fn ->
@@ -60,7 +61,7 @@ defmodule CircleFilledAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -72,6 +73,8 @@ defmodule CircleFilledAnimation do
         JR.call(JR.lget(f, :graphics), :jm_fillRect, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :width), JR.get(this, :height)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
 
 
   def jm_getBasicColorP(this) do

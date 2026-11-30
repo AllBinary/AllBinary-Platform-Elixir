@@ -26,6 +26,12 @@ defmodule BasicHighScoresFactory do
   end
 
 
+  def jnew(p_abeClientInformation, p_softwareInformation) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_softwareInformation)
+    this
+  end
+
   def jinit(this, p_abeClientInformation, p_softwareInformation) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ defmodule BasicHighScoresFactory do
       jinitfields(this)
         JR.put(this, :abeClientInformation, JR.lget(f, :abeClientInformation))
     end)
-  end
-
-  def jnew(p_abeClientInformation, p_softwareInformation) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_abeClientInformation, p_softwareInformation)
-    this
   end
 
 
@@ -58,7 +58,7 @@ defmodule BasicHighScoresFactory do
   end
 
 
-  def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) do
+  def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) when is_boolean(p_preload) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -77,6 +77,8 @@ defmodule BasicHighScoresFactory do
     end)
   end
 
+  def jm_fetchHighScoresPreload(this, a1, a2, a3), do: JR.scall(HighScoresBase, :jm_fetchHighScoresPreload, [this, a1, a2, a3])
+
 
   def jm_createHighScoresHelper(this) do
     JR.method(fn ->
@@ -88,7 +90,7 @@ defmodule BasicHighScoresFactory do
   end
 
 
-  def jm_loaded(p_index2) do
+  def jm_loaded(p_index2) when is_integer(p_index2) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -99,6 +101,8 @@ defmodule BasicHighScoresFactory do
         throw({:jreturn, false})
     end)
   end
+
+  def jm_loaded(a1), do: JR.scall(HighScoresBase, :jm_loaded, [a1])
 end
 
 

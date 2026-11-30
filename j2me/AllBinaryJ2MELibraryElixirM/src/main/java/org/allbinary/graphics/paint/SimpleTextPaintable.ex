@@ -15,6 +15,7 @@
 
 defmodule SimpleTextPaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -40,7 +41,13 @@ defmodule SimpleTextPaintable do
   end
 
 
-  def jinit(this, p_text, p_basicColor) do
+  def jnew(p_text, p_basicColor) when (is_binary(p_text) or is_nil(p_text)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_text, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_text, p_basicColor) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -51,12 +58,6 @@ defmodule SimpleTextPaintable do
         JR.put(this, :text, JR.lget(f, :text))
         JR.put(this, :basicColor, JR.lget(f, :basicColor))
     end)
-  end
-
-  def jnew(p_text, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_text, p_basicColor)
-    this
   end
 
 
@@ -109,7 +110,7 @@ defmodule SimpleTextPaintable do
   end
 
 
-  def jm_setText(this, p_text) do
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -119,6 +120,8 @@ defmodule SimpleTextPaintable do
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
+
+  def jm_setText(this, a1), do: JR.scall(Paintable, :jm_setText, [this, a1])
 
 
   def jm_getText(this) do

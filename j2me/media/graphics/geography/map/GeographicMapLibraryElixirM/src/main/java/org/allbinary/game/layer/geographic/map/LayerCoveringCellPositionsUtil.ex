@@ -1,67 +1,90 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.geographic.map
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.CellPositionsUtil
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geographic.map
 
--module('LayerCoveringCellPositionsUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LayerCoveringCellPositionsUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerCoveringCellPositionsUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'LayerCoveringCellPositionsUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :cellPositionsUtil, nil)
+        JR.put(this, :cellPositionsUtil, CellPositionsUtil.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, cellPositionsUtil}, 'CellPositionsUtil':getInstance()),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'LayerCoveringCellPositionsUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, LayerCoveringCellPositionsUtil.jstatic_instance()})
+    end)
+  end
 
-% throws Exception
-getAllXY(This, GeographicMapInterface, LayerInterface, X, Y, ReusableList) when is_integer(X), is_integer(Y) ->
-        TopLeftGeographicMapCellPosition = (get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, X, Y),
-        (get({This, '$class'})):getAll(This, GeographicMapInterface, TopLeftGeographicMapCellPosition, LayerInterface, ReusableList).
 
-% throws Exception
-getAll(This, GeographicMapInterface, TopLeftGeographicMapCellPosition, LayerInterface, ReusableList) ->
-        (get({ReusableList, '$class'})):clear(ReusableList),
-        put({local, columns}, ((get({LayerInterface, '$class'})):getWidth(LayerInterface) / (fun(Target_N66267) -> (get({Target_N66267, '$class'})):getCellWidth(Target_N66267) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))),
-        put({local, rows}, ((get({LayerInterface, '$class'})):getHeight(LayerInterface) / (fun(Target_N66335) -> (get({Target_N66335, '$class'})):getCellHeight(Target_N66335) end)((get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface)))),
-        case (get({local, columns}) =:= 0) of
-            true ->
-            put({local, columns}, 1);
-            false -> ok
-        end,
-        case (get({local, rows}) =:= 0) of
-            true ->
-            put({local, rows}, 1);
-            false -> ok
-        end,
-        (get({get({This, cellPositionsUtil}), '$class'})):getAll(get({This, cellPositionsUtil}), GeographicMapInterface, TopLeftGeographicMapCellPosition, get({local, columns}), get({local, rows}), ReusableList).
+  def jm_getAllXY(this, p_geographicMapInterface, p_layerInterface, p_x, p_y, p_reusableList) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :reusableList, p_reusableList)
+        JR.lset(f, :topLeftGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [JR.lget(f, :x), JR.lget(f, :y)]))
+        throw({:jreturn, JR.call(this, :jm_getAll, [JR.lget(f, :geographicMapInterface), JR.lget(f, :topLeftGeographicMapCellPosition), JR.lget(f, :layerInterface), JR.lget(f, :reusableList)])})
+    end)
+  end
+
+
+  def jm_getAll(this, p_geographicMapInterface, p_topLeftGeographicMapCellPosition, p_layerInterface, p_reusableList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :topLeftGeographicMapCellPosition, p_topLeftGeographicMapCellPosition)
+      JR.lset(f, :layerInterface, p_layerInterface)
+      JR.lset(f, :reusableList, p_reusableList)
+        JR.call(JR.lget(f, :reusableList), :jm_clear, [])
+        JR.lset(f, :columns, (JR.call(JR.lget(f, :layerInterface), :jm_getWidth, []) / JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getCellWidth, [])))
+        JR.lset(f, :rows, (JR.call(JR.lget(f, :layerInterface), :jm_getHeight, []) / JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getCellHeight, [])))
+        if (JR.lget(f, :columns) == 0) do
+            JR.lset(f, :columns, 1)
+        end
+        if (JR.lget(f, :rows) == 0) do
+            JR.lset(f, :rows, 1)
+        end
+        throw({:jreturn, JR.call(JR.get(this, :cellPositionsUtil), :jm_getAll, [JR.lget(f, :geographicMapInterface), JR.lget(f, :topLeftGeographicMapCellPosition), JR.lget(f, :columns), JR.lget(f, :rows), JR.lget(f, :reusableList)])})
+    end)
+  end
+end
+
 

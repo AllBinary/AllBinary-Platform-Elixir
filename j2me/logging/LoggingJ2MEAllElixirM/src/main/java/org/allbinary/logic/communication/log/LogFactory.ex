@@ -47,7 +47,7 @@ defmodule LogFactory do
   end
 
 
-  def jm_getInstanceNoF(p_specialMessage, p_anyType, p_exception) do
+  def jm_getInstanceNoF(p_specialMessage, p_anyType, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,7 +59,7 @@ defmodule LogFactory do
   end
 
 
-  def jm_getInstance(p_specialMessage, p_anyType, p_functionName, p_exception) do
+  def jm_getInstance(p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -72,7 +72,7 @@ defmodule LogFactory do
   end
 
 
-  def jm_getInstanceF(p_specialMessage, p_anyType, p_functionName) do
+  def jm_getInstanceF(p_specialMessage, p_anyType, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

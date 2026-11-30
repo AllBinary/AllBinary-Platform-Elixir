@@ -1,119 +1,184 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
-% import org.allbinary.logic.java.character.CharArrayFactory
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.input.motion.button.CommonButtons
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('UpgradableRTSLayerHudPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule UpgradableRTSLayerHudPaintable do
+  def jsuper(), do: SelectionHudPaintable
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> UpgradableRTSLayerHudPaintable.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('SelectionHudPaintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :PERCENT, nil)
+    JR.put(this, :rtsLayer, nil)
+    JR.put(this, :costY, 0)
+    JR.put(this, :costY1, 0)
+    JR.put(this, :percentCompleteX2, 0)
+    JR.put(this, :rtsLayerCompositePaintableLateInit, nil)
+    JR.put(this, :charHeight, 0)
+    JR.put(this, :charWidth, 0)
+    JR.put(this, :percentComplete, 0)
+    JR.put(this, :percentCompleteX, 0)
+    JR.put(this, :percentCompleteArray, nil)
+    JR.put(this, :currentTotalDigits, 0)
+        JR.put(this, :PERCENT, "%")
+        JR.put(this, :rtsLayer, CollidableDestroyableDamageableLayer.jm_getNullInstance())
+        JR.put(this, :costY, 0)
+        JR.put(this, :costY1, 0)
+        JR.put(this, :percentCompleteX2, 0)
+        JR.put(this, :rtsLayerCompositePaintableLateInit, nil)
+        JR.put(this, :charHeight, 0)
+        JR.put(this, :charWidth, 0)
+        JR.put(this, :percentComplete, 0)
+        JR.put(this, :percentCompleteX, 0)
+        JR.put(this, :percentCompleteArray, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
+        JR.put(this, :currentTotalDigits, 0)
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, instance}, 'UpgradableRTSLayerHudPaintable':new()),
-    ok.
 
-init_fields(This) ->
-    put({This, 'PERCENT'}, "%"),
-    put({This, rtsLayer}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
-    put({This, costY}, 0),
-    put({This, costY1}, 0),
-    put({This, percentCompleteX2}, 0),
-    put({This, rtsLayerCompositePaintableLateInit}, undefined),
-    put({This, charHeight}, 0),
-    put({This, charWidth}, 0),
-    put({This, percentComplete}, 0),
-    put({This, percentCompleteX}, 0),
-    put({This, percentCompleteArray}, (fun(Target_N67141) -> (get({Target_N67141, '$class'})):getZeroCharArray(Target_N67141) end)('CharArrayFactory':getInstance())),
-    put({This, currentTotalDigits}, 0),
-    ok.
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, UpgradableRTSLayerHudPaintable.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'UpgradableRTSLayerHudPaintable', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      SelectionHudPaintable.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    'SelectionHudPaintable':'$init'(This),
-    init_fields(This),
-        ok.
 
-updateMeasurement(This, Graphics) ->
-        'SelectionHudPaintable':updateMeasurement(This, Graphics),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, charHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, charWidth}, 'MyFontProcessor':defaultCharWidth(Font)).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        SelectionHudPaintable.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :charHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+        JR.put(this, :charWidth, MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)))
+    end)
+  end
 
-update(This) ->
-        'SelectionHudPaintable':update(This),
-        CommonButtons = 'CommonButtons':getInstance(),
-        put({This, costY}, ((get({This, y}) + get({CommonButtons, 'STANDARD_BUTTON_SIZE'})))),
-        put({This, costY1}, (((get({This, y}) + get({CommonButtons, 'STANDARD_BUTTON_SIZE'})) - get({This, charHeight})))),
-        put({This, percentCompleteX2}, ((get({This, imageX}) + get({CommonButtons, 'STANDARD_BUTTON_SIZE'})) - get({This, charWidth}))),
-        DisplayInfoSingleton = 'DisplayInfoSingleton':getInstance(),
-        case ((get({DisplayInfoSingleton, '$class'})):getLastWidth(DisplayInfoSingleton) > 320) of
-            true ->
-            put({This, rtsLayerCompositePaintableLateInit}, 'UpgradableWideRTSLayerPaintable':new(This));
-            false ->
-            put({This, rtsLayerCompositePaintableLateInit}, 'RTSLayerCompositePaintable':new(This))
-        end.
 
-updateSelectionInfo(This) ->
-        RtsLayer = (get({This, '$class'})):getRtsLayer(This),
-        (get({get({This, rtsLayerCompositePaintableLateInit}), '$class'})):update(get({This, rtsLayerCompositePaintableLateInit}), RtsLayer),
-        (get({This, '$class'})):setAnimationInterface(This, (get({RtsLayer, '$class'})):getVerticleBuildAnimationInterface(RtsLayer)),
-        (get({This, '$class'})):setName(This, (get({RtsLayer, '$class'})):getName(RtsLayer)).
-
-updateInfo(This) ->
-        RtsLayer = (get({This, '$class'})):getRtsLayer(This),
-        put({This, percentComplete}, (get({RtsLayer, '$class'})):getPercentComplete(RtsLayer)),
-        case (get({This, percentComplete}) < 10) of
-            true ->
-            put({This, percentCompleteX}, 32);
-            false ->
-            case (get({This, percentComplete}) < 100) of
-            true ->
-            put({This, percentCompleteX}, 24);
-            false ->
-            put({This, percentCompleteX}, 16)
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        SelectionHudPaintable.jm_update(this)
+        JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
+        JR.put(this, :costY, ((JR.get(this, :y) + JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE))))
+        JR.put(this, :costY1, (((JR.get(this, :y) + JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE)) - JR.get(this, :charHeight))))
+        JR.put(this, :percentCompleteX2, ((JR.get(this, :imageX) + JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE)) - JR.get(this, :charWidth)))
+        JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        if (JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) > 320) do
+            JR.put(this, :rtsLayerCompositePaintableLateInit, UpgradableWideRTSLayerPaintable.jnew(this))
+        else
+            JR.put(this, :rtsLayerCompositePaintableLateInit, RTSLayerCompositePaintable.jnew(this))
         end
-        end,
-        put({This, percentCompleteArray}, (fun(Target_N67467) -> (get({Target_N67467, '$class'})):getCharArray(Target_N67467, get({This, percentComplete})) end)((get({This, '$class'})):getPrimitiveLongUtil(This))),
-        put({This, currentTotalDigits}, (fun(Target_N67520) -> (get({Target_N67520, '$class'})):getCurrentTotalDigits(Target_N67520) end)((get({This, '$class'})):getPrimitiveLongUtil(This))).
+    end)
+  end
 
-paint(This, Graphics) ->
-        'SelectionHudPaintable':paint(This, Graphics),
-        (get({get({This, rtsLayerCompositePaintableLateInit}), '$class'})):paint(get({This, rtsLayerCompositePaintableLateInit}), Graphics),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, percentCompleteArray}), 0, get({This, currentTotalDigits}), (get({This, imageX}) + get({This, percentCompleteX})), get({This, costY}), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'PERCENT'}), get({This, percentCompleteX2}), get({This, costY}), 0),
-        (fun(Target_N67799) -> (get({Target_N67799, '$class'})):paintXY(Target_N67799, Graphics, get({This, imageX}), get({This, y})) end)((get({This, '$class'})):getAnimationInterface(This)).
 
-setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayer}, RtsLayer).
+  def jm_updateSelectionInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :rtsLayer, JR.call(this, :jm_getRtsLayer, []))
+        JR.call(JR.get(this, :rtsLayerCompositePaintableLateInit), :jm_update, [JR.lget(f, :rtsLayer)])
+        JR.call(this, :jm_setAnimationInterface, [JR.call(JR.lget(f, :rtsLayer), :jm_getVerticleBuildAnimationInterface, [])])
+        JR.call(this, :jm_setName, [JR.call(JR.lget(f, :rtsLayer), :jm_getName, [])])
+    end)
+  end
 
-getRtsLayer(This) ->
-        get({This, rtsLayer}).
+
+  def jm_updateInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :rtsLayer, JR.call(this, :jm_getRtsLayer, []))
+        JR.put(this, :percentComplete, JR.call(JR.lget(f, :rtsLayer), :jm_getPercentComplete, []))
+        if (JR.get(this, :percentComplete) < 10) do
+            JR.put(this, :percentCompleteX, 32)
+        else
+            if (JR.get(this, :percentComplete) < 100) do
+            JR.put(this, :percentCompleteX, 24)
+        else
+            JR.put(this, :percentCompleteX, 16)
+        end
+        end
+        JR.put(this, :percentCompleteArray, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.get(this, :percentComplete)]))
+        JR.put(this, :currentTotalDigits, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, []))
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        SelectionHudPaintable.jm_paint(this, JR.lget(f, :graphics))
+        JR.call(JR.get(this, :rtsLayerCompositePaintableLateInit), :jm_paint, [JR.lget(f, :graphics)])
+        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :percentCompleteArray), 0, JR.get(this, :currentTotalDigits), (JR.get(this, :imageX) + JR.get(this, :percentCompleteX)), JR.get(this, :costY), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :PERCENT), JR.get(this, :percentCompleteX2), JR.get(this, :costY), 0])
+        JR.call(JR.call(this, :jm_getAnimationInterface, []), :jm_paintXY, [JR.lget(f, :graphics), JR.get(this, :imageX), JR.get(this, :y)])
+    end)
+  end
+
+
+  def jm_setRtsLayer(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.put(this, :rtsLayer, JR.lget(f, :rtsLayer))
+    end)
+  end
+
+
+  def jm_getRtsLayer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :rtsLayer)})
+    end)
+  end
+end
+
 

@@ -1,84 +1,102 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackGeographicMap').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RaceTrackGeographicMap do
+  def jsuper(), do: BaseRaceTrackGeographicMap
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseRaceTrackGeographicMap', Function, Arguments).
-
-init_fields(This) ->
-    put({This, customMapGenerator}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :customMapGenerator, nil)
+        
+    nil
+  end
 
 
-new(RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory),
-    This.
+  def jnew(p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory, p_customMapGeneratorBaseFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory, p_customMapGeneratorBaseFactory)
+    this
+  end
 
-'$init'(This, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory, CustomMapGeneratorBaseFactory) ->
-        'BaseRaceTrackGeographicMap':'$init'(This, RaceTrackInfo, RaceTrackData, (get({TiledLayerFactoryInterface, '$class'})):getInstance(TiledLayerFactoryInterface, RaceTrackInfo, RaceTrackData), (fun(Target_N65898) -> (get({Target_N65898, '$class'})):getInstance(Target_N65898, RaceTrackInfo, RaceTrackData, TiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface, GeographicMapCellTypeFactory) end)('BasicGeographicMapFactory':new()), GeographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory),
-        init_fields(This),
-        put({This, customMapGenerator}, (get({CustomMapGeneratorBaseFactory, '$class'})):create(CustomMapGeneratorBaseFactory, This)).
+  def jinit(this, p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory, p_customMapGeneratorBaseFactory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :raceTrackInfo, p_raceTrackInfo)
+      JR.lset(f, :raceTrackData, p_raceTrackData)
+      JR.lset(f, :tiledLayerFactoryInterface, p_tiledLayerFactoryInterface)
+      JR.lset(f, :geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionFactoryInterface)
+      JR.lset(f, :geographicMapCellPositionBaseFactory, p_geographicMapCellPositionBaseFactory)
+      JR.lset(f, :geographicMapCellTypeFactory, p_geographicMapCellTypeFactory)
+      JR.lset(f, :customMapGeneratorBaseFactory, p_customMapGeneratorBaseFactory)
+        BaseRaceTrackGeographicMap.jinit(this, JR.lget(f, :raceTrackInfo), JR.lget(f, :raceTrackData), JR.call(JR.lget(f, :tiledLayerFactoryInterface), :jm_getInstance, [JR.lget(f, :raceTrackInfo), JR.lget(f, :raceTrackData)]), JR.call(BasicGeographicMapFactory.jnew(), :jm_getInstance, [JR.lget(f, :raceTrackInfo), JR.lget(f, :raceTrackData), JR.lget(f, :tiledLayerFactoryInterface), JR.lget(f, :geographicMapCellPositionFactoryInterface), JR.lget(f, :geographicMapCellTypeFactory)]), JR.lget(f, :geographicMapCellPositionFactoryInterface), JR.lget(f, :geographicMapCellPositionBaseFactory), JR.lget(f, :geographicMapCellTypeFactory))
+        RaceTrackGeographicMap.jinitfields(this)
+        JR.put(this, :customMapGenerator, JR.call(JR.lget(f, :customMapGeneratorBaseFactory), :jm_create, [this]))
+    end)
+  end
 
-getCustomMapGenerator(This) ->
-        get({This, customMapGenerator}).
 
-% throws Exception
-isValid(This, GeographicMapCellPosition) ->
-        try
-        CustomMapArray = (get({get({This, customMapGenerator}), '$class'})):getCustomMapArray(get({This, customMapGenerator})),
-        case ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) >= array:size(array:get(0, CustomMapArray))) of
-            true ->
-            put({local, stringBuffer}, 'StringMaker':new()),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Column: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), trunc((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition))),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " not in: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), array:size(array:get(0, CustomMapArray))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'})),
-            case ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) =:= array:size(array:get(0, CustomMapArray))) of
-                true ->
-                throw({'$return', true});
-                false ->
-                throw({'$return', false})
-            end;
-            false ->
-            case ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) > array:size(CustomMapArray)) of
-            true ->
-            put({local, stringBuffer}, 'StringMaker':new()),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Row: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), trunc((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition))),
-            (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " not in: "),
-            (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), array:size(CustomMapArray)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'})),
-            case ((get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition) =:= array:size(CustomMapArray)) of
-                true ->
-                throw({'$return', true});
-                false ->
-                throw({'$return', false})
-            end;
-            false -> ok
+  def jm_getCustomMapGenerator(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :customMapGenerator)})
+    end)
+  end
+
+
+  def jm_isValid(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :customMapArray, JR.call(JR.get(this, :customMapGenerator), :jm_getCustomMapArray, []))
+        if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) >= JR.alength(JR.aget(JR.lget(f, :customMapArray), 0))) do
+            JR.lset(f, :stringBuffer, StringMaker.jnew())
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Column: "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" not in: "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.aget(JR.lget(f, :customMapArray), 0))])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) == JR.alength(JR.aget(JR.lget(f, :customMapArray), 0))) do
+                throw({:jreturn, true})
+            else
+                throw({:jreturn, false})
+            end
+        else
+            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) > JR.alength(JR.lget(f, :customMapArray))) do
+            JR.lset(f, :stringBuffer, StringMaker.jnew())
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Row: "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" not in: "])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.lget(f, :customMapArray))])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) == JR.alength(JR.lget(f, :customMapArray))) do
+                throw({:jreturn, true})
+            else
+                throw({:jreturn, false})
+            end
         end
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end
+        throw({:jreturn, true})
+    end)
+  end
+end
+
 

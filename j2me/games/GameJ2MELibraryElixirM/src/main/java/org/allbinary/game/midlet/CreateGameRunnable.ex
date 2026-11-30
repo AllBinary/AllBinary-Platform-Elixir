@@ -15,6 +15,7 @@
 
 defmodule CreateGameRunnable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,6 +35,12 @@ defmodule CreateGameRunnable do
   end
 
 
+  def jnew(p_demoGameMidlet, p_hashtable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_demoGameMidlet, p_hashtable)
+    this
+  end
+
   def jinit(this, p_demoGameMidlet, p_hashtable) do
     JR.method(fn ->
       f = JR.frame()
@@ -46,12 +53,6 @@ defmodule CreateGameRunnable do
         JR.put(this, :hashtable, JR.lget(f, :hashtable))
         JR.put(this, :startGameMidletEvent, DemoGameMidletEvent.jnew(this, JR.get(DemoGameMidletStateFactory.jm_getInstance(), :START_GAME)))
     end)
-  end
-
-  def jnew(p_demoGameMidlet, p_hashtable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_demoGameMidlet, p_hashtable)
-    this
   end
 
 

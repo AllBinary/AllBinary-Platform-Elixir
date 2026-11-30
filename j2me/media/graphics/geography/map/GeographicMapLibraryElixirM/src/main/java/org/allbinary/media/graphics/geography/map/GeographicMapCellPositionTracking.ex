@@ -1,84 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface
-% import org.allbinary.layer.AllBinaryLayer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellPositionTracking').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GeographicMapCellPositionTracking do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, currentGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, previousGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, newGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-    put({This, currentCellType}, get({'GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :currentGeographicMapCellPosition, nil)
+    JR.put(this, :previousGeographicMapCellPosition, nil)
+    JR.put(this, :newGeographicMapCellPosition, nil)
+    JR.put(this, :currentCellType, nil)
+        JR.put(this, :currentGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :newGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.put(this, :currentCellType, GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE())
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-getCurrentOverCellType(This, GeographicMap) ->
-        GeographicMapCellPosition = get({This, currentGeographicMapCellPosition}),
-        case (GeographicMapCellPosition =/= get({This, previousGeographicMapCellPosition})) of
-            true ->
-            put({This, currentCellType}, (get({GeographicMap, '$class'})):getCellTypeAt(GeographicMap, GeographicMapCellPosition));
-            false -> ok
-        end,
-        get({This, currentCellType}).
 
-% throws Exception
-updateStart(This, GameCanvasInterface, Layer) ->
-        try
-        case (GameCanvasInterface =/= get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})) of
-            true ->
-            GeographicMapCompositeInterface = (get({GameCanvasInterface, '$class'})):getLayerManager(GameCanvasInterface),
-            GeographicMapInterface = array:get(0, (get({GeographicMapCompositeInterface, '$class'})):getGeographicMapInterface(GeographicMapCompositeInterface)),
-            put({This, newGeographicMapCellPosition}, (get({GeographicMapInterface, '$class'})):getCellPositionAtXY(GeographicMapInterface, ((get({Layer, '$class'})):getXP(Layer) + (get({Layer, '$class'})):getHalfWidth(Layer)), ((get({Layer, '$class'})):getYP(Layer) + (get({Layer, '$class'})):getHalfHeight(Layer)))),
-            case (get({This, newGeographicMapCellPosition}) =/= get({This, currentGeographicMapCellPosition})) of
-                true ->
-                put({This, currentGeographicMapCellPosition}, get({This, newGeographicMapCellPosition})),
-                throw({'$return', true});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getCurrentOverCellType(this, p_geographicMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMap, p_geographicMap)
+        JR.lset(f, :geographicMapCellPosition, JR.get(this, :currentGeographicMapCellPosition))
+        if (JR.lget(f, :geographicMapCellPosition) != JR.get(this, :previousGeographicMapCellPosition)) do
+            JR.put(this, :currentCellType, JR.call(JR.lget(f, :geographicMap), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
+        end
+        throw({:jreturn, JR.get(this, :currentCellType)})
+    end)
+  end
 
-updateEnd(This) ->
-        try
-        case (get({This, currentGeographicMapCellPosition}) =/= get({This, previousGeographicMapCellPosition})) of
-            true ->
-            put({This, previousGeographicMapCellPosition}, get({This, currentGeographicMapCellPosition})),
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-getPreviousGeographicMapCellPosition(This) ->
-        get({This, previousGeographicMapCellPosition}).
+  def jm_updateStart(this, p_gameCanvasInterface, p_layer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gameCanvasInterface, p_gameCanvasInterface)
+      JR.lset(f, :layer, p_layer)
+        if (JR.lget(f, :gameCanvasInterface) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
+            JR.lset(f, :geographicMapCompositeInterface, JR.call(JR.lget(f, :gameCanvasInterface), :jm_getLayerManager, []))
+            JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
+            JR.put(this, :newGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [(JR.call(JR.lget(f, :layer), :jm_getXP, []) + JR.call(JR.lget(f, :layer), :jm_getHalfWidth, [])), (JR.call(JR.lget(f, :layer), :jm_getYP, []) + JR.call(JR.lget(f, :layer), :jm_getHalfHeight, []))]))
+            if (JR.get(this, :newGeographicMapCellPosition) != JR.get(this, :currentGeographicMapCellPosition)) do
+                JR.put(this, :currentGeographicMapCellPosition, JR.get(this, :newGeographicMapCellPosition))
+                throw({:jreturn, true})
+            end
+        end
+        throw({:jreturn, false})
+    end)
+  end
 
-getCurrentGeographicMapCellPosition(This) ->
-        get({This, currentGeographicMapCellPosition}).
+
+  def jm_updateEnd(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :currentGeographicMapCellPosition) != JR.get(this, :previousGeographicMapCellPosition)) do
+            JR.put(this, :previousGeographicMapCellPosition, JR.get(this, :currentGeographicMapCellPosition))
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getPreviousGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :previousGeographicMapCellPosition)})
+    end)
+  end
+
+
+  def jm_getCurrentGeographicMapCellPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :currentGeographicMapCellPosition)})
+    end)
+  end
+end
+
 

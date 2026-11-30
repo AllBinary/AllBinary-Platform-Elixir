@@ -15,6 +15,7 @@
 
 defmodule WeaponLayer do
   def jsuper(), do: MultiPlayerGameLayer
+  def jinterfaces(), do: [TickableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -48,7 +49,13 @@ defmodule WeaponLayer do
   end
 
 
-  def jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) do
+  def jnew(p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_multiPlayerType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_multiPlayerType) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -70,12 +77,6 @@ defmodule WeaponLayer do
     end)
   end
 
-  def jnew(p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
-    this
-  end
-
 
   def jm_setCollidableInferface(this, p_collidableInferface) do
     JR.method(fn ->
@@ -89,7 +90,7 @@ defmodule WeaponLayer do
   end
 
 
-  def jm_initXYZ(this, p_x, p_y, p_z) do
+  def jm_initXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -103,8 +104,10 @@ defmodule WeaponLayer do
     end)
   end
 
+  def jm_initXYZ(this, a1, a2, a3), do: JR.scall(MultiPlayerGameLayer, :jm_initXYZ, [this, a1, a2, a3])
 
-  def jm_init(this, p_sourceLayerInterface, p_angle, p_otherAngle, p_weaponProperties, p_scoreable) do
+
+  def jm_init(this, p_sourceLayerInterface, p_angle, p_otherAngle, p_weaponProperties, p_scoreable) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -129,6 +132,8 @@ defmodule WeaponLayer do
         JR.call(JR.get(this, :movement), :jm_init, [JR.call(JR.lget(f, :weaponProperties), :jm_getSpeed, []), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
     end)
   end
+
+  def jm_init(this, a1, a2, a3, a4, a5), do: JR.scall(MultiPlayerGameLayer, :jm_init, [this, a1, a2, a3, a4, a5])
 
 
   def jm_setGroupInterfaces(this) do
@@ -188,7 +193,7 @@ defmodule WeaponLayer do
   end
 
 
-  def jm_damage(this, p_damage, p_damageType) do
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -199,8 +204,10 @@ defmodule WeaponLayer do
     end)
   end
 
+  def jm_damage(this, a1, a2), do: JR.scall(MultiPlayerGameLayer, :jm_damage, [this, a1, a2])
 
-  def jm_givePoints(this, p_total) do
+
+  def jm_givePoints(this, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -209,6 +216,8 @@ defmodule WeaponLayer do
         JR.call(JR.get(this, :scoreableInterface), :jm_addPoints, [(JR.call(GameConfigurationUtil.jm_getInstance(), :jm_getCompetitionValue, []) * JR.lget(f, :total))])
     end)
   end
+
+  def jm_givePoints(this, a1), do: JR.scall(MultiPlayerGameLayer, :jm_givePoints, [this, a1])
 
 
   def jm_isExhausted(this) do
@@ -225,7 +234,7 @@ defmodule WeaponLayer do
   end
 
 
-  def jm_getDamage(this, p_damageType) do
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -240,8 +249,10 @@ defmodule WeaponLayer do
     end)
   end
 
+  def jm_getDamage(this, a1), do: JR.scall(MultiPlayerGameLayer, :jm_getDamage, [this, a1])
 
-  def jm_setDestroyed(this, p_destroyed) do
+
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -254,6 +265,8 @@ defmodule WeaponLayer do
         end
     end)
   end
+
+  def jm_setDestroyed(this, a1), do: JR.scall(MultiPlayerGameLayer, :jm_setDestroyed, [this, a1])
 
 
   def jm_getInitDamage(this) do

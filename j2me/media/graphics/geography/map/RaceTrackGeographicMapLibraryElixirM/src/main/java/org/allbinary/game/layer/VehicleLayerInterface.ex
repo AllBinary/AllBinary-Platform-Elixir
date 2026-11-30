@@ -1,66 +1,143 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.animation.RotationAnimation
-% import org.allbinary.layer.LayerInterface
-% import org.allbinary.logic.math.BasicDecimal
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('VehicleLayerInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
-
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('LayerInterface', Function, Arguments).
+defmodule VehicleLayerInterface do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [LayerInterface, VehiclePropertiesCompositeInterface]
 
 
-getGameKeyEventList(This) ->
-    erlang:error({abstract_method, getGameKeyEventList}).
+  def jm_getGameKeyEventList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGameKeyEventList")})
+    end)
+  end
 
-getSpeedBasicDecimal(This) ->
-    erlang:error({abstract_method, getSpeedBasicDecimal}).
 
-isReadyForExplosion(This) ->
-    erlang:error({abstract_method, isReadyForExplosion}).
+  def jm_getSpeedBasicDecimal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSpeedBasicDecimal")})
+    end)
+  end
 
-getRotationAnimationInterface(This) ->
-    erlang:error({abstract_method, getRotationAnimationInterface}).
 
-setRotationAnimationInterface(This, AnimationInterface) ->
-    erlang:error({abstract_method, setRotationAnimationInterface}).
+  def jm_isReadyForExplosion(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isReadyForExplosion")})
+    end)
+  end
 
-isDestroyed(This) ->
-    erlang:error({abstract_method, isDestroyed}).
 
-isFinish(This) ->
-    erlang:error({abstract_method, isFinish}).
+  def jm_getRotationAnimationInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getRotationAnimationInterface")})
+    end)
+  end
 
-getFinalPosition(This) ->
-    erlang:error({abstract_method, getFinalPosition}).
 
-% throws Exception
-handleFinish(This) ->
-    erlang:error({abstract_method, handleFinish}).
+  def jm_setRotationAnimationInterface(this, p_animationInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :animationInterface, p_animationInterface)
+      throw({:jexception, JR.exception("AbstractMethodError", "setRotationAnimationInterface")})
+    end)
+  end
 
-getGeographicMapCellPositionTracking(This) ->
-    erlang:error({abstract_method, getGeographicMapCellPositionTracking}).
 
-getGeographicMapCellHistoryArray(This) ->
-    erlang:error({abstract_method, getGeographicMapCellHistoryArray}).
+  def jm_isDestroyed(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isDestroyed")})
+    end)
+  end
 
-setGeographicMapCellHistoryArray(This, GeographicMapCellHistory) when (is_tuple(GeographicMapCellHistory) orelse GeographicMapCellHistory =:= undefined) ->
-    erlang:error({abstract_method, setGeographicMapCellHistoryArray}).
+
+  def jm_isFinish(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isFinish")})
+    end)
+  end
+
+
+  def jm_getFinalPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFinalPosition")})
+    end)
+  end
+
+
+  def jm_handleFinish(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "handleFinish")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellPositionTracking(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGeographicMapCellPositionTracking")})
+    end)
+  end
+
+
+  def jm_getGeographicMapCellHistoryArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGeographicMapCellHistoryArray")})
+    end)
+  end
+
+
+  def jm_setGeographicMapCellHistoryArray(this, p_geographicMapCellHistory) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+      throw({:jexception, JR.exception("AbstractMethodError", "setGeographicMapCellHistoryArray")})
+    end)
+  end
+end
+
 

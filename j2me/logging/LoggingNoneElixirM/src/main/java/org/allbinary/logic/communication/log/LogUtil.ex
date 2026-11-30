@@ -36,6 +36,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,12 +50,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -64,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
   end
 
 
-  def jm_putF(this, p_specialMessage, p_anyType, p_functionName) do
+  def jm_putF(this, p_specialMessage, p_anyType, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -77,7 +77,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
   end
 
 
-  def jm_putFS(this, p_specialMessage, p_className, p_functionName) do
+  def jm_putFS(this, p_specialMessage, p_className, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,7 +90,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
   end
 
 
-  def jm_put(this, p_specialMessage, p_anyType, p_functionName, p_exception) do
+  def jm_put(this, p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

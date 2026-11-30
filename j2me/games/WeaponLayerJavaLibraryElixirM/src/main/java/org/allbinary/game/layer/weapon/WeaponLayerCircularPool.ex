@@ -24,6 +24,12 @@ defmodule WeaponLayerCircularPool do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule WeaponLayerCircularPool do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getInstanceWeaponLayer(this, p_sourceLayerInterface, p_x, p_y, p_z, p_angle, p_otherAngle, p_weaponProperties, p_scoreable) do
+  def jm_getInstanceWeaponLayer(this, p_sourceLayerInterface, p_x, p_y, p_z, p_angle, p_otherAngle, p_weaponProperties, p_scoreable) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,6 +60,8 @@ defmodule WeaponLayerCircularPool do
         throw({:jreturn, JR.lget(f, :weaponLayer)})
     end)
   end
+
+  def jm_getInstanceWeaponLayer(this, a1, a2, a3, a4, a5, a6, a7, a8), do: JR.scall(AllBinaryLayerCircularPool, :jm_getInstanceWeaponLayer, [this, a1, a2, a3, a4, a5, a6, a7, a8])
 end
 
 

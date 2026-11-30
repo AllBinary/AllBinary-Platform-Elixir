@@ -3,6 +3,7 @@
 
 defmodule CompleteMotionGestureInputEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CompleteMotionGestureInputEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()

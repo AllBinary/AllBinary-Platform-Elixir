@@ -20,6 +20,12 @@ defmodule PreciseConstantVelocityMovement do
   end
 
 
+  def jnew(p_basicDecimal, p_velocityProperties) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicDecimal, p_velocityProperties)
+    this
+  end
+
   def jinit(this, p_basicDecimal, p_velocityProperties) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,14 +37,8 @@ defmodule PreciseConstantVelocityMovement do
     end)
   end
 
-  def jnew(p_basicDecimal, p_velocityProperties) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicDecimal, p_velocityProperties)
-    this
-  end
 
-
-  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) do
+  def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -49,6 +49,8 @@ defmodule PreciseConstantVelocityMovement do
         nil
     end)
   end
+
+  def jm_init(this, a1, a2, a3), do: JR.scall(BasicConstantVelocityMovement, :jm_init, [this, a1, a2, a3])
 
 
   def jm_process(this, p_layer) do

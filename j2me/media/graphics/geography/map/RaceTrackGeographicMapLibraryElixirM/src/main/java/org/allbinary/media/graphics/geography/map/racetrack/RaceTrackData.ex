@@ -1,113 +1,289 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import org.allbinary.graphics.CellPosition
-% import org.allbinary.logic.NullUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('RaceTrackData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RaceTrackData do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, tileSetImage}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, miniTileSetImage}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, cellWidth}, 0),
-    put({This, cellHeight}, 0),
-    put({This, miniCellWidth}, 0),
-    put({This, miniCellHeight}, 0),
-    put({This, mapArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY_ARRAY'})),
-    put({This, cellTypeIdToGeographicMapCellTypeArray}, get({'NullUtil':getInstance(), 'NULL_INT_ARRAY'})),
-    put({This, 'NO_OVER_PASSES_ARRAY'}, array:new(0, {default, undefined})),
-    put({This, overPassGeographicMapCellPositionArray}, get({This, 'NO_OVER_PASSES_ARRAY'})),
-    put({This, id}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :tileSetImage, nil)
+    JR.put(this, :miniTileSetImage, nil)
+    JR.put(this, :cellWidth, 0)
+    JR.put(this, :cellHeight, 0)
+    JR.put(this, :miniCellWidth, 0)
+    JR.put(this, :miniCellHeight, 0)
+    JR.put(this, :mapArray, nil)
+    JR.put(this, :cellTypeIdToGeographicMapCellTypeArray, nil)
+    JR.put(this, :NO_OVER_PASSES_ARRAY, nil)
+    JR.put(this, :overPassGeographicMapCellPositionArray, nil)
+    JR.put(this, :id, nil)
+        JR.put(this, :tileSetImage, NullImage.jstatic_NULL_IMAGE())
+        JR.put(this, :miniTileSetImage, NullImage.jstatic_NULL_IMAGE())
+        JR.put(this, :cellWidth, 0)
+        JR.put(this, :cellHeight, 0)
+        JR.put(this, :miniCellWidth, 0)
+        JR.put(this, :miniCellHeight, 0)
+        JR.put(this, :mapArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
+        JR.put(this, :cellTypeIdToGeographicMapCellTypeArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
+        JR.put(this, :NO_OVER_PASSES_ARRAY, JR.anew(0, nil))
+        JR.put(this, :overPassGeographicMapCellPositionArray, JR.get(this, :NO_OVER_PASSES_ARRAY))
+        
+    nil
+  end
 
 
-new(Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray) when is_integer(CellWidth), is_integer(CellHeight), is_integer(MiniCellWidth), is_integer(MiniCellHeight), (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined), (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray),
-    This.
+  def jnew(p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray) when is_integer(p_cellWidth) and is_integer(p_cellHeight) and is_integer(p_miniCellWidth) and is_integer(p_miniCellHeight) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray)
+    this
+  end
 
-'$init'(This, Id, CellWidth, CellHeight, MiniCellWidth, MiniCellHeight, CellTypeIdToGeographicMapCellTypeArray, MapArray) when is_integer(CellWidth), is_integer(CellHeight), is_integer(MiniCellWidth), is_integer(MiniCellHeight), (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined), (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-    init_fields(This),
-        put({This, id}, Id),
-        put({This, cellWidth}, CellWidth),
-        put({This, cellHeight}, CellHeight),
-        put({This, miniCellWidth}, MiniCellWidth),
-        put({This, miniCellHeight}, MiniCellHeight),
-        put({This, mapArray}, MapArray),
-        put({This, cellTypeIdToGeographicMapCellTypeArray}, CellTypeIdToGeographicMapCellTypeArray).
+  def jinit(this, p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray) when is_integer(p_cellWidth) and is_integer(p_cellHeight) and is_integer(p_miniCellWidth) and is_integer(p_miniCellHeight) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+      JR.lset(f, :cellWidth, p_cellWidth)
+      JR.lset(f, :cellHeight, p_cellHeight)
+      JR.lset(f, :miniCellWidth, p_miniCellWidth)
+      JR.lset(f, :miniCellHeight, p_miniCellHeight)
+      JR.lset(f, :cellTypeIdToGeographicMapCellTypeArray, p_cellTypeIdToGeographicMapCellTypeArray)
+      JR.lset(f, :mapArray, p_mapArray)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :id, JR.lget(f, :id))
+        JR.put(this, :cellWidth, JR.lget(f, :cellWidth))
+        JR.put(this, :cellHeight, JR.lget(f, :cellHeight))
+        JR.put(this, :miniCellWidth, JR.lget(f, :miniCellWidth))
+        JR.put(this, :miniCellHeight, JR.lget(f, :miniCellHeight))
+        JR.put(this, :mapArray, JR.lget(f, :mapArray))
+        JR.put(this, :cellTypeIdToGeographicMapCellTypeArray, JR.lget(f, :cellTypeIdToGeographicMapCellTypeArray))
+    end)
+  end
 
-setMapArray(This, MapArray) when (is_tuple(MapArray) orelse MapArray =:= undefined) ->
-        put({This, mapArray}, MapArray).
 
-getMapArray(This) ->
-        get({This, mapArray}).
+  def jm_setMapArray(this, p_mapArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :mapArray, p_mapArray)
+        JR.put(this, :mapArray, JR.lget(f, :mapArray))
+    end)
+  end
 
-setCellTypeIdToGeographicMapCellTypeArray(This, CellTypeIdToGeographicMapCellTypeArray) when (is_tuple(CellTypeIdToGeographicMapCellTypeArray) orelse CellTypeIdToGeographicMapCellTypeArray =:= undefined) ->
-        put({This, cellTypeIdToGeographicMapCellTypeArray}, CellTypeIdToGeographicMapCellTypeArray).
 
-getCellTypeIdToGeographicMapCellTypeArray(This) ->
-        get({This, cellTypeIdToGeographicMapCellTypeArray}).
+  def jm_getMapArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :mapArray)})
+    end)
+  end
 
-setCellWidth(This, CellWidth) when is_integer(CellWidth) ->
-        put({This, cellWidth}, CellWidth).
 
-getCellWidth(This) ->
-        get({This, cellWidth}).
+  def jm_setCellTypeIdToGeographicMapCellTypeArray(this, p_cellTypeIdToGeographicMapCellTypeArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellTypeIdToGeographicMapCellTypeArray, p_cellTypeIdToGeographicMapCellTypeArray)
+        JR.put(this, :cellTypeIdToGeographicMapCellTypeArray, JR.lget(f, :cellTypeIdToGeographicMapCellTypeArray))
+    end)
+  end
 
-setCellHeight(This, CellHeight) when is_integer(CellHeight) ->
-        put({This, cellHeight}, CellHeight).
 
-getCellHeight(This) ->
-        get({This, cellHeight}).
+  def jm_getCellTypeIdToGeographicMapCellTypeArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :cellTypeIdToGeographicMapCellTypeArray)})
+    end)
+  end
 
-getOverPassGeographicMapCellPositionArray(This) ->
-        get({This, overPassGeographicMapCellPositionArray}).
 
-setOverPassGeographicMapCellPositionArray(This, OverPassGeographicMapCellPositionArray) when (is_tuple(OverPassGeographicMapCellPositionArray) orelse OverPassGeographicMapCellPositionArray =:= undefined) ->
-        put({This, overPassGeographicMapCellPositionArray}, OverPassGeographicMapCellPositionArray).
+  def jm_setCellWidth(this, p_cellWidth) when is_integer(p_cellWidth) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellWidth, p_cellWidth)
+        JR.put(this, :cellWidth, JR.lget(f, :cellWidth))
+    end)
+  end
 
-getTileSetImage(This) ->
-        get({This, tileSetImage}).
 
-setTileSetImage(This, TileSetImage) ->
-        put({This, tileSetImage}, TileSetImage).
+  def jm_getCellWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :cellWidth)})
+    end)
+  end
 
-getMiniTileSetImage(This) ->
-        get({This, miniTileSetImage}).
 
-setMiniTileSetImage(This, MiniTileSetImage) ->
-        put({This, miniTileSetImage}, MiniTileSetImage).
+  def jm_setCellHeight(this, p_cellHeight) when is_integer(p_cellHeight) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellHeight, p_cellHeight)
+        JR.put(this, :cellHeight, JR.lget(f, :cellHeight))
+    end)
+  end
 
-getMiniCellWidth(This) ->
-        get({This, miniCellWidth}).
 
-setMiniCellWidth(This, MiniCellWidth) when is_integer(MiniCellWidth) ->
-        put({This, miniCellWidth}, MiniCellWidth).
+  def jm_getCellHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :cellHeight)})
+    end)
+  end
 
-getMiniCellHeight(This) ->
-        get({This, miniCellHeight}).
 
-setMiniCellHeight(This, MiniCellHeight) when is_integer(MiniCellHeight) ->
-        put({This, miniCellHeight}, MiniCellHeight).
+  def jm_getOverPassGeographicMapCellPositionArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :overPassGeographicMapCellPositionArray)})
+    end)
+  end
 
-setId(This, Id) ->
-        put({This, id}, Id).
 
-getId(This) ->
-        get({This, id}).
+  def jm_setOverPassGeographicMapCellPositionArray(this, p_overPassGeographicMapCellPositionArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :overPassGeographicMapCellPositionArray, p_overPassGeographicMapCellPositionArray)
+        JR.put(this, :overPassGeographicMapCellPositionArray, JR.lget(f, :overPassGeographicMapCellPositionArray))
+    end)
+  end
+
+
+  def jm_getTileSetImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :tileSetImage)})
+    end)
+  end
+
+
+  def jm_setTileSetImage(this, p_tileSetImage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :tileSetImage, p_tileSetImage)
+        JR.put(this, :tileSetImage, JR.lget(f, :tileSetImage))
+    end)
+  end
+
+
+  def jm_getMiniTileSetImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :miniTileSetImage)})
+    end)
+  end
+
+
+  def jm_setMiniTileSetImage(this, p_miniTileSetImage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :miniTileSetImage, p_miniTileSetImage)
+        JR.put(this, :miniTileSetImage, JR.lget(f, :miniTileSetImage))
+    end)
+  end
+
+
+  def jm_getMiniCellWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :miniCellWidth)})
+    end)
+  end
+
+
+  def jm_setMiniCellWidth(this, p_miniCellWidth) when is_integer(p_miniCellWidth) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :miniCellWidth, p_miniCellWidth)
+        JR.put(this, :miniCellWidth, JR.lget(f, :miniCellWidth))
+    end)
+  end
+
+
+  def jm_getMiniCellHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :miniCellHeight)})
+    end)
+  end
+
+
+  def jm_setMiniCellHeight(this, p_miniCellHeight) when is_integer(p_miniCellHeight) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :miniCellHeight, p_miniCellHeight)
+        JR.put(this, :miniCellHeight, JR.lget(f, :miniCellHeight))
+    end)
+  end
+
+
+  def jm_setId(this, p_id) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+        JR.put(this, :id, JR.lget(f, :id))
+    end)
+  end
+
+
+  def jm_getId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :id)})
+    end)
+  end
+end
+
 

@@ -26,7 +26,13 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
   end
 
 
-  def jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_label, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,12 +43,6 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_label, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -57,7 +57,7 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -70,7 +70,7 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
   end
 
 
-  def jm_paintUnselected(this, p_graphics, p_x, p_y) do
+  def jm_paintUnselected(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -103,7 +103,7 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
   end
 
 
-  def jm_setLabel(this, p_label) do
+  def jm_setLabel(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,7 +124,7 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
   end
 
 
-  def jm_setHeight(this, p_height) do
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -145,7 +145,7 @@ def jstatic_NULL_CUSTOM_ITEM(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_ITEM,
   end
 
 
-  def jm_setValue(this, p_value) do
+  def jm_setValue(this, p_value) when is_number(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

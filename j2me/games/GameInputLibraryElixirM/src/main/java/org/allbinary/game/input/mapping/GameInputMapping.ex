@@ -28,7 +28,13 @@ defmodule GameInputMapping do
   end
 
 
-  def jinit(this, p_name, p_gameKey) do
+  def jnew(p_name, p_gameKey) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_gameKey)
+    this
+  end
+
+  def jinit(this, p_name, p_gameKey) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule GameInputMapping do
         JR.call(this, :jm_setName, [JR.lget(f, :name)])
         JR.call(this, :jm_setGameKey, [JR.lget(f, :gameKey)])
     end)
-  end
-
-  def jnew(p_name, p_gameKey) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_gameKey)
-    this
   end
 
 
@@ -69,7 +69,7 @@ defmodule GameInputMapping do
   end
 
 
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

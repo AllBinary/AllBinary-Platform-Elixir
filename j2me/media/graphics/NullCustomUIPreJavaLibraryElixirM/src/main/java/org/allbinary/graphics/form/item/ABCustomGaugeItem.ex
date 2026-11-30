@@ -14,7 +14,13 @@ def jstatic_NULL_GAUGE_ITEM(), do: JR.static_get(__MODULE__, :NULL_GAUGE_ITEM, f
   end
 
 
-  def jinit(this, p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_maxValue) and is_integer(p_initialValue) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_maxValue) and is_integer(p_initialValue) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -26,12 +32,6 @@ def jstatic_NULL_GAUGE_ITEM(), do: JR.static_get(__MODULE__, :NULL_GAUGE_ITEM, f
         ABCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
         ABCustomGaugeItem.jinitfields(this)
     end)
-  end
-
-  def jnew(p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 end
 

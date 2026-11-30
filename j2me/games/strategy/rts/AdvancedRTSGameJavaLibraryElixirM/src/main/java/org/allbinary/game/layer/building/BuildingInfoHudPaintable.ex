@@ -1,139 +1,169 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.building
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.game.ag.layer.hud.basic.NumberStringHud
-% import org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory
-% import org.allbinary.game.layer.SelectionHudPaintable
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.game.graphics.hud.BasicHudFactory
-% import org.allbinary.game.layer.NullPathFindingLayer
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.logic.math.MathUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
 
--module('BuildingInfoHudPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule BuildingInfoHudPaintable do
+  def jsuper(), do: SelectionHudPaintable
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingInfoHudPaintable.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('SelectionHudPaintable', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'BuildingInfoHudPaintable':new()),
-    ok.
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'HEALTH'}, "Health:"),
-    put({This, productivityHud}, undefined),
-    put({This, efficiencyHud}, undefined),
-    put({This, healthHud}, undefined),
-    put({This, maxHealthHud}, undefined),
-    put({This, rtsLayer}, get({'NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'})),
-    put({This, currentHealth}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :HEALTH, nil)
+    JR.put(this, :productivityHud, nil)
+    JR.put(this, :efficiencyHud, nil)
+    JR.put(this, :healthHud, nil)
+    JR.put(this, :maxHealthHud, nil)
+    JR.put(this, :rtsLayer, nil)
+    JR.put(this, :currentHealth, 0)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :HEALTH, "Health:")
+        
+        
+        
+        
+        JR.put(this, :rtsLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
+        JR.put(this, :currentHealth, 0)
+    nil
+  end
 
 
-getInstance() ->
-        get({'BuildingInfoHudPaintable', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, BuildingInfoHudPaintable.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'SelectionHudPaintable':'$init'(This),
-    init_fields(This),
-        NumberStringHudFactory = 'NumberStringHudFactory':getInstance(),
-        put({local, productivityHud}, get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        put({local, efficiencyHud}, get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        put({local, healthHud}, get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        put({local, maxHealthHud}, get({NumberStringHudFactory, 'NULL_NUMBER_STRING_HUD'})),
-        try
-            put({local, index}, 0),
-            BasicHudFactory = 'BasicHudFactory':getInstance(),
-            BasicColor = (get({This, '$class'})):getBasicColorP(This),
-            TextX = get({This, textX}),
-            Y = get({This, y}),
-            FirstIndex = get({local, index}),
-            ok % Java nested type ProductivityNumberStringHud: move it to its own module
-,
-            put({local, productivityHud}, 'ProductivityNumberStringHud':new()),
-            put({local, index}, get({local, index}) + 1),
-            SecondIndex = get({local, index}),
-            ok % Java nested type EfficiencyNumberStringHud: move it to its own module
-,
-            put({local, efficiencyHud}, 'EfficiencyNumberStringHud':new()),
-            put({local, index}, get({local, index}) + 1),
-            HEALTH = get({This, 'HEALTH'}),
-            ThirdIndex = get({local, index}),
-            ok % Java nested type HealthNumberStringHud: move it to its own module
-,
-            TotalLength = (string:length(HEALTH) + 1),
-            put({local, healthHud}, 'HealthNumberStringHud':new()),
-            FourthIndex = get({local, index}),
-            ok % Java nested type MaxHealthNumberStringHud: move it to its own module
-,
-            put({local, maxHealthHud}, 'MaxHealthNumberStringHud':new())
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
-        end,
-        put({This, productivityHud}, get({local, productivityHud})),
-        put({This, efficiencyHud}, get({local, efficiencyHud})),
-        put({This, healthHud}, get({local, healthHud})),
-        put({This, maxHealthHud}, get({local, maxHealthHud})).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        TotalLength = (string:length(get({This, 'HEALTH'})) + (fun(Target_N69094) -> (get({Target_N69094, '$class'})):getTotalDigits(Target_N69094, get({This, currentHealth})) end)('MathUtil':getInstance())),
-        (get({get({This, maxHealthHud}), '$class'})):setX(get({This, maxHealthHud}), (get({This, textX}) + 'MyFontProcessor':defaultStringWidth(Font, TotalLength))),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      SelectionHudPaintable.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :numberStringHudFactory, NumberStringHudFactory.jm_getInstance())
+        JR.lset(f, :productivityHud, JR.get(JR.lget(f, :numberStringHudFactory), :NULL_NUMBER_STRING_HUD))
+        JR.lset(f, :efficiencyHud, JR.get(JR.lget(f, :numberStringHudFactory), :NULL_NUMBER_STRING_HUD))
+        JR.lset(f, :healthHud, JR.get(JR.lget(f, :numberStringHudFactory), :NULL_NUMBER_STRING_HUD))
+        JR.lset(f, :maxHealthHud, JR.get(JR.lget(f, :numberStringHudFactory), :NULL_NUMBER_STRING_HUD))
+        try do
+            JR.lset(f, :basicHudFactory, BasicHudFactory.jm_getInstance())
+            JR.lset(f, :basicColor, JR.call(this, :jm_getBasicColorP, []))
+            JR.lset(f, :textX, JR.get(this, :textX))
+            JR.lset(f, :y, JR.get(this, :y))
+            JR.lset(f, :productivityHud, BuildingNumberHud.jnew("Productivity:", 999, JR.lget(f, :basicHudFactory), JR.lget(f, :basicColor), JR.lget(f, :textX), JR.lget(f, :y), 1, 0, true))
+            JR.lset(f, :efficiencyHud, BuildingNumberHud.jnew("Efficiency:", 999, JR.lget(f, :basicHudFactory), JR.lget(f, :basicColor), JR.lget(f, :textX), JR.lget(f, :y), 2, 0, false))
+            JR.lset(f, :healthHud, BuildingNumberHud.jnew(JR.get(this, :HEALTH), 99999, JR.lget(f, :basicHudFactory), JR.lget(f, :basicColor), JR.lget(f, :textX), JR.lget(f, :y), 3, 0, true))
+            JR.lset(f, :maxHealthHud, BuildingNumberHud.jnew("/ ", 99999, JR.lget(f, :basicHudFactory), JR.lget(f, :basicColor), JR.lget(f, :textX), JR.lget(f, :y), 3, JR.int32(byte_size(JR.get(this, :HEALTH)) + 1), false))
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+        end
+        JR.put(this, :productivityHud, JR.lget(f, :productivityHud))
+        JR.put(this, :efficiencyHud, JR.lget(f, :efficiencyHud))
+        JR.put(this, :healthHud, JR.lget(f, :healthHud))
+        JR.put(this, :maxHealthHud, JR.lget(f, :maxHealthHud))
+    end)
+  end
 
-setBasicColorP(This, BasicColor) ->
-        'SelectionHudPaintable':setBasicColorP(This, BasicColor),
-        (get({get({This, productivityHud}), '$class'})):setBasicColorP(get({This, productivityHud}), BasicColor),
-        (get({get({This, efficiencyHud}), '$class'})):setBasicColorP(get({This, efficiencyHud}), BasicColor),
-        (get({get({This, healthHud}), '$class'})):setBasicColorP(get({This, healthHud}), BasicColor),
-        (get({get({This, maxHealthHud}), '$class'})):setBasicColorP(get({This, maxHealthHud}), BasicColor).
 
-paint(This, Graphics) ->
-        'SelectionHudPaintable':paint(This, Graphics),
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        (get({get({This, productivityHud}), '$class'})):paint(get({This, productivityHud}), Graphics),
-        (get({get({This, efficiencyHud}), '$class'})):paint(get({This, efficiencyHud}), Graphics),
-        (get({get({This, healthHud}), '$class'})):paint(get({This, healthHud}), Graphics),
-        (get({get({This, maxHealthHud}), '$class'})):paint(get({This, maxHealthHud}), Graphics),
-        (fun(Target_N69738) -> (get({Target_N69738, '$class'})):paintXY(Target_N69738, Graphics, get({This, imageX}), get({This, y})) end)((get({This, '$class'})):getAnimationInterface(This)).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.lset(f, :totalLength, (byte_size(JR.get(this, :HEALTH)) + JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.get(this, :currentHealth)])))
+        JR.call(JR.get(this, :maxHealthHud), :jm_setX, [(JR.get(this, :textX) + MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.lget(f, :totalLength)))])
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
 
-updateSelectionInfo(This) ->
-        BuildingLayer = get({This, rtsLayer}),
-        (get({This, '$class'})):setName(This, (get({BuildingLayer, '$class'})):getName(BuildingLayer)),
-        (get({This, '$class'})):setAnimationInterface(This, (get({BuildingLayer, '$class'})):getVerticleBuildAnimationInterface(BuildingLayer)),
-        (get({get({This, productivityHud}), '$class'})):set(get({This, productivityHud}), (get({BuildingLayer, '$class'})):getProductivity(BuildingLayer)),
-        (get({get({This, efficiencyHud}), '$class'})):set(get({This, efficiencyHud}), ((get({BuildingLayer, '$class'})):getEfficiency(BuildingLayer) / 100)),
-        put({This, currentHealth}, (fun(Target_N70083) -> (get({Target_N70083, '$class'})):getHealth(Target_N70083) end)((get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer))),
-        (get({get({This, healthHud}), '$class'})):set(get({This, healthHud}), get({This, currentHealth})),
-        put({This, myFontProcessor}, get({This, updateMyFontProcessor})),
-        (get({get({This, maxHealthHud}), '$class'})):set(get({This, maxHealthHud}), (fun(Target_N70200) -> (get({Target_N70200, '$class'})):getMaxHealth(Target_N70200) end)((get({BuildingLayer, '$class'})):getHealthInterface(BuildingLayer))).
 
-setRtsLayer(This, RtsLayer) ->
-        put({This, rtsLayer}, RtsLayer).
+  def jm_setBasicColorP(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :basicColor, p_basicColor)
+        SelectionHudPaintable.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.call(JR.get(this, :productivityHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.call(JR.get(this, :efficiencyHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.call(JR.get(this, :healthHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.call(JR.get(this, :maxHealthHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        SelectionHudPaintable.jm_paint(this, JR.lget(f, :graphics))
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+        JR.call(JR.get(this, :productivityHud), :jm_paint, [JR.lget(f, :graphics)])
+        JR.call(JR.get(this, :efficiencyHud), :jm_paint, [JR.lget(f, :graphics)])
+        JR.call(JR.get(this, :healthHud), :jm_paint, [JR.lget(f, :graphics)])
+        JR.call(JR.get(this, :maxHealthHud), :jm_paint, [JR.lget(f, :graphics)])
+        JR.call(JR.call(this, :jm_getAnimationInterface, []), :jm_paintXY, [JR.lget(f, :graphics), JR.get(this, :imageX), JR.get(this, :y)])
+    end)
+  end
+
+
+  def jm_updateSelectionInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :buildingLayer, JR.get(this, :rtsLayer))
+        JR.call(this, :jm_setName, [JR.call(JR.lget(f, :buildingLayer), :jm_getName, [])])
+        JR.call(this, :jm_setAnimationInterface, [JR.call(JR.lget(f, :buildingLayer), :jm_getVerticleBuildAnimationInterface, [])])
+        JR.call(JR.get(this, :productivityHud), :jm_set, [JR.call(JR.lget(f, :buildingLayer), :jm_getProductivity, [])])
+        JR.call(JR.get(this, :efficiencyHud), :jm_set, [(JR.call(JR.lget(f, :buildingLayer), :jm_getEfficiency, []) / 100)])
+        JR.put(this, :currentHealth, JR.call(JR.call(JR.lget(f, :buildingLayer), :jm_getHealthInterface, []), :jm_getHealth, []))
+        JR.call(JR.get(this, :healthHud), :jm_set, [JR.get(this, :currentHealth)])
+        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.call(JR.get(this, :maxHealthHud), :jm_set, [JR.call(JR.call(JR.lget(f, :buildingLayer), :jm_getHealthInterface, []), :jm_getMaxHealth, [])])
+    end)
+  end
+
+
+  def jm_setRtsLayer(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        JR.put(this, :rtsLayer, JR.lget(f, :rtsLayer))
+    end)
+  end
+end
+
 

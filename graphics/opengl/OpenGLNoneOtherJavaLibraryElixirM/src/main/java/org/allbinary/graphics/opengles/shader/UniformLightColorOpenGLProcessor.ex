@@ -24,7 +24,13 @@ defmodule UniformLightColorOpenGLProcessor do
   end
 
 
-  def jinit(this, p_shaderComposite, p_handleIndex) do
+  def jnew(p_shaderComposite, p_handleIndex) when is_integer(p_handleIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_shaderComposite, p_handleIndex)
+    this
+  end
+
+  def jinit(this, p_shaderComposite, p_handleIndex) when is_integer(p_handleIndex) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule UniformLightColorOpenGLProcessor do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew(p_shaderComposite, p_handleIndex) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_shaderComposite, p_handleIndex)
-    this
   end
 
 

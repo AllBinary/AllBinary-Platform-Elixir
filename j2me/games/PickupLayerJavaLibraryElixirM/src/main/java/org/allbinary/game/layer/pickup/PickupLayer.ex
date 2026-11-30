@@ -15,6 +15,7 @@
 
 defmodule PickupLayer do
   def jsuper(), do: MultiPlayerGameLayer
+  def jinterfaces(), do: [PickedUpLayerInterface, PickupableInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule PickupLayer do
   end
 
 
-  def jinit(this, p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition) do
+  def jnew(p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_total) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_total) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,12 +57,6 @@ defmodule PickupLayer do
     end)
   end
 
-  def jnew(p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition)
-    this
-  end
-
 
   def jm_init(this, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface) do
     JR.method(fn ->
@@ -71,7 +72,7 @@ defmodule PickupLayer do
   end
 
 
-  def jm_initXYZ(this, p_x, p_y, p_z) do
+  def jm_initXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -82,6 +83,8 @@ defmodule PickupLayer do
         JR.call(this, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
     end)
   end
+
+  def jm_initXYZ(this, a1, a2, a3), do: JR.scall(MultiPlayerGameLayer, :jm_initXYZ, [this, a1, a2, a3])
 
 
   def jm_paint(this, p_graphics) do
@@ -142,7 +145,7 @@ defmodule PickupLayer do
   end
 
 
-  def jm_setDestroyed(this, p_destroyed) do
+  def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -155,8 +158,10 @@ defmodule PickupLayer do
     end)
   end
 
+  def jm_setDestroyed(this, a1), do: JR.scall(MultiPlayerGameLayer, :jm_setDestroyed, [this, a1])
 
-  def jm_damage(this, p_damage, p_damageType) do
+
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -167,8 +172,10 @@ defmodule PickupLayer do
     end)
   end
 
+  def jm_damage(this, a1, a2), do: JR.scall(MultiPlayerGameLayer, :jm_damage, [this, a1, a2])
 
-  def jm_getDamage(this, p_damageType) do
+
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -177,6 +184,8 @@ defmodule PickupLayer do
         throw({:jreturn, 0})
     end)
   end
+
+  def jm_getDamage(this, a1), do: JR.scall(MultiPlayerGameLayer, :jm_getDamage, [this, a1])
 
 
   def jm_set(this, p_gl) do

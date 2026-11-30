@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ColorTemp
   end
 
 
-  def jm_getBasicColor(this, p_thirdTemp) do
+  def jm_getBasicColor(this, p_thirdTemp) when is_integer(p_thirdTemp) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

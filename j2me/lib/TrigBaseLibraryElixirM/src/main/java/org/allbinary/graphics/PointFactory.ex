@@ -47,6 +47,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointFact
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -57,14 +63,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointFact
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_createXY(this, p_x, p_y) do
+  def jm_createXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointFact
   end
 
 
-  def jm_createXYZ(this, p_x, p_y, p_z) do
+  def jm_createXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

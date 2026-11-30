@@ -28,7 +28,7 @@ defmodule AdjustedCircleAnimation do
   end
 
 
-  def jm_createAnimation(p_width, p_height, p_xAdjustment, p_yAdjustment, p_basicColor) do
+  def jm_createAnimation(p_width, p_height, p_xAdjustment, p_yAdjustment, p_basicColor) when is_integer(p_width) and is_integer(p_height) and is_integer(p_xAdjustment) and is_integer(p_yAdjustment) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,8 +43,10 @@ defmodule AdjustedCircleAnimation do
     end)
   end
 
+  def jm_createAnimation(a1, a2, a3, a4, a5), do: JR.scall(CircleAnimation, :jm_createAnimation, [a1, a2, a3, a4, a5])
 
-  def jm_createW(p_width, p_height, p_innerWidth, p_basicColor) do
+
+  def jm_createW(p_width, p_height, p_innerWidth, p_basicColor) when is_integer(p_width) and is_integer(p_height) and is_integer(p_innerWidth) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -58,8 +60,16 @@ defmodule AdjustedCircleAnimation do
     end)
   end
 
+  def jm_createW(a1, a2, a3, a4), do: JR.scall(CircleAnimation, :jm_createW, [a1, a2, a3, a4])
 
-  def jinit(this, p_width, p_height, p_basicColor) do
+
+  def jnew(p_width, p_height, p_basicColor) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_width, p_height, p_basicColor) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -71,14 +81,8 @@ defmodule AdjustedCircleAnimation do
     end)
   end
 
-  def jnew(p_width, p_height, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_width, p_height, p_basicColor)
-    this
-  end
 
-
-  def jm_initXY(this, p_xAdjustment, p_yAdjustment) do
+  def jm_initXY(this, p_xAdjustment, p_yAdjustment) when is_integer(p_xAdjustment) and is_integer(p_yAdjustment) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,8 +94,10 @@ defmodule AdjustedCircleAnimation do
     end)
   end
 
+  def jm_initXY(this, a1, a2), do: JR.scall(CircleAnimation, :jm_initXY, [this, a1, a2])
 
-  def jm_init(this, p_innerWidth) do
+
+  def jm_init(this, p_innerWidth) when is_integer(p_innerWidth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -108,8 +114,10 @@ defmodule AdjustedCircleAnimation do
     end)
   end
 
+  def jm_init(this, a1), do: JR.scall(CircleAnimation, :jm_init, [this, a1])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -121,6 +129,8 @@ defmodule AdjustedCircleAnimation do
         JR.call(JR.lget(f, :graphics), :jm_drawArc, [JR.int32(JR.lget(f, :x) + JR.get(this, :xAdjustment)), JR.int32(JR.lget(f, :y) + JR.get(this, :yAdjustment)), JR.get(this, :width), JR.get(this, :height), 0, JR.get(this, :TOTAL_ANGLE)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(CircleAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

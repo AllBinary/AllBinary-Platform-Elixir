@@ -3,6 +3,7 @@
 
 defmodule MultipleScrollSelectionHorizontalForm do
   def jsuper(), do: ScrollSelectionForm
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,7 +25,7 @@ defmodule MultipleScrollSelectionHorizontalForm do
   end
 
 
-  def jm_createForm(p_title, p_items, p_rectangle, p_formType, p_border, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jm_createForm(p_title, p_items, p_rectangle, p_formType, p_border, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,8 +42,16 @@ defmodule MultipleScrollSelectionHorizontalForm do
     end)
   end
 
+  def jm_createForm(a1, a2, a3, a4, a5, a6, a7), do: JR.scall(ScrollSelectionForm, :jm_createForm, [a1, a2, a3, a4, a5, a6, a7])
 
-  def jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor) do
+
+  def jnew(p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -60,12 +69,6 @@ defmodule MultipleScrollSelectionHorizontalForm do
             JR.put(this, :rectPaintable, MultipleScrollSelectionFormRectPaintable.jnew(this))
         end
     end)
-  end
-
-  def jnew(p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_title, p_items, p_formPaintableFactory, p_border, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -120,7 +123,7 @@ defmodule MultipleScrollSelectionHorizontalForm do
   end
 
 
-  def jm_paintHorizontal(this, p_graphics, p_index, p_item, p_dx, p_dy) do
+  def jm_paintHorizontal(this, p_graphics, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -137,8 +140,10 @@ defmodule MultipleScrollSelectionHorizontalForm do
     end)
   end
 
+  def jm_paintHorizontal(this, a1, a2, a3, a4, a5), do: JR.scall(ScrollSelectionForm, :jm_paintHorizontal, [this, a1, a2, a3, a4, a5])
 
-  def jm_paintVertical(this, p_graphics, p_index, p_item, p_dx, p_dy) do
+
+  def jm_paintVertical(this, p_graphics, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -153,6 +158,8 @@ defmodule MultipleScrollSelectionHorizontalForm do
         throw({:jreturn, JR.lget(f, :dx)})
     end)
   end
+
+  def jm_paintVertical(this, a1, a2, a3, a4, a5), do: JR.scall(ScrollSelectionForm, :jm_paintVertical, [this, a1, a2, a3, a4, a5])
 
 
   def jm_getStartIndex(this) do

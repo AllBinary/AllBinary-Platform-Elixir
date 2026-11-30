@@ -26,7 +26,13 @@ defmodule Angle do
   end
 
 
-  def jinit(this, p_angle) do
+  def jnew(p_angle) when is_integer(p_angle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_angle)
+    this
+  end
+
+  def jinit(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ defmodule Angle do
       jinitfields(this)
         JR.put(this, :value, JR.lget(f, :angle))
     end)
-  end
-
-  def jnew(p_angle) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_angle)
-    this
   end
 
 

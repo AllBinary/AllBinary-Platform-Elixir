@@ -1,254 +1,369 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation
-% import org.allbinary.graphics.GraphicsStrings
-% import org.allbinary.logic.math.PrimitiveIntUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.math.PositionStrings
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.json.me.JSONArray
-% import org.json.me.JSONException
-% import org.json.me.JSONObject
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation
 
--module('SVGAsJSONSimpleLoader').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule SVGAsJSONSimpleLoader do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SVGAsJSONSimpleLoader.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'SVGAsJSONSimpleLoader':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :graphicsStrings, nil)
+    JR.put(this, :shapeTypeFactory, nil)
+    JR.put(this, :KEY_SVG, nil)
+    JR.put(this, :KEY_X1, nil)
+    JR.put(this, :KEY_Y1, nil)
+    JR.put(this, :KEY_X2, nil)
+    JR.put(this, :KEY_Y2, nil)
+    JR.put(this, :KEY_CX, nil)
+    JR.put(this, :KEY_CY, nil)
+    JR.put(this, :KEY_R, nil)
+    JR.put(this, :KEY_X, nil)
+    JR.put(this, :KEY_Y, nil)
+    JR.put(this, :ERROR_PARSE_SVG_JSON, nil)
+    JR.put(this, :ERROR_MISSING_KEY_PREFIX, nil)
+    JR.put(this, :ERROR_INVALID_NUMBER_PREFIX, nil)
+    JR.put(this, :ERROR_EXPECTED_OBJECT_PREFIX, nil)
+    JR.put(this, :EMPTY_POINTS, nil)
+    JR.put(this, :SHAPE_SEPARATOR, nil)
+    JR.put(this, :CIRCLE_SEGMENTS, 0)
+        JR.put(this, :graphicsStrings, GraphicsStrings.jm_getInstance())
+        JR.put(this, :shapeTypeFactory, ShapeTypeFactory.jm_getInstance())
+        JR.put(this, :KEY_SVG, "svg")
+        JR.put(this, :KEY_X1, "x1")
+        JR.put(this, :KEY_Y1, "y1")
+        JR.put(this, :KEY_X2, "x2")
+        JR.put(this, :KEY_Y2, "y2")
+        JR.put(this, :KEY_CX, "cx")
+        JR.put(this, :KEY_CY, "cy")
+        JR.put(this, :KEY_R, "r")
+        JR.put(this, :KEY_X, JR.get(PositionStrings.jm_getInstance(), :X))
+        JR.put(this, :KEY_Y, JR.get(PositionStrings.jm_getInstance(), :Y))
+        JR.put(this, :ERROR_PARSE_SVG_JSON, "Unable to parse SVG JSON")
+        JR.put(this, :ERROR_MISSING_KEY_PREFIX, "Missing key: ")
+        JR.put(this, :ERROR_INVALID_NUMBER_PREFIX, "Invalid number for key: ")
+        JR.put(this, :ERROR_EXPECTED_OBJECT_PREFIX, "Expected object for: ")
+        JR.put(this, :EMPTY_POINTS, PrimitiveIntUtil.jm_getTwoDimensionalArrayInstance())
+        JR.put(this, :SHAPE_SEPARATOR, JR.afrom([1000, 1000]))
+        JR.put(this, :CIRCLE_SEGMENTS, 16)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, graphicsStrings}, 'GraphicsStrings':getInstance()),
-    put({This, shapeTypeFactory}, 'ShapeTypeFactory':getInstance()),
-    put({This, 'KEY_SVG'}, "svg"),
-    put({This, 'KEY_X1'}, "x1"),
-    put({This, 'KEY_Y1'}, "y1"),
-    put({This, 'KEY_X2'}, "x2"),
-    put({This, 'KEY_Y2'}, "y2"),
-    put({This, 'KEY_CX'}, "cx"),
-    put({This, 'KEY_CY'}, "cy"),
-    put({This, 'KEY_R'}, "r"),
-    put({This, 'KEY_X'}, get({'PositionStrings':getInstance(), 'X'})),
-    put({This, 'KEY_Y'}, get({'PositionStrings':getInstance(), 'Y'})),
-    put({This, 'ERROR_PARSE_SVG_JSON'}, "Unable to parse SVG JSON"),
-    put({This, 'ERROR_MISSING_KEY_PREFIX'}, "Missing key: "),
-    put({This, 'ERROR_INVALID_NUMBER_PREFIX'}, "Invalid number for key: "),
-    put({This, 'ERROR_EXPECTED_OBJECT_PREFIX'}, "Expected object for: "),
-    put({This, 'EMPTY_POINTS'}, 'PrimitiveIntUtil':getTwoDimensionalArrayInstance()),
-    put({This, 'SHAPE_SEPARATOR'}, array:from_list([1000, 1000])),
-    put({This, 'CIRCLE_SEGMENTS'}, 16),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'SVGAsJSONSimpleLoader', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, SVGAsJSONSimpleLoader.jstatic_instance()})
+    end)
+  end
 
-% throws Exception
-load(This, SvgAsJson) when (is_list(SvgAsJson) orelse SvgAsJson =:= undefined) ->
-        try
-        case (SvgAsJson =:= undefined) of
-            true ->
-            throw({'$return', get({This, 'EMPTY_POINTS'})});
-            false -> ok
-        end,
-        try
-            Root = 'JSONObject':new(SvgAsJson),
-            SvgValue = (get({Root, '$class'})):opt(Root, get({This, 'KEY_SVG'})),
-            Svg = case (SvgValue =:= undefined) of true -> Root; false -> (get({This, '$class'})):asObject(This, SvgValue, get({This, 'KEY_SVG'})) end,
-            PointVector = 'BasicArrayListD':new(),
-            ObjectArray = (get({Svg, '$class'})):keysAsArray(Svg),
-            Size = array:size(ObjectArray),
-            lists:foreach(fun(Index) ->
-                Key = array:get(Index, ObjectArray),
-                Value = (get({Svg, '$class'})):opt(Svg, Key),
-                case (get({get({get({This, shapeTypeFactory}), 'KEY_LINE'}), '$class'})):equals(get({get({This, shapeTypeFactory}), 'KEY_LINE'}), Key) of
-                    true ->
-                    (get({This, '$class'})):addShapes(This, PointVector, Value, get({get({This, shapeTypeFactory}), 'LINE'}));
-                    false ->
-                    case (get({get({This, shapeTypeFactory}), '$class'})):equals(get({This, shapeTypeFactory}), Key) of
-                    true ->
-                    (get({This, '$class'})):addShapes(This, PointVector, Value, get({get({This, shapeTypeFactory}), 'CIRCLE'}));
-                    false ->
-                    case ((get({get({get({This, shapeTypeFactory}), 'KEY_RECT'}), '$class'})):equals(get({get({This, shapeTypeFactory}), 'KEY_RECT'}), Key) orelse (get({get({get({This, shapeTypeFactory}), 'KEY_RECTANGLE'}), '$class'})):equals(get({get({This, shapeTypeFactory}), 'KEY_RECTANGLE'}), Key)) of
-                    true ->
-                    (get({This, '$class'})):addShapes(This, PointVector, Value, get({get({This, shapeTypeFactory}), 'RECTANGLE'}));
-                    false -> ok
-                end
-                end
-                end
-            end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):toPoints(This, PointVector)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error({'IllegalArgumentException', get({This, 'ERROR_PARSE_SVG_JSON'}), E})
+
+  def jm_load(this, p_svgAsJson) when (is_binary(p_svgAsJson) or is_nil(p_svgAsJson)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :svgAsJson, p_svgAsJson)
+        if (JR.lget(f, :svgAsJson) == nil) do
+            throw({:jreturn, JR.get(this, :EMPTY_POINTS)})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-addShapes(This, PointVector, Value, ShapeType) ->
-        case allbinary_java:instance_of(Value, 'JSONArray') of
-            true ->
-            Array = Value,
-            Size = (get({Array, '$class'})):length(Array),
-            lists:foreach(fun(Index) ->
-                (get({This, '$class'})):addShape(This, PointVector, (get({Array, '$class'})):opt(Array, Index), ShapeType)
-            end, lists:seq(0, Size - 1));
-            false ->
-            (get({This, '$class'})):addShape(This, PointVector, Value, ShapeType)
-        end.
-
-% throws Exception
-addShape(This, PointVector, Value, ShapeType) ->
-        Shape = (get({This, '$class'})):asObject(This, Value, (get({ShapeType, '$class'})):getName(ShapeType)),
-        case (ShapeType =:= get({get({This, shapeTypeFactory}), 'LINE'})) of
-            true ->
-            (get({This, '$class'})):addLine(This, PointVector, Shape);
-            false ->
-            case (ShapeType =:= get({get({This, shapeTypeFactory}), 'CIRCLE'})) of
-            true ->
-            (get({This, '$class'})):addCircle(This, PointVector, Shape);
-            false ->
-            (get({This, '$class'})):addRectangle(This, PointVector, Shape)
+        try do
+            JR.lset(f, :root, JSONObject.jnew(JR.lget(f, :svgAsJson)))
+            JR.lset(f, :svgValue, JR.call(JR.lget(f, :root), :jm_opt, [JR.get(this, :KEY_SVG)]))
+            JR.lset(f, :svg, (if (JR.lget(f, :svgValue) == nil), do: JR.lget(f, :root), else: JR.call(this, :jm_asObject, [JR.lget(f, :svgValue), JR.get(this, :KEY_SVG)])))
+            JR.lset(f, :pointVector, BasicArrayListD.jnew())
+            JR.lset(f, :objectArray, JR.call(JR.lget(f, :svg), :jm_keysAsArray, []))
+            JR.lset(f, :size, JR.alength(JR.lget(f, :objectArray)))
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :key, JR.aget(JR.lget(f, :objectArray), JR.lget(f, :index)))
+                JR.lset(f, :value, JR.call(JR.lget(f, :svg), :jm_opt, [JR.lget(f, :key)]))
+                if JR.call(JR.get(JR.get(this, :shapeTypeFactory), :KEY_LINE), :jm_equals, [JR.lget(f, :key)]) do
+                    JR.call(this, :jm_addShapes, [JR.lget(f, :pointVector), JR.lget(f, :value), JR.get(JR.get(this, :shapeTypeFactory), :LINE)])
+                else
+                    if JR.call(JR.get(this, :shapeTypeFactory), :jm_equals, [JR.lget(f, :key)]) do
+                    JR.call(this, :jm_addShapes, [JR.lget(f, :pointVector), JR.lget(f, :value), JR.get(JR.get(this, :shapeTypeFactory), :CIRCLE)])
+                else
+                    if (JR.call(JR.get(JR.get(this, :shapeTypeFactory), :KEY_RECT), :jm_equals, [JR.lget(f, :key)]) || JR.call(JR.get(JR.get(this, :shapeTypeFactory), :KEY_RECTANGLE), :jm_equals, [JR.lget(f, :key)])) do
+                    JR.call(this, :jm_addShapes, [JR.lget(f, :pointVector), JR.lget(f, :value), JR.get(JR.get(this, :shapeTypeFactory), :RECTANGLE)])
+                end
+                end
+                end
+            end)
+            throw({:jreturn, JR.call(this, :jm_toPoints, [JR.lget(f, :pointVector)])})
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            throw({:jexception, JR.exception("IllegalArgumentException", JR.get(this, :ERROR_PARSE_SVG_JSON), JR.lget(f, :e))})
         end
-        end.
+    end)
+  end
 
-% throws Exception
-addLine(This, PointVector, Line) ->
-        (get({This, '$class'})):addPoint(This, PointVector, (get({This, '$class'})):readInt(This, Line, get({This, 'KEY_X1'})), (get({This, '$class'})):readInt(This, Line, get({This, 'KEY_Y1'}))),
-        (get({This, '$class'})):addPoint(This, PointVector, (get({This, '$class'})):readInt(This, Line, get({This, 'KEY_X2'})), (get({This, '$class'})):readInt(This, Line, get({This, 'KEY_Y2'}))),
-        (get({This, '$class'})):addSeparator(This, PointVector).
 
-% throws Exception
-addCircle(This, PointVector, Circle) ->
-        Cx = (get({This, '$class'})):readInt(This, Circle, get({This, 'KEY_CX'})),
-        Cy = (get({This, '$class'})):readInt(This, Circle, get({This, 'KEY_CY'})),
-        Radius = (get({This, '$class'})):readInt(This, Circle, get({This, 'KEY_R'})),
-        lists:foreach(fun(Index) ->
-            Angle = ((((get({'Math', 'PI'}) * 2.0) * Index)) / get({This, 'CIRCLE_SEGMENTS'})),
-            X = trunc(erlang:round((Cx + ((math:cos(Angle) * Radius))))),
-            Y = trunc(erlang:round((Cy + ((math:sin(Angle) * Radius))))),
-            (get({This, '$class'})):addPoint(This, PointVector, X, Y)
-        end, lists:seq(0, get({This, 'CIRCLE_SEGMENTS'}))),
-        (get({This, '$class'})):addSeparator(This, PointVector).
+  def jm_addShapes(this, p_pointVector, p_value, p_shapeType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+      JR.lset(f, :value, p_value)
+      JR.lset(f, :shapeType, p_shapeType)
+        if JR.instance_of(JR.lget(f, :value), JSONArray) do
+            JR.lset(f, :array, JR.lget(f, :value))
+            JR.lset(f, :size, JR.call(JR.lget(f, :array), :jm_length, []))
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.call(this, :jm_addShape, [JR.lget(f, :pointVector), JR.call(JR.lget(f, :array), :jm_opt, [JR.lget(f, :index)]), JR.lget(f, :shapeType)])
+            end)
+        else
+            JR.call(this, :jm_addShape, [JR.lget(f, :pointVector), JR.lget(f, :value), JR.lget(f, :shapeType)])
+        end
+    end)
+  end
 
-% throws Exception
-addRectangle(This, PointVector, Rectangle) ->
-        X = (get({This, '$class'})):readInt(This, Rectangle, get({This, 'KEY_X'}), 0),
-        Y = (get({This, '$class'})):readInt(This, Rectangle, get({This, 'KEY_Y'}), 0),
-        Width = (get({This, '$class'})):readInt(This, Rectangle, get({get({This, graphicsStrings}), 'WIDTH'})),
-        Height = (get({This, '$class'})):readInt(This, Rectangle, get({get({This, graphicsStrings}), 'HEIGHT'})),
-        (get({This, '$class'})):addPoint(This, PointVector, X, Y),
-        (get({This, '$class'})):addPoint(This, PointVector, (X + Width), Y),
-        (get({This, '$class'})):addPoint(This, PointVector, (X + Width), (Y + Height)),
-        (get({This, '$class'})):addPoint(This, PointVector, X, (Y + Height)),
-        (get({This, '$class'})):addPoint(This, PointVector, X, Y),
-        (get({This, '$class'})):addSeparator(This, PointVector).
 
-addPoint(This, PointVector, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({PointVector, '$class'})):add(PointVector, array:from_list([X, Y])).
+  def jm_addShape(this, p_pointVector, p_value, p_shapeType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+      JR.lset(f, :value, p_value)
+      JR.lset(f, :shapeType, p_shapeType)
+        JR.lset(f, :shape, JR.call(this, :jm_asObject, [JR.lget(f, :value), JR.call(JR.lget(f, :shapeType), :jm_getName, [])]))
+        if (JR.lget(f, :shapeType) == JR.get(JR.get(this, :shapeTypeFactory), :LINE)) do
+            JR.call(this, :jm_addLine, [JR.lget(f, :pointVector), JR.lget(f, :shape)])
+        else
+            if (JR.lget(f, :shapeType) == JR.get(JR.get(this, :shapeTypeFactory), :CIRCLE)) do
+            JR.call(this, :jm_addCircle, [JR.lget(f, :pointVector), JR.lget(f, :shape)])
+        else
+            JR.call(this, :jm_addRectangle, [JR.lget(f, :pointVector), JR.lget(f, :shape)])
+        end
+        end
+    end)
+  end
 
-addSeparator(This, PointVector) ->
-        (get({PointVector, '$class'})):add(PointVector, array:from_list([array:get(0, get({This, 'SHAPE_SEPARATOR'})), array:get(1, get({This, 'SHAPE_SEPARATOR'}))])).
 
-% throws Exception
-readInt(This, AnyType, Key) when (is_list(Key) orelse Key =:= undefined) ->
-        Value = (get({AnyType, '$class'})):get(AnyType, Key),
-        case (Value =:= undefined) of
-            true ->
-            erlang:error({'IllegalArgumentException', lists:concat([get({This, 'ERROR_MISSING_KEY_PREFIX'}), Key])});
-            false -> ok
-        end,
-        (get({This, '$class'})):toInt(This, Value, Key).
+  def jm_addLine(this, p_pointVector, p_line) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+      JR.lset(f, :line, p_line)
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.call(this, :jm_readInt, [JR.lget(f, :line), JR.get(this, :KEY_X1)]), JR.call(this, :jm_readInt, [JR.lget(f, :line), JR.get(this, :KEY_Y1)])])
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.call(this, :jm_readInt, [JR.lget(f, :line), JR.get(this, :KEY_X2)]), JR.call(this, :jm_readInt, [JR.lget(f, :line), JR.get(this, :KEY_Y2)])])
+        JR.call(this, :jm_addSeparator, [JR.lget(f, :pointVector)])
+    end)
+  end
 
-readInt(This, AnyType, Key, DefaultValue) when (is_list(Key) orelse Key =:= undefined), is_integer(DefaultValue) ->
-        try
-        try
-            case (get({AnyType, '$class'})):has(AnyType, Key) of
-                true ->
-                Value = (get({AnyType, '$class'})):get(AnyType, Key),
-                throw({'$return', (get({This, '$class'})):toInt(This, Value, Key)});
-                false -> ok
+
+  def jm_addCircle(this, p_pointVector, p_circle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+      JR.lset(f, :circle, p_circle)
+        JR.lset(f, :cx, JR.call(this, :jm_readInt, [JR.lget(f, :circle), JR.get(this, :KEY_CX)]))
+        JR.lset(f, :cy, JR.call(this, :jm_readInt, [JR.lget(f, :circle), JR.get(this, :KEY_CY)]))
+        JR.lset(f, :radius, JR.call(this, :jm_readInt, [JR.lget(f, :circle), JR.get(this, :KEY_R)]))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) <= JR.get(this, :CIRCLE_SEGMENTS)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :angle, ((((J.Math.jstatic_PI() * 2.0) * JR.lget(f, :index))) / JR.get(this, :CIRCLE_SEGMENTS)))
+            JR.lset(f, :x, JR.int32(round(((JR.lget(f, :cx) * 1.0) + ((:math.cos(JR.lget(f, :angle)) * (JR.lget(f, :radius) * 1.0)))))))
+            JR.lset(f, :y, JR.int32(round(((JR.lget(f, :cy) * 1.0) + ((:math.sin(JR.lget(f, :angle)) * (JR.lget(f, :radius) * 1.0)))))))
+            JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.lget(f, :x), JR.lget(f, :y)])
+        end)
+        JR.call(this, :jm_addSeparator, [JR.lget(f, :pointVector)])
+    end)
+  end
+
+
+  def jm_addRectangle(this, p_pointVector, p_rectangle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+      JR.lset(f, :rectangle, p_rectangle)
+        JR.lset(f, :x, JR.call(this, :jm_readInt, [JR.lget(f, :rectangle), JR.get(this, :KEY_X), 0]))
+        JR.lset(f, :y, JR.call(this, :jm_readInt, [JR.lget(f, :rectangle), JR.get(this, :KEY_Y), 0]))
+        JR.lset(f, :width, JR.call(this, :jm_readInt, [JR.lget(f, :rectangle), JR.get(JR.get(this, :graphicsStrings), :WIDTH)]))
+        JR.lset(f, :height, JR.call(this, :jm_readInt, [JR.lget(f, :rectangle), JR.get(JR.get(this, :graphicsStrings), :HEIGHT)]))
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.lget(f, :x), JR.lget(f, :y)])
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.int32(JR.lget(f, :x) + JR.lget(f, :width)), JR.lget(f, :y)])
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.int32(JR.lget(f, :x) + JR.lget(f, :width)), JR.int32(JR.lget(f, :y) + JR.lget(f, :height))])
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.lget(f, :x), JR.int32(JR.lget(f, :y) + JR.lget(f, :height))])
+        JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.lget(f, :x), JR.lget(f, :y)])
+        JR.call(this, :jm_addSeparator, [JR.lget(f, :pointVector)])
+    end)
+  end
+
+
+  def jm_addPoint(this, p_pointVector, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.call(JR.lget(f, :pointVector), :jm_add, [JR.afrom([JR.lget(f, :x), JR.lget(f, :y)])])
+    end)
+  end
+
+
+  def jm_addSeparator(this, p_pointVector) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+        JR.call(JR.lget(f, :pointVector), :jm_add, [JR.afrom([JR.aget(JR.get(this, :SHAPE_SEPARATOR), 0), JR.aget(JR.get(this, :SHAPE_SEPARATOR), 1)])])
+    end)
+  end
+
+
+  def jm_readInt(this, p_anyType, p_key) when (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+      JR.lset(f, :key, p_key)
+        JR.lset(f, :value, JR.call(JR.lget(f, :anyType), :jm_get, [JR.lget(f, :key)]))
+        if (JR.lget(f, :value) == nil) do
+            throw({:jexception, JR.exception("IllegalArgumentException", JR.get(this, :ERROR_MISSING_KEY_PREFIX) <> JR.lget(f, :key))})
+        end
+        throw({:jreturn, JR.call(this, :jm_toInt, [JR.lget(f, :value), JR.lget(f, :key)])})
+    end)
+  end
+
+
+  def jm_readInt(this, p_anyType, p_key, p_defaultValue) when (is_binary(p_key) or is_nil(p_key)) and is_integer(p_defaultValue) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anyType, p_anyType)
+      JR.lset(f, :key, p_key)
+      JR.lset(f, :defaultValue, p_defaultValue)
+        try do
+            if JR.call(JR.lget(f, :anyType), :jm_has, [JR.lget(f, :key)]) do
+                JR.lset(f, :value, JR.call(JR.lget(f, :anyType), :jm_get, [JR.lget(f, :key)]))
+                throw({:jreturn, JR.call(this, :jm_toInt, [JR.lget(f, :value), JR.lget(f, :key)])})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            io:format("~p~n", [E])
-        end,
-        DefaultValue
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.lget(f, :e), :jm_printStackTrace, [])
+        end
+        throw({:jreturn, JR.lget(f, :defaultValue)})
+    end)
+  end
 
-toInt(This, Value, Key) when (is_list(Key) orelse Key =:= undefined) ->
-        try
-        case allbinary_java:instance_of(Value, 'Number') of
-            true ->
-            throw({'$return', trunc(erlang:round((get({(Value), '$class'})):doubleValue((Value))))});
-            false -> ok
-        end,
-        case allbinary_java:instance_of(Value, 'String') of
-            true ->
-            throw({'$return', trunc(erlang:round(list_to_float(Value)))});
-            false -> ok
-        end,
-        erlang:error({'IllegalArgumentException', lists:concat([get({This, 'ERROR_INVALID_NUMBER_PREFIX'}), Key])})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-asObject(This, Value, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        try
-        case allbinary_java:instance_of(Value, 'JSONObject') of
-            true ->
-            throw({'$return', Value});
-            false -> ok
-        end,
-        erlang:error({'IllegalArgumentException', lists:concat([get({This, 'ERROR_EXPECTED_OBJECT_PREFIX'}), Name])})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_toInt(this, p_value, p_key) when (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+      JR.lset(f, :key, p_key)
+        if JR.instance_of(JR.lget(f, :value), Number) do
+            throw({:jreturn, JR.int32(round(JR.call((JR.lget(f, :value)), :jm_doubleValue, [])))})
+        end
+        if JR.instance_of(JR.lget(f, :value), String) do
+            throw({:jreturn, JR.int32(round(String.to_float(String.trim(JR.lget(f, :value)))))})
+        end
+        throw({:jexception, JR.exception("IllegalArgumentException", JR.get(this, :ERROR_INVALID_NUMBER_PREFIX) <> JR.lget(f, :key))})
+    end)
+  end
 
-toPoints(This, PointVector) ->
-        try
-        case ((get({PointVector, '$class'})):size(PointVector) =:= 0) of
-            true ->
-            throw({'$return', get({This, 'EMPTY_POINTS'})});
-            false -> ok
-        end,
-        Points = array:new((get({PointVector, '$class'})):size(PointVector), {default, array:new(2, {default, 0})}),
-        lists:foreach(fun(Index) ->
-            Point = (get({PointVector, '$class'})):get(PointVector, Index),
-            array:set(Index, Point, Points)
-        end, lists:seq(0, (get({PointVector, '$class'})):size(PointVector) - 1)),
-        Points
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        SvgAsJson = lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["{\"svg\": {\n", "    \"rect\": {\n"]), "        \"width\": 20,\n"]), "        \"fill\": \"#008c00\",\n"]), "        \"height\": 20\n"]), "    },\n"]), "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n"]), "    \"width\": 20,\n"]), "    \"height\": 20\n"]), "}}\n"]),
-        Points = (fun(Target_N72193) -> (get({Target_N72193, '$class'})):load(Target_N72193, SvgAsJson) end)('SVGAsJSONSimpleLoader':getInstance()),
-        StringBuilder = 'StringMaker':new(),
-        Size = array:size(Points),
-        lists:foreach(fun(Index) ->
-            Size2 = array:size(array:get(Index, Points)),
-            lists:foreach(fun(Index2) ->
-                (get({StringBuilder, '$class'})):appendint(StringBuilder, trunc(array:get(Index2, array:get(Index, Points)))),
-                (get({StringBuilder, '$class'})):append(StringBuilder, get({'CommonSeps':getInstance(), 'COMMA'}))
-            end, lists:seq(0, Size2 - 1))
-        end, lists:seq(0, Size - 1)),
-        io:format("~ts~n", [allbinary_java:to_string((get({StringBuilder, '$class'})):toString(StringBuilder))]).
+  def jm_asObject(this, p_value, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :value, p_value)
+      JR.lset(f, :name, p_name)
+        if JR.instance_of(JR.lget(f, :value), JSONObject) do
+            throw({:jreturn, JR.lget(f, :value)})
+        end
+        throw({:jexception, JR.exception("IllegalArgumentException", JR.get(this, :ERROR_EXPECTED_OBJECT_PREFIX) <> JR.lget(f, :name))})
+    end)
+  end
+
+
+  def jm_toPoints(this, p_pointVector) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pointVector, p_pointVector)
+        if (JR.call(JR.lget(f, :pointVector), :jm_size, []) == 0) do
+            throw({:jreturn, JR.get(this, :EMPTY_POINTS)})
+        end
+        JR.lset(f, :points, JR.anew_of(JR.call(JR.lget(f, :pointVector), :jm_size, []), fn -> JR.anew(2, 0) end))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.call(JR.lget(f, :pointVector), :jm_size, [])) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :point, JR.call(JR.lget(f, :pointVector), :jm_get, [JR.lget(f, :index)]))
+            JR.aset(JR.lget(f, :points), JR.lget(f, :index), JR.lget(f, :point))
+        end)
+        throw({:jreturn, JR.lget(f, :points)})
+    end)
+  end
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :args, p_args)
+        JR.lset(f, :svgAsJson, "{\"svg\": {\n" <> "    \"rect\": {\n" <> "        \"width\": 20,\n" <> "        \"fill\": \"\#008c00\",\n" <> "        \"height\": 20\n" <> "    },\n" <> "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" <> "    \"width\": 20,\n" <> "    \"height\": 20\n" <> "}}\n")
+        JR.lset(f, :points, JR.call(SVGAsJSONSimpleLoader.jm_getInstance(), :jm_load, [JR.lget(f, :svgAsJson)]))
+        JR.lset(f, :stringBuilder, StringMaker.jnew())
+        JR.lset(f, :size, JR.alength(JR.lget(f, :points)))
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :points), JR.lget(f, :index))))
+            JR.lset(f, :index2, 0)
+            JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
+                JR.call(JR.lget(f, :stringBuilder), :jm_appendint, [JR.int32(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)))])
+                JR.call(JR.lget(f, :stringBuilder), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA)])
+            end)
+        end)
+        IO.puts(JR.str(JR.call(JR.lget(f, :stringBuilder), :jm_toString, [])))
+    end)
+  end
+end
+
 

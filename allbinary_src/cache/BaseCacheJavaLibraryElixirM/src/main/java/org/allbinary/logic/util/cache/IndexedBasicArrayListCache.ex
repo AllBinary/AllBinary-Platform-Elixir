@@ -15,6 +15,7 @@
 
 defmodule IndexedBasicArrayListCache do
   def jsuper(), do: BaseBasicArrayListCache
+  def jinterfaces(), do: [CacheInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,7 @@ defmodule IndexedBasicArrayListCache do
   end
 
 
-  def jm_createCache(p_size) do
+  def jm_createCache(p_size) when is_integer(p_size) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,6 +42,14 @@ defmodule IndexedBasicArrayListCache do
     end)
   end
 
+  def jm_createCache(a1), do: JR.scall(BaseBasicArrayListCache, :jm_createCache, [a1])
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -52,14 +61,8 @@ defmodule IndexedBasicArrayListCache do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_size) do
+  def jm_init(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,8 +79,10 @@ defmodule IndexedBasicArrayListCache do
     end)
   end
 
+  def jm_init(this, a1), do: JR.scall(BaseBasicArrayListCache, :jm_init, [this, a1])
 
-  def jm_getAt(this, p_index) do
+
+  def jm_getAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -86,6 +91,8 @@ defmodule IndexedBasicArrayListCache do
         throw({:jreturn, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))})
     end)
   end
+
+  def jm_getAt(this, a1), do: JR.scall(BaseBasicArrayListCache, :jm_getAt, [this, a1])
 
 
   def jm_addDefault(this) do

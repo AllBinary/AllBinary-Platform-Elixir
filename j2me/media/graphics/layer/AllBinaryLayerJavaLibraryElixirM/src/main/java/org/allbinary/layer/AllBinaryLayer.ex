@@ -15,6 +15,7 @@
 
 defmodule AllBinaryLayer do
   def jsuper(), do: Layer
+  def jinterfaces(), do: [LayerInterface]
 def jstatic_NULL_ALLBINARY_LAYER(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_LAYER, fn -> AllBinaryLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION()) end)
   def jstatic_set_NULL_ALLBINARY_LAYER(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_LAYER, value)
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
@@ -38,7 +39,13 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   end
 
 
-  def jinit(this, p_name, p_rectangle, p_viewPosition) do
+  def jnew(p_name, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_rectangle, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_name, p_rectangle, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -59,14 +66,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
     end)
   end
 
-  def jnew(p_name, p_rectangle, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_rectangle, p_viewPosition)
-    this
-  end
 
-
-  def jm_setPosition(this, p_x, p_y, p_z) do
+  def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -78,8 +79,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
     end)
   end
 
+  def jm_setPosition(this, a1, a2, a3), do: JR.scall(Layer, :jm_setPosition, [this, a1, a2, a3])
 
-  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) do
+
+  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_dz) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,6 +93,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
         Layer.jm_moveDXYZ(this, JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :dz))
     end)
   end
+
+  def jm_moveDXYZ(this, a1, a2, a3), do: JR.scall(Layer, :jm_moveDXYZ, [this, a1, a2, a3])
 
 
   def jm_getXP(this) do
@@ -142,7 +147,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   end
 
 
-  def jm_setVisible(this, p_visible) do
+  def jm_setVisible(this, p_visible) when is_boolean(p_visible) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -151,6 +156,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
         Layer.jm_setVisible(this, JR.lget(f, :visible))
     end)
   end
+
+  def jm_setVisible(this, a1), do: JR.scall(Layer, :jm_setVisible, [this, a1])
 
 
   def jm_isVisible(this) do
@@ -236,7 +243,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   end
 
 
-  def jm_setHalfWidth(this, p_halfWidth) do
+  def jm_setHalfWidth(this, p_halfWidth) when is_integer(p_halfWidth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -245,6 +252,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
         JR.put(this, :halfWidth, JR.lget(f, :halfWidth))
     end)
   end
+
+  def jm_setHalfWidth(this, a1), do: JR.scall(Layer, :jm_setHalfWidth, [this, a1])
 
 
   def jm_getHalfWidth(this) do
@@ -257,7 +266,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   end
 
 
-  def jm_setHalfHeight(this, p_halfHeight) do
+  def jm_setHalfHeight(this, p_halfHeight) when is_integer(p_halfHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -266,6 +275,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
         JR.put(this, :halfHeight, JR.lget(f, :halfHeight))
     end)
   end
+
+  def jm_setHalfHeight(this, a1), do: JR.scall(Layer, :jm_setHalfHeight, [this, a1])
 
 
   def jm_getHalfHeight(this) do

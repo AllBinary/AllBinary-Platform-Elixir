@@ -32,6 +32,12 @@ def jstatic_NULL_COMBAT_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COMBAT_B
   end
 
 
+  def jnew(p_damageableBaseBehavior, p_destroyableBaseBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_damageableBaseBehavior, p_destroyableBaseBehavior)
+    this
+  end
+
   def jinit(this, p_damageableBaseBehavior, p_destroyableBaseBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +49,6 @@ def jstatic_NULL_COMBAT_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COMBAT_B
         JR.put(this, :damageableBaseBehavior, JR.lget(f, :damageableBaseBehavior))
         JR.put(this, :destroyableBaseBehavior, JR.lget(f, :destroyableBaseBehavior))
     end)
-  end
-
-  def jnew(p_damageableBaseBehavior, p_destroyableBaseBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_damageableBaseBehavior, p_destroyableBaseBehavior)
-    this
   end
 
 
@@ -82,7 +82,7 @@ def jstatic_NULL_COMBAT_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COMBAT_B
   end
 
 
-  def jm_setReadyForExplosion(this, p_readyForExplosion) do
+  def jm_setReadyForExplosion(this, p_readyForExplosion) when is_boolean(p_readyForExplosion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

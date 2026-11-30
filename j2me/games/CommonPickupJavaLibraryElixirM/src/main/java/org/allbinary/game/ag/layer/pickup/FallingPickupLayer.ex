@@ -15,6 +15,7 @@
 
 defmodule FallingPickupLayer do
   def jsuper(), do: PickupLayer
+  def jinterfaces(), do: [TickableInterface]
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "FallingPickupLayer" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
@@ -26,6 +27,12 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "FallingPickupLay
   end
 
 
+  def jnew(p_remoteInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_remoteInfo)
+    this
+  end
+
   def jinit(this, p_remoteInfo) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +41,6 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "FallingPickupLay
         PickupLayer.jinit(this, FallingPickupLayer.jstatic_NAME(), JR.lget(f, :remoteInfo), 0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
         FallingPickupLayer.jinitfields(this)
     end)
-  end
-
-  def jnew(p_remoteInfo) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_remoteInfo)
-    this
   end
 
 

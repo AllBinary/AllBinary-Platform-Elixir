@@ -24,7 +24,13 @@ defmodule DamageWeaponLayer do
   end
 
 
-  def jinit(this, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType) do
+  def jnew(p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_username) or is_nil(p_username)) and is_integer(p_actorSessionId) and is_integer(p_id) and is_integer(p_multiPlayerType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType)
+    this
+  end
+
+  def jinit(this, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_username) or is_nil(p_username)) and is_integer(p_actorSessionId) and is_integer(p_id) and is_integer(p_multiPlayerType) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +49,6 @@ defmodule DamageWeaponLayer do
         DamageWeaponLayer.jinitfields(this)
         JR.call(this, :jm_setCollidableInferface, [CollidableDamageWeaponBehavior.jnew(true)])
     end)
-  end
-
-  def jnew(p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType)
-    this
   end
 end
 

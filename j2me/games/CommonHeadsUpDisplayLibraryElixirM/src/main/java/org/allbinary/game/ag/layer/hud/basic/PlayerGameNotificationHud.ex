@@ -15,6 +15,7 @@
 
 defmodule PlayerGameNotificationHud do
   def jsuper(), do: GameNotificationHud
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -54,7 +55,13 @@ defmodule PlayerGameNotificationHud do
   end
 
 
-  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor) do
+  def jnew(p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
+    this
+  end
+
+  def jinit(this, p_location, p_direction, p_bufferZone, p_basicColor) when is_integer(p_location) and is_integer(p_direction) and is_integer(p_bufferZone) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -69,12 +76,6 @@ defmodule PlayerGameNotificationHud do
         JR.call(JR.lget(f, :gameNotificationEventHandler), :jm_removeAllListeners, [])
         JR.call(JR.lget(f, :gameNotificationEventHandler), :jm_addListenerInterface, [this])
     end)
-  end
-
-  def jnew(p_location, p_direction, p_bufferZone, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
-    this
   end
 
 
@@ -101,7 +102,7 @@ defmodule PlayerGameNotificationHud do
   end
 
 
-  def jm_getPoint(this, p_x, p_y) do
+  def jm_getPoint(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,8 +116,10 @@ defmodule PlayerGameNotificationHud do
     end)
   end
 
+  def jm_getPoint(this, a1, a2), do: JR.scall(GameNotificationHud, :jm_getPoint, [this, a1, a2])
 
-  def jm_add(this, p_string, p_seconds, p_basicColor, p_permanent) do
+
+  def jm_add(this, p_string, p_seconds, p_basicColor, p_permanent) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -137,6 +140,8 @@ defmodule PlayerGameNotificationHud do
         end
     end)
   end
+
+  def jm_add(this, a1, a2, a3, a4), do: JR.scall(GameNotificationHud, :jm_add, [this, a1, a2, a3, a4])
 
 
   def jm_processTick(this) do

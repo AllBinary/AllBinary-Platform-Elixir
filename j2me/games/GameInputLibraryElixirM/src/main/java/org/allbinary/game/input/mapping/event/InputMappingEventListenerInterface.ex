@@ -15,6 +15,7 @@
 
 defmodule InputMappingEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onInputMappingEvent(this, p_inputMappingEvent) do

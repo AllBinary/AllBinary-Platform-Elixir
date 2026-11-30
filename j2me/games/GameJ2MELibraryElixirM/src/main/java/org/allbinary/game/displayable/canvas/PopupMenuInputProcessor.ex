@@ -32,7 +32,13 @@ defmodule PopupMenuInputProcessor do
   end
 
 
-  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) do
+  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle)
+    this
+  end
+
+  def jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,12 +50,6 @@ defmodule PopupMenuInputProcessor do
         PopupMenuInputProcessor.jinitfields(this)
         JR.put(this, :rectangle, JR.lget(f, :rectangle))
     end)
-  end
-
-  def jnew(p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle)
-    this
   end
 
 
@@ -64,7 +64,7 @@ defmodule PopupMenuInputProcessor do
   end
 
 
-  def jm_processInput(this, p_key) do
+  def jm_processInput(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -78,6 +78,8 @@ defmodule PopupMenuInputProcessor do
         throw({:jreturn, 0})
     end)
   end
+
+  def jm_processInput(this, a1), do: JR.scall(BasicMenuInputProcessor, :jm_processInput, [this, a1])
 
 
   def jm_processInputList(this) do

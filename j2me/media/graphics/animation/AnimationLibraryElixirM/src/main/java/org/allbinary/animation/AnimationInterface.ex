@@ -15,6 +15,7 @@
 
 defmodule AnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [LocationPaintableInterface]
 
 
   def jm_nextFrame(this) do
@@ -27,7 +28,7 @@ defmodule AnimationInterface do
   end
 
 
-  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) do
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

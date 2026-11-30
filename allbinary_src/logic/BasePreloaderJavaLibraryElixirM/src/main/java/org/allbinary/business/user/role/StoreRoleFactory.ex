@@ -41,6 +41,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StoreRole
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -54,12 +60,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StoreRole
         JR.call(JR.get(this, :subscriberRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :SUBSCRIBERCUSTOMER)])
         JR.call(JR.get(this, :wholesaleRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WHOLESALECUSTOMER)])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

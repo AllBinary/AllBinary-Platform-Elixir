@@ -16,6 +16,7 @@
 #OpenGLNone
 defmodule SWTJOGLProcessor do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLProcessor.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -131,7 +132,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLPr
   end
 
 
-  def jm_onSurfaceChangedWH(this, p_width, p_height) do
+  def jm_onSurfaceChangedWH(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -184,7 +185,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLPr
   end
 
 
-  def jm_setCustom(this, p_width, p_height, p_ratio) do
+  def jm_setCustom(this, p_width, p_height, p_ratio) when is_integer(p_width) and is_integer(p_height) and is_number(p_ratio) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -218,7 +219,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLPr
   end
 
 
-  def jm_charWidth(this, p_font, p_ch) do
+  def jm_charWidth(this, p_font, p_ch) when is_integer(p_ch) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -230,7 +231,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLPr
   end
 
 
-  def jm_charsWidth(this, p_font, p_ch, p_offset, p_length) do
+  def jm_charsWidth(this, p_font, p_ch, p_offset, p_length) when is_integer(p_offset) and is_integer(p_length) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -244,7 +245,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLPr
   end
 
 
-  def jm_stringWidth(this, p_font, p_str) do
+  def jm_stringWidth(this, p_font, p_str) when (is_binary(p_str) or is_nil(p_str)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -256,7 +257,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLPr
   end
 
 
-  def jm_substringWidth(this, p_font, p_str, p_offset, p_len) do
+  def jm_substringWidth(this, p_font, p_str, p_offset, p_len) when (is_binary(p_str) or is_nil(p_str)) and is_integer(p_offset) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

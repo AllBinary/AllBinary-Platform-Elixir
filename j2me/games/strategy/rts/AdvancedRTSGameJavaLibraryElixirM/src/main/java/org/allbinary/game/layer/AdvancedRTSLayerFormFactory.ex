@@ -1,55 +1,71 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.input.RTSLayerFormFactory
-% import org.allbinary.graphics.form.item.ABCustomItem
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.graphics.form.ScrollSelectionForm
-% import org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('AdvancedRTSLayerFormFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AdvancedRTSLayerFormFactory do
+  def jsuper(), do: RTSLayerFormFactory
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RTSLayerFormFactory', Function, Arguments).
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, scrollSelectionForm}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :scrollSelectionForm, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
 
-new(Label, ItemArrayFactoryInterface) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label, ItemArrayFactoryInterface),
-    This.
+  def jnew(p_label, p_itemArrayFactoryInterface) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_itemArrayFactoryInterface)
+    this
+  end
 
-'$init'(This, Label, ItemArrayFactoryInterface) when (is_list(Label) orelse Label =:= undefined) ->
-    'RTSLayerFormFactory':'$init'(This),
-    init_fields(This),
-        put({local, scrollSelectionForm}, 'ScrollSelectionForm':getNullScrollSelectionForm()),
-        try
-            Items = (get({ItemArrayFactoryInterface, '$class'})):getItems(ItemArrayFactoryInterface),
-            put({local, scrollSelectionForm}, 'RTSScrollSelectionFormFactory':getInstance(Label, Items))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'CONSTRUCTOR'}), E)
-        end,
-        put({This, scrollSelectionForm}, get({local, scrollSelectionForm})).
+  def jinit(this, p_label, p_itemArrayFactoryInterface) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :label, p_label)
+      JR.lset(f, :itemArrayFactoryInterface, p_itemArrayFactoryInterface)
+      RTSLayerFormFactory.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :scrollSelectionForm, ScrollSelectionForm.jm_getNullScrollSelectionForm())
+        try do
+            JR.lset(f, :items, JR.call(JR.lget(f, :itemArrayFactoryInterface), :jm_getItems, []))
+            JR.lset(f, :scrollSelectionForm, RTSScrollSelectionFormFactory.jm_getInstance(JR.lget(f, :label), JR.lget(f, :items)))
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+        end
+        JR.put(this, :scrollSelectionForm, JR.lget(f, :scrollSelectionForm))
+    end)
+  end
 
-getInstance(This, RtsLayer) ->
-        get({This, scrollSelectionForm}).
+
+  def jm_getInstance(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        throw({:jreturn, JR.get(this, :scrollSelectionForm)})
+    end)
+  end
+end
+
 

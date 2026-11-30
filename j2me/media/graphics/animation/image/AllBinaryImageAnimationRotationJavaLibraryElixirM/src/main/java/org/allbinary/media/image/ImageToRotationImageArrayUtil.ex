@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageToRo
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +51,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageToRo
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_generate(this, p_image, p_angleIncrement, p_totalAngle) do
+  def jm_generate(this, p_image, p_angleIncrement, p_totalAngle) when is_integer(p_angleIncrement) and is_integer(p_totalAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

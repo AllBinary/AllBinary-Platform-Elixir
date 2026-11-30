@@ -15,6 +15,7 @@
 
 defmodule BaseImageAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,7 +37,7 @@ defmodule BaseImageAnimationFactory do
   end
 
 
-  def jm_createFactoryBase(p_image, p_sequenceArray, p_width, p_height, p_animationBehaviorFactory) do
+  def jm_createFactoryBase(p_image, p_sequenceArray, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -50,7 +51,13 @@ defmodule BaseImageAnimationFactory do
   end
 
 
-  def jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
+  def jnew(p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -74,14 +81,8 @@ defmodule BaseImageAnimationFactory do
     end)
   end
 
-  def jnew(p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -157,7 +158,7 @@ defmodule BaseImageAnimationFactory do
         JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
         JR.lset(f, :commonLabels, CommonLabels.jm_getInstance())
         JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JObject.jm_toString(this)])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :HEIGHT_LABEL)])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.get(this, :image), :jm_getHeight, []))])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])

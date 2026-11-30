@@ -1,47 +1,61 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.game.layer.waypoint.WorkWaypoint
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap
-% import org.allbinary.util.ABHashtable
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('AdvancedRTSLayerUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AdvancedRTSLayerUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdvancedRTSLayerUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'AdvancedRTSLayerUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'AdvancedRTSLayerUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, AdvancedRTSLayerUtil.jstatic_instance()})
+    end)
+  end
 
-createFakeRTSLayerHashtable(This, BaseRaceTrackGeographicMap) ->
-        Hashtable = (fun(Target_N65848) -> (get({Target_N65848, '$class'})):createFakeRTSLayerHashtable(Target_N65848, BaseRaceTrackGeographicMap) end)('RTSLayerUtil':getInstance()),
-        (get({Hashtable, '$class'})):put(Hashtable, get({'WorkWaypoint', 'ID'}), (fun(Target_N65954) -> (get({Target_N65954, '$class'})):getAt(Target_N65954, 50) end)('SmallIntegerSingletonFactory':getInstance())),
-        Hashtable.
+
+  def jm_createFakeRTSLayerHashtable(this, p_baseRaceTrackGeographicMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :baseRaceTrackGeographicMap, p_baseRaceTrackGeographicMap)
+        JR.lset(f, :hashtable, JR.call(RTSLayerUtil.jm_getInstance(), :jm_createFakeRTSLayerHashtable, [JR.lget(f, :baseRaceTrackGeographicMap)]))
+        JR.call(JR.lget(f, :hashtable), :jm_put, [WorkWaypoint.jstatic_ID(), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [50])])
+        throw({:jreturn, JR.lget(f, :hashtable)})
+    end)
+  end
+end
+
 

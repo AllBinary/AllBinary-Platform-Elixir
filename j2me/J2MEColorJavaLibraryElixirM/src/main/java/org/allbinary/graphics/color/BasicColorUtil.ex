@@ -54,7 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_getRGB(this, p_red, p_green, p_blue) do
+  def jm_getRGB(this, p_red, p_green, p_blue) when is_integer(p_red) and is_integer(p_green) and is_integer(p_blue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -76,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_getARGB(this, p_alphaValue, p_r, p_g, p_b) do
+  def jm_getARGB(this, p_alphaValue, p_r, p_g, p_b) when is_integer(p_alphaValue) and is_integer(p_r) and is_integer(p_g) and is_integer(p_b) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,7 +90,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_get(this, p_alphaValue, p_color) do
+  def jm_get(this, p_alphaValue, p_color) when is_integer(p_alphaValue) and is_integer(p_color) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -102,7 +102,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   end
 
 
-  def jm_invert(this, p_color) do
+  def jm_invert(this, p_color) when is_integer(p_color) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

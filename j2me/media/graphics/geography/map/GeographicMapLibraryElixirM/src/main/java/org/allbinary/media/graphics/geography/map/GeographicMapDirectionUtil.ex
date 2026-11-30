@@ -1,268 +1,259 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.direction.Direction
-% import org.allbinary.direction.DirectionFactory
-% import org.allbinary.graphics.CellPosition
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapDirectionUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GeographicMapDirectionUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GeographicMapDirectionUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'GeographicMapDirectionUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :MESSAGE, nil)
+    JR.put(this, :ERROR, nil)
+    JR.put(this, :EQUAL, nil)
+        JR.put(this, :MESSAGE, "Cell Position should have been cached!!!")
+        JR.put(this, :ERROR, "Error: ")
+        JR.put(this, :EQUAL, " == ")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'MESSAGE'}, "Cell Position should have been cached!!!"),
-    put({This, 'ERROR'}, "Error: "),
-    put({This, 'EQUAL'}, " == "),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, GeographicMapDirectionUtil.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'GeographicMapDirectionUtil', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
 
-% throws Exception
-getDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
-        try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
-        DirectionFactory = 'DirectionFactory':getInstance(),
-        case ((FromColumn - 1) =:= GoColumn) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'LEFT'})});
-            false ->
-            case ((FromColumn + 1) =:= GoColumn) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'RIGHT'})});
-            false ->
-            case ((FromRow - 1) =:= GoRow) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'UP'})});
-            false ->
-            case ((FromRow + 1) =:= GoRow) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'DOWN'})});
-            false ->
-            case (FromGeographicMapCellPosition =:= ToGeographicMapCellPosition) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'NO_DIRECTION'})});
-            false ->
-            case ((FromRow =:= GoRow) andalso (FromColumn =:= GoColumn)) of
-            true ->
-            erlang:error({'Exception', get({This, 'MESSAGE'})});
-            false -> ok
+  def jm_getDirectionFromCellPositionToAdjacentCellPosition(this, p_fromGeographicMapCellPosition, p_toGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :fromGeographicMapCellPosition, p_fromGeographicMapCellPosition)
+      JR.lset(f, :toGeographicMapCellPosition, p_toGeographicMapCellPosition)
+        JR.lset(f, :fromColumn, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :fromRow, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :goColumn, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :goRow, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
+        if (JR.int32(JR.lget(f, :fromColumn) - 1) == JR.lget(f, :goColumn)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :LEFT)})
+        else
+            if (JR.int32(JR.lget(f, :fromColumn) + 1) == JR.lget(f, :goColumn)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :RIGHT)})
+        else
+            if (JR.int32(JR.lget(f, :fromRow) - 1) == JR.lget(f, :goRow)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP)})
+        else
+            if (JR.int32(JR.lget(f, :fromRow) + 1) == JR.lget(f, :goRow)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN)})
+        else
+            if (JR.lget(f, :fromGeographicMapCellPosition) == JR.lget(f, :toGeographicMapCellPosition)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :NO_DIRECTION)})
+        else
+            if ((JR.lget(f, :fromRow) == JR.lget(f, :goRow)) && (JR.lget(f, :fromColumn) == JR.lget(f, :goColumn))) do
+            throw({:jexception, JR.exception("Exception", JR.get(this, :MESSAGE))})
         end
         end
         end
         end
         end
-        end,
-        get({DirectionFactory, 'NOT_BORDERED_WITH'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end
+        throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :NOT_BORDERED_WITH)})
+    end)
+  end
 
-% throws Exception
-getEightDirectionFromCellPositionToAdjacentCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
-        try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
-        DirectionFactory = 'DirectionFactory':getInstance(),
-        case (FromRow =:= GoRow) of
-            true ->
-            case ((FromColumn - 1) =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'LEFT'})});
-                false ->
-                case ((FromColumn + 1) =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'RIGHT'})});
-                false -> ok
-            end
-            end;
-            false ->
-            case ((FromRow - 1) =:= GoRow) of
-            true ->
-            case (FromColumn =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'UP'})});
-                false -> ok
-            end,
-            case ((FromColumn - 1) =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'UP_LEFT'})});
-                false ->
-                case ((FromColumn + 1) =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'UP_RIGHT'})});
-                false -> ok
-            end
-            end;
-            false ->
-            case ((FromRow + 1) =:= GoRow) of
-            true ->
-            case (FromColumn =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'DOWN'})});
-                false -> ok
-            end,
-            case ((FromColumn - 1) =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_LEFT'})});
-                false ->
-                case ((FromColumn + 1) =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_RIGHT'})});
-                false -> ok
-            end
-            end;
-            false ->
-            case (FromGeographicMapCellPosition =:= ToGeographicMapCellPosition) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'NO_DIRECTION'})});
-            false ->
-            case ((FromRow =:= GoRow) andalso (FromColumn =:= GoColumn)) of
-            true ->
-            erlang:error({'Exception', get({This, 'MESSAGE'})});
-            false -> ok
-        end
-        end
-        end
-        end
-        end,
-        get({DirectionFactory, 'NOT_BORDERED_WITH'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-getDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
-        try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
-        DirectionFactory = 'DirectionFactory':getInstance(),
-        case (FromColumn > GoColumn) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'LEFT'})});
-            false ->
-            case (FromColumn < GoColumn) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'RIGHT'})});
-            false ->
-            case (FromRow > GoRow) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'UP'})});
-            false ->
-            case (FromRow < GoRow) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'DOWN'})});
-            false -> ok
-        end
-        end
-        end
-        end,
-        StringMaker = 'StringMaker':new(),
-        String = (fun(Target_N68055) -> (get({Target_N68055, '$class'})):toString(Target_N68055) end)((fun(Target_N68062) -> (get({Target_N68062, '$class'})):append(Target_N68062, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)) end)((fun(Target_N68069) -> (get({Target_N68069, '$class'})):append(Target_N68069, " == ") end)((get({StringMaker, '$class'})):append(StringMaker, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition))))),
-        (get({StringMaker, '$class'})):delete(StringMaker, 0, (get({StringMaker, '$class'})):length(StringMaker)),
-        erlang:error({'Exception', (fun(Target_N68237) -> (get({Target_N68237, '$class'})):toString(Target_N68237) end)((fun(Target_N68244) -> (get({Target_N68244, '$class'})):append(Target_N68244, String) end)((get({StringMaker, '$class'})):append(StringMaker, "Error: ")))})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-getEightDirectionFromCellPositionToCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
-        try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
-        DirectionFactory = 'DirectionFactory':getInstance(),
-        case (FromGeographicMapCellPosition =:= ToGeographicMapCellPosition) of
-            true ->
-            throw({'$return', get({DirectionFactory, 'NO_DIRECTION'})});
-            false ->
-            case (FromRow =:= GoRow) of
-            true ->
-            case (FromColumn > GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'LEFT'})});
-                false ->
-                case (FromColumn < GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'RIGHT'})});
-                false -> ok
-            end
-            end;
-            false ->
-            case (FromRow > GoRow) of
-            true ->
-            case (FromColumn > GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'UP_LEFT'})});
-                false ->
-                case (FromColumn < GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'UP_RIGHT'})});
-                false ->
-                case (FromColumn =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'UP'})});
-                false -> ok
+  def jm_getEightDirectionFromCellPositionToAdjacentCellPosition(this, p_fromGeographicMapCellPosition, p_toGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :fromGeographicMapCellPosition, p_fromGeographicMapCellPosition)
+      JR.lset(f, :toGeographicMapCellPosition, p_toGeographicMapCellPosition)
+        JR.lset(f, :fromColumn, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :fromRow, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :goColumn, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :goRow, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
+        if (JR.lget(f, :fromRow) == JR.lget(f, :goRow)) do
+            if (JR.int32(JR.lget(f, :fromColumn) - 1) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :LEFT)})
+            else
+                if (JR.int32(JR.lget(f, :fromColumn) + 1) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :RIGHT)})
             end
             end
-            end;
-            false ->
-            case (FromRow < GoRow) of
-            true ->
-            case (FromColumn > GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_LEFT'})});
-                false ->
-                case (FromColumn < GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'DOWN_RIGHT'})});
-                false ->
-                case (FromColumn =:= GoColumn) of
-                true ->
-                throw({'$return', get({DirectionFactory, 'DOWN'})});
-                false -> ok
+        else
+            if (JR.int32(JR.lget(f, :fromRow) - 1) == JR.lget(f, :goRow)) do
+            if (JR.lget(f, :fromColumn) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP)})
+            end
+            if (JR.int32(JR.lget(f, :fromColumn) - 1) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP_LEFT)})
+            else
+                if (JR.int32(JR.lget(f, :fromColumn) + 1) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP_RIGHT)})
             end
             end
-            end;
-            false -> ok
+        else
+            if (JR.int32(JR.lget(f, :fromRow) + 1) == JR.lget(f, :goRow)) do
+            if (JR.lget(f, :fromColumn) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN)})
+            end
+            if (JR.int32(JR.lget(f, :fromColumn) - 1) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN_LEFT)})
+            else
+                if (JR.int32(JR.lget(f, :fromColumn) + 1) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN_RIGHT)})
+            end
+            end
+        else
+            if (JR.lget(f, :fromGeographicMapCellPosition) == JR.lget(f, :toGeographicMapCellPosition)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :NO_DIRECTION)})
+        else
+            if ((JR.lget(f, :fromRow) == JR.lget(f, :goRow)) && (JR.lget(f, :fromColumn) == JR.lget(f, :goColumn))) do
+            throw({:jexception, JR.exception("Exception", JR.get(this, :MESSAGE))})
         end
         end
         end
-        end,
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'ERROR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(FromGeographicMapCellPosition)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EQUAL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'CellPosition':toStringCellPosition(ToGeographicMapCellPosition)),
-        erlang:error({'Exception', (get({StringBuffer, '$class'})):toString(StringBuffer)})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        end
+        end
+        throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :NOT_BORDERED_WITH)})
+    end)
+  end
+
+
+  def jm_getDirectionFromCellPositionToCellPosition(this, p_fromGeographicMapCellPosition, p_toGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :fromGeographicMapCellPosition, p_fromGeographicMapCellPosition)
+      JR.lset(f, :toGeographicMapCellPosition, p_toGeographicMapCellPosition)
+        JR.lset(f, :fromColumn, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :fromRow, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :goColumn, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :goRow, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
+        if (JR.lget(f, :fromColumn) > JR.lget(f, :goColumn)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :LEFT)})
+        else
+            if (JR.lget(f, :fromColumn) < JR.lget(f, :goColumn)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :RIGHT)})
+        else
+            if (JR.lget(f, :fromRow) > JR.lget(f, :goRow)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP)})
+        else
+            if (JR.lget(f, :fromRow) < JR.lget(f, :goRow)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN)})
+        end
+        end
+        end
+        end
+        JR.lset(f, :stringMaker, StringMaker.jnew())
+        JR.lset(f, :string, JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [CellPosition.jm_toStringCellPosition(JR.lget(f, :fromGeographicMapCellPosition))]), :jm_append, [" == "]), :jm_append, [CellPosition.jm_toStringCellPosition(JR.lget(f, :toGeographicMapCellPosition))]), :jm_toString, []))
+        JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
+        throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, ["Error: "]), :jm_append, [JR.lget(f, :string)]), :jm_toString, []))})
+    end)
+  end
+
+
+  def jm_getEightDirectionFromCellPositionToCellPosition(this, p_fromGeographicMapCellPosition, p_toGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :fromGeographicMapCellPosition, p_fromGeographicMapCellPosition)
+      JR.lset(f, :toGeographicMapCellPosition, p_toGeographicMapCellPosition)
+        JR.lset(f, :fromColumn, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :fromRow, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :goColumn, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :goRow, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
+        if (JR.lget(f, :fromGeographicMapCellPosition) == JR.lget(f, :toGeographicMapCellPosition)) do
+            throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :NO_DIRECTION)})
+        else
+            if (JR.lget(f, :fromRow) == JR.lget(f, :goRow)) do
+            if (JR.lget(f, :fromColumn) > JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :LEFT)})
+            else
+                if (JR.lget(f, :fromColumn) < JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :RIGHT)})
+            end
+            end
+        else
+            if (JR.lget(f, :fromRow) > JR.lget(f, :goRow)) do
+            if (JR.lget(f, :fromColumn) > JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP_LEFT)})
+            else
+                if (JR.lget(f, :fromColumn) < JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP_RIGHT)})
+            else
+                if (JR.lget(f, :fromColumn) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :UP)})
+            end
+            end
+            end
+        else
+            if (JR.lget(f, :fromRow) < JR.lget(f, :goRow)) do
+            if (JR.lget(f, :fromColumn) > JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN_LEFT)})
+            else
+                if (JR.lget(f, :fromColumn) < JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN_RIGHT)})
+            else
+                if (JR.lget(f, :fromColumn) == JR.lget(f, :goColumn)) do
+                throw({:jreturn, JR.get(JR.lget(f, :directionFactory), :DOWN)})
+            end
+            end
+            end
+        end
+        end
+        end
+        end
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :ERROR)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [CellPosition.jm_toStringCellPosition(JR.lget(f, :fromGeographicMapCellPosition))])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :EQUAL)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [CellPosition.jm_toStringCellPosition(JR.lget(f, :toGeographicMapCellPosition))])
+        throw({:jexception, JR.exception("Exception", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
+    end)
+  end
+end
+
 

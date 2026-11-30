@@ -15,6 +15,7 @@
 
 defmodule RotationAnimationInterfaceCompositeInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [IndexedAnimationInterfaceCompositeInterface]
 
 
   def jm_getRotationAnimationInterface(this) do
@@ -27,7 +28,7 @@ defmodule RotationAnimationInterfaceCompositeInterface do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

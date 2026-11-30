@@ -1,116 +1,114 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.topview
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.HashtableUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.topview
 
--module('BasicTopViewGeographicMapCellTypeFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicTopViewGeographicMapCellTypeFactory do
+  def jsuper(), do: GeographicMapCellTypeFactory
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapCellTypeFactory', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :BLOCK_CELL_TYPE, nil)
+    JR.put(this, :OFF_MAP_CELL_TYPE, nil)
+    JR.put(this, :FLOOR_CELL_TYPE, nil)
+    JR.put(this, :DOOR_CELL_TYPE, nil)
+    JR.put(this, :STAIRS_UP_CELL_TYPE, nil)
+    JR.put(this, :STAIRS_DOWN_CELL_TYPE, nil)
+    JR.put(this, :OTHER_CELL_TYPE, nil)
+    JR.put(this, :maxTileId, 0)
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, 'BLOCK_CELL_TYPE'}, undefined),
-    put({This, 'OFF_MAP_CELL_TYPE'}, undefined),
-    put({This, 'FLOOR_CELL_TYPE'}, undefined),
-    put({This, 'DOOR_CELL_TYPE'}, undefined),
-    put({This, 'STAIRS_UP_CELL_TYPE'}, undefined),
-    put({This, 'STAIRS_DOWN_CELL_TYPE'}, undefined),
-    put({This, 'OTHER_CELL_TYPE'}, undefined),
-    put({This, maxTileId}, 0),
-    ok.
 
+  def jnew(p_tileTypeToTileIdsMap, p_maxTileId) when is_integer(p_maxTileId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_tileTypeToTileIdsMap, p_maxTileId)
+    this
+  end
 
-new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TileTypeToTileIdsMap, MaxTileId),
-    This.
-
-'$init'(This, TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
-    'GeographicMapCellTypeFactory':'$init'(This),
-    init_fields(This),
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'})),
-        put({This, maxTileId}, MaxTileId),
-        BasicTopViewGeographicMapStrings = 'BasicTopViewGeographicMapStrings':getInstance(),
-        GeographicMapCellTypeFactory = 'GeographicMapCellTypeFactory':getInstance(),
-        GeographicMapCellTypeArray = (get({GeographicMapCellTypeFactory, '$class'})):getGeographicMapCellTypeArray(GeographicMapCellTypeFactory),
-        put({local, type}, 0),
-        case (array:get(get({local, type}), GeographicMapCellTypeArray) =:= undefined) of
-            true ->
-            'RaceTrackGeographicMapCellType':new(get({'CommonStrings':getInstance(), 'UNKNOWN'}), get({local, type}), 999, 0);
-            false ->
-            ok
-        end,
-        put({local, 'BLOCK_CELL_TYPE'}, 'BasicTopViewGeographicMapCellType':createType(get({BasicTopViewGeographicMapStrings, 'DEFAULT'}), 1, 1)),
-        put({local, 'OFF_MAP_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'FLOOR_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'DOOR_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'STAIRS_UP_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'STAIRS_DOWN_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({local, 'OTHER_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        KeyArray = (fun(Target_N66868) -> (get({Target_N66868, '$class'})):getKeysAsArray(Target_N66868, TileTypeToTileIdsMap) end)('HashtableUtil':getInstance()),
-        Size = array:size(KeyArray),
-        put({local, idsWithTypeList}, undefined),
-        put({local, key}, undefined),
-        put({local, basicPlatormGeographicMapCellType}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, key}, array:get(Index, KeyArray)),
-            put({local, idsWithTypeList}, (get({TileTypeToTileIdsMap, '$class'})):get(TileTypeToTileIdsMap, get({local, key}))),
-            case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'WALL'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'WALL'}), get({local, idsWithTypeList}), 1000)),
-                put({local, 'BLOCK_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'OFF_MAP'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'OFF_MAP'}), get({local, idsWithTypeList}), 1001)),
-                put({local, 'OFF_MAP_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'FLOOR'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'FLOOR'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'FLOOR_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'DOOR'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'DOOR'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'DOOR_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'STAIRS_UP'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'STAIRS_UP'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'STAIRS_UP_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'STAIRS_DOWN'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'STAIRS_DOWN'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'STAIRS_DOWN_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false ->
-                case (get({local, key}) =:= get({BasicTopViewGeographicMapStrings, 'OTHER'})) of
-                true ->
-                put({local, basicPlatormGeographicMapCellType}, 'BasicTopViewGeographicMapCellType':new(get({BasicTopViewGeographicMapStrings, 'OTHER'}), get({local, idsWithTypeList}), 1)),
-                put({local, 'OTHER_CELL_TYPE'}, get({local, basicPlatormGeographicMapCellType}));
-                false -> ok
+  def jinit(this, p_tileTypeToTileIdsMap, p_maxTileId) when is_integer(p_maxTileId) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :tileTypeToTileIdsMap, p_tileTypeToTileIdsMap)
+      JR.lset(f, :maxTileId, p_maxTileId)
+      GeographicMapCellTypeFactory.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
+        JR.put(this, :maxTileId, JR.lget(f, :maxTileId))
+        JR.lset(f, :basicTopViewGeographicMapStrings, BasicTopViewGeographicMapStrings.jm_getInstance())
+        JR.lset(f, :geographicMapCellTypeFactory, GeographicMapCellTypeFactory.jm_getInstance())
+        JR.lset(f, :geographicMapCellTypeArray, JR.call(JR.lget(f, :geographicMapCellTypeFactory), :jm_getGeographicMapCellTypeArray, []))
+        JR.lset(f, :type, 0)
+        if (JR.aget(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type)) == nil) do
+            RaceTrackGeographicMapCellType.jnew(JR.get(CommonStrings.jm_getInstance(), :UNKNOWN), JR.lget(f, :type), 999, 0)
+        else
+            nil
+        end
+        JR.lset(f, :BLOCK_CELL_TYPE, BasicTopViewGeographicMapCellType.jm_createType(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :DEFAULT), 1, 1))
+        JR.lset(f, :OFF_MAP_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :FLOOR_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :DOOR_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :STAIRS_UP_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :STAIRS_DOWN_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :OTHER_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.lset(f, :keyArray, JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [JR.lget(f, :tileTypeToTileIdsMap)]))
+        JR.lset(f, :size, JR.alength(JR.lget(f, :keyArray)))
+        JR.lset(f, :idsWithTypeList, nil)
+        JR.lset(f, :key, nil)
+        JR.lset(f, :basicPlatormGeographicMapCellType, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :key, JR.aget(JR.lget(f, :keyArray), JR.lget(f, :index)))
+            JR.lset(f, :idsWithTypeList, JR.call(JR.lget(f, :tileTypeToTileIdsMap), :jm_get, [JR.lget(f, :key)]))
+            if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :WALL)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :WALL), JR.lget(f, :idsWithTypeList), 1000))
+                JR.lset(f, :BLOCK_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            else
+                if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :OFF_MAP)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :OFF_MAP), JR.lget(f, :idsWithTypeList), 1001))
+                JR.lset(f, :OFF_MAP_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            else
+                if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :FLOOR)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :FLOOR), JR.lget(f, :idsWithTypeList), 1))
+                JR.lset(f, :FLOOR_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            else
+                if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :DOOR)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :DOOR), JR.lget(f, :idsWithTypeList), 1))
+                JR.lset(f, :DOOR_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            else
+                if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :STAIRS_UP)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :STAIRS_UP), JR.lget(f, :idsWithTypeList), 1))
+                JR.lset(f, :STAIRS_UP_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            else
+                if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :STAIRS_DOWN)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :STAIRS_DOWN), JR.lget(f, :idsWithTypeList), 1))
+                JR.lset(f, :STAIRS_DOWN_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
+            else
+                if (JR.lget(f, :key) == JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :OTHER)) do
+                JR.lset(f, :basicPlatormGeographicMapCellType, BasicTopViewGeographicMapCellType.jnew(JR.get(JR.lget(f, :basicTopViewGeographicMapStrings), :OTHER), JR.lget(f, :idsWithTypeList), 1))
+                JR.lset(f, :OTHER_CELL_TYPE, JR.lget(f, :basicPlatormGeographicMapCellType))
             end
             end
             end
@@ -118,48 +116,82 @@ new(TileTypeToTileIdsMap, MaxTileId) when is_integer(MaxTileId) ->
             end
             end
             end
-        end, lists:seq(0, Size - 1)),
-        put({This, 'BLOCK_CELL_TYPE'}, get({local, 'BLOCK_CELL_TYPE'})),
-        put({This, 'OFF_MAP_CELL_TYPE'}, get({local, 'OFF_MAP_CELL_TYPE'})),
-        put({This, 'FLOOR_CELL_TYPE'}, get({local, 'FLOOR_CELL_TYPE'})),
-        put({This, 'DOOR_CELL_TYPE'}, get({local, 'DOOR_CELL_TYPE'})),
-        put({This, 'STAIRS_UP_CELL_TYPE'}, get({local, 'STAIRS_UP_CELL_TYPE'})),
-        put({This, 'STAIRS_DOWN_CELL_TYPE'}, get({local, 'STAIRS_DOWN_CELL_TYPE'})),
-        put({This, 'OTHER_CELL_TYPE'}, get({local, 'OTHER_CELL_TYPE'})),
-        put({local, type}, (get({This, maxTileId}) - 1)),
-        case (array:get(get({local, type}), GeographicMapCellTypeArray) =:= undefined) of
-            true ->
-            'RaceTrackGeographicMapCellType':new(get({CommonStrings, 'START'}), get({local, type}), 1, 0);
-            false ->
-            ok
-        end,
-        put({local, type}, (get({This, maxTileId}) - 2)),
-        case (array:get(get({local, type}), GeographicMapCellTypeArray) =:= undefined) of
-            true ->
-            'RaceTrackGeographicMapCellType':new(get({CommonStrings, 'START'}), get({local, type}), 1, 0);
-            false ->
-            ok
-        end.
+        end)
+        JR.put(this, :BLOCK_CELL_TYPE, JR.lget(f, :BLOCK_CELL_TYPE))
+        JR.put(this, :OFF_MAP_CELL_TYPE, JR.lget(f, :OFF_MAP_CELL_TYPE))
+        JR.put(this, :FLOOR_CELL_TYPE, JR.lget(f, :FLOOR_CELL_TYPE))
+        JR.put(this, :DOOR_CELL_TYPE, JR.lget(f, :DOOR_CELL_TYPE))
+        JR.put(this, :STAIRS_UP_CELL_TYPE, JR.lget(f, :STAIRS_UP_CELL_TYPE))
+        JR.put(this, :STAIRS_DOWN_CELL_TYPE, JR.lget(f, :STAIRS_DOWN_CELL_TYPE))
+        JR.put(this, :OTHER_CELL_TYPE, JR.lget(f, :OTHER_CELL_TYPE))
+        JR.lset(f, :type, JR.int32(JR.get(this, :maxTileId) - 1))
+        if (JR.aget(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type)) == nil) do
+            RaceTrackGeographicMapCellType.jnew(JR.get(JR.lget(f, :commonStrings), :START), JR.lget(f, :type), 1, 0)
+        else
+            nil
+        end
+        JR.lset(f, :type, JR.int32(JR.get(this, :maxTileId) - 2))
+        if (JR.aget(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type)) == nil) do
+            RaceTrackGeographicMapCellType.jnew(JR.get(JR.lget(f, :commonStrings), :START), JR.lget(f, :type), 1, 0)
+        else
+            nil
+        end
+    end)
+  end
 
-getStartType(This) ->
-        (get({This, maxTileId}) - 1).
 
-getEndType(This) ->
-        (get({This, maxTileId}) - 2).
+  def jm_getStartType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(JR.get(this, :maxTileId) - 1)})
+    end)
+  end
 
-getEmptyType(This) ->
-        array:get(0, (get({get({This, 'FLOOR_CELL_TYPE'}), '$class'})):getTypes(get({This, 'FLOOR_CELL_TYPE'}))).
 
-isPath(This, CellType) ->
-        try
-        case (get({get({This, 'FLOOR_CELL_TYPE'}), '$class'})):isType(get({This, 'FLOOR_CELL_TYPE'}), CellType) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getEndType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(JR.get(this, :maxTileId) - 2)})
+    end)
+  end
 
-toString(This) ->
-        (fun(Target_N69026) -> (get({Target_N69026, '$class'})):toString(Target_N69026) end)((fun(Target_N69033) -> (get({Target_N69033, '$class'})):append(Target_N69033, (get({get({This, 'STAIRS_UP_CELL_TYPE'}), '$class'})):toString(get({This, 'STAIRS_UP_CELL_TYPE'}))) end)((fun(Target_N69040) -> (get({Target_N69040, '$class'})):append(Target_N69040, "key: STAIRS_UP_CELL_TYPE: ") end)((fun(Target_N69047) -> (get({Target_N69047, '$class'})):append(Target_N69047, (get({get({This, 'STAIRS_DOWN_CELL_TYPE'}), '$class'})):toString(get({This, 'STAIRS_DOWN_CELL_TYPE'}))) end)((fun(Target_N69054) -> (get({Target_N69054, '$class'})):append(Target_N69054, "key: STAIRS_DOWN_CELL_TYPE: ") end)((fun(Target_N69061) -> (get({Target_N69061, '$class'})):append(Target_N69061, (get({get({This, 'DOOR_CELL_TYPE'}), '$class'})):toString(get({This, 'DOOR_CELL_TYPE'}))) end)((fun(Target_N69068) -> (get({Target_N69068, '$class'})):append(Target_N69068, "key: DOOR_CELL_TYPE: ") end)((fun(Target_N69075) -> (get({Target_N69075, '$class'})):append(Target_N69075, (get({get({This, 'OFF_MAP_CELL_TYPE'}), '$class'})):toString(get({This, 'OFF_MAP_CELL_TYPE'}))) end)((fun(Target_N69082) -> (get({Target_N69082, '$class'})):append(Target_N69082, "key: OFF_MAP_CELL_TYPE: ") end)((fun(Target_N69089) -> (get({Target_N69089, '$class'})):append(Target_N69089, (get({get({This, 'OTHER_CELL_TYPE'}), '$class'})):toString(get({This, 'OTHER_CELL_TYPE'}))) end)((fun(Target_N69096) -> (get({Target_N69096, '$class'})):append(Target_N69096, "key: OTHER_CELL_TYPE: ") end)((fun(Target_N69103) -> (get({Target_N69103, '$class'})):append(Target_N69103, (get({get({This, 'FLOOR_CELL_TYPE'}), '$class'})):toString(get({This, 'FLOOR_CELL_TYPE'}))) end)((fun(Target_N69110) -> (get({Target_N69110, '$class'})):append(Target_N69110, "key: FLOOR_CELL_TYPE: ") end)((fun(Target_N69117) -> (get({Target_N69117, '$class'})):append(Target_N69117, (get({get({This, 'BLOCK_CELL_TYPE'}), '$class'})):toString(get({This, 'BLOCK_CELL_TYPE'}))) end)((fun(Target_N69124) -> (get({Target_N69124, '$class'})):append(Target_N69124, "key: WALL/BLOCK_CELL_TYPE: ") end)('StringMaker':new()))))))))))))))).
+
+  def jm_getEmptyType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.aget(JR.call(JR.get(this, :FLOOR_CELL_TYPE), :jm_getTypes, []), 0)})
+    end)
+  end
+
+
+  def jm_isPath(this, p_cellType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cellType, p_cellType)
+        if JR.call(JR.get(this, :FLOOR_CELL_TYPE), :jm_isType, [JR.lget(f, :cellType)]) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["key: WALL/BLOCK_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :BLOCK_CELL_TYPE), :jm_toString, [])]), :jm_append, ["key: FLOOR_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :FLOOR_CELL_TYPE), :jm_toString, [])]), :jm_append, ["key: OTHER_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :OTHER_CELL_TYPE), :jm_toString, [])]), :jm_append, ["key: OFF_MAP_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :OFF_MAP_CELL_TYPE), :jm_toString, [])]), :jm_append, ["key: DOOR_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :DOOR_CELL_TYPE), :jm_toString, [])]), :jm_append, ["key: STAIRS_DOWN_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :STAIRS_DOWN_CELL_TYPE), :jm_toString, [])]), :jm_append, ["key: STAIRS_UP_CELL_TYPE: "]), :jm_append, [JR.call(JR.get(this, :STAIRS_UP_CELL_TYPE), :jm_toString, [])]), :jm_toString, [])})
+    end)
+  end
+end
+
 

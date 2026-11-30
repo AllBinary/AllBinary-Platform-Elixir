@@ -17,7 +17,7 @@ defmodule SpriteFactoryInterface do
   def jsuper(), do: JObject
 
 
-  def jm_createSprite(this, p_image, p_frameWidth, p_frameHeight) do
+  def jm_createSprite(this, p_image, p_frameWidth, p_frameHeight) when is_integer(p_frameWidth) and is_integer(p_frameHeight) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

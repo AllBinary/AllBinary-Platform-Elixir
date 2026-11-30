@@ -17,7 +17,7 @@ defmodule RawKeyEventListener do
   def jsuper(), do: JObject
 
 
-  def jm_onEventRaw(this, p_keyCode, p_deviceId, p_repeated) do
+  def jm_onEventRaw(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

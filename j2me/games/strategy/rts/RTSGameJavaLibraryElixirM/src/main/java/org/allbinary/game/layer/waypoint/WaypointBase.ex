@@ -1,93 +1,173 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.waypoint
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.PathFindingLayerInterface
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.logic.util.event.EventListenerInterface
-% import org.allbinary.logic.util.event.EventStrings
-% import org.allbinary.media.audio.NoSound
-% import org.allbinary.media.audio.Sound
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.pathfinding.MultipassState
-% import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
--module('WaypointBase').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements EventListenerInterface
+defmodule WaypointBase do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
+def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_BASE, fn -> WaypointBase.jnew(NoSound.jm_getInstance()) end)
+  def jstatic_set_NULL_WAYPOINT_BASE(value), do: JR.static_put(__MODULE__, :NULL_WAYPOINT_BASE, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_WAYPOINT_BASE'}, 'WaypointBase':new('NoSound':getInstance())),
-    ok.
-
-init_fields(This) ->
-    put({This, connectedWaypointList}, 'BasicArrayListD':new()),
-    put({This, sound}, undefined),
-    put({This, allBinaryGameLayerManagerP}, 'AllBinaryGameLayerManager':getNullInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :connectedWaypointList, nil)
+    JR.put(this, :sound, nil)
+    JR.put(this, :allBinaryGameLayerManagerP, nil)
+        JR.put(this, :connectedWaypointList, BasicArrayListD.jnew())
+        
+        JR.put(this, :allBinaryGameLayerManagerP, AllBinaryGameLayerManager.jm_getNullInstance())
+    nil
+  end
 
 
-new(Sound) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Sound),
-    This.
+  def jnew(p_sound) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_sound)
+    this
+  end
 
-'$init'(This, Sound) ->
-    init_fields(This),
-        put({This, sound}, Sound).
+  def jinit(this, p_sound) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :sound, p_sound)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :sound, JR.lget(f, :sound))
+    end)
+  end
 
-getSound(This) ->
-        get({This, sound}).
 
-% throws Exception
-setAllBinaryGameLayerManager(This, AllBinaryGameLayerManager) ->
-        put({This, allBinaryGameLayerManagerP}, AllBinaryGameLayerManager).
+  def jm_getSound(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :sound)})
+    end)
+  end
 
-getConnectedWaypointList(This) ->
-        get({This, connectedWaypointList}).
 
-onEvent(This, EventObject) ->
-        'ForcedLogUtil':log(get({'EventStrings':getInstance(), 'PERFORMANCE_MESSAGE'}), This).
+  def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+        JR.put(this, :allBinaryGameLayerManagerP, JR.lget(f, :allBinaryGameLayerManager))
+    end)
+  end
 
-% throws Exception
-getPathFindingInfo(This, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getPathsList(This, GeographicMapCellPosition, PathFindingInfo, MultipassState) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getConnectedWaypointList(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :connectedWaypointList)})
+    end)
+  end
 
-% throws Exception
-getPathsListRunnable(This, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getPathsListFromCacheOnly(This, GeographicMapCellPosition) ->
-        erlang:error({'RuntimeException'}).
+  def jm_onEvent(this, p_eventObject) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :eventObject, p_eventObject)
+        ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
+    end)
+  end
 
-% throws Exception
-visit(This, UnitLayer) ->
-        ok.
 
-reset(This) ->
-        ok.
+  def jm_getPathFindingInfo(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getType(This) ->
-        0.
+
+  def jm_getPathsList(this, p_geographicMapCellPosition, p_pathFindingInfo, p_multipassState) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
+      JR.lset(f, :multipassState, p_multipassState)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getPathsListRunnable(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getPathsListFromCacheOnly(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_visit(this, p_unitLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :unitLayer, p_unitLayer)
+        nil
+    end)
+  end
+
+
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_getType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
+end
+
 

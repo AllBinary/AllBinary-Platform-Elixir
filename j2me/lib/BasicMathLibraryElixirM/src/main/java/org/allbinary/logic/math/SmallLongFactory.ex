@@ -49,7 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallLong
   end
 
 
-  def jm_initWithRange(this, p_value, p_negativeValue) do
+  def jm_initWithRange(this, p_value, p_negativeValue) when is_integer(p_value) and is_integer(p_negativeValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -98,6 +98,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallLong
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -108,14 +114,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallLong
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getInstanceNoThrow(this, p_index) do
+  def jm_getInstanceNoThrow(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -129,7 +129,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallLong
   end
 
 
-  def jm_getString(this, p_index) do
+  def jm_getString(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommandUr
   end
 
 
-  def jm_add(this, p_command, p_url) do
+  def jm_add(this, p_command, p_url) when (is_binary(p_url) or is_nil(p_url)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

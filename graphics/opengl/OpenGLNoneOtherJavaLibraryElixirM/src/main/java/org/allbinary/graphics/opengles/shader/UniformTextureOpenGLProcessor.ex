@@ -24,7 +24,13 @@ defmodule UniformTextureOpenGLProcessor do
   end
 
 
-  def jinit(this, p_shaderComposite, p_handleIndex) do
+  def jnew(p_shaderComposite, p_handleIndex) when is_integer(p_handleIndex) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_shaderComposite, p_handleIndex)
+    this
+  end
+
+  def jinit(this, p_shaderComposite, p_handleIndex) when is_integer(p_handleIndex) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -36,14 +42,8 @@ defmodule UniformTextureOpenGLProcessor do
     end)
   end
 
-  def jnew(p_shaderComposite, p_handleIndex) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_shaderComposite, p_handleIndex)
-    this
-  end
 
-
-  def jm_process(this, p_gl, p_unused, p_index) do
+  def jm_process(this, p_gl, p_unused, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -54,6 +54,8 @@ defmodule UniformTextureOpenGLProcessor do
         nil
     end)
   end
+
+  def jm_process(this, a1, a2, a3), do: JR.scall(OpenGLObject3dProcessor, :jm_process, [this, a1, a2, a3])
 end
 
 

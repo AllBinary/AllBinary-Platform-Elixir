@@ -15,6 +15,7 @@
 
 defmodule GenericOperatingSystem do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [OperatingSystemInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -33,6 +34,12 @@ defmodule GenericOperatingSystem do
     nil
   end
 
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
   def jinit(this) do
     JR.method(fn ->
@@ -59,12 +66,6 @@ defmodule GenericOperatingSystem do
             JR.put(this, :osVersion, JR.call(JR.lget(f, :systemProperties), :jm_getVersion, []))
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

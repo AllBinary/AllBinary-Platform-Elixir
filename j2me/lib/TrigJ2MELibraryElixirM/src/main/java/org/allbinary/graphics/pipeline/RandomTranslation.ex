@@ -35,7 +35,7 @@ defmodule RandomTranslation do
   end
 
 
-  def jm_getInstance(p_vector, p_howMuch) do
+  def jm_getInstance(p_vector, p_howMuch) when is_integer(p_howMuch) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

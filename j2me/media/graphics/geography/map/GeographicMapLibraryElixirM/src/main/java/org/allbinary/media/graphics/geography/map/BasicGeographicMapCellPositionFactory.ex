@@ -1,106 +1,178 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('BasicGeographicMapCellPositionFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicGeographicMapCellPositionFactory do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, geographicMapCellPositionArray}, undefined),
-    put({This, geographicMapInterface}, undefined),
-    put({This, geographicMapCellPositionFactoryInterface}, undefined),
-    put({This, columns}, 0),
-    put({This, rows}, 0),
-    put({This, tiledLayer}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :geographicMapCellPositionArray, nil)
+    JR.put(this, :geographicMapInterface, nil)
+    JR.put(this, :geographicMapCellPositionFactoryInterface, nil)
+    JR.put(this, :columns, 0)
+    JR.put(this, :rows, 0)
+    JR.put(this, :tiledLayer, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-new(GeographicMapInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface),
-    This.
+  def jnew(p_geographicMapInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface)
+    this
+  end
 
-'$init'(This, GeographicMapInterface) ->
-    init_fields(This),
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        put({This, geographicMapCellPositionFactoryInterface}, (get({get({This, geographicMapInterface}), '$class'})):getGeographicMapCellPositionFactoryInterface(get({This, geographicMapInterface}))),
-        put({This, tiledLayer}, (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))),
-        put({This, columns}, (get({get({This, tiledLayer}), '$class'})):getColumns(get({This, tiledLayer}))),
-        put({This, rows}, (get({get({This, tiledLayer}), '$class'})):getRows(get({This, tiledLayer}))),
-        put({This, geographicMapCellPositionArray}, array:new(get({This, rows}), {default, array:new(get({This, columns}), {default, undefined})})),
-        (get({This, '$class'})):init(This).
+  def jinit(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
+        JR.put(this, :geographicMapCellPositionFactoryInterface, JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactoryInterface, []))
+        JR.put(this, :tiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.put(this, :columns, JR.call(JR.get(this, :tiledLayer), :jm_getColumns, []))
+        JR.put(this, :rows, JR.call(JR.get(this, :tiledLayer), :jm_getRows, []))
+        JR.put(this, :geographicMapCellPositionArray, JR.anew_of(JR.get(this, :rows), fn -> JR.anew(JR.get(this, :columns), nil) end))
+        JR.call(this, :jm_init, [])
+    end)
+  end
 
-% throws Exception
-init(This) ->
-        TiledLayer = get({This, tiledLayer}),
-        Columns = (get({This, '$class'})):getColumns(This),
-        Rows = (get({This, '$class'})):getRows(This),
-        Width = (get({TiledLayer, '$class'})):getCellWidth(TiledLayer),
-        Height = (get({TiledLayer, '$class'})):getCellHeight(TiledLayer),
-        lists:foreach(fun(Column) ->
-            lists:foreach(fun(Row) ->
-                (get({This, '$class'})):createInstance(This, Column, Row, Width, Height)
-            end, lists:seq(0, Rows - 1))
-        end, lists:seq(0, Columns - 1)).
 
-% throws Exception
-visit(This, GeographicMapCelPositionFactoryInitVisitorInterface) ->
-        TiledLayer = get({This, tiledLayer}),
-        Columns = (get({This, '$class'})):getColumns(This),
-        Rows = (get({This, '$class'})):getRows(This),
-        try
-            put({local, cellPosition}, undefined),
-            lists:foreach(fun(Column) ->
-                lists:foreach(fun(Row) ->
-                    put({local, cellPosition}, (get({This, '$class'})):getAt(This, Column, Row)),
-                    (get({GeographicMapCelPositionFactoryInitVisitorInterface, '$class'})):visit(GeographicMapCelPositionFactoryInitVisitorInterface, TiledLayer, get({local, cellPosition}))
-                end, lists:seq(0, Rows - 1))
-            end, lists:seq(0, Columns - 1))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonSeps = 'CommonSeps':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N67259) -> (get({Target_N67259, '$class'})):toString(Target_N67259) end)((fun(Target_N67266) -> (get({Target_N67266, '$class'})):append(Target_N67266, get({CommonSeps, 'BRACKET_CLOSE'})) end)((fun(Target_N67273) -> (get({Target_N67273, '$class'})):appendint(Target_N67273, Columns) end)((fun(Target_N67280) -> (get({Target_N67280, '$class'})):append(Target_N67280, get({CommonSeps, 'BRACKET_OPEN'})) end)((fun(Target_N67287) -> (get({Target_N67287, '$class'})):append(Target_N67287, get({CommonSeps, 'BRACKET_CLOSE'})) end)((fun(Target_N67294) -> (get({Target_N67294, '$class'})):appendint(Target_N67294, Rows) end)((fun(Target_N67301) -> (get({Target_N67301, '$class'})):append(Target_N67301, get({CommonSeps, 'BRACKET_OPEN'})) end)('StringMaker':new()))))))), This, "visit", E),
-            erlang:error(E)
-        end.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :tiledLayer, JR.get(this, :tiledLayer))
+        JR.lset(f, :columns, JR.call(this, :jm_getColumns, []))
+        JR.lset(f, :rows, JR.call(this, :jm_getRows, []))
+        JR.lset(f, :width, JR.call(JR.lget(f, :tiledLayer), :jm_getCellWidth, []))
+        JR.lset(f, :height, JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []))
+        JR.lset(f, :column, 0)
+        JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :columns)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.lset(f, :row, 0)
+            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :rows)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.call(this, :jm_createInstance, [JR.lget(f, :column), JR.lget(f, :row), JR.lget(f, :width), JR.lget(f, :height)])
+            end)
+        end)
+    end)
+  end
 
-% throws Exception
-getAt(This, I_column, I_row) when is_integer(I_column), is_integer(I_row) ->
-        array:get(I_column, array:get(I_row, get({This, geographicMapCellPositionArray}))).
 
-% throws Exception
-getInstance(This, AnotherMapGeographicMapCellPosition) ->
-        (get({This, '$class'})):getAt(This, (get({AnotherMapGeographicMapCellPosition, '$class'})):getColumn(AnotherMapGeographicMapCellPosition), (get({AnotherMapGeographicMapCellPosition, '$class'})):getRow(AnotherMapGeographicMapCellPosition)).
+  def jm_visit(this, p_geographicMapCelPositionFactoryInitVisitorInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCelPositionFactoryInitVisitorInterface, p_geographicMapCelPositionFactoryInitVisitorInterface)
+        JR.lset(f, :tiledLayer, JR.get(this, :tiledLayer))
+        JR.lset(f, :columns, JR.call(this, :jm_getColumns, []))
+        JR.lset(f, :rows, JR.call(this, :jm_getRows, []))
+        try do
+            JR.lset(f, :cellPosition, nil)
+            JR.lset(f, :column, 0)
+            JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :columns)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+                JR.lset(f, :row, 0)
+                JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :rows)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                    JR.lset(f, :cellPosition, JR.call(this, :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)]))
+                    JR.call(JR.lget(f, :geographicMapCelPositionFactoryInitVisitorInterface), :jm_visit, [JR.lget(f, :tiledLayer), JR.lget(f, :cellPosition)])
+                end)
+            end)
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.lget(f, :commonSeps), :BRACKET_OPEN)]), :jm_appendint, [JR.lget(f, :rows)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :BRACKET_CLOSE)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :BRACKET_OPEN)]), :jm_appendint, [JR.lget(f, :columns)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :BRACKET_CLOSE)]), :jm_toString, []), this, "visit", JR.lget(f, :e)])
+            throw({:jexception, JR.lget(f, :e)})
+        end
+    end)
+  end
 
-% throws Exception
-createInstance(This, I_column, I_row, Width, Height) when is_integer(I_column), is_integer(I_row), is_integer(Width), is_integer(Height) ->
-        put({local, cellPositionCanBeNull}, array:get(I_column, array:get(I_row, get({This, geographicMapCellPositionArray})))),
-        case (get({local, cellPositionCanBeNull}) =:= undefined) of
-            true ->
-            put({local, cellPositionCanBeNull}, (get({get({This, geographicMapCellPositionFactoryInterface}), '$class'})):getInstance(get({This, geographicMapCellPositionFactoryInterface}), get({This, geographicMapInterface}), I_column, I_row, get({This, columns}), get({This, rows}), Width, Height)),
-            put({This, geographicMapCellPositionArray}, array:set(I_row, array:set(I_column, get({local, cellPositionCanBeNull}), array:get(I_row, get({This, geographicMapCellPositionArray}))), get({This, geographicMapCellPositionArray})));
-            false -> ok
-        end,
-        get({local, cellPositionCanBeNull}).
 
-getColumns(This) ->
-        get({This, columns}).
+  def jm_getAt(this, p_i_column, p_i_row) when is_integer(p_i_column) and is_integer(p_i_row) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :i_column, p_i_column)
+      JR.lset(f, :i_row, p_i_row)
+        throw({:jreturn, JR.aget(JR.aget(JR.get(this, :geographicMapCellPositionArray), JR.lget(f, :i_row)), JR.lget(f, :i_column))})
+    end)
+  end
 
-getRows(This) ->
-        get({This, rows}).
+
+  def jm_getInstance(this, p_anotherMapGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anotherMapGeographicMapCellPosition, p_anotherMapGeographicMapCellPosition)
+        throw({:jreturn, JR.call(this, :jm_getAt, [JR.call(JR.lget(f, :anotherMapGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :anotherMapGeographicMapCellPosition), :jm_getRow, [])])})
+    end)
+  end
+
+
+  def jm_createInstance(this, p_i_column, p_i_row, p_width, p_height) when is_integer(p_i_column) and is_integer(p_i_row) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :i_column, p_i_column)
+      JR.lset(f, :i_row, p_i_row)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        JR.lset(f, :cellPositionCanBeNull, JR.aget(JR.aget(JR.get(this, :geographicMapCellPositionArray), JR.lget(f, :i_row)), JR.lget(f, :i_column)))
+        if (JR.lget(f, :cellPositionCanBeNull) == nil) do
+            JR.lset(f, :cellPositionCanBeNull, JR.call(JR.get(this, :geographicMapCellPositionFactoryInterface), :jm_getInstance, [JR.get(this, :geographicMapInterface), JR.lget(f, :i_column), JR.lget(f, :i_row), JR.get(this, :columns), JR.get(this, :rows), JR.lget(f, :width), JR.lget(f, :height)]))
+            JR.aset(JR.aget(JR.get(this, :geographicMapCellPositionArray), JR.lget(f, :i_row)), JR.lget(f, :i_column), JR.lget(f, :cellPositionCanBeNull))
+        end
+        throw({:jreturn, JR.lget(f, :cellPositionCanBeNull)})
+    end)
+  end
+
+
+  def jm_getColumns(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :columns)})
+    end)
+  end
+
+
+  def jm_getRows(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :rows)})
+    end)
+  end
+end
+
 

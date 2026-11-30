@@ -1,140 +1,355 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio
-% import java.io.IOException
-% import javax.sound.sampled.AudioFormat
-% import javax.sound.sampled.AudioInputStream
-% import javax.sound.sampled.BooleanControl
-% import javax.sound.sampled.Clip
-% import javax.sound.sampled.Control
-% import javax.sound.sampled.Control.Type
-% import javax.sound.sampled.Line.Info
-% import javax.sound.sampled.LineListener
-% import javax.sound.sampled.LineUnavailableException
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--module('NullClip').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements Clip
+defmodule NullClip do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [Clip]
+def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> NullJ2SEControl.jnew(JR.get(BooleanControl.jstatic_Type(), :MUTE)) end)
+  def jstatic_set_NULL_CONTROL(value), do: JR.static_put(__MODULE__, :NULL_CONTROL, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_CONTROL'}, 'NullJ2SEControl':new(get({get({'BooleanControl', 'Type'}), 'MUTE'}))),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws LineUnavailableException
-open(This, Format, Data, Offset, BufferSize) when (is_tuple(Data) orelse Data =:= undefined), is_integer(Offset), is_integer(BufferSize) ->
-        ok.
+  def jm_open(this, p_format, p_data, p_offset, p_bufferSize) when is_integer(p_offset) and is_integer(p_bufferSize) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :format, p_format)
+      JR.lset(f, :data, p_data)
+      JR.lset(f, :offset, p_offset)
+      JR.lset(f, :bufferSize, p_bufferSize)
+        nil
+    end)
+  end
 
-% throws LineUnavailableException, IOException
-open(This, Stream) ->
-        ok.
 
-getFrameLength(This) ->
-        0.
+  def jm_open(this, p_stream) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :stream, p_stream)
+        nil
+    end)
+  end
 
-getMicrosecondLength(This) ->
-        0.
 
-setFramePosition(This, Frames) when is_integer(Frames) ->
-        ok.
+  def jm_getFrameLength(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
 
-setMicrosecondPosition(This, Microseconds) when is_integer(Microseconds) ->
-        ok.
 
-setLoopPoints(This, Start, End) when is_integer(Start), is_integer(End) ->
-        ok.
+  def jm_getMicrosecondLength(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
 
-loop(This, Count) when is_integer(Count) ->
-        ok.
 
-drain(This) ->
-        ok.
+  def jm_setFramePosition(this, p_frames) when is_integer(p_frames) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :frames, p_frames)
+        nil
+    end)
+  end
 
-flush(This) ->
-        ok.
 
-start(This) ->
-        ok.
+  def jm_setMicrosecondPosition(this, p_microseconds) when is_integer(p_microseconds) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :microseconds, p_microseconds)
+        nil
+    end)
+  end
 
-stop(This) ->
-        ok.
 
-isRunning(This) ->
-        false.
+  def jm_setLoopPoints(this, p_start, p_end) when is_integer(p_start) and is_integer(p_end) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :start, p_start)
+      JR.lset(f, :end, p_end)
+        nil
+    end)
+  end
 
-isActive(This) ->
-        false.
 
-getFormat(This) ->
-        get({'NullAudioFormat', 'NULL_AUDIO_FORMAT'}).
+  def jm_loop(this, p_count) when is_integer(p_count) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :count, p_count)
+        nil
+    end)
+  end
 
-getBufferSize(This) ->
-        0.
 
-available(This) ->
-        0.
+  def jm_drain(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-getFramePosition(This) ->
-        0.
 
-getLongFramePosition(This) ->
-        0.
+  def jm_flush(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-getMicrosecondPosition(This) ->
-        0.
 
-getLevel(This) ->
-        0.0.
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-getLineInfo(This) ->
-        'Info':new(get({This, '$class'}), get({'NullAudioFormat', 'NULL_AUDIO_FORMAT'})).
 
-% throws LineUnavailableException
-open(This) ->
-        ok.
+  def jm_stop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-close(This) ->
-        ok.
 
-isOpen(This) ->
-        false.
+  def jm_isRunning(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, false})
+    end)
+  end
 
-getControls(This) ->
-        array:new(0, {default, undefined}).
 
-isControlSupported(This, Control) ->
-        false.
+  def jm_isActive(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, false})
+    end)
+  end
 
-getControl(This, Control) ->
-        get({'NullClip', 'NULL_CONTROL'}).
 
-addLineListener(This, Listener) ->
-        ok.
+  def jm_getFormat(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, NullAudioFormat.jstatic_NULL_AUDIO_FORMAT()})
+    end)
+  end
 
-removeLineListener(This, Listener) ->
-        ok.
+
+  def jm_getBufferSize(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_available(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_getFramePosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_getLongFramePosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_getMicrosecondPosition(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_getLevel(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, 0.0})
+    end)
+  end
+
+
+  def jm_getLineInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, Info.jnew(JR.class_name(this), NullAudioFormat.jstatic_NULL_AUDIO_FORMAT())})
+    end)
+  end
+
+
+  def jm_open(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_close(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_isOpen(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getControls(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.anew(0, nil)})
+    end)
+  end
+
+
+  def jm_isControlSupported(this, p_control) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :control, p_control)
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getControl(this, p_control) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :control, p_control)
+        throw({:jreturn, NullClip.jstatic_NULL_CONTROL()})
+    end)
+  end
+
+
+  def jm_addLineListener(this, p_listener) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :listener, p_listener)
+        nil
+    end)
+  end
+
+
+  def jm_removeLineListener(this, p_listener) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :listener, p_listener)
+        nil
+    end)
+  end
+end
+
 

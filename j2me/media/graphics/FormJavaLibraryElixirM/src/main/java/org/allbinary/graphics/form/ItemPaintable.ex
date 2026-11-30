@@ -35,7 +35,7 @@ defmodule ItemPaintable do
   end
 
 
-  def jm_paint(this, p_graphics, p_currentIndex, p_x, p_y) do
+  def jm_paint(this, p_graphics, p_currentIndex, p_x, p_y) when is_integer(p_currentIndex) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

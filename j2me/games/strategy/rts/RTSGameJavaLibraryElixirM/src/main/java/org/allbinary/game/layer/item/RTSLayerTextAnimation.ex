@@ -1,60 +1,87 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.item
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.animation.Animation
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.graphics.font.UpdateMyFontInterface
-% import org.allbinary.graphics.font.UpdateMyFontProcessor
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.item
 
--module('RTSLayerTextAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UpdateMyFontInterface
+defmodule RTSLayerTextAnimation do
+  def jsuper(), do: Animation
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Animation', Function, Arguments).
-
-init_fields(This) ->
-    put({This, image}, undefined),
-    put({This, text}, undefined),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, fontHeight}, 0),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :image, nil)
+    JR.put(this, :text, nil)
+    JR.put(this, :myFontProcessor, nil)
+    JR.put(this, :fontHeight, 0)
+        
+        
+        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.put(this, :fontHeight, 0)
+    nil
+  end
 
 
-new(Text, Image) when (is_list(Text) orelse Text =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Text, Image),
-    This.
+  def jnew(p_text, p_image) when (is_binary(p_text) or is_nil(p_text)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_text, p_image)
+    this
+  end
 
-'$init'(This, Text, Image) when (is_list(Text) orelse Text =:= undefined) ->
-    'Animation':'$init'(This),
-    init_fields(This),
-        put({This, text}, Text),
-        put({This, image}, Image).
+  def jinit(this, p_text, p_image) when (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :text, p_text)
+      JR.lset(f, :image, p_image)
+      Animation.jinit(this)
+      jinitfields(this)
+        JR.put(this, :text, JR.lget(f, :text))
+        JR.put(this, :image, JR.lget(f, :image))
+    end)
+  end
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-        'Animation':paintXY(This, Graphics, X, Y),
-        AdjustedCostY = ((get({get({This, image}), '$class'})):getHeight(get({This, image})) - get({This, fontHeight})),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, text}), X, (Y + AdjustedCostY), 0).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+        Animation.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.lset(f, :adjustedCostY, (JR.call(JR.get(this, :image), :jm_getHeight, []) - JR.get(this, :fontHeight)))
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :text), JR.lget(f, :x), JR.int32(JR.lget(f, :y) + JR.lget(f, :adjustedCostY)), 0])
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

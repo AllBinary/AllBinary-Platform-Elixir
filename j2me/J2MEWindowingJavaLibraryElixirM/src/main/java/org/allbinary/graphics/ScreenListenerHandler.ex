@@ -59,7 +59,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenLis
   end
 
 
-  def jm_fireWithState(this, p_isFullScreen) do
+  def jm_fireWithState(this, p_isFullScreen) when is_boolean(p_isFullScreen) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

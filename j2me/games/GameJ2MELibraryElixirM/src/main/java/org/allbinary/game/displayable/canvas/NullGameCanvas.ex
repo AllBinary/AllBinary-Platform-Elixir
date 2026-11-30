@@ -73,6 +73,12 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   end
 
 
+  def jnew(p_gameLayerManager) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameLayerManager)
+    this
+  end
+
   def jinit(this, p_gameLayerManager) do
     JR.method(fn ->
       f = JR.frame()
@@ -82,12 +88,6 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
         NullGameCanvas.jinitfields(this)
         AllBinaryGameCanvas.jm_setWait(this, 1200)
     end)
-  end
-
-  def jnew(p_gameLayerManager) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameLayerManager)
-    this
   end
 
 
@@ -101,7 +101,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   end
 
 
-  def jm_setRunning(this, p_running) do
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -110,6 +110,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
         JR.put(this, :runningNull, JR.lget(f, :running))
     end)
   end
+
+  def jm_setRunning(this, a1), do: JR.scall(AllBinaryGameCanvas, :jm_setRunning, [this, a1])
 
 
   def jm_isRunning(this) do
@@ -154,7 +156,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   end
 
 
-  def jm_buildGameInit(this, p_isProgress) do
+  def jm_buildGameInit(this, p_isProgress) when is_boolean(p_isProgress) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -163,6 +165,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
         nil
     end)
   end
+
+  def jm_buildGameInit(this, a1), do: JR.scall(AllBinaryGameCanvas, :jm_buildGameInit, [this, a1])
 
 
   def jm_draw(this, p_graphics) do

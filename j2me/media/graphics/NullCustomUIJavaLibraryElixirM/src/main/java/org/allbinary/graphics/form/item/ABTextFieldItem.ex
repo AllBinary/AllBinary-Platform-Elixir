@@ -14,7 +14,13 @@ defmodule ABTextFieldItem do
   end
 
 
-  def jinit(this, p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_value) or is_nil(p_value)) and is_integer(p_maxSize) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) and (is_binary(p_value) or is_nil(p_value)) and is_integer(p_maxSize) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule ABTextFieldItem do
     end)
   end
 
-  def jnew(p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
-  end
-
 
   def jm_getLabel(this) do
     JR.method(fn ->
@@ -51,7 +51,7 @@ defmodule ABTextFieldItem do
   end
 
 
-  def jm_setLabel(this, p_label) do
+  def jm_setLabel(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,6 +60,8 @@ defmodule ABTextFieldItem do
         nil
     end)
   end
+
+  def jm_setLabel(this, a1), do: JR.scall(ABTextItem, :jm_setLabel, [this, a1])
 
 
   def jm_getString(this) do
@@ -72,7 +74,7 @@ defmodule ABTextFieldItem do
   end
 
 
-  def jm_setString(this, p_string) do
+  def jm_setString(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -82,8 +84,10 @@ defmodule ABTextFieldItem do
     end)
   end
 
+  def jm_setString(this, a1), do: JR.scall(ABTextItem, :jm_setString, [this, a1])
 
-  def jm_setFocus(this, p_state) do
+
+  def jm_setFocus(this, p_state) when is_boolean(p_state) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -92,6 +96,8 @@ defmodule ABTextFieldItem do
         nil
     end)
   end
+
+  def jm_setFocus(this, a1), do: JR.scall(ABTextItem, :jm_setFocus, [this, a1])
 
 
   def jm_getFontHeight(this) do

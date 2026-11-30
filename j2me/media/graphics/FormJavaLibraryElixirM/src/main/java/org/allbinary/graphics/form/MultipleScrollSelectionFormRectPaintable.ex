@@ -26,6 +26,12 @@ defmodule MultipleScrollSelectionFormRectPaintable do
   end
 
 
+  def jnew(p_multipleScrollSelectionForm) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_multipleScrollSelectionForm)
+    this
+  end
+
   def jinit(this, p_multipleScrollSelectionForm) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule MultipleScrollSelectionFormRectPaintable do
       jinitfields(this)
         JR.put(this, :multipleScrollSelectionForm, JR.lget(f, :multipleScrollSelectionForm))
     end)
-  end
-
-  def jnew(p_multipleScrollSelectionForm) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_multipleScrollSelectionForm)
-    this
   end
 
 

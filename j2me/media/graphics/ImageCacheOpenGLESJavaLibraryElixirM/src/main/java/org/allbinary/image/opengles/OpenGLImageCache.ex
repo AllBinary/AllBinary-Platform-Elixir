@@ -1,129 +1,171 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import java.io.InputStream
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import org.allbinary.device.NullGL10
-% import org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.image.ImageCache
-% import org.allbinary.image.ImageCacheFactory
-% import org.allbinary.image.PreResourceImageUtil
-% import org.allbinary.thread.SynchObject
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLImageCache').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#ImageCacheOpenGLESJavaLibrary
+defmodule OpenGLImageCache do
+  def jsuper(), do: ImageCache
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ImageCache', Function, Arguments).
-
-init_fields(This) ->
-    put({This, imageCache}, 'ImageCacheFactory':getInstance()),
-    put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, gl}, get({'NullGL10', 'NULL_GL10'})),
-    put({This, lock}, 'SynchObject':new()),
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, renderer}, 'AllBinaryRendererBase3':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :imageCache, nil)
+    JR.put(this, :preResourceImageUtil, nil)
+    JR.put(this, :gl, nil)
+    JR.put(this, :lock, nil)
+    JR.put(this, :list, nil)
+    JR.put(this, :renderer, nil)
+        JR.put(this, :imageCache, ImageCacheFactory.jm_getInstance())
+        JR.put(this, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
+        JR.put(this, :gl, NullGL10.jstatic_NULL_GL10())
+        JR.put(this, :lock, SynchObject.jnew())
+        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.put(this, :renderer, AllBinaryRendererBase3.jnew())
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'ImageCache':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ImageCache.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-addListener(This, Renderer) ->
-        put({This, renderer}, Renderer).
 
-% throws Exception
-update(This, Gl) ->
-        put({This, gl}, Gl),
-        begin % synchronized
-            lists:foreach(fun(Index) ->
-                OpenGLESImage = (array:get(Index, get({get({This, list}), objectArray}))),
-                case (OpenGLESImage =/= get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})) of
-                    true ->
-                    (get({OpenGLESImage, '$class'})):set(OpenGLESImage, Gl);
-                    false -> ok
+  def jm_addListener(this, p_renderer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :renderer, p_renderer)
+        JR.put(this, :renderer, JR.lget(f, :renderer))
+    end)
+  end
+
+
+  def jm_update(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        JR.put(this, :gl, JR.lget(f, :gl))
+        (
+            JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1))
+            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+                JR.lset(f, :openGLESImage, (JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))))
+                if (JR.lget(f, :openGLESImage) != OpenGLESImage.jstatic_NULL_OPENGL_IMAGE()) do
+                    JR.call(JR.lget(f, :openGLESImage), :jm_set, [JR.lget(f, :gl)])
                 end
-            end, lists:seq(((get({get({This, list}), '$class'})):size(get({This, list})) - 1), 0, -1))
-        end.
+            end)
+        )
+    end)
+  end
 
-% throws Exception
-createImage(This, Caller, Width, Height) when (is_list(Caller) orelse Caller =:= undefined), is_integer(Width), is_integer(Height) ->
-        put({local, width}, Width),
-        put({local, height}, Height),
-        put({local, textureSize}, get({local, width})),
-        case (get({local, height}) > get({local, width})) of
-            true ->
-            put({local, textureSize}, get({local, height}));
-            false -> ok
-        end,
-        (fun Loop() -> case (((get({local, textureSize}) rem 4)) =/= 0) of true ->
-            put({local, textureSize}, get({local, textureSize}) + 1),
-            Loop();
-        false -> ok end end)(),
-        put({local, width}, get({local, textureSize})),
-        put({local, height}, get({local, textureSize})),
-        Image2 = (get({get({This, imageCache}), '$class'})):get(get({This, imageCache}), Caller, get({local, width}), get({local, height})),
-        Image = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), Image2),
-        begin % synchronized
-            case (Image =/= get({'NullImage', 'NULL_IMAGE'})) of
-                true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), Image);
-                false -> ok
+
+  def jm_createImage(this, p_caller, p_width, p_height) when (is_binary(p_caller) or is_nil(p_caller)) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :caller, p_caller)
+      JR.lset(f, :width, p_width)
+      JR.lset(f, :height, p_height)
+        JR.lset(f, :textureSize, JR.lget(f, :width))
+        if (JR.lget(f, :height) > JR.lget(f, :width)) do
+            JR.lset(f, :textureSize, JR.lget(f, :height))
+        end
+        JR.jwhile(fn -> ((rem(JR.lget(f, :textureSize), 4)) != 0) end, fn ->
+            JR.lpostinc(f, :textureSize, 1)
+        end)
+        JR.lset(f, :width, JR.lget(f, :textureSize))
+        JR.lset(f, :height, JR.lget(f, :textureSize))
+        JR.lset(f, :image2, JR.call(JR.get(this, :imageCache), :jm_get, [JR.lget(f, :caller), JR.lget(f, :width), JR.lget(f, :height)]))
+        JR.lset(f, :image, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [JR.lget(f, :image2)]))
+        (
+            if (JR.lget(f, :image) != NullImage.jstatic_NULL_IMAGE()) do
+                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
             end
-        end,
-        Image.
+        )
+        throw({:jreturn, JR.lget(f, :image)})
+    end)
+  end
 
-% throws Exception
-createImageFromInputStream(This, Key, InputStream) ->
-        CachedImage = (get({get({This, imageCache}), '$class'})):getWithKey(get({This, imageCache}), Key),
-        Image = (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), CachedImage),
-        begin % synchronized
-            case (Image =/= get({'NullImage', 'NULL_IMAGE'})) of
-                true ->
-                (get({get({This, list}), '$class'})):add(get({This, list}), Image);
-                false -> ok
+  def jm_createImage(this, a1, a2, a3), do: JR.scall(ImageCache, :jm_createImage, [this, a1, a2, a3])
+
+
+  def jm_createImageFromInputStream(this, p_key, p_inputStream) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :key, p_key)
+      JR.lset(f, :inputStream, p_inputStream)
+        JR.lset(f, :cachedImage, JR.call(JR.get(this, :imageCache), :jm_getWithKey, [JR.lget(f, :key)]))
+        JR.lset(f, :image, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [JR.lget(f, :cachedImage)]))
+        (
+            if (JR.lget(f, :image) != NullImage.jstatic_NULL_IMAGE()) do
+                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
             end
-        end,
-        Image.
+        )
+        throw({:jreturn, JR.lget(f, :image)})
+    end)
+  end
 
-getGlP(This) ->
-        get({This, gl}).
 
-init(This, Image) ->
-        try
-            begin % synchronized
-                case (get({get({This, list}), '$class'})):contains(get({This, list}), Image) of
-                    true ->
-                    erlang:error({'RuntimeException'});
-                    false -> ok
-                end,
-                (get({get({This, list}), '$class'})):add(get({This, list}), Image)
-            end,
-            (get({get({This, renderer}), '$class'})):add(get({This, renderer}), Image)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E)
-        end.
+  def jm_getGlP(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :gl)})
+    end)
+  end
+
+
+  def jm_init(this, p_image) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :image, p_image)
+        try do
+            (
+                if JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :image)]) do
+                    throw({:jexception, JR.exception("RuntimeException", "")})
+                end
+                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
+            )
+            JR.call(JR.get(this, :renderer), :jm_add, [JR.lget(f, :image)])
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e)])
+        end
+    end)
+  end
+end
+
 

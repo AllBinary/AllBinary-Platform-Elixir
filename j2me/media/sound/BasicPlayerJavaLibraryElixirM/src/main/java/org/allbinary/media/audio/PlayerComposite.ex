@@ -16,6 +16,7 @@
 #BasicPlayer
 defmodule PlayerComposite do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [Controllable, Player]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -35,7 +36,13 @@ defmodule PlayerComposite do
   end
 
 
-  def jinit(this, p_player, p_repeatTime) do
+  def jnew(p_player, p_repeatTime) when is_integer(p_repeatTime) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_player, p_repeatTime)
+    this
+  end
+
+  def jinit(this, p_player, p_repeatTime) when is_integer(p_repeatTime) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -46,12 +53,6 @@ defmodule PlayerComposite do
         JR.put(this, :player, JR.lget(f, :player))
         JR.put(JR.get(this, :timeElapsedHelper), :delay, JR.lget(f, :repeatTime))
     end)
-  end
-
-  def jnew(p_player, p_repeatTime) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_player, p_repeatTime)
-    this
   end
 
 
@@ -169,7 +170,7 @@ defmodule PlayerComposite do
   end
 
 
-  def jm_setLoopCount(this, p_count) do
+  def jm_setLoopCount(this, p_count) when is_integer(p_count) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -180,7 +181,7 @@ defmodule PlayerComposite do
   end
 
 
-  def jm_setMediaTime(this, p_now) do
+  def jm_setMediaTime(this, p_now) when is_integer(p_now) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -232,7 +233,7 @@ defmodule PlayerComposite do
   end
 
 
-  def jm_getControl(this, p_controlType) do
+  def jm_getControl(this, p_controlType) when (is_binary(p_controlType) or is_nil(p_controlType)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -253,7 +254,7 @@ defmodule PlayerComposite do
   end
 
 
-  def jm_setVolume(this, p_leftVolume, p_rightVolume) do
+  def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -26,6 +26,12 @@ def jstatic_IMAGE_ROTATION_ANIMATION_POOL(), do: JR.static_get(__MODULE__, :IMAG
   end
 
 
+  def jnew(p_cacheableInterfaceFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cacheableInterfaceFactoryInterface)
+    this
+  end
+
   def jinit(this, p_cacheableInterfaceFactoryInterface) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_IMAGE_ROTATION_ANIMATION_POOL(), do: JR.static_get(__MODULE__, :IMAG
         BasicArrayListResetablePool.jinit(this, JR.lget(f, :cacheableInterfaceFactoryInterface))
         ImageArrayRotationAnimationPool.jinitfields(this)
     end)
-  end
-
-  def jnew(p_cacheableInterfaceFactoryInterface) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cacheableInterfaceFactoryInterface)
-    this
   end
 
 

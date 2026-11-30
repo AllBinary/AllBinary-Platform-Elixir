@@ -15,6 +15,7 @@
 
 defmodule ImageArrayRotationAnimationCacheableInterfaceFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheableInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

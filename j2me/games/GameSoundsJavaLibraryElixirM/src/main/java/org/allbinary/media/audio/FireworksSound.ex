@@ -27,6 +27,12 @@ def jstatic_soundInterface(), do: JR.static_get(__MODULE__, :soundInterface, fn 
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_soundInterface(), do: JR.static_get(__MODULE__, :soundInterface, fn 
         CompositeSound.jinit(this, "resource:/wav/fireworks.wav")
         FireworksSound.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

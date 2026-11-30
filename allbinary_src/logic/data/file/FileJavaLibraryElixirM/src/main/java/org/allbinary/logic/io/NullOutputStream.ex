@@ -37,7 +37,7 @@ def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STR
   end
 
 
-  def jm_write(this, p_b) do
+  def jm_write(this, p_b) when is_integer(p_b) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -47,8 +47,10 @@ def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STR
     end)
   end
 
+  def jm_write(this, a1), do: JR.scall(OutputStream, :jm_write, [this, a1])
 
-  def jm_write(this, p_b, p_off, p_len) do
+
+  def jm_write(this, p_b, p_off, p_len) when is_integer(p_off) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -59,6 +61,8 @@ def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STR
         nil
     end)
   end
+
+  def jm_write(this, a1, a2, a3), do: JR.scall(OutputStream, :jm_write, [this, a1, a2, a3])
 
 
   def jm_close(this) do

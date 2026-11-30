@@ -59,7 +59,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DataOutpu
   end
 
 
-  def jm_getInstance(this, p_filePath, p_fileName) do
+  def jm_getInstance(this, p_filePath, p_fileName) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -45,6 +45,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PATH_GLOB
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -77,12 +83,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PATH_GLOB
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :abPathData), :SEPARATOR)])
         JR.put(this, :VIEWS_PATH, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

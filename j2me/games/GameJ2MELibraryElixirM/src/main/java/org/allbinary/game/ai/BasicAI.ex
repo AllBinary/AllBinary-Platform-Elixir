@@ -15,6 +15,7 @@
 
 defmodule BasicAI do
   def jsuper(), do: ArtificialIntelligence
+  def jinterfaces(), do: [GameKeyEventSourceInterface]
 def jstatic_AI_VISITOR(), do: JR.static_get(__MODULE__, :AI_VISITOR, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]) end)
   def jstatic_set_AI_VISITOR(value), do: JR.static_put(__MODULE__, :AI_VISITOR, value)
 def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1]) end)
@@ -40,6 +41,12 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
+  def jnew(p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -51,12 +58,6 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
         JR.put(this, :ownerLayerInterface, JR.lget(f, :ownerLayerInterface))
         JR.put(this, :gameInput, JR.lget(f, :gameInput))
     end)
-  end
-
-  def jnew(p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 
@@ -71,7 +72,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_processKeyAI(this, p_key) do
+  def jm_processKeyAI(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,8 +84,10 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     end)
   end
 
+  def jm_processKeyAI(this, a1), do: JR.scall(ArtificialIntelligence, :jm_processKeyAI, [this, a1])
 
-  def jm_setLastKey(this, p_lastKey) do
+
+  def jm_setLastKey(this, p_lastKey) when is_integer(p_lastKey) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -93,6 +96,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
         JR.put(this, :lastKey, JR.lget(f, :lastKey))
     end)
   end
+
+  def jm_setLastKey(this, a1), do: JR.scall(ArtificialIntelligence, :jm_setLastKey, [this, a1])
 
 
   def jm_getLastKey(this) do

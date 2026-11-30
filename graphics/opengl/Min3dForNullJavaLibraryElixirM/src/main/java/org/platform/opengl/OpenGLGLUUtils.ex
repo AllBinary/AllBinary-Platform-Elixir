@@ -1,40 +1,92 @@
-% Generated Code Do Not Modify
-% package org.platform.opengl
-% import java.nio.ByteBuffer
-% import javax.microedition.khronos.opengles.GL10
-% import org.allbinary.graphics.OpenGLBitmap
-% import org.allbinary.image.opengles.OpenGLESImage
+# Generated Code Do Not Modify
+# package org.platform.opengl
 
--module('OpenGLGLUUtils').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLGLUUtils do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLGLUUtils.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLGLUUtils':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLGLUUtils', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLGLUUtils.jstatic_instance()})
+    end)
+  end
 
-makeByteBuffer(This, Bmp, Flip) when is_boolean(Flip) ->
-        erlang:error({'RuntimeException'}).
 
-texImage2D(This, Gl, GlVersion, Target, Level, GenerateMipMap, OpenGLESImage, Border, Flip) when (is_list(GlVersion) orelse GlVersion =:= undefined), is_integer(Target), is_integer(Level), is_boolean(GenerateMipMap), is_integer(Border), is_boolean(Flip) ->
-        erlang:error({'RuntimeException'})
-% unreachable Java overload texImage2D(GL10 gl, String glVersion, INT target, INT level, BOOLEAN generateMipMap, OpenGLBitmap bitmap, INT border, BOOLEAN flip) has the same guards as an earlier clause
-.
+  def jm_makeByteBuffer(this, p_bmp, p_flip) when is_boolean(p_flip) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :bmp, p_bmp)
+      JR.lset(f, :flip, p_flip)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_texImage2D(this, p_gl, p_glVersion, p_target, p_level, p_generateMipMap, p_openGLESImage, p_border, p_flip) when (is_binary(p_glVersion) or is_nil(p_glVersion)) and is_integer(p_target) and is_integer(p_level) and is_boolean(p_generateMipMap) and is_integer(p_border) and is_boolean(p_flip) do
+    cond do
+    end
+  end
+
+  # Java overload texImage2D(GL10 gl, String glVersion, INT target, INT level, BOOLEAN generateMipMap, OpenGLBitmap bitmap, INT border, BOOLEAN flip) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_texImage2D__LGL10_2LString_2IIZLOpenGLESImage_2IZ(this, p_gl, p_glVersion, p_target, p_level, p_generateMipMap, p_openGLESImage, p_border, p_flip) when (is_binary(p_glVersion) or is_nil(p_glVersion)) and is_integer(p_target) and is_integer(p_level) and is_boolean(p_generateMipMap) and is_integer(p_border) and is_boolean(p_flip) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :glVersion, p_glVersion)
+      JR.lset(f, :target, p_target)
+      JR.lset(f, :level, p_level)
+      JR.lset(f, :generateMipMap, p_generateMipMap)
+      JR.lset(f, :openGLESImage, p_openGLESImage)
+      JR.lset(f, :border, p_border)
+      JR.lset(f, :flip, p_flip)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+  def jm_texImage2D__LGL10_2LString_2IIZLOpenGLBitmap_2IZ(this, p_gl, p_glVersion, p_target, p_level, p_generateMipMap, p_bitmap, p_border, p_flip) when (is_binary(p_glVersion) or is_nil(p_glVersion)) and is_integer(p_target) and is_integer(p_level) and is_boolean(p_generateMipMap) and is_integer(p_border) and is_boolean(p_flip) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+      JR.lset(f, :glVersion, p_glVersion)
+      JR.lset(f, :target, p_target)
+      JR.lset(f, :level, p_level)
+      JR.lset(f, :generateMipMap, p_generateMipMap)
+      JR.lset(f, :bitmap, p_bitmap)
+      JR.lset(f, :border, p_border)
+      JR.lset(f, :flip, p_flip)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+end
 
 

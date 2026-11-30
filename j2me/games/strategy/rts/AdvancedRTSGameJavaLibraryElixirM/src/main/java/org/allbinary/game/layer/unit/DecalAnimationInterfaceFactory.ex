@@ -1,56 +1,67 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2006 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.unit
-% import org.allbinary.game.layer.resources.BasicGameResources
-% import org.allbinary.animation.AnimationInterfaceFactoryInterface
-% import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
-% import org.allbinary.animation.NullRotationAnimationFactory
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.color.BasicColorFactory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2006 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
--module('DecalAnimationInterfaceFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule DecalAnimationInterfaceFactory do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DecalAnimationInterfaceFactory.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'DecalAnimationInterfaceFactory':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'DecalAnimationInterfaceFactory', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, DecalAnimationInterfaceFactory.jstatic_instance()})
+    end)
+  end
 
-% throws Exception
-getAnimationFactory(This, BasicGameResources, BasicColor) ->
-        put({local, animationInterfaceFactoryInterface}, undefined),
-        case (BasicColor =:= get({'BasicColorFactory':getInstance(), 'RED'})) of
-            true ->
-            put({local, animationInterfaceFactoryInterface}, (fun(Target_N65997) -> (get({Target_N65997, '$class'})):get(Target_N65997, get({BasicGameResources, 'RESOURCE'})) end)('FeaturedAnimationInterfaceFactoryInterfaceFactory':getInstance()));
-            false ->
-            put({local, animationInterfaceFactoryInterface}, 'NullRotationAnimationFactory':getFactoryInstance())
-        end,
-        get({local, animationInterfaceFactoryInterface}).
+
+  def jm_getAnimationFactory(this, p_basicGameResources, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :basicGameResources, p_basicGameResources)
+      JR.lset(f, :basicColor, p_basicColor)
+        JR.lset(f, :animationInterfaceFactoryInterface, nil)
+        if (JR.lget(f, :basicColor) == JR.get(BasicColorFactory.jm_getInstance(), :RED)) do
+            JR.lset(f, :animationInterfaceFactoryInterface, JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(JR.lget(f, :basicGameResources), :RESOURCE)]))
+        else
+            JR.lset(f, :animationInterfaceFactoryInterface, NullRotationAnimationFactory.jm_getFactoryInstance())
+        end
+        throw({:jreturn, JR.lget(f, :animationInterfaceFactoryInterface)})
+    end)
+  end
+end
+
 

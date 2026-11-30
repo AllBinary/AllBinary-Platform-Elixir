@@ -36,7 +36,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_getTotalDigits(this, p_digits) do
+  def jm_getTotalDigits(this, p_digits) when is_integer(p_digits) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -52,7 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_sqrt(this, p_value) do
+  def jm_sqrt(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -72,7 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_sqrtd(this, p_x) do
+  def jm_sqrtd(this, p_x) when is_integer(p_x) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,7 +94,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_abs(this, p_value) do
+  def jm_abs(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -105,7 +105,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_abslong(this, p_value) do
+  def jm_abslong(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -116,7 +116,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_min(this, p_value, p_value2) do
+  def jm_min(this, p_value, p_value2) when is_integer(p_value) and is_integer(p_value2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -128,7 +128,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
   end
 
 
-  def jm_max(this, p_value, p_value2) do
+  def jm_max(this, p_value, p_value2) when is_integer(p_value) and is_integer(p_value2) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

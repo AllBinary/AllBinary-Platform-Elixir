@@ -35,7 +35,13 @@ defmodule ViewPosition do
   end
 
 
-  def jinit(this, p_x, p_y, p_z) do
+  def jnew(p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_x, p_y, p_z)
+    this
+  end
+
+  def jinit(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,12 +51,6 @@ defmodule ViewPosition do
         ViewPositionBase.jinit(this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z))
         ViewPosition.jinitfields(this)
     end)
-  end
-
-  def jnew(p_x, p_y, p_z) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_x, p_y, p_z)
-    this
   end
 
 

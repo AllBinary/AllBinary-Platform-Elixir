@@ -14,6 +14,12 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -24,14 +30,8 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_setFullScreenMode(this, p_mode) do
+  def jm_setFullScreenMode(this, p_mode) when is_boolean(p_mode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -41,8 +41,10 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
     end)
   end
 
+  def jm_setFullScreenMode(this, a1), do: JR.scall(Canvas, :jm_setFullScreenMode, [this, a1])
 
-  def jm_sizeChanged(this, p_w, p_h) do
+
+  def jm_sizeChanged(this, p_w, p_h) when is_integer(p_w) and is_integer(p_h) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -52,6 +54,8 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
         nil
     end)
   end
+
+  def jm_sizeChanged(this, a1, a2), do: JR.scall(Canvas, :jm_sizeChanged, [this, a1, a2])
 
 
   def jm_getCommandStack(this) do
@@ -199,7 +203,7 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
   end
 
 
-  def jm_setPaused(this, p_isPaused) do
+  def jm_setPaused(this, p_isPaused) when is_boolean(p_isPaused) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -209,8 +213,10 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
     end)
   end
 
+  def jm_setPaused(this, a1), do: JR.scall(Canvas, :jm_setPaused, [this, a1])
 
-  def jm_pointerDragged(this, p_x, p_y) do
+
+  def jm_pointerDragged(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -221,8 +227,10 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
     end)
   end
 
+  def jm_pointerDragged(this, a1, a2), do: JR.scall(Canvas, :jm_pointerDragged, [this, a1, a2])
 
-  def jm_pointerPressed(this, p_x, p_y) do
+
+  def jm_pointerPressed(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -233,8 +241,10 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
     end)
   end
 
+  def jm_pointerPressed(this, a1, a2), do: JR.scall(Canvas, :jm_pointerPressed, [this, a1, a2])
 
-  def jm_pointerReleased(this, p_x, p_y) do
+
+  def jm_pointerReleased(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -244,6 +254,8 @@ def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> Nul
         nil
     end)
   end
+
+  def jm_pointerReleased(this, a1, a2), do: JR.scall(Canvas, :jm_pointerReleased, [this, a1, a2])
 end
 
 

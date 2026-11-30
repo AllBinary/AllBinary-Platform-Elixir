@@ -1,246 +1,356 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import javax.microedition.lcdui.Canvas
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.InputFeatureFactory
-% import org.allbinary.game.input.event.GameKeyEvent
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.layer.event.ScrollMapEvent
-% import org.allbinary.layer.event.ScrollMapEventHandler
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('ScrollMapPlayerGameInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ScrollMapPlayerGameInput do
+  def jsuper(), do: PlayerGameInput
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PlayerGameInput', Function, Arguments).
-
-init_fields(This) ->
-    put({This, inputProcessorArray}, array:new(get({'InputFactory':getInstance(), 'MAX'}), {default, undefined})),
-    put({This, border}, 150),
-    put({This, inputList}, undefined),
-    put({This, isSingleKeyProcessing}, ((fun(Target_N66191) -> (get({Target_N66191, '$class'})):isFeature(Target_N66191, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_REPEAT_PRESS'})) end)('Features':getInstance()) orelse (fun(Target_N66242) -> (get({Target_N66242, '$class'})):isFeature(Target_N66242, get({'InputFeatureFactory':getInstance(), 'SINGLE_KEY_PRESS'})) end)('Features':getInstance()))),
-    put({This, geographicMapInterface}, undefined),
-    put({This, maxBottom}, 0),
-    put({This, maxRight}, 0),
-    put({This, scrollMapEvent}, 'ScrollMapEvent':new(This)),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :inputProcessorArray, nil)
+    JR.put(this, :border, 0)
+    JR.put(this, :inputList, nil)
+    JR.put(this, :isSingleKeyProcessing, false)
+    JR.put(this, :geographicMapInterface, nil)
+    JR.put(this, :maxBottom, 0)
+    JR.put(this, :maxRight, 0)
+    JR.put(this, :scrollMapEvent, nil)
+        JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
+        JR.put(this, :border, 150)
+        
+        JR.put(this, :isSingleKeyProcessing, (JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_REPEAT_PRESS)]) || JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_PRESS)])))
+        
+        JR.put(this, :maxBottom, 0)
+        JR.put(this, :maxRight, 0)
+        JR.put(this, :scrollMapEvent, ScrollMapEvent.jnew(this))
+    nil
+  end
 
 
-new(GeographicMapInterface, List, PlayerInputId) when is_integer(PlayerInputId) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface, List, PlayerInputId),
-    This.
+  def jnew(p_geographicMapInterface, p_list, p_playerInputId) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface, p_list, p_playerInputId)
+    this
+  end
 
-'$init'(This, GeographicMapInterface, List, PlayerInputId) when is_integer(PlayerInputId) ->
-        'PlayerGameInput':'$init'(This, List, 'BasicArrayListD':new(), PlayerInputId),
-        init_fields(This),
-        (get({This, '$class'})):initInputProcessors(This),
-        put({This, geographicMapInterface}, GeographicMapInterface),
-        put({This, inputList}, List),
-        (get({This, '$class'})):init(This).
+  def jinit(this, p_geographicMapInterface, p_list, p_playerInputId) when is_integer(p_playerInputId) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :list, p_list)
+      JR.lset(f, :playerInputId, p_playerInputId)
+        PlayerGameInput.jinit(this, JR.lget(f, :list), BasicArrayListD.jnew(), JR.lget(f, :playerInputId))
+        ScrollMapPlayerGameInput.jinitfields(this)
+        JR.call(this, :jm_initInputProcessors, [])
+        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
+        JR.put(this, :inputList, JR.lget(f, :list))
+        JR.call(this, :jm_init, [])
+    end)
+  end
 
-% throws Exception
-move(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
-        (get({TerrainTiledLayer, '$class'})):moveDXY(TerrainTiledLayer, (-Dx), (-Dy)),
-        (get({get({This, scrollMapEvent}), '$class'})):setDxDy(get({This, scrollMapEvent}), (-Dx), (-Dy)),
-        (fun(Target_N66795) -> (get({Target_N66795, '$class'})):fireEvent(Target_N66795, get({This, scrollMapEvent})) end)('ScrollMapEventHandler':getInstance()).
 
-init(This) ->
-        put({This, maxBottom}, (get({This, '$class'})):getSpecialHeight(This)),
-        put({This, maxRight}, (get({This, '$class'})):getSpecialWidth(This)).
+  def jm_move(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.call(JR.lget(f, :terrainTiledLayer), :jm_moveDXY, [-JR.lget(f, :dx), -JR.lget(f, :dy)])
+        JR.call(JR.get(this, :scrollMapEvent), :jm_setDxDy, [-JR.lget(f, :dx), -JR.lget(f, :dy)])
+        JR.call(ScrollMapEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :scrollMapEvent)])
+    end)
+  end
 
-% throws Exception
-scrollMiddleX(This) ->
-        TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        (get({This, '$class'})):move(This, (-(get({TerrainTiledLayer, '$class'})):getXP(TerrainTiledLayer)), 0),
-        case ((get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer) < (get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo)) of
-            true ->
-            put({local, diffX}, (((((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - (get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer))) bsr 1))),
-            (get({This, '$class'})):move(This, (-get({local, diffX})), 0);
-            false ->
-            put({local, diffX}, (((((get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo))) bsr 1))),
-            (get({This, '$class'})):move(This, get({local, diffX}), 0)
-        end.
+  def jm_move(this, a1, a2), do: JR.scall(PlayerGameInput, :jm_move, [this, a1, a2])
 
-% throws Exception
-scrollY(This, Anchor) when is_integer(Anchor) ->
-        TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        case (Anchor =:= get({'Graphics', 'TOP'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Top", This, "scrollY");
-            false ->
-            case (Anchor =:= get({'Graphics', 'BOTTOM'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Bottom", This, "scrollY"),
-            put({local, diffY}, (((get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo)))),
-            (get({This, '$class'})):move(This, 0, get({local, diffY}));
-            false ->
-            case (Anchor =:= get({'Graphics', 'VCENTER'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Center", This, "scrollY"),
-            put({local, diffY}, ((((get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo))) / 2)),
-            (get({This, '$class'})):move(This, 0, get({local, diffY}));
-            false ->
-            erlang:error({'Exception', "No Such Anchor Supported"})
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.put(this, :maxBottom, JR.call(this, :jm_getSpecialHeight, []))
+        JR.put(this, :maxRight, JR.call(this, :jm_getSpecialWidth, []))
+    end)
+  end
+
+
+  def jm_scrollMiddleX(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.call(this, :jm_move, [-JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []), 0])
+        if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) < JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
+            JR.lset(f, :diffX, (Bitwise.bsr(((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []))), 1)))
+            JR.call(this, :jm_move, [-JR.lget(f, :diffX), 0])
+        else
+            JR.lset(f, :diffX, (Bitwise.bsr(((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []))), 1)))
+            JR.call(this, :jm_move, [JR.lget(f, :diffX), 0])
+        end
+    end)
+  end
+
+
+  def jm_scrollY(this, p_anchor) when is_integer(p_anchor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :anchor, p_anchor)
+        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        if (JR.lget(f, :anchor) == Graphics.jstatic_TOP()) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Top", this, "scrollY"])
+        else
+            if (JR.lget(f, :anchor) == Graphics.jstatic_BOTTOM()) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Bottom", this, "scrollY"])
+            JR.lset(f, :diffY, ((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))))
+            JR.call(this, :jm_move, [0, JR.lget(f, :diffY)])
+        else
+            if (JR.lget(f, :anchor) == Graphics.jstatic_VCENTER()) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Center", this, "scrollY"])
+            JR.lset(f, :diffY, (((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))) / 2))
+            JR.call(this, :jm_move, [0, JR.lget(f, :diffY)])
+        else
+            throw({:jexception, JR.exception("Exception", "No Such Anchor Supported")})
         end
         end
-        end.
+        end
+    end)
+  end
 
-% throws Exception
-up(This) ->
-        Y = ((fun(Target_N68054) -> (get({Target_N68054, '$class'})):getYP(Target_N68054) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))) - 10),
-        case (get({This, '$class'})):keepOnMapMinY(This, Y) of
-            true ->
-            (get({This, '$class'})):move(This, 0, (-10));
-            false -> ok
-        end.
+  def jm_scrollY(this, a1), do: JR.scall(PlayerGameInput, :jm_scrollY, [this, a1])
 
-% throws Exception
-down(This) ->
-        Y = ((-(fun(Target_N68217) -> (get({Target_N68217, '$class'})):getYP(Target_N68217) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})))) + 10),
-        case (get({This, '$class'})):keepOnMapMaxY(This, Y) of
-            true ->
-            (get({This, '$class'})):move(This, 0, 10);
-            false -> ok
-        end.
 
-% throws Exception
-right(This) ->
-        X = ((fun(Target_N68372) -> (get({Target_N68372, '$class'})):getYP(Target_N68372) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))) + 10),
-        case (get({This, '$class'})):keepOnMapMinX(This, X) of
-            true ->
-            (get({This, '$class'})):move(This, 10, 0);
-            false -> ok
-        end.
+  def jm_up(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :y, (JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) - 10))
+        if JR.call(this, :jm_keepOnMapMinY, [JR.lget(f, :y)]) do
+            JR.call(this, :jm_move, [0, -10])
+        end
+    end)
+  end
 
-% throws Exception
-left(This) ->
-        X = ((-(fun(Target_N68530) -> (get({Target_N68530, '$class'})):getYP(Target_N68530) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})))) - 10),
-        case (get({This, '$class'})):keepOnMapMaxX(This, X) of
-            true ->
-            (get({This, '$class'})):move(This, (-10), 0);
-            false -> ok
-        end.
 
-initInputProcessors(This) ->
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'UP'}), 'ScrollMapUpGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'DOWN'}), 'ScrollMapDownGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM9'}), 'ScrollMapRightGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        put({This, inputProcessorArray}, array:set(get({'Canvas', 'KEY_NUM7'}), 'ScrollMapLeftGameInputProcessor':new(This), get({This, inputProcessorArray}))),
-        'GameInputProcessorUtil':init(get({This, inputProcessorArray})).
+  def jm_down(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :y, (-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) + 10))
+        if JR.call(this, :jm_keepOnMapMaxY, [JR.lget(f, :y)]) do
+            JR.call(this, :jm_move, [0, 10])
+        end
+    end)
+  end
 
-% throws Exception
-processInputKey(This, Key) when is_integer(Key) ->
-        (fun(Target_N68969) -> (get({Target_N68969, '$class'})):processEvent(Target_N68969, 'AllBinaryGameLayerManager':getNullInstance(), get({'GameKeyEvent', 'NONE'})) end)(array:get(Key, get({This, inputProcessorArray}))).
 
-% throws Exception
-processInput(This, LayerManager) ->
-        try
-            Size = (get({get({This, inputList}), '$class'})):size(get({This, inputList})),
-            put({local, key}, 0),
-            lists:foreach(fun(Index) ->
-                GameKeyEvent = (get({get({This, inputList}), '$class'})):get(get({This, inputList}), Index),
-                put({local, key}, (get({GameKeyEvent, '$class'})):getKey(GameKeyEvent)),
-                (get({This, '$class'})):processInputKey(This, get({local, key}))
-            end, lists:seq(0, Size - 1)),
-            case get({This, isSingleKeyProcessing}) of
-                true ->
-                (get({This, '$class'})):clear(This);
-                false ->
-                (get({This, '$class'})):update(This)
+  def jm_right(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :x, (JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) + 10))
+        if JR.call(this, :jm_keepOnMapMinX, [JR.lget(f, :x)]) do
+            JR.call(this, :jm_move, [10, 0])
+        end
+    end)
+  end
+
+
+  def jm_left(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :x, (-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) - 10))
+        if JR.call(this, :jm_keepOnMapMaxX, [JR.lget(f, :x)]) do
+            JR.call(this, :jm_move, [-10, 0])
+        end
+    end)
+  end
+
+
+  def jm_initInputProcessors(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_UP(), ScrollMapUpGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_DOWN(), ScrollMapDownGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM9(), ScrollMapRightGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM7(), ScrollMapLeftGameInputProcessor.jnew(this))
+        GameInputProcessorUtil.jm_init(JR.get(this, :inputProcessorArray))
+    end)
+  end
+
+
+  def jm_processInputKey(this, p_key) when is_integer(p_key) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :key, p_key)
+        JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [AllBinaryGameLayerManager.jm_getNullInstance(), GameKeyEvent.jstatic_NONE()])
+    end)
+  end
+
+  def jm_processInputKey(this, a1), do: JR.scall(PlayerGameInput, :jm_processInputKey, [this, a1])
+
+
+  def jm_processInput(this, p_layerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layerManager, p_layerManager)
+        try do
+            JR.lset(f, :size, JR.call(JR.get(this, :inputList), :jm_size, []))
+            JR.lset(f, :key, 0)
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :inputList), :jm_get, [JR.lget(f, :index)]))
+                JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
+                JR.call(this, :jm_processInputKey, [JR.lget(f, :key)])
+            end)
+            if JR.get(this, :isSingleKeyProcessing) do
+                JR.call(this, :jm_clear, [])
+            else
+                JR.call(this, :jm_update, [])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'PROCESS_INPUT'}), E)
-        end.
-
-getSpecialHeight(This) ->
-        try
-        TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        case ((get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer) > (get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo)) of
-            true ->
-            throw({'$return', ((get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo))});
-            false ->
-            throw({'$return', (((get({DisplayInfo, '$class'})):getLastHeight(DisplayInfo) - (get({TerrainTiledLayer, '$class'})):getHeight(TerrainTiledLayer)) + (get({TerrainTiledLayer, '$class'})):getCellHeight(TerrainTiledLayer))})
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :PROCESS_INPUT), JR.lget(f, :e)])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getSpecialWidth(This) ->
-        try
-        TerrainTiledLayer = (get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface})),
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        case ((get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer) > (get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo)) of
-            true ->
-            throw({'$return', ((get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer) - (get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo))});
-            false ->
-            throw({'$return', (((get({DisplayInfo, '$class'})):getLastWidth(DisplayInfo) - (get({TerrainTiledLayer, '$class'})):getWidth(TerrainTiledLayer)) + (get({TerrainTiledLayer, '$class'})):getCellWidth(TerrainTiledLayer))})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-keepOnMapMaxY(This, NewY) when is_integer(NewY) ->
-        try
-        Y = (fun(Target_N70148) -> (get({Target_N70148, '$class'})):getYP(Target_N70148) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))),
-        case (Y > (get({This, maxBottom}) + get({This, border}))) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+  def jm_getSpecialHeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
+            throw({:jreturn, (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))})
+        else
+            throw({:jreturn, ((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, [])) + JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellHeight, []))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-keepOnMapMinY(This, NewY) when is_integer(NewY) ->
-        try
-        Y = (fun(Target_N70318) -> (get({Target_N70318, '$class'})):getYP(Target_N70318) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))),
-        case (Y < (-get({This, border}))) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-keepOnMapMaxX(This, NewX) when is_integer(NewX) ->
-        try
-        X = (fun(Target_N70477) -> (get({Target_N70477, '$class'})):getXP(Target_N70477) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))),
-        case (X < ((-get({This, maxRight})) - get({This, border}))) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+  def jm_getSpecialWidth(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
+            throw({:jreturn, (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []))})
+        else
+            throw({:jreturn, ((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])) + JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellWidth, []))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-keepOnMapMinX(This, NewX) when is_integer(NewX) ->
-        try
-        X = (fun(Target_N70652) -> (get({Target_N70652, '$class'})):getXP(Target_N70652) end)((get({get({This, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({This, geographicMapInterface}))),
-        case (X > get({This, border})) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+
+  def jm_keepOnMapMaxY(this, p_newY) when is_integer(p_newY) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :newY, p_newY)
+        JR.lset(f, :y, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []))
+        if (JR.lget(f, :y) > JR.int32(JR.get(this, :maxBottom) + JR.get(this, :border))) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+  def jm_keepOnMapMaxY(this, a1), do: JR.scall(PlayerGameInput, :jm_keepOnMapMaxY, [this, a1])
+
+
+  def jm_keepOnMapMinY(this, p_newY) when is_integer(p_newY) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :newY, p_newY)
+        JR.lset(f, :y, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []))
+        if (JR.lget(f, :y) < -JR.get(this, :border)) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
+        end
+    end)
+  end
+
+  def jm_keepOnMapMinY(this, a1), do: JR.scall(PlayerGameInput, :jm_keepOnMapMinY, [this, a1])
+
+
+  def jm_keepOnMapMaxX(this, p_newX) when is_integer(p_newX) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :newX, p_newX)
+        JR.lset(f, :x, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getXP, []))
+        if (JR.lget(f, :x) < JR.int32(-JR.get(this, :maxRight) - JR.get(this, :border))) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
+        end
+    end)
+  end
+
+  def jm_keepOnMapMaxX(this, a1), do: JR.scall(PlayerGameInput, :jm_keepOnMapMaxX, [this, a1])
+
+
+  def jm_keepOnMapMinX(this, p_newX) when is_integer(p_newX) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :newX, p_newX)
+        JR.lset(f, :x, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getXP, []))
+        if (JR.lget(f, :x) > JR.get(this, :border)) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
+        end
+    end)
+  end
+
+  def jm_keepOnMapMinX(this, a1), do: JR.scall(PlayerGameInput, :jm_keepOnMapMinX, [this, a1])
+end
+
 

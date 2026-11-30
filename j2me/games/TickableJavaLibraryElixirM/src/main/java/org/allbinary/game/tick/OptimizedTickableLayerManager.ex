@@ -24,6 +24,12 @@ defmodule OptimizedTickableLayerManager do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -31,12 +37,6 @@ defmodule OptimizedTickableLayerManager do
         LayerManager.jinit(this, LayerManagerNoDebug.jm_getInstance())
         OptimizedTickableLayerManager.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

@@ -43,7 +43,7 @@ defmodule OpenGLESDeviceImageTranslate do
   end
 
 
-  def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) do
+  def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) when is_number(p_x) and is_number(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,6 +55,8 @@ defmodule OpenGLESDeviceImageTranslate do
         JR.call(JR.get(JR.lget(f, :openGLESImage), :imageProcessor), :jm_translate, [JR.lget(f, :gl), (JR.get(this, :translateX) + ((JR.get(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :scaleX) * JR.lget(f, :x)))), (JR.get(this, :translateY) + ((JR.get(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :scaleY) * JR.lget(f, :y))))])
     end)
   end
+
+  def jm_translate(this, a1, a2, a3, a4), do: JR.scall(OpenGLESImageTranslate, :jm_translate, [this, a1, a2, a3, a4])
 
 
   def jm_translate2(this, p_gl, p_openGLESImage) do

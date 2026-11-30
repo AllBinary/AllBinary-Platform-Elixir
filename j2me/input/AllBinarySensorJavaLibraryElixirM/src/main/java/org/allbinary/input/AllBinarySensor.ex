@@ -15,6 +15,7 @@
 
 defmodule AllBinarySensor do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinarySensorListener]
 def jstatic_NULL_ALLBINARY_SENSOR(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_SENSOR, fn -> AllBinarySensor.jnew() end)
   def jstatic_set_NULL_ALLBINARY_SENSOR(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_SENSOR, value)
 def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
@@ -32,6 +33,12 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -40,12 +47,6 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -69,7 +70,7 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
   end
 
 
-  def jm_setMax(p_max) do
+  def jm_setMax(p_max) when is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

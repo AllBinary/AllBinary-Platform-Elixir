@@ -24,6 +24,12 @@ defmodule CenterStaticViewPositionFactory do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,14 +40,8 @@ defmodule CenterStaticViewPositionFactory do
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_getInstance(this, p_z) do
+  def jm_getInstance(this, p_z) when is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

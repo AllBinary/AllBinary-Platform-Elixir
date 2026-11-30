@@ -30,7 +30,13 @@ defmodule Rectangle do
   end
 
 
-  def jinit(this, p_point, p_width, p_height) do
+  def jnew(p_point, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_point, p_width, p_height)
+    this
+  end
+
+  def jinit(this, p_point, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +49,6 @@ defmodule Rectangle do
         JR.put(this, :width, JR.lget(f, :width))
         JR.put(this, :height, JR.lget(f, :height))
     end)
-  end
-
-  def jnew(p_point, p_width, p_height) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_point, p_width, p_height)
-    this
   end
 
 
@@ -103,7 +103,7 @@ defmodule Rectangle do
   end
 
 
-  def jm_setWidth(this, p_width) do
+  def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,7 +124,7 @@ defmodule Rectangle do
   end
 
 
-  def jm_setHeight(this, p_height) do
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

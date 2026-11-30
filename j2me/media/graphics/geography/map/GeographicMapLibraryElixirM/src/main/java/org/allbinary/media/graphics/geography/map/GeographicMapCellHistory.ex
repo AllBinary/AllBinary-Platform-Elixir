@@ -1,290 +1,416 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationBehavior
-% import org.allbinary.animation.text.TextAnimation
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.font.MyFontProcessor
-% import org.allbinary.graphics.font.UpdateMyFontInterface
-% import org.allbinary.graphics.font.UpdateMyFontProcessor
-% import org.allbinary.logic.math.BasicDecimal
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellHistory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements UpdateMyFontInterface
+defmodule GeographicMapCellHistory do
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [UpdateMyFontInterface]
+def jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(), do: JR.static_get(__MODULE__, :NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY, fn -> JR.anew(0, nil) end)
+  def jstatic_set_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY, value)
 
-static_init() ->
-    put({?MODULE, 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'}, array:new(0, {default, undefined})),
-    ok.
-
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, booleanFactory}, 'BooleanFactory':getInstance()),
-    put({This, list}, undefined),
-    put({This, visitedList}, undefined),
-    put({This, 'MISSED_INFO'}, "Missed"),
-    put({This, animation}, 'TextAnimation':new(get({This, 'MISSED_INFO'}), 'AnimationBehavior':getInstance())),
-    put({This, myFontProcessor}, 'UpdateMyFontProcessor':new(This)),
-    put({This, totalVisited}, 0),
-    put({This, halfWidth}, 0),
-    put({This, fontHeight}, 0),
-    put({This, 'RED'}, (fun(Target_N71119) -> (get({Target_N71119, '$class'})):intValue(Target_N71119) end)(get({'BasicColorFactory':getInstance(), 'RED'}))),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :booleanFactory, nil)
+    JR.put(this, :list, nil)
+    JR.put(this, :visitedList, nil)
+    JR.put(this, :MISSED_INFO, nil)
+    JR.put(this, :animation, nil)
+    JR.put(this, :myFontProcessor, nil)
+    JR.put(this, :totalVisited, 0)
+    JR.put(this, :halfWidth, 0)
+    JR.put(this, :fontHeight, 0)
+    JR.put(this, :RED, 0)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :booleanFactory, BooleanFactory.jm_getInstance())
+        
+        
+        JR.put(this, :MISSED_INFO, "Missed")
+        JR.put(this, :animation, TextAnimation.jnew(JR.get(this, :MISSED_INFO), AnimationBehavior.jm_getInstance()))
+        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.put(this, :totalVisited, 0)
+        JR.put(this, :halfWidth, 0)
+        JR.put(this, :fontHeight, 0)
+        JR.put(this, :RED, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, []))
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, list}, 'BasicArrayListD':new()),
-        put({This, visitedList}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):init(This).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.put(this, :visitedList, BasicArrayListD.jnew())
+        JR.call(this, :jm_init, [])
+    end)
+  end
 
-updateMeasurement(This, Graphics) ->
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, fontHeight}, (get({Font, '$class'})):getHeight(Font)),
-        put({This, myFontProcessor}, 'MyFontProcessor':getInstance()).
 
-getTotalVisited(This) ->
-        get({This, totalVisited}).
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+    end)
+  end
 
-getTotalNotVisited(This) ->
-        ((get({This, '$class'})):getSize(This) - get({This, totalVisited})).
 
-getSize(This) ->
-        (get({get({This, list}), '$class'})):size(get({This, list})).
+  def jm_getTotalVisited(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :totalVisited)})
+    end)
+  end
 
-trackAll(This, List) ->
-        Size = (get({List, '$class'})):size(List),
-        (get({get({This, list}), '$class'})):ensureCapacity(get({This, list}), Size),
-        (get({get({This, visitedList}), '$class'})):ensureCapacity(get({This, visitedList}), Size),
-        put({local, geographicMapCellPosition}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, geographicMapCellPosition}, (get({List, '$class'})):get(List, Index)),
-            (get({This, '$class'})):track(This, get({local, geographicMapCellPosition}))
-        end, lists:seq(0, Size - 1)).
 
-track(This, GeographicMapCellPosition) ->
-        case (not (get({get({This, list}), '$class'})):contains(get({This, list}), GeographicMapCellPosition)) of
-            true ->
-            (get({get({This, list}), '$class'})):add(get({This, list}), GeographicMapCellPosition),
-            (get({get({This, visitedList}), '$class'})):add(get({This, visitedList}), get({get({This, booleanFactory}), 'FALSE'}));
-            false -> ok
-        end.
+  def jm_getTotalNotVisited(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.int32(JR.call(this, :jm_getSize, []) - JR.get(this, :totalVisited))})
+    end)
+  end
 
-getTracked(This) ->
-        get({This, list}).
 
-getVisited(This) ->
-        get({This, visitedList}).
+  def jm_getSize(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.call(JR.get(this, :list), :jm_size, [])})
+    end)
+  end
 
-getAfterIfNotLast(This, GeographicMapCellPosition) ->
-        try
-        LocalList = get({This, list}),
-        Index = (get({LocalList, '$class'})):indexOf(LocalList, GeographicMapCellPosition),
-        case ((get({LocalList, '$class'})):size(LocalList) > (Index + 1)) of
-            true ->
-            throw({'$return', (get({LocalList, '$class'})):get(LocalList, (Index + 1))});
-            false -> ok
-        end,
-        GeographicMapCellPosition
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-getFirstUnvisited(This) ->
-        try
-        LocalList = get({This, list}),
-        LocalVisitedList = get({This, visitedList}),
-        Size = (get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-        put({local, value}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, value}, (get({get({This, visitedList}), '$class'})):get(get({This, visitedList}), Index)),
-            case (get({local, value}) =:= get({get({This, booleanFactory}), 'FALSE'})) of
-                true ->
-                throw({'$return', (get({LocalList, '$class'})):get(LocalList, Index)});
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        (get({LocalList, '$class'})):get(LocalList, 0)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_trackAll(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.call(JR.get(this, :list), :jm_ensureCapacity, [JR.lget(f, :size)])
+        JR.call(JR.get(this, :visitedList), :jm_ensureCapacity, [JR.lget(f, :size)])
+        JR.lset(f, :geographicMapCellPosition, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            JR.call(this, :jm_track, [JR.lget(f, :geographicMapCellPosition)])
+        end)
+    end)
+  end
 
-getFirstUnvisitedIndex(This) ->
-        try
-        LocalVisitedList = get({This, visitedList}),
-        Size = (get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-        put({local, value}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, value}, (get({get({This, visitedList}), '$class'})):get(get({This, visitedList}), Index)),
-            case (get({local, value}) =:= get({get({This, booleanFactory}), 'FALSE'})) of
-                true ->
-                throw({'$return', Index});
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        0
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-getInPathButNotTracked(This, PathList) ->
-        InPathButNotTrackedList = 'BasicArrayListD':new(),
-        LocalList = get({This, list}),
-        Size = (get({PathList, '$class'})):size(PathList),
-        put({local, geographicMapCellPosition}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, geographicMapCellPosition}, (get({PathList, '$class'})):get(PathList, Index)),
-            case (not (get({LocalList, '$class'})):contains(LocalList, get({local, geographicMapCellPosition}))) of
-                true ->
-                (get({InPathButNotTrackedList, '$class'})):add(InPathButNotTrackedList, get({local, geographicMapCellPosition}));
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        InPathButNotTrackedList.
-
-isVisited(This, GeographicMapCellPosition) ->
-        try
-        Index = (get({get({This, list}), '$class'})):indexOf(get({This, list}), GeographicMapCellPosition),
-        case (Index =/= (-1)) of
-            true ->
-            Value = (get({get({This, visitedList}), '$class'})):get(get({This, visitedList}), Index),
-            case (Value =:= get({get({This, booleanFactory}), 'TRUE'})) of
-                true ->
-                throw({'$return', true});
-                false -> ok
-            end;
-            false ->
-            ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-visit(This, GeographicMapCellPosition) ->
-        try
-        Index = (get({get({This, list}), '$class'})):indexOf(get({This, list}), GeographicMapCellPosition),
-        put({local, value}, undefined),
-        case (Index =/= (-1)) of
-            true ->
-            put({local, value}, (get({get({This, visitedList}), '$class'})):get(get({This, visitedList}), Index)),
-            TRUE = get({get({This, booleanFactory}), 'TRUE'}),
-            case (get({local, value}) =/= TRUE) of
-                true ->
-                (get({get({This, visitedList}), '$class'})):set(get({This, visitedList}), Index, TRUE),
-                put({This, totalVisited}, get({This, totalVisited}) + 1),
-                throw({'$return', true});
-                false -> ok
-            end;
-            false ->
-            ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-isAllVisited(This) ->
-        try
-        case (get({This, totalVisited}) =:= ((get({This, '$class'})):getSize(This) - 1)) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+  def jm_track(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        if !JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :geographicMapCellPosition)]) do
+            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
+            JR.call(JR.get(this, :visitedList), :jm_add, [JR.get(JR.get(this, :booleanFactory), :FALSE)])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-isAllVisited2(This) ->
-        try
-        case (get({This, totalVisited}) =:= (get({This, '$class'})):getSize(This)) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+
+  def jm_getTracked(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :list)})
+    end)
+  end
+
+
+  def jm_getVisited(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :visitedList)})
+    end)
+  end
+
+
+  def jm_getAfterIfNotLast(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :localList, JR.get(this, :list))
+        JR.lset(f, :index, JR.call(JR.lget(f, :localList), :jm_indexOf, [JR.lget(f, :geographicMapCellPosition)]))
+        if (JR.call(JR.lget(f, :localList), :jm_size, []) > JR.int32(JR.lget(f, :index) + 1)) do
+            throw({:jreturn, JR.call(JR.lget(f, :localList), :jm_get, [JR.int32(JR.lget(f, :index) + 1)])})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        throw({:jreturn, JR.lget(f, :geographicMapCellPosition)})
+    end)
+  end
 
-% throws Exception
-isPortionVisited(This, BasicDecimal) ->
-        try
-        Size = (get({This, '$class'})):getSize(This),
-        NumberRequired = (((Size bsl (get({BasicDecimal, '$class'})):getScaledFactor(BasicDecimal))) div trunc((get({BasicDecimal, '$class'})):getUnscaled(BasicDecimal))),
-        NumberNotVisited = (((get({This, '$class'})):getSize(This) - 1) - get({This, totalVisited})),
-        case ((Size - NumberNotVisited) > NumberRequired) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+
+  def jm_getFirstUnvisited(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :localList, JR.get(this, :list))
+        JR.lset(f, :localVisitedList, JR.get(this, :visitedList))
+        JR.lset(f, :size, JR.call(JR.lget(f, :localVisitedList), :jm_size, []))
+        JR.lset(f, :value, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :value, JR.call(JR.get(this, :visitedList), :jm_get, [JR.lget(f, :index)]))
+            if (JR.lget(f, :value) == JR.get(JR.get(this, :booleanFactory), :FALSE)) do
+                throw({:jreturn, JR.call(JR.lget(f, :localList), :jm_get, [JR.lget(f, :index)])})
+            end
+        end)
+        throw({:jreturn, JR.call(JR.lget(f, :localList), :jm_get, [0])})
+    end)
+  end
+
+
+  def jm_getFirstUnvisitedIndex(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :localVisitedList, JR.get(this, :visitedList))
+        JR.lset(f, :size, JR.call(JR.lget(f, :localVisitedList), :jm_size, []))
+        JR.lset(f, :value, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :value, JR.call(JR.get(this, :visitedList), :jm_get, [JR.lget(f, :index)]))
+            if (JR.lget(f, :value) == JR.get(JR.get(this, :booleanFactory), :FALSE)) do
+                throw({:jreturn, JR.lget(f, :index)})
+            end
+        end)
+        throw({:jreturn, 0})
+    end)
+  end
+
+
+  def jm_getInPathButNotTracked(this, p_pathList) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathList, p_pathList)
+        JR.lset(f, :inPathButNotTrackedList, BasicArrayListD.jnew())
+        JR.lset(f, :localList, JR.get(this, :list))
+        JR.lset(f, :size, JR.call(JR.lget(f, :pathList), :jm_size, []))
+        JR.lset(f, :geographicMapCellPosition, nil)
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :pathList), :jm_get, [JR.lget(f, :index)]))
+            if !JR.call(JR.lget(f, :localList), :jm_contains, [JR.lget(f, :geographicMapCellPosition)]) do
+                JR.call(JR.lget(f, :inPathButNotTrackedList), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
+            end
+        end)
+        throw({:jreturn, JR.lget(f, :inPathButNotTrackedList)})
+    end)
+  end
+
+
+  def jm_isVisited(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_indexOf, [JR.lget(f, :geographicMapCellPosition)]))
+        if (JR.lget(f, :index) != -1) do
+            JR.lset(f, :value, JR.call(JR.get(this, :visitedList), :jm_get, [JR.lget(f, :index)]))
+            if (JR.lget(f, :value) == JR.get(JR.get(this, :booleanFactory), :TRUE)) do
+                throw({:jreturn, true})
+            end
+        else
+            nil
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        throw({:jreturn, false})
+    end)
+  end
 
-% throws Exception
-reset(This) ->
-        LocalVisitedList = get({This, visitedList}),
-        LocalFalseBoolean = get({get({This, booleanFactory}), 'FALSE'}),
-        Size = (get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-        lists:foreach(fun(Index) ->
-            (get({LocalVisitedList, '$class'})):set(LocalVisitedList, Index, LocalFalseBoolean)
-        end, lists:seq((Size - 1), 0, -1)),
-        put({This, totalVisited}, 0).
 
-paintNotVisitedRelativeToPoint(This, Graphics, TiledLayer, Point) ->
-        X = ((get({Point, '$class'})):getX(Point) - (get({TiledLayer, '$class'})):getXP(TiledLayer)),
-        Y = ((get({Point, '$class'})):getY(Point) - (get({TiledLayer, '$class'})):getYP(TiledLayer)),
-        case (get({This, halfWidth}) =:= 0) of
-            true ->
-            put({This, halfWidth}, (((fun(Target_N70818) -> (get({Target_N70818, '$class'})):stringWidth(Target_N70818, get({This, 'MISSED_INFO'})) end)((get({Graphics, '$class'})):getFont(Graphics)) bsr 1)));
-            false -> ok
-        end,
-        Height = (2 * get({This, fontHeight})),
-        (get({get({This, animation}), '$class'})):paintXY(get({This, animation}), Graphics, (X + get({This, halfWidth})), (Y + (Height))).
+  def jm_visit(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_indexOf, [JR.lget(f, :geographicMapCellPosition)]))
+        JR.lset(f, :value, nil)
+        if (JR.lget(f, :index) != -1) do
+            JR.lset(f, :value, JR.call(JR.get(this, :visitedList), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :TRUE, JR.get(JR.get(this, :booleanFactory), :TRUE))
+            if (JR.lget(f, :value) != JR.lget(f, :TRUE)) do
+                JR.call(JR.get(this, :visitedList), :jm_set, [JR.lget(f, :index), JR.lget(f, :TRUE)])
+                JR.postinc(this, :totalVisited, 1)
+                throw({:jreturn, true})
+            end
+        else
+            nil
+        end
+        throw({:jreturn, false})
+    end)
+  end
 
-paintNotVisited(This, Graphics, GeographicMapInterface) ->
-        try
-            (get({get({This, myFontProcessor}), '$class'})):process(get({This, myFontProcessor}), Graphics),
-            (get({Graphics, '$class'})):setColor(Graphics, get({This, 'RED'})),
-            LocalVisitedList = get({This, visitedList}),
-            Size = (get({LocalVisitedList, '$class'})):size(LocalVisitedList),
-            put({local, geographicMapCellPosition}, undefined),
-            put({local, isCellVisitedBoolean}, undefined),
-            put({local, index}, Size),
-            (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-                put({local, geographicMapCellPosition}, (get({get({This, list}), '$class'})):get(get({This, list}), get({local, index}))),
-                put({local, isCellVisitedBoolean}, (get({LocalVisitedList, '$class'})):get(LocalVisitedList, get({local, index}))),
-                case (not (get({get({local, isCellVisitedBoolean}), '$class'})):booleanValue(get({local, isCellVisitedBoolean}))) of
-                    true ->
-                    (get({This, '$class'})):paintNotVisitedRelativeToPoint(This, Graphics, (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface), (get({get({local, geographicMapCellPosition}), '$class'})):getPoint(get({local, geographicMapCellPosition})));
-                    false -> ok
-                end,
-                Loop();
-            false -> ok end end)()
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "paintNotVisited", E)
-        end.
 
-init(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})),
-        (get({get({This, visitedList}), '$class'})):clear(get({This, visitedList})),
-        put({This, totalVisited}, 0).
+  def jm_isAllVisited(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :totalVisited) == JR.int32(JR.call(this, :jm_getSize, []) - 1)) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
+
+
+  def jm_isAllVisited2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :totalVisited) == JR.call(this, :jm_getSize, [])) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
+
+
+  def jm_isPortionVisited(this, p_basicDecimal) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :basicDecimal, p_basicDecimal)
+        JR.lset(f, :size, JR.call(this, :jm_getSize, []))
+        JR.lset(f, :numberRequired, div((JR.int32(Bitwise.bsl(JR.lget(f, :size), JR.call(JR.lget(f, :basicDecimal), :jm_getScaledFactor, [])))), JR.int32(JR.call(JR.lget(f, :basicDecimal), :jm_getUnscaled, []))))
+        JR.lset(f, :numberNotVisited, JR.int32(JR.int32(JR.call(this, :jm_getSize, []) - 1) - JR.get(this, :totalVisited)))
+        if (JR.int32(JR.lget(f, :size) - JR.lget(f, :numberNotVisited)) > JR.lget(f, :numberRequired)) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
+
+
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :localVisitedList, JR.get(this, :visitedList))
+        JR.lset(f, :localFalseBoolean, JR.get(JR.get(this, :booleanFactory), :FALSE))
+        JR.lset(f, :size, JR.call(JR.lget(f, :localVisitedList), :jm_size, []))
+        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.call(JR.lget(f, :localVisitedList), :jm_set, [JR.lget(f, :index), JR.lget(f, :localFalseBoolean)])
+        end)
+        JR.put(this, :totalVisited, 0)
+    end)
+  end
+
+
+  def jm_paintNotVisitedRelativeToPoint(this, p_graphics, p_tiledLayer, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :tiledLayer, p_tiledLayer)
+      JR.lset(f, :point, p_point)
+        JR.lset(f, :x, (JR.call(JR.lget(f, :point), :jm_getX, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getXP, [])))
+        JR.lset(f, :y, (JR.call(JR.lget(f, :point), :jm_getY, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getYP, [])))
+        if (JR.get(this, :halfWidth) == 0) do
+            JR.put(this, :halfWidth, (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.get(this, :MISSED_INFO)]), 1)))
+        end
+        JR.lset(f, :height, JR.int32(2 * JR.get(this, :fontHeight)))
+        JR.call(JR.get(this, :animation), :jm_paintXY, [JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :halfWidth)), JR.int32(JR.lget(f, :y) + (JR.lget(f, :height)))])
+    end)
+  end
+
+
+  def jm_paintNotVisited(this, p_graphics, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        try do
+            JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+            JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :RED)])
+            JR.lset(f, :localVisitedList, JR.get(this, :visitedList))
+            JR.lset(f, :size, JR.call(JR.lget(f, :localVisitedList), :jm_size, []))
+            JR.lset(f, :geographicMapCellPosition, nil)
+            JR.lset(f, :isCellVisitedBoolean, nil)
+            JR.lset(f, :index, JR.lget(f, :size))
+            JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+                JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
+                JR.lset(f, :isCellVisitedBoolean, JR.call(JR.lget(f, :localVisitedList), :jm_get, [JR.lget(f, :index)]))
+                if !JR.call(JR.lget(f, :isCellVisitedBoolean), :jm_booleanValue, []) do
+                    JR.call(this, :jm_paintNotVisitedRelativeToPoint, [JR.lget(f, :graphics), JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, [])])
+                end
+            end)
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "paintNotVisited", JR.lget(f, :e)])
+        end
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :list), :jm_clear, [])
+        JR.call(JR.get(this, :visitedList), :jm_clear, [])
+        JR.put(this, :totalVisited, 0)
+    end)
+  end
+end
+
 

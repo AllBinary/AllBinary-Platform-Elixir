@@ -15,6 +15,7 @@
 
 defmodule GameCommandCanvas do
   def jsuper(), do: MyCanvas
+  def jinterfaces(), do: [MenuListener, DisplayChangeEventListener, UpdateMyFontInterface]
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 
@@ -64,7 +65,13 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   end
 
 
-  def jinit(this, p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -91,12 +98,6 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
             end
         end
     end)
-  end
-
-  def jnew(p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 
@@ -187,7 +188,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   end
 
 
-  def jm_createRectangle(this, p_size) do
+  def jm_createRectangle(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -200,6 +201,8 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
         throw({:jreturn, JR.lget(f, :rectangle)})
     end)
   end
+
+  def jm_createRectangle(this, a1), do: JR.scall(MyCanvas, :jm_createRectangle, [this, a1])
 
 
   def jm_open(this) do
@@ -248,7 +251,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   end
 
 
-  def jm_keyPressed(this, p_keyCode) do
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -258,8 +261,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_keyPressed(this, a1), do: JR.scall(MyCanvas, :jm_keyPressed, [this, a1])
 
-  def jm_keyReleased(this, p_keyCode) do
+
+  def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -269,8 +274,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_keyReleased(this, a1), do: JR.scall(MyCanvas, :jm_keyReleased, [this, a1])
 
-  def jm_keyRepeated(this, p_keyCode) do
+
+  def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -280,8 +287,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_keyRepeated(this, a1), do: JR.scall(MyCanvas, :jm_keyRepeated, [this, a1])
 
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -293,8 +302,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(MyCanvas, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -305,8 +316,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_keyReleasedByDevice(this, a1, a2), do: JR.scall(MyCanvas, :jm_keyReleasedByDevice, [this, a1, a2])
 
-  def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -319,8 +332,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_keyRepeatedByDevice(this, a1, a2), do: JR.scall(MyCanvas, :jm_keyRepeatedByDevice, [this, a1, a2])
 
-  def jm_addGameKeyEvent(this, p_keyCode, p_deviceId, p_repeated) do
+
+  def jm_addGameKeyEvent(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -345,8 +360,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     end)
   end
 
+  def jm_addGameKeyEvent(this, a1, a2, a3), do: JR.scall(MyCanvas, :jm_addGameKeyEvent, [this, a1, a2, a3])
 
-  def jm_removeGameKeyEvent(this, p_keyCode, p_deviceId, p_repeated) do
+
+  def jm_removeGameKeyEvent(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -370,6 +387,8 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
         end
     end)
   end
+
+  def jm_removeGameKeyEvent(this, a1, a2, a3), do: JR.scall(MyCanvas, :jm_removeGameKeyEvent, [this, a1, a2, a3])
 
 
   def jm_paint(this, p_graphics) do

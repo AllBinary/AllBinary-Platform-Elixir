@@ -24,6 +24,12 @@ defmodule ImageArraySingletonAnimationInterfaceFactory do
   end
 
 
+  def jnew(p_imageArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageArray)
+    this
+  end
+
   def jinit(this, p_imageArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule ImageArraySingletonAnimationInterfaceFactory do
         SingletonAnimationInterfaceFactory.jinit(this, ImageArrayAnimation.jnew(JR.lget(f, :imageArray), AnimationBehavior.jm_getInstance()))
         ImageArraySingletonAnimationInterfaceFactory.jinitfields(this)
     end)
-  end
-
-  def jnew(p_imageArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_imageArray)
-    this
   end
 end
 

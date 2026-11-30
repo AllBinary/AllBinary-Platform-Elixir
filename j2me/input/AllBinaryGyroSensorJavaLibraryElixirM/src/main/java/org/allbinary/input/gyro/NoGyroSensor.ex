@@ -15,6 +15,7 @@
 
 defmodule NoGyroSensor do
   def jsuper(), do: AllBinaryOrientationSensor
+  def jinterfaces(), do: [AllBinarySensorListener]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,6 +25,12 @@ defmodule NoGyroSensor do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +39,6 @@ defmodule NoGyroSensor do
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

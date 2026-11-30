@@ -1,50 +1,76 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.capital.event
-% import org.allbinary.game.identification.Group
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
 
--module('CapitalEventHandlerFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule CapitalEventHandlerFactory do
+  def jsuper(), do: JObject
+def jstatic_capitalEventHandlerArray(), do: JR.static_get(__MODULE__, :capitalEventHandlerArray, fn -> JR.anew(10, nil) end)
+  def jstatic_set_capitalEventHandlerArray(value), do: JR.static_put(__MODULE__, :capitalEventHandlerArray, value)
 
-static_init() ->
-    put({?MODULE, capitalEventHandlerArray}, array:new(10, {default, undefined})),
-        lists:foreach(fun(Index) ->
-            put({'CapitalEventHandlerFactory', capitalEventHandlerArray}, array:set(Index, 'CapitalEventHandler':new(), get({'CapitalEventHandlerFactory', capitalEventHandlerArray})))
-        end, lists:seq((array:size(get({'CapitalEventHandlerFactory', capitalEventHandlerArray})) - 1), 0, -1)),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
-
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance(GroupInterface) ->
-        GroupId = trunc((get({GroupInterface, '$class'})):getGroupId(GroupInterface)),
-        array:get(GroupId, get({'CapitalEventHandlerFactory', capitalEventHandlerArray})).
+  # Java initializer
+  def jstatic_initializer() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :index, JR.int32(JR.alength(CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray()) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.aset(CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray(), JR.lget(f, :index), CapitalEventHandler.jnew())
+        end)
+    end)
+  end
 
-removeAll() ->
-        lists:foreach(fun(Index) ->
-            (fun(Target_N66016) -> (get({Target_N66016, '$class'})):removeAllListeners(Target_N66016) end)(array:get(Index, get({'CapitalEventHandlerFactory', capitalEventHandlerArray})))
-        end, lists:seq((array:size(get({'CapitalEventHandlerFactory', capitalEventHandlerArray})) - 1), 0, -1)).
+
+  def jm_getInstance(p_groupInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :groupInterface, p_groupInterface)
+        JR.lset(f, :groupId, JR.int32(JR.call(JR.lget(f, :groupInterface), :jm_getGroupId, [])))
+        throw({:jreturn, JR.aget(CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray(), JR.lget(f, :groupId))})
+    end)
+  end
+
+
+  def jm_removeAll() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :index, JR.int32(JR.alength(CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray()) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.call(JR.aget(CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray(), JR.lget(f, :index)), :jm_removeAllListeners, [])
+        end)
+    end)
+  end
+end
+
 

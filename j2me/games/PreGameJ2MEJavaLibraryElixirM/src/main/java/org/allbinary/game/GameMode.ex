@@ -32,7 +32,13 @@ def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew
   end
 
 
-  def jinit(this, p_name) do
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,14 +49,8 @@ def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew
     end)
   end
 
-  def jnew(p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name)
-    this
-  end
 
-
-  def jm_setName(this, p_name) do
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

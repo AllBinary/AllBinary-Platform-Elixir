@@ -15,6 +15,7 @@
 
 defmodule J2SECacheInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AutomaticCacheInterface]
 
 
   def jm_keySet(this) do

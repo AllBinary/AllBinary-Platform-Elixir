@@ -15,6 +15,7 @@
 
 defmodule CustomTextBoxIndexedAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -30,7 +31,13 @@ defmodule CustomTextBoxIndexedAnimationFactory do
   end
 
 
-  def jinit(this, p_fontSize, p_maxLength) do
+  def jnew(p_fontSize, p_maxLength) when is_integer(p_fontSize) and is_integer(p_maxLength) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_fontSize, p_maxLength)
+    this
+  end
+
+  def jinit(this, p_fontSize, p_maxLength) when is_integer(p_fontSize) and is_integer(p_maxLength) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,14 +51,8 @@ defmodule CustomTextBoxIndexedAnimationFactory do
     end)
   end
 
-  def jnew(p_fontSize, p_maxLength) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_fontSize, p_maxLength)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

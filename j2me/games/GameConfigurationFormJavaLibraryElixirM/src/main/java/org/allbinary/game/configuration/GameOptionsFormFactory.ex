@@ -28,6 +28,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameOptio
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameOptio
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -54,7 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameOptio
   end
 
 
-  def jm_init(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jm_init(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

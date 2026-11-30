@@ -17,7 +17,7 @@ defmodule KeyInterface do
   def jsuper(), do: JObject
 
 
-  def jm_keyPressed(this, p_keyCode) do
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -28,7 +28,7 @@ defmodule KeyInterface do
   end
 
 
-  def jm_keyReleased(this, p_keyCode) do
+  def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -39,7 +39,7 @@ defmodule KeyInterface do
   end
 
 
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -51,7 +51,7 @@ defmodule KeyInterface do
   end
 
 
-  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) do
+  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

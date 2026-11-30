@@ -30,7 +30,13 @@ def jstatic_TIME(), do: JR.static_get(__MODULE__, :TIME, fn -> JR.call(SmallInte
   end
 
 
-  def jinit(this, p_delay, p_ownerLayerInterface, p_gameInput) do
+  def jnew(p_delay, p_ownerLayerInterface, p_gameInput) when is_integer(p_delay) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_delay, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
+  def jinit(this, p_delay, p_ownerLayerInterface, p_gameInput) when is_integer(p_delay) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +47,6 @@ def jstatic_TIME(), do: JR.static_get(__MODULE__, :TIME, fn -> JR.call(SmallInte
         TimedFireAI.jinitfields(this)
         JR.put(this, :delay, JR.lget(f, :delay))
     end)
-  end
-
-  def jnew(p_delay, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_delay, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

@@ -26,6 +26,12 @@ defmodule NextUnremoveableProcessor do
   end
 
 
+  def jnew(p_updateMeasurementProcessor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_updateMeasurementProcessor)
+    this
+  end
+
   def jinit(this, p_updateMeasurementProcessor) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule NextUnremoveableProcessor do
       jinitfields(this)
         JR.put(this, :updateMeasurementProcessor, JR.lget(f, :updateMeasurementProcessor))
     end)
-  end
-
-  def jnew(p_updateMeasurementProcessor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_updateMeasurementProcessor)
-    this
   end
 
 

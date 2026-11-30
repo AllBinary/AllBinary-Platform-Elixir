@@ -30,6 +30,12 @@ defmodule BottomToTopImageAnimation do
   end
 
 
+  def jnew(p_image, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_image, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -40,12 +46,6 @@ defmodule BottomToTopImageAnimation do
         BottomToTopImageAnimation.jinitfields(this)
         JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
     end)
-  end
-
-  def jnew(p_image, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_image, p_animationBehavior)
-    this
   end
 
 
@@ -71,7 +71,7 @@ defmodule BottomToTopImageAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -81,6 +81,8 @@ defmodule BottomToTopImageAnimation do
         JR.call(this, :jm_update, [])
     end)
   end
+
+  def jm_setFrame(this, a1), do: JR.scall(ImageSegmentAnimation, :jm_setFrame, [this, a1])
 
 
   def jm_update(this) do
@@ -94,7 +96,7 @@ defmodule BottomToTopImageAnimation do
   end
 
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -105,6 +107,8 @@ defmodule BottomToTopImageAnimation do
         JR.call(JR.lget(f, :graphics), :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.get(this, :startHeight), JR.call(this, :jm_getDrawWidth, []), JR.get(this, :currentHeight), Sprite.jstatic_TRANS_NONE(), JR.lget(f, :x), JR.int32(JR.lget(f, :y) + JR.get(this, :startHeight)), JR.get(this, :anchor)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageSegmentAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

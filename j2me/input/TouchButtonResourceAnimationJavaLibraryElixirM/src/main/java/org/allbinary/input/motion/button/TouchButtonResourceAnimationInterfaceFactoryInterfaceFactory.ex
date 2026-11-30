@@ -33,7 +33,13 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jinit(this, p_name) do
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,14 +49,8 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
     end)
   end
 
-  def jnew(p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name)
-    this
-  end
 
-
-  def jm_init(this, p_level) do
+  def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -60,8 +60,10 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
     end)
   end
 
+  def jm_init(this, a1), do: JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_init, [this, a1])
 
-  def jm_initImageCache(this, p_imageCache, p_level) do
+
+  def jm_initImageCache(this, p_imageCache, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -145,8 +147,10 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
     end)
   end
 
+  def jm_initImageCache(this, a1, a2), do: JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_initImageCache, [this, a1, a2])
 
-  def jm_isLoadingLevel(this, p_level) do
+
+  def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -160,6 +164,8 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
         end
     end)
   end
+
+  def jm_isLoadingLevel(this, a1), do: JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_isLoadingLevel, [this, a1])
 
 
   def jm_isFeature(this) do

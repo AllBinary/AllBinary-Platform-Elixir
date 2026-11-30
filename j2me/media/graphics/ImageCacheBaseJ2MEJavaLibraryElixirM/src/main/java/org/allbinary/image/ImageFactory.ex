@@ -47,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageFact
   end
 
 
-  def jm_createImageUrl(this, p_url) do
+  def jm_createImageUrl(this, p_url) when (is_binary(p_url) or is_nil(p_url)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageFact
   end
 
 
-  def jm_createImage(this, p_caller, p_width, p_height) do
+  def jm_createImage(this, p_caller, p_width, p_height) when (is_binary(p_caller) or is_nil(p_caller)) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

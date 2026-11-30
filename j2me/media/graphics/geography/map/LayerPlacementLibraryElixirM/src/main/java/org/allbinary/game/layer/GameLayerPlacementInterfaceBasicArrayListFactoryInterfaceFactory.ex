@@ -17,7 +17,7 @@ defmodule GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory do
   def jsuper(), do: JObject
 
 
-  def jm_getInstance(this, p_level) do
+  def jm_getInstance(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

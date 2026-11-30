@@ -70,7 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadFac
   end
 
 
-  def jm_getInstanceType(this, p_runnable, p_type) do
+  def jm_getInstanceType(this, p_runnable, p_type) when is_integer(p_type) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

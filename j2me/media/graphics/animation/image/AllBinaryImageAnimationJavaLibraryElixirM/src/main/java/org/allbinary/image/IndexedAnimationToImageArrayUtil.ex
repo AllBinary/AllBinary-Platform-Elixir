@@ -35,7 +35,7 @@ defmodule IndexedAnimationToImageArrayUtil do
   end
 
 
-  def jm_getInstance(p_width, p_height, p_sequentialAnimationInterface) do
+  def jm_getInstance(p_width, p_height, p_sequentialAnimationInterface) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

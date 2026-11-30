@@ -15,6 +15,7 @@
 
 defmodule BaseGameInitialization do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [GameInitializationInterface]
 def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL_BASE_GAME_INITIALIZATION, fn -> BaseGameInitialization.jnew(JR.anew(0, nil), 0) end)
   def jstatic_set_NULL_BASE_GAME_INITIALIZATION(value), do: JR.static_put(__MODULE__, :NULL_BASE_GAME_INITIALIZATION, value)
 
@@ -44,7 +45,13 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   end
 
 
-  def jinit(this, p_resourceInitializationArray, p_portion) do
+  def jnew(p_resourceInitializationArray, p_portion) when is_integer(p_portion) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_resourceInitializationArray, p_portion)
+    this
+  end
+
+  def jinit(this, p_resourceInitializationArray, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -57,14 +64,8 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
     end)
   end
 
-  def jnew(p_resourceInitializationArray, p_portion) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_resourceInitializationArray, p_portion)
-    this
-  end
 
-
-  def jm_initKey(this, p_portion) do
+  def jm_initKey(this, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,7 +76,7 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   end
 
 
-  def jm_initKeyMapping(this, p_abeClientInformation, p_portion) do
+  def jm_initKeyMapping(this, p_abeClientInformation, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,7 +92,7 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   end
 
 
-  def jm_init(this, p_abeClientInformation, p_commandListener, p_level) do
+  def jm_init(this, p_abeClientInformation, p_commandListener, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -124,7 +125,7 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   end
 
 
-  def jm_resourceInitialization(this, p_level) do
+  def jm_resourceInitialization(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -181,7 +182,7 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   end
 
 
-  def jm_setGameInitialized(this, p_gameInitialized) do
+  def jm_setGameInitialized(this, p_gameInitialized) when is_boolean(p_gameInitialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -212,7 +213,7 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   end
 
 
-  def jm_setInitialized(this, p_initialized) do
+  def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule GameKeyCompleteMotionGestureInputEvent do
   def jsuper(), do: CompleteMotionGestureInputEvent
+  def jinterfaces(), do: [GameKeyEventSourceInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,7 +29,13 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
   end
 
 
-  def jinit(this, p_name, p_motionGestureInput, p_inputToGameKeyMapping) do
+  def jnew(p_name, p_motionGestureInput, p_inputToGameKeyMapping) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_motionGestureInput, p_inputToGameKeyMapping)
+    this
+  end
+
+  def jinit(this, p_name, p_motionGestureInput, p_inputToGameKeyMapping) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +45,6 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
         CompleteMotionGestureInputEvent.jinit(this, JR.lget(f, :name), JR.lget(f, :motionGestureInput))
         GameKeyCompleteMotionGestureInputEvent.jinitfields(this)
     end)
-  end
-
-  def jnew(p_name, p_motionGestureInput, p_inputToGameKeyMapping) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_motionGestureInput, p_inputToGameKeyMapping)
-    this
   end
 
 

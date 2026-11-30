@@ -26,7 +26,13 @@ defmodule StringLocationPaintable do
   end
 
 
-  def jinit(this, p_value) do
+  def jnew(p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_value)
+    this
+  end
+
+  def jinit(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,14 +43,8 @@ defmodule StringLocationPaintable do
     end)
   end
 
-  def jnew(p_value) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_value)
-    this
-  end
 
-
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,6 +55,8 @@ defmodule StringLocationPaintable do
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :value), JR.lget(f, :x), JR.lget(f, :y), 0])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(LocationPaintable, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

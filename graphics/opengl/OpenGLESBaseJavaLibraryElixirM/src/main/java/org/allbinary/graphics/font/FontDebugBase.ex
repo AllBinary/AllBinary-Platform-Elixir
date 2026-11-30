@@ -37,7 +37,7 @@ def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> F
   end
 
 
-  def jm_debugMetrics(this, p_currentFont, p_convertedTextSize, p_displayMetrics, p_stringBuffer) do
+  def jm_debugMetrics(this, p_currentFont, p_convertedTextSize, p_displayMetrics, p_stringBuffer) when is_number(p_convertedTextSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -51,7 +51,7 @@ def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> F
   end
 
 
-  def jm_debugDpi(this, p_densityDpi, p_stringBuffer) do
+  def jm_debugDpi(this, p_densityDpi, p_stringBuffer) when is_integer(p_densityDpi) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,7 +63,7 @@ def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> F
   end
 
 
-  def jm_debugDimension(this, p_currentFont, p_convertedTextSize, p_longestDimensionTotalPixels, p_stringBuffer) do
+  def jm_debugDimension(this, p_currentFont, p_convertedTextSize, p_longestDimensionTotalPixels, p_stringBuffer) when is_number(p_convertedTextSize) and is_integer(p_longestDimensionTotalPixels) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

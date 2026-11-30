@@ -24,7 +24,13 @@ defmodule BasicArrayListS do
   end
 
 
-  def jinit(this, p_size) do
+  def jnew(p_size) when is_integer(p_size) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_size)
+    this
+  end
+
+  def jinit(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -36,12 +42,6 @@ defmodule BasicArrayListS do
         end
         JR.put(this, :objectArray, JR.anew(JR.lget(f, :size), nil))
     end)
-  end
-
-  def jnew(p_size) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_size)
-    this
   end
 end
 

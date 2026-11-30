@@ -5,7 +5,7 @@ defmodule XmlRpcHandler do
   def jsuper(), do: JObject
 
 
-  def jm_execute(this, p_method, p_params) do
+  def jm_execute(this, p_method, p_params) when (is_binary(p_method) or is_nil(p_method)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

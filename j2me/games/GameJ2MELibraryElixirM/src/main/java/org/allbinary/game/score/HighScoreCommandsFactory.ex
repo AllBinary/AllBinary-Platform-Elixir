@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HighScore
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +48,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HighScore
         HighScoreCommandsBaseFactory.jinit(this, JR.afrom([JR.get(HighScoreCommands.jm_getInstance(), :PERSONAL), JR.get(HighScoreCommands.jm_getInstance(), :WORLD)]))
         HighScoreCommandsFactory.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

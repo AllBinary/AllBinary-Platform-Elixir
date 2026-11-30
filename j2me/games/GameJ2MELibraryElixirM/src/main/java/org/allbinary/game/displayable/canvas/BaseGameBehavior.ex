@@ -164,7 +164,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   end
 
 
-  def jm_setHighScore(this, p_abeClientInformation, p_allBinaryGameCanvas, p_name, p_score, p_autoSubmit, p_isLast) do
+  def jm_setHighScore(this, p_abeClientInformation, p_allBinaryGameCanvas, p_name, p_score, p_autoSubmit, p_isLast) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) and is_boolean(p_autoSubmit) and is_boolean(p_isLast) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -178,6 +178,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
         JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_setHighScore2, [JR.lget(f, :abeClientInformation), JR.lget(f, :name), JR.lget(f, :score), JR.lget(f, :autoSubmit), JR.lget(f, :isLast)])
     end)
   end
+
+  def jm_setHighScore(this, a1, a2, a3, a4, a5, a6), do: JR.scall(DemoGameBehavior, :jm_setHighScore, [this, a1, a2, a3, a4, a5, a6])
 end
 
 

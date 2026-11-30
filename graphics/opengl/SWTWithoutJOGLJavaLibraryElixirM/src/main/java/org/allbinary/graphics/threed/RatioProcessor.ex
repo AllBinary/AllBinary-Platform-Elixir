@@ -35,7 +35,7 @@ defmodule RatioProcessor do
   end
 
 
-  def jm_setCustom(this, p_width, p_height, p_ratio) do
+  def jm_setCustom(this, p_width, p_height, p_ratio) when is_integer(p_width) and is_integer(p_height) and is_number(p_ratio) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

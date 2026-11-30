@@ -35,7 +35,7 @@ defmodule IconLayerFactory do
   end
 
 
-  def jm_getInstance(p_animationInterface, p_width, p_height) do
+  def jm_getInstance(p_animationInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f

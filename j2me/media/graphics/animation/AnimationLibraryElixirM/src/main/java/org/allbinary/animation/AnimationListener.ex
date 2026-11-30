@@ -15,6 +15,7 @@
 
 defmodule AnimationListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onEnd(this) do

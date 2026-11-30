@@ -24,7 +24,13 @@ defmodule PCGameKey do
   end
 
 
-  def jinit(this, p_keyCode, p_name) do
+  def jnew(p_keyCode, p_name) when is_integer(p_keyCode) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_keyCode, p_name)
+    this
+  end
+
+  def jinit(this, p_keyCode, p_name) when is_integer(p_keyCode) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ defmodule PCGameKey do
     end)
   end
 
-  def jnew(p_keyCode, p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_keyCode, p_name)
-    this
-  end
-
 
   def jm_toString(this) do
     JR.method(fn ->
@@ -56,7 +56,7 @@ defmodule PCGameKey do
   end
 
 
-  def jm_getString(p_keyCode) do
+  def jm_getString(p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -69,6 +69,8 @@ defmodule PCGameKey do
         end
     end)
   end
+
+  def jm_getString(a1), do: JR.scall(Input, :jm_getString, [a1])
 end
 
 

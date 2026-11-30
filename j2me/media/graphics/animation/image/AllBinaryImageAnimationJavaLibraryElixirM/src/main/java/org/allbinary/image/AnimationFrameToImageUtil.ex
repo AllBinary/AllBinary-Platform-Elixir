@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
   end
 
 
-  def jm_getInstanceTranslate(this, p_width, p_height, p_animationInterface) do
+  def jm_getInstanceTranslate(this, p_width, p_height, p_animationInterface) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -66,7 +66,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
   end
 
 
-  def jm_getInstanceWH(this, p_width, p_height, p_animationInterface) do
+  def jm_getInstanceWH(this, p_width, p_height, p_animationInterface) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

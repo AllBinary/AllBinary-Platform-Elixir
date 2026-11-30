@@ -15,6 +15,7 @@
 
 defmodule AllBinaryGameCanvas do
   def jsuper(), do: RunnableCanvas
+  def jinterfaces(), do: [AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface]
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
@@ -186,7 +187,13 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jinit(this, p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) do
+  def jnew(p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) when is_boolean(p_buffered) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) when is_boolean(p_buffered) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -213,12 +220,6 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.call(this, :jm_initSpecialPaint, [])
         JR.call(DisplayChangeEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
-  end
-
-  def jnew(p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
-    this
   end
 
 
@@ -607,7 +608,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_init(this, p_gameLayerManager, p_buffered) do
+  def jm_init(this, p_gameLayerManager, p_buffered) when is_boolean(p_buffered) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -644,8 +645,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_init(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_init, [this, a1, a2])
 
-  def jm_notifyIntermission(this, p_enable) do
+
+  def jm_notifyIntermission(this, p_enable) when is_boolean(p_enable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -663,6 +666,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         end
     end)
   end
+
+  def jm_notifyIntermission(this, a1), do: JR.scall(RunnableCanvas, :jm_notifyIntermission, [this, a1])
 
 
   def jm_mediaInit(this) do
@@ -927,7 +932,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_setGameOver(this, p_gameOver) do
+  def jm_setGameOver(this, p_gameOver) when is_boolean(p_gameOver) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -936,6 +941,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :gameOver, JR.lget(f, :gameOver))
     end)
   end
+
+  def jm_setGameOver(this, a1), do: JR.scall(RunnableCanvas, :jm_setGameOver, [this, a1])
 
 
   def jm_processGameOver(this) do
@@ -962,7 +969,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_setHighScoreSubmitted(this, p_highScoreSubmitted) do
+  def jm_setHighScoreSubmitted(this, p_highScoreSubmitted) when is_boolean(p_highScoreSubmitted) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -975,6 +982,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["isHighScoreSubmitted: "]), :jm_appendboolean, [JR.lget(f, :highScoreSubmitted)]), :jm_toString, []), this, "setHighScoreSubmitted"])
     end)
   end
+
+  def jm_setHighScoreSubmitted(this, a1), do: JR.scall(RunnableCanvas, :jm_setHighScoreSubmitted, [this, a1])
 
 
   def jm_getGameState(this) do
@@ -1102,7 +1111,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_buildGameInit(this, p_isPortion) do
+  def jm_buildGameInit(this, p_isPortion) when is_boolean(p_isPortion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1111,6 +1120,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         nil
     end)
   end
+
+  def jm_buildGameInit(this, a1), do: JR.scall(RunnableCanvas, :jm_buildGameInit, [this, a1])
 
 
   def jm_cleanupGame(this) do
@@ -1141,7 +1152,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_loadResources(this, p_level) do
+  def jm_loadResources(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1152,6 +1163,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.call(GameInitializedEventHandler.jm_getInstance(), :jm_fireEvent, [JR.lget(f, :gameInitializedEvent)])
     end)
   end
+
+  def jm_loadResources(this, a1), do: JR.scall(RunnableCanvas, :jm_loadResources, [this, a1])
 
 
   def jm_updateColor(this) do
@@ -1164,7 +1177,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_buildGame(this, p_portion) do
+  def jm_buildGame(this, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1211,6 +1224,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.call(JR.get(this, :gameBehavior), :jm_buildGame, [this])
     end)
   end
+
+  def jm_buildGame(this, a1), do: JR.scall(RunnableCanvas, :jm_buildGame, [this, a1])
 
 
   def jm_buildGame2(this) do
@@ -1403,7 +1418,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_keyPressed(this, p_keyCode) do
+  def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1413,8 +1428,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_keyPressed(this, a1), do: JR.scall(RunnableCanvas, :jm_keyPressed, [this, a1])
 
-  def jm_keyReleased(this, p_keyCode) do
+
+  def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1424,8 +1441,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_keyReleased(this, a1), do: JR.scall(RunnableCanvas, :jm_keyReleased, [this, a1])
 
-  def jm_keyRepeated(this, p_keyCode) do
+
+  def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1435,8 +1454,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_keyRepeated(this, a1), do: JR.scall(RunnableCanvas, :jm_keyRepeated, [this, a1])
 
-  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1447,8 +1468,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_keyPressedByDevice, [this, a1, a2])
 
-  def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1461,8 +1484,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_keyRepeatedByDevice(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_keyRepeatedByDevice, [this, a1, a2])
 
-  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) do
+
+  def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1473,8 +1498,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_keyReleasedByDevice(this, a1, a2), do: JR.scall(RunnableCanvas, :jm_keyReleasedByDevice, [this, a1, a2])
 
-  def jm_handleRawKey(this, p_keyCode, p_deviceId, p_repeated) do
+
+  def jm_handleRawKey(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1486,8 +1513,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_handleRawKey(this, a1, a2, a3), do: JR.scall(RunnableCanvas, :jm_handleRawKey, [this, a1, a2, a3])
 
-  def jm_endProgress(this, p_isProgress) do
+
+  def jm_endProgress(this, p_isProgress) when is_boolean(p_isProgress) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1504,6 +1533,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         throw({:jreturn, JR.lget(f, :portion)})
     end)
   end
+
+  def jm_endProgress(this, a1), do: JR.scall(RunnableCanvas, :jm_endProgress, [this, a1])
 
 
   def jm_processPlayingGame(this) do
@@ -1669,7 +1700,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_setRunning(this, p_running) do
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1696,6 +1727,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         end
     end)
   end
+
+  def jm_setRunning(this, a1), do: JR.scall(RunnableCanvas, :jm_setRunning, [this, a1])
 
 
   def jm_end(this) do
@@ -1727,7 +1760,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_createHighScore(this, p_score) do
+  def jm_createHighScore(this, p_score) when is_integer(p_score) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1738,8 +1771,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_createHighScore(this, a1), do: JR.scall(RunnableCanvas, :jm_createHighScore, [this, a1])
 
-  def jm_setHighScore(this, p_abeClientInformation, p_name, p_score, p_autoSubmit, p_isLast) do
+
+  def jm_setHighScore(this, p_abeClientInformation, p_name, p_score, p_autoSubmit, p_isLast) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) and is_boolean(p_autoSubmit) and is_boolean(p_isLast) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1753,8 +1788,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_setHighScore(this, a1, a2, a3, a4, a5), do: JR.scall(RunnableCanvas, :jm_setHighScore, [this, a1, a2, a3, a4, a5])
 
-  def jm_setHighScore2(this, p_abeClientInformation, p_name, p_score, p_autoSubmit, p_isLast) do
+
+  def jm_setHighScore2(this, p_abeClientInformation, p_name, p_score, p_autoSubmit, p_isLast) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) and is_boolean(p_autoSubmit) and is_boolean(p_isLast) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1775,6 +1812,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     end)
   end
 
+  def jm_setHighScore2(this, a1, a2, a3, a4, a5), do: JR.scall(RunnableCanvas, :jm_setHighScore2, [this, a1, a2, a3, a4, a5])
+
 
   def jm_getGameStateTimeHelper(this) do
     JR.method(fn ->
@@ -1786,7 +1825,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_setInitialized(this, p_initialized) do
+  def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -1795,6 +1834,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :initialized, JR.lget(f, :initialized))
     end)
   end
+
+  def jm_setInitialized(this, a1), do: JR.scall(RunnableCanvas, :jm_setInitialized, [this, a1])
 
 
   def jm_isInitialized(this) do
@@ -2031,7 +2072,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   end
 
 
-  def jm_setStartLevel(this, p_startLevel) do
+  def jm_setStartLevel(this, p_startLevel) when is_integer(p_startLevel) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -2040,6 +2081,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :startLevel, JR.lget(f, :startLevel))
     end)
   end
+
+  def jm_setStartLevel(this, a1), do: JR.scall(RunnableCanvas, :jm_setStartLevel, [this, a1])
 
 
   def jm_setTouchButtonsPaintable(this, p_touchButtonsPaintable) do

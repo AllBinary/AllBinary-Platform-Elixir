@@ -3,6 +3,7 @@
 
 defmodule CustomCustomItem do
   def jsuper(), do: ABCustomItem
+  def jinterfaces(), do: [UpdateMyFontInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -16,7 +17,13 @@ defmodule CustomCustomItem do
   end
 
 
-  def jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor) do
+  def jnew(p_label, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -26,12 +33,6 @@ defmodule CustomCustomItem do
         ABCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
         CustomCustomItem.jinitfields(this)
     end)
-  end
-
-  def jnew(p_label, p_backgroundBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

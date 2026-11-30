@@ -48,6 +48,12 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
+  def jnew(p_backgroundBasicColor, p_foregroundBasicColor, p_gameInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_backgroundBasicColor, p_foregroundBasicColor, p_gameInfo)
+    this
+  end
+
   def jinit(this, p_backgroundBasicColor, p_foregroundBasicColor, p_gameInfo) do
     JR.method(fn ->
       f = JR.frame()
@@ -64,12 +70,6 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
         JR.put(JR.lget(f, :itemColorFactory), :PAINT, JR.call(JR.get(this, :foregroundBasicColor), :jm_intValue, []))
         JR.put(this, :gameInfo, JR.lget(f, :gameInfo))
     end)
-  end
-
-  def jnew(p_backgroundBasicColor, p_foregroundBasicColor, p_gameInfo) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_backgroundBasicColor, p_foregroundBasicColor, p_gameInfo)
-    this
   end
 
 

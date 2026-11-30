@@ -24,7 +24,13 @@ defmodule GPointCircularPool do
   end
 
 
-  def jinit(this, p_size) do
+  def jnew(p_size) when is_integer(p_size) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_size)
+    this
+  end
+
+  def jinit(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ defmodule GPointCircularPool do
             JR.aset(JR.get(this, :OBJECT_ARRAY), JR.lget(f, :index), CustomGPoint.jm_getInstance3(0, 0))
         end)
     end)
-  end
-
-  def jnew(p_size) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_size)
-    this
   end
 end
 

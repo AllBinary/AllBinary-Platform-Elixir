@@ -48,7 +48,13 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
   end
 
 
-  def jinit(this, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) do
+  def jnew(p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) when is_integer(p_highestLevel) and is_integer(p_currentLevel) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel)
+    this
+  end
+
+  def jinit(this, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) when is_integer(p_highestLevel) and is_integer(p_currentLevel) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -65,12 +71,6 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
         JR.put(this, :currentLevel, JR.lget(f, :currentLevel))
         JR.put(this, :playerType, JR.lget(f, :playerType))
     end)
-  end
-
-  def jnew(p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel)
-    this
   end
 
 
@@ -114,7 +114,7 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
   end
 
 
-  def jm_setHighestLevel(this, p_highestLevel) do
+  def jm_setHighestLevel(this, p_highestLevel) when is_integer(p_highestLevel) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -135,7 +135,7 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
   end
 
 
-  def jm_setCurrentLevel(this, p_currentLevel) do
+  def jm_setCurrentLevel(this, p_currentLevel) when is_integer(p_currentLevel) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

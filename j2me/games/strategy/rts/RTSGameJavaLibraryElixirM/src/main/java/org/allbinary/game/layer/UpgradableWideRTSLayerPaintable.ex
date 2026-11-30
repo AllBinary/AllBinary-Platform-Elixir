@@ -1,53 +1,92 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('UpgradableWideRTSLayerPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule UpgradableWideRTSLayerPaintable do
+  def jsuper(), do: RTSLayerCompositePaintable
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RTSLayerCompositePaintable', Function, Arguments).
-
-init_fields(This) ->
-    put({This, cost}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :cost, nil)
+        JR.put(this, :cost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+    nil
+  end
 
 
-new(UpgradableRTSLayerHudPaintable) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UpgradableRTSLayerHudPaintable),
-    This.
+  def jnew(p_upgradableRTSLayerHudPaintable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_upgradableRTSLayerHudPaintable)
+    this
+  end
 
-'$init'(This, UpgradableRTSLayerHudPaintable) ->
-        'RTSLayerCompositePaintable':'$init'(This, UpgradableRTSLayerHudPaintable),
-        init_fields(This).
+  def jinit(this, p_upgradableRTSLayerHudPaintable) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :upgradableRTSLayerHudPaintable, p_upgradableRTSLayerHudPaintable)
+        RTSLayerCompositePaintable.jinit(this, JR.lget(f, :upgradableRTSLayerHudPaintable))
+        UpgradableWideRTSLayerPaintable.jinitfields(this)
+    end)
+  end
 
-update(This, RtsLayer) ->
-        'RTSLayerCompositePaintable':update(This, RtsLayer),
-        (get({This, '$class'})):setCost(This, (fun(Target_N65865) -> (get({Target_N65865, '$class'})):toString(Target_N65865) end)((fun(Target_N65872) -> (get({Target_N65872, '$class'})):append(Target_N65872, (get({This, '$class'})):getDownGradeCost(This)) end)((fun(Target_N65879) -> (get({Target_N65879, '$class'})):append(Target_N65879, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N65886) -> (get({Target_N65886, '$class'})):append(Target_N65886, (get({This, '$class'})):getUpgradeCost(This)) end)('StringMaker':new()))))).
 
-paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawString(Graphics, (get({This, '$class'})):getCost(This), get({get({This, upgradableRTSLayerHudPaintable}), textX}), get({get({This, upgradableRTSLayerHudPaintable}), costY}), 0).
+  def jm_update(this, p_rtsLayer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :rtsLayer, p_rtsLayer)
+        RTSLayerCompositePaintable.jm_update(this, JR.lget(f, :rtsLayer))
+        JR.call(this, :jm_setCost, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(this, :jm_getUpgradeCost, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.call(this, :jm_getDownGradeCost, [])]), :jm_toString, [])])
+    end)
+  end
 
-setCost(This, Cost) when (is_list(Cost) orelse Cost =:= undefined) ->
-        put({This, cost}, Cost).
 
-getCost(This) ->
-        get({This, cost}).
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY), 0])
+    end)
+  end
+
+
+  def jm_setCost(this, p_cost) when (is_binary(p_cost) or is_nil(p_cost)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :cost, p_cost)
+        JR.put(this, :cost, JR.lget(f, :cost))
+    end)
+  end
+
+  def jm_setCost(this, a1), do: JR.scall(RTSLayerCompositePaintable, :jm_setCost, [this, a1])
+
+
+  def jm_getCost(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :cost)})
+    end)
+  end
+end
+
 

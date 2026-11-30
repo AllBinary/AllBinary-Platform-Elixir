@@ -48,7 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleIncr
   end
 
 
-  def jm_getAt(this, p_angleIncrement) do
+  def jm_getAt(this, p_angleIncrement) when is_integer(p_angleIncrement) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

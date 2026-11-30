@@ -30,7 +30,13 @@ defmodule CachePolicy do
   end
 
 
-  def jinit(this, p_name, p_maxTime, p_maxSize) do
+  def jnew(p_name, p_maxTime, p_maxSize) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_maxTime) and is_integer(p_maxSize) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_maxTime, p_maxSize)
+    this
+  end
+
+  def jinit(this, p_name, p_maxTime, p_maxSize) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_maxTime) and is_integer(p_maxSize) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -45,12 +51,6 @@ defmodule CachePolicy do
     end)
   end
 
-  def jnew(p_name, p_maxTime, p_maxSize) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_maxTime, p_maxSize)
-    this
-  end
-
 
   def jm_getMaxTime(this) do
     JR.method(fn ->
@@ -62,7 +62,7 @@ defmodule CachePolicy do
   end
 
 
-  def jm_setMaxTime(this, p_maxTime) do
+  def jm_setMaxTime(this, p_maxTime) when is_integer(p_maxTime) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -83,7 +83,7 @@ defmodule CachePolicy do
   end
 
 
-  def jm_setMaxSize(this, p_maxSize) do
+  def jm_setMaxSize(this, p_maxSize) when is_integer(p_maxSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

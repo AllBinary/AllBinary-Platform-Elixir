@@ -35,6 +35,12 @@ def jstatic_GAME_PERSISTANCE(), do: JR.static_get(__MODULE__, :GAME_PERSISTANCE,
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -42,12 +48,6 @@ def jstatic_GAME_PERSISTANCE(), do: JR.static_get(__MODULE__, :GAME_PERSISTANCE,
         KeyValuePersistance.jinit(this, JR.get(GamePersistanceStrings.jm_getInstance(), :SAVED_GAME_CONFIGURATION_RECORD_ID))
         GameConfigurationPersistanceSingleton.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 end
 

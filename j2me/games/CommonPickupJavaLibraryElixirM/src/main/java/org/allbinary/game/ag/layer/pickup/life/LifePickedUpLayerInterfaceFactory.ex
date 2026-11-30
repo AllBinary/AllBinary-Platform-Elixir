@@ -15,6 +15,7 @@
 
 defmodule LifePickedUpLayerInterfaceFactory do
   def jsuper(), do: PickedUpLayerInterfaceFactory
+  def jinterfaces(), do: [PickupProcessorInterface]
 def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, fn -> CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY() end)
   def jstatic_set_pickedUpLayerInterfaceFactoryInterface(value), do: JR.static_put(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, value)
 
@@ -37,6 +38,12 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -44,12 +51,6 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
         PickedUpLayerInterfaceFactory.jinit(this, JR.get(PickedUpLayerTypeFactory.jm_getInstance(), :LIFE), IconLayerFactory.jm_getInstance(JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(LifeResources.jm_getInstance(), :RESOURCE)]), :jm_getInstance, [0]), 10, 10), JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(LifeResources.jm_getInstance(), :RESOURCE)]), :jm_getInstance, [0]))
         LifePickedUpLayerInterfaceFactory.jinitfields(this)
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

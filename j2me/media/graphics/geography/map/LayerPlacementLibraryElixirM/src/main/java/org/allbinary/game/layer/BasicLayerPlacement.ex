@@ -30,7 +30,13 @@ defmodule BasicLayerPlacement do
   end
 
 
-  def jinit(this, p_layerType, p_width, p_height) do
+  def jnew(p_layerType, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerType, p_width, p_height)
+    this
+  end
+
+  def jinit(this, p_layerType, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -43,12 +49,6 @@ defmodule BasicLayerPlacement do
         JR.put(this, :width, JR.lget(f, :width))
         JR.put(this, :height, JR.lget(f, :height))
     end)
-  end
-
-  def jnew(p_layerType, p_width, p_height) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_layerType, p_width, p_height)
-    this
   end
 
 

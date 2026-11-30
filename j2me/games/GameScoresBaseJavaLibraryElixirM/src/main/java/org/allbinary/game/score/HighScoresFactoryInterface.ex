@@ -29,7 +29,7 @@ defmodule HighScoresFactoryInterface do
   end
 
 
-  def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) do
+  def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) when is_boolean(p_preload) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -3,6 +3,7 @@
 
 defmodule TerrainEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [TerrainEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()

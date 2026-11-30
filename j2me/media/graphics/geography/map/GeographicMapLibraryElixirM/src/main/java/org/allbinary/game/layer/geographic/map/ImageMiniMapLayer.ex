@@ -1,54 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.geographic.map
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import org.allbinary.graphics.Anchor
-% import org.allbinary.image.PaintableToImageUtil
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.view.ViewPositionBase
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.geographic.map
 
--module('ImageMiniMapLayer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageMiniMapLayer do
+  def jsuper(), do: MiniMapLayer
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MiniMapLayer', Function, Arguments).
-
-init_fields(This) ->
-    put({This, image}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :image, nil)
+    JR.put(this, :anchor, 0)
+        JR.put(this, :image, NullImage.jstatic_NULL_IMAGE())
+        JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
+    nil
+  end
 
 
-new(GeographicMapInterface, ViewPosition) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GeographicMapInterface, ViewPosition),
-    This.
+  def jnew(p_geographicMapInterface, p_viewPosition) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_geographicMapInterface, p_viewPosition)
+    this
+  end
 
-'$init'(This, GeographicMapInterface, ViewPosition) ->
-        'MiniMapLayer':'$init'(This, GeographicMapInterface, ViewPosition),
-        init_fields(This).
+  def jinit(this, p_geographicMapInterface, p_viewPosition) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      JR.lset(f, :viewPosition, p_viewPosition)
+        MiniMapLayer.jinit(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :viewPosition))
+        ImageMiniMapLayer.jinitfields(this)
+    end)
+  end
 
-% throws Exception
-init(This) ->
-        AWidth = (get({get({This, allBinaryTiledLayer}), '$class'})):getWidth(get({This, allBinaryTiledLayer})),
-        AHeight = (get({get({This, allBinaryTiledLayer}), '$class'})):getHeight(get({This, allBinaryTiledLayer})),
-        put({This, image}, 'PaintableToImageUtil':getImage(get({This, allBinaryTiledLayer}), AWidth, AHeight)).
 
-paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, image}), get({This, x}), get({This, y}), get({This, anchor})),
-        (get({This, '$class'})):paintDots(This, Graphics).
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :aWidth, JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getWidth, []))
+        JR.lset(f, :aHeight, JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getHeight, []))
+        JR.put(this, :image, PaintableToImageUtil.jm_getImage(JR.get(this, :allBinaryTiledLayer), JR.lget(f, :aWidth), JR.lget(f, :aHeight)))
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.get(this, :image), JR.get(this, :x), JR.get(this, :y), JR.get(this, :anchor)])
+        JR.call(this, :jm_paintDots, [JR.lget(f, :graphics)])
+    end)
+  end
+end
+
 

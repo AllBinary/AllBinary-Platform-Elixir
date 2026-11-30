@@ -1,47 +1,66 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.media.graphics.geography.map.racetrack
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase
-% import org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
 
--module('SimplePathFinderGraphVisitorFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule SimplePathFinderGraphVisitorFactory do
+  def jsuper(), do: PathFinderGraphVisitorFactoryBase
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PathFinderGraphVisitorFactoryBase', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :edgeMinimum, 0)
+    JR.put(this, :minPathWeight, 0)
+    JR.put(this, :maxPathWeight, 0)
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, edgeMinimum}, 0),
-    put({This, minPathWeight}, 0),
-    put({This, maxPathWeight}, 0),
-    ok.
+
+  def jnew(p_edgeMinimum, p_minPathWeight, p_maxPathWeight) when is_integer(p_edgeMinimum) and is_integer(p_minPathWeight) and is_integer(p_maxPathWeight) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
+    this
+  end
+
+  def jinit(this, p_edgeMinimum, p_minPathWeight, p_maxPathWeight) when is_integer(p_edgeMinimum) and is_integer(p_minPathWeight) and is_integer(p_maxPathWeight) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :edgeMinimum, p_edgeMinimum)
+      JR.lset(f, :minPathWeight, p_minPathWeight)
+      JR.lset(f, :maxPathWeight, p_maxPathWeight)
+      PathFinderGraphVisitorFactoryBase.jinit(this)
+      jinitfields(this)
+        JR.put(this, :edgeMinimum, JR.lget(f, :edgeMinimum))
+        JR.put(this, :minPathWeight, JR.lget(f, :minPathWeight))
+        JR.put(this, :maxPathWeight, JR.lget(f, :maxPathWeight))
+    end)
+  end
 
 
-new(EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, EdgeMinimum, MinPathWeight, MaxPathWeight),
-    This.
+  def jm_getInstance(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        throw({:jreturn, BasePathFinderGraphVisitor.jnew(JR.lget(f, :geographicMapInterface), JR.get(this, :edgeMinimum), JR.get(this, :minPathWeight), JR.get(this, :maxPathWeight))})
+    end)
+  end
+end
 
-'$init'(This, EdgeMinimum, MinPathWeight, MaxPathWeight) when is_integer(EdgeMinimum), is_integer(MinPathWeight), is_integer(MaxPathWeight) ->
-    'PathFinderGraphVisitorFactoryBase':'$init'(This),
-    init_fields(This),
-        put({This, edgeMinimum}, EdgeMinimum),
-        put({This, minPathWeight}, MinPathWeight),
-        put({This, maxPathWeight}, MaxPathWeight).
-
-getInstance(This, GeographicMapInterface) ->
-        'BasePathFinderGraphVisitor':new(GeographicMapInterface, get({This, edgeMinimum}), get({This, minPathWeight}), get({This, maxPathWeight})).
 

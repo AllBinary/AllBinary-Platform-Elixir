@@ -15,6 +15,7 @@
 
 defmodule GameInitializedListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onGameInitialized(this, p_gameInitializedEvent) do

@@ -17,7 +17,7 @@ defmodule TextInterface do
   def jsuper(), do: JObject
 
 
-  def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) do
+  def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -39,7 +39,7 @@ defmodule TextInterface do
   end
 
 
-  def jm_setText(this, p_text) do
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

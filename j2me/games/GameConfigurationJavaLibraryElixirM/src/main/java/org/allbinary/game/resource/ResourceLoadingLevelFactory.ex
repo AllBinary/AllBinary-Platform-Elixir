@@ -60,7 +60,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceL
   end
 
 
-  def jm_getLevelString(this, p_level) do
+  def jm_getLevelString(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

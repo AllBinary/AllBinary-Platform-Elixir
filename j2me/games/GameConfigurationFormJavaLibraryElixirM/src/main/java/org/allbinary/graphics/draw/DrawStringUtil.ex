@@ -50,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStrin
   end
 
 
-  def jm_drawCenterString(this, p_graphics, p_string, p_offset, p_length, p_x, p_y) do
+  def jm_drawCenterString(this, p_graphics, p_string, p_offset, p_length, p_x, p_y) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_offset) and is_integer(p_length) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -73,7 +73,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStrin
   end
 
 
-  def jm_drawCenterStrings(this, p_graphics, p_stringArray, p_maxWidth, p_charHeight, p_x, p_y) do
+  def jm_drawCenterStrings(this, p_graphics, p_stringArray, p_maxWidth, p_charHeight, p_x, p_y) when is_integer(p_maxWidth) and is_integer(p_charHeight) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

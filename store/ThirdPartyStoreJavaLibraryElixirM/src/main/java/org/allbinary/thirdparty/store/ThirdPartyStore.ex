@@ -28,7 +28,13 @@ defmodule ThirdPartyStore do
   end
 
 
-  def jinit(this, p_name) do
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,12 +43,6 @@ defmodule ThirdPartyStore do
       jinitfields(this)
         JR.put(this, :name, JR.lget(f, :name))
     end)
-  end
-
-  def jnew(p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name)
-    this
   end
 
 
@@ -67,7 +67,7 @@ defmodule ThirdPartyStore do
   end
 
 
-  def jm_setAuthorized(this, p_authorized) do
+  def jm_setAuthorized(this, p_authorized) when is_boolean(p_authorized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

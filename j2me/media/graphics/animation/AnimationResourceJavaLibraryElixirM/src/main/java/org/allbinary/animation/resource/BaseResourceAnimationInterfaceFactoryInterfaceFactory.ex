@@ -15,6 +15,7 @@
 
 defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [FeatureResourceAnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,7 +39,13 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jinit(this, p_name, p_hashtable, p_rectangleHashtable, p_rectangleArrayHashtable) do
+  def jnew(p_name, p_hashtable, p_rectangleHashtable, p_rectangleArrayHashtable) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_hashtable, p_rectangleHashtable, p_rectangleArrayHashtable)
+    this
+  end
+
+  def jinit(this, p_name, p_hashtable, p_rectangleHashtable, p_rectangleArrayHashtable) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -55,12 +62,6 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
     end)
   end
 
-  def jnew(p_name, p_hashtable, p_rectangleHashtable, p_rectangleArrayHashtable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_hashtable, p_rectangleHashtable, p_rectangleArrayHashtable)
-    this
-  end
-
 
   def jm_getName(this) do
     JR.method(fn ->
@@ -72,7 +73,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_init(this, p_level) do
+  def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -85,7 +86,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_initImageCache(this, p_imageCache, p_level) do
+  def jm_initImageCache(this, p_imageCache, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -97,7 +98,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_add(this, p_resource, p_animationInterfaceFactoryInterface) do
+  def jm_add(this, p_resource, p_animationInterfaceFactoryInterface) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -112,7 +113,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) do
+  def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -127,7 +128,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_getRectangle(this, p_resource) do
+  def jm_getRectangle(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -142,7 +143,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_addRectangle(this, p_resource, p_rectangle) do
+  def jm_addRectangle(this, p_resource, p_rectangle) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -154,7 +155,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_getRectangleArrayOfArrays(this, p_resource) do
+  def jm_getRectangleArrayOfArrays(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -171,7 +172,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_addRectangleArrayOfArrays(this, p_resource, p_rectangleArrayOfArrays) do
+  def jm_addRectangleArrayOfArrays(this, p_resource, p_rectangleArrayOfArrays) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -193,7 +194,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_isLoadingLevel(this, p_level) do
+  def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -249,7 +250,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   end
 
 
-  def jm_setInitialized(this, p_initialized) do
+  def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

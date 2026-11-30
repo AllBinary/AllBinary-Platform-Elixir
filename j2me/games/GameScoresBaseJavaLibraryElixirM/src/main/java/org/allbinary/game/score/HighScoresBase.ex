@@ -15,6 +15,7 @@
 
 defmodule HighScoresBase do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HighScoresFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,6 +27,12 @@ defmodule HighScoresBase do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +41,6 @@ defmodule HighScoresBase do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -55,7 +56,7 @@ defmodule HighScoresBase do
   end
 
 
-  def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) do
+  def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) when is_boolean(p_preload) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

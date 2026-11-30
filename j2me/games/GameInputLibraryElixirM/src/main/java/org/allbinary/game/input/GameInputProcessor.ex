@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -43,12 +49,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -76,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   end
 
 
-  def jm_processAnalog(this, p_allbinaryLayerManager, p_gameKeyEvent, p_analogValue) do
+  def jm_processAnalog(this, p_allbinaryLayerManager, p_gameKeyEvent, p_analogValue) when is_integer(p_analogValue) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

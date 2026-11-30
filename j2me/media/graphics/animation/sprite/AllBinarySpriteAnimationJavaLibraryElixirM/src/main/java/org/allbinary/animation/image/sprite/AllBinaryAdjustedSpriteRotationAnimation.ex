@@ -28,7 +28,13 @@ defmodule AllBinaryAdjustedSpriteRotationAnimation do
   end
 
 
-  def jinit(this, p_sprite, p_image, p_dx, p_dy, p_animationBehavior) do
+  def jnew(p_sprite, p_image, p_dx, p_dy, p_animationBehavior) when is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_sprite, p_image, p_dx, p_dy, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_sprite, p_image, p_dx, p_dy, p_animationBehavior) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,14 +50,8 @@ defmodule AllBinaryAdjustedSpriteRotationAnimation do
     end)
   end
 
-  def jnew(p_sprite, p_image, p_dx, p_dy, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_sprite, p_image, p_dx, p_dy, p_animationBehavior)
-    this
-  end
 
-
-  def jm_paintXY(this, p_g, p_x, p_y) do
+  def jm_paintXY(this, p_g, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -63,6 +63,8 @@ defmodule AllBinaryAdjustedSpriteRotationAnimation do
         JR.call(this, :jm_paint, [JR.lget(f, :g)])
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(AllBinarySpriteRotationAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

@@ -15,6 +15,7 @@
 
 defmodule CommandForm do
   def jsuper(), do: Form
+  def jinterfaces(), do: [MyCommandInterface, MenuListener]
 def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COMMAND_FORM(value), do: JR.static_put(__MODULE__, :NULL_COMMAND_FORM, value)
 
@@ -46,7 +47,13 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
   end
 
 
-  def jinit(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor) do
+  def jnew(p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_formTitle) or is_nil(p_formTitle)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor) when (is_binary(p_formTitle) or is_nil(p_formTitle)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -65,12 +72,6 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
         end
     end)
-  end
-
-  def jnew(p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor)
-    this
   end
 
 

@@ -1,68 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.game.layer.AllBinaryTiledLayer
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('GeographicMapCellPositionFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GeographicMapCellPositionFactory do
+  def jsuper(), do: GeographicMapCellPositionBaseFactory
+def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
+  def jstatic_set_hashtable(value), do: JR.static_put(__MODULE__, :hashtable, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GeographicMapCellPositionBaseFactory', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-static_init() ->
-    put({?MODULE, hashtable}, (fun(Target_N65847) -> (get({Target_N65847, '$class'})):createHashtable(Target_N65847) end)('StdUtil':getInstance())),
-    ok.
+  def jinit(this) do
+    GeographicMapCellPositionBaseFactory.jinit(this)
+    jinitfields(this)
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'GeographicMapCellPositionBaseFactory':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-getInstance(This, GeographicMapInterface) ->
-        try
-        CommonStrings = 'CommonStrings':getInstance(),
-        AllBinaryTiledLayer = (get({GeographicMapInterface, '$class'})):getAllBinaryTiledLayer(GeographicMapInterface),
-        put({local, geographicMapCellPositionFactoryCanBeNull}, (get({get({'GeographicMapCellPositionFactory', hashtable}), '$class'})):get(get({'GeographicMapCellPositionFactory', hashtable}), (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer))),
-        case (get({local, geographicMapCellPositionFactoryCanBeNull}) =:= undefined) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66276) -> (get({Target_N66276, '$class'})):toString(Target_N66276) end)((fun(Target_N66283) -> (get({Target_N66283, '$class'})):appendint(Target_N66283, trunc((fun(Target_N66319) -> (get({Target_N66319, '$class'})):intValue(Target_N66319) end)((get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66290) -> (get({Target_N66290, '$class'})):append(Target_N66290, "Creating GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-            put({local, geographicMapCellPositionFactoryCanBeNull}, 'BasicGeographicMapCellPositionFactory':new(GeographicMapInterface)),
-            (get({get({'GeographicMapCellPositionFactory', hashtable}), '$class'})):put(get({'GeographicMapCellPositionFactory', hashtable}), (get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer), get({local, geographicMapCellPositionFactoryCanBeNull})),
-            throw({'$return', get({local, geographicMapCellPositionFactoryCanBeNull})});
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66130) -> (get({Target_N66130, '$class'})):toString(Target_N66130) end)((fun(Target_N66137) -> (get({Target_N66137, '$class'})):appendint(Target_N66137, trunc((fun(Target_N66173) -> (get({Target_N66173, '$class'})):intValue(Target_N66173) end)((get({AllBinaryTiledLayer, '$class'})):getDataId(AllBinaryTiledLayer)))) end)((fun(Target_N66144) -> (get({Target_N66144, '$class'})):append(Target_N66144, "Reusing GeographicMapCellPositionFactory for TileLayer: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'})),
-            throw({'$return', get({local, geographicMapCellPositionFactoryCanBeNull})})
+  def jm_getInstance(this, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.lset(f, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        JR.lset(f, :geographicMapCellPositionFactoryCanBeNull, JR.call(GeographicMapCellPositionFactory.jstatic_hashtable(), :jm_get, [JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getDataId, [])]))
+        if (JR.lget(f, :geographicMapCellPositionFactoryCanBeNull) == nil) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Creating GeographicMapCellPositionFactory for TileLayer: "]), :jm_appendint, [JR.int32(JR.call(JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getDataId, []), :jm_intValue, []))]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE)])
+            JR.lset(f, :geographicMapCellPositionFactoryCanBeNull, BasicGeographicMapCellPositionFactory.jnew(JR.lget(f, :geographicMapInterface)))
+            JR.call(GeographicMapCellPositionFactory.jstatic_hashtable(), :jm_put, [JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getDataId, []), JR.lget(f, :geographicMapCellPositionFactoryCanBeNull)])
+            throw({:jreturn, JR.lget(f, :geographicMapCellPositionFactoryCanBeNull)})
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Reusing GeographicMapCellPositionFactory for TileLayer: "]), :jm_appendint, [JR.int32(JR.call(JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getDataId, []), :jm_intValue, []))]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE)])
+            throw({:jreturn, JR.lget(f, :geographicMapCellPositionFactoryCanBeNull)})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getHashtable() ->
-        get({'GeographicMapCellPositionFactory', hashtable}).
+
+  def jm_getHashtable() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, GeographicMapCellPositionFactory.jstatic_hashtable()})
+    end)
+  end
+end
+
 

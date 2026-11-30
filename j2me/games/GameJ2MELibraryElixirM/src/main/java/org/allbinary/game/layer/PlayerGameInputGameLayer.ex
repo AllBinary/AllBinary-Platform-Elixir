@@ -15,6 +15,7 @@
 
 defmodule PlayerGameInputGameLayer do
   def jsuper(), do: AllBinaryGameLayer
+  def jinterfaces(), do: [PlayerGameInputCompositeInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,7 +27,13 @@ defmodule PlayerGameInputGameLayer do
   end
 
 
-  def jinit(this, p_playerInputId) do
+  def jnew(p_playerInputId) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_playerInputId)
+    this
+  end
+
+  def jinit(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,12 +44,6 @@ defmodule PlayerGameInputGameLayer do
         JR.lset(f, :canvasStrings, CanvasStrings.jm_getInstance())
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Danger Danger Danger: Should Not Be Called Except For Testing Input", this, JR.get(JR.lget(f, :canvasStrings), :PAINT)])
     end)
-  end
-
-  def jnew(p_playerInputId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_playerInputId)
-    this
   end
 
 

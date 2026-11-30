@@ -15,6 +15,7 @@
 
 defmodule CanvasDrawLineString do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [UpdateMyFontInterface]
 def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, fn -> CanvasDrawLineString.jnew(0, 0) end)
   def jstatic_set_NULL_CANVAS_DRAW_LINE_STRING(value), do: JR.static_put(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, value)
 
@@ -36,7 +37,13 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
   end
 
 
-  def jinit(this, p_x, p_y) do
+  def jnew(p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_x, p_y)
+    this
+  end
+
+  def jinit(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +54,6 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
         JR.put(this, :x, JR.lget(f, :x))
         JR.put(this, :y, JR.lget(f, :y))
     end)
-  end
-
-  def jnew(p_x, p_y) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_x, p_y)
-    this
   end
 
 
@@ -69,7 +70,7 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
   end
 
 
-  def jm_paint(this, p_graphics, p_string, p_line) do
+  def jm_paint(this, p_graphics, p_string, p_line) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_line) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule CountedLayerInterfaceFactoryPart do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PartInterface, UpdateMyFontInterface]
 def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_COUNTED_LAYER_INTERFACE_FACTORY, fn -> CountedLayerInterfaceFactoryPart.jnew(0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()) end)
   def jstatic_set_NULL_COUNTED_LAYER_INTERFACE_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_COUNTED_LAYER_INTERFACE_FACTORY, value)
 
@@ -42,7 +43,13 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   end
 
 
-  def jinit(this, p_total, p_countedPickedUpLayerInterfaceFactory) do
+  def jnew(p_total, p_countedPickedUpLayerInterfaceFactory) when is_integer(p_total) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_total, p_countedPickedUpLayerInterfaceFactory)
+    this
+  end
+
+  def jinit(this, p_total, p_countedPickedUpLayerInterfaceFactory) when is_integer(p_total) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -53,12 +60,6 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
         JR.call(this, :jm_init, [JR.lget(f, :total), JR.lget(f, :countedPickedUpLayerInterfaceFactory)])
     end)
-  end
-
-  def jnew(p_total, p_countedPickedUpLayerInterfaceFactory) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_total, p_countedPickedUpLayerInterfaceFactory)
-    this
   end
 
 
@@ -75,7 +76,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   end
 
 
-  def jm_init(this, p_total, p_countedPickedUpLayerInterfaceFactory) do
+  def jm_init(this, p_total, p_countedPickedUpLayerInterfaceFactory) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,7 +89,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   end
 
 
-  def jm_getInstance(this, p_hashtable, p_x, p_y, p_z) do
+  def jm_getInstance(this, p_hashtable, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -117,7 +118,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   end
 
 
-  def jm_setTotal(this, p_total) do
+  def jm_setTotal(this, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -183,7 +184,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   end
 
 
-  def jm_setXOffset(this, p_totalStringWidth) do
+  def jm_setXOffset(this, p_totalStringWidth) when is_integer(p_totalStringWidth) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

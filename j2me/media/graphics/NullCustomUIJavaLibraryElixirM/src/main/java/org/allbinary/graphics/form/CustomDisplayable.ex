@@ -23,7 +23,7 @@ defmodule CustomDisplayable do
   end
 
 
-  def jm_setTitle(this, p_title) do
+  def jm_setTitle(this, p_title) when (is_binary(p_title) or is_nil(p_title)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

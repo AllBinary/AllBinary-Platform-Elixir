@@ -40,6 +40,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -50,14 +56,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_setSeed(this, p_seed) do
+  def jm_setSeed(this, p_seed) when is_integer(p_seed) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,7 +68,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
   end
 
 
-  def jm_getNextInt(this, p_range) do
+  def jm_getNextInt(this, p_range) when is_integer(p_range) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,7 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
   end
 
 
-  def jm_getAbsoluteNextInt(this, p_range) do
+  def jm_getAbsoluteNextInt(this, p_range) when is_integer(p_range) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -91,7 +91,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
   end
 
 
-  def jm_getAbsoluteNextIntAllowZero(this, p_range) do
+  def jm_getAbsoluteNextIntAllowZero(this, p_range) when is_integer(p_range) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -117,7 +117,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
   end
 
 
-  def jm_shuffleTotal(this, p_intArray, p_shuffleTotal) do
+  def jm_shuffleTotal(this, p_intArray, p_shuffleTotal) when is_integer(p_shuffleTotal) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -152,7 +152,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
   end
 
 
-  def jm_shuffle2Total(this, p_intArray, p_intArray2, p_shuffleTotal) do
+  def jm_shuffle2Total(this, p_intArray, p_intArray2, p_shuffleTotal) when is_integer(p_shuffleTotal) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -195,8 +195,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyRandomF
         end)
         IO.puts(JR.str(JR.call(JR.lget(f, :stringBuilder), :jm_toString, [])))
         JR.call(JR.lget(f, :stringBuilder), :jm_delete, [0, JR.call(JR.lget(f, :stringBuilder), :jm_length, [])])
-        JR.lset(f, :intArray, JR.anew(52, 0))
-        JR.lset(f, :intArray2, JR.anew(52, 0))
+        JR.lset(f, :intArray, JR.anew(52, 0, "I"))
+        JR.lset(f, :intArray2, JR.anew(52, 0, "I"))
         JR.lset(f, :size, JR.alength(JR.lget(f, :intArray)))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->

@@ -32,7 +32,13 @@ defmodule NumberTextFieldItemValidator do
   end
 
 
-  def jinit(this, p_textFieldItem, p_maxChars, p_min, p_max) do
+  def jnew(p_textFieldItem, p_maxChars, p_min, p_max) when is_integer(p_maxChars) and is_integer(p_min) and is_integer(p_max) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_textFieldItem, p_maxChars, p_min, p_max)
+    this
+  end
+
+  def jinit(this, p_textFieldItem, p_maxChars, p_min, p_max) when is_integer(p_maxChars) and is_integer(p_min) and is_integer(p_max) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,12 +53,6 @@ defmodule NumberTextFieldItemValidator do
         JR.put(this, :max, JR.lget(f, :max))
         JR.put(this, :maxChars, JR.lget(f, :maxChars))
     end)
-  end
-
-  def jnew(p_textFieldItem, p_maxChars, p_min, p_max) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_textFieldItem, p_maxChars, p_min, p_max)
-    this
   end
 
 

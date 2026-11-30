@@ -26,6 +26,12 @@ defmodule PaintableLayerComposite do
   end
 
 
+  def jnew(p_paintableArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_paintableArray)
+    this
+  end
+
   def jinit(this, p_paintableArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule PaintableLayerComposite do
       jinitfields(this)
         JR.put(this, :paintableArray, JR.lget(f, :paintableArray))
     end)
-  end
-
-  def jnew(p_paintableArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_paintableArray)
-    this
   end
 
 

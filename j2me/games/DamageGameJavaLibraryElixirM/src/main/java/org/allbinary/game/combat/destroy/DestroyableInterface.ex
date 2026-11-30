@@ -15,6 +15,7 @@
 
 defmodule DestroyableInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface]
 
 
   def jm_isDestroyed(this) do

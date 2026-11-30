@@ -1,56 +1,85 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.item
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.graphics.form.item.ABCustomImageItem
-% import org.allbinary.animation.Animation
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.layer.LayerInterfaceFactoryInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.item
 
--module('LayerInterfaceFactoryImageItem').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule LayerInterfaceFactoryImageItem do
+  def jsuper(), do: ABCustomImageItem
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ABCustomImageItem', Function, Arguments).
-
-init_fields(This) ->
-    put({This, animationArray}, undefined),
-    put({This, layerInterfaceFactoryInterface}, undefined),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :animationArray, nil)
+    JR.put(this, :layerInterfaceFactoryInterface, nil)
+        
+        
+    nil
+  end
 
 
-new(Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined), (is_tuple(AnimationArray) orelse AnimationArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface),
-    This.
+  def jnew(p_label, p_img, p_layout, p_altText, p_basicColor, p_animationArray, p_layerInterfaceFactoryInterface) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_img, p_layout, p_altText, p_basicColor, p_animationArray, p_layerInterfaceFactoryInterface)
+    this
+  end
 
-'$init'(This, Label, Img, Layout, AltText, BasicColor, AnimationArray, LayerInterfaceFactoryInterface) when (is_list(Label) orelse Label =:= undefined), is_integer(Layout), (is_list(AltText) orelse AltText =:= undefined), (is_tuple(AnimationArray) orelse AnimationArray =:= undefined) ->
-        'ABCustomImageItem':'$init'(This, Label, Img, Layout, AltText, BasicColor, 0),
-        init_fields(This),
-        put({This, animationArray}, AnimationArray),
-        put({This, layerInterfaceFactoryInterface}, LayerInterfaceFactoryInterface).
+  def jinit(this, p_label, p_img, p_layout, p_altText, p_basicColor, p_animationArray, p_layerInterfaceFactoryInterface) when (is_binary(p_label) or is_nil(p_label)) and is_integer(p_layout) and (is_binary(p_altText) or is_nil(p_altText)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :label, p_label)
+      JR.lset(f, :img, p_img)
+      JR.lset(f, :layout, p_layout)
+      JR.lset(f, :altText, p_altText)
+      JR.lset(f, :basicColor, p_basicColor)
+      JR.lset(f, :animationArray, p_animationArray)
+      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
+        ABCustomImageItem.jinit(this, JR.lget(f, :label), JR.lget(f, :img), JR.lget(f, :layout), JR.lget(f, :altText), JR.lget(f, :basicColor), 0)
+        LayerInterfaceFactoryImageItem.jinitfields(this)
+        JR.put(this, :animationArray, JR.lget(f, :animationArray))
+        JR.put(this, :layerInterfaceFactoryInterface, JR.lget(f, :layerInterfaceFactoryInterface))
+    end)
+  end
 
-getLayerInterfaceFactoryInterface(This) ->
-        get({This, layerInterfaceFactoryInterface}).
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        'ABCustomImageItem':paintXY(This, Graphics, X, Y),
-        put({local, index}, array:size(get({This, animationArray}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (fun(Target_N66211) -> (get({Target_N66211, '$class'})):paintXY(Target_N66211, Graphics, X, Y) end)(array:get(get({local, index}), get({This, animationArray}))),
-            Loop();
-        false -> ok end end)().
+  def jm_getLayerInterfaceFactoryInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :layerInterfaceFactoryInterface)})
+    end)
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        ABCustomImageItem.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.lset(f, :index, JR.alength(JR.get(this, :animationArray)))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.call(JR.aget(JR.get(this, :animationArray), JR.lget(f, :index)), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+        end)
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ABCustomImageItem, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

@@ -1,128 +1,153 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack.drop
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.util.BasicArrayListUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.game.layer.AllBinaryGameLayerManager
-% import org.allbinary.layer.AllBinaryLayerManager
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
-% import org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator
-% import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap
-% import org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface
-% import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory
-% import org.allbinary.time.GameTickTimeDelayHelperFactory
-% import org.allbinary.time.TimeDelayHelper
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
 
--module('RaceTrackDropCellPositionGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RaceTrackDropCellPositionGenerator do
+  def jsuper(), do: BaseDropCellPositionGenerator
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseDropCellPositionGenerator', Function, Arguments).
-
-init_fields(This) ->
-    put({This, list}, 'BasicArrayListD':new()),
-    put({This, timeDelayHelper}, undefined),
-    put({This, 'STRAIGHTAWAY'}, 4),
-    put({This, raceTrackGeographicMap}, get({'NullRaceTrackGeographicMap', 'NULL_RACE_TRACK_GEOGRAPHIC_MAP'})),
-    put({This, raceTrackGeographicMapCellTypeFactory}, 'GeographicMapCellTypeFactory':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :timeDelayHelper, nil)
+    JR.put(this, :STRAIGHTAWAY, 0)
+    JR.put(this, :raceTrackGeographicMap, nil)
+    JR.put(this, :raceTrackGeographicMapCellTypeFactory, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+        JR.put(this, :list, BasicArrayListD.jnew())
+        
+        JR.put(this, :STRAIGHTAWAY, 4)
+        JR.put(this, :raceTrackGeographicMap, NullRaceTrackGeographicMap.jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP())
+        JR.put(this, :raceTrackGeographicMapCellTypeFactory, GeographicMapCellTypeFactory.jm_getInstance())
+        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'BaseDropCellPositionGenerator':'$init'(This),
-    init_fields(This),
-        put({This, timeDelayHelper}, 'TimeDelayHelper':new(10000)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BaseDropCellPositionGenerator.jinit(this)
+      jinitfields(this)
+        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(10000))
+    end)
+  end
 
-init(This) ->
-        (get({get({This, list}), '$class'})):clear(get({This, list})).
 
-% throws Exception
-isDropAllowedAt(This, GeographicMapCellPosition) ->
-        try
-        RaceTrackGeographicMapCellType = (get({get({This, raceTrackGeographicMap}), '$class'})):getCellTypeAt(get({This, raceTrackGeographicMap}), GeographicMapCellPosition),
-        RaceTrackGeographicMapCellTypeFactory = get({This, raceTrackGeographicMapCellTypeFactory}),
-        case ((RaceTrackGeographicMapCellType =:= get({RaceTrackGeographicMapCellTypeFactory, 'HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE'})) orelse (RaceTrackGeographicMapCellType =:= get({RaceTrackGeographicMapCellTypeFactory, 'VERTICAL_STRAIGHT_ROAD_CELL_TYPE'}))) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :list), :jm_clear, [])
+    end)
+  end
 
-% throws Exception
-update(This, AllBinaryGameLayerManager, GeographicMapInterface) ->
-        (get({This, '$class'})):init(This),
-        BaseRaceTrackGeographicMap = GeographicMapInterface,
-        put({This, raceTrackGeographicMap}, BaseRaceTrackGeographicMap),
-        put({This, raceTrackGeographicMapCellTypeFactory}, (get({BaseRaceTrackGeographicMap, '$class'})):getGeographicMapCellTypeFactory(BaseRaceTrackGeographicMap)),
-        RoadGeographicMapCellHistory = 'RaceTrackRoadsGeographicMapCellHistoryFactory':getInstance(),
-        TrackedList = (get({RoadGeographicMapCellHistory, '$class'})):getTracked(RoadGeographicMapCellHistory),
-        put({local, geographicMapCellPosition}, undefined),
-        LastIndex = ((get({TrackedList, '$class'})):size(TrackedList) - 1),
-        put({local, total}, 0),
-        put({local, ahead}, 0),
-        lists:foreach(fun(Index) ->
-            put({local, geographicMapCellPosition}, (get({TrackedList, '$class'})):get(TrackedList, Index)),
-            put({local, total}, 0),
-            put({local, ahead}, Index),
-            (fun Loop() -> case (get({This, '$class'})):isDropAllowedAt(This, (get({TrackedList, '$class'})):get(TrackedList, get({local, ahead}))) of true ->
-                put({local, total}, get({local, total}) + 1),
-                case (get({local, total}) > get({This, 'STRAIGHTAWAY'})) of
-                    true ->
-                    (get({get({This, list}), '$class'})):add(get({This, list}), get({local, geographicMapCellPosition})),
-                    throw('$break');
-                    false -> ok
-                end,
-                put({local, ahead}, get({local, ahead}) + 1),
-                case (get({local, ahead}) > LastIndex) of
-                    true ->
-                    throw('$break');
-                    false -> ok
-                end,
-                Loop();
-            false -> ok end end)()
-        end, lists:seq(LastIndex, 0 + 1, -1)),
-        Size = (get({get({This, list}), '$class'})):size(get({This, list})),
-        lists:foreach(fun(Index) ->
-            (get({This, '$class'})):drop(This, AllBinaryGameLayerManager, Index)
-        end, lists:seq((Size - 1), 0, -1)).
 
-% throws Exception
-processTick(This, AllBinaryLayerManager) ->
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({'GameTickTimeDelayHelperFactory':getInstance(), startTime})) of
-            true ->
-            Index = (get({get({This, basicArrayListUtil}), '$class'})):getRandomIndex(get({This, basicArrayListUtil}), get({This, list})),
-            (get({This, '$class'})):drop(This, AllBinaryLayerManager, Index);
-            false -> ok
-        end.
+  def jm_isDropAllowedAt(this, p_geographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :raceTrackGeographicMapCellType, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
+        JR.lset(f, :raceTrackGeographicMapCellTypeFactory, JR.get(this, :raceTrackGeographicMapCellTypeFactory))
+        if ((JR.lget(f, :raceTrackGeographicMapCellType) == JR.get(JR.lget(f, :raceTrackGeographicMapCellTypeFactory), :HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE)) || (JR.lget(f, :raceTrackGeographicMapCellType) == JR.get(JR.lget(f, :raceTrackGeographicMapCellTypeFactory), :VERTICAL_STRAIGHT_ROAD_CELL_TYPE))) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
 
-% throws Exception
-drop(This, AllBinaryLayerManager, Index) when is_integer(Index) ->
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+
+  def jm_update(this, p_allBinaryGameLayerManager, p_geographicMapInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+        JR.call(this, :jm_init, [])
+        JR.lset(f, :baseRaceTrackGeographicMap, JR.lget(f, :geographicMapInterface))
+        JR.put(this, :raceTrackGeographicMap, JR.lget(f, :baseRaceTrackGeographicMap))
+        JR.put(this, :raceTrackGeographicMapCellTypeFactory, JR.call(JR.lget(f, :baseRaceTrackGeographicMap), :jm_getGeographicMapCellTypeFactory, []))
+        JR.lset(f, :roadGeographicMapCellHistory, RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance())
+        JR.lset(f, :trackedList, JR.call(JR.lget(f, :roadGeographicMapCellHistory), :jm_getTracked, []))
+        JR.lset(f, :geographicMapCellPosition, nil)
+        JR.lset(f, :lastIndex, JR.int32(JR.call(JR.lget(f, :trackedList), :jm_size, []) - 1))
+        JR.lset(f, :total, 0)
+        JR.lset(f, :ahead, 0)
+        JR.lset(f, :index, JR.lget(f, :lastIndex))
+        JR.jfor(fn -> (JR.lget(f, :index) > 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :trackedList), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :total, 0)
+            JR.lset(f, :ahead, JR.lget(f, :index))
+            JR.jwhile(fn -> JR.call(this, :jm_isDropAllowedAt, [JR.call(JR.lget(f, :trackedList), :jm_get, [JR.lget(f, :ahead)])]) end, fn ->
+                JR.lpostinc(f, :total, 1)
+                if (JR.lget(f, :total) > JR.get(this, :STRAIGHTAWAY)) do
+                    JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
+                    throw(:jbreak)
+                end
+                JR.lpostinc(f, :ahead, 1)
+                if (JR.lget(f, :ahead) > JR.lget(f, :lastIndex)) do
+                    throw(:jbreak)
+                end
+            end)
+        end)
+        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
+        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.call(this, :jm_drop, [JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :index)])
+        end)
+    end)
+  end
+
+
+  def jm_processTick(this, p_allBinaryLayerManager) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+        if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
+            JR.lset(f, :index, JR.call(JR.get(this, :basicArrayListUtil), :jm_getRandomIndex, [JR.get(this, :list)]))
+            JR.call(this, :jm_drop, [JR.lget(f, :allBinaryLayerManager), JR.lget(f, :index)])
+        end
+    end)
+  end
+
+
+  def jm_drop(this, p_allBinaryLayerManager, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      JR.lset(f, :index, p_index)
+        throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+  def jm_drop(this, a1, a2), do: JR.scall(BaseDropCellPositionGenerator, :jm_drop, [this, a1, a2])
+end
+
 

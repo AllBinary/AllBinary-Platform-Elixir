@@ -26,6 +26,12 @@ def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinar
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -34,12 +40,6 @@ def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinar
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -52,7 +52,7 @@ def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinar
   end
 
 
-  def jm_process(this, p_layerManager, p_collidableInterfaceCompositeInterface, p_startIndex) do
+  def jm_process(this, p_layerManager, p_collidableInterfaceCompositeInterface, p_startIndex) when is_integer(p_startIndex) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

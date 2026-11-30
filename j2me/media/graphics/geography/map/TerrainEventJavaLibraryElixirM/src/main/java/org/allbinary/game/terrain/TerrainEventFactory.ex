@@ -15,6 +15,7 @@
 
 defmodule TerrainEventFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,6 +25,12 @@ defmodule TerrainEventFactory do
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +39,6 @@ defmodule TerrainEventFactory do
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 

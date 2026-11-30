@@ -32,6 +32,12 @@ defmodule SecretComposite do
   end
 
 
+  def jnew(p_secretKey, p_cipher, p_key) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_secretKey, p_cipher, p_key)
+    this
+  end
+
   def jinit(this, p_secretKey, p_cipher, p_key) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,12 +51,6 @@ defmodule SecretComposite do
         JR.put(this, :cipher, JR.lget(f, :cipher))
         JR.put(this, :key, JR.lget(f, :key))
     end)
-  end
-
-  def jnew(p_secretKey, p_cipher, p_key) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_secretKey, p_cipher, p_key)
-    this
   end
 
 

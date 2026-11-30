@@ -15,6 +15,7 @@
 
 defmodule LayerManagerEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onCreateLayerManagerEvent(this, p_layerManagerEvent) do

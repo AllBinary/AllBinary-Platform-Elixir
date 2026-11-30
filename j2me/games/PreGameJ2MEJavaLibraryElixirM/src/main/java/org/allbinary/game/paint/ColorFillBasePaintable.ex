@@ -15,6 +15,7 @@
 
 defmodule ColorFillBasePaintable do
   def jsuper(), do: Paintable
+  def jinterfaces(), do: [ColorCompositeInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -28,6 +29,12 @@ defmodule ColorFillBasePaintable do
   end
 
 
+  def jnew(p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicColor)
+    this
+  end
+
   def jinit(this, p_basicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -37,12 +44,6 @@ defmodule ColorFillBasePaintable do
       jinitfields(this)
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
     end)
-  end
-
-  def jnew(p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_basicColor)
-    this
   end
 
 
@@ -78,7 +79,7 @@ defmodule ColorFillBasePaintable do
   end
 
 
-  def jm_setColor(this, p_color) do
+  def jm_setColor(this, p_color) when is_integer(p_color) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -87,6 +88,8 @@ defmodule ColorFillBasePaintable do
         JR.put(this, :colorP, JR.lget(f, :color))
     end)
   end
+
+  def jm_setColor(this, a1), do: JR.scall(Paintable, :jm_setColor, [this, a1])
 
 
   def jm_paint(this, p_graphics) do

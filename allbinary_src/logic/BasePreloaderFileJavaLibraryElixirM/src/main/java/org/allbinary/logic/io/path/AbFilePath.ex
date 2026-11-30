@@ -24,7 +24,13 @@ defmodule AbFilePath do
   end
 
 
-  def jinit(this, p_aPath) do
+  def jnew(p_aPath) when (is_binary(p_aPath) or is_nil(p_aPath)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_aPath)
+    this
+  end
+
+  def jinit(this, p_aPath) when (is_binary(p_aPath) or is_nil(p_aPath)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -37,12 +43,6 @@ defmodule AbFilePath do
         JR.call(this, :jm_setName, [JR.call(JR.lget(f, :pathData), :jm_getNameFromPath, [JR.lget(f, :aPath)])])
         JR.call(this, :jm_setPath, [JR.call(JR.lget(f, :abPathUtil), :jm_adjust, [JR.call(this, :jm_getPathFromPath, [JR.call(JR.call(JR.lget(f, :abPathUtil), :jm_removeNameFromPath, [JR.lget(f, :aPath)]), :jm_toString, [])])])])
     end)
-  end
-
-  def jnew(p_aPath) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_aPath)
-    this
   end
 end
 

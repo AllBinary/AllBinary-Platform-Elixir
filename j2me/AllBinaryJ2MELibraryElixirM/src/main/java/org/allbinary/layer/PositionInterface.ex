@@ -17,7 +17,7 @@ defmodule PositionInterface do
   def jsuper(), do: JObject
 
 
-  def jm_setPosition(this, p_x, p_y, p_z) do
+  def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

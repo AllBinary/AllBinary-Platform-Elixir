@@ -15,6 +15,7 @@
 
 defmodule NullRotationAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
 def jstatic_NULL_ROTATION_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_ROTATION_ANIMATION_FACTORY, fn -> NullRotationAnimationFactory.jnew() end)
   def jstatic_set_NULL_ROTATION_ANIMATION_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_ROTATION_ANIMATION_FACTORY, value)
 
@@ -30,6 +31,12 @@ def jstatic_NULL_ROTATION_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NU
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,12 +45,6 @@ def jstatic_NULL_ROTATION_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NU
       jinitfields(this)
         nil
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -56,7 +57,7 @@ def jstatic_NULL_ROTATION_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NU
   end
 
 
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

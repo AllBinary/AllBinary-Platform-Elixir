@@ -15,6 +15,7 @@
 
 defmodule CompleteMotionGestureInputInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface]
 end
 
 

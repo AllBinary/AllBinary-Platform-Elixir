@@ -28,7 +28,13 @@ defmodule BasicPaintablesCanvas do
   end
 
 
-  def jinit(this, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) do
+  def jnew(p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray)
+    this
+  end
+
+  def jinit(this, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -41,12 +47,6 @@ defmodule BasicPaintablesCanvas do
         JR.put(this, :paintableArray, JR.lget(f, :paintableArray))
         JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), false]))
     end)
-  end
-
-  def jnew(p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray)
-    this
   end
 
 

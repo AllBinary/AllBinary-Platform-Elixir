@@ -26,6 +26,12 @@ defmodule DemoGameMidletEvent do
   end
 
 
+  def jnew(p_anyType, p_demoGameMidletState) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_demoGameMidletState)
+    this
+  end
+
   def jinit(this, p_anyType, p_demoGameMidletState) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ defmodule DemoGameMidletEvent do
         DemoGameMidletEvent.jinitfields(this)
         JR.put(this, :demoGameMidletState, JR.lget(f, :demoGameMidletState))
     end)
-  end
-
-  def jnew(p_anyType, p_demoGameMidletState) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_anyType, p_demoGameMidletState)
-    this
   end
 
 

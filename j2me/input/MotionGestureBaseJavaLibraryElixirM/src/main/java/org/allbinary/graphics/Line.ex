@@ -32,6 +32,12 @@ defmodule Line do
   end
 
 
+  def jnew(p_p1, p_p2) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_p1, p_p2)
+    this
+  end
+
   def jinit(this, p_p1, p_p2) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,12 +51,6 @@ defmodule Line do
         JR.call(this, :jm_setP1, [JR.lget(f, :p1)])
         JR.call(this, :jm_setP2, [JR.lget(f, :p2)])
     end)
-  end
-
-  def jnew(p_p1, p_p2) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_p1, p_p2)
-    this
   end
 
 

@@ -15,6 +15,7 @@
 
 defmodule ResizableEmptyListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [ResizableListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -35,7 +36,7 @@ defmodule ResizableEmptyListener do
   end
 
 
-  def jm_onResizable(this, p_isResizable) do
+  def jm_onResizable(this, p_isResizable) when is_boolean(p_isResizable) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

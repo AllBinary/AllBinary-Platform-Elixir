@@ -66,7 +66,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
   end
 
 
-  def jm_getNextGroupByName(this, p_name) do
+  def jm_getNextGroupByName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -79,7 +79,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
   end
 
 
-  def jm_init(this, p_groups, p_nameArray) do
+  def jm_init(this, p_groups, p_nameArray) when is_integer(p_groups) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

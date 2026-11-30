@@ -15,6 +15,7 @@
 
 defmodule DownKeyEventListenerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 
 
   def jm_onDownKeyEvent(this, p_keyInteger) do

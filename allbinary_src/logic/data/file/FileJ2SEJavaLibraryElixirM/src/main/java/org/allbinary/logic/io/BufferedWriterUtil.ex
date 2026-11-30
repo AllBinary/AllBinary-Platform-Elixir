@@ -54,7 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
   end
 
 
-  def jm_overwrite(this, p_path, p_data) do
+  def jm_overwrite(this, p_path, p_data) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_data) or is_nil(p_data)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -82,8 +82,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
     end)
   end
 
-
-  def jm_overwrite(this, p_abFile, p_data) do
+  def jm_overwrite(this, p_abFile, p_data) when (is_binary(p_data) or is_nil(p_data)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,7 +110,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
   end
 
 
-  def jm_write(this, p_abFile, p_data) do
+
+  def jm_write(this, p_abFile, p_data) when (is_binary(p_data) or is_nil(p_data)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

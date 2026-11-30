@@ -15,6 +15,7 @@
 
 defmodule AllBinaryGameLayer do
   def jsuper(), do: AllBinaryLayer
+  def jinterfaces(), do: [ViewPositionEventListenerInterface, OpenGLSurfaceChangedInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -46,7 +47,13 @@ defmodule AllBinaryGameLayer do
   end
 
 
-  def jinit(this, p_name, p_layerInfo, p_viewPosition) do
+  def jnew(p_name, p_layerInfo, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_layerInfo, p_viewPosition)
+    this
+  end
+
+  def jinit(this, p_name, p_layerInfo, p_viewPosition) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -56,12 +63,6 @@ defmodule AllBinaryGameLayer do
         AllBinaryLayer.jinit(this, JR.lget(f, :name), JR.lget(f, :layerInfo), JR.lget(f, :viewPosition))
         AllBinaryGameLayer.jinitfields(this)
     end)
-  end
-
-  def jnew(p_name, p_layerInfo, p_viewPosition) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_layerInfo, p_viewPosition)
-    this
   end
 
 
@@ -180,7 +181,7 @@ defmodule AllBinaryGameLayer do
   end
 
 
-  def jm_setWidth(this, p_width) do
+  def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -191,8 +192,10 @@ defmodule AllBinaryGameLayer do
     end)
   end
 
+  def jm_setWidth(this, a1), do: JR.scall(AllBinaryLayer, :jm_setWidth, [this, a1])
 
-  def jm_setHeight(this, p_height) do
+
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -202,6 +205,8 @@ defmodule AllBinaryGameLayer do
         JR.call(this, :jm_setHalfHeight, [Bitwise.bsr(JR.lget(f, :height), 1)])
     end)
   end
+
+  def jm_setHeight(this, a1), do: JR.scall(AllBinaryLayer, :jm_setHeight, [this, a1])
 end
 
 

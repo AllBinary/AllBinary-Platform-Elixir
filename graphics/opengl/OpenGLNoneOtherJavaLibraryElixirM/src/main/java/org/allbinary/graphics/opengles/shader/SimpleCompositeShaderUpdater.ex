@@ -24,6 +24,12 @@ defmodule SimpleCompositeShaderUpdater do
   end
 
 
+  def jnew(p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
+    this
+  end
+
   def jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule SimpleCompositeShaderUpdater do
         CompositeShaderUpdater.jinit(this, JR.lget(f, :uniformBlockArray), JR.lget(f, :uniformArray), JR.lget(f, :attributeArray), JR.lget(f, :attributeHandleArray))
         SimpleCompositeShaderUpdater.jinitfields(this)
     end)
-  end
-
-  def jnew(p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
-    this
   end
 end
 

@@ -15,6 +15,7 @@
 
 defmodule SequentialAnimationInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterface, SequenceInterface]
 
 
   def jm_getSize(this) do

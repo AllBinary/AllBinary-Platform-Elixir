@@ -15,6 +15,7 @@
 
 defmodule RotationAnimationFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,7 +39,13 @@ defmodule RotationAnimationFactory do
   end
 
 
-  def jinit(this, p_totalAngle, p_angleIncrement) do
+  def jnew(p_totalAngle, p_angleIncrement) when is_integer(p_totalAngle) and is_integer(p_angleIncrement) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_totalAngle, p_angleIncrement)
+    this
+  end
+
+  def jinit(this, p_totalAngle, p_angleIncrement) when is_integer(p_totalAngle) and is_integer(p_angleIncrement) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -51,14 +58,8 @@ defmodule RotationAnimationFactory do
     end)
   end
 
-  def jnew(p_totalAngle, p_angleIncrement) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_totalAngle, p_angleIncrement)
-    this
-  end
 
-
-  def jm_getInstance(this, p_instanceId) do
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

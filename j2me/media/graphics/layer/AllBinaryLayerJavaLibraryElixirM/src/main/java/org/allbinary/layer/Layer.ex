@@ -40,7 +40,13 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jinit(this, p_width, p_height) do
+  def jnew(p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height)
+    this
+  end
+
+  def jinit(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -53,14 +59,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     end)
   end
 
-  def jnew(p_width, p_height) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_width, p_height)
-    this
-  end
 
-
-  def jm_setPosition(this, p_x, p_y, p_z) do
+  def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -75,7 +75,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_moveDXY(this, p_dx, p_dy) do
+  def jm_moveDXY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,7 +88,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) do
+  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_dz) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -163,7 +163,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_setVisible(this, p_visible) do
+  def jm_setVisible(this, p_visible) when is_boolean(p_visible) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -197,7 +197,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_setLayerWidth(this, p_width) do
+  def jm_setLayerWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -211,7 +211,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   end
 
 
-  def jm_setLayerHeight(this, p_height) do
+  def jm_setLayerHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -24,7 +24,13 @@ defmodule TrueTypeFontUtilBase do
   end
 
 
-  def jinit(this, p_scale) do
+  def jnew(p_scale) when is_integer(p_scale) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_scale)
+    this
+  end
+
+  def jinit(this, p_scale) when is_integer(p_scale) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,14 +41,8 @@ defmodule TrueTypeFontUtilBase do
     end)
   end
 
-  def jnew(p_scale) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_scale)
-    this
-  end
 
-
-  def jm_getAsTextureSize(this, p_textureSize) do
+  def jm_getAsTextureSize(this, p_textureSize) when is_integer(p_textureSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -53,7 +53,7 @@ defmodule TrueTypeFontUtilBase do
   end
 
 
-  def jm_getCellSize(this, p_cellSize) do
+  def jm_getCellSize(this, p_cellSize) when is_integer(p_cellSize) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

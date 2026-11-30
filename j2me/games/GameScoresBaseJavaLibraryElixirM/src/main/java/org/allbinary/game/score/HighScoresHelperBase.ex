@@ -15,6 +15,7 @@
 
 defmodule HighScoresHelperBase do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HighScoresHelperBaseInterface]
 
   def jinitfields(this) do
     f = JR.frame()

@@ -15,6 +15,7 @@
 
 defmodule DamageableBaseBehavior do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [DamageableInterface]
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DamageableBaseBehavior.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
@@ -56,7 +57,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Damageabl
   end
 
 
-  def jm_damage(this, p_damage, p_damageType) do
+  def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,7 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Damageabl
   end
 
 
-  def jm_getDamage(this, p_damageType) do
+  def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

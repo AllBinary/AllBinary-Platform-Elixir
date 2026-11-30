@@ -1,94 +1,129 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2003 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import javax.microedition.lcdui.Font
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.logic.NullUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2003 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('MultiSelectPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MultiSelectPaintable do
+  def jsuper(), do: SelectionHudPaintable
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('SelectionHudPaintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :rootNameList, nil)
+    JR.put(this, :totalCharArray, nil)
+    JR.put(this, :rootNamesString, nil)
+    JR.put(this, :TOTAL, nil)
+    JR.put(this, :backgroundColor, 0)
+    JR.put(this, :totalWidth, 0)
+    JR.put(this, :textLine2Y, 0)
+        JR.put(this, :rootNameList, BasicArrayListD.jnew())
+        JR.put(this, :totalCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
+        JR.put(this, :rootNamesString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.put(this, :TOTAL, "Total Selected: ")
+        JR.put(this, :backgroundColor, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :GREY), :jm_intValue, []))
+        JR.put(this, :totalWidth, 0)
+        JR.put(this, :textLine2Y, 0)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, rootNameList}, 'BasicArrayListD':new()),
-    put({This, totalCharArray}, get({'NullUtil':getInstance(), 'NULL_CHAR_ARRAY'})),
-    put({This, rootNamesString}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, 'TOTAL'}, "Total Selected: "),
-    put({This, backgroundColor}, (fun(Target_N66050) -> (get({Target_N66050, '$class'})):intValue(Target_N66050) end)(get({'BasicColorFactory':getInstance(), 'GREY'}))),
-    put({This, totalWidth}, 0),
-    put({This, textLine2Y}, 0),
-    ok.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      SelectionHudPaintable.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jm_updateMeasurement(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        SelectionHudPaintable.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+        JR.put(this, :totalWidth, JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :TOTAL)]))
+        JR.put(this, :textLine2Y, ((JR.get(this, :y) + JR.call(JR.lget(f, :font), :jm_getHeight, []))))
+    end)
+  end
 
-'$init'(This) ->
-    'SelectionHudPaintable':'$init'(This),
-    init_fields(This),
-        ok.
 
-updateMeasurement(This, Graphics) ->
-        'SelectionHudPaintable':updateMeasurement(This, Graphics),
-        Font = (get({Graphics, '$class'})):getFont(Graphics),
-        put({This, totalWidth}, (get({Font, '$class'})):stringWidth(Font, get({This, 'TOTAL'}))),
-        put({This, textLine2Y}, ((get({This, y}) + (get({Font, '$class'})):getHeight(Font)))).
-
-update(This, List) ->
-        (get({This, '$class'})):clear(This),
-        Size = (get({List, '$class'})):size(List),
-        put({This, totalCharArray}, (fun(Target_N66492) -> (get({Target_N66492, '$class'})):getCharArray(Target_N66492, Size) end)((get({This, '$class'})):getPrimitiveLongUtil(This))),
-        lists:foreach(fun(Index) ->
-            RtsLayer = (get({List, '$class'})):get(List, Index),
-            case (not (get({get({This, rootNameList}), '$class'})):contains(get({This, rootNameList}), (get({RtsLayer, '$class'})):getRootName(RtsLayer))) of
-                true ->
-                (get({get({This, rootNameList}), '$class'})):add(get({This, rootNameList}), (get({RtsLayer, '$class'})):getRootName(RtsLayer));
-                false -> ok
+  def jm_update(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :list, p_list)
+        JR.call(this, :jm_clear, [])
+        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.put(this, :totalCharArray, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.lget(f, :size)]))
+        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :rtsLayer, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            if !JR.call(JR.get(this, :rootNameList), :jm_contains, [JR.call(JR.lget(f, :rtsLayer), :jm_getRootName, [])]) do
+                JR.call(JR.get(this, :rootNameList), :jm_add, [JR.call(JR.lget(f, :rtsLayer), :jm_getRootName, [])])
             end
-        end, lists:seq(((get({List, '$class'})):size(List) - 1), 0, -1)),
-        COMMA_SEP = get({'CommonSeps':getInstance(), 'COMMA_SEP'}),
-        StringBuffer = 'StringMaker':new(),
-        lists:foreach(fun(Index) ->
-            RootName = (get({get({This, rootNameList}), '$class'})):get(get({This, rootNameList}), Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, RootName),
-            case (Index =/= 0) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, COMMA_SEP);
-                false -> ok
+        end)
+        JR.lset(f, :COMMA_SEP, JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP))
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :rootNameList), :jm_size, []) - 1))
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.lset(f, :rootName, JR.call(JR.get(this, :rootNameList), :jm_get, [JR.lget(f, :index)]))
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :rootName)])
+            if (JR.lget(f, :index) != 0) do
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :COMMA_SEP)])
             end
-        end, lists:seq(((get({get({This, rootNameList}), '$class'})):size(get({This, rootNameList})) - 1), 0, -1)),
-        put({This, rootNamesString}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+        end)
+        JR.put(this, :rootNamesString, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+    end)
+  end
 
-clear(This) ->
-        (get({get({This, rootNameList}), '$class'})):clear(get({This, rootNameList})).
 
-paint(This, Graphics) ->
-        (get({Graphics, '$class'})):setColor(Graphics, get({This, backgroundColor})),
-        (get({Graphics, '$class'})):drawRect(Graphics, (get({This, '$class'})):getX(This), get({This, y}), (get({This, '$class'})):getWidth(This), (get({This, '$class'})):getHeight(This)),
-        (get({Graphics, '$class'})):setColor(Graphics, (get({This, '$class'})):getColor(This)),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, 'TOTAL'}), get({This, textX}), get({This, y}), 0),
-        (get({Graphics, '$class'})):drawChars(Graphics, get({This, totalCharArray}), 0, (fun(Target_N67497) -> (get({Target_N67497, '$class'})):getCurrentTotalDigits(Target_N67497) end)((get({This, '$class'})):getPrimitiveLongUtil(This)), (get({This, textX}) + get({This, totalWidth})), get({This, y}), 0),
-        (get({Graphics, '$class'})):drawString(Graphics, get({This, rootNamesString}), get({This, textX}), get({This, textLine2Y}), 0).
+  def jm_clear(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :rootNameList), :jm_clear, [])
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :backgroundColor)])
+        JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.call(this, :jm_getX, []), JR.get(this, :y), JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
+        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(this, :jm_getColor, [])])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :TOTAL), JR.get(this, :textX), JR.get(this, :y), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :totalCharArray), 0, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, []), (JR.get(this, :textX) + JR.get(this, :totalWidth)), JR.get(this, :y), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :rootNamesString), JR.get(this, :textX), JR.get(this, :textLine2Y), 0])
+    end)
+  end
+end
+
 

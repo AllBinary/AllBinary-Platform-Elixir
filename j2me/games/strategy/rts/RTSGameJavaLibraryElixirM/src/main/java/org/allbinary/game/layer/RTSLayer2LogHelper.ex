@@ -1,69 +1,161 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('RTSLayer2LogHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RTSLayer2LogHelper do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSLayer2LogHelper.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'RTSLayer2LogHelper':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'RTSLayer2LogHelper', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, RTSLayer2LogHelper.jstatic_instance()})
+    end)
+  end
 
-steeringUp(This, PathFindingLayerInterface) ->
-        ok.
 
-steeringFireOrStop(This, PathFindingLayerInterface) ->
-        ok.
+  def jm_steeringUp(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        nil
+    end)
+  end
 
-buildingAbove(This, PathFindingLayerInterface) ->
-        ok.
 
-buildingChaseLeft(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        ok.
+  def jm_steeringFireOrStop(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        nil
+    end)
+  end
 
-buildingChaseRight(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        ok.
 
-buildingDown(This, PathFindingLayerInterface) ->
-        ok.
+  def jm_buildingAbove(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        nil
+    end)
+  end
 
-buildingChaseDown(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        ok.
 
-buildingChaseUp(This, PathFindingLayerInterface, Angle) when is_integer(Angle) ->
-        ok.
+  def jm_buildingChaseLeft(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        nil
+    end)
+  end
 
-buildingLeft(This) ->
-        ok.
 
-buildingRight(This) ->
-        ok.
+  def jm_buildingChaseRight(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        nil
+    end)
+  end
+
+
+  def jm_buildingDown(this, p_pathFindingLayerInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+        nil
+    end)
+  end
+
+
+  def jm_buildingChaseDown(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        nil
+    end)
+  end
+
+
+  def jm_buildingChaseUp(this, p_pathFindingLayerInterface, p_angle) when is_integer(p_angle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :pathFindingLayerInterface, p_pathFindingLayerInterface)
+      JR.lset(f, :angle, p_angle)
+        nil
+    end)
+  end
+
+
+  def jm_buildingLeft(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_buildingRight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+end
+
 

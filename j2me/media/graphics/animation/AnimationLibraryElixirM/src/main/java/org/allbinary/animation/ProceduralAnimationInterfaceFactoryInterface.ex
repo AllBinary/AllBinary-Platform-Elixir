@@ -15,6 +15,7 @@
 
 defmodule ProceduralAnimationInterfaceFactoryInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicAnimationInterfaceFactoryInterface]
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do

@@ -37,6 +37,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Globals.j
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -47,14 +53,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Globals.j
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_classLoader, p_pathString) do
+  def jm_init(this, p_classLoader, p_pathString) when (is_binary(p_pathString) or is_nil(p_pathString)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -64,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Globals.j
         JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
         JR.lset(f, :appUrlGlobals, AppUrlGlobals.jnew())
         JR.call(JR.lget(f, :appUrlGlobals), :jm_setWebappPath, [JR.lget(f, :pathString)])
-        JR.call(.jstatic_URLGLOBALS(), :jm_init, [JR.lget(f, :appUrlGlobals)])
+        URLGLOBALS.jm_init(JR.lget(f, :appUrlGlobals))
         WebappClassLoaderInfo.jm_setLoader(JR.lget(f, :classLoader))
         JR.lset(f, :stringBuffer, StringMaker.jnew())
         JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Setting Up AllBinary System Configuration Args: "])
@@ -80,12 +80,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Globals.j
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :EQUALS)])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(.jstatic_URLGLOBALS(), :jm_getWebappPath, [])])
+            JR.call(JR.lget(f, :stringBuffer), :jm_append, [URLGLOBALS.jm_getWebappPath()])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
         end
         JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Webapp Path Set To: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(.jstatic_URLGLOBALS(), :jm_getWebappPath, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [URLGLOBALS.jm_getWebappPath()])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
     end)
   end

@@ -15,6 +15,7 @@
 
 defmodule TouchButtonsPaintableComposite do
   def jsuper(), do: ProcessPaintable
+  def jinterfaces(), do: [CompleteMotionGestureInputEventListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -44,6 +45,12 @@ defmodule TouchButtonsPaintableComposite do
   end
 
 
+  def jnew(p_inputMappingInterface, p_basicColor) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputMappingInterface, p_basicColor)
+    this
+  end
+
   def jinit(this, p_inputMappingInterface, p_basicColor) do
     JR.method(fn ->
       f = JR.frame()
@@ -56,12 +63,6 @@ defmodule TouchButtonsPaintableComposite do
         JR.call(CompleteMotionGestureInputEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
         JR.put(this, :touchButtonsPaintable, TouchButtonsMappingPaintable.jnew(JR.lget(f, :basicColor)))
     end)
-  end
-
-  def jnew(p_inputMappingInterface, p_basicColor) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_inputMappingInterface, p_basicColor)
-    this
   end
 
 

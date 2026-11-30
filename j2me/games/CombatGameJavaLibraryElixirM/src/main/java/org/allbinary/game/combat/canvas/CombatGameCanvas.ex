@@ -26,7 +26,13 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
   end
 
 
-  def jinit(this, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) do
+  def jnew(p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) when is_boolean(p_buffered) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
+    this
+  end
+
+  def jinit(this, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) when is_boolean(p_buffered) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -38,12 +44,6 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
         AllBinaryGameCanvas.jinit(this, JR.lget(f, :cmdListener), JR.lget(f, :gameLayerManager), JR.lget(f, :highScoresFactoryInterface), JR.lget(f, :gameInitializationInterfaceFactoryInterface), JR.lget(f, :buffered))
         CombatGameCanvas.jinitfields(this)
     end)
-  end
-
-  def jnew(p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
-    this
   end
 
 
@@ -70,7 +70,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
   end
 
 
-  def jm_initConfigurablePortion(this, p_portion) do
+  def jm_initConfigurablePortion(this, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -90,6 +90,8 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
         end
     end)
   end
+
+  def jm_initConfigurablePortion(this, a1), do: JR.scall(AllBinaryGameCanvas, :jm_initConfigurablePortion, [this, a1])
 
 
   def jm_processPlayingGame(this) do

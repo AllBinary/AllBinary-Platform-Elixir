@@ -42,6 +42,12 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
   end
 
 
+  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+    this
+  end
+
   def jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       f = JR.frame()
@@ -54,12 +60,6 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
         JR.put(this, :maxDistance, JR.call(JR.lget(f, :hashtable), :jm_get, [BasePatrolAI.jstatic_MAX_DISTANCE()]))
         JR.put(this, :currentDistance, JR.call(JR.get(this, :maxDistance), :jm_intValue, []))
     end)
-  end
-
-  def jnew(p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    this
   end
 
 

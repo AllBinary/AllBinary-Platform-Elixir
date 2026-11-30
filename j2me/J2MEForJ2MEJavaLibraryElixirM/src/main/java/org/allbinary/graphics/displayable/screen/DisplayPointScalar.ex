@@ -46,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DisplayPo
   end
 
 
-  def jm_processX(this, p_value) do
+  def jm_processX(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -57,7 +57,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DisplayPo
   end
 
 
-  def jm_processY(this, p_value) do
+  def jm_processY(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

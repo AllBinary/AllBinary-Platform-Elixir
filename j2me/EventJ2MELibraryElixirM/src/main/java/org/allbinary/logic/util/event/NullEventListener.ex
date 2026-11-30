@@ -15,6 +15,7 @@
 
 defmodule NullEventListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [EventListenerInterface]
 def jstatic_NULL_EVENT_LISTENER(), do: JR.static_get(__MODULE__, :NULL_EVENT_LISTENER, fn -> NullEventListener.jnew() end)
   def jstatic_set_NULL_EVENT_LISTENER(value), do: JR.static_put(__MODULE__, :NULL_EVENT_LISTENER, value)
 

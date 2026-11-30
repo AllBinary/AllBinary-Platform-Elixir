@@ -1,49 +1,63 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles.shader
-% import javax.microedition.khronos.opengles.GL10
-% import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory
-% import org.allbinary.graphics.opengles.OpenGLCapabilities
-% import org.allbinary.graphics.opengles.OpenGLProcessor
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.shader
 
--module('NullShaderComposite').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule NullShaderComposite do
+  def jsuper(), do: ShaderComposite
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullShaderComposite.jnew(JR.get(OpenGLCapabilities.jm_getInstance(), :VERSION_2_0), JR.afrom([Shader.jnew(), Shader.jnew()]), CompositeShaderUpdater.jm_getInstance(), ShaderInitializer.jm_getInstance(), ModelViewProjection.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance()) end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ShaderComposite', Function, Arguments).
-
-static_init() ->
-    put({?MODULE, instance}, 'NullShaderComposite':new(get({'OpenGLCapabilities':getInstance(), 'VERSION_2_0'}), array:from_list(['Shader':new(), 'Shader':new()]), 'CompositeShaderUpdater':getInstance(), 'ShaderInitializer':getInstance(), 'ModelViewProjection':getInstance(), 'NullOpenGLProcessorFactory':getInstance(), 'NullOpenGLProcessorFactory':getInstance(), 'NullOpenGLProcessorFactory':getInstance()) % Java anonymous class body: implement it as a module
-%         ok % init
-),
-    ok.
-
-init_fields(This) ->
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'NullShaderComposite', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, NullShaderComposite.jstatic_instance()})
+    end)
+  end
 
-new(RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor) when (is_list(RequiresOpenGLVersion) orelse RequiresOpenGLVersion =:= undefined), (is_tuple(ShaderArray) orelse ShaderArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor),
-    This.
 
-'$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor) when (is_list(RequiresOpenGLVersion) orelse RequiresOpenGLVersion =:= undefined), (is_tuple(ShaderArray) orelse ShaderArray =:= undefined) ->
-        'ShaderComposite':'$init'(This, RequiresOpenGLVersion, ShaderArray, CompositeShaderUpdater, ShaderInitializer, ModelViewProjection, ColorOpenGLProcessor, VertexOpenGLProcessor, DisableProgramShaderOpenGLProcessor),
-        put({This, useProgramShaderOpenGLProcessor}, 'NullOpenGLProcessorFactory':getInstance()).
+  def jnew(p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor) when (is_binary(p_requiresOpenGLVersion) or is_nil(p_requiresOpenGLVersion)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
+    this
+  end
+
+  def jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor) when (is_binary(p_requiresOpenGLVersion) or is_nil(p_requiresOpenGLVersion)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :requiresOpenGLVersion, p_requiresOpenGLVersion)
+      JR.lset(f, :shaderArray, p_shaderArray)
+      JR.lset(f, :compositeShaderUpdater, p_compositeShaderUpdater)
+      JR.lset(f, :shaderInitializer, p_shaderInitializer)
+      JR.lset(f, :modelViewProjection, p_modelViewProjection)
+      JR.lset(f, :colorOpenGLProcessor, p_colorOpenGLProcessor)
+      JR.lset(f, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
+      JR.lset(f, :disableProgramShaderOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
+        ShaderComposite.jinit(this, JR.lget(f, :requiresOpenGLVersion), JR.lget(f, :shaderArray), JR.lget(f, :compositeShaderUpdater), JR.lget(f, :shaderInitializer), JR.lget(f, :modelViewProjection), JR.lget(f, :colorOpenGLProcessor), JR.lget(f, :vertexOpenGLProcessor), JR.lget(f, :disableProgramShaderOpenGLProcessor))
+        NullShaderComposite.jinitfields(this)
+        JR.put(this, :useProgramShaderOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+    end)
+  end
+end
+
 

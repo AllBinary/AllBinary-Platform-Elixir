@@ -17,7 +17,7 @@ defmodule SalvoInterface do
   def jsuper(), do: JObject
 
 
-  def jm_process(this, p_allbinaryLayerManager, p_angle, p_otherAngle) do
+  def jm_process(this, p_allbinaryLayerManager, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -30,7 +30,7 @@ defmodule SalvoInterface do
   end
 
 
-  def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) do
+  def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -1,131 +1,192 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map
-% import org.allbinary.layer.Layer
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
--module('BasicGeographicMapUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule BasicGeographicMapUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeographicMapUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'BasicGeographicMapUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'BasicGeographicMapUtil', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, BasicGeographicMapUtil.jstatic_instance()})
+    end)
+  end
 
-% throws Exception
-getBorderingRow(This, Direction, OldGeographicMapCellPosition) when is_integer(Direction) ->
-        try
-        LOCATION_CHANGE = 1,
-        begin
-            Switch_N65849 = Direction,
-            case lists:member(Switch_N65849, [0]) of true ->
-                throw({'$return', (get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)}); false ->
-            case lists:member(Switch_N65849, [1]) of true ->
-                throw({'$return', (get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition)}); false ->
-            case lists:member(Switch_N65849, [2]) of true ->
-                throw({'$return', ((get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) + LOCATION_CHANGE)}); false ->
-            case lists:member(Switch_N65849, [3]) of true ->
-                throw({'$return', ((get({OldGeographicMapCellPosition, '$class'})):getRow(OldGeographicMapCellPosition) - LOCATION_CHANGE)}); false ->
-            begin
-                erlang:error({'Exception', "Only Four Directions"}) end end end end end
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-getBorderingColumn(This, Direction, OldGeographicMapCellPosition) when is_integer(Direction) ->
-        try
-        LOCATION_CHANGE = 1,
-        begin
-            Switch_N66184 = Direction,
-            case lists:member(Switch_N66184, [0]) of true ->
-                throw({'$return', ((get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) - LOCATION_CHANGE)}); false ->
-            case lists:member(Switch_N66184, [1]) of true ->
-                throw({'$return', ((get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition) + LOCATION_CHANGE)}); false ->
-            case lists:member(Switch_N66184, [2]) of true ->
-                throw({'$return', (get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition)}); false ->
-            case lists:member(Switch_N66184, [3]) of true ->
-                throw({'$return', (get({OldGeographicMapCellPosition, '$class'})):getColumn(OldGeographicMapCellPosition)}); false ->
-            begin
-                erlang:error({'Exception', "Only Four Directions"}) end end end end end
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-isSameCellPosition(This, FromGeographicMapCellPosition, ToGeographicMapCellPosition) ->
-        try
-        FromColumn = (get({FromGeographicMapCellPosition, '$class'})):getColumn(FromGeographicMapCellPosition),
-        FromRow = (get({FromGeographicMapCellPosition, '$class'})):getRow(FromGeographicMapCellPosition),
-        GoColumn = (get({ToGeographicMapCellPosition, '$class'})):getColumn(ToGeographicMapCellPosition),
-        GoRow = (get({ToGeographicMapCellPosition, '$class'})):getRow(ToGeographicMapCellPosition),
-        case ((FromColumn =:= GoColumn) andalso (FromRow =:= GoRow)) of
+  def jm_getBorderingRow(this, p_direction, p_oldGeographicMapCellPosition) when is_integer(p_direction) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :oldGeographicMapCellPosition, p_oldGeographicMapCellPosition)
+        JR.lset(f, :LOCATION_CHANGE, 1)
+        jswitch = JR.lget(f, :direction)
+        cond do
+            jswitch == 0 ->
+                throw({:jreturn, JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])})
+            jswitch == 1 ->
+                throw({:jreturn, JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])})
+            jswitch == 2 ->
+                throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) + JR.lget(f, :LOCATION_CHANGE))})
+            jswitch == 3 ->
+                throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) - JR.lget(f, :LOCATION_CHANGE))})
             true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+                throw({:jexception, JR.exception("Exception", "Only Four Directions")})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-createAllBinaryTiledLayerArray(This, GeographicMapInterfaceArray) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined) ->
-        TiledLayerArray = array:new(array:size(GeographicMapInterfaceArray), {default, undefined}),
-        (get({This, '$class'})):getAllBinaryTiledLayerArray(This, GeographicMapInterfaceArray, TiledLayerArray, 0).
 
-getAllBinaryTiledLayerArray(This, GeographicMapInterfaceArray, TiledLayerArray, StartIndex) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(TiledLayerArray) orelse TiledLayerArray =:= undefined), is_integer(StartIndex) ->
-        put({local, geographicMapInterface}, undefined),
-        Size = array:size(GeographicMapInterfaceArray),
-        put({local, count}, 0),
-        put({local, index}, (Size + StartIndex)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= StartIndex) of true ->
-            put({local, geographicMapInterface}, array:get(get({local, index}), GeographicMapInterfaceArray)),
-            array:set(allbinary_java:first(get({local, count}), put({local, count}, get({local, count}) + 1)), (get({get({local, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({local, geographicMapInterface})), TiledLayerArray),
-            Loop();
-        false -> ok end end)(),
-        TiledLayerArray.
+  def jm_getBorderingColumn(this, p_direction, p_oldGeographicMapCellPosition) when is_integer(p_direction) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :oldGeographicMapCellPosition, p_oldGeographicMapCellPosition)
+        JR.lset(f, :LOCATION_CHANGE, 1)
+        jswitch = JR.lget(f, :direction)
+        cond do
+            jswitch == 0 ->
+                throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) - JR.lget(f, :LOCATION_CHANGE))})
+            jswitch == 1 ->
+                throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) + JR.lget(f, :LOCATION_CHANGE))})
+            jswitch == 2 ->
+                throw({:jreturn, JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, [])})
+            jswitch == 3 ->
+                throw({:jreturn, JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, [])})
+            true ->
+                throw({:jexception, JR.exception("Exception", "Only Four Directions")})
+        end
+    end)
+  end
 
-move(This, GeographicMapInterfaceArray, Dx, Dy) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(Dx), is_integer(Dy) ->
-        put({local, geographicMapInterface}, undefined),
-        Size = array:size(GeographicMapInterfaceArray),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, geographicMapInterface}, array:get(get({local, index}), GeographicMapInterfaceArray)),
-            (fun(Target_N67533) -> (get({Target_N67533, '$class'})):moveDXY(Target_N67533, Dx, Dy) end)((get({get({local, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({local, geographicMapInterface}))),
-            Loop();
-        false -> ok end end)().
 
-setPosition(This, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        put({local, geographicMapInterface}, undefined),
-        Size = array:size(GeographicMapInterfaceArray),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            put({local, geographicMapInterface}, array:get(get({local, index}), GeographicMapInterfaceArray)),
-            (fun(Target_N67854) -> (get({Target_N67854, '$class'})):setPosition(Target_N67854, X, Y, (fun(Target_N67895) -> (get({Target_N67895, '$class'})):getZP(Target_N67895) end)((get({get({local, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({local, geographicMapInterface})))) end)((get({get({local, geographicMapInterface}), '$class'})):getAllBinaryTiledLayer(get({local, geographicMapInterface}))),
-            Loop();
-        false -> ok end end)().
+  def jm_isSameCellPosition(this, p_fromGeographicMapCellPosition, p_toGeographicMapCellPosition) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :fromGeographicMapCellPosition, p_fromGeographicMapCellPosition)
+      JR.lset(f, :toGeographicMapCellPosition, p_toGeographicMapCellPosition)
+        JR.lset(f, :fromColumn, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :fromRow, JR.call(JR.lget(f, :fromGeographicMapCellPosition), :jm_getRow, []))
+        JR.lset(f, :goColumn, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getColumn, []))
+        JR.lset(f, :goRow, JR.call(JR.lget(f, :toGeographicMapCellPosition), :jm_getRow, []))
+        if ((JR.lget(f, :fromColumn) == JR.lget(f, :goColumn)) && (JR.lget(f, :fromRow) == JR.lget(f, :goRow))) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
+
+
+  def jm_createAllBinaryTiledLayerArray(this, p_geographicMapInterfaceArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+        JR.lset(f, :tiledLayerArray, JR.anew(JR.alength(JR.lget(f, :geographicMapInterfaceArray)), nil))
+        throw({:jreturn, JR.call(this, :jm_getAllBinaryTiledLayerArray, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :tiledLayerArray), 0])})
+    end)
+  end
+
+
+  def jm_getAllBinaryTiledLayerArray(this, p_geographicMapInterfaceArray, p_tiledLayerArray, p_startIndex) when is_integer(p_startIndex) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :tiledLayerArray, p_tiledLayerArray)
+      JR.lset(f, :startIndex, p_startIndex)
+        JR.lset(f, :geographicMapInterface, nil)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :geographicMapInterfaceArray)))
+        JR.lset(f, :count, 0)
+        JR.lset(f, :index, JR.int32(JR.lget(f, :size) + JR.lget(f, :startIndex)))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= JR.lget(f, :startIndex)) end, fn -> nil end, fn ->
+            JR.lset(f, :geographicMapInterface, JR.aget(JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :index)))
+            JR.aset(JR.lget(f, :tiledLayerArray), JR.lpostinc(f, :count, 1), JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
+        end)
+        throw({:jreturn, JR.lget(f, :tiledLayerArray)})
+    end)
+  end
+
+
+  def jm_move(this, p_geographicMapInterfaceArray, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :dx, p_dx)
+      JR.lset(f, :dy, p_dy)
+        JR.lset(f, :geographicMapInterface, nil)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :geographicMapInterfaceArray)))
+        JR.lset(f, :index, JR.lget(f, :size))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :geographicMapInterface, JR.aget(JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :index)))
+            JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_moveDXY, [JR.lget(f, :dx), JR.lget(f, :dy)])
+        end)
+    end)
+  end
+
+
+  def jm_setPosition(this, p_geographicMapInterfaceArray, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.lset(f, :geographicMapInterface, nil)
+        JR.lset(f, :size, JR.alength(JR.lget(f, :geographicMapInterfaceArray)))
+        JR.lset(f, :index, JR.lget(f, :size))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :geographicMapInterface, JR.aget(JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :index)))
+            JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getZP, [])])
+        end)
+    end)
+  end
+end
+
 

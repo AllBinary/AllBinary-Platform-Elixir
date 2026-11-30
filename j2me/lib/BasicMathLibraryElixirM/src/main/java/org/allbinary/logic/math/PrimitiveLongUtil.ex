@@ -38,7 +38,7 @@ defmodule PrimitiveLongUtil do
   end
 
 
-  def jm_createPowerOfTen(p_powerOfTen) do
+  def jm_createPowerOfTen(p_powerOfTen) when is_integer(p_powerOfTen) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -54,7 +54,13 @@ defmodule PrimitiveLongUtil do
   end
 
 
-  def jinit(this, p_powerOfTen, p_unused) do
+  def jnew(p_powerOfTen, p_unused) when is_integer(p_powerOfTen) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_powerOfTen, p_unused)
+    this
+  end
+
+  def jinit(this, p_powerOfTen, p_unused) when is_integer(p_powerOfTen) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -65,18 +71,12 @@ defmodule PrimitiveLongUtil do
         JR.put(this, :maxDigits, JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.lget(f, :powerOfTen)]))
         JR.put(this, :powerOfTen, JR.lget(f, :powerOfTen))
         JR.put(this, :maxValue, JR.int32((JR.int32(JR.lget(f, :powerOfTen) * 10)) - 1))
-        JR.put(this, :charArray, JR.anew(JR.get(this, :maxDigits), 0))
+        JR.put(this, :charArray, JR.anew(JR.get(this, :maxDigits), 0, "C"))
     end)
   end
 
-  def jnew(p_powerOfTen, p_unused) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_powerOfTen, p_unused)
-    this
-  end
 
-
-  def jm_getCharArray(this, p_value) do
+  def jm_getCharArray(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -111,7 +111,7 @@ defmodule PrimitiveLongUtil do
   end
 
 
-  def jm_setCurrentTotalDigits(this, p_currentTotalDigits) do
+  def jm_setCurrentTotalDigits(this, p_currentTotalDigits) when is_integer(p_currentTotalDigits) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -58,7 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbIOSyste
   end
 
 
-  def jm_isType(this, p_type) do
+  def jm_isType(this, p_type) when (is_binary(p_type) or is_nil(p_type)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

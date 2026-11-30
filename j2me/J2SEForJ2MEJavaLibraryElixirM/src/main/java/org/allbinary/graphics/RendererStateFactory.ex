@@ -50,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererS
   end
 
 
-  def jm_setLoaded(this, p_loaded) do
+  def jm_setLoaded(this, p_loaded) when is_boolean(p_loaded) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -71,7 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererS
   end
 
 
-  def jm_setSurfaceChanged(this, p_initialized) do
+  def jm_setSurfaceChanged(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

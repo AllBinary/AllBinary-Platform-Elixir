@@ -28,7 +28,13 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
   end
 
 
-  def jinit(this, p_animationInterface, p_width, p_height) do
+  def jnew(p_animationInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_width, p_height)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -39,12 +45,6 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
         IconLayer.jinitfields(this)
         JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
     end)
-  end
-
-  def jnew(p_animationInterface, p_width, p_height) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_animationInterface, p_width, p_height)
-    this
   end
 
 

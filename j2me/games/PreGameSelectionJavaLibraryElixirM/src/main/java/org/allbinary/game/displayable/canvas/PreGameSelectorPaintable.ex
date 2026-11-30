@@ -1,59 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.displayable.canvas
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.displayable.DisplayInfoSingleton
-% import org.allbinary.graphics.draw.CanvasDrawLineString
-% import org.allbinary.graphics.paint.InitUpdatePaintable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
 
--module('PreGameSelectorPaintable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PreGameSelectorPaintable do
+  def jsuper(), do: InitUpdatePaintable
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InitUpdatePaintable', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :title, nil)
+    JR.put(this, :canvasDrawLineString, nil)
+    JR.put(this, :preGameScrollSelectionForm, nil)
+        
+        
+        
+    nil
+  end
 
-init_fields(This) ->
-    put({This, title}, undefined),
-    put({This, canvasDrawLineString}, undefined),
-    put({This, preGameScrollSelectionForm}, undefined),
-    ok.
+
+  def jnew(p_title, p_preGameScrollSelectionForm) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_preGameScrollSelectionForm)
+    this
+  end
+
+  def jinit(this, p_title, p_preGameScrollSelectionForm) when (is_binary(p_title) or is_nil(p_title)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :title, p_title)
+      JR.lset(f, :preGameScrollSelectionForm, p_preGameScrollSelectionForm)
+      InitUpdatePaintable.jinit(this)
+      jinitfields(this)
+        JR.put(this, :title, JR.lget(f, :title))
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.put(this, :canvasDrawLineString, CanvasDrawLineString.jnew(JR.call(JR.lget(f, :displayInfo), :jm_getLastHalfWidth, []), 0))
+        JR.put(this, :preGameScrollSelectionForm, JR.lget(f, :preGameScrollSelectionForm))
+    end)
+  end
 
 
-new(Title, PreGameScrollSelectionForm) when (is_list(Title) orelse Title =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Title, PreGameScrollSelectionForm),
-    This.
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.put(this, :canvasDrawLineString, CanvasDrawLineString.jnew(JR.call(JR.lget(f, :displayInfo), :jm_getLastHalfWidth, []), 0))
+    end)
+  end
 
-'$init'(This, Title, PreGameScrollSelectionForm) when (is_list(Title) orelse Title =:= undefined) ->
-    'InitUpdatePaintable':'$init'(This),
-    init_fields(This),
-        put({This, title}, Title),
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({This, canvasDrawLineString}, 'CanvasDrawLineString':new((get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo), 0)),
-        put({This, preGameScrollSelectionForm}, PreGameScrollSelectionForm).
 
-update(This) ->
-        DisplayInfo = 'DisplayInfoSingleton':getInstance(),
-        put({This, canvasDrawLineString}, 'CanvasDrawLineString':new((get({DisplayInfo, '$class'})):getLastHalfWidth(DisplayInfo), 0)).
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :graphics, p_graphics)
+        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.get(BasicColorFactory.jm_getInstance(), :WHITE), :jm_intValue, [])])
+        JR.call(JR.get(this, :canvasDrawLineString), :jm_paint, [JR.lget(f, :graphics), JR.get(this, :title), 0])
+        JR.call(JR.call(this, :jm_getPreGameSelectionForm, []), :jm_paint, [JR.lget(f, :graphics)])
+    end)
+  end
 
-paint(This, Graphics) ->
-        (get({Graphics, '$class'})):setColor(Graphics, (fun(Target_N66221) -> (get({Target_N66221, '$class'})):intValue(Target_N66221) end)(get({'BasicColorFactory':getInstance(), 'WHITE'}))),
-        (get({get({This, canvasDrawLineString}), '$class'})):paint(get({This, canvasDrawLineString}), Graphics, get({This, title}), 0),
-        (fun(Target_N66305) -> (get({Target_N66305, '$class'})):paint(Target_N66305, Graphics) end)((get({This, '$class'})):getPreGameSelectionForm(This)).
 
-getPreGameSelectionForm(This) ->
-        get({This, preGameScrollSelectionForm}).
+  def jm_getPreGameSelectionForm(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :preGameScrollSelectionForm)})
+    end)
+  end
+end
+
 

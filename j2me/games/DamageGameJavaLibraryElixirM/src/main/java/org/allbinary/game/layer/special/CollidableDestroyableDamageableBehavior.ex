@@ -26,7 +26,13 @@ defmodule CollidableDestroyableDamageableBehavior do
   end
 
 
-  def jinit(this, p_collidable) do
+  def jnew(p_collidable) when is_boolean(p_collidable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_collidable)
+    this
+  end
+
+  def jinit(this, p_collidable) when is_boolean(p_collidable) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ defmodule CollidableDestroyableDamageableBehavior do
         CollidableBaseBehavior.jinit(this, JR.lget(f, :collidable))
         CollidableDestroyableDamageableBehavior.jinitfields(this)
     end)
-  end
-
-  def jnew(p_collidable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_collidable)
-    this
   end
 
 

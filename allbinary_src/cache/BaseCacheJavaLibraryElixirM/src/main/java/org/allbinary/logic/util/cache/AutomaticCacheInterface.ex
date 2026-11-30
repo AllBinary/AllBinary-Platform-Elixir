@@ -15,6 +15,7 @@
 
 defmodule AutomaticCacheInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheInterface]
 
 
   def jm_get(this, p_key) do

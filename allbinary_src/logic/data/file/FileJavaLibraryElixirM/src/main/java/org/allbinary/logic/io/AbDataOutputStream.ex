@@ -24,6 +24,12 @@ defmodule AbDataOutputStream do
   end
 
 
+  def jnew(p_out) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_out)
+    this
+  end
+
   def jinit(this, p_out) do
     JR.method(fn ->
       f = JR.frame()
@@ -32,12 +38,6 @@ defmodule AbDataOutputStream do
         DataOutputStream.jinit(this, JR.lget(f, :out))
         AbDataOutputStream.jinitfields(this)
     end)
-  end
-
-  def jnew(p_out) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_out)
-    this
   end
 end
 

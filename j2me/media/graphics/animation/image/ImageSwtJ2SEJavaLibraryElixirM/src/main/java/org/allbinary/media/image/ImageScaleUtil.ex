@@ -1,84 +1,151 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import javax.microedition.lcdui.Image
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.GameFeatureFactory
-% import org.allbinary.image.ImageCache
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageScaleUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageScaleUtil do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScaleUtil.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageScaleUtil':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :imageCopyUtil, nil)
+    JR.put(this, :gameFeatureFactory, nil)
+    JR.put(this, :features, nil)
+    JR.put(this, :NO_COPY, nil)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :imageCopyUtil, ImageCopyUtil.jm_getInstance())
+        JR.put(this, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
+        JR.put(this, :features, Features.jm_getInstance())
+        JR.put(this, :NO_COPY, "SWT should not copy images after initial loading as the alpha is not honored")
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageCopyUtil}, 'ImageCopyUtil':getInstance()),
-    put({This, gameFeatureFactory}, 'GameFeatureFactory':getInstance()),
-    put({This, features}, 'Features':getInstance()),
-    put({This, 'NO_COPY'}, "SWT should not copy images after initial loading as the alpha is not honored"),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, ImageScaleUtil.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'ImageScaleUtil', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
 
-% throws Exception
-createImage2(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached) when is_number(ScaleNominatorX), is_number(ScaleDenominatorX), is_number(ScaleNominatorY), is_number(ScaleDenominatorY), is_boolean(Cached) ->
-        (get({This, '$class'})):createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached, true).
+  def jm_createImage2(this, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) when is_number(p_scaleNominatorX) and is_number(p_scaleDenominatorX) and is_number(p_scaleNominatorY) and is_number(p_scaleDenominatorY) and is_boolean(p_cached) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :imageCache, p_imageCache)
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :scaleNominatorX, p_scaleNominatorX)
+      JR.lset(f, :scaleDenominatorX, p_scaleDenominatorX)
+      JR.lset(f, :scaleNominatorY, p_scaleNominatorY)
+      JR.lset(f, :scaleDenominatorY, p_scaleDenominatorY)
+      JR.lset(f, :cached, p_cached)
+        throw({:jreturn, JR.call(this, :jm_createImage3, [JR.lget(f, :imageCache), JR.lget(f, :originalImage), JR.lget(f, :scaleNominatorX), JR.lget(f, :scaleDenominatorX), JR.lget(f, :scaleNominatorY), JR.lget(f, :scaleDenominatorY), JR.lget(f, :cached), true])})
+    end)
+  end
 
-% throws Exception
-createImage3(This, ImageCache, OriginalImage, ScaleNominatorX, ScaleDenominatorX, ScaleNominatorY, ScaleDenominatorY, Cached, Mutable) when is_number(ScaleNominatorX), is_number(ScaleDenominatorX), is_number(ScaleNominatorY), is_number(ScaleDenominatorY), is_boolean(Cached), is_boolean(Mutable) ->
-        try
-        case (not (get({get({This, features}), '$class'})):isFeature(get({This, features}), get({get({This, gameFeatureFactory}), 'POST_IMAGE_LOADING_MODIFICATION'}))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'NO_COPY'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            throw({'$return', OriginalImage});
-            false -> ok
-        end,
-        Width = (get({OriginalImage, '$class'})):getWidth(OriginalImage),
-        Height = (get({OriginalImage, '$class'})):getHeight(OriginalImage),
-        ScaleX = (ScaleNominatorX / ScaleDenominatorX),
-        ScaleY = (ScaleNominatorY / ScaleDenominatorY),
-        ScaledImage = (get({get({This, imageCopyUtil}), '$class'})):createImageWH(get({This, imageCopyUtil}), OriginalImage, trunc(((ScaleX * float(Width)))), trunc(((ScaleY * float(Height)))), Mutable),
-        ScaledImage
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-scale2(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined), (is_tuple(XimageToShowArray) orelse XimageToShowArray =:= undefined), is_integer(Unused), is_number(ScaleX), is_number(ScaleY), is_number(MaxScaleX), is_number(MaxScaleY) ->
-        (get({This, '$class'})):scale(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY, true).
+  def jm_createImage3(this, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) when is_number(p_scaleNominatorX) and is_number(p_scaleDenominatorX) and is_number(p_scaleNominatorY) and is_number(p_scaleDenominatorY) and is_boolean(p_cached) and is_boolean(p_mutable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :imageCache, p_imageCache)
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :scaleNominatorX, p_scaleNominatorX)
+      JR.lset(f, :scaleDenominatorX, p_scaleDenominatorX)
+      JR.lset(f, :scaleNominatorY, p_scaleNominatorY)
+      JR.lset(f, :scaleDenominatorY, p_scaleDenominatorY)
+      JR.lset(f, :cached, p_cached)
+      JR.lset(f, :mutable, p_mutable)
+        if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            throw({:jreturn, JR.lget(f, :originalImage)})
+        end
+        JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
+        JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
+        JR.lset(f, :scaleX, (JR.lget(f, :scaleNominatorX) / JR.lget(f, :scaleDenominatorX)))
+        JR.lset(f, :scaleY, (JR.lget(f, :scaleNominatorY) / JR.lget(f, :scaleDenominatorY)))
+        JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageCopyUtil), :jm_createImageWH, [JR.lget(f, :originalImage), JR.int32(JR.d2i(((JR.lget(f, :scaleX) * (JR.lget(f, :width) * 1.0))))), JR.int32(JR.d2i(((JR.lget(f, :scaleY) * (JR.lget(f, :height) * 1.0))))), JR.lget(f, :mutable)]))
+        throw({:jreturn, JR.lget(f, :scaledImage)})
+    end)
+  end
 
-% throws Exception
-scale(This, OriginalImage, OriginalImageArray, XimageToShowArray, Unused, ScaleX, ScaleY, MaxScaleX, MaxScaleY, Mutable) when (is_tuple(OriginalImageArray) orelse OriginalImageArray =:= undefined), (is_tuple(XimageToShowArray) orelse XimageToShowArray =:= undefined), is_integer(Unused), is_number(ScaleX), is_number(ScaleY), is_number(MaxScaleX), is_number(MaxScaleY), is_boolean(Mutable) ->
-        Width = (get({OriginalImage, '$class'})):getWidth(OriginalImage),
-        Height = (get({OriginalImage, '$class'})):getHeight(OriginalImage),
-        ScaledImage = (get({get({This, imageCopyUtil}), '$class'})):createImageWH(get({This, imageCopyUtil}), OriginalImage, trunc(((ScaleX * float(Width)))), trunc(((ScaleY * float(Height)))), Mutable),
-        array:set(0, ScaledImage, OriginalImageArray).
+
+  def jm_scale2(this, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY) when is_integer(p_unused) and is_number(p_scaleX) and is_number(p_scaleY) and is_number(p_maxScaleX) and is_number(p_maxScaleY) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :originalImageArray, p_originalImageArray)
+      JR.lset(f, :ximageToShowArray, p_ximageToShowArray)
+      JR.lset(f, :unused, p_unused)
+      JR.lset(f, :scaleX, p_scaleX)
+      JR.lset(f, :scaleY, p_scaleY)
+      JR.lset(f, :maxScaleX, p_maxScaleX)
+      JR.lset(f, :maxScaleY, p_maxScaleY)
+        JR.call(this, :jm_scale, [JR.lget(f, :originalImage), JR.lget(f, :originalImageArray), JR.lget(f, :ximageToShowArray), JR.lget(f, :unused), JR.lget(f, :scaleX), JR.lget(f, :scaleY), JR.lget(f, :maxScaleX), JR.lget(f, :maxScaleY), true])
+    end)
+  end
+
+
+  def jm_scale(this, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY, p_mutable) when is_integer(p_unused) and is_number(p_scaleX) and is_number(p_scaleY) and is_number(p_maxScaleX) and is_number(p_maxScaleY) and is_boolean(p_mutable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :originalImage, p_originalImage)
+      JR.lset(f, :originalImageArray, p_originalImageArray)
+      JR.lset(f, :ximageToShowArray, p_ximageToShowArray)
+      JR.lset(f, :unused, p_unused)
+      JR.lset(f, :scaleX, p_scaleX)
+      JR.lset(f, :scaleY, p_scaleY)
+      JR.lset(f, :maxScaleX, p_maxScaleX)
+      JR.lset(f, :maxScaleY, p_maxScaleY)
+      JR.lset(f, :mutable, p_mutable)
+        JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
+        JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
+        JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageCopyUtil), :jm_createImageWH, [JR.lget(f, :originalImage), JR.int32(JR.d2i(((JR.lget(f, :scaleX) * (JR.lget(f, :width) * 1.0))))), JR.int32(JR.d2i(((JR.lget(f, :scaleY) * (JR.lget(f, :height) * 1.0))))), JR.lget(f, :mutable)]))
+        JR.aset(JR.lget(f, :originalImageArray), 0, JR.lget(f, :scaledImage))
+    end)
+  end
+end
+
 

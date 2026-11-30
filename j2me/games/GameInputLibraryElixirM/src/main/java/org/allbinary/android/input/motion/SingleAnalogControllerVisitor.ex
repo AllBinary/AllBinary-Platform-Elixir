@@ -26,7 +26,13 @@ defmodule SingleAnalogControllerVisitor do
   end
 
 
-  def jinit(this, p_playerInputId) do
+  def jnew(p_playerInputId) when is_integer(p_playerInputId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_playerInputId)
+    this
+  end
+
+  def jinit(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ defmodule SingleAnalogControllerVisitor do
       jinitfields(this)
         JR.put(this, :playerInputId, JR.lget(f, :playerInputId))
     end)
-  end
-
-  def jnew(p_playerInputId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_playerInputId)
-    this
   end
 
 

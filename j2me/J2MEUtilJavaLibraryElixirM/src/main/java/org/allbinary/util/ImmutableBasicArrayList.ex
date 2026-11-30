@@ -26,7 +26,13 @@ defmodule ImmutableBasicArrayList do
   end
 
 
-  def jinit(this, p_name, p_size) do
+  def jnew(p_name, p_size) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_size) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_size)
+    this
+  end
+
+  def jinit(this, p_name, p_size) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_size) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -36,12 +42,6 @@ defmodule ImmutableBasicArrayList do
         ImmutableBasicArrayList.jinitfields(this)
         JR.put(this, :name, JR.lget(f, :name))
     end)
-  end
-
-  def jnew(p_name, p_size) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_size)
-    this
   end
 
 
@@ -57,7 +57,7 @@ defmodule ImmutableBasicArrayList do
   end
 
 
-  def jm_addAt(this, p_index, p_element) do
+  def jm_addAt(this, p_index, p_element) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -67,6 +67,8 @@ defmodule ImmutableBasicArrayList do
         ForcedLogUtil.jm_log(JR.get(this, :name), this)
     end)
   end
+
+  def jm_addAt(this, a1, a2), do: JR.scall(BasicArrayListS, :jm_addAt, [this, a1, a2])
 
 
   def jm_toString(this) do

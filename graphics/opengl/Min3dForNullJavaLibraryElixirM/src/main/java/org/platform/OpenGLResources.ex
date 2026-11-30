@@ -1,52 +1,114 @@
-% Generated Code Do Not Modify
-% package org.platform
-% import java.io.InputStream
+# Generated Code Do Not Modify
+# package org.platform
 
--module('OpenGLResources').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLResources do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLResources.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLResources':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLResources', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLResources.jstatic_instance()})
+    end)
+  end
 
-init(This) ->
-        ok.
 
-isExcluded(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        erlang:error({'RuntimeException'}).
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
 
-getIdentifier(This, Name, DefType, DefPackage) when (is_list(Name) orelse Name =:= undefined), (is_list(DefType) orelse DefType =:= undefined), (is_list(DefPackage) orelse DefPackage =:= undefined) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-openRawResource(This, Id) when is_integer(Id) ->
-        erlang:error({'RuntimeException'}).
+  def jm_isExcluded(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-% throws Exception
-openRawResourceFromName(This, ResourceName) when (is_list(ResourceName) orelse ResourceName =:= undefined) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getResourceAsStream(This, ResourceName) when (is_list(ResourceName) orelse ResourceName =:= undefined) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getIdentifier(this, p_name, p_defType, p_defPackage) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_defType) or is_nil(p_defType)) and (is_binary(p_defPackage) or is_nil(p_defPackage)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :name, p_name)
+      JR.lset(f, :defType, p_defType)
+      JR.lset(f, :defPackage, p_defPackage)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
 
-getPackageName(This) ->
-        erlang:error({'RuntimeException'}).
+
+  def jm_openRawResource(this, p_id) when is_integer(p_id) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :id, p_id)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_openRawResourceFromName(this, p_resourceName) when (is_binary(p_resourceName) or is_nil(p_resourceName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resourceName, p_resourceName)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getResourceAsStream(this, p_resourceName) when (is_binary(p_resourceName) or is_nil(p_resourceName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :resourceName, p_resourceName)
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getPackageName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

@@ -57,7 +57,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAn
   end
 
 
-  def jm_update(this, p_message, p_basicColor) do
+  def jm_update(this, p_message, p_basicColor) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,8 +68,10 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAn
     end)
   end
 
+  def jm_update(this, a1, a2), do: JR.scall(Animation, :jm_update, [this, a1, a2])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,6 +82,8 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAn
         nil
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(Animation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

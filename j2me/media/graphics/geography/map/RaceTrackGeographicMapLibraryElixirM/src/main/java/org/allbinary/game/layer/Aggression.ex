@@ -1,56 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer
-% import org.allbinary.logic.math.SmallIntegerSingletonFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
--module('Aggression').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule Aggression do
+  def jsuper(), do: JObject
 
-init_fields(This) ->
-    put({This, ram}, (fun(Target_N65632) -> (get({Target_N65632, '$class'})):getAt(Target_N65632, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, projectile}, (fun(Target_N65693) -> (get({Target_N65693, '$class'})):getAt(Target_N65693, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    put({This, drops}, (fun(Target_N65754) -> (get({Target_N65754, '$class'})):getAt(Target_N65754, 0) end)('SmallIntegerSingletonFactory':getInstance())),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :ram, nil)
+    JR.put(this, :projectile, nil)
+    JR.put(this, :drops, nil)
+        JR.put(this, :ram, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.put(this, :projectile, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.put(this, :drops, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+    nil
+  end
 
 
-new(Ram, Projectile, Drops) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Ram, Projectile, Drops),
-    This.
+  def jnew(p_ram, p_projectile, p_drops) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_ram, p_projectile, p_drops)
+    this
+  end
 
-'$init'(This, Ram, Projectile, Drops) ->
-    init_fields(This),
-        (get({This, '$class'})):setRam(This, Ram),
-        (get({This, '$class'})):setProjectile(This, Projectile),
-        (get({This, '$class'})):setDrops(This, Drops).
+  def jinit(this, p_ram, p_projectile, p_drops) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ram, p_ram)
+      JR.lset(f, :projectile, p_projectile)
+      JR.lset(f, :drops, p_drops)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setRam, [JR.lget(f, :ram)])
+        JR.call(this, :jm_setProjectile, [JR.lget(f, :projectile)])
+        JR.call(this, :jm_setDrops, [JR.lget(f, :drops)])
+    end)
+  end
 
-getRam(This) ->
-        get({This, ram}).
 
-setRam(This, Ram) ->
-        put({This, ram}, Ram).
+  def jm_getRam(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :ram)})
+    end)
+  end
 
-getProjectile(This) ->
-        get({This, projectile}).
 
-setProjectile(This, Projectile) ->
-        put({This, projectile}, Projectile).
+  def jm_setRam(this, p_ram) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :ram, p_ram)
+        JR.put(this, :ram, JR.lget(f, :ram))
+    end)
+  end
 
-getDrops(This) ->
-        get({This, drops}).
 
-setDrops(This, Drops) ->
-        put({This, drops}, Drops).
+  def jm_getProjectile(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :projectile)})
+    end)
+  end
+
+
+  def jm_setProjectile(this, p_projectile) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :projectile, p_projectile)
+        JR.put(this, :projectile, JR.lget(f, :projectile))
+    end)
+  end
+
+
+  def jm_getDrops(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :drops)})
+    end)
+  end
+
+
+  def jm_setDrops(this, p_drops) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :drops, p_drops)
+        JR.put(this, :drops, JR.lget(f, :drops))
+    end)
+  end
+end
+
 

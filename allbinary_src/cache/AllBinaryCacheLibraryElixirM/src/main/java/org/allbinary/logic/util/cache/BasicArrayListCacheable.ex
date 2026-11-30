@@ -15,6 +15,7 @@
 
 defmodule BasicArrayListCacheable do
   def jsuper(), do: BasicArrayListD
+  def jinterfaces(), do: [CacheableInterface]
 
   def jinitfields(this) do
     f = JR.frame()

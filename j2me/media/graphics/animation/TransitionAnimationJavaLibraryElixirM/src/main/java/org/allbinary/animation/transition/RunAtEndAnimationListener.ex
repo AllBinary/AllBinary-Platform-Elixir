@@ -15,6 +15,7 @@
 
 defmodule RunAtEndAnimationListener do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationListenerInterface]
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,6 +27,12 @@ defmodule RunAtEndAnimationListener do
   end
 
 
+  def jnew(p_runnable) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_runnable)
+    this
+  end
+
   def jinit(this, p_runnable) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +42,6 @@ defmodule RunAtEndAnimationListener do
       jinitfields(this)
         JR.put(this, :runnable, JR.lget(f, :runnable))
     end)
-  end
-
-  def jnew(p_runnable) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_runnable)
-    this
   end
 
 

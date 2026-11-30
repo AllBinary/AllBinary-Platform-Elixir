@@ -26,6 +26,12 @@ defmodule RepaintRunnable do
   end
 
 
+  def jnew(p_canvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_canvas)
+    this
+  end
+
   def jinit(this, p_canvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule RepaintRunnable do
       jinitfields(this)
         JR.put(this, :canvas, JR.lget(f, :canvas))
     end)
-  end
-
-  def jnew(p_canvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_canvas)
-    this
   end
 
 

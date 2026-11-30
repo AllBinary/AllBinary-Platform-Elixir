@@ -24,6 +24,12 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -33,14 +39,8 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_init(this, p_level) do
+  def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -49,6 +49,8 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
         TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jm_initImageCache(this, OpenGLImageCacheFactory.jm_getInstance(), JR.lget(f, :level))
     end)
   end
+
+  def jm_init(this, a1), do: JR.scall(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, :jm_init, [this, a1])
 
 
   def jm_isFeature(this) do

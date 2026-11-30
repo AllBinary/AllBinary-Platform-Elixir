@@ -30,6 +30,12 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
   end
 
 
+  def jnew(p_demoCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_demoCanvas)
+    this
+  end
+
   def jinit(this, p_demoCanvas) do
     JR.method(fn ->
       f = JR.frame()
@@ -39,12 +45,6 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
       jinitfields(this)
         JR.put(this, :demoCanvas, JR.lget(f, :demoCanvas))
     end)
-  end
-
-  def jnew(p_demoCanvas) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_demoCanvas)
-    this
   end
 
 

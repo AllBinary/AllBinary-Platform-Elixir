@@ -1,82 +1,94 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.behavior.topview
-% import org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior
-% import org.allbinary.direction.Direction
-% import org.allbinary.direction.DirectionFactory
-% import org.allbinary.game.terrain.BasicTerrainInfo
-% import org.allbinary.game.terrain.TerrainEvent
-% import org.allbinary.game.terrain.TerrainEventCircularStaticPool
-% import org.allbinary.game.terrain.TerrainEventHandler
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMap
-% import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
-% import org.allbinary.media.graphics.geography.map.GeographicMapCellType
-% import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
--module('NonPlayerTopViewCharacterBehavior').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule NonPlayerTopViewCharacterBehavior do
+  def jsuper(), do: TopViewCharacterBehavior
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TopViewCharacterBehavior', Function, Arguments).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :geographicMapBehavior, nil)
+    JR.put(this, :CLIFF, nil)
+        JR.put(this, :geographicMapBehavior, MultiGeographicMapBehavior.jnew())
+        JR.put(this, :CLIFF, BasicTerrainInfo.jnew(JR.get(AngleFactory.jm_getInstance(), :DOWN)))
+    nil
+  end
 
-init_fields(This) ->
-    put({This, geographicMapBehavior}, 'MultiGeographicMapBehavior':new()),
-    put({This, 'CLIFF'}, 'BasicTerrainInfo':new(get({'AngleFactory':getInstance(), 'DOWN'}))),
-    ok.
+  def jinit(this) do
+    TopViewCharacterBehavior.jinit(this)
+    jinitfields(this)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'TopViewCharacterBehavior':'$init'(This),
-    init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-% throws Exception
-terrainEvent(This, Layer, Direction, X, Y, GeographicMapInterfaceArray, GeographicMapCellTypeArray, GeographicMapCellPosition) when is_integer(X), is_integer(Y), (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), (is_tuple(GeographicMapCellTypeArray) orelse GeographicMapCellTypeArray =:= undefined) ->
-        MaxColumns = (fun(Target_N66212) -> (get({Target_N66212, '$class'})):getColumns(Target_N66212) end)((fun(Target_N66219) -> (get({Target_N66219, '$class'})):getAllBinaryTiledLayer(Target_N66219) end)(array:get(0, GeographicMapInterfaceArray))),
-        case (((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) > 0) andalso ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) < MaxColumns)) of
-            true ->
-            put({local, nextTerrainGeographicMapCellPosition}, get({'SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'})),
-            GeographicMapCellPositionFactory = (fun(Target_N66384) -> (get({Target_N66384, '$class'})):getGeographicMapCellPositionFactory(Target_N66384) end)(array:get(0, GeographicMapInterfaceArray)),
-            case (Direction =:= get({'DirectionFactory':getInstance(), 'LEFT'})) of
-                true ->
-                put({local, nextTerrainGeographicMapCellPosition}, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) - 1), (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)));
-                false ->
-                case (Direction =:= get({'DirectionFactory':getInstance(), 'RIGHT'})) of
-                true ->
-                put({local, nextTerrainGeographicMapCellPosition}, (get({GeographicMapCellPositionFactory, '$class'})):getAt(GeographicMapCellPositionFactory, ((get({GeographicMapCellPosition, '$class'})):getColumn(GeographicMapCellPosition) + 1), (get({GeographicMapCellPosition, '$class'})):getRow(GeographicMapCellPosition)));
-                false -> ok
+  def jm_terrainEvent(this, p_layer, p_direction, p_x, p_y, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :direction, p_direction)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
+      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+        JR.lset(f, :maxColumns, JR.call(JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getAllBinaryTiledLayer, []), :jm_getColumns, []))
+        if ((JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) > 0) && (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) < JR.lget(f, :maxColumns))) do
+            JR.lset(f, :nextTerrainGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+            JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getGeographicMapCellPositionFactory, []))
+            if (JR.lget(f, :direction) == JR.get(DirectionFactory.jm_getInstance(), :LEFT)) do
+                JR.lset(f, :nextTerrainGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) - 1), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, [])]))
+            else
+                if (JR.lget(f, :direction) == JR.get(DirectionFactory.jm_getInstance(), :RIGHT)) do
+                JR.lset(f, :nextTerrainGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) + 1), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, [])]))
             end
-            end,
-            (get({get({This, geographicMapBehavior}), '$class'})):getCellTypeAt(get({This, geographicMapBehavior}), GeographicMapInterfaceArray, GeographicMapCellTypeArray, get({local, nextTerrainGeographicMapCellPosition})),
-            HasSolidBlock = (get({This, '$class'})):hasSolidBlock(This, GeographicMapInterfaceArray, GeographicMapCellTypeArray),
-            case (not HasSolidBlock) of
-                true ->
-                TerrainEvent = (fun(Target_N66823) -> (get({Target_N66823, '$class'})):getNext(Target_N66823, get({This, 'CLIFF'})) end)('TerrainEventCircularStaticPool':getInstance()),
-                (fun(Target_N66884) -> (get({Target_N66884, '$class'})):fireEvent(Target_N66884, TerrainEvent) end)('TerrainEventHandler':getInstance(Layer));
-                false -> ok
-            end;
-            false -> ok
-        end.
+            end
+            JR.call(JR.get(this, :geographicMapBehavior), :jm_getCellTypeAt, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :nextTerrainGeographicMapCellPosition)])
+            JR.lset(f, :hasSolidBlock, JR.call(this, :jm_hasSolidBlock, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray)]))
+            if !JR.lget(f, :hasSolidBlock) do
+                JR.lset(f, :terrainEvent, JR.call(TerrainEventCircularStaticPool.jm_getInstance(), :jm_getNext, [JR.get(this, :CLIFF)]))
+                JR.call(TerrainEventHandler.jm_getInstance(JR.lget(f, :layer)), :jm_fireEvent, [JR.lget(f, :terrainEvent)])
+            end
+        end
+    end)
+  end
 
-terrainMove(This, Layer, GeographicMapInterfaceArray, X, Y) when (is_tuple(GeographicMapInterfaceArray) orelse GeographicMapInterfaceArray =:= undefined), is_integer(X), is_integer(Y) ->
-        (get({Layer, '$class'})):moveDXY(Layer, X, Y).
+  def jm_terrainEvent(this, a1, a2, a3, a4, a5, a6, a7), do: JR.scall(TopViewCharacterBehavior, :jm_terrainEvent, [this, a1, a2, a3, a4, a5, a6, a7])
+
+
+  def jm_terrainMove(this, p_layer, p_geographicMapInterfaceArray, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :layer, p_layer)
+      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+      JR.lset(f, :x, p_x)
+      JR.lset(f, :y, p_y)
+        JR.call(JR.lget(f, :layer), :jm_moveDXY, [JR.lget(f, :x), JR.lget(f, :y)])
+    end)
+  end
+
+  def jm_terrainMove(this, a1, a2, a3, a4), do: JR.scall(TopViewCharacterBehavior, :jm_terrainMove, [this, a1, a2, a3, a4])
+end
+
 

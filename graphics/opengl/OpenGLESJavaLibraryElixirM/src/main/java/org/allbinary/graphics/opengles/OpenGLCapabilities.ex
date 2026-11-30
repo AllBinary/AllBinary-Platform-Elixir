@@ -1,325 +1,434 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.khronos.opengles.GL11
-% import org.allbinary.AndroidUtil
-% import org.allbinary.image.opengles.OpenGLESGL10ImageFactory
-% import org.allbinary.image.opengles.OpenGLESGL11VBOImageFactory
-% import org.allbinary.image.opengles.OpenGLImageSpecificFactory
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.tokens.Tokenizer
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('OpenGLCapabilities').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLCapabilities do
+  def jsuper(), do: JObject
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCapabilities.jnew() end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLCapabilities':new()),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :CUSTOM_GL_SURFACE_VIEW, false)
+    JR.put(this, :stringUtil, nil)
+    JR.put(this, :initialized, false)
+    JR.put(this, :glVersionString, nil)
+    JR.put(this, :glShaderVersionString, nil)
+    JR.put(this, :shaderVersion, 0)
+    JR.put(this, :glRenderer, nil)
+    JR.put(this, :glVendor, nil)
+    JR.put(this, :glExtensions, nil)
+    JR.put(this, :possiblyAccelerated, false)
+    JR.put(this, :acceleratedString, nil)
+    JR.put(this, :maxTextureSize, 0)
+    JR.put(this, :VERSION_1_0, nil)
+    JR.put(this, :VERSION_1_1, nil)
+    JR.put(this, :VERSION_2_0, nil)
+    JR.put(this, :VERSION_3_0, nil)
+    JR.put(this, :VERSION_3_1, nil)
+    JR.put(this, :VERSION_3_2, nil)
+    JR.put(this, :VERSION_HIGHER_THAN_EXISTS, nil)
+    JR.put(this, :VERSION_UNK, nil)
+    JR.put(this, :GL_EXT_GPU_SHADER_100, nil)
+    JR.put(this, :GL_EXT_GPU_SHADER4, nil)
+    JR.put(this, :glVersion, nil)
+    JR.put(this, :glInstanceVersion, nil)
+    JR.put(this, :glExtensionDrawTexture, false)
+    JR.put(this, :glThreedDrawTexture, false)
+    JR.put(this, :glExtensionGPUShader4, false)
+    JR.put(this, :glExtensionGPUShader100, false)
+    JR.put(this, :vertexBufferObjectSupport, false)
+        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.put(this, :CUSTOM_GL_SURFACE_VIEW, true)
+        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.put(this, :initialized, false)
+        JR.put(this, :glVersionString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        JR.put(this, :glShaderVersionString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        JR.put(this, :shaderVersion, 0)
+        JR.put(this, :glRenderer, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        JR.put(this, :glVendor, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        JR.put(this, :glExtensions, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        JR.put(this, :possiblyAccelerated, false)
+        JR.put(this, :acceleratedString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        JR.put(this, :maxTextureSize, 64)
+        JR.put(this, :VERSION_1_0, "1.0")
+        JR.put(this, :VERSION_1_1, "1.1")
+        JR.put(this, :VERSION_2_0, "2.0")
+        JR.put(this, :VERSION_3_0, "3.0")
+        JR.put(this, :VERSION_3_1, "3.1")
+        JR.put(this, :VERSION_3_2, "3.2")
+        JR.put(this, :VERSION_HIGHER_THAN_EXISTS, "999.999")
+        JR.put(this, :VERSION_UNK, "Unk")
+        JR.put(this, :GL_EXT_GPU_SHADER_100, "GL_ARB_shading_language_100")
+        JR.put(this, :GL_EXT_GPU_SHADER4, "GL_EXT_gpu_shader4")
+        JR.put(this, :glVersion, JR.get(this, :glVersionString))
+        JR.put(this, :glInstanceVersion, JR.get(this, :VERSION_UNK))
+        JR.put(this, :glExtensionDrawTexture, false)
+        JR.put(this, :glThreedDrawTexture, false)
+        JR.put(this, :glExtensionGPUShader4, false)
+        JR.put(this, :glExtensionGPUShader100, false)
+        JR.put(this, :vertexBufferObjectSupport, false)
+    nil
+  end
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'CUSTOM_GL_SURFACE_VIEW'}, true),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, initialized}, false),
-    put({This, glVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, glShaderVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, shaderVersion}, 0),
-    put({This, glRenderer}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, glVendor}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, glExtensions}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, possiblyAccelerated}, false),
-    put({This, acceleratedString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-    put({This, maxTextureSize}, 64),
-    put({This, 'VERSION_1_0'}, "1.0"),
-    put({This, 'VERSION_1_1'}, "1.1"),
-    put({This, 'VERSION_2_0'}, "2.0"),
-    put({This, 'VERSION_3_0'}, "3.0"),
-    put({This, 'VERSION_3_1'}, "3.1"),
-    put({This, 'VERSION_3_2'}, "3.2"),
-    put({This, 'VERSION_HIGHER_THAN_EXISTS'}, "999.999"),
-    put({This, 'VERSION_UNK'}, "Unk"),
-    put({This, 'GL_EXT_GPU_SHADER_100'}, "GL_ARB_shading_language_100"),
-    put({This, 'GL_EXT_GPU_SHADER4'}, "GL_EXT_gpu_shader4"),
-    put({This, glVersion}, get({This, glVersionString})),
-    put({This, glInstanceVersion}, get({This, 'VERSION_UNK'})),
-    put({This, glExtensionDrawTexture}, false),
-    put({This, glThreedDrawTexture}, false),
-    put({This, glExtensionGPUShader4}, false),
-    put({This, glExtensionGPUShader100}, false),
-    put({This, vertexBufferObjectSupport}, false),
-    ok.
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, OpenGLCapabilities.jstatic_instance()})
+    end)
+  end
 
 
-getInstance() ->
-        get({'OpenGLCapabilities', instance}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
 
-isInitialized(This) ->
-        get({This, initialized}).
+  def jm_isInitialized(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :initialized)})
+    end)
+  end
 
-requireInitialization(This) ->
-        ok.
 
-initCapabilities(This, Gl) ->
-        METHOD_NAME = "initGLCapabilities",
-        try
-            Features = 'Features':getInstance(),
-            OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-            OpenGLImageSpecificFactory = 'OpenGLImageSpecificFactory':getInstance(),
-            StringBuffer = 'StringMaker':new(),
-            put({This, glVersionString}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_VERSION'}))),
-            GL_SHADING_LANGUAGE_VERSION = 16#8b8c,
-            put({This, glShaderVersionString}, (get({Gl, '$class'})):glGetString(Gl, GL_SHADING_LANGUAGE_VERSION)),
-            case (get({This, glShaderVersionString}) =:= undefined) of
-                true ->
-                put({This, glShaderVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
-                false -> ok
-            end,
-            try
-                case ((get({This, glShaderVersionString}) =/= undefined) andalso (allbinary_java:index_of(get({This, glShaderVersionString}), $.) >= 0)) of
-                    true ->
-                    StartIndex = (get({get({This, glShaderVersionString}), '$class'})):lastIndexOf(get({This, glShaderVersionString}), $\s),
-                    case (StartIndex >= 0) of
-                        true ->
-                        put({This, glShaderVersionString}, string:slice(get({This, glShaderVersionString}), (StartIndex + 1)));
-                        false -> ok
-                    end,
-                    put({This, shaderVersion}, list_to_integer((get({get({This, glShaderVersionString}), '$class'})):replace(get({This, glShaderVersionString}), get({'CommonSeps':getInstance(), 'PERIOD'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))));
-                    false -> ok
+  def jm_requireInitialization(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+  end
+
+
+  def jm_initCapabilities(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gl, p_gl)
+        JR.lset(f, :METHOD_NAME, "initGLCapabilities")
+        try do
+            JR.lset(f, :features, Features.jm_getInstance())
+            JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
+            JR.lset(f, :openGLImageSpecificFactory, OpenGLImageSpecificFactory.jm_getInstance())
+            JR.lset(f, :stringBuffer, StringMaker.jnew())
+            JR.put(this, :glVersionString, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_VERSION()]))
+            JR.lset(f, :GL_SHADING_LANGUAGE_VERSION, 0x8b8c)
+            JR.put(this, :glShaderVersionString, JR.call(JR.lget(f, :gl), :jm_glGetString, [JR.lget(f, :GL_SHADING_LANGUAGE_VERSION)]))
+            if (JR.get(this, :glShaderVersionString) == nil) do
+                JR.put(this, :glShaderVersionString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            end
+            try do
+                if ((JR.get(this, :glShaderVersionString) != nil) && (JR.index_of(JR.get(this, :glShaderVersionString), ?.) >= 0)) do
+                    JR.lset(f, :startIndex, JR.call(JR.get(this, :glShaderVersionString), :jm_lastIndexOf, [?\s]))
+                    if (JR.lget(f, :startIndex) >= 0) do
+                        JR.put(this, :glShaderVersionString, JR.substring(JR.get(this, :glShaderVersionString), JR.int32(JR.lget(f, :startIndex) + 1)))
+                    end
+                    JR.put(this, :shaderVersion, String.to_integer(String.trim(JR.call(JR.get(this, :glShaderVersionString), :jm_replace, [JR.get(CommonSeps.jm_getInstance(), :PERIOD), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))))
                 end
-            catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E)
-            end,
-            put({This, glRenderer}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_RENDERER'}))),
-            put({This, glVendor}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_VENDOR'}))),
-            put({This, glExtensions}, (get({Gl, '$class'})):glGetString(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_EXTENSIONS'}))),
-            case (allbinary_java:index_of(get({This, glExtensions}), get({This, 'GL_EXT_GPU_SHADER_100'})) >= 0) of
-                true ->
-                put({This, glExtensionGPUShader100}, true);
-                false ->
-                put({This, glExtensionGPUShader100}, false)
-            end,
-            case (allbinary_java:index_of(get({This, glExtensions}), get({This, 'GL_EXT_GPU_SHADER4'})) >= 0) of
-                true ->
-                put({This, glExtensionGPUShader4}, true);
-                false ->
-                put({This, glExtensionGPUShader4}, false)
-            end,
-            case (get({This, glRenderer}) =:= undefined) of
-                true ->
-                put({This, glRenderer}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
-                false -> ok
-            end,
-            case (allbinary_java:index_of(string:lowercase(get({This, glRenderer})), "pixelflinger") >= 0) of
-                true ->
-                put({This, acceleratedString}, lists:concat(["Probably Not for ", get({This, glRenderer})])),
-                put({This, possiblyAccelerated}, false);
-                false ->
-                put({This, acceleratedString}, lists:concat(["Probably for ", get({This, glRenderer})])),
-                put({This, possiblyAccelerated}, true)
-            end,
-            put({This, glExtensionDrawTexture}, false),
-            case (get({This, glVersionString}) =:= undefined) of
-                true ->
-                put({This, glVersionString}, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-                put({This, glVersion}, get({This, 'VERSION_UNK'}));
-                false ->
-                case (allbinary_java:index_of(get({This, glVersionString}), " 1.0") >= 0) of
-                true ->
-                put({This, glVersion}, get({This, 'VERSION_1_0'}));
-                false ->
-                case (allbinary_java:index_of(get({This, glVersionString}), " 1.1") >= 0) of
-                true ->
-                put({This, glVersion}, get({This, 'VERSION_1_1'}));
-                false ->
-                put({This, glVersion}, get({This, 'VERSION_UNK'}))
+            catch
+                {:jexception, jexception} ->
+                    JR.lset(f, :e, jexception)
+                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.lget(f, :METHOD_NAME), JR.lget(f, :e)])
+            end
+            JR.put(this, :glRenderer, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_RENDERER()]))
+            JR.put(this, :glVendor, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_VENDOR()]))
+            JR.put(this, :glExtensions, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_EXTENSIONS()]))
+            if (JR.index_of(JR.get(this, :glExtensions), JR.get(this, :GL_EXT_GPU_SHADER_100)) >= 0) do
+                JR.put(this, :glExtensionGPUShader100, true)
+            else
+                JR.put(this, :glExtensionGPUShader100, false)
+            end
+            if (JR.index_of(JR.get(this, :glExtensions), JR.get(this, :GL_EXT_GPU_SHADER4)) >= 0) do
+                JR.put(this, :glExtensionGPUShader4, true)
+            else
+                JR.put(this, :glExtensionGPUShader4, false)
+            end
+            if (JR.get(this, :glRenderer) == nil) do
+                JR.put(this, :glRenderer, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            end
+            if (JR.index_of(String.downcase(JR.get(this, :glRenderer)), "pixelflinger") >= 0) do
+                JR.put(this, :acceleratedString, "Probably Not for " <> JR.get(this, :glRenderer))
+                JR.put(this, :possiblyAccelerated, false)
+            else
+                JR.put(this, :acceleratedString, "Probably for " <> JR.get(this, :glRenderer))
+                JR.put(this, :possiblyAccelerated, true)
+            end
+            JR.put(this, :glExtensionDrawTexture, false)
+            if (JR.get(this, :glVersionString) == nil) do
+                JR.put(this, :glVersionString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+                JR.put(this, :glVersion, JR.get(this, :VERSION_UNK))
+            else
+                if (JR.index_of(JR.get(this, :glVersionString), " 1.0") >= 0) do
+                JR.put(this, :glVersion, JR.get(this, :VERSION_1_0))
+            else
+                if (JR.index_of(JR.get(this, :glVersionString), " 1.1") >= 0) do
+                JR.put(this, :glVersion, JR.get(this, :VERSION_1_1))
+            else
+                JR.put(this, :glVersion, JR.get(this, :VERSION_UNK))
             end
             end
-            end,
-            case allbinary_java:instance_of(Gl, 'GL11') of
-                true ->
-                put({This, glInstanceVersion}, get({This, 'VERSION_1_1'}));
-                false ->
-                case allbinary_java:instance_of(Gl, 'GL10') of
-                true ->
-                put({This, glInstanceVersion}, get({This, 'VERSION_1_0'}));
-                false -> ok
             end
-            end,
-            case (get({This, glVendor}) =:= undefined) of
-                true ->
-                put({This, glVendor}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
-                false -> ok
-            end,
-            case (get({This, glExtensions}) =:= undefined) of
-                true ->
-                put({This, glExtensions}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
-                false -> ok
-            end,
-            case get({This, possiblyAccelerated}) of
-                true ->
-                'PreLogUtil':put((fun(Target_N69574) -> (get({Target_N69574, '$class'})):toString(Target_N69574) end)((fun(Target_N69581) -> (get({Target_N69581, '$class'})):appendboolean(Target_N69581, (get({This, '$class'})):isExtension(This, get({OpenGLFeatureFactory, 'OPENGL_VERTEX_BUFFER_OBJECT'}))) end)((fun(Target_N69588) -> (get({Target_N69588, '$class'})):append(Target_N69588, "||") end)((fun(Target_N69595) -> (get({Target_N69595, '$class'})):appendboolean(Target_N69595, ((get({This, glInstanceVersion}) =:= get({This, 'VERSION_1_1'})))) end)((fun(Target_N69602) -> (get({Target_N69602, '$class'})):append(Target_N69602, "VBO:?") end)('StringMaker':new()))))), This, METHOD_NAME),
-                case (((get({This, glInstanceVersion}) =:= get({This, 'VERSION_1_1'})) orelse (get({This, '$class'})):isExtension(This, get({OpenGLFeatureFactory, 'OPENGL_VERTEX_BUFFER_OBJECT'})))) of
-                    true ->
-                    case 'AndroidUtil':isAndroid() of
-                        true ->
-                        'PreLogUtil':put("VBO implementation was detected, but disabled by default for Android", This, METHOD_NAME);
-                        false ->
-                        'PreLogUtil':put("VBO implementation was detected, but disabled for now", This, METHOD_NAME)
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            StringUtil = 'StringUtil':getInstance(),
-            case (get({Features, '$class'})):isDefault(Features, get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'})) of
-                true ->
-                case get({This, vertexBufferObjectSupport}) of
-                    true ->
-                    (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL11VBOImageFactory':new());
-                    false ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "OpenGL is on but "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({OpenGLFeatureFactory, 'OPENGL_DRAW_TEXTURE'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " was not available"),
-                    'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, METHOD_NAME),
-                    (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
-                end;
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " is not on"),
-                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, METHOD_NAME),
-                (get({OpenGLImageSpecificFactory, '$class'})):setImageFactory(OpenGLImageSpecificFactory, 'OpenGLESGL10ImageFactory':new())
-            end,
-            MaxTextureSizeArray = array:new(1, {default, 0}),
-            (get({Gl, '$class'})):glGetIntegerv(Gl, get({get({'OpenGLCapabilities', 'GL10'}), 'GL_MAX_TEXTURE_SIZE'}), MaxTextureSizeArray, 0),
-            put({This, maxTextureSize}, array:get(0, MaxTextureSizeArray)),
-            put({This, initialized}, true)
-        catch _:E_N70630 when E_N70630 =/= '$break', E_N70630 =/= '$continue', (not is_tuple(E_N70630) orelse element(1, E_N70630) =/= '$return') ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, METHOD_NAME, E_N70630)
-        end.
-
-isExtension(This, GameFeature) ->
-        try
-        Index = allbinary_java:index_of(get({This, glExtensions}), (get({GameFeature, '$class'})):getName(GameFeature)),
-        case (Index >= 0) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+            if JR.instance_of(JR.lget(f, :gl), GL11) do
+                JR.put(this, :glInstanceVersion, JR.get(this, :VERSION_1_1))
+            else
+                if JR.instance_of(JR.lget(f, :gl), GL10) do
+                JR.put(this, :glInstanceVersion, JR.get(this, :VERSION_1_0))
+            end
+            end
+            if (JR.get(this, :glVendor) == nil) do
+                JR.put(this, :glVendor, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            end
+            if (JR.get(this, :glExtensions) == nil) do
+                JR.put(this, :glExtensions, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            end
+            if JR.get(this, :possiblyAccelerated) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["VBO:?"]), :jm_appendboolean, [((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)))]), :jm_append, ["||"]), :jm_appendboolean, [JR.call(this, :jm_isExtension, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_VERTEX_BUFFER_OBJECT)])]), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
+                if (((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)) || JR.call(this, :jm_isExtension, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_VERTEX_BUFFER_OBJECT)]))) do
+                    if AndroidUtil.jm_isAndroid() do
+                        PreLogUtil.jm_put("VBO implementation was detected, but disabled by default for Android", this, JR.lget(f, :METHOD_NAME))
+                    else
+                        PreLogUtil.jm_put("VBO implementation was detected, but disabled for now", this, JR.lget(f, :METHOD_NAME))
+                    end
+                end
+            end
+            JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
+            if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_AUTO_SELECT)]) do
+                if JR.get(this, :vertexBufferObjectSupport) do
+                    JR.call(JR.lget(f, :openGLImageSpecificFactory), :jm_setImageFactory, [OpenGLESGL11VBOImageFactory.jnew()])
+                else
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["OpenGL is on but "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_DRAW_TEXTURE)])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" was not available"])
+                    PreLogUtil.jm_put(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
+                    JR.call(JR.lget(f, :openGLImageSpecificFactory), :jm_setImageFactory, [OpenGLESGL10ImageFactory.jnew()])
+                end
+            else
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_AUTO_SELECT)])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" is not on"])
+                PreLogUtil.jm_put(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
+                JR.call(JR.lget(f, :openGLImageSpecificFactory), :jm_setImageFactory, [OpenGLESGL10ImageFactory.jnew()])
+            end
+            JR.lset(f, :maxTextureSizeArray, JR.anew(1, 0, "I"))
+            JR.call(JR.lget(f, :gl), :jm_glGetIntegerv, [GL10.jstatic_GL_MAX_TEXTURE_SIZE(), JR.lget(f, :maxTextureSizeArray), 0])
+            JR.put(this, :maxTextureSize, JR.aget(JR.lget(f, :maxTextureSizeArray), 0))
+            JR.put(this, :initialized, true)
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.lget(f, :METHOD_NAME), JR.lget(f, :e)])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-isGlExtensionDrawTexture(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glExtensionDrawTexture}).
 
-isGlExtensionGPUShader100(This) ->
-        get({This, glExtensionGPUShader100}).
+  def jm_isExtension(this, p_gameFeature) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :gameFeature, p_gameFeature)
+        JR.lset(f, :index, JR.index_of(JR.get(this, :glExtensions), JR.call(JR.lget(f, :gameFeature), :jm_getName, [])))
+        if (JR.lget(f, :index) >= 0) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
 
-isGlExtensionGPUShader4(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glExtensionGPUShader4}).
 
-getGlVersion(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glVersion}).
+  def jm_isGlExtensionDrawTexture(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glExtensionDrawTexture)})
+    end)
+  end
 
-getGlVersionString(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glVersionString}).
 
-getGlShaderVersion(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glShaderVersionString}).
+  def jm_isGlExtensionGPUShader100(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.get(this, :glExtensionGPUShader100)})
+    end)
+  end
 
-isGlThreedDrawTexture(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glThreedDrawTexture}).
 
-getGlRenderer(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, glRenderer}).
+  def jm_isGlExtensionGPUShader4(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glExtensionGPUShader4)})
+    end)
+  end
 
-isVertexBufferObjectSupport(This) ->
-        (get({This, '$class'})):requireInitialization(This),
-        get({This, vertexBufferObjectSupport}).
 
-isTextureSizeValid(This, WidthAndHeight) when is_integer(WidthAndHeight) ->
-        try
-        (get({This, '$class'})):requireInitialization(This),
-        case (get({This, maxTextureSize}) >= WidthAndHeight) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getGlVersion(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glVersion)})
+    end)
+  end
 
-toString(This) ->
-        CommonSeps = 'CommonSeps':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "GL_VERSION: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glVersionString})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_SHADING_LANGUAGE_VERSION: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glShaderVersionString})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_RENDERER: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glRenderer})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_VENDOR: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, glVendor})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Is Accelerated: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, acceleratedString})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " VBO Support: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isVertexBufferObjectSupport(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Max Texture Size: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({This, maxTextureSize})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " GL_EXTENSIONS: "),
-        try
-            Tokenizer = 'Tokenizer':new(get({CommonSeps, 'SPACE'})),
-            List = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, glExtensions}), 'BasicArrayListD':new()),
-            Size = (get({List, '$class'})):size(List),
-            lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, stringUtil}), '$class'})):toString(get({This, stringUtil}), array:get(Index, get({List, objectArray}))))
-            end, lists:seq(0, Size - 1))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'TOSTRING'}), E)
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_getGlVersionString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glVersionString)})
+    end)
+  end
+
+
+  def jm_getGlShaderVersion(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glShaderVersionString)})
+    end)
+  end
+
+
+  def jm_isGlThreedDrawTexture(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glThreedDrawTexture)})
+    end)
+  end
+
+
+  def jm_getGlRenderer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :glRenderer)})
+    end)
+  end
+
+
+  def jm_isVertexBufferObjectSupport(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(this, :jm_requireInitialization, [])
+        throw({:jreturn, JR.get(this, :vertexBufferObjectSupport)})
+    end)
+  end
+
+
+  def jm_isTextureSizeValid(this, p_widthAndHeight) when is_integer(p_widthAndHeight) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :widthAndHeight, p_widthAndHeight)
+        JR.call(this, :jm_requireInitialization, [])
+        if (JR.get(this, :maxTextureSize) >= JR.lget(f, :widthAndHeight)) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["GL_VERSION: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glVersionString)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_SHADING_LANGUAGE_VERSION: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glShaderVersionString)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_RENDERER: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glRenderer)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_VENDOR: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glVendor)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Is Accelerated: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :acceleratedString)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" VBO Support: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(this, :jm_isVertexBufferObjectSupport, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Max Texture Size: "])
+        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :maxTextureSize)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_EXTENSIONS: "])
+        try do
+            JR.lset(f, :tokenizer, Tokenizer.jnew(JR.get(JR.lget(f, :commonSeps), :SPACE)))
+            JR.lset(f, :list, JR.call(JR.lget(f, :tokenizer), :jm_getTokensFromString, [JR.get(this, :glExtensions), BasicArrayListD.jnew()]))
+            JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index))])])
+            end)
+        catch
+            {:jexception, jexception} ->
+                JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :TOSTRING), JR.lget(f, :e))
+        end
+        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+    end)
+  end
+end
+
 

@@ -57,7 +57,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Resizable
   end
 
 
-  def jm_fire(this, p_isFullScreen) do
+  def jm_fire(this, p_isFullScreen) when is_boolean(p_isFullScreen) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -68,7 +68,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Resizable
   end
 
 
-  def jm_fireEvent(this, p_value) do
+  def jm_fireEvent(this, p_value) when is_boolean(p_value) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

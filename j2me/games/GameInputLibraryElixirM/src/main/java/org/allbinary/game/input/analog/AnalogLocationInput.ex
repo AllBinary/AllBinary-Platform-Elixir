@@ -24,7 +24,13 @@ def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_AN
   end
 
 
-  def jinit(this, p_playerId) do
+  def jnew(p_playerId) when is_integer(p_playerId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_playerId)
+    this
+  end
+
+  def jinit(this, p_playerId) when is_integer(p_playerId) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -34,12 +40,6 @@ def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_AN
         JR.put(this, :playerId, JR.lget(f, :playerId))
         JR.put(this, :customGPoint, CustomGPoint.jnew(0, 0, 0))
     end)
-  end
-
-  def jnew(p_playerId) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_playerId)
-    this
   end
 
 
@@ -73,7 +73,7 @@ def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_AN
   end
 
 
-  def jm_setRz(this, p_rz) do
+  def jm_setRz(this, p_rz) when is_integer(p_rz) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -94,7 +94,7 @@ def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_AN
   end
 
 
-  def jm_setRightTrigger(this, p_rightTrigger) do
+  def jm_setRightTrigger(this, p_rightTrigger) when is_integer(p_rightTrigger) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -115,7 +115,7 @@ def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_AN
   end
 
 
-  def jm_setLeftTrigger(this, p_leftTrigger) do
+  def jm_setLeftTrigger(this, p_leftTrigger) when is_integer(p_leftTrigger) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

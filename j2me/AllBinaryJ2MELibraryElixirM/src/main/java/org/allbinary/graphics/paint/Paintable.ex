@@ -15,6 +15,7 @@
 
 defmodule Paintable do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [PaintableInterface]
 
   def jinitfields(this) do
     f = JR.frame()

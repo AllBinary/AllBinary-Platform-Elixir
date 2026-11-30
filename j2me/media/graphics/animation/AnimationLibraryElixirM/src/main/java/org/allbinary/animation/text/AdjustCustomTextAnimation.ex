@@ -28,7 +28,13 @@ defmodule AdjustCustomTextAnimation do
   end
 
 
-  def jinit(this, p_text, p_fontSize, p_dx, p_dy, p_animationBehavior) do
+  def jnew(p_text, p_fontSize, p_dx, p_dy, p_animationBehavior) when (is_binary(p_text) or is_nil(p_text)) and is_integer(p_fontSize) and is_integer(p_dx) and is_integer(p_dy) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_text, p_fontSize, p_dx, p_dy, p_animationBehavior)
+    this
+  end
+
+  def jinit(this, p_text, p_fontSize, p_dx, p_dy, p_animationBehavior) when (is_binary(p_text) or is_nil(p_text)) and is_integer(p_fontSize) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,12 +50,6 @@ defmodule AdjustCustomTextAnimation do
     end)
   end
 
-  def jnew(p_text, p_fontSize, p_dx, p_dy, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_text, p_fontSize, p_dx, p_dy, p_animationBehavior)
-    this
-  end
-
 
   def jm_getDx(this) do
     JR.method(fn ->
@@ -61,7 +61,7 @@ defmodule AdjustCustomTextAnimation do
   end
 
 
-  def jm_setDx(this, p_dx) do
+  def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -70,6 +70,8 @@ defmodule AdjustCustomTextAnimation do
         JR.put(this, :dx, JR.lget(f, :dx))
     end)
   end
+
+  def jm_setDx(this, a1), do: JR.scall(CustomTextAnimation, :jm_setDx, [this, a1])
 
 
   def jm_getDy(this) do
@@ -82,7 +84,7 @@ defmodule AdjustCustomTextAnimation do
   end
 
 
-  def jm_setDy(this, p_dy) do
+  def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -92,8 +94,10 @@ defmodule AdjustCustomTextAnimation do
     end)
   end
 
+  def jm_setDy(this, a1), do: JR.scall(CustomTextAnimation, :jm_setDy, [this, a1])
 
-  def jm_paintXY(this, p_graphics, p_x, p_y) do
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -104,6 +108,8 @@ defmodule AdjustCustomTextAnimation do
         CustomTextAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy)))
     end)
   end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(CustomTextAnimation, :jm_paintXY, [this, a1, a2, a3])
 end
 
 

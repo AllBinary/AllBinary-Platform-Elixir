@@ -35,6 +35,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageJ2ME
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -45,14 +51,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageJ2ME
     end)
   end
 
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
-  end
 
-
-  def jm_scaleArray(this, p_images, p_width, p_height) do
+  def jm_scaleArray(this, p_images, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -70,7 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageJ2ME
   end
 
 
-  def jm_scale(this, p_image, p_width, p_height) do
+  def jm_scale(this, p_image, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -80,9 +80,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageJ2ME
       JR.lset(f, :height, p_height)
         JR.lset(f, :sourceWidth, JR.call(JR.lget(f, :image), :jm_getWidth, []))
         JR.lset(f, :sourceHeight, JR.call(JR.lget(f, :image), :jm_getHeight, []))
-        JR.lset(f, :originalData, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0))
+        JR.lset(f, :originalData, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
         JR.call(JR.lget(f, :image), :jm_getRGB, [JR.lget(f, :originalData), 0, JR.call(JR.lget(f, :image), :jm_getWidth, []), 0, 0, JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.call(JR.lget(f, :image), :jm_getHeight, [])])
-        JR.lset(f, :scaledData, JR.anew(JR.int32(JR.lget(f, :width) * JR.lget(f, :height)), 0))
+        JR.lset(f, :scaledData, JR.anew(JR.int32(JR.lget(f, :width) * JR.lget(f, :height)), 0, "I"))
         JR.lset(f, :heightRatioFactor, div((JR.int32(8 * JR.lget(f, :sourceHeight))), JR.lget(f, :height)))
         JR.lset(f, :widthRatioFactor, div((JR.int32(8 * JR.lget(f, :sourceWidth))), JR.lget(f, :width)))
         JR.lset(f, :scaledIndex, JR.int32(JR.alength(JR.lget(f, :scaledData)) - 1))

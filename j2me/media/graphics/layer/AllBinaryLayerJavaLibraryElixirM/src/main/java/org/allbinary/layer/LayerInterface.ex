@@ -15,6 +15,7 @@
 
 defmodule LayerInterface do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [NamedInterface, PaintableInterface, GroupInterfaceCompositeInterface, PositionInterface]
 
 
   def jm_getHeight(this) do
@@ -127,7 +128,7 @@ defmodule LayerInterface do
   end
 
 
-  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) do
+  def jm_moveDXYZ(this, p_dx, p_dy, p_dz) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_dz) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -140,7 +141,7 @@ defmodule LayerInterface do
   end
 
 
-  def jm_setVisible(this, p_visible) do
+  def jm_setVisible(this, p_visible) when is_boolean(p_visible) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

@@ -26,6 +26,12 @@ defmodule ScoreableAddOnlyForHud do
   end
 
 
+  def jnew(p_scoreVectorGraphic) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_scoreVectorGraphic)
+    this
+  end
+
   def jinit(this, p_scoreVectorGraphic) do
     JR.method(fn ->
       f = JR.frame()
@@ -38,14 +44,8 @@ defmodule ScoreableAddOnlyForHud do
     end)
   end
 
-  def jnew(p_scoreVectorGraphic) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_scoreVectorGraphic)
-    this
-  end
 
-
-  def jm_removePoints(this, p_points) do
+  def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -55,8 +55,10 @@ defmodule ScoreableAddOnlyForHud do
     end)
   end
 
+  def jm_removePoints(this, a1), do: JR.scall(Scoreable, :jm_removePoints, [this, a1])
 
-  def jm_addPoints(this, p_points) do
+
+  def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -66,6 +68,8 @@ defmodule ScoreableAddOnlyForHud do
         JR.call(JR.call(this, :jm_getScoreHudWidget, []), :jm_add, [JR.lget(f, :points)])
     end)
   end
+
+  def jm_addPoints(this, a1), do: JR.scall(Scoreable, :jm_addPoints, [this, a1])
 
 
   def jm_getScoreHudWidget(this) do

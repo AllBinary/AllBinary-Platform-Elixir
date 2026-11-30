@@ -36,6 +36,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
   def jinit(this) do
     JR.method(fn ->
       f = JR.frame()
@@ -55,12 +61,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
         end
     end)
-  end
-
-  def jnew() do
-    this = JR.alloc(__MODULE__)
-    jinit(this)
-    this
   end
 
 
@@ -170,7 +170,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_setFullscreen(this, p_fullscreen) do
+  def jm_setFullscreen(this, p_fullscreen) when is_boolean(p_fullscreen) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -191,7 +191,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_setShowTitleBar(this, p_showTitleBar) do
+  def jm_setShowTitleBar(this, p_showTitleBar) when is_boolean(p_showTitleBar) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -212,7 +212,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   end
 
 
-  def jm_setProgressBarView(this, p_progressBarView) do
+  def jm_setProgressBarView(this, p_progressBarView) when is_boolean(p_progressBarView) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

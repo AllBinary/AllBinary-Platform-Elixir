@@ -66,7 +66,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.lset(f, :METHOD_NAME, "setDefault")
         JR.lset(f, :SELECTED_ARRAY_RETURN, "selectedArray_return[")
         JR.lset(f, :SELECTED_SEP, "] = ")
-        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false))
+        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false, "Z"))
         JR.lset(f, :total, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedFlags, [JR.lget(f, :selectedArray_return)]))
         JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Multiple Total Choices: "])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
@@ -105,7 +105,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.lset(f, :METHOD_NAME, "updateMultiple")
         JR.lset(f, :SELECTED_ARRAY_RETURN, "selectedArray_return[")
         JR.lset(f, :SELECTED_SEP, "] = ")
-        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false))
+        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false, "Z"))
         JR.lset(f, :total, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedFlags, [JR.lget(f, :selectedArray_return)]))
         JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Multiple Total Choices: "])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
@@ -144,7 +144,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.lset(f, :METHOD_NAME, "updateExclusive")
         JR.lset(f, :SELECTED_ARRAY_RETURN, "selectedArray_return[")
         JR.lset(f, :SELECTED_SEP, "] = ")
-        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false))
+        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false, "Z"))
         JR.lset(f, :total, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedFlags, [JR.lget(f, :selectedArray_return)]))
         JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Exclusive Total Choices: 1=="])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
@@ -167,7 +167,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   end
 
 
-  def jm_isExclusive(this, p_itemLabel) do
+  def jm_isExclusive(this, p_itemLabel) when (is_binary(p_itemLabel) or is_nil(p_itemLabel)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -186,7 +186,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   end
 
 
-  def jm_updateExclusive(this, p_selectedChoiceLabel) do
+  def jm_updateExclusive(this, p_selectedChoiceLabel) when (is_binary(p_selectedChoiceLabel) or is_nil(p_selectedChoiceLabel)) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

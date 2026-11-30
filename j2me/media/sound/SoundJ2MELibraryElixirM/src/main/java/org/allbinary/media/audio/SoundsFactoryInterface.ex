@@ -37,7 +37,7 @@ defmodule SoundsFactoryInterface do
   end
 
 
-  def jm_setInitialized(this, p_initialized) do
+  def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
       f = JR.frame()

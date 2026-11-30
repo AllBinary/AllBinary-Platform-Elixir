@@ -24,6 +24,12 @@ defmodule VectorRotationAnimation do
   end
 
 
+  def jnew(p_currentPoints, p_basicColor, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_currentPoints, p_basicColor, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -35,12 +41,6 @@ defmodule VectorRotationAnimation do
         VectorRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(this, :jm_getFrame, [])])
     end)
-  end
-
-  def jnew(p_currentPoints, p_basicColor, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
-    this
   end
 
 
@@ -67,7 +67,7 @@ defmodule VectorRotationAnimation do
   end
 
 
-  def jm_setFrame(this, p_index) do
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -78,8 +78,10 @@ defmodule VectorRotationAnimation do
     end)
   end
 
+  def jm_setFrame(this, a1), do: JR.scall(VectorBaseRotationAnimation, :jm_setFrame, [this, a1])
 
-  def jm_adjustFrame(this, p_newAngle) do
+
+  def jm_adjustFrame(this, p_newAngle) when is_integer(p_newAngle) do
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -88,6 +90,8 @@ defmodule VectorRotationAnimation do
         JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [JR.lget(f, :newAngle), JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
     end)
   end
+
+  def jm_adjustFrame(this, a1), do: JR.scall(VectorBaseRotationAnimation, :jm_adjustFrame, [this, a1])
 
 
   def jm_adjustFrameToAngle(this, p_newAngle) do

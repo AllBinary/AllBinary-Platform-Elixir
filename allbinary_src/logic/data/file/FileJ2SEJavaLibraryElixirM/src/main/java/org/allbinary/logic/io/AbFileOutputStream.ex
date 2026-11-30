@@ -34,7 +34,7 @@ defmodule AbFileOutputStream do
   end
 
 
-  def jm_createFromAbFileAppend(p_file, p_append) do
+  def jm_createFromAbFileAppend(p_file, p_append) when is_boolean(p_append) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -44,8 +44,10 @@ defmodule AbFileOutputStream do
     end)
   end
 
+  def jm_createFromAbFileAppend(a1, a2), do: JR.scall(FileOutputStream, :jm_createFromAbFileAppend, [a1, a2])
 
-  def jm_createFromFilePath(p_name) do
+
+  def jm_createFromFilePath(p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -54,8 +56,10 @@ defmodule AbFileOutputStream do
     end)
   end
 
+  def jm_createFromFilePath(a1), do: JR.scall(FileOutputStream, :jm_createFromFilePath, [a1])
 
-  def jm_createFromFilePathAppend(p_name, p_append) do
+
+  def jm_createFromFilePathAppend(p_name, p_append) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_append) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -65,8 +69,16 @@ defmodule AbFileOutputStream do
     end)
   end
 
+  def jm_createFromFilePathAppend(a1, a2), do: JR.scall(FileOutputStream, :jm_createFromFilePathAppend, [a1, a2])
 
-  def jinit(this, p_name, p_append) do
+
+  def jnew(p_name, p_append) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_append) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_append)
+    this
+  end
+
+  def jinit(this, p_name, p_append) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_append) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -75,12 +87,6 @@ defmodule AbFileOutputStream do
         FileOutputStream.jinit(this, JR.lget(f, :name), JR.lget(f, :append))
         AbFileOutputStream.jinitfields(this)
     end)
-  end
-
-  def jnew(p_name, p_append) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_name, p_append)
-    this
   end
 end
 

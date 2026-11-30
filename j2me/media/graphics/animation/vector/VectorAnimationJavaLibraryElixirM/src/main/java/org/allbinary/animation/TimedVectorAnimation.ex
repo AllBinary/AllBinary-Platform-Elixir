@@ -26,6 +26,12 @@ defmodule TimedVectorAnimation do
   end
 
 
+  def jnew(p_currentPoints, p_basicColor, p_animationBehavior) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
+    this
+  end
+
   def jinit(this, p_currentPoints, p_basicColor, p_animationBehavior) do
     JR.method(fn ->
       f = JR.frame()
@@ -36,12 +42,6 @@ defmodule TimedVectorAnimation do
         VectorAnimation.jinit(this, JR.lget(f, :currentPoints), JR.lget(f, :basicColor), JR.lget(f, :animationBehavior))
         TimedVectorAnimation.jinitfields(this)
     end)
-  end
-
-  def jnew(p_currentPoints, p_basicColor, p_animationBehavior) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
-    this
   end
 
 

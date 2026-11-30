@@ -1,44 +1,66 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.graphics.geography.map.racetrack
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
--module('FinalPositionRaceTrackFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule FinalPositionRaceTrackFactory do
+  def jsuper(), do: JObject
+def jstatic_FIRST_POSITION(), do: JR.static_get(__MODULE__, :FIRST_POSITION, fn -> 1 end)
+  def jstatic_set_FIRST_POSITION(value), do: JR.static_put(__MODULE__, :FIRST_POSITION, value)
+def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> FinalPositionRaceTrackFactory.jstatic_FIRST_POSITION() end)
+  def jstatic_set_index(value), do: JR.static_put(__MODULE__, :index, value)
 
-static_init() ->
-    put({?MODULE, 'FIRST_POSITION'}, 1),
-    put({?MODULE, index}, get({'FinalPositionRaceTrackFactory', 'FIRST_POSITION'})),
-    ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-init_fields(This) ->
-    ok.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jm_getInstance() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        throw({:jreturn, JR.postinc(FinalPositionRaceTrackFactory, :index, 1)})
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
 
-getInstance() ->
-        allbinary_java:first(get({'FinalPositionRaceTrackFactory', index}), put({'FinalPositionRaceTrackFactory', index}, get({'FinalPositionRaceTrackFactory', index}) + 1)).
+  def jm_reset() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        FinalPositionRaceTrackFactory.jstatic_set_index(FinalPositionRaceTrackFactory.jstatic_FIRST_POSITION())
+    end)
+  end
+end
 
-reset() ->
-        put({'FinalPositionRaceTrackFactory', index}, get({'FinalPositionRaceTrackFactory', 'FIRST_POSITION'})).
 

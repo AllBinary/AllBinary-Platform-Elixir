@@ -15,6 +15,7 @@
 
 defmodule HighScoresCanvasNoInputProcessorFactory do
   def jsuper(), do: JObject
+  def jinterfaces(), do: [HighScoresCanvasInputProcessorFactoryInterface]
 
   def jinitfields(this) do
     f = JR.frame()

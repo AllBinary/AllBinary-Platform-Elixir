@@ -26,7 +26,13 @@ def jstatic_NULL_GAME_KEY(), do: JR.static_get(__MODULE__, :NULL_GAME_KEY, fn ->
   end
 
 
-  def jinit(this, p_key, p_name) do
+  def jnew(p_key, p_name) when is_integer(p_key) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_key, p_name)
+    this
+  end
+
+  def jinit(this, p_key, p_name) when is_integer(p_key) and (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -35,12 +41,6 @@ def jstatic_NULL_GAME_KEY(), do: JR.static_get(__MODULE__, :NULL_GAME_KEY, fn ->
         Input.jinit(this, JR.lget(f, :key), JR.lget(f, :name))
         GameKey.jinitfields(this)
     end)
-  end
-
-  def jnew(p_key, p_name) do
-    this = JR.alloc(__MODULE__)
-    jinit(this, p_key, p_name)
-    this
   end
 
 
