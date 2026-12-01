@@ -5,6 +5,8 @@ defmodule StringMaker do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_append), do: String
   def jparam_type(_), do: nil
 
@@ -49,7 +51,7 @@ defmodule StringMaker do
       f = JR.frame()
       _ = f
       JR.lset(f, :string, p_string)
-        JR.lset(f, :stringLength, byte_size(JR.lget(f, :string)))
+        JR.lset(f, :stringLength, JR.string_length(JR.lget(f, :string)))
         JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentLength) + JR.lget(f, :stringLength))])
         JR.get_chars(JR.lget(f, :string), 0, JR.lget(f, :stringLength), JR.get(this, :charArray), JR.get(this, :currentLength))
         JR.put(this, :currentLength, JR.int32(JR.get(this, :currentLength) + JR.lget(f, :stringLength)))

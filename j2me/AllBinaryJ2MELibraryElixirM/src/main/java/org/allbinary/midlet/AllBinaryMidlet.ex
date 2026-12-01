@@ -18,6 +18,9 @@ defmodule AllBinaryMidlet do
 
   def jsuper(), do: MIDlet
   def jinterfaces(), do: [CommandListener]
+  def jstatic_method?(:jm_getNullInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setDisplay), do: Displayable
   def jparam_type(:jm_setStartStateHashtable), do: ABHashtable
   def jparam_type(_), do: nil
@@ -92,7 +95,7 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
         JR.lset(f, :title, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         if (JR.lget(f, :newDisplay) != NullCanvas.jstatic_NULL_CANVAS()) do
             JR.lset(f, :title, JR.call(JR.lget(f, :newDisplay), :jm_getTitle, []))
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :SETTING_)]), :jm_append, [JR.lget(f, :title)]), :jm_append, [JR.get(this, :_DISPLAY_)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :newDisplay)])]), :jm_toString, []), this, JR.get(this, :SET_DISPLAY)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :SETTING_)]), :jm_append, [(JR.lget(f, :title) || "No Title")]), :jm_append, [JR.get(this, :_DISPLAY_)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :newDisplay)])]), :jm_toString, []), this, JR.get(this, :SET_DISPLAY)])
         end
         JR.lset(f, :display, JR.call(this, :jm_getDisplay, []))
         JR.call(JR.lget(f, :display), :jm_setCurrent, [JR.lget(f, :newDisplay)])
