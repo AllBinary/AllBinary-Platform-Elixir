@@ -14,17 +14,30 @@
 # package org.allbinary.util
 
 defmodule BasicArrayListUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getRandom), do: BasicArrayList
+  def jparam_type(:jm_getRandomIndex), do: BasicArrayList
+  def jparam_type(:jm_reverse), do: BasicArrayList
+  def jparam_type(:jm_log), do: BasicArrayList
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicArrayListUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NULL_ARRAY_OF_ARRAY, nil)
+    JR.put(this, :myRandomFactory, nil)
+    JR.put(this, :immutableInstance, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NULL_ARRAY_OF_ARRAY, nil)
-    JR.put(this, :myRandomFactory, nil)
-    JR.put(this, :immutableInstance, nil)
         JR.put(this, :NULL_ARRAY_OF_ARRAY, JR.anew_of(0, fn -> JR.anew(0, nil) end))
         JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
         JR.put(this, :immutableInstance, ImmutableBasicArrayList.jnew("Immutable", 0))

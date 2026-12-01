@@ -14,14 +14,26 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapCellPosition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CellPosition
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setMidPoint), do: GPoint
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :point, nil)
+    JR.put(this, :midPoint, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :point, nil)
-    JR.put(this, :midPoint, nil)
         
         
     nil

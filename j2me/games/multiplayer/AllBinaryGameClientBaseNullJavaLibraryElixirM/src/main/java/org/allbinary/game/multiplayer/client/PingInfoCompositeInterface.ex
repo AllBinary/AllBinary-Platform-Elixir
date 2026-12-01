@@ -14,7 +14,11 @@
 # package org.allbinary.game.multiplayer.client
 
 defmodule PingInfoCompositeInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_setPingInfo(this, p_show) when is_boolean(p_show) do

@@ -15,11 +15,18 @@
 
 #ImageCacheOpenGLESJavaLibrary
 defmodule OpenGLImageCache do
-  def jsuper(), do: ImageCache
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: ImageCache
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addListener), do: JObject
+  def jparam_type(:jm_update), do: GL10
+  def jparam_type(:jm_init), do: MidpImage
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :imageCache, nil)
     JR.put(this, :preResourceImageUtil, nil)
@@ -27,6 +34,13 @@ defmodule OpenGLImageCache do
     JR.put(this, :lock, nil)
     JR.put(this, :list, nil)
     JR.put(this, :renderer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :imageCache, ImageCacheFactory.jm_getInstance())
         JR.put(this, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
         JR.put(this, :gl, NullGL10.jstatic_NULL_GL10())

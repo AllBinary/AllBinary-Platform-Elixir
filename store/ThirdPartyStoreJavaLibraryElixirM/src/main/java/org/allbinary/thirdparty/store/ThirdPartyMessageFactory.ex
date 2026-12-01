@@ -14,17 +14,26 @@
 # package org.allbinary.thirdparty.store
 
 defmodule ThirdPartyMessageFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThirdPartyMessageFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :AUTHORIZED, nil)
+    JR.put(this, :NOT_AUTHORIZED, nil)
+    JR.put(this, :LINKAGE_ERROR, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :AUTHORIZED, nil)
-    JR.put(this, :NOT_AUTHORIZED, nil)
-    JR.put(this, :LINKAGE_ERROR, nil)
         JR.put(this, :AUTHORIZED, "Authorized")
         JR.put(this, :NOT_AUTHORIZED, "Not Authorized")
         JR.put(this, :LINKAGE_ERROR, "Linkage Error")

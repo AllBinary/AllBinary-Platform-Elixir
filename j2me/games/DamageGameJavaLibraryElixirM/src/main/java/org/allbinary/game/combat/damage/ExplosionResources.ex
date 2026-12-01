@@ -14,18 +14,27 @@
 # package org.allbinary.game.combat.damage
 
 defmodule ExplosionResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ExplosionResources.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :EXPLOSION_90_RESOURCE, nil)
     JR.put(this, :EXPLOSION_60_RESOURCE, nil)
     JR.put(this, :HALF_EXPLOSION_RESOURCE, nil)
     JR.put(this, :THIRD_EXPLOSION_RESOURCE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :EXPLOSION_90_RESOURCE, "/explosion_sprite_90_by_90.png")
         JR.put(this, :EXPLOSION_60_RESOURCE, "/explosion_sprite_60_by_60.png")
         JR.put(this, :HALF_EXPLOSION_RESOURCE, "/explosion_sprite_30_by_30.png")

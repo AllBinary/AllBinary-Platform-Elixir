@@ -14,8 +14,26 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule DemoCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RunnableCanvas
-  def jinterfaces(), do: [GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, DemoPaintableInterface]
+  def jinterfaces(), do: [GameCanvasRunnableInterface, GameMenuListener, DisplayChangeEventListener, DemoPaintableInterface]
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_itemStateChanged), do: MidpItem
+  def jparam_type(:jm_setLoadStateHashtable), do: ABHashtable
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_setGameState), do: GameState
+  def jparam_type(:jm_setSpecialAnimationInterface), do: SpecialAnimation
+  def jparam_type(:jm_setPaintableInterface), do: PaintableInterface
+  def jparam_type(:jm_setDefaultPaintableInterface), do: Paintable
+  def jparam_type(:jm_setMenuInputProcessor), do: BasicMenuInputProcessor
+  def jparam_type(:jm_setMenuForm), do: ScrollSelectionForm
+  def jparam_type(:jm_setBasicGameDemoPaintable), do: StatePaintable
+  def jparam_type(_), do: nil
+
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn -> "Bot Game Statistics: " end)
@@ -23,9 +41,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :myCommandsFactory, nil)
@@ -67,6 +83,13 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
     JR.put(this, :lastKeyNotMapped, 0)
     JR.put(this, :SET_STATE, nil)
     JR.put(this, :baseGameStatistics, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.put(this, :myCommandsFactory, MyCommandsFactory.jm_getInstance())
         JR.put(this, :gameAdStateFactory, GameAdStateFactory.jm_getInstance())
@@ -92,7 +115,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
         JR.put(this, :menuInputProcessor, NoMenuInputProcessor.jm_getInstance())
         JR.put(this, :menuForm, ScrollSelectionForm.jm_getNullScrollSelectionForm())
         
-        JR.put(this, :initialized, false)
+        
         
         JR.put(this, :defaultPaintableInterface, NullPaintable.jm_getInstance())
         JR.put(this, :paintableInterface, NullPaintable.jm_getInstance())

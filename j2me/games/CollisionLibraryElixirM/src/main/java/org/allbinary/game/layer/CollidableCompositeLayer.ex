@@ -14,16 +14,27 @@
 # package org.allbinary.game.layer
 
 defmodule CollidableCompositeLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [CollidableInterfaceCompositeInterface]
+  def jparam_type(:jm_setCollidableInferface), do: CollidableBaseBehavior
+  def jparam_type(:jm_toStringAppend), do: StringMaker
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :collidableInferface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :collidableInferface, nil)
         JR.put(this, :collidableInferface, JR.call(CollidableNeverCollideBehaviorFactory.jm_getInstance(), :jm_createBehavior, []))
     nil
   end
@@ -113,7 +124,7 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
       _ = f
       JR.lset(f, :stringBuffer, p_stringBuffer)
         JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        AllBinaryGameLayer.jm_toStringAppend(this, JR.lget(f, :stringBuffer))
+        JR.scall(AllBinaryGameLayer, :jm_toStringAppend, [this, JR.lget(f, :stringBuffer)])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(this, :jm_getCollidableInferface, []), :jm_toString, [])])
     end)

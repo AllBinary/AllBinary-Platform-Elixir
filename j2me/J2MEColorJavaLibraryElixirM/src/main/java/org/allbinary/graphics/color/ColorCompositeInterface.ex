@@ -14,8 +14,12 @@
 # package org.allbinary.graphics.color
 
 defmodule ColorCompositeInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicColorCompositeSetterInterface]
+  def jparam_type(_), do: nil
+
 
 
   def jm_getBasicColorP(this) do

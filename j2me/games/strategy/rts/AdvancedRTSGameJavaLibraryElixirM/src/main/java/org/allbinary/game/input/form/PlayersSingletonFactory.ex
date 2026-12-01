@@ -14,9 +14,20 @@
 # package org.allbinary.game.input.form
 
 defmodule PlayersSingletonFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_total(), do: JR.static_get(__MODULE__, :total, fn -> 0 end)
   def jstatic_set_total(value), do: JR.static_put(__MODULE__, :total, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

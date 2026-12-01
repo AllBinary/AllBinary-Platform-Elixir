@@ -14,7 +14,19 @@
 # package org.allbinary.animation
 
 defmodule VectorRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: VectorBaseRotationAnimation
+  def jparam_type(:jm_setFrameByDirection), do: Direction
+  def jparam_type(:jm_setFrameToAngle), do: Angle
+  def jparam_type(:jm_adjustFrameToAngle), do: Angle
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -37,7 +49,7 @@ defmodule VectorRotationAnimation do
       JR.lset(f, :currentPoints, p_currentPoints)
       JR.lset(f, :basicColor, p_basicColor)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        VectorBaseRotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.int16(((JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE) / JR.alength(JR.lget(f, :currentPoints)))))), JR.lget(f, :currentPoints), JR.lget(f, :basicColor), JR.lget(f, :animationBehavior))
+        VectorBaseRotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.alength(JR.lget(f, :currentPoints)))))), JR.lget(f, :currentPoints), JR.lget(f, :basicColor), JR.lget(f, :animationBehavior))
         VectorRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(this, :jm_getFrame, [])])
     end)

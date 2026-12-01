@@ -13,14 +13,26 @@
 # package org.allbinary.game.input.form
 
 defmodule BuildingAdvancedRTSFormInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BuildingRTSFormInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :atLeastOneHouseGameNotificationEvent, nil)
+    JR.put(this, :BUILD_BUILDING_RTS_LAYER_EVENT, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :atLeastOneHouseGameNotificationEvent, nil)
-    JR.put(this, :BUILD_BUILDING_RTS_LAYER_EVENT, nil)
         
         JR.put(this, :BUILD_BUILDING_RTS_LAYER_EVENT, RTSLayerEvent.jnew(NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER()))
     nil
@@ -53,7 +65,7 @@ defmodule BuildingAdvancedRTSFormInput do
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        BuildingRTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(BuildingRTSFormInput, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.call(JR.get(this, :atLeastOneHouseGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
@@ -92,7 +104,7 @@ defmodule BuildingAdvancedRTSFormInput do
             end
             throw({:jreturn, false})
         end
-        throw({:jreturn, BuildingRTSFormInput.jm_isBuildAttemptValid(this, JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerInterface))})
+        throw({:jreturn, JR.scall(BuildingRTSFormInput, :jm_isBuildAttemptValid, [this, JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerInterface)])})
     end)
   end
 
@@ -110,7 +122,7 @@ defmodule BuildingAdvancedRTSFormInput do
         if JR.call((JR.lget(f, :rtsPlayerLayerInterface)), :jm_isLocalPlayer, []) do
             JR.call(LocalPlayerBuildingEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :BUILD_BUILDING_RTS_LAYER_EVENT)])
         end
-        BuildingRTSFormInput.jm_add(this, JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :layerInterface))
+        JR.scall(BuildingRTSFormInput, :jm_add, [this, JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :layerInterface)])
     end)
   end
 end

@@ -14,14 +14,27 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule ImmediateCommandFormInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CommandFormInputProcessor
+  def jparam_type(:jm_onPressGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onDownGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onUpGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :timeHelper, nil)
+    JR.put(this, :gameCommandCanvas, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :timeHelper, nil)
-    JR.put(this, :gameCommandCanvas, nil)
         JR.put(this, :timeHelper, TimeDelayHelper.jnew(25))
         
     nil
@@ -56,7 +69,7 @@ defmodule ImmediateCommandFormInputProcessor do
       _ = f
       JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
         try do
-            CommandFormInputProcessor.jm_onPressGameKeyEvent(this, JR.lget(f, :gameKeyEvent))
+            JR.scall(CommandFormInputProcessor, :jm_onPressGameKeyEvent, [this, JR.lget(f, :gameKeyEvent)])
             if JR.call(JR.get(this, :timeHelper), :jm_isTimeTNT, []) do
                 JR.call(this, :jm_processInputList, [])
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
@@ -77,7 +90,7 @@ defmodule ImmediateCommandFormInputProcessor do
       _ = f
       JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
         try do
-            CommandFormInputProcessor.jm_onDownGameKeyEvent(this, JR.lget(f, :gameKeyEvent))
+            JR.scall(CommandFormInputProcessor, :jm_onDownGameKeyEvent, [this, JR.lget(f, :gameKeyEvent)])
             if JR.call(JR.get(this, :timeHelper), :jm_isTimeTNT, []) do
                 JR.call(this, :jm_processInputList, [])
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
@@ -98,7 +111,7 @@ defmodule ImmediateCommandFormInputProcessor do
       _ = f
       JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
         try do
-            CommandFormInputProcessor.jm_onUpGameKeyEvent(this, JR.lget(f, :gameKeyEvent))
+            JR.scall(CommandFormInputProcessor, :jm_onUpGameKeyEvent, [this, JR.lget(f, :gameKeyEvent)])
             if JR.call(JR.get(this, :timeHelper), :jm_isTimeTNT, []) do
                 JR.call(this, :jm_processInputList, [])
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
@@ -119,7 +132,7 @@ defmodule ImmediateCommandFormInputProcessor do
       _ = f
       JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
         try do
-            CommandFormInputProcessor.jm_onMotionGestureEvent(this, JR.lget(f, :motionGestureEvent))
+            JR.scall(CommandFormInputProcessor, :jm_onMotionGestureEvent, [this, JR.lget(f, :motionGestureEvent)])
             if JR.call(JR.get(this, :timeHelper), :jm_isTimeTNT, []) do
                 JR.call(this, :jm_processInputList, [])
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])

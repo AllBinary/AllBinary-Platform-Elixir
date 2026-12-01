@@ -14,8 +14,13 @@
 # package org.allbinary.game.score
 
 defmodule HighScoresHelperBaseInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresResultsListener]
+  def jparam_type(:jm_setSelectedHighScores), do: HighScores
+  def jparam_type(_), do: nil
+
 
 
   def jm_setSelectedHighScores(this, p_selectedHighScores) do

@@ -14,16 +14,25 @@
 # package org.allbinary.time
 
 defmodule GameTickTimeDelayHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :timeDelta, 0)
+    JR.put(this, :startTime, 0)
+    JR.put(this, :lastStartTime, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :timeDelta, 0)
-    JR.put(this, :startTime, 0)
-    JR.put(this, :lastStartTime, 0)
-        JR.put(this, :timeDelta, 0)
+        
         
         
     nil

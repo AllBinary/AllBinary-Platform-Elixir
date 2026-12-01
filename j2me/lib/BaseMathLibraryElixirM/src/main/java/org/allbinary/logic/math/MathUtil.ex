@@ -2,15 +2,24 @@
 # package org.allbinary.logic.math
 
 defmodule MathUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :ACCURACY, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :ACCURACY, 0)
         JR.put(this, :ACCURACY, 100)
     nil
   end
@@ -87,7 +96,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
         JR.lset(f, :result, (JR.lget(f, :x) * 1.0))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :ACCURACY)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :result, (((JR.lget(f, :result) + (((JR.lget(f, :x) * 1.0) / JR.lget(f, :result))))) / 2.0))
+            JR.lset(f, :result, ((JR.add(JR.lget(f, :result), (((JR.lget(f, :x) * 1.0) / JR.lget(f, :result))))) / 2.0))
         end)
         throw({:jreturn, JR.lget(f, :result)})
     end)

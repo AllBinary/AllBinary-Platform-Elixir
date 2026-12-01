@@ -14,18 +14,27 @@
 # package org.allbinary.game.ag.layer.pickup.points
 
 defmodule PointsResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PointsResources.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :RESOURCE, nil)
     JR.put(this, :RESOURCE_2, nil)
     JR.put(this, :RESOURCE_3, nil)
     JR.put(this, :RESOURCE_4, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :RESOURCE, "points_drop_20_by_20.png")
         JR.put(this, :RESOURCE_2, "points_2_drop_20_by_20.png")
         JR.put(this, :RESOURCE_3, "points_3_drop_20_by_20.png")

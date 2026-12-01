@@ -2,18 +2,27 @@
 # package org.allbinary.graphics.form
 
 defmodule ScreenInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenInfo.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :SMALL_WIDTH, 0)
     JR.put(this, :SMALL_HEIGHT, 0)
     JR.put(this, :MEDIUM_WIDTH, 0)
     JR.put(this, :MEDIUM_HEIGHT, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :SMALL_WIDTH, 320)
         JR.put(this, :SMALL_HEIGHT, 240)
         JR.put(this, :MEDIUM_WIDTH, 800)

@@ -14,16 +14,30 @@
 # package org.allbinary.media.audio
 
 defmodule PCClipWavPlayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicPlayer
   def jinterfaces(), do: [LineListener]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_create), do: AudioInputStream
+  def jparam_type(:jm_getControl), do: String
+  def jparam_type(:jm_update), do: LineEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :audioInputStream, nil)
+    JR.put(this, :clip, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :audioInputStream, nil)
-    JR.put(this, :clip, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         
@@ -69,7 +83,7 @@ defmodule PCClipWavPlayer do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [ARunnable.jnew()])
+        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [PCClipWavPlayer_Anon_close_1.jnew(this)])
     end)
   end
 
@@ -101,7 +115,7 @@ defmodule PCClipWavPlayer do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [ARunnable.jnew()])
+        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [PCClipWavPlayer_Anon_start_1.jnew(this)])
     end)
   end
 
@@ -114,7 +128,7 @@ defmodule PCClipWavPlayer do
         JR.call(JR.get(this, :clip), :jm_setFramePosition, [0])
         JR.call(JR.get(this, :clip), :jm_loop, [JR.call(this, :jm_getLoopCount, [])])
         JR.call(JR.get(this, :clip), :jm_start, [])
-        BasicPlayer.jm_start(this)
+        JR.scall(BasicPlayer, :jm_start, [this])
     end)
   end
 
@@ -138,7 +152,7 @@ defmodule PCClipWavPlayer do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [ARunnable.jnew()])
+        JR.call(MusicThreadPool.jm_getInstance(), :jm_runTask, [PCClipWavPlayer_Anon_stop_1.jnew(this)])
     end)
   end
 
@@ -149,7 +163,7 @@ defmodule PCClipWavPlayer do
       f = JR.frame()
       _ = f
         JR.call(JR.get(this, :clip), :jm_stop, [])
-        BasicPlayer.jm_stop(this)
+        JR.scall(BasicPlayer, :jm_stop, [this])
     end)
   end
 
@@ -224,7 +238,7 @@ defmodule PCClipWavPlayer do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(JR.get(this, :clip), :jm_getMicrosecondLength, []) / 1000)})
+        throw({:jreturn, JR.divide(JR.call(JR.get(this, :clip), :jm_getMicrosecondLength, []), 1000)})
     end)
   end
 

@@ -14,16 +14,26 @@
 # package org.allbinary.game.configuration
 
 defmodule LoadGameForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CommandForm
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :meUtil, nil)
+    JR.put(this, :areChoices, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :meUtil, nil)
-    JR.put(this, :areChoices, false)
         JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
-        JR.put(this, :areChoices, false)
+        
     nil
   end
 
@@ -78,10 +88,10 @@ defmodule LoadGameForm do
             JR.call(this, :jm_add, [JR.lget(f, :list), "Select A Saved Game", Choice.jstatic_EXCLUSIVE()])
             JR.put(this, :areChoices, true)
         else
-            JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, StringItem.jnew("No Saved Games", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Item.jstatic_PLAIN())])
+            JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, StringItem.jnew("No Saved Games", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), MidpItem.jstatic_PLAIN())])
             JR.put(this, :areChoices, false)
         end
-        CommandForm.jm_update(this)
+        JR.scall(CommandForm, :jm_update, [this])
     end)
   end
 

@@ -14,7 +14,17 @@
 # package org.allbinary.logic.util.event
 
 defmodule AllBinaryEventCircularPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseCircularPool
+  def jparam_type(:jm_initAllBinaryEventCircularPool), do: AllBinaryEventObjectFactoryInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

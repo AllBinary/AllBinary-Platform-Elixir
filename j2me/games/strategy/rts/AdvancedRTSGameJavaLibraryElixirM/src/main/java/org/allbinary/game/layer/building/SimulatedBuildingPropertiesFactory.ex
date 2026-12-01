@@ -14,9 +14,25 @@
 # package org.allbinary.game.layer.building
 
 defmodule SimulatedBuildingPropertiesFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BuildingPropertiesFactory
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getEfficiencyPerLevel), do: BuildingLayer
+  def jparam_type(:jm_getDamageFloaters), do: BuildingLayer
+  def jparam_type(:jm_getHealthBar), do: BuildingLayer
+  def jparam_type(:jm_getTrackingEvent), do: BuildingLayer
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> SimulatedBuildingPropertiesFactory.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

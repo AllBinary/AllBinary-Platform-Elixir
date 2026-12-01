@@ -14,16 +14,26 @@
 # package org.allbinary.game.ag.ai.tactical
 
 defmodule LurchAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :currentRelativeAngle, 0)
+    JR.put(this, :currentSpeed, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :currentRelativeAngle, 0)
-    JR.put(this, :currentSpeed, 0)
         JR.put(this, :currentRelativeAngle, 0)
-        JR.put(this, :currentSpeed, 0)
+        
     nil
   end
 
@@ -63,7 +73,7 @@ defmodule LurchAI do
             JR.call(this, :jm_reverse, [])
             JR.call(this, :jm_drop, [])
         end
-        if ((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getX2, []) + JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
+        if (JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getX2, []), JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
             JR.call(this, :jm_reverse, [])
             JR.call(this, :jm_accelerate, [])
             JR.call(this, :jm_drop, [])
@@ -77,10 +87,10 @@ defmodule LurchAI do
         end
         JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
         if (JR.get(this, :currentRelativeAngle) == 0) do
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM0())
+            JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM0()])
         else
             if (JR.get(this, :currentRelativeAngle) == 180) do
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_POUND())
+            JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_POUND()])
         end
         end
     end)
@@ -122,10 +132,10 @@ defmodule LurchAI do
       _ = f
         JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
         JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []))
-        if ((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getY2, []) + JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, [])) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, [])) do
+        if (JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getY2, []), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, [])) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, [])) do
             JR.lset(f, :y, 0)
         else
-            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + (JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []) + 1)))
+            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []), 1)))
         end
         JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
     end)

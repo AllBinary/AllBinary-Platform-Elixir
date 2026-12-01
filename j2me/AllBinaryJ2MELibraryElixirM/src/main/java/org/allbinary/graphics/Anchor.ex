@@ -14,9 +14,18 @@
 # package org.allbinary.graphics
 
 defmodule Anchor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
-def jstatic_TOP_LEFT(), do: JR.static_get(__MODULE__, :TOP_LEFT, fn -> (Graphics.jstatic_TOP() and Graphics.jstatic_LEFT()) end)
+  def jparam_type(_), do: nil
+
+def jstatic_TOP_LEFT(), do: JR.static_get(__MODULE__, :TOP_LEFT, fn -> JR.bit_and(Graphics.jstatic_TOP(), Graphics.jstatic_LEFT()) end)
   def jstatic_set_TOP_LEFT(value), do: JR.static_put(__MODULE__, :TOP_LEFT, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

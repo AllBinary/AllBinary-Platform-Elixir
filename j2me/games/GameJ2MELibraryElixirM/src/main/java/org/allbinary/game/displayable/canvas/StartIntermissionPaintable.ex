@@ -14,12 +14,17 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule StartIntermissionPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: InitUpdatePaintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :fontDebugFactory, nil)
     JR.put(this, :basicSetColorUtil, nil)
@@ -38,6 +43,13 @@ defmodule StartIntermissionPaintable do
     JR.put(this, :fontHeightP, 0)
     JR.put(this, :BEGIN_LEVEL, nil)
     JR.put(this, :EMPTY_STRING, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :fontDebugFactory, FontDebugFactory.jm_getInstance())
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         
@@ -52,7 +64,7 @@ defmodule StartIntermissionPaintable do
         JR.put(this, :lineYOffsetArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
         JR.put(this, :hasChanged, true)
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :fontHeightP, 0)
+        
         JR.put(this, :BEGIN_LEVEL, "Begin Level ")
         JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil

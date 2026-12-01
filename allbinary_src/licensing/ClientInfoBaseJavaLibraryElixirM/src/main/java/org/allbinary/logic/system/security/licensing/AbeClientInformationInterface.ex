@@ -14,7 +14,13 @@
 # package org.allbinary.logic.system.security.licensing
 
 defmodule AbeClientInformationInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_isSameId), do: String
+  def jparam_type(:jm_isLargerOrDifferentServerList), do: BasicArrayList
+  def jparam_type(_), do: nil
+
 
 
   def jm_init(this) do

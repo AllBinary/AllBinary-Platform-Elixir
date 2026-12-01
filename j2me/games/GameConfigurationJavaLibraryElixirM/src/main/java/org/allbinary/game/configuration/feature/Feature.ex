@@ -14,15 +14,24 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule Feature do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
   def jstatic_set_hashtable(value), do: JR.static_put(__MODULE__, :hashtable, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :name, nil)
         
     nil
   end

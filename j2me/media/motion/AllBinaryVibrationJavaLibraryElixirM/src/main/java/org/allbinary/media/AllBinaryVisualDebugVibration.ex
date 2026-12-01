@@ -14,12 +14,16 @@
 # package org.allbinary.media
 
 defmodule AllBinaryVisualDebugVibration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryVibrationME
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :timeDelayHelper, nil)
@@ -27,12 +31,19 @@ defmodule AllBinaryVisualDebugVibration do
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :anchor, 0)
     JR.put(this, :width, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(J.Integer.jstatic_MAX_VALUE()))
         JR.put(this, :VIBRATING, "Vibrating")
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :width, 0)
+        
     nil
   end
 

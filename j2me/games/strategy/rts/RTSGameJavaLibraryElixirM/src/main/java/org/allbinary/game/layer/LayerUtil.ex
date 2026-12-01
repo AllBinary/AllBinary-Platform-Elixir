@@ -14,9 +14,21 @@
 # package org.allbinary.game.layer
 
 defmodule LayerUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_toString, 4), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_HASHTABLE(), do: JR.static_get(__MODULE__, :HASHTABLE, fn -> "Hashtable: " end)
   def jstatic_set_HASHTABLE(value), do: JR.static_put(__MODULE__, :HASHTABLE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

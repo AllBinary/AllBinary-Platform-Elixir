@@ -14,15 +14,24 @@
 # package org.allbinary.graphics
 
 defmodule PointFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :ZERO_ZERO, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :ZERO_ZERO, nil)
         JR.put(this, :ZERO_ZERO, JR.call(this, :jm_createXYZ, [0, 0, 0]))
     nil
   end

@@ -14,20 +14,30 @@
 # package org.allbinary.graphics.draw
 
 defmodule CanvasDrawLineString do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, fn -> CanvasDrawLineString.jnew(0, 0) end)
   def jstatic_set_NULL_CANVAS_DRAW_LINE_STRING(value), do: JR.static_put(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :drawStringUtil, nil)
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :x, 0)
     JR.put(this, :y, 0)
     JR.put(this, :fontHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :drawStringUtil, DrawStringUtil.jm_getInstance())
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         

@@ -2,17 +2,30 @@
 # package org.allbinary.graphics.opengles
 
 defmodule OpenGLLogUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_logError), do: GL10
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLLogUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :MAX_TEXTURE, nil)
+    JR.put(this, :LOG_ERROR, nil)
+    JR.put(this, :IMAGE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :MAX_TEXTURE, nil)
-    JR.put(this, :LOG_ERROR, nil)
-    JR.put(this, :IMAGE, nil)
         JR.put(this, :MAX_TEXTURE, " Max Texture Size: ")
         JR.put(this, :LOG_ERROR, "logError")
         JR.put(this, :IMAGE, " Image: ")

@@ -14,18 +14,27 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule TouchFeatureFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TouchFeatureFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :TOUCH_ENABLED, nil)
     JR.put(this, :SHOW_SCREEN_BUTTONS, nil)
     JR.put(this, :AUTO_HIDE_SHOW_SCREEN_BUTTONS, nil)
     JR.put(this, :HIDE_SCREEN_BUTTONS, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :TOUCH_ENABLED, TouchFeature.jnew("Touch Enabled"))
         JR.put(this, :SHOW_SCREEN_BUTTONS, TouchFeature.jnew("Show"))
         JR.put(this, :AUTO_HIDE_SHOW_SCREEN_BUTTONS, TouchFeature.jnew("Auto Hide (One Level)"))

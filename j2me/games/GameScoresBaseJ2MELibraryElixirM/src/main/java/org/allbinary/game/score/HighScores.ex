@@ -14,18 +14,30 @@
 # package org.allbinary.game.score
 
 defmodule HighScores do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresInterface]
+  def jparam_type(:jm_setList), do: BasicArrayList
+  def jparam_type(:jm_addHighScore), do: HighScore
+  def jparam_type(:jm_isBestScore), do: HighScore
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :orderedHighScoresList, nil)
     JR.put(this, :name, nil)
     JR.put(this, :heading, nil)
     JR.put(this, :columnOneHeading, nil)
     JR.put(this, :columnTwoHeading, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :orderedHighScoresList, BasicArrayListD.jnew())
         
         

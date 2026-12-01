@@ -14,15 +14,26 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule StaticPathGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathGeneratorInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :basicArrayListUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil
@@ -98,7 +109,7 @@ defmodule StaticPathGenerator do
                 JR.lset(f, :list, BasicArrayListD.jnew())
                 JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
                 JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-                JR.lset(f, :id, (JR.get(PathData.jm_getInstance(), :OFFSET) + JR.call(JR.lget(f, :mapIdInteger), :jm_intValue, [])))
+                JR.lset(f, :id, JR.add(JR.get(PathData.jm_getInstance(), :OFFSET), JR.call(JR.lget(f, :mapIdInteger), :jm_intValue, [])))
                 JR.lset(f, :basicList, JR.call(JR.lget(f, :pathCacheFactory), :jm_getOrCreate, [JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.lget(f, :id)])]))
                 JR.lset(f, :size, JR.call(JR.lget(f, :basicList), :jm_size, []))
                 JR.lset(f, :pathList, nil)

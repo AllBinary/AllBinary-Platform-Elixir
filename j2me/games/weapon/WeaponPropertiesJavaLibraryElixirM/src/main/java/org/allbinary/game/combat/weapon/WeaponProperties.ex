@@ -14,7 +14,12 @@
 # package org.allbinary.game.combat.weapon
 
 defmodule WeaponProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SimpleWeaponProperties
+  def jparam_type(:jm_setSpeed), do: BasicDecimal
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_WEAPON_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_WEAPON_PROPERTIES, fn -> WeaponProperties.jnew(0, 0, 0, 0, JR.int16(0)) end)
   def jstatic_set_NULL_WEAPON_PROPERTIES(value), do: JR.static_put(__MODULE__, :NULL_WEAPON_PROPERTIES, value)
 def jstatic_messageSent(), do: JR.static_get(__MODULE__, :messageSent, fn -> false end)
@@ -26,17 +31,22 @@ def jstatic_RANGE(), do: JR.static_get(__MODULE__, :RANGE, fn -> "Range: " end)
 def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " end)
   def jstatic_set_RELOAD(value), do: JR.static_put(__MODULE__, :RELOAD, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :reloadTime, 0)
     JR.put(this, :targetingTime, 0)
     JR.put(this, :speed, nil)
     JR.put(this, :MAX, 0)
     JR.put(this, :ZERO, 0)
-        JR.put(this, :reloadTime, 0)
-        JR.put(this, :targetingTime, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
         JR.put(this, :speed, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
         JR.put(this, :MAX, 10240)
         JR.put(this, :ZERO, 0)
@@ -155,7 +165,7 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
       f = JR.frame()
       _ = f
       JR.lset(f, :range, p_range)
-        throw({:jreturn, (JR.call(this, :jm_getDamage, []) - ((((JR.call(this, :jm_getDissipation, []) * JR.lget(f, :range))) / JR.call(JR.get(this, :speed), :jm_getScaled, []))))})
+        throw({:jreturn, (JR.call(this, :jm_getDamage, []) - (JR.divide(((JR.call(this, :jm_getDissipation, []) * JR.lget(f, :range))), JR.call(JR.get(this, :speed), :jm_getScaled, []))))})
     end)
   end
 

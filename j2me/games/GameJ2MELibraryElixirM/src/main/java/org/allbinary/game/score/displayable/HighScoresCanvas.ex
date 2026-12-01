@@ -14,14 +14,20 @@
 # package org.allbinary.game.score.displayable
 
 defmodule HighScoresCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameCommandCanvas
   def jinterfaces(), do: [HighScoresResultsListener]
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_updateCommand), do: Command
+  def jparam_type(:jm_setPaintable), do: Paintable
+  def jparam_type(_), do: nil
+
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :paintable, nil)
     JR.put(this, :highScoreCommandsFactory, nil)
@@ -34,6 +40,13 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas
     JR.put(this, :highScoresCanvasInputProcessor, nil)
     JR.put(this, :currentCommand, nil)
     JR.put(this, :hasPainted, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :paintable, NullPaintable.jm_getInstance())
         JR.put(this, :highScoreCommandsFactory, HighScoreCommandsFactory.jm_getInstance())
         JR.put(this, :waitPaintable, SimpleTextPaintable.jnew(JR.get(JR.get(this, :commonStrings), :PLEASE_WAIT_FOR_SERVER), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))

@@ -14,13 +14,26 @@
 # package org.allbinary.media.graphics.geography.map.platform
 
 defmodule BasicPlatormGeographicMapCellType do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_createType, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isType), do: GeographicMapCellType
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :types, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :types, nil)
         
     nil
   end

@@ -14,16 +14,25 @@
 # package org.allbinary.vector
 
 defmodule VectorInfo do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :width, 0)
     JR.put(this, :height, 0)
     JR.put(this, :points, nil)
     JR.put(this, :totalFrames, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

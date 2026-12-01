@@ -14,22 +14,31 @@
 # package org.allbinary.business.advertisement
 
 defmodule BottomLimiter do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLimiter.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :bottom, 0)
     JR.put(this, :deltaY, 0)
     JR.put(this, :lower, 0)
     JR.put(this, :higher, 0)
-        JR.put(this, :bottom, 0)
-        JR.put(this, :deltaY, 0)
-        JR.put(this, :lower, 0)
-        JR.put(this, :higher, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
     nil
   end
 

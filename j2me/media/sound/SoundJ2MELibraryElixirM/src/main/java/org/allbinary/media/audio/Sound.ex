@@ -14,15 +14,25 @@
 # package org.allbinary.media.audio
 
 defmodule Sound do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [SoundInterface, J.Runnable]
+  def jparam_type(:jm_setPlayerP), do: Player
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :resource, nil)
+    JR.put(this, :player, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :resource, nil)
-    JR.put(this, :player, nil)
         
         JR.put(this, :player, NoPlayer.jstatic_NO_PLAYER())
     nil

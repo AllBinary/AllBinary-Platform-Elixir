@@ -14,16 +14,27 @@
 # package org.allbinary.logic.util.cache
 
 defmodule IndexedBasicArrayListCache do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseBasicArrayListCache
   def jinterfaces(), do: [CacheInterface]
+  def jparam_type(:jm_addObject), do: Any
+  def jparam_type(:jm_add), do: CacheableInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :size, 0)
+    JR.put(this, :index, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :size, 0)
-    JR.put(this, :index, 0)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :size, 0)
         JR.put(this, :index, 0)

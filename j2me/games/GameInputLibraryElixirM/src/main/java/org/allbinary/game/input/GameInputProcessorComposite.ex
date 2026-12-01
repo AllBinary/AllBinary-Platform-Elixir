@@ -14,15 +14,24 @@
 # package org.allbinary.game.input
 
 defmodule GameInputProcessorComposite do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PlayerGameInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :gameInputProcessorInterface, nil)
+    JR.put(this, :NAME_LABEL, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :name, nil)
-    JR.put(this, :gameInputProcessorInterface, nil)
-    JR.put(this, :NAME_LABEL, nil)
         
         
         JR.put(this, :NAME_LABEL, " GameInputProcessorInterface: ")
@@ -72,7 +81,7 @@ defmodule GameInputProcessorComposite do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [PlayerGameInput.jm_toString(this)]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.get(this, :name)]), :jm_toString, [])})
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(PlayerGameInput, :jm_toString, [this])]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.get(this, :name)]), :jm_toString, [])})
     end)
   end
 end

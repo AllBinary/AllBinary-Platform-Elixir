@@ -14,8 +14,36 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [TickableInterface, GameInputInterface, GameKeyEventSourceInterface, RTSInterface, PathFindingLayerInterface]
+  def jstatic_method?(:jm_createSimulatedInstance, 1), do: true
+  def jstatic_method?(:jm_getMinStaticType, 0), do: true
+  def jstatic_method?(:jm_getMaxStaticType, 0), do: true
+  def jstatic_method?(:jm_isRTSLayer, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_updateWaypointBehavior), do: BasicGeographicMap
+  def jparam_type(:jm_construct), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_processBuiltTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_onMovement), do: TrackingEvent
+  def jparam_type(:jm_onMovementFound), do: TrackingEvent
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setAnimationInterface), do: Animation
+  def jparam_type(:jm_setTarget), do: PathFindingLayerInterface
+  def jparam_type(:jm_setHealthInterface), do: Health
+  def jparam_type(:jm_handleCost), do: PathFindingLayerInterface
+  def jparam_type(:jm_getMoveOutOfBuildAreaPath), do: GeographicMapCellPosition
+  def jparam_type(:jm_setClosestGeographicMapCellHistory), do: BasicArrayList
+  def jparam_type(:jm_teleportTo), do: GeographicMapCellPosition
+  def jparam_type(:jm_trackTo), do: String
+  def jparam_type(:jm_setRotationAnimationInterface), do: RotationAnimation
+  def jparam_type(_), do: nil
+
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 def jstatic_MAIN_INDEX(), do: JR.static_get(__MODULE__, :MAIN_INDEX, fn -> 0 end)
@@ -23,9 +51,7 @@ def jstatic_MAIN_INDEX(), do: JR.static_get(__MODULE__, :MAIN_INDEX, fn -> 0 end
 def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, fn -> 1 end)
   def jstatic_set_SECONDARY_INDEX(value), do: JR.static_put(__MODULE__, :SECONDARY_INDEX, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :debug, false)
     JR.put(this, :showMoreCaptionStates, false)
@@ -63,6 +89,13 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
     JR.put(this, :selected, false)
     JR.put(this, :rtsLayerUtil, nil)
     JR.put(this, :layerDistanceUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :debug, true)
         JR.put(this, :showMoreCaptionStates, JR.get(this, :debug))
         JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
@@ -94,7 +127,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
         JR.put(this, :maxLevel, 1)
         JR.put(this, :hackVerticleBuild, JR.get(this, :BUILD_VALUE))
         JR.put(this, :slightAngle, 0)
-        JR.put(this, :percentCompleteP, 0)
+        
         JR.put(this, :destroyed, false)
         JR.put(this, :selected, false)
         JR.put(this, :rtsLayerUtil, RTSLayerUtil.jm_getInstance())
@@ -172,7 +205,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        MultiPlayerGameLayer.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(MultiPlayerGameLayer, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
@@ -366,7 +399,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        MultiPlayerGameLayer.jm_paintFirst(this, JR.lget(f, :graphics))
+        JR.scall(MultiPlayerGameLayer, :jm_paintFirst, [this, JR.lget(f, :graphics)])
         JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
         JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
         JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))

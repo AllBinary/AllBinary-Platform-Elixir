@@ -2,16 +2,25 @@
 # package org.allbinary.animation.vector
 
 defmodule ARectangleFilledAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RectangleFilledAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :x, 0)
+    JR.put(this, :y, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :x, 0)
-    JR.put(this, :y, 0)
-        JR.put(this, :x, 0)
-        JR.put(this, :y, 0)
+        
+        
     nil
   end
 
@@ -50,7 +59,7 @@ defmodule ARectangleFilledAnimation do
       JR.lset(f, :graphics, p_graphics)
       JR.lset(f, :unusedX, p_unusedX)
       JR.lset(f, :unusedY, p_unusedY)
-        RectangleFilledAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.get(this, :x), JR.get(this, :y))
+        JR.scall(RectangleFilledAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.get(this, :x), JR.get(this, :y)])
     end)
   end
 

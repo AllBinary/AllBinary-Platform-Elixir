@@ -14,16 +14,25 @@
 # package org.allbinary.graphics.draw
 
 defmodule DrawStringUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStringUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :EMPTY_STRING, nil)
+    JR.put(this, :anchor, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :EMPTY_STRING, nil)
-    JR.put(this, :anchor, 0)
         JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil

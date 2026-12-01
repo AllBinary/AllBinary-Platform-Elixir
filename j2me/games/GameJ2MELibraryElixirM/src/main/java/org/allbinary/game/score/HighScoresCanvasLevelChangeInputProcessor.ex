@@ -14,18 +14,29 @@
 # package org.allbinary.game.score
 
 defmodule HighScoresCanvasLevelChangeInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: HighScoresCanvasInputProcessor
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :INSTRUCTIONS, nil)
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :anchor, 0)
     JR.put(this, :fontHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :INSTRUCTIONS, "(Right = Next Track, Left = Previous Track)")
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
@@ -96,10 +107,10 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
             JR.lset(f, :anyType, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
             JR.lset(f, :key, GameKeyEventUtil.jm_getKey(JR.lget(f, :anyType)))
-            if (JR.lget(f, :key) == Canvas.jstatic_RIGHT()) do
+            if (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT()) do
                 JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_nextGameLevel, [])
             else
-                if (JR.lget(f, :key) == Canvas.jstatic_LEFT()) do
+                if (JR.lget(f, :key) == MidpCanvas.jstatic_LEFT()) do
                 JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_previousGameLevel, [])
             end
             end

@@ -14,12 +14,17 @@
 # package org.allbinary.animation.resource
 
 defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [FeatureResourceAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getBasicAnimationInterfaceFactoryInstance), do: String
+  def jparam_type(:jm_getRectangle), do: String
+  def jparam_type(:jm_getRectangleArrayOfArrays), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -28,13 +33,20 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
     JR.put(this, :rectangleArrayOfArraysHashtable, nil)
     JR.put(this, :name, nil)
     JR.put(this, :initialized, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
         
-        JR.put(this, :initialized, false)
+        
     nil
   end
 

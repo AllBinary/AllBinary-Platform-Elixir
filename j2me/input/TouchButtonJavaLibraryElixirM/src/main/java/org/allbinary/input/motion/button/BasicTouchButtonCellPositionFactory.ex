@@ -14,11 +14,13 @@
 # package org.allbinary.input.motion.button
 
 defmodule BasicTouchButtonCellPositionFactory do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -43,27 +45,34 @@ defmodule BasicTouchButtonCellPositionFactory do
     JR.put(this, :THIRD_FROM_BOTTOM_LEFT, nil)
     JR.put(this, :BOTTOM_LEFT, nil)
     JR.put(this, :SECOND_FROM_BOTTOM_SECOND_FROM_LEFT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
-        JR.put(this, :SECOND_FROM_TOP_LEFT, nil)
-        JR.put(this, :SECOND_FROM_TOP_RIGHT, nil)
-        JR.put(this, :TOP_SECOND_FROM_LEFT, nil)
-        JR.put(this, :TOP_SECOND_FROM_RIGHT, nil)
         
         
         
-        JR.put(this, :THIRD_FROM_BOTTOM_RIGHT, nil)
-        JR.put(this, :FOURTH_FROM_BOTTOM_RIGHT, nil)
-        
-        JR.put(this, :SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT, nil)
-        JR.put(this, :SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT, nil)
-        JR.put(this, :BOTTOM_THIRD_FROM_RIGHT, nil)
-        JR.put(this, :BOTTOM_FOURTH_FROM_RIGHT, nil)
         
         
-        JR.put(this, :THIRD_FROM_BOTTOM_LEFT, nil)
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
     nil

@@ -14,13 +14,18 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 defmodule RaceTrackRandomDropCellPositionGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RaceTrackDropCellPositionGenerator
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTrackRandomDropCellPositionGenerator.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :myRandomFactory, nil)
     JR.put(this, :cellsPerRowOrColumn, 0)
@@ -29,13 +34,20 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTra
     JR.put(this, :columnArray, nil)
     JR.put(this, :cellWidth, 0)
     JR.put(this, :cellHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
         JR.put(this, :cellsPerRowOrColumn, 3)
         JR.put(this, :totalCells, JR.int32(JR.get(this, :cellsPerRowOrColumn) * JR.get(this, :cellsPerRowOrColumn)))
         JR.put(this, :rowArray, JR.afrom([0, 1, 2, 0, 1, 2, 0, 1, 2]))
         JR.put(this, :columnArray, JR.afrom([0, 0, 0, 1, 1, 1, 2, 2, 2]))
-        JR.put(this, :cellWidth, 0)
-        JR.put(this, :cellHeight, 0)
+        
+        
     nil
   end
 
@@ -73,10 +85,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTra
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
       JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-        RaceTrackDropCellPositionGenerator.jm_update(this, JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :geographicMapInterface))
+        JR.scall(RaceTrackDropCellPositionGenerator, :jm_update, [this, JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :geographicMapInterface)])
         JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.put(this, :cellWidth, (JR.call(JR.lget(f, :tiledLayer), :jm_getCellWidth, []) / JR.get(this, :cellsPerRowOrColumn)))
-        JR.put(this, :cellHeight, (JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []) / JR.get(this, :cellsPerRowOrColumn)))
+        JR.put(this, :cellWidth, JR.divide(JR.call(JR.lget(f, :tiledLayer), :jm_getCellWidth, []), JR.get(this, :cellsPerRowOrColumn)))
+        JR.put(this, :cellHeight, JR.divide(JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []), JR.get(this, :cellsPerRowOrColumn)))
     end)
   end
 
@@ -93,11 +105,11 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTra
         JR.lset(f, :randomCell, JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.get(this, :totalCells)]))
         JR.lset(f, :row, JR.aget(JR.get(this, :rowArray), JR.lget(f, :randomCell)))
         JR.lset(f, :column, JR.aget(JR.get(this, :columnArray), JR.lget(f, :randomCell)))
-        JR.lset(f, :x, (JR.call(JR.lget(f, :point), :jm_getX, []) + (JR.int32(JR.lget(f, :row) * JR.get(this, :cellWidth)))))
-        JR.lset(f, :y, (JR.call(JR.lget(f, :point), :jm_getY, []) + (JR.int32(JR.lget(f, :column) * JR.get(this, :cellHeight)))))
+        JR.lset(f, :x, JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), (JR.int32(JR.lget(f, :row) * JR.get(this, :cellWidth)))))
+        JR.lset(f, :y, JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), (JR.int32(JR.lget(f, :column) * JR.get(this, :cellHeight)))))
         JR.lset(f, :pickedUpLayerInterfaceFactory, JR.call(DropLayerFactory.jm_getInstance(), :jm_getRandomInstance, []))
         JR.lset(f, :tiledLayer, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :pickupLayer, JR.call(PickupLayerCircularStaticPool.jm_getInstance(), :jm_getInstanceXYZ, [JR.lget(f, :pickedUpLayerInterfaceFactory), JR.lget(f, :x), JR.lget(f, :y), (JR.call(JR.lget(f, :tiledLayer), :jm_getZP, []) + 3)]))
+        JR.lset(f, :pickupLayer, JR.call(PickupLayerCircularStaticPool.jm_getInstance(), :jm_getInstanceXYZ, [JR.lget(f, :pickedUpLayerInterfaceFactory), JR.lget(f, :x), JR.lget(f, :y), JR.add(JR.call(JR.lget(f, :tiledLayer), :jm_getZP, []), 3)]))
         JR.call(JR.lget(f, :pickupLayer), :jm_setTiledLayer, [JR.lget(f, :tiledLayer)])
         JR.call(JR.lget(f, :allBinaryLayerManager), :jm_append, [JR.lget(f, :pickupLayer)])
     end)

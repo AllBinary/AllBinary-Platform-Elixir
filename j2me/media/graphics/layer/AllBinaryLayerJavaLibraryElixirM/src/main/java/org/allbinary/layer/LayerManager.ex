@@ -2,11 +2,18 @@
 # package org.allbinary.layer
 
 defmodule LayerManager do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_contains), do: AllBinaryLayer
+  def jparam_type(:jm_update), do: AllBinaryLayer
+  def jparam_type(:jm_insert), do: AllBinaryLayer
+  def jparam_type(:jm_append), do: AllBinaryLayer
+  def jparam_type(:jm_remove), do: AllBinaryLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -15,6 +22,13 @@ defmodule LayerManager do
     JR.put(this, :layerManagerLogging, nil)
     JR.put(this, :list, nil)
     JR.put(this, :anyType, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :systemWrapper, ABSystemWrapper.jm_getInstance())

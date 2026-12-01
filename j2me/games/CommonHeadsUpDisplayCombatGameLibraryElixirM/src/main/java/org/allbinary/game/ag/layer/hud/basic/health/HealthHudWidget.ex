@@ -14,12 +14,16 @@
 # package org.allbinary.game.ag.layer.hud.basic.health
 
 defmodule HealthHudWidget do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface, HealthListenerInterface]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :healthScale, 0)
     JR.put(this, :animationInterface, nil)
@@ -31,10 +35,17 @@ defmodule HealthHudWidget do
     JR.put(this, :slowBeatTimeDelayHelper, nil)
     JR.put(this, :mediumBeatTimeDelayHelper, nil)
     JR.put(this, :fastBeatTimeDelayHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
-        JR.put(this, :max, 0)
+        
         
         JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
         JR.put(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
@@ -64,7 +75,7 @@ defmodule HealthHudWidget do
         JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
         JR.put(this, :healthInterface, JR.lget(f, :healthInterface))
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
-        JR.put(this, :healthScale, (((JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) / 6)) + 1))
+        JR.put(this, :healthScale, JR.add((JR.divide(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), 6)), 1))
         JR.call(this, :jm_onHealthChange, [])
         JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :healthInterface), :jm_getMaxHealth, []) * 16))
         JR.put(this, :updateMaxHeight, 16)
@@ -82,7 +93,7 @@ defmodule HealthHudWidget do
         if (JR.get(this, :xArray) != nil) do
             JR.lset(f, :index, 0)
             JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :xArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.aset(JR.get(this, :xArray), JR.lget(f, :index), (JR.call(this, :jm_getX, []) + (JR.int32(JR.lget(f, :index) * 16))))
+                JR.aset(JR.get(this, :xArray), JR.lget(f, :index), JR.add(JR.call(this, :jm_getX, []), (JR.int32(JR.lget(f, :index) * 16))))
             end)
         end
     end)
@@ -108,7 +119,7 @@ defmodule HealthHudWidget do
       _ = this
       f = JR.frame()
       _ = f
-        JR.put(this, :max, ((JR.call(JR.get(this, :healthInterface), :jm_getHealth, []) / JR.get(this, :healthScale))))
+        JR.put(this, :max, (JR.divide(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []), JR.get(this, :healthScale))))
         JR.put(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
         if ((JR.get(this, :max) <= 1) && JR.call(JR.get(this, :healthInterface), :jm_isAlive, [])) do
             JR.put(this, :max, 1)

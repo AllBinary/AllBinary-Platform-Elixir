@@ -14,9 +14,19 @@
 # package org.allbinary.game.configuration.event
 
 defmodule ChangedGameFeatureListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseChangedGameFeatureListener
+  def jparam_type(:jm_isChangedGameConfiguration), do: GameConfiguration
+  def jparam_type(_), do: nil
+
 def jstatic_gameFeatureListener(), do: JR.static_get(__MODULE__, :gameFeatureListener, fn -> ChangedGameFeatureListener.jnew() end)
   def jstatic_set_gameFeatureListener(value), do: JR.static_put(__MODULE__, :gameFeatureListener, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

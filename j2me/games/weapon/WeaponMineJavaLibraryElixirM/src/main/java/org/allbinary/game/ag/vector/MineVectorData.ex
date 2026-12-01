@@ -14,9 +14,18 @@
 # package org.allbinary.game.ag.vector
 
 defmodule MineVectorData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_points(), do: JR.static_get(__MODULE__, :points, fn -> JR.afrom([JR.afrom([JR.afrom([10, 5]), JR.afrom([2, 6]), JR.afrom([1000, 1000]), JR.afrom([2, 2]), JR.afrom([10, 9]), JR.afrom([1000, 1000]), JR.afrom([10, 2]), JR.afrom([2, 9]), JR.afrom([1000, 1000]), JR.afrom([2, 5]), JR.afrom([10, 6]), JR.afrom([1000, 1000]), JR.afrom([7, 9]), JR.afrom([5, 2]), JR.afrom([1000, 1000]), JR.afrom([7, 2]), JR.afrom([5, 9]), JR.afrom([1000, 1000])])]) end)
   def jstatic_set_points(value), do: JR.static_put(__MODULE__, :points, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

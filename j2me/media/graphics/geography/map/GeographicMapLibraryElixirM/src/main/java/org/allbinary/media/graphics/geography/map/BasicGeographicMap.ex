@@ -14,19 +14,32 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule BasicGeographicMap do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SimpleGeographicMap
   def jinterfaces(), do: [GeographicMapInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isOnMap), do: GeographicMapCellPosition
+  def jparam_type(:jm_getCellTypeAt), do: GeographicMapCellPosition
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NULL_BASIC_GEOGRAPHIC_MAP_ARRAY, fn -> JR.anew(0, nil) end)
   def jstatic_set_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_BASIC_GEOGRAPHIC_MAP_ARRAY, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :mathUtil, nil)
     JR.put(this, :geographicMapCellPositionFactory, nil)
     JR.put(this, :geographicMapCellPositionFactoryInterface, nil)
     JR.put(this, :geographicMapCellTypeFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :mathUtil, MathUtil.jm_getInstance())
         
         
@@ -75,11 +88,11 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
             jswitch == 0 ->
                 throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) - 1), JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])])})
             jswitch == 1 ->
-                throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) + 1), JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])])})
+                throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), 1), JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])])})
             jswitch == 2 ->
                 throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) - 1)])})
             jswitch == 3 ->
-                throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) + 1)])})
+                throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []), 1)])})
             true ->
                 throw({:jexception, JR.exception("Exception", "Only Four Directions")})
         end
@@ -105,8 +118,8 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
                     throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
                 end
             jswitch == 1 ->
-                if ((JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) + 1) < JR.call(JR.call(this, :jm_getAllBinaryTiledLayer, []), :jm_getColumns, [])) do
-                    throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) + 1), JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])])})
+                if (JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), 1) < JR.call(JR.call(this, :jm_getAllBinaryTiledLayer, []), :jm_getColumns, [])) do
+                    throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), 1), JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])])})
                 else
                     throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
                 end
@@ -117,8 +130,8 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
                     throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
                 end
             jswitch == 3 ->
-                if ((JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) + 1) < JR.call(JR.call(this, :jm_getAllBinaryTiledLayer, []), :jm_getRows, [])) do
-                    throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) + 1)])})
+                if (JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []), 1) < JR.call(JR.call(this, :jm_getAllBinaryTiledLayer, []), :jm_getRows, [])) do
+                    throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []), 1)])})
                 else
                     throw({:jreturn, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()})
                 end
@@ -157,8 +170,8 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.lset(f, :allBinaryTiledLayer, JR.call(this, :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :i_column, JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :x) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]))
-        JR.lset(f, :i_row, JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :y) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]))
+        JR.lset(f, :i_column, JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :x), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]))
+        JR.lset(f, :i_row, JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :y), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]))
         throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :i_column), JR.lget(f, :i_row)])})
     end)
   end
@@ -174,8 +187,8 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.lset(f, :allBinaryTiledLayer, JR.call(this, :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :i_column, JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :x) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]))
-        JR.lset(f, :i_row, JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :y) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]))
+        JR.lset(f, :i_column, JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :x), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]))
+        JR.lset(f, :i_row, JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :y), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]))
         if ((JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getColumns, []) > JR.lget(f, :i_column)) && (JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getRows, []) > JR.lget(f, :i_row))) do
             try do
                 throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :i_column), JR.lget(f, :i_row)])})
@@ -223,10 +236,10 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       JR.lset(f, :geographicMapCellPositionList, p_geographicMapCellPositionList)
         JR.call(JR.lget(f, :geographicMapCellPositionList), :jm_clear, [])
         JR.lset(f, :allBinaryTiledLayer, JR.call(this, :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :i_columnMin, JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :x) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]))
-        JR.lset(f, :i_rowMin, JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :y) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]))
-        JR.lset(f, :i_columnMax, (JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :x2) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]) + 1))
-        JR.lset(f, :i_rowMax, (JR.call(JR.get(this, :mathUtil), :jm_abs, [(JR.lget(f, :y2) / JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]) + 1))
+        JR.lset(f, :i_columnMin, JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :x), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]))
+        JR.lset(f, :i_rowMin, JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :y), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]))
+        JR.lset(f, :i_columnMax, JR.add(JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :x2), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellHeight, []))]), 1))
+        JR.lset(f, :i_rowMax, JR.add(JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.divide(JR.lget(f, :y2), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getCellWidth, []))]), 1))
         JR.lset(f, :columnIndex, JR.lget(f, :i_columnMin))
         JR.jfor(fn -> (JR.lget(f, :columnIndex) < JR.lget(f, :i_columnMax)) end, fn -> JR.lpostinc(f, :columnIndex, 1) end, fn ->
             JR.lset(f, :rowIndex, JR.lget(f, :i_rowMin))
@@ -254,8 +267,8 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
         JR.lset(f, :hasChanged, false)
         JR.lset(f, :size, JR.alength(JR.lget(f, :cellPositionArray)))
         JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :cellPositionArray), 0)))
-        JR.lset(f, :xPortion, (JR.call(JR.lget(f, :layer), :jm_getXP, []) / (JR.int32(JR.lget(f, :size) - 1))))
-        JR.lset(f, :yPortion, (JR.call(JR.lget(f, :layer), :jm_getYP, []) / (JR.int32(JR.lget(f, :size) - 1))))
+        JR.lset(f, :xPortion, JR.divide(JR.call(JR.lget(f, :layer), :jm_getXP, []), (JR.int32(JR.lget(f, :size) - 1))))
+        JR.lset(f, :yPortion, JR.divide(JR.call(JR.lget(f, :layer), :jm_getYP, []), (JR.int32(JR.lget(f, :size) - 1))))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
             JR.lset(f, :index2, 0)
@@ -323,7 +336,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, SimpleGeographicMap.jm_getId(this)})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getId, [this])})
     end)
   end
 
@@ -333,7 +346,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, SimpleGeographicMap.jm_getName(this)})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getName, [this])})
     end)
   end
 
@@ -343,7 +356,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       _ = this
       f = JR.frame()
       _ = f
-        SimpleGeographicMap.jm_reset(this)
+        JR.scall(SimpleGeographicMap, :jm_reset, [this])
     end)
   end
 
@@ -353,7 +366,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, SimpleGeographicMap.jm_getAllBinaryTiledLayer(this)})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getAllBinaryTiledLayer, [this])})
     end)
   end
 
@@ -364,7 +377,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       f = JR.frame()
       _ = f
       JR.lset(f, :cellTypeId, p_cellTypeId)
-        throw({:jreturn, SimpleGeographicMap.jm_getCellTypeFromMapCellTypeInt(this, JR.lget(f, :cellTypeId))})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getCellTypeFromMapCellTypeInt, [this, JR.lget(f, :cellTypeId)])})
     end)
   end
 
@@ -377,7 +390,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       f = JR.frame()
       _ = f
       JR.lset(f, :cellPosition, p_cellPosition)
-        throw({:jreturn, SimpleGeographicMap.jm_getCellTypeAt(this, JR.lget(f, :cellPosition))})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getCellTypeAt, [this, JR.lget(f, :cellPosition)])})
     end)
   end
 
@@ -387,7 +400,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, SimpleGeographicMap.jm_getForegroundBasicColor(this)})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getForegroundBasicColor, [this])})
     end)
   end
 
@@ -397,7 +410,7 @@ def jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(), do: JR.static_get(__MODULE__, :NU
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, SimpleGeographicMap.jm_getBackgroundBasicColor(this)})
+        throw({:jreturn, JR.scall(SimpleGeographicMap, :jm_getBackgroundBasicColor, [this])})
     end)
   end
 end

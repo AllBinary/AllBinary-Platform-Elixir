@@ -14,15 +14,24 @@
 # package org.allbinary.logic.math.vector
 
 defmodule AxisMathVectorUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathVectorUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :noDecimalTrigTable, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :noDecimalTrigTable, nil)
         JR.put(this, :noDecimalTrigTable, NoDecimalTrigTable.jm_getInstance())
     nil
   end
@@ -55,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathV
       _ = f
       JR.lset(f, :magnitude, p_magnitude)
       JR.lset(f, :angle, p_angle)
-        throw({:jreturn, ((JR.lget(f, :magnitude) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_cos, [JR.lget(f, :angle)])) / 10)})
+        throw({:jreturn, JR.divide((JR.lget(f, :magnitude) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_cos, [JR.lget(f, :angle)])), 10)})
     end)
   end
 
@@ -67,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathV
       _ = f
       JR.lset(f, :magnitude, p_magnitude)
       JR.lset(f, :angle, p_angle)
-        throw({:jreturn, ((JR.lget(f, :magnitude) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_sin, [JR.lget(f, :angle)])) / 10)})
+        throw({:jreturn, JR.divide((JR.lget(f, :magnitude) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_sin, [JR.lget(f, :angle)])), 10)})
     end)
   end
 
@@ -79,7 +88,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AxisMathV
       _ = f
       JR.lset(f, :magnitude, p_magnitude)
       JR.lset(f, :otherAngle, p_otherAngle)
-        throw({:jreturn, ((JR.lget(f, :magnitude) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_sin, [JR.lget(f, :otherAngle)])) / 10)})
+        throw({:jreturn, JR.divide((JR.lget(f, :magnitude) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_sin, [JR.lget(f, :otherAngle)])), 10)})
     end)
   end
 end

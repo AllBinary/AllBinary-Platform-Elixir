@@ -14,15 +14,26 @@
 # package org.allbinary.game.displayable
 
 defmodule AlwaysRepaintBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RepaintBehavior
+  def jparam_type(:jm_repaint), do: MidpCanvas
+  def jparam_type(:jm_onChangeRepaint), do: MidpCanvas
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> AlwaysRepaintBehavior.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NAME, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NAME, nil)
         JR.put(this, :NAME, "AlwaysRepaintBehavior")
     nil
   end

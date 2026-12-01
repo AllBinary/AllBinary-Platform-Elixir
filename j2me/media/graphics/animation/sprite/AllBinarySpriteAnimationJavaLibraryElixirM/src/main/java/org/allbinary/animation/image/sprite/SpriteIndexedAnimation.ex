@@ -14,16 +14,27 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule SpriteIndexedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [ColorCompositeInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :sprite, nil)
+    JR.put(this, :image, nil)
+    JR.put(this, :basicColorArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :sprite, nil)
-    JR.put(this, :image, nil)
-    JR.put(this, :basicColorArray, nil)
         
         
         

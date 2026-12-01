@@ -14,11 +14,17 @@
 # package org.allbinary.game.layer.hud.basic
 
 defmodule VelocityWidget do
-  def jsuper(), do: BasicHud
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BasicHud
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :KILOMETERS_PER_HOUR_STR, nil)
     JR.put(this, :totalChars, 0)
@@ -30,6 +36,13 @@ defmodule VelocityWidget do
     JR.put(this, :primitiveLongUtil, nil)
     JR.put(this, :offset, 0)
     JR.put(this, :offset2, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :KILOMETERS_PER_HOUR_STR, JR.afrom([?\s, ?k, ?m, ?/, ?h]))
         JR.put(this, :totalChars, JR.alength(JR.get(this, :KILOMETERS_PER_HOUR_STR)))
         
@@ -76,9 +89,9 @@ defmodule VelocityWidget do
       _ = f
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * (((5 + JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.get(this, :powerOfTenVelocity)])) + 1))))
-        BasicHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
-        JR.put(this, :offset, (MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.call(JR.get(this, :primitiveLongUtil), :jm_getMaxDigits, [])) + MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 2)))
+        JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * (JR.add(JR.add(5, JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.get(this, :powerOfTenVelocity)])), 1))))
+        JR.scall(BasicHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
+        JR.put(this, :offset, JR.add(MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.call(JR.get(this, :primitiveLongUtil), :jm_getMaxDigits, [])), MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 2)))
         JR.put(this, :offset2, ((JR.get(this, :offset) - MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.get(this, :totalDigits))) - MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 2)))
     end)
   end
@@ -121,7 +134,7 @@ defmodule VelocityWidget do
         if (JR.lget(f, :lastVelocity) != JR.get(this, :velocity)) do
             JR.put(this, :string, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.int32(JR.get(this, :velocity) * 18)]))
             if JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) do
-                JR.put(this, :totalDigits, (JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []) + 1))
+                JR.put(this, :totalDigits, JR.add(JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []), 1))
             else
                 JR.put(this, :totalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
             end
@@ -152,7 +165,7 @@ defmodule VelocityWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        BasicHud.jm_paintDXY(this, JR.lget(f, :graphics), JR.get(this, :string), 0, JR.get(this, :totalDigits), JR.get(this, :KILOMETERS_PER_HOUR_STR), 0, JR.get(this, :totalChars), JR.get(this, :offset2), JR.get(this, :offset))
+        JR.scall(BasicHud, :jm_paintDXY, [this, JR.lget(f, :graphics), JR.get(this, :string), 0, JR.get(this, :totalDigits), JR.get(this, :KILOMETERS_PER_HOUR_STR), 0, JR.get(this, :totalChars), JR.get(this, :offset2), JR.get(this, :offset)])
     end)
   end
 end

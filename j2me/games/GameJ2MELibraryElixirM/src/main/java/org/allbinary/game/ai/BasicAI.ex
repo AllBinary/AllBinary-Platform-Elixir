@@ -14,16 +14,19 @@
 # package org.allbinary.game.ai
 
 defmodule BasicAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ArtificialIntelligence
   def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
 def jstatic_AI_VISITOR(), do: JR.static_get(__MODULE__, :AI_VISITOR, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]) end)
   def jstatic_set_AI_VISITOR(value), do: JR.static_put(__MODULE__, :AI_VISITOR, value)
 def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1]) end)
   def jstatic_set_ID(value), do: JR.static_put(__MODULE__, :ID, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -31,6 +34,13 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     JR.put(this, :ownerLayerInterface, nil)
     JR.put(this, :gameInput, nil)
     JR.put(this, :lastKey, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())

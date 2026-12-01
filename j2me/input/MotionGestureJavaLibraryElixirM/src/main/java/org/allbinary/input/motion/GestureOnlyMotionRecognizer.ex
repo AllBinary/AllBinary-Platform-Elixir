@@ -14,18 +14,27 @@
 # package org.allbinary.input.motion
 
 defmodule GestureOnlyMotionRecognizer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MotionRecognizer
+  def jparam_type(_), do: nil
+
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jstatic_set_index(value), do: JR.static_put(__MODULE__, :index, value)
 def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPool, fn -> GPointCircularPool.jnew(40) end)
   def jstatic_set_pointCircularPool(value), do: JR.static_put(__MODULE__, :pointCircularPool, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :motionGestureRecognizer, nil)
+    JR.put(this, :id, 0)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :motionGestureRecognizer, nil)
-    JR.put(this, :id, 0)
         
         
     nil

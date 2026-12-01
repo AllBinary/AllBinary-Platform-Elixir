@@ -14,15 +14,25 @@
 # package org.allbinary.graphics.opengles.shader
 
 defmodule CompositeShaderUpdater do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ShaderUpdater
+  def jparam_type(:jm_onSurfaceDestroyed), do: GL10
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CompositeShaderUpdater.jnew(JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY)) end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonSeps, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonSeps, nil)
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
     nil
   end

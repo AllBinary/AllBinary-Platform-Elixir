@@ -14,16 +14,29 @@
 # package org.allbinary.game.layer
 
 defmodule AdvancedRTSProperties do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_createPropertiesSimulated, 0), do: true
+  def jstatic_method?(:jm_createProperties, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :shakeListener, nil)
     JR.put(this, :vibration, nil)
     JR.put(this, :duration, 0)
     JR.put(this, :waypointBehaviorBase, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

@@ -14,18 +14,27 @@
 # package org.allbinary.game.ag.life
 
 defmodule Life do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [LifeInterface]
+  def jparam_type(_), do: nil
+
 def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_createLife() end)
   def jstatic_set_NO_LIFE(value), do: JR.static_put(__MODULE__, :NO_LIFE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :lives, 0)
+    JR.put(this, :startLives, 0)
+    JR.put(this, :maxlives, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :lives, 0)
-    JR.put(this, :startLives, 0)
-    JR.put(this, :maxlives, 0)
         
         
         

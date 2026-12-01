@@ -14,7 +14,11 @@
 # package org.allbinary.graphics.displayable
 
 defmodule ScalableListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_getRatio(this, p_ratio) when is_number(p_ratio) do

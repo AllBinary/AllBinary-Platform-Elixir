@@ -14,13 +14,15 @@
 # package org.allbinary.game.commands
 
 defmodule GameCommandsFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :TOGGLE_FULLSCREEN, nil)
     JR.put(this, :TOGGLE_KEYBOARD, nil)
@@ -49,6 +51,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.put(this, :SELECT_COMMAND, nil)
     JR.put(this, :FEATURE_UPDATE, nil)
     JR.put(this, :BUY_COMMAND, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :TOGGLE_FULLSCREEN, Command.jnew("Toggle FullScreen", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1))
         JR.put(this, :TOGGLE_KEYBOARD, Command.jnew("Keyboard", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1))
         JR.put(this, :SET_MENU_DISPLAYABLE, Command.jnew("Set Menu Displayable", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1))

@@ -14,13 +14,15 @@
 # package org.allbinary.logic.math
 
 defmodule MathData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathData.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :EQUALS, nil)
     JR.put(this, :PLUS, nil)
@@ -28,6 +30,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathData.
     JR.put(this, :MINUS, nil)
     JR.put(this, :DIVIDE, nil)
     JR.put(this, :MULTIPLY, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :PLUS, "+")
         JR.put(this, :GREATER_THAN, ">")

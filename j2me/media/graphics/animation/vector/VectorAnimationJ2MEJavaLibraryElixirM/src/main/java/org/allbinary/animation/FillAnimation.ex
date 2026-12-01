@@ -2,15 +2,27 @@
 # package org.allbinary.animation
 
 defmodule FillAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_changeBasicColor), do: BasicColor
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :pixelBuffer, nil)
+    JR.put(this, :width, 0)
+    JR.put(this, :height, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :pixelBuffer, nil)
-    JR.put(this, :width, 0)
-    JR.put(this, :height, 0)
         
         
         
@@ -51,7 +63,7 @@ defmodule FillAnimation do
         if ((JR.call(this, :jm_getBasicColorP, []) == nil) || (JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, []) != JR.call(JR.lget(f, :basicColor), :jm_intValue, []))) do
             JR.lset(f, :changed, true)
         end
-        IndexedAnimation.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(IndexedAnimation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
         if JR.lget(f, :changed) do
             JR.call(this, :jm_updateModifiers, [])
         end
@@ -69,7 +81,7 @@ defmodule FillAnimation do
         if ((JR.call(this, :jm_getChangeBasicColor, []) == nil) || (JR.call(JR.call(this, :jm_getChangeBasicColor, []), :jm_intValue, []) != JR.call(JR.lget(f, :basicColor), :jm_intValue, []))) do
             JR.lset(f, :changed, true)
         end
-        IndexedAnimation.jm_changeBasicColor(this, JR.lget(f, :basicColor))
+        JR.scall(IndexedAnimation, :jm_changeBasicColor, [this, JR.lget(f, :basicColor)])
         if JR.lget(f, :changed) do
             JR.call(this, :jm_updateModifiers, [])
         end
@@ -87,7 +99,7 @@ defmodule FillAnimation do
         if (JR.get(this, :alphaP) != JR.lget(f, :alpha)) do
             JR.lset(f, :changed, true)
         end
-        IndexedAnimation.jm_setAlpha(this, JR.lget(f, :alpha))
+        JR.scall(IndexedAnimation, :jm_setAlpha, [this, JR.lget(f, :alpha)])
         if JR.lget(f, :changed) do
             JR.call(this, :jm_updateModifiers, [])
         end

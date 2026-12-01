@@ -14,16 +14,28 @@
 # package org.allbinary.physics.movement
 
 defmodule NoZBasicConstantVelocityMovement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Movement
   def jinterfaces(), do: [VelocityInterfaceCompositeInterface]
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(:jm_setVelocityProperties), do: BasicVelocityProperties
+  def jparam_type(:jm_setSpeedBasicDecimal), do: BasicDecimal
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :velocityProperties, nil)
+    JR.put(this, :speedBasicDecimal, nil)
+    JR.put(this, :axisMathVectorUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :velocityProperties, nil)
-    JR.put(this, :speedBasicDecimal, nil)
-    JR.put(this, :axisMathVectorUtil, nil)
         
         JR.put(this, :speedBasicDecimal, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
         JR.put(this, :axisMathVectorUtil, AxisMathVectorUtil.jm_getInstance())
@@ -78,8 +90,8 @@ defmodule NoZBasicConstantVelocityMovement do
       JR.lset(f, :angle, p_angle)
       JR.lset(f, :otherAngle, p_otherAngle)
         JR.lset(f, :scaleFactorValue, JR.call(JR.get(this, :speedBasicDecimal), :jm_getScaledFactorValue, []))
-        JR.lset(f, :xVector, JR.int32(((JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :radius), JR.lget(f, :angle)]) / JR.lget(f, :scaleFactorValue)))))
-        JR.lset(f, :yVector, JR.int32(((JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :radius), JR.lget(f, :angle)]) / JR.lget(f, :scaleFactorValue)))))
+        JR.lset(f, :xVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :radius), JR.lget(f, :angle)]), JR.lget(f, :scaleFactorValue)))))
+        JR.lset(f, :yVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :radius), JR.lget(f, :angle)]), JR.lget(f, :scaleFactorValue)))))
         JR.call(JR.lget(f, :layer), :jm_moveDXYZ, [JR.lget(f, :xVector), JR.lget(f, :yVector), 0])
     end)
   end

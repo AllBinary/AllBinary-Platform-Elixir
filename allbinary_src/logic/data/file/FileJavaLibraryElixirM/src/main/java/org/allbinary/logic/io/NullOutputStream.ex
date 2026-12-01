@@ -14,9 +14,18 @@
 # package org.allbinary.logic.io
 
 defmodule NullOutputStream do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: OutputStream
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STREAM, fn -> NullOutputStream.jnew() end)
   def jstatic_set_NULL_OUTPUT_STREAM(value), do: JR.static_put(__MODULE__, :NULL_OUTPUT_STREAM, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

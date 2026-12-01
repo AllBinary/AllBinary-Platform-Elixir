@@ -14,16 +14,28 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapCellPositionTracking do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getCurrentOverCellType), do: BasicGeographicMap
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :currentGeographicMapCellPosition, nil)
     JR.put(this, :previousGeographicMapCellPosition, nil)
     JR.put(this, :newGeographicMapCellPosition, nil)
     JR.put(this, :currentCellType, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :currentGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         JR.put(this, :newGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
@@ -74,7 +86,7 @@ defmodule GeographicMapCellPositionTracking do
         if (JR.lget(f, :gameCanvasInterface) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
             JR.lset(f, :geographicMapCompositeInterface, JR.call(JR.lget(f, :gameCanvasInterface), :jm_getLayerManager, []))
             JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-            JR.put(this, :newGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [(JR.call(JR.lget(f, :layer), :jm_getXP, []) + JR.call(JR.lget(f, :layer), :jm_getHalfWidth, [])), (JR.call(JR.lget(f, :layer), :jm_getYP, []) + JR.call(JR.lget(f, :layer), :jm_getHalfHeight, []))]))
+            JR.put(this, :newGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [JR.add(JR.call(JR.lget(f, :layer), :jm_getXP, []), JR.call(JR.lget(f, :layer), :jm_getHalfWidth, [])), JR.add(JR.call(JR.lget(f, :layer), :jm_getYP, []), JR.call(JR.lget(f, :layer), :jm_getHalfHeight, []))]))
             if (JR.get(this, :newGeographicMapCellPosition) != JR.get(this, :currentGeographicMapCellPosition)) do
                 JR.put(this, :currentGeographicMapCellPosition, JR.get(this, :newGeographicMapCellPosition))
                 throw({:jreturn, true})

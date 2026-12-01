@@ -14,17 +14,31 @@
 # package org.allbinary.game.configuration.event
 
 defmodule BaseChangedGameFeatureListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameFeatureListenerInterface]
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onGameFeatureChange), do: GameFeatureEvent
+  def jparam_type(:jm_add), do: Feature
+  def jparam_type(:jm_remove), do: Feature
+  def jparam_type(:jm_isChangedFeature), do: Feature
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :gameFeatureUtil, nil)
     JR.put(this, :list, nil)
     JR.put(this, :changed, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :gameFeatureUtil, GameFeatureUtil.jm_getInstance())
         JR.put(this, :list, BasicArrayListD.jnew())

@@ -14,16 +14,27 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule CustomMapGenerator do
-  def jsuper(), do: CustomMapGeneratorBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: CustomMapGeneratorBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :customMapArray, nil)
     JR.put(this, :raceTrackGeographicMap, nil)
     JR.put(this, :geographicMapCellTypeFactory, nil)
     JR.put(this, :dropCellPositionHistory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

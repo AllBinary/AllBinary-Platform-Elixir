@@ -14,16 +14,25 @@
 # package org.allbinary.animation.image
 
 defmodule AdjustedLeftToRightImageAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: LeftToRightImageAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :dx, 0)
+    JR.put(this, :dy, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :dx, 0)
-    JR.put(this, :dy, 0)
-        JR.put(this, :dx, 0)
-        JR.put(this, :dy, 0)
+        
+        
     nil
   end
 
@@ -73,7 +82,7 @@ defmodule AdjustedLeftToRightImageAnimation do
       JR.lset(f, :graphics, p_graphics)
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
-        LeftToRightImageAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy)))
+        JR.scall(LeftToRightImageAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
     end)
   end
 

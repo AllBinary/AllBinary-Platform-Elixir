@@ -14,16 +14,27 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule PopupMenuInputProcessor do
-  def jsuper(), do: BasicMenuInputProcessor
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BasicMenuInputProcessor
+  def jparam_type(:jm_init), do: GameRectangle
+  def jparam_type(:jm_processMotionInput), do: MotionGestureEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :rectangleCollisionUtil, nil)
     JR.put(this, :CLICK_DELAY, 0)
     JR.put(this, :clickTimeHelper, nil)
     JR.put(this, :rectangle, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
         JR.put(this, :CLICK_DELAY, 120)
         JR.put(this, :clickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :CLICK_DELAY)))
@@ -70,7 +81,7 @@ defmodule PopupMenuInputProcessor do
       f = JR.frame()
       _ = f
       JR.lset(f, :key, p_key)
-        if (JR.lget(f, :key) == Canvas.jstatic_KEY_STAR()) do
+        if (JR.lget(f, :key) == MidpCanvas.jstatic_KEY_STAR()) do
             JR.lset(f, :gameCanvas, JR.call(this, :jm_getCanvas, []))
             JR.call(JR.lget(f, :gameCanvas), :jm_toggleMenu, [])
             throw({:jreturn, 1})
@@ -150,7 +161,7 @@ defmodule PopupMenuInputProcessor do
         if (JR.lget(f, :motionGestureInput) == JR.get(JR.lget(f, :touchMotionGestureFactory), :RELEASED)) do
             JR.lset(f, :point, JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []))
             JR.lset(f, :rectPoint, JR.call(JR.get(this, :rectangle), :jm_getPoint, []))
-            if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.call(JR.lget(f, :rectPoint), :jm_getX, []), JR.call(JR.lget(f, :rectPoint), :jm_getY, []), (JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) + 20), JR.call(JR.get(this, :rectangle), :jm_getMaxY, []), JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
+            if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.call(JR.lget(f, :rectPoint), :jm_getX, []), JR.call(JR.lget(f, :rectPoint), :jm_getY, []), JR.add(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []), 20), JR.call(JR.get(this, :rectangle), :jm_getMaxY, []), JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
                 if JR.call(JR.get(this, :clickTimeHelper), :jm_isTimeTNT, []) do
                     JR.lset(f, :gameCanvas, JR.call(this, :jm_getCanvas, []))
                     JR.call(JR.lget(f, :gameCanvas), :jm_toggleMenu, [])

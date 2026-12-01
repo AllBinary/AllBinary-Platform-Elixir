@@ -14,13 +14,18 @@
 # package org.allbinary.animation
 
 defmodule ShapeTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShapeTypeFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :KEY_LINE, nil)
     JR.put(this, :KEY_CIRCLE, nil)
@@ -29,6 +34,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShapeType
     JR.put(this, :LINE, nil)
     JR.put(this, :CIRCLE, nil)
     JR.put(this, :RECTANGLE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :KEY_LINE, "line")
         JR.put(this, :KEY_CIRCLE, "circle")
         JR.put(this, :KEY_RECTANGLE, "rectangle")

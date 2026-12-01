@@ -14,7 +14,13 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule FlagGameResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicGameResources
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_ICON(), do: JR.static_get(__MODULE__, :ICON, fn -> "_icon" end)
   def jstatic_set_ICON(value), do: JR.static_put(__MODULE__, :ICON, value)
 def jstatic_BUILD(), do: JR.static_get(__MODULE__, :BUILD, fn -> "_build" end)
@@ -24,15 +30,20 @@ def jstatic_DESTROY(), do: JR.static_get(__MODULE__, :DESTROY, fn -> "_destroy" 
 def jstatic_ICON_BUILD(), do: JR.static_get(__MODULE__, :ICON_BUILD, fn -> "_icon" <> JR.str(FlagGameResources.jstatic_BUILD()) end)
   def jstatic_set_ICON_BUILD(value), do: JR.static_put(__MODULE__, :ICON_BUILD, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NAME, nil)
     JR.put(this, :RESOURCE_ICON_ANIMATION, nil)
     JR.put(this, :RESOURCE_ICON_BUILD, nil)
     JR.put(this, :RESOURCE_ICON, nil)
     JR.put(this, :ICON_SIZE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NAME, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :RESOURCE_ICON_ANIMATION, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :RESOURCE_ICON_BUILD, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
@@ -66,7 +77,7 @@ def jstatic_ICON_BUILD(), do: JR.static_get(__MODULE__, :ICON_BUILD, fn -> "_ico
       _ = f
       JR.lset(f, :ROOT, p_ROOT)
       JR.lset(f, :sizeString, p_sizeString)
-        BasicGameResources.jm_append(this, JR.lget(f, :ROOT), JR.lget(f, :sizeString))
+        JR.scall(BasicGameResources, :jm_append, [this, JR.lget(f, :ROOT), JR.lget(f, :sizeString)])
         JR.lset(f, :string, JR.call(GameGraphicsResourceUtil.jm_getInstance(), :jm_getName, []))
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_delete, [0, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_length, [])])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :ROOT)])

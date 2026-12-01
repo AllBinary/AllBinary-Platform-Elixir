@@ -15,13 +15,15 @@
 
 #ActualPlatform
 defmodule NullUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NULL_OBJECT, nil)
     JR.put(this, :NULL_CLASS, nil)
@@ -33,6 +35,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
     JR.put(this, :NULL_INT_ARRAY_ARRAY, nil)
     JR.put(this, :NULL_INT_ARRAY_ARRAY_ARRAY, nil)
     JR.put(this, :NULL_FLOAT_ARRAY, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NULL_OBJECT, JObject.jnew())
         JR.put(this, :NULL_CLASS, JR.class_name(JR.get(this, :NULL_OBJECT)))
         JR.put(this, :NULL_OBJECT_ARRAY, JR.anew(0, nil))

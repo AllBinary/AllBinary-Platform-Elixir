@@ -14,13 +14,15 @@
 # package org.allbinary.string
 
 defmodule CommonLabels do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonLabels.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :WIDTH_LABEL, nil)
     JR.put(this, :HEIGHT_LABEL, nil)
@@ -37,6 +39,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonLab
     JR.put(this, :ITEM_LABEL, nil)
     JR.put(this, :RESULT_, nil)
     JR.put(this, :COLON_SEP, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :WIDTH_LABEL, " Width: ")
         JR.put(this, :HEIGHT_LABEL, " Height: ")
         JR.put(this, :END_LABEL, "End: ")

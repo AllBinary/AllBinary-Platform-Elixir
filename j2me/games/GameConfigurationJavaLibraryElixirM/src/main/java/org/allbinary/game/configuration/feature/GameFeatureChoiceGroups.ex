@@ -14,17 +14,26 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureChoiceGroups do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_gameFeatureChoiceGroupsExclusive(), do: JR.static_get(__MODULE__, :gameFeatureChoiceGroupsExclusive, fn -> GameFeatureChoiceGroups.jnew() end)
   def jstatic_set_gameFeatureChoiceGroupsExclusive(value), do: JR.static_put(__MODULE__, :gameFeatureChoiceGroupsExclusive, value)
 def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :gameFeatureChoiceGroupsMultiple, fn -> GameFeatureChoiceGroups.jnew() end)
   def jstatic_set_gameFeatureChoiceGroupsMultiple(value), do: JR.static_put(__MODULE__, :gameFeatureChoiceGroupsMultiple, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :hashtable, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :hashtable, nil)
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
     nil
   end

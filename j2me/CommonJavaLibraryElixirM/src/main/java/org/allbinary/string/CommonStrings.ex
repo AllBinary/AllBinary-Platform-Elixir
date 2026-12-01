@@ -14,13 +14,15 @@
 # package org.allbinary.string
 
 defmodule CommonStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :EMPTY, nil)
     JR.put(this, :CREATE_IMAGE, nil)
@@ -74,6 +76,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonStr
     JR.put(this, :ADD_LISTENER, nil)
     JR.put(this, :REMOVE_LISTENER, nil)
     JR.put(this, :SIZE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :EMPTY, "Empty")
         JR.put(this, :CREATE_IMAGE, "createImage")
         JR.put(this, :PLEASE_WAIT, "Please Wait")

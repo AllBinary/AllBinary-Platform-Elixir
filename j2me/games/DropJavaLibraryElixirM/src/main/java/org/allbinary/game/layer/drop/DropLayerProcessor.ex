@@ -14,9 +14,19 @@
 # package org.allbinary.game.layer.drop
 
 defmodule DropLayerProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicLayerProcessor
+  def jparam_type(:jm_process), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
 def jstatic_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :LAYER_PROCESSOR, fn -> DropLayerProcessor.jnew() end)
   def jstatic_set_LAYER_PROCESSOR(value), do: JR.static_put(__MODULE__, :LAYER_PROCESSOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

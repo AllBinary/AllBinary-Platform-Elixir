@@ -14,7 +14,11 @@
 # package org.allbinary.game.part.weapon
 
 defmodule SalvoInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_process(this, p_allbinaryLayerManager, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do

@@ -14,12 +14,16 @@
 # package org.allbinary.game.paint.help
 
 defmodule HelpPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfo, nil)
     JR.put(this, :updateMyFontProcessor, nil)
@@ -31,6 +35,13 @@ defmodule HelpPaintable do
     JR.put(this, :titleBeginWidth, 0)
     JR.put(this, :beginWidthArray, nil)
     JR.put(this, :charHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
@@ -38,9 +49,9 @@ defmodule HelpPaintable do
         
         JR.put(this, :inputInfo, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []))
         
-        JR.put(this, :titleBeginWidth, 0)
+        
         JR.put(this, :beginWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
-        JR.put(this, :charHeight, 0)
+        
     nil
   end
 

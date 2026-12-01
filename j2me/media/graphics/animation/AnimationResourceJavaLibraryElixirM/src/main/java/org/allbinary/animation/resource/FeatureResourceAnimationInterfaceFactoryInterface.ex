@@ -14,8 +14,12 @@
 # package org.allbinary.animation.resource
 
 defmodule FeatureResourceAnimationInterfaceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ResourceAnimationInterfaceFactoryInterface, RectangleResourceFactoryInterface, GameFeatureControlledInterface]
+  def jparam_type(_), do: nil
+
 
 
   def jm_getHashtable(this) do

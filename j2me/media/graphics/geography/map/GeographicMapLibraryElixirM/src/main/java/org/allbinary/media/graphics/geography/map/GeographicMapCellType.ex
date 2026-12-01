@@ -14,18 +14,29 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapCellType do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, fn -> JR.anew(0, nil) end)
   def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, value)
 def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, fn -> GeographicMapCellType.jnew(J.Integer.jstatic_MIN_VALUE(), 0) end)
   def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :type, 0)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :type, 0)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
     nil

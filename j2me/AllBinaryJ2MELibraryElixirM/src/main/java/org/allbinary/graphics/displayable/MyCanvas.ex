@@ -14,12 +14,21 @@
 # package org.allbinary.graphics.displayable
 
 defmodule MyCanvas do
-  def jsuper(), do: Canvas
-  def jinterfaces(), do: [DisplayableInterface, MyCommandInterface]
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: MidpCanvas
+  def jinterfaces(), do: [DisplayableInterface, MyCommandInterface]
+  def jparam_type(:jm_isCommand), do: Command
+  def jparam_type(:jm_addCommand), do: Command
+  def jparam_type(:jm_removeCommand), do: Command
+  def jparam_type(:jm_setCommandListener), do: CommandListener
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_draw), do: Graphics
+  def jparam_type(:jm_hasChild), do: MyCanvas
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -32,6 +41,13 @@ defmodule MyCanvas do
     JR.put(this, :commandListener, nil)
     JR.put(this, :paused, false)
     JR.put(this, :touchME, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
@@ -41,7 +57,7 @@ defmodule MyCanvas do
         
         
         JR.put(this, :commandListener, NullCommandListener.jstatic_NULL_COMMAND_LISTENER())
-        JR.put(this, :paused, false)
+        
         JR.put(this, :touchME, TouchJ2ME.jnew())
     nil
   end
@@ -59,7 +75,7 @@ defmodule MyCanvas do
       _ = f
       JR.lset(f, :name, p_name)
       JR.lset(f, :childNameList, p_childNameList)
-      Canvas.jinit(this)
+      MidpCanvas.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.call(JR.get(this, :displayInfo), :jm_update, [this, JR.get(JR.get(this, :canvasStrings), :CONSTRUCTOR)])
@@ -75,7 +91,7 @@ defmodule MyCanvas do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Canvas.jm_getWidth(this)})
+        throw({:jreturn, JR.scall(MidpCanvas, :jm_getWidth, [this])})
     end)
   end
 
@@ -85,7 +101,7 @@ defmodule MyCanvas do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Canvas.jm_getHeight(this)})
+        throw({:jreturn, JR.scall(MidpCanvas, :jm_getHeight, [this])})
     end)
   end
 
@@ -96,12 +112,12 @@ defmodule MyCanvas do
       f = JR.frame()
       _ = f
       JR.lset(f, :mode, p_mode)
-        Canvas.jm_setFullScreenMode(this, JR.lget(f, :mode))
+        JR.scall(MidpCanvas, :jm_setFullScreenMode, [this, JR.lget(f, :mode)])
         JR.call(JR.get(this, :displayInfo), :jm_update, [this, JR.get(JR.get(this, :canvasStrings), :SET_FULL_SCREEN_MODE)])
     end)
   end
 
-  def jm_setFullScreenMode(this, a1), do: JR.scall(Canvas, :jm_setFullScreenMode, [this, a1])
+  def jm_setFullScreenMode(this, a1), do: JR.scall(MidpCanvas, :jm_setFullScreenMode, [this, a1])
 
 
   def jm_sizeChanged(this, p_w, p_h) when is_integer(p_w) and is_integer(p_h) do
@@ -115,7 +131,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_sizeChanged(this, a1, a2), do: JR.scall(Canvas, :jm_sizeChanged, [this, a1, a2])
+  def jm_sizeChanged(this, a1, a2), do: JR.scall(MidpCanvas, :jm_sizeChanged, [this, a1, a2])
 
 
   def jm_getCommandStack(this) do
@@ -147,7 +163,7 @@ defmodule MyCanvas do
       JR.lset(f, :command, p_command)
         if !JR.call(JR.get(this, :commandStack), :jm_contains, [JR.lget(f, :command)]) do
             JR.call(JR.get(this, :commandStack), :jm_push, [JR.lget(f, :command)])
-            Canvas.jm_addCommand(this, JR.lget(f, :command))
+            JR.scall(MidpCanvas, :jm_addCommand, [this, JR.lget(f, :command)])
         end
     end)
   end
@@ -160,7 +176,7 @@ defmodule MyCanvas do
       _ = f
       JR.lset(f, :command, p_command)
         JR.call(JR.get(this, :commandStack), :jm_removeElement, [JR.lget(f, :command)])
-        Canvas.jm_removeCommand(this, JR.lget(f, :command))
+        JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.lget(f, :command)])
     end)
   end
 
@@ -173,7 +189,7 @@ defmodule MyCanvas do
         JR.lset(f, :size, JR.call(JR.get(this, :commandStack), :jm_size, []))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            Canvas.jm_removeCommand(this, JR.call(JR.get(this, :commandStack), :jm_pop, []))
+            JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
         end)
     end)
   end
@@ -185,7 +201,7 @@ defmodule MyCanvas do
       f = JR.frame()
       _ = f
       JR.lset(f, :l, p_l)
-        Canvas.jm_setCommandListener(this, JR.lget(f, :l))
+        JR.scall(MidpCanvas, :jm_setCommandListener, [this, JR.lget(f, :l)])
         JR.put(this, :commandListener, JR.lget(f, :l))
     end)
   end
@@ -310,7 +326,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_setPaused(this, a1), do: JR.scall(Canvas, :jm_setPaused, [this, a1])
+  def jm_setPaused(this, a1), do: JR.scall(MidpCanvas, :jm_setPaused, [this, a1])
 
 
   def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
@@ -324,7 +340,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(Canvas, :jm_keyPressedByDevice, [this, a1, a2])
+  def jm_keyPressedByDevice(this, a1, a2), do: JR.scall(MidpCanvas, :jm_keyPressedByDevice, [this, a1, a2])
 
 
   def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
@@ -338,7 +354,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_keyRepeatedByDevice(this, a1, a2), do: JR.scall(Canvas, :jm_keyRepeatedByDevice, [this, a1, a2])
+  def jm_keyRepeatedByDevice(this, a1, a2), do: JR.scall(MidpCanvas, :jm_keyRepeatedByDevice, [this, a1, a2])
 
 
   def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
@@ -352,7 +368,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_keyReleasedByDevice(this, a1, a2), do: JR.scall(Canvas, :jm_keyReleasedByDevice, [this, a1, a2])
+  def jm_keyReleasedByDevice(this, a1, a2), do: JR.scall(MidpCanvas, :jm_keyReleasedByDevice, [this, a1, a2])
 
 
   def jm_pointerDragged(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
@@ -366,7 +382,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_pointerDragged(this, a1, a2), do: JR.scall(Canvas, :jm_pointerDragged, [this, a1, a2])
+  def jm_pointerDragged(this, a1, a2), do: JR.scall(MidpCanvas, :jm_pointerDragged, [this, a1, a2])
 
 
   def jm_pointerPressed(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
@@ -380,7 +396,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_pointerPressed(this, a1, a2), do: JR.scall(Canvas, :jm_pointerPressed, [this, a1, a2])
+  def jm_pointerPressed(this, a1, a2), do: JR.scall(MidpCanvas, :jm_pointerPressed, [this, a1, a2])
 
 
   def jm_pointerReleased(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
@@ -394,7 +410,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_pointerReleased(this, a1, a2), do: JR.scall(Canvas, :jm_pointerReleased, [this, a1, a2])
+  def jm_pointerReleased(this, a1, a2), do: JR.scall(MidpCanvas, :jm_pointerReleased, [this, a1, a2])
 
 
   def jm_nextSong(this, p_nextSongSound, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
@@ -409,7 +425,7 @@ defmodule MyCanvas do
     end)
   end
 
-  def jm_nextSong(this, a1, a2, a3), do: JR.scall(Canvas, :jm_nextSong, [this, a1, a2, a3])
+  def jm_nextSong(this, a1, a2, a3), do: JR.scall(MidpCanvas, :jm_nextSong, [this, a1, a2, a3])
 end
 
 

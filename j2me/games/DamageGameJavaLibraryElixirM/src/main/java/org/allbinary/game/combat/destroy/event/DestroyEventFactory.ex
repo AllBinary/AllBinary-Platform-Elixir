@@ -14,14 +14,23 @@
 # package org.allbinary.game.combat.destroy.event
 
 defmodule DestroyEventFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :combatGameCanvas, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :combatGameCanvas, nil)
         
     nil
   end

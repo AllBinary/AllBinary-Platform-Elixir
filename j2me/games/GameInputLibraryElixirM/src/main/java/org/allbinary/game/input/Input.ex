@@ -13,16 +13,26 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-defmodule Input do
+defmodule JavaInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :id, 0)
+    JR.put(this, :name, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :id, 0)
-    JR.put(this, :name, nil)
-        JR.put(this, :id, 0)
+        
         JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end

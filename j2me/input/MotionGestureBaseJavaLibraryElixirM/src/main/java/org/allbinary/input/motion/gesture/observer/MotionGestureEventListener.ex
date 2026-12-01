@@ -14,8 +14,22 @@
 # package org.allbinary.input.motion.gesture.observer
 
 defmodule MotionGestureEventListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BaseMotionGestureEventListener]
+  def jparam_type(:jm_onPressedMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onUpMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onDownMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onLeftMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onRightMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onDiagonalDownRightMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onDiagonalDownLeftMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onDiagonalUpRightMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onDiagonalUpLeftMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_released), do: MotionGestureEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onPressedMotionGestureEvent(this, p_ev) do

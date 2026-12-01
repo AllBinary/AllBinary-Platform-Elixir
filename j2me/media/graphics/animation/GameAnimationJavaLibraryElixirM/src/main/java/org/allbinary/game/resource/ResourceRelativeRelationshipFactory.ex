@@ -14,19 +14,29 @@
 # package org.allbinary.game.resource
 
 defmodule ResourceRelativeRelationshipFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ResourceRelativeRelationshipFactoryInterface]
+  def jparam_type(:jm_getResourceRelativeRelationshipList), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :basicArrayListUtil, nil)
+    JR.put(this, :hashtable, nil)
+    JR.put(this, :initialized, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :basicArrayListUtil, nil)
-    JR.put(this, :hashtable, nil)
-    JR.put(this, :initialized, false)
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
-        JR.put(this, :initialized, false)
+        
     nil
   end
 

@@ -14,9 +14,21 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule WorkWaypoint do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Waypoint
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: UnitLayer
+  def jparam_type(_), do: nil
+
 def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [25]) end)
   def jstatic_set_ID(value), do: JR.static_put(__MODULE__, :ID, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

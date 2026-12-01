@@ -14,8 +14,13 @@
 # package org.allbinary.game.health
 
 defmodule Health do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [HealthInterface]
+  def jparam_type(:jm_addListener), do: HealthListenerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_HEALTH(), do: JR.static_get(__MODULE__, :NULL_HEALTH, fn -> Health.jnew(0) end)
   def jstatic_set_NULL_HEALTH(value), do: JR.static_put(__MODULE__, :NULL_HEALTH, value)
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "Health Resource" end)
@@ -25,15 +30,20 @@ def jstatic_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :HEALTH_LABEL, fn -> "
 def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL, fn -> " Max: " end)
   def jstatic_set_MAX_HEALTH_LABEL(value), do: JR.static_put(__MODULE__, :MAX_HEALTH_LABEL, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :health, 0)
     JR.put(this, :maxHealth, 0)
     JR.put(this, :healthListenerInterface, nil)
-        JR.put(this, :health, 0)
-        JR.put(this, :maxHealth, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
         JR.put(this, :healthListenerInterface, NullHealthListener.jstatic_NULL_HEALTH_LISTENER())
     nil
   end

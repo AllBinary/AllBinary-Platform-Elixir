@@ -14,13 +14,26 @@
 # package org.allbinary.game.score
 
 defmodule HighScoresCanvasInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PlayerGameInput
+  def jparam_type(:jm_onPressGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onDownGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onUpGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :highScoresCanvas, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :highScoresCanvas, nil)
         
     nil
   end

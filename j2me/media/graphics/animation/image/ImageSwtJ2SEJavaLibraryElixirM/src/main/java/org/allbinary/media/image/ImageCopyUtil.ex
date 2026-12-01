@@ -14,13 +14,20 @@
 # package org.allbinary.media.image
 
 defmodule ImageCopyUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_createImageForRotation), do: MidpImage
+  def jparam_type(:jm_createImage), do: MidpImage
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopyUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -33,6 +40,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
     JR.put(this, :UNABLE, nil)
     JR.put(this, :INFORMATION, nil)
     JR.put(this, :LEADERBOARD, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
@@ -205,8 +219,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.75))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.75))
                 if (JR.jrem(JR.call(JR.lget(f, :originalImage), :jm_getHeight, []), 2) != 0) do
-                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2) + (1.0 / (JR.lget(f, :openGLWidth) * 1.0))))
-                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2) + (1.0 / (JR.lget(f, :openGLHeight) * 1.0))))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, JR.add(JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2), (1.0 / (JR.lget(f, :openGLWidth) * 1.0))))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, JR.add(JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2), (1.0 / (JR.lget(f, :openGLHeight) * 1.0))))
                 end
                 JR.lset(f, :image, SwtOpenGLESImageBridge.jm_asImage(JR.lget(f, :openGLESImage)))
             else
@@ -220,8 +234,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                 if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :INFORMATION)]) do
                     JR.put(JR.lget(f, :openGLESImage), :openGLESImageTranslate, OpenGLESDeviceImageTranslate.jnew())
                     JR.lset(f, :openGLESDeviceImageTranslate, JR.get(JR.lget(f, :openGLESImage), :openGLESImageTranslate))
-                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, ((JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) / 1.4) / JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
-                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateY, ((JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastHeight, []) / 4) / JR.get(JR.lget(f, :openGLESImageProperties), :scaleY)))
+                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, JR.divide((JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) / 1.4), JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
+                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateY, JR.divide(JR.divide(JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastHeight, []), 4), JR.get(JR.lget(f, :openGLESImageProperties), :scaleY)))
                     JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.25))
                     JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.25))
                 else
@@ -230,7 +244,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                     if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :LEADERBOARD)]) do
                         JR.put(JR.lget(f, :openGLESImage), :openGLESImageTranslate, OpenGLESDeviceImageTranslate.jnew())
                         JR.lset(f, :openGLESDeviceImageTranslate, JR.get(JR.lget(f, :openGLESImage), :openGLESImageTranslate))
-                        JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, ((-JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) / 40) / JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
+                        JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, JR.divide(JR.divide(-JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []), 40), JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
                     end
                     if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :LEADERBOARD)]) do
                         nil
@@ -294,8 +308,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
         if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
             JR.lset(f, :originalImageData, JR.call((JR.call(JR.lget(f, :originalImage), :jm_getImage, [])), :jm_getImageData, []))
             JR.lset(f, :mutableImage2, JR.lget(f, :image))
-            JR.lset(f, :halfWidthDelta, (((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))) / 2))
-            JR.lset(f, :halfHeightDelta, (((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))) / 2))
+            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))), 2))
+            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))), 2))
             JR.lset(f, :originalPixelArray, JR.anew((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])), 0, "I"))
             JR.lset(f, :newPixelArray, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
             JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
@@ -316,8 +330,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
         else
             JR.lset(f, :originalImmutableImage, JR.lget(f, :image))
             JR.lset(f, :originalImageData, JR.call((JR.call(JR.lget(f, :originalImage), :jm_getImage, [])), :jm_getImageData, []))
-            JR.lset(f, :halfWidthDelta, (((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))) / 2))
-            JR.lset(f, :halfHeightDelta, (((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))) / 2))
+            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))), 2))
+            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))), 2))
             JR.lset(f, :originalPixelArray, JR.anew((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])), 0, "I"))
             JR.lset(f, :newPixelArray, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
             JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))

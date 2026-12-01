@@ -14,15 +14,25 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule SpriteIndexedAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseImageAnimationFactory
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationFactorySpriteScaleUtil, nil)
+    JR.put(this, :basicColorArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationFactorySpriteScaleUtil, nil)
-    JR.put(this, :basicColorArray, nil)
         JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
         JR.put(this, :basicColorArray, JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY))
     nil
@@ -113,7 +123,7 @@ defmodule SpriteIndexedAnimationFactory do
         JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2)))
         JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), 2)))
         if AndroidUtil.jm_isAndroid() do
-            JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, (JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) + 3))
+            JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), 3))
         end
     end)
   end

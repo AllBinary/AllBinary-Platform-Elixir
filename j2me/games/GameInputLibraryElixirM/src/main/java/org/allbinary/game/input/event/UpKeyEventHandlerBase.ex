@@ -14,17 +14,30 @@
 # package org.allbinary.game.input.event
 
 defmodule UpKeyEventHandlerBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicEventHandler
+  def jparam_type(:jm_addListener), do: PlayerGameInput
+  def jparam_type(:jm_removeListenerSingleThreaded), do: EventListenerInterface
+  def jparam_type(:jm_removeListener), do: EventListenerInterface
+  def jparam_type(:jm_fireEventForInteger), do: J.Integer
+  def jparam_type(_), do: nil
+
 def jstatic_TOTAL_LISTENERS(), do: JR.static_get(__MODULE__, :TOTAL_LISTENERS, fn -> " Total PlayerGameInput Listeners: " end)
   def jstatic_set_TOTAL_LISTENERS(value), do: JR.static_put(__MODULE__, :TOTAL_LISTENERS, value)
 def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn -> " PlayerGameInput Listener: " end)
   def jstatic_set_LISTENER_LABEL(value), do: JR.static_put(__MODULE__, :LISTENER_LABEL, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
         JR.put(this, :list, BasicArrayListD.jnew())
     nil
   end
@@ -66,7 +79,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
       f = JR.frame()
       _ = f
         JR.call(JR.get(this, :list), :jm_clear, [])
-        BasicEventHandler.jm_removeAllListeners(this)
+        JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
     end)
   end
 
@@ -78,7 +91,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
       _ = f
       JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
         JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
-        BasicEventHandler.jm_removeListenerSingleThreaded(this, JR.lget(f, :eventListenerInterface))
+        JR.scall(BasicEventHandler, :jm_removeListenerSingleThreaded, [this, JR.lget(f, :eventListenerInterface)])
     end)
   end
 
@@ -90,7 +103,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
       _ = f
       JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
         JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
-        BasicEventHandler.jm_removeListener(this, JR.lget(f, :eventListenerInterface))
+        JR.scall(BasicEventHandler, :jm_removeListener, [this, JR.lget(f, :eventListenerInterface)])
     end)
   end
 
@@ -148,7 +161,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
       f = JR.frame()
       _ = f
         JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [BasicEventHandler.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(BasicEventHandler, :jm_toString, [this])])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [UpKeyEventHandlerBase.jstatic_TOTAL_LISTENERS()])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])])
         JR.lset(f, :index, 0)

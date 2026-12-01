@@ -14,11 +14,16 @@
 # package org.allbinary.image
 
 defmodule ImageCacheBase do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_getImage), do: Any
+  def jparam_type(:jm_getWithKey), do: Any
+  def jparam_type(:jm_init), do: MidpImage
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :imageFactory, nil)
@@ -30,6 +35,13 @@ defmodule ImageCacheBase do
     JR.put(this, :availableListOfList, nil)
     JR.put(this, :volume, 0)
     JR.put(this, :nextIndex, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :imageFactory, ImageFactory.jm_getInstance())
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))

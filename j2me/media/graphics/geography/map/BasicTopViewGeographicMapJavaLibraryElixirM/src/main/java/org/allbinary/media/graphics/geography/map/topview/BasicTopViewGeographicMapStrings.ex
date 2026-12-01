@@ -14,13 +14,18 @@
 # package org.allbinary.media.graphics.geography.map.topview
 
 defmodule BasicTopViewGeographicMapStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicTopViewGeographicMapStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :DEFAULT, nil)
     JR.put(this, :OTHER, nil)
@@ -30,6 +35,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicTopV
     JR.put(this, :DOOR, nil)
     JR.put(this, :STAIRS_UP, nil)
     JR.put(this, :STAIRS_DOWN, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :DEFAULT, "Default")
         JR.put(this, :OTHER, "Other")
         JR.put(this, :WALL, "Wall")

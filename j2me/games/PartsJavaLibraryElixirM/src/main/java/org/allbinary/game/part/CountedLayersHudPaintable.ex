@@ -14,14 +14,19 @@
 # package org.allbinary.game.part
 
 defmodule CountedLayersHudPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PaintableInterface, UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn -> 0 end)
   def jstatic_set_XXStringWidth(value), do: JR.static_put(__MODULE__, :XXStringWidth, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :partInterfaceArray, nil)
@@ -31,6 +36,13 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
     JR.put(this, :dropSize, 0)
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :height, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         
         
@@ -38,7 +50,7 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
         
         
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :height, 0)
+        
     nil
   end
 

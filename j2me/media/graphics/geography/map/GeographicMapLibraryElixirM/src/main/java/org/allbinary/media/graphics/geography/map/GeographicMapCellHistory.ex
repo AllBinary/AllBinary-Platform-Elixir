@@ -14,14 +14,26 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapCellHistory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_trackAll), do: BasicArrayList
+  def jparam_type(:jm_track), do: GeographicMapCellPosition
+  def jparam_type(:jm_getAfterIfNotLast), do: GeographicMapCellPosition
+  def jparam_type(:jm_getInPathButNotTracked), do: BasicArrayList
+  def jparam_type(:jm_isVisited), do: GeographicMapCellPosition
+  def jparam_type(:jm_visit), do: GeographicMapCellPosition
+  def jparam_type(:jm_isPortionVisited), do: BasicDecimal
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(), do: JR.static_get(__MODULE__, :NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY, fn -> JR.anew(0, nil) end)
   def jstatic_set_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :booleanFactory, nil)
@@ -34,6 +46,13 @@ def jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(), do: JR.static_get(__MODULE__, :
     JR.put(this, :halfWidth, 0)
     JR.put(this, :fontHeight, 0)
     JR.put(this, :RED, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :booleanFactory, BooleanFactory.jm_getInstance())
         
@@ -41,7 +60,7 @@ def jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(), do: JR.static_get(__MODULE__, :
         JR.put(this, :MISSED_INFO, "Missed")
         JR.put(this, :animation, TextAnimation.jnew(JR.get(this, :MISSED_INFO), AnimationBehavior.jm_getInstance()))
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :totalVisited, 0)
+        
         JR.put(this, :halfWidth, 0)
         JR.put(this, :fontHeight, 0)
         JR.put(this, :RED, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, []))

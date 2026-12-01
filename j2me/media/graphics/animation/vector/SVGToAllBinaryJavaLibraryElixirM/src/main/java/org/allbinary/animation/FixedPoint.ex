@@ -2,15 +2,27 @@
 # package org.allbinary.animation
 
 defmodule FixedPoint do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FixedPoint.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :ONE, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :ONE, 0)
         JR.put(this, :ONE, JR.int32(Bitwise.bsl(1, 16)))
     nil
   end
@@ -38,6 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FixedPoin
 
   def jm_toFixed(this, p_val) when is_number(p_val) do
     cond do
+      true -> jm_toFixed__F(this, p_val)
     end
   end
 

@@ -14,17 +14,26 @@
 # package org.allbinary.game.ag.layer.hud.basic.notification
 
 defmodule GameNotification do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GAME_NOTIFICATION_EVENT(), do: JR.static_get(__MODULE__, :NULL_GAME_NOTIFICATION_EVENT, fn -> GameNotificationEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), 0, JR.get(BasicColorFactory.jm_getInstance(), :RED), JR.get(BooleanFactory.jm_getInstance(), :FALSE)) end)
   def jstatic_set_NULL_GAME_NOTIFICATION_EVENT(value), do: JR.static_put(__MODULE__, :NULL_GAME_NOTIFICATION_EVENT, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :stringList, nil)
+    JR.put(this, :timeList, nil)
+    JR.put(this, :colorList, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :stringList, nil)
-    JR.put(this, :timeList, nil)
-    JR.put(this, :colorList, nil)
         JR.put(this, :stringList, BasicArrayListD.jnew())
         JR.put(this, :timeList, BasicArrayListD.jnew())
         JR.put(this, :colorList, BasicArrayListD.jnew())

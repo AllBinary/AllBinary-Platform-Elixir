@@ -14,17 +14,28 @@
 # package org.allbinary.game.collision
 
 defmodule CollidableBaseBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [CollidableInterface]
+  def jparam_type(:jm_isCollidable), do: CollidableCompositeLayer
+  def jparam_type(:jm_getCollisionTypeWith), do: AllBinaryLayer
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :layerCollisionUtil, nil)
     JR.put(this, :collidable, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :layerCollisionUtil, LayerCollisionUtil.jm_getInstance())

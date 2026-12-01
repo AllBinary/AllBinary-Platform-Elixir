@@ -14,11 +14,23 @@
 # package org.allbinary.game.view
 
 defmodule StaticTileLayerIntoPositionViewPosition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ViewPosition
+  def jstatic_method?(:jm_setTiledLayer, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_tiledLayer(), do: JR.static_get(__MODULE__, :tiledLayer, fn -> NullLayer.jm_getInstance() end)
   def jstatic_set_tiledLayer(value), do: JR.static_put(__MODULE__, :tiledLayer, value)
 def jstatic_layer(), do: JR.static_get(__MODULE__, :layer, fn -> AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER() end)
   def jstatic_set_layer(value), do: JR.static_put(__MODULE__, :layer, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -49,7 +61,7 @@ def jstatic_layer(), do: JR.static_get(__MODULE__, :layer, fn -> AllBinaryLayer.
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (ViewPosition.jm_getX(this) - JR.call(StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer(), :jm_getXP, []))})
+        throw({:jreturn, (JR.scall(ViewPosition, :jm_getX, [this]) - JR.call(StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer(), :jm_getXP, []))})
     end)
   end
 
@@ -59,7 +71,7 @@ def jstatic_layer(), do: JR.static_get(__MODULE__, :layer, fn -> AllBinaryLayer.
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (ViewPosition.jm_getY(this) - JR.call(StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer(), :jm_getYP, []))})
+        throw({:jreturn, (JR.scall(ViewPosition, :jm_getY, [this]) - JR.call(StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer(), :jm_getYP, []))})
     end)
   end
 
@@ -69,7 +81,7 @@ def jstatic_layer(), do: JR.static_get(__MODULE__, :layer, fn -> AllBinaryLayer.
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (ViewPosition.jm_getZ(this) - JR.call(StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer(), :jm_getZP, []))})
+        throw({:jreturn, (JR.scall(ViewPosition, :jm_getZ, [this]) - JR.call(StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer(), :jm_getZP, []))})
     end)
   end
 

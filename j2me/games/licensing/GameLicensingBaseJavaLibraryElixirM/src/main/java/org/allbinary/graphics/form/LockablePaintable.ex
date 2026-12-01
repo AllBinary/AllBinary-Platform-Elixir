@@ -14,14 +14,23 @@
 # package org.allbinary.graphics.form
 
 defmodule LockablePaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ItemPaintable
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animation, nil)
+    JR.put(this, :lockedIndex, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animation, nil)
-    JR.put(this, :lockedIndex, 0)
         JR.put(this, :animation, JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getInstance, [0]))
         
     nil

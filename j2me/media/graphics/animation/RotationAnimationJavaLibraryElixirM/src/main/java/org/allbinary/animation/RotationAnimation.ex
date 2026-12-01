@@ -14,17 +14,29 @@
 # package org.allbinary.animation
 
 defmodule RotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [RotationAnimationInterface]
+  def jparam_type(:jm_setFrameByDirection), do: Direction
+  def jparam_type(:jm_setFrameToAngle), do: Angle
+  def jparam_type(:jm_adjustFrameToAngle), do: Angle
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :frameUtil, nil)
     JR.put(this, :directionUtil, nil)
     JR.put(this, :angleInfo, nil)
     JR.put(this, :circularIndexUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :frameUtil, FrameUtil.jm_getInstance())
         JR.put(this, :directionUtil, DirectionUtil.jm_getInstance())
         
@@ -211,7 +223,7 @@ defmodule RotationAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [IndexedAnimation.jm_toString(this)]), :jm_append, ["circularIndexUtil: "]), :jm_append, [JR.call(JR.get(this, :circularIndexUtil), :jm_toString, [])]), :jm_append, ["angleInfo: "]), :jm_append, [JR.call(JR.get(this, :angleInfo), :jm_toString, [])]), :jm_toString, [])})
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(IndexedAnimation, :jm_toString, [this])]), :jm_append, ["circularIndexUtil: "]), :jm_append, [JR.call(JR.get(this, :circularIndexUtil), :jm_toString, [])]), :jm_append, ["angleInfo: "]), :jm_append, [JR.call(JR.get(this, :angleInfo), :jm_toString, [])]), :jm_toString, [])})
     end)
   end
 end

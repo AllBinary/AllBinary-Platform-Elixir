@@ -15,13 +15,22 @@
 
 #J2MEForJ2ME
 defmodule ProgressMidlet do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryMidlet
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :abeClientInformation, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :abeClientInformation, nil)
         
     nil
   end

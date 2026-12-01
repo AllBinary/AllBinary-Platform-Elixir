@@ -14,16 +14,25 @@
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
 defmodule SecretComposite do
-  def jsuper(), do: BaseSecretComposite
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BaseSecretComposite
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :byteUtil, nil)
     JR.put(this, :cipher, nil)
     JR.put(this, :secretKey, nil)
     JR.put(this, :key, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :byteUtil, ByteUtil.jm_getInstance())
         
         

@@ -14,15 +14,25 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule ColorCompositeSpriteIndexedAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseImageAnimationFactory
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationFactorySpriteScaleUtil, nil)
+    JR.put(this, :basicColorArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationFactorySpriteScaleUtil, nil)
-    JR.put(this, :basicColorArray, nil)
         JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
         
     nil

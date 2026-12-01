@@ -14,12 +14,15 @@
 # package org.allbinary.animation.text
 
 defmodule CustomTextAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TextAnimation
   def jinterfaces(), do: [TextInterface]
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :fontDebugFactory, nil)
     JR.put(this, :fontSize, 0)
@@ -27,12 +30,19 @@ defmodule CustomTextAnimation do
     JR.put(this, :lastText, nil)
     JR.put(this, :hasChanged, false)
     JR.put(this, :textWidth, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :fontDebugFactory, FontDebugFactory.jm_getInstance())
         
         
         JR.put(this, :lastText, JR.get(StringUtil.jm_getInstance(), :INIT_STRING))
         JR.put(this, :hasChanged, true)
-        JR.put(this, :textWidth, 0)
+        
     nil
   end
 
@@ -53,7 +63,7 @@ defmodule CustomTextAnimation do
         TextAnimation.jinit(this, JR.lget(f, :text), JR.lget(f, :animationBehavior))
         CustomTextAnimation.jinitfields(this)
         JR.put(this, :fontSize, JR.lget(f, :fontSize))
-        JR.put(this, :font, Font.jm_getFont(Font.jstatic_FACE_SYSTEM(), Font.jstatic_STYLE_PLAIN(), JR.lget(f, :fontSize)))
+        JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.lget(f, :fontSize)))
     end)
   end
 
@@ -69,7 +79,7 @@ defmodule CustomTextAnimation do
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
         JR.lset(f, :existingFont, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.call(JR.get(this, :fontDebugFactory), :jm_setFont, [JR.get(this, :font), JR.lget(f, :graphics)])
-        TextAnimation.jm_paintXYNoUpdate(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.scall(TextAnimation, :jm_paintXYNoUpdate, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
         JR.call(JR.get(this, :fontDebugFactory), :jm_setFont, [JR.lget(f, :existingFont), JR.lget(f, :graphics)])
     end)
   end
@@ -88,7 +98,7 @@ defmodule CustomTextAnimation do
             throw({:jexception, JR.exception("RuntimeException", "")})
         end
         JR.put(this, :hasChanged, true)
-        JR.put(this, :font, Font.jm_getFont(Font.jstatic_FACE_SYSTEM(), Font.jstatic_STYLE_PLAIN(), JR.int32(JR.d2i((((JR.get(this, :fontSize) * 1.0) * JR.lget(f, :scaleX)))))))
+        JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.int32(JR.d2i((((JR.get(this, :fontSize) * 1.0) * JR.lget(f, :scaleX)))))))
     end)
   end
 
@@ -102,7 +112,7 @@ defmodule CustomTextAnimation do
       _ = f
       JR.lset(f, :text, p_text)
       JR.lset(f, :textChangeListener, p_textChangeListener)
-        TextAnimation.jm_setTextWithOnMeasure(this, JR.lget(f, :text), JR.lget(f, :textChangeListener))
+        JR.scall(TextAnimation, :jm_setTextWithOnMeasure, [this, JR.lget(f, :text), JR.lget(f, :textChangeListener)])
     end)
   end
 
@@ -118,7 +128,7 @@ defmodule CustomTextAnimation do
         if (JR.get(this, :lastText) != JR.lget(f, :text)) do
             JR.put(this, :hasChanged, true)
             JR.put(this, :lastText, JR.lget(f, :text))
-            TextAnimation.jm_setText(this, JR.lget(f, :text))
+            JR.scall(TextAnimation, :jm_setText, [this, JR.lget(f, :text)])
         end
     end)
   end

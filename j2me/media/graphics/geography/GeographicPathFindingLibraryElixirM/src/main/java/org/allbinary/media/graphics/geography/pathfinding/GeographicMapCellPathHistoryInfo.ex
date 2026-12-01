@@ -14,17 +14,33 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule GeographicMapCellPathHistoryInfo do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setPreviousGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setPreviousOnPathGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setNextUnvisitedOnPathGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setNextOnPathGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setNextChosenOnPathGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :previousGeographicMapCellPosition, nil)
     JR.put(this, :previousOnPathGeographicMapCellPosition, nil)
     JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, nil)
     JR.put(this, :nextOnPathGeographicMapCellPosition, nil)
     JR.put(this, :nextChosenOnPathGeographicMapCellPosition, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         JR.put(this, :previousOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())

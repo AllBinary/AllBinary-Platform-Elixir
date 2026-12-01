@@ -14,17 +14,32 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule BaseRaceTrackGeographicMap do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicGeographicMap
   def jinterfaces(), do: [RaceTrackGeographicMapInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_setRaceTrackInfo), do: RaceTrackInfo
+  def jparam_type(:jm_setMiniBasicGeographicMap), do: BasicGeographicMap
+  def jparam_type(:jm_setRaceTrackData), do: RaceTrackData
+  def jparam_type(:jm_getCellTypeAt), do: GeographicMapCellPosition
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :raceTrackInfo, nil)
     JR.put(this, :raceTrackData, nil)
     JR.put(this, :miniGeographicMap, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         
@@ -140,7 +155,7 @@ defmodule BaseRaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, BasicGeographicMap.jm_getId(this)})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getId, [this])})
     end)
   end
 
@@ -150,7 +165,7 @@ defmodule BaseRaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, BasicGeographicMap.jm_getName(this)})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getName, [this])})
     end)
   end
 
@@ -160,7 +175,7 @@ defmodule BaseRaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-        BasicGeographicMap.jm_reset(this)
+        JR.scall(BasicGeographicMap, :jm_reset, [this])
     end)
   end
 
@@ -170,7 +185,7 @@ defmodule BaseRaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, BasicGeographicMap.jm_getAllBinaryTiledLayer(this)})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getAllBinaryTiledLayer, [this])})
     end)
   end
 
@@ -181,7 +196,7 @@ defmodule BaseRaceTrackGeographicMap do
       f = JR.frame()
       _ = f
       JR.lset(f, :cellTypeId, p_cellTypeId)
-        throw({:jreturn, BasicGeographicMap.jm_getCellTypeFromMapCellTypeInt(this, JR.lget(f, :cellTypeId))})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getCellTypeFromMapCellTypeInt, [this, JR.lget(f, :cellTypeId)])})
     end)
   end
 
@@ -194,7 +209,7 @@ defmodule BaseRaceTrackGeographicMap do
       f = JR.frame()
       _ = f
       JR.lset(f, :cellPosition, p_cellPosition)
-        throw({:jreturn, BasicGeographicMap.jm_getCellTypeAt(this, JR.lget(f, :cellPosition))})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getCellTypeAt, [this, JR.lget(f, :cellPosition)])})
     end)
   end
 
@@ -204,7 +219,7 @@ defmodule BaseRaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, BasicGeographicMap.jm_getForegroundBasicColor(this)})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getForegroundBasicColor, [this])})
     end)
   end
 
@@ -214,7 +229,7 @@ defmodule BaseRaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, BasicGeographicMap.jm_getBackgroundBasicColor(this)})
+        throw({:jreturn, JR.scall(BasicGeographicMap, :jm_getBackgroundBasicColor, [this])})
     end)
   end
 end

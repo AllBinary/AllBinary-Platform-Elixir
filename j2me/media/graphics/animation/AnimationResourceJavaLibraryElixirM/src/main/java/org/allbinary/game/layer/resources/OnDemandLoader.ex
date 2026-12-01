@@ -14,15 +14,24 @@
 # package org.allbinary.game.layer.resources
 
 defmodule OnDemandLoader do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :onDemandResourcesFactory, nil)
+    JR.put(this, :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, nil)
+    JR.put(this, :resourceAnimationInterfaceFactoryInterfaceFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :onDemandResourcesFactory, nil)
-    JR.put(this, :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, nil)
-    JR.put(this, :resourceAnimationInterfaceFactoryInterfaceFactory, nil)
         
         
         

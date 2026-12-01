@@ -14,13 +14,15 @@
 # package org.allbinary.game.input
 
 defmodule InputFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -29,13 +31,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.put(this, :MAX, 0)
     JR.put(this, :inputIntegerArray, nil)
     JR.put(this, :NO_INPUT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :KEY_CODE_LABEL, "KeyCode: ")
         JR.put(this, :DEVICE_ID_LABEL, "DeviceId: ")
         JR.put(this, :MAX, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getMin, []))
         JR.put(this, :inputIntegerArray, JR.anew(JR.get(this, :MAX), nil))
-        JR.put(this, :NO_INPUT, Input.jnew(0, JR.get(JR.get(this, :commonStrings), :UNKNOWN)))
+        JR.put(this, :NO_INPUT, JavaInput.jnew(0, JR.get(JR.get(this, :commonStrings), :UNKNOWN)))
     nil
   end
 

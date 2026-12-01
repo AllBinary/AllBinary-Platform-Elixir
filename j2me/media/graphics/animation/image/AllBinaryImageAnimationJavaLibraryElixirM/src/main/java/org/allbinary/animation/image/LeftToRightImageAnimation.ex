@@ -14,14 +14,23 @@
 # package org.allbinary.animation.image
 
 defmodule LeftToRightImageAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ImageSegmentAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :currentWidth, 0)
+    JR.put(this, :anchor, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :currentWidth, 0)
-    JR.put(this, :anchor, 0)
         
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
@@ -100,7 +109,7 @@ defmodule LeftToRightImageAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        JR.put(this, :currentWidth, ((JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])) / JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentWidth, JR.divide((JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
     end)
   end
 

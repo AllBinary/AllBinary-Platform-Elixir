@@ -14,17 +14,33 @@
 # package org.allbinary.game.layer
 
 defmodule WaypointBehaviorBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [TickableInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_setWaypoint), do: WaypointBase
+  def jparam_type(:jm_setWaypointPathsList), do: BasicArrayList
+  def jparam_type(:jm_setTarget), do: PathFindingLayerInterface
+  def jparam_type(:jm_updatePathOnTargetMove), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :ownedWaypointList, nil)
     JR.put(this, :waypointOverridesAttacking, false)
     JR.put(this, :waypoint, nil)
     JR.put(this, :steeringVisitorList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :waypointOverridesAttacking, true)
         JR.put(this, :waypoint, WaypointBase.jstatic_NULL_WAYPOINT_BASE())

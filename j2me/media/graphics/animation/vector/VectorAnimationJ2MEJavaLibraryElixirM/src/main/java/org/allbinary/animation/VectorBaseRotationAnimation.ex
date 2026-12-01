@@ -14,14 +14,24 @@
 # package org.allbinary.animation
 
 defmodule VectorBaseRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RotationAnimation
   def jinterfaces(), do: [VectorAnimationInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :currentPoints, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :currentPoints, nil)
         JR.put(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
     nil
   end
@@ -41,7 +51,7 @@ defmodule VectorBaseRotationAnimation do
       JR.lset(f, :currentPoints, p_currentPoints)
       JR.lset(f, :basicColor, p_basicColor)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance((360 / JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
         VectorBaseRotationAnimation.jinitfields(this)
         JR.call(this, :jm_setPoints, [JR.lget(f, :currentPoints)])
         JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
@@ -202,7 +212,7 @@ defmodule VectorBaseRotationAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, RotationAnimation.jm_getBasicColorP(this)})
+        throw({:jreturn, JR.scall(RotationAnimation, :jm_getBasicColorP, [this])})
     end)
   end
 
@@ -213,7 +223,7 @@ defmodule VectorBaseRotationAnimation do
       f = JR.frame()
       _ = f
       JR.lset(f, :basicColor, p_basicColor)
-        RotationAnimation.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(RotationAnimation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
     end)
   end
 end

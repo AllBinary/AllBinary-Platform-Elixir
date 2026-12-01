@@ -2,8 +2,12 @@
 # package javax.microedition.khronos.opengles
 
 defmodule GL11Ext do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL]
+  def jparam_type(_), do: nil
+
 end
 
 

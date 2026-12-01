@@ -14,17 +14,30 @@
 # package org.allbinary.game.behavior.topview
 
 defmodule TopViewGameLayerBehavior do
-  def jsuper(), do: GameLayerBehavior
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: GameLayerBehavior
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_land), do: VelocityProperties
+  def jparam_type(:jm_inputFrames), do: VelocityProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :maxGravityActionIndex, 0)
     JR.put(this, :isJumpAction, false)
     JR.put(this, :isJumpOver, false)
     JR.put(this, :isFallingWithoutJumpAttempt, false)
     JR.put(this, :gravityActionIndex, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :isJumpAction, true)
         JR.put(this, :isJumpOver, false)

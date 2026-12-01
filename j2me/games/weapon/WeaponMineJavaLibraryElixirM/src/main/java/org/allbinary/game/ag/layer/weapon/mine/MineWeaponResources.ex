@@ -14,17 +14,26 @@
 # package org.allbinary.game.ag.layer.weapon.mine
 
 defmodule MineWeaponResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicGameResources
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :DROP_TEXT_RESOURCE, nil)
+    JR.put(this, :DROP_RESOURCE, nil)
+    JR.put(this, :DROP_ICON_RESOURCE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :DROP_TEXT_RESOURCE, nil)
-    JR.put(this, :DROP_RESOURCE, nil)
-    JR.put(this, :DROP_ICON_RESOURCE, nil)
         JR.put(this, :DROP_TEXT_RESOURCE, "/mine_drop_text_20_by_20.png")
         JR.put(this, :DROP_RESOURCE, "/mine_drop_20_by_20.png")
         JR.put(this, :DROP_ICON_RESOURCE, "/mine_drop_icon_20_by_20.png")
@@ -63,7 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         JR.lset(f, :SIZE_FIVE, JR.lget(f, :SMALL))
         JR.lset(f, :SIZE_SIX, JR.lget(f, :SMALL))
         JR.lset(f, :SIZE, JR.afrom([JR.lget(f, :SMALL), JR.lget(f, :MEDIUM), JR.lget(f, :SIZE_FOUR), JR.lget(f, :SIZE_FIVE), JR.lget(f, :SIZE_SIX)]))
-        BasicGameResources.jm_init(this, JR.lget(f, :ROOT), JR.lget(f, :SIZE))
+        JR.scall(BasicGameResources, :jm_init, [this, JR.lget(f, :ROOT), JR.lget(f, :SIZE)])
     end)
   end
 end

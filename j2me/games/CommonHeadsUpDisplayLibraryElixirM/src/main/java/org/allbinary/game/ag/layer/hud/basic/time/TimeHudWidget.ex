@@ -14,11 +14,15 @@
 # package org.allbinary.game.ag.layer.hud.basic.time
 
 defmodule TimeHudWidget do
-  def jsuper(), do: BasicHud
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BasicHud
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :TIME_STRING, nil)
     JR.put(this, :TIME_CHAR_ARRAY, nil)
@@ -26,9 +30,16 @@ defmodule TimeHudWidget do
     JR.put(this, :string, nil)
     JR.put(this, :totalDigits, 0)
     JR.put(this, :timer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :TIME_STRING, "Time ")
         JR.put(this, :TIME_CHAR_ARRAY, JR.afrom([?T, ?i, ?m, ?e, ?\s]))
-        JR.put(this, :offset, 0)
+        
         JR.put(this, :string, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
         JR.put(this, :totalDigits, 1)
         
@@ -83,8 +94,8 @@ defmodule TimeHudWidget do
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * 5))
-        JR.put(this, :offset, (JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :TIME_STRING)]) + MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 3)))
-        BasicHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.put(this, :offset, JR.add(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :TIME_STRING)]), MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), 3)))
+        JR.scall(BasicHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
     end)
   end
 
@@ -127,7 +138,7 @@ defmodule TimeHudWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        BasicHud.jm_paintDX(this, JR.lget(f, :graphics), JR.get(this, :TIME_CHAR_ARRAY), 0, JR.alength(JR.get(this, :TIME_CHAR_ARRAY)), JR.get(this, :string), 0, JR.get(this, :totalDigits), JR.get(this, :offset))
+        JR.scall(BasicHud, :jm_paintDX, [this, JR.lget(f, :graphics), JR.get(this, :TIME_CHAR_ARRAY), 0, JR.alength(JR.get(this, :TIME_CHAR_ARRAY)), JR.get(this, :string), 0, JR.get(this, :totalDigits), JR.get(this, :offset)])
     end)
   end
 end

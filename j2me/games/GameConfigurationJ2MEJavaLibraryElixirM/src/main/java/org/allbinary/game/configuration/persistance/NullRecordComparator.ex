@@ -14,10 +14,19 @@
 # package org.allbinary.game.configuration.persistance
 
 defmodule NullRecordComparator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [RecordComparator]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_RECORD_COMPARATOR(), do: JR.static_get(__MODULE__, :NULL_RECORD_COMPARATOR, fn -> NullRecordComparator.jnew() end)
   def jstatic_set_NULL_RECORD_COMPARATOR(value), do: JR.static_put(__MODULE__, :NULL_RECORD_COMPARATOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

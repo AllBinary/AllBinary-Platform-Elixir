@@ -14,8 +14,12 @@
 # package org.allbinary.thread
 
 defmodule PriorityRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jparam_type(_), do: nil
+
 
 
   def jm_getPriority(this) do

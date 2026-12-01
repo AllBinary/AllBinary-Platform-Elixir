@@ -14,15 +14,27 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule BasicGeographicMapUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeographicMapUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
@@ -63,7 +75,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeog
             jswitch == 1 ->
                 throw({:jreturn, JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, [])})
             jswitch == 2 ->
-                throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) + JR.lget(f, :LOCATION_CHANGE))})
+                throw({:jreturn, JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []), JR.lget(f, :LOCATION_CHANGE))})
             jswitch == 3 ->
                 throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getRow, []) - JR.lget(f, :LOCATION_CHANGE))})
             true ->
@@ -86,7 +98,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeog
             jswitch == 0 ->
                 throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) - JR.lget(f, :LOCATION_CHANGE))})
             jswitch == 1 ->
-                throw({:jreturn, (JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []) + JR.lget(f, :LOCATION_CHANGE))})
+                throw({:jreturn, JR.add(JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, []), JR.lget(f, :LOCATION_CHANGE))})
             jswitch == 2 ->
                 throw({:jreturn, JR.call(JR.lget(f, :oldGeographicMapCellPosition), :jm_getColumn, [])})
             jswitch == 3 ->

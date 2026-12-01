@@ -14,14 +14,24 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule AdjustedSpriteIndexedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SpriteIndexedAnimation
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :dx, 0)
+    JR.put(this, :dy, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :dx, 0)
-    JR.put(this, :dy, 0)
         
         
     nil
@@ -63,7 +73,7 @@ defmodule AdjustedSpriteIndexedAnimation do
       JR.lset(f, :y, p_y)
         JR.call(this, :jm_setFrame, [JR.lget(f, :frame)])
         JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
-        SpriteIndexedAnimation.jm_paint(this, JR.lget(f, :graphics))
+        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, JR.lget(f, :graphics)])
     end)
   end
 
@@ -79,7 +89,7 @@ defmodule AdjustedSpriteIndexedAnimation do
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
-        SpriteIndexedAnimation.jm_paint(this, JR.lget(f, :g))
+        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, JR.lget(f, :g)])
     end)
   end
 
@@ -93,7 +103,7 @@ defmodule AdjustedSpriteIndexedAnimation do
       _ = f
       JR.lset(f, :g, p_g)
         JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.get(this, :dx), JR.get(this, :dy)])
-        SpriteIndexedAnimation.jm_paint(this, JR.lget(f, :g))
+        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, JR.lget(f, :g)])
     end)
   end
 end

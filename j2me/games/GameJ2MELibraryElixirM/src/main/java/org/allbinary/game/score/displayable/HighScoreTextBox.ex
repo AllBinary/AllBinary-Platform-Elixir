@@ -14,17 +14,28 @@
 # package org.allbinary.game.score.displayable
 
 defmodule HighScoreTextBox do
-  def jsuper(), do: CustomTextBox
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: CustomTextBox
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :virtualKeyboardEventHandler, nil)
     JR.put(this, :highScoreUtil, nil)
     JR.put(this, :pleaseWait, nil)
     JR.put(this, :paintable, nil)
     JR.put(this, :submitted, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :virtualKeyboardEventHandler, VirtualKeyboardEventHandler.jm_getInstance())
         
         JR.put(this, :pleaseWait, SimpleTextPaintable.jnew(JR.get(JR.get(this, :commonStrings), :PLEASE_WAIT), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
@@ -53,7 +64,7 @@ defmodule HighScoreTextBox do
       JR.lset(f, :highScore, p_highScore)
       JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
       JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        CustomTextBox.jinit(this, JR.lget(f, :cmdListener), "New High Score Enter Name:", JR.lget(f, :name), 12, TextField.jstatic_ANY(), Font.jm_getDefaultFont(), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor))
+        CustomTextBox.jinit(this, JR.lget(f, :cmdListener), "New High Score Enter Name:", JR.lget(f, :name), 12, TextField.jstatic_ANY(), MidpFont.jm_getDefaultFont(), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor))
         HighScoreTextBox.jinitfields(this)
         JR.put(this, :highScoreUtil, HighScoreUtil.jnew(JR.lget(f, :highScoresFactoryInterface), JR.lget(f, :highScoresHelper), JR.lget(f, :abeClientInformation), JR.lget(f, :gameInfo), JR.lget(f, :cmdListener), JR.lget(f, :name), JR.lget(f, :highScore)))
         JR.lset(f, :operatingSystemInterface, JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []))

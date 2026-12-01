@@ -14,15 +14,25 @@
 # package org.allbinary.physics.movement
 
 defmodule ConstantVelocityNotifyViewChangeMovement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Movement
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :basicVelocityProperties, nil)
+    JR.put(this, :speedBasicDecimal, nil)
+    JR.put(this, :axisMathVectorUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :basicVelocityProperties, nil)
-    JR.put(this, :speedBasicDecimal, nil)
-    JR.put(this, :axisMathVectorUtil, nil)
         
         
         JR.put(this, :axisMathVectorUtil, AxisMathVectorUtil.jm_getInstance())
@@ -75,9 +85,9 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
       JR.lset(f, :angle, p_angle)
       JR.lset(f, :otherAngle, p_otherAngle)
         JR.lset(f, :scaleFactorValue, JR.call(JR.get(this, :speedBasicDecimal), :jm_getScaledFactorValue, []))
-        JR.lset(f, :xVector, JR.int32(((JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :radius), JR.lget(f, :angle)]) / JR.lget(f, :scaleFactorValue)))))
-        JR.lset(f, :yVector, JR.int32(((JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :radius), JR.lget(f, :angle)]) / JR.lget(f, :scaleFactorValue)))))
-        JR.lset(f, :zVector, JR.int32(((JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [JR.lget(f, :radius), JR.lget(f, :otherAngle)]) / JR.lget(f, :scaleFactorValue)))))
+        JR.lset(f, :xVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :radius), JR.lget(f, :angle)]), JR.lget(f, :scaleFactorValue)))))
+        JR.lset(f, :yVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :radius), JR.lget(f, :angle)]), JR.lget(f, :scaleFactorValue)))))
+        JR.lset(f, :zVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [JR.lget(f, :radius), JR.lget(f, :otherAngle)]), JR.lget(f, :scaleFactorValue)))))
         JR.call(JR.lget(f, :layer), :jm_moveDXYZ, [JR.lget(f, :xVector), JR.lget(f, :yVector), JR.lget(f, :zVector)])
     end)
   end

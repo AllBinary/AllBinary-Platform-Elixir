@@ -14,14 +14,18 @@
 # package org.allbinary.game.score.displayable
 
 defmodule HighScoreUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresResultsListener]
+  def jparam_type(:jm_update), do: String
+  def jparam_type(:jm_submit), do: MyCanvas
+  def jparam_type(_), do: nil
+
 def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXTBOX_COMMAND, fn -> Command.jnew("Submit", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
   def jstatic_set_SUBMIT_TEXTBOX_COMMAND(value), do: JR.static_put(__MODULE__, :SUBMIT_TEXTBOX_COMMAND, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -32,6 +36,13 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
     JR.put(this, :gameInfo, nil)
     JR.put(this, :highScoresHelper, nil)
     JR.put(this, :firstTime, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         

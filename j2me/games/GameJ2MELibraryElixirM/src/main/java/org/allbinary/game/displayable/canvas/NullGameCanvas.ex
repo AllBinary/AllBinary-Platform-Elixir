@@ -14,7 +14,13 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule NullGameCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryGameCanvas
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_draw), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 def jstatic_NO_GAME(), do: JR.static_get(__MODULE__, :NO_GAME, fn -> "No Background Game" end)
@@ -22,11 +28,16 @@ def jstatic_NO_GAME(), do: JR.static_get(__MODULE__, :NO_GAME, fn -> "No Backgro
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :runningNull, false)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :runningNull, false)
         JR.put(this, :runningNull, true)
     nil
   end

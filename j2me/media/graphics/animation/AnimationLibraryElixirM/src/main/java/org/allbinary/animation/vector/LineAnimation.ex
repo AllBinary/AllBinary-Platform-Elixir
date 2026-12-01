@@ -14,16 +14,26 @@
 # package org.allbinary.animation.vector
 
 defmodule LineAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface, PositionInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :newLine, nil)
+    JR.put(this, :tempLine, nil)
+    JR.put(this, :line, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :newLine, nil)
-    JR.put(this, :tempLine, nil)
-    JR.put(this, :line, nil)
         JR.put(this, :newLine, JR.anew_of(2, fn -> JR.anew(2, 0) end))
         JR.put(this, :tempLine, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
         JR.put(this, :line, JR.anew_of(2, fn -> JR.anew(2, 0) end))
@@ -122,7 +132,7 @@ defmodule LineAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Animation.jm_getBasicColorP(this)})
+        throw({:jreturn, JR.scall(Animation, :jm_getBasicColorP, [this])})
     end)
   end
 
@@ -133,7 +143,7 @@ defmodule LineAnimation do
       f = JR.frame()
       _ = f
       JR.lset(f, :basicColor, p_basicColor)
-        Animation.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(Animation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
     end)
   end
 end

@@ -14,17 +14,33 @@
 # package org.allbinary.logic.util.event.handler
 
 defmodule BasicEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicEventHandlerInterface]
+  def jparam_type(:jm_addListeners), do: BasicArrayList
+  def jparam_type(:jm_removeListeners), do: BasicArrayList
+  def jparam_type(:jm_addListenerSingleThreaded), do: EventListenerInterface
+  def jparam_type(:jm_addListenerInterface), do: EventListenerInterface
+  def jparam_type(:jm_removeListenerSingleThreaded), do: EventListenerInterface
+  def jparam_type(:jm_removeListener), do: EventListenerInterface
+  def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :eventStrings, nil)
     JR.put(this, :eventListenerInterfaceList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :eventStrings, EventStrings.jm_getInstance())

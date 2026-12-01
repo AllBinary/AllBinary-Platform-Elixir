@@ -14,11 +14,18 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule SimpleGeographicMap do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getCellTypeAt), do: GeographicMapCellPosition
+  def jparam_type(:jm_setForegroundBasicColor), do: BasicColor
+  def jparam_type(:jm_setBackgroundBasicColor), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonStrings, nil)
     JR.put(this, :id, nil)
@@ -28,6 +35,13 @@ defmodule SimpleGeographicMap do
     JR.put(this, :foregroundBasicColor, nil)
     JR.put(this, :backgroundBasicColor, nil)
     JR.put(this, :geographicMapCellTypeFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
         

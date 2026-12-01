@@ -14,12 +14,28 @@
 # package org.allbinary.game.layer.unit
 
 defmodule UnitWaypointBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: WaypointBehaviorBase
   def jinterfaces(), do: [WaypointEventListenerInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onWaypointEvent), do: RTSLayerEvent
+  def jparam_type(:jm_addWaypointFromUser), do: AdvancedRTSGameLayer
+  def jparam_type(:jm_addWaypointFromBuilding), do: AdvancedRTSGameLayer
+  def jparam_type(:jm_setRandomGeographicMapCellHistory), do: BasicArrayList
+  def jparam_type(:jm_setGeographicMapCellHistoryPath), do: BasicArrayList
+  def jparam_type(:jm_moveAwayFromBuilding), do: BuildingLayer
+  def jparam_type(:jm_setWaypointPathsList), do: BasicArrayList
+  def jparam_type(:jm_setLastPathGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setCurrentPathGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setSensorAction), do: SensorAction
+  def jparam_type(:jm_setCurrentTargetLayerInterface), do: CollidableDestroyableDamageableLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonSeps, nil)
     JR.put(this, :unitWaypointStrings, nil)
@@ -40,6 +56,13 @@ defmodule UnitWaypointBehavior do
     JR.put(this, :currentTargetLayerInterfaceP, nil)
     JR.put(this, :trackingWaypoint, false)
     JR.put(this, :repeatedToLong, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
         JR.put(this, :unitWaypointStrings, UnitWaypointStrings.jm_getInstance())
         JR.put(this, :longWeaponRange, 0)
@@ -57,7 +80,7 @@ defmodule UnitWaypointBehavior do
         JR.put(this, :waypointPathsListP, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         JR.put(this, :currentTargetDistance, J.Integer.jstatic_MAX_VALUE())
         JR.put(this, :currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.jm_getNullInstance())
-        JR.put(this, :trackingWaypoint, false)
+        
         JR.put(this, :repeatedToLong, TimeDelayHelper.jnew(22000))
     nil
   end
@@ -305,7 +328,7 @@ defmodule UnitWaypointBehavior do
       f = JR.frame()
       _ = f
         JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypointLogHelperP), :jm_needToMove, [JR.get(this, :associatedAdvancedRTSGameLayer), this])
-        if ((JR.call(this, :jm_isTrackingWaypoint, []) || (JR.get(this, :sensorAction) == JR.get(SensorActionFactory.jm_getInstance(), :EVADE))) || (((JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.call(this, :jm_getCurrentTargetDistance, []) >= (JR.get(this, :longWeaponRange) + JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))))) do
+        if ((JR.call(this, :jm_isTrackingWaypoint, []) || (JR.get(this, :sensorAction) == JR.get(SensorActionFactory.jm_getInstance(), :EVADE))) || (((JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.call(this, :jm_getCurrentTargetDistance, []) >= JR.add(JR.get(this, :longWeaponRange), JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))))) do
             JR.call(JR.get(this, :repeatedToLong), :jm_setStartTimeTNT, [])
             throw({:jreturn, true})
         end
@@ -334,7 +357,7 @@ defmodule UnitWaypointBehavior do
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Target Range: "])
             JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getCurrentTargetDistance, [])])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [" >= "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32((JR.get(this, :longWeaponRange) + JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.add(JR.get(this, :longWeaponRange), JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))])
         end
         throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
     end)

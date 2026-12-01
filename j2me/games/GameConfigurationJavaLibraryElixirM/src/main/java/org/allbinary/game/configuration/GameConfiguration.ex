@@ -14,13 +14,21 @@
 # package org.allbinary.game.configuration
 
 defmodule GameConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setValue), do: J.Integer
+  def jparam_type(:jm_setMaxValue), do: J.Integer
+  def jparam_type(:jm_setMinValue), do: J.Integer
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setDefaultValue), do: J.Integer
+  def jparam_type(:jm_setModifiable), do: J.Boolean
+  def jparam_type(_), do: nil
+
 def jstatic_MIN_VALUE(), do: JR.static_get(__MODULE__, :MIN_VALUE, fn -> J.Integer.jstatic_MIN_VALUE() end)
   def jstatic_set_MIN_VALUE(value), do: JR.static_put(__MODULE__, :MIN_VALUE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :name, nil)
     JR.put(this, :defaultValue, nil)
@@ -28,6 +36,13 @@ def jstatic_MIN_VALUE(), do: JR.static_get(__MODULE__, :MIN_VALUE, fn -> J.Integ
     JR.put(this, :minValue, nil)
     JR.put(this, :maxValue, nil)
     JR.put(this, :modifiable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :defaultValue, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
         JR.put(this, :value, GameConfiguration.jstatic_MIN_VALUE())

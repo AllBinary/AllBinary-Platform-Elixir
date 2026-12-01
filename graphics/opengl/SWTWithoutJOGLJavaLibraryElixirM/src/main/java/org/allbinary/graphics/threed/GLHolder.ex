@@ -14,13 +14,24 @@
 # package org.allbinary.graphics.threed
 
 defmodule GLHolder do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_runOnSurfaceCreated), do: Any
+  def jparam_type(:jm_run), do: Any
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :isCreated, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :isCreated, false)
         JR.put(this, :isCreated, true)
     nil
   end

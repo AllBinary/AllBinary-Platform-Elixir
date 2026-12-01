@@ -14,18 +14,30 @@
 # package org.allbinary.game.layer.pickup
 
 defmodule PickupLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [PickedUpLayerInterface, PickupableInterface]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :pickedUpLayerInterfaceFactoryInterface, nil)
+    JR.put(this, :destroyed, false)
+    JR.put(this, :animationInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :pickedUpLayerInterfaceFactoryInterface, nil)
-    JR.put(this, :destroyed, false)
-    JR.put(this, :animationInterface, nil)
         JR.put(this, :pickedUpLayerInterfaceFactoryInterface, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())
-        JR.put(this, :destroyed, false)
+        
         JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
     nil
   end

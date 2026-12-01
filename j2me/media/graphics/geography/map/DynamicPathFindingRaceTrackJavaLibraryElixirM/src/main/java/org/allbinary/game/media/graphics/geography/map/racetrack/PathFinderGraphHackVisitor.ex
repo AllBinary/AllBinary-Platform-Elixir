@@ -14,13 +14,27 @@
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
 defmodule PathFinderGraphHackVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasePathFinderGraphVisitor
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_fixOverPassEdges), do: SimpleWeightedGraph
+  def jparam_type(:jm_removeOverPassEdges), do: BasicArrayList
+  def jparam_type(:jm_isValid), do: GraphPath
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
@@ -126,7 +140,7 @@ defmodule PathFinderGraphHackVisitor do
             JR.lset(f, :overPassGeographicMapCellPosition, JR.aget(JR.lget(f, :CellPositionArray), JR.lget(f, :index)))
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Fixing Over Pass: " <> JR.str(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, [])) <> ", " <> JR.str(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])), this, "fixOverPassEdges"])
             JR.lset(f, :underPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
-            JR.lset(f, :rightUnderPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []) + 1), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
+            JR.lset(f, :rightUnderPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []), 1), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
             JR.lset(f, :leftUnderPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []) - 1), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
             JR.call(JR.lget(f, :graph), :jm_removeEdge, [JR.lget(f, :underPassGeographicMapCellPosition), JR.lget(f, :rightUnderPassGeographicMapCellPosition)])
             JR.call(JR.lget(f, :graph), :jm_removeEdge, [JR.lget(f, :underPassGeographicMapCellPosition), JR.lget(f, :leftUnderPassGeographicMapCellPosition)])

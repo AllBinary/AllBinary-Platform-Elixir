@@ -14,7 +14,17 @@
 # package org.allbinary.game.collision
 
 defmodule SourceCollisionHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollisionHelper
+  def jparam_type(:jm_isCollidable), do: CollidableCompositeLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

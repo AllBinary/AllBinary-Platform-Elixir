@@ -14,17 +14,26 @@
 # package org.allbinary.game.ag.layer.weapon.mine
 
 defmodule MineCountedPickedUpLayerInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CountedPickedUpLayerInterfaceFactory
+  def jparam_type(_), do: nil
+
 def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, fn -> CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY() end)
   def jstatic_set_pickedUpLayerInterfaceFactoryInterface(value), do: JR.static_put(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :weaponLayerCircularStaticPool, nil)
+    JR.put(this, :weaponProperties, nil)
+    JR.put(this, :smallIntegerSingletonFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :weaponLayerCircularStaticPool, nil)
-    JR.put(this, :weaponProperties, nil)
-    JR.put(this, :smallIntegerSingletonFactory, nil)
         JR.put(this, :weaponLayerCircularStaticPool, MineLayerCircularStaticPool.jm_getInstance())
         JR.put(this, :weaponProperties, WeaponProperties.jnew(-1, -1, 0, 8000, JR.int16(10)))
         JR.put(this, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())

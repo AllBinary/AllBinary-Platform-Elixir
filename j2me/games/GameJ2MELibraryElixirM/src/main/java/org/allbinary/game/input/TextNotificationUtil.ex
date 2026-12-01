@@ -14,17 +14,30 @@
 # package org.allbinary.game.input
 
 defmodule TextNotificationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_fireError), do: String
+  def jparam_type(:jm_fireNew), do: String
+  def jparam_type(:jm_fireSuccess), do: String
+  def jparam_type(:jm_fire), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotificationUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :TWO, nil)
+    JR.put(this, :FALSE, nil)
+    JR.put(this, :gameNotificationEventHandler, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :TWO, nil)
-    JR.put(this, :FALSE, nil)
-    JR.put(this, :gameNotificationEventHandler, nil)
         JR.put(this, :TWO, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]))
         JR.put(this, :FALSE, JR.get(BooleanFactory.jm_getInstance(), :FALSE))
         JR.put(this, :gameNotificationEventHandler, GameNotificationEventHandler.jm_getInstance())

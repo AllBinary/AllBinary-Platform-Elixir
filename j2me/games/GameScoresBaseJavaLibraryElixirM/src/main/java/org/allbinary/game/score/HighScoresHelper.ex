@@ -14,14 +14,23 @@
 # package org.allbinary.game.score
 
 defmodule HighScoresHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: HighScoresHelperBase
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :circularIndexUtil, nil)
+    JR.put(this, :lastIndex, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :circularIndexUtil, nil)
-    JR.put(this, :lastIndex, 0)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(0, 0))
         JR.put(this, :lastIndex, -1)
     nil
@@ -45,7 +54,7 @@ defmodule HighScoresHelper do
       f = JR.frame()
       _ = f
       JR.lset(f, :highScoresArrayP, p_highScoresArrayP)
-        HighScoresHelperBase.jm_setHighScoresArray(this, JR.lget(f, :highScoresArrayP))
+        JR.scall(HighScoresHelperBase, :jm_setHighScoresArray, [this, JR.lget(f, :highScoresArrayP)])
         JR.call(JR.get(this, :circularIndexUtil), :jm_setSize, [JR.alength(JR.get(this, :highScoresArrayP))])
     end)
   end

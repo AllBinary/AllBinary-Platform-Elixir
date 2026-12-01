@@ -14,8 +14,20 @@
 # package org.allbinary.game.input
 
 defmodule RTSLayerFormFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [RTSLayerFormFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstance), do: RTSLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

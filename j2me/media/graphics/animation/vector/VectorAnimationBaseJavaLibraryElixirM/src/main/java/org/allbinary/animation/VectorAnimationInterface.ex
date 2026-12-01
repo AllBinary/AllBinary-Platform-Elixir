@@ -14,8 +14,12 @@
 # package org.allbinary.animation
 
 defmodule VectorAnimationInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [IndexedAnimationInterface, ColorCompositeInterface]
+  def jparam_type(_), do: nil
+
 
 
   def jm_getPoints(this, p_frame) when is_integer(p_frame) do

@@ -14,7 +14,16 @@
 # package org.allbinary.game.input
 
 defmodule J2MEGameKey do
-  def jsuper(), do: Input
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jsuper(), do: JavaInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,7 +45,7 @@ defmodule J2MEGameKey do
       _ = f
       JR.lset(f, :key, p_key)
       JR.lset(f, :keyName, p_keyName)
-        Input.jinit(this, JR.lget(f, :key), JR.lget(f, :keyName))
+        JavaInput.jinit(this, JR.lget(f, :key), JR.lget(f, :keyName))
         J2MEGameKey.jinitfields(this)
         JR.lset(f, :id, JR.call(this, :jm_getId, []))
         if (JR.lget(f, :id) >= 0) do
@@ -52,7 +61,7 @@ defmodule J2MEGameKey do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["J2MEGameKey: "]), :jm_append, [Input.jm_toString(this)]), :jm_toString, [])})
+        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["J2MEGameKey: "]), :jm_append, [JavaInput.jm_toString(this)]), :jm_toString, [])})
     end)
   end
 
@@ -71,7 +80,7 @@ defmodule J2MEGameKey do
     end)
   end
 
-  def jm_getString(a1), do: JR.scall(Input, :jm_getString, [a1])
+  def jm_getString(a1), do: JR.scall(JavaInput, :jm_getString, [a1])
 end
 
 

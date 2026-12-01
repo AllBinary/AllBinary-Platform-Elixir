@@ -15,15 +15,28 @@
 
 #super.paint(graphics, positionString, currentPostString, offset2, offset);
 defmodule PositionWidget do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicHud
+  def jstatic_method?(:jm_toString, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :position, 0)
+    JR.put(this, :positionString, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :position, 0)
-    JR.put(this, :positionString, nil)
-        JR.put(this, :position, 0)
+        
         JR.put(this, :positionString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
@@ -81,7 +94,7 @@ defmodule PositionWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        BasicHud.jm_paintString(this, JR.lget(f, :graphics), JR.get(this, :positionString))
+        JR.scall(BasicHud, :jm_paintString, [this, JR.lget(f, :graphics), JR.get(this, :positionString)])
     end)
   end
 

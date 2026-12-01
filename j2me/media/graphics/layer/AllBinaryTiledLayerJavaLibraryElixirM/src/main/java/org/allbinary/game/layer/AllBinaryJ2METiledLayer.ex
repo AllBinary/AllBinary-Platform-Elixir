@@ -14,15 +14,28 @@
 # package org.allbinary.game.layer
 
 defmodule AllBinaryJ2METiledLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryTiledLayer
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintDebug), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :tiledLayerP, nil)
+    JR.put(this, :debugColor, 0)
+    JR.put(this, :font2, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :tiledLayerP, nil)
-    JR.put(this, :debugColor, 0)
-    JR.put(this, :font2, nil)
         
         
         JR.put(this, :font2, Font.jm_getFont(Font.jstatic_FACE_SYSTEM(), Font.jstatic_STYLE_PLAIN(), 4))
@@ -115,7 +128,7 @@ defmodule AllBinaryJ2METiledLayer do
       JR.lset(f, :dx, p_dx)
       JR.lset(f, :dy, p_dy)
         JR.call(JR.get(this, :tiledLayerP), :jm_move, [JR.lget(f, :dx), JR.lget(f, :dy)])
-        AllBinaryTiledLayer.jm_moveDXY(this, -JR.lget(f, :dx), -JR.lget(f, :dy))
+        JR.scall(AllBinaryTiledLayer, :jm_moveDXY, [this, -JR.lget(f, :dx), -JR.lget(f, :dy)])
     end)
   end
 
@@ -131,7 +144,7 @@ defmodule AllBinaryJ2METiledLayer do
       JR.lset(f, :y, p_y)
       JR.lset(f, :z, p_z)
         JR.call(JR.get(this, :tiledLayerP), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y)])
-        AllBinaryTiledLayer.jm_setPosition(this, -JR.lget(f, :x), -JR.lget(f, :y), JR.lget(f, :z))
+        JR.scall(AllBinaryTiledLayer, :jm_setPosition, [this, -JR.lget(f, :x), -JR.lget(f, :y), JR.lget(f, :z)])
     end)
   end
 

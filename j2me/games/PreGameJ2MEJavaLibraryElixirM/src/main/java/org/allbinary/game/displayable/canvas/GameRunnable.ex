@@ -14,16 +14,25 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule GameRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :WAIT, 0)
+    JR.put(this, :FAST, 0)
+    JR.put(this, :waitInMillis, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :WAIT, 0)
-    JR.put(this, :FAST, 0)
-    JR.put(this, :waitInMillis, 0)
         JR.put(this, :WAIT, 240)
         JR.put(this, :FAST, 60)
         JR.put(this, :waitInMillis, JR.get(this, :WAIT))

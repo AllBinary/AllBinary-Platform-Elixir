@@ -2,7 +2,21 @@
 # package org.allbinary.animation
 
 defmodule PathParser do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_tokenize, 1), do: true
+  def jstatic_method?(:jm_parsePath, 4), do: true
+  def jstatic_method?(:jm_isCommand, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -46,7 +60,7 @@ defmodule PathParser do
                 end
                 JR.call(JR.lget(f, :tokens), :jm_add, [JR.char_str(JR.lget(f, :c))])
             else
-                JR.call(JR.lget(f, :sb), :jm_append, [JR.lget(f, :c)])
+                StringBuffer.jm_appendChar(JR.lget(f, :sb), JR.lget(f, :c))
             end
             end
         end)

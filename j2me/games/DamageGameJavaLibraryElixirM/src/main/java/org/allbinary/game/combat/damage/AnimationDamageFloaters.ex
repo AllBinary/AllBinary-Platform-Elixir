@@ -14,11 +14,14 @@
 # package org.allbinary.game.combat.damage
 
 defmodule AnimationDamageFloaters do
-  def jsuper(), do: DamageFloaters
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: DamageFloaters
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :layerInterface, nil)
@@ -26,6 +29,13 @@ defmodule AnimationDamageFloaters do
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :dx, 0)
     JR.put(this, :dy, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         

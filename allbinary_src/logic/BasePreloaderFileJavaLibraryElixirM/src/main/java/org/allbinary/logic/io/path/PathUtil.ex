@@ -15,16 +15,37 @@
 
 #Used to correct user input for paths
 defmodule PathUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getExtensionWithAbFilePath), do: AbFilePath
+  def jparam_type(:jm_getExtensionWithAbPath), do: AbPath
+  def jparam_type(:jm_getWithoutExtensionWithAbFilePath), do: AbFilePath
+  def jparam_type(:jm_getWithoutExtensionWithAbPath), do: AbPath
+  def jparam_type(:jm_getWithoutExtension), do: String
+  def jparam_type(:jm_isValid), do: String
+  def jparam_type(:jm_isValidStart), do: String
+  def jparam_type(:jm_isValidEnd), do: String
+  def jparam_type(:jm_adjustStart), do: String
+  def jparam_type(:jm_adjustEnd), do: String
+  def jparam_type(:jm_adjust), do: String
+  def jparam_type(:jm_removeNameFromPath), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :abPathData, nil)
+    JR.put(this, :filePathData, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :abPathData, nil)
-    JR.put(this, :filePathData, nil)
         JR.put(this, :abPathData, AbPathData.jm_getInstance())
         JR.put(this, :filePathData, FilePathData.jm_getInstance())
     nil

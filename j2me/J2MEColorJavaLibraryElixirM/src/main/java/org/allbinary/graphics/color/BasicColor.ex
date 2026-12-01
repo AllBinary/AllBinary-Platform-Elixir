@@ -14,11 +14,13 @@
 # package org.allbinary.graphics.color
 
 defmodule BasicColor do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :name, nil)
     JR.put(this, :value, 0)
@@ -30,6 +32,13 @@ defmodule BasicColor do
     JR.put(this, :green, 0)
     JR.put(this, :blue, 0)
     JR.put(this, :alpha, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

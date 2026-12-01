@@ -2,8 +2,14 @@
 # package javax.microedition.khronos.opengles
 
 defmodule GL10 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL]
+  def jparam_type(:jm_glLoadMatrixf), do: FloatBuffer
+  def jparam_type(:jm_glMultMatrixf), do: FloatBuffer
+  def jparam_type(_), do: nil
+
 def jstatic_GL_ADD(), do: JR.static_get(__MODULE__, :GL_ADD, fn -> 260 end)
   def jstatic_set_GL_ADD(value), do: JR.static_put(__MODULE__, :GL_ADD, value)
 def jstatic_GL_ALIASED_LINE_WIDTH_RANGE(), do: JR.static_get(__MODULE__, :GL_ALIASED_LINE_WIDTH_RANGE, fn -> 33902 end)

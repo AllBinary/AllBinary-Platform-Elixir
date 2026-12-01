@@ -14,17 +14,26 @@
 # package org.allbinary.animation.image
 
 defmodule BottomToTopImageAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ImageSegmentAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :startHeight, 0)
+    JR.put(this, :currentHeight, 0)
+    JR.put(this, :anchor, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :startHeight, 0)
-    JR.put(this, :currentHeight, 0)
-    JR.put(this, :anchor, 0)
-        JR.put(this, :startHeight, 0)
-        JR.put(this, :currentHeight, 0)
+        
+        
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
   end
@@ -90,7 +99,7 @@ defmodule BottomToTopImageAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        JR.put(this, :startHeight, ((JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])) / JR.call(this, :jm_getSize, [])))
+        JR.put(this, :startHeight, JR.divide((JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
         JR.put(this, :currentHeight, (JR.call(this, :jm_getDrawHeight, []) - JR.get(this, :startHeight)))
     end)
   end

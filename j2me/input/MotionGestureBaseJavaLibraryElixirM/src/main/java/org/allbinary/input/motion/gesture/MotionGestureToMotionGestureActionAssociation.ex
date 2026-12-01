@@ -14,14 +14,26 @@
 # package org.allbinary.input.motion.gesture
 
 defmodule MotionGestureToMotionGestureActionAssociation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setMotionGestures), do: BasicArrayList
+  def jparam_type(:jm_setMotionGestureAction), do: CompleteMotionGestureInputEvent
+  def jparam_type(:jm_isMotionGestureArrayEquals), do: BasicArrayList
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :motionGestureAction, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
-    JR.put(this, :motionGestureAction, nil)
         
         
     nil

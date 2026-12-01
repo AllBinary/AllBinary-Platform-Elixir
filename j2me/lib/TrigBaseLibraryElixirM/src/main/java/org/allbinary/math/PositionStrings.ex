@@ -14,13 +14,15 @@
 # package org.allbinary.math
 
 defmodule PositionStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PositionStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :X, nil)
     JR.put(this, :Y, nil)
@@ -30,6 +32,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PositionS
     JR.put(this, :DX_LABEL, nil)
     JR.put(this, :DY_LABEL, nil)
     JR.put(this, :DZ_LABEL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :X, "x")
         JR.put(this, :Y, "y")
         JR.put(this, :X_LABEL, "x: ")

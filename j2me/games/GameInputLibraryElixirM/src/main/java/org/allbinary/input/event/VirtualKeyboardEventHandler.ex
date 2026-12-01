@@ -14,16 +14,25 @@
 # package org.allbinary.input.event
 
 defmodule VirtualKeyboardEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicEventHandler
+  def jparam_type(_), do: nil
+
 def jstatic_gameKeyEventHandler(), do: JR.static_get(__MODULE__, :gameKeyEventHandler, fn -> VirtualKeyboardEventHandler.jnew() end)
   def jstatic_set_gameKeyEventHandler(value), do: JR.static_put(__MODULE__, :gameKeyEventHandler, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :SHOW_EVENT, nil)
+    JR.put(this, :HIDE_EVENT, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :SHOW_EVENT, nil)
-    JR.put(this, :HIDE_EVENT, nil)
         JR.put(this, :SHOW_EVENT, VirtualKeyboardEvent.jnew(JR.get(BooleanFactory.jm_getInstance(), :TRUE)))
         JR.put(this, :HIDE_EVENT, VirtualKeyboardEvent.jnew(JR.get(BooleanFactory.jm_getInstance(), :FALSE)))
     nil

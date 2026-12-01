@@ -2,8 +2,12 @@
 # package org.allbinary.view
 
 defmodule AllBinaryMidletViewInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [MidletCompositeInterface, EmulatorViewInterface, DemoGameMidletEventListener, GameInitializedListenerInterface]
+  def jparam_type(_), do: nil
+
 
 
   def jm_onResume(this) do

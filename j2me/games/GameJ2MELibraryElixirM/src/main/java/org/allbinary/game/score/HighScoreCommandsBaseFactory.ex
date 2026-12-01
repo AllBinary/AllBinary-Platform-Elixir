@@ -14,14 +14,25 @@
 # package org.allbinary.game.score
 
 defmodule HighScoreCommandsBaseFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_isHighScoreCommand), do: Command
+  def jparam_type(:jm_getIndex), do: Command
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :HIGH_SCORE_COMMANDS, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :HIGH_SCORE_COMMANDS, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
     nil

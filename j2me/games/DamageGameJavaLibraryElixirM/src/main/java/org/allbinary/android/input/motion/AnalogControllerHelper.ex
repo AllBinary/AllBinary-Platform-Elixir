@@ -14,11 +14,13 @@
 # package org.allbinary.android.input.motion
 
 defmodule AnalogControllerHelper do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :reduceTimeFactor, 0)
     JR.put(this, :SCALE_VALUE, 0)
@@ -26,6 +28,13 @@ defmodule AnalogControllerHelper do
     JR.put(this, :leftTimeElapsedHelper, nil)
     JR.put(this, :downTimeElapsedHelper, nil)
     JR.put(this, :upTimeElapsedHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :SCALE_VALUE, JR.get(AnalogControllerConfigurationFactory.jm_getInstance(), :SCALE_VALUE))
         JR.put(this, :rightTimeElapsedHelper, TimeDelayHelper.jnew(0))

@@ -14,9 +14,18 @@
 # package org.allbinary.logic.io
 
 defmodule NullWriter do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Writer
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> NullWriter.jnew() end)
   def jstatic_set_NULL_WRITER(value), do: JR.static_put(__MODULE__, :NULL_WRITER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

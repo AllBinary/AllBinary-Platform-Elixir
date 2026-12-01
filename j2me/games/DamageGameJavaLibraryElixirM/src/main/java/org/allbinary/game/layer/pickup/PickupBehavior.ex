@@ -14,18 +14,30 @@
 # package org.allbinary.game.layer.pickup
 
 defmodule PickupBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PickupBehaviorInterface]
+  def jparam_type(:jm_doPickup), do: PickupProcessorInterface
+  def jparam_type(:jm_doPickupLayer), do: PickedUpLayerInterface
+  def jparam_type(:jm_add), do: CountedPickedUpLayerInterfaceFactoryInterface
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_BEHAVIOR, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_PICKUP_BEHAVIOR(value), do: JR.static_put(__MODULE__, :NULL_PICKUP_BEHAVIOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :countedIndex, 0)
+    JR.put(this, :ownerLayerInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :countedIndex, 0)
-    JR.put(this, :ownerLayerInterface, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         
@@ -128,7 +140,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
       f = JR.frame()
       _ = f
       JR.lset(f, :countedPickedUpLayerInterfaceFactoryInterface, p_countedPickedUpLayerInterfaceFactoryInterface)
-        JR.lset(f, :partIndex, (JR.call(JR.lget(f, :countedPickedUpLayerInterfaceFactoryInterface), :jm_getId, []) + JR.get(this, :countedIndex)))
+        JR.lset(f, :partIndex, JR.add(JR.call(JR.lget(f, :countedPickedUpLayerInterfaceFactoryInterface), :jm_getId, []), JR.get(this, :countedIndex)))
         JR.call(this, :jm_addAt, [JR.lget(f, :countedPickedUpLayerInterfaceFactoryInterface), JR.lget(f, :partIndex)])
     end)
   end
@@ -143,7 +155,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
       JR.lset(f, :partIndex, p_partIndex)
         JR.lset(f, :collidableDestroyableDamageableLayer, JR.get(this, :ownerLayerInterface))
         JR.lset(f, :countedLayerInterfaceFactory, JR.aget(JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_getPartInterfaceArray, []), JR.lget(f, :partIndex)))
-        JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_setTotal, [(JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_getTotal, []) + JR.call(JR.lget(f, :countedPickedUpLayerInterfaceFactoryInterface), :jm_getTotal, []))])
+        JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_setTotal, [JR.add(JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_getTotal, []), JR.call(JR.lget(f, :countedPickedUpLayerInterfaceFactoryInterface), :jm_getTotal, []))])
     end)
   end
 

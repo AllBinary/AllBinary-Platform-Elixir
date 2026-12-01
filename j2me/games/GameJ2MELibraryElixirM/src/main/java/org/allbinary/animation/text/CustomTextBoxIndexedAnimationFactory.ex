@@ -14,16 +14,26 @@
 # package org.allbinary.animation.text
 
 defmodule CustomTextBoxIndexedAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :scaleProperties, nil)
+    JR.put(this, :maxLength, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :scaleProperties, nil)
-    JR.put(this, :maxLength, 0)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         
@@ -60,7 +70,7 @@ defmodule CustomTextBoxIndexedAnimationFactory do
       JR.lset(f, :instanceId, p_instanceId)
         JR.lset(f, :abToGBUtil, ABToGBUtil.jm_getInstance())
         JR.lset(f, :abCanvas, JR.get(JR.lget(f, :abToGBUtil), :abCanvas))
-        JR.lset(f, :font, Font.jm_getFont(Font.jstatic_FACE_SYSTEM(), Font.jstatic_STYLE_PLAIN(), JR.get(JR.get(this, :scaleProperties), :scaleHeight)))
+        JR.lset(f, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.get(JR.get(this, :scaleProperties), :scaleHeight)))
         JR.lset(f, :customTextBox, CustomTextBox2.jnew(JR.call(JR.lget(f, :abCanvas), :jm_getCustomCommandListener, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(this, :maxLength), TextField.jstatic_ANY(), JR.lget(f, :font), JR.call(JR.call(JR.lget(f, :abCanvas), :jm_getLayerManager, []), :jm_getBackgroundBasicColor, []), JR.call(JR.call(JR.lget(f, :abCanvas), :jm_getLayerManager, []), :jm_getForegroundBasicColor, [])))
         throw({:jreturn, CustomTextBoxIndexedAnimation.jnew(JR.lget(f, :customTextBox))})
     end)

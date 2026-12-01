@@ -14,16 +14,27 @@
 # package org.allbinary.game.rts.technology
 
 defmodule HealthTechnology do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [RTSInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :level, 0)
+    JR.put(this, :maxLevel, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :level, 0)
-    JR.put(this, :maxLevel, 0)
-        JR.put(this, :level, 0)
+        
         
     nil
   end
@@ -158,7 +169,7 @@ defmodule HealthTechnology do
       _ = f
         JR.postinc(this, :level, 1)
         JR.lset(f, :unitTechnologySingletonFactory, UnitTechnologySingletonFactory.jm_getInstance())
-        JR.call(JR.lget(f, :unitTechnologySingletonFactory), :jm_setHealth, [(JR.call(JR.lget(f, :unitTechnologySingletonFactory), :jm_getHealth, []) + (JR.int32(JR.call(this, :jm_getLevel, []) * 100)))])
+        JR.call(JR.lget(f, :unitTechnologySingletonFactory), :jm_setHealth, [JR.add(JR.call(JR.lget(f, :unitTechnologySingletonFactory), :jm_getHealth, []), (JR.int32(JR.call(this, :jm_getLevel, []) * 100)))])
     end)
   end
 

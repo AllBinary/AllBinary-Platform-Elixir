@@ -14,21 +14,34 @@
 # package org.allbinary.animation.text
 
 defmodule CustomTextBoxIndexedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [RawKeyEventListener, UpdateMyFontInterface, TextInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_setBackgroundBasicColorP), do: BasicColor
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :customTextBox, nil)
     JR.put(this, :lastText, nil)
     JR.put(this, :hasChanged, false)
     JR.put(this, :textChangeListener, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :lastText, JR.get(StringUtil.jm_getInstance(), :INIT_STRING))
         JR.put(this, :hasChanged, true)
-        JR.put(this, :textChangeListener, TextChangeListener.jm_getInstance())
+        JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
     nil
   end
 
@@ -96,7 +109,7 @@ defmodule CustomTextBoxIndexedAnimation do
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.call(JR.get(this, :textChangeListener), :jm_onMeasure, [])
-        JR.put(this, :textChangeListener, TextChangeListener.jm_getInstance())
+        JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
     end)
   end
 

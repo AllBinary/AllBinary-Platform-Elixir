@@ -14,8 +14,19 @@
 # package org.allbinary.game
 
 defmodule GameAdState do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameAdStateBase
   def jinterfaces(), do: [VirtualKeyboardEventListenerInterface]
+  def jparam_type(:jm_onVirtualKeyboardEvent), do: VirtualKeyboardEvent
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -60,7 +71,7 @@ defmodule GameAdState do
       f = JR.frame()
       _ = f
       JR.lset(f, :eventObject, p_eventObject)
-        GameAdStateBase.jm_onEvent(this, JR.lget(f, :eventObject))
+        JR.scall(GameAdStateBase, :jm_onEvent, [this, JR.lget(f, :eventObject)])
     end)
   end
 end

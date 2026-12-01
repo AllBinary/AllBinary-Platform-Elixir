@@ -14,18 +14,27 @@
 # package org.allbinary.game.configuration.persistance
 
 defmodule GamePersistanceStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GamePersistanceStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :SAVED_GAME_RECORD_ID, nil)
     JR.put(this, :SAVED_GAME_CONFIGURATION_RECORD_ID, nil)
     JR.put(this, :DEFAULT_INPUT_MAPPING_RECORD_ID, nil)
     JR.put(this, :SAVED_INPUT_CONFIGURATION_RECORD_ID, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :SAVED_GAME_RECORD_ID, "_SG")
         JR.put(this, :SAVED_GAME_CONFIGURATION_RECORD_ID, "_SGC")
         JR.put(this, :DEFAULT_INPUT_MAPPING_RECORD_ID, "_DIM")

@@ -14,19 +14,31 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 defmodule RaceTrackAdjacentDropCellPositionGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RaceTrackDropCellPositionGenerator
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTrackAdjacentDropCellPositionGenerator.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :layerCoveringCellPositionsUtil, nil)
     JR.put(this, :groupCommonFactory, nil)
     JR.put(this, :surroundingCellPositions, nil)
     JR.put(this, :hashtable, nil)
     JR.put(this, :geographicMapDirectionUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :layerCoveringCellPositionsUtil, LayerCoveringCellPositionsUtil.jm_getInstance())
         JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
         JR.put(this, :surroundingCellPositions, JR.anew(4, nil))
@@ -103,7 +115,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> RaceTra
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
       JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
         JR.call(JR.get(this, :hashtable), :jm_put, [AllBinaryGameLayerManager.jstatic_ID(), JR.lget(f, :allBinaryGameLayerManager)])
-        RaceTrackDropCellPositionGenerator.jm_update(this, JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :geographicMapInterface))
+        JR.scall(RaceTrackDropCellPositionGenerator, :jm_update, [this, JR.lget(f, :allBinaryGameLayerManager), JR.lget(f, :geographicMapInterface)])
     end)
   end
 

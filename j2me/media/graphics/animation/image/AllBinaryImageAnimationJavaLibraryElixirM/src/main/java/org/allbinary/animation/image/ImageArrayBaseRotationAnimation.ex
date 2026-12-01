@@ -14,11 +14,13 @@
 # package org.allbinary.animation.image
 
 defmodule ImageArrayBaseRotationAnimation do
-  def jsuper(), do: RotationAnimation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: RotationAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :imageModifierUtil, nil)
     JR.put(this, :originalImageArray, nil)
@@ -26,11 +28,18 @@ defmodule ImageArrayBaseRotationAnimation do
     JR.put(this, :currentImage, nil)
     JR.put(this, :totalFrames, 0)
     JR.put(this, :anchor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :imageModifierUtil, ImageModifierUtil.jm_getInstanceOrCreate())
         
         JR.put(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
         
-        JR.put(this, :totalFrames, 0)
+        
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
   end
@@ -49,7 +58,7 @@ defmodule ImageArrayBaseRotationAnimation do
       JR.lset(f, :originalImageArray, p_originalImageArray)
       JR.lset(f, :angleInfo, p_angleInfo)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance((360 / JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
         ImageArrayBaseRotationAnimation.jinitfields(this)
         JR.put(this, :originalImageArray, JR.lget(f, :originalImageArray))
         JR.call(this, :jm_setImageArray, [JR.call(JR.get(this, :imageModifierUtil), :jm_getImageArray, [JR.lget(f, :originalImageArray)])])

@@ -14,9 +14,21 @@
 # package org.allbinary.graphics.opengles.shader
 
 defmodule NullShaderComposite do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ShaderComposite
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullShaderComposite.jnew(JR.get(OpenGLCapabilities.jm_getInstance(), :VERSION_2_0), JR.afrom([Shader.jnew(), Shader.jnew()]), CompositeShaderUpdater.jm_getInstance(), ShaderInitializer.jm_getInstance(), ModelViewProjection.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance()) end)
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullShaderComposite_Anon_instance_1.jnew(JR.get(OpenGLCapabilities.jm_getInstance(), :VERSION_2_0), JR.afrom([Shader.jnew(), Shader.jnew()]), CompositeShaderUpdater.jm_getInstance(), ShaderInitializer.jm_getInstance(), ModelViewProjection.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance(), NullOpenGLProcessorFactory.jm_getInstance()) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

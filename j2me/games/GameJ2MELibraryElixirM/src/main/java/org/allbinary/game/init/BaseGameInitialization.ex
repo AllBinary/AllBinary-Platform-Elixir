@@ -14,14 +14,16 @@
 # package org.allbinary.game.init
 
 defmodule BaseGameInitialization do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameInitializationInterface]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL_BASE_GAME_INITIALIZATION, fn -> BaseGameInitialization.jnew(JR.anew(0, nil), 0) end)
   def jstatic_set_NULL_BASE_GAME_INITIALIZATION(value), do: JR.static_put(__MODULE__, :NULL_BASE_GAME_INITIALIZATION, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :resourceInitializationArray, nil)
     JR.put(this, :portion, 0)
@@ -32,15 +34,22 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
     JR.put(this, :GAME_CHANGABLE_RESOURCES, 0)
     JR.put(this, :gameInitialized, false)
     JR.put(this, :allLoaded, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
-        JR.put(this, :initialized, false)
+        
         JR.put(this, :EARLY_RESOURCES, 0)
         JR.put(this, :GAME_RESOURCES, 1)
         JR.put(this, :EARLY_CHANGABLE_RESOURCES, 2)
         JR.put(this, :GAME_CHANGABLE_RESOURCES, 3)
-        JR.put(this, :gameInitialized, false)
-        JR.put(this, :allLoaded, false)
+        
+        
     nil
   end
 

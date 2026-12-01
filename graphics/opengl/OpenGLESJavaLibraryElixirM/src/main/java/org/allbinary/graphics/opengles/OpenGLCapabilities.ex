@@ -14,13 +14,20 @@
 # package org.allbinary.graphics.opengles
 
 defmodule OpenGLCapabilities do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_initCapabilities), do: GL10
+  def jparam_type(:jm_isExtension), do: OpenGLFeature
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCapabilities.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :CUSTOM_GL_SURFACE_VIEW, false)
@@ -52,6 +59,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.put(this, :glExtensionGPUShader4, false)
     JR.put(this, :glExtensionGPUShader100, false)
     JR.put(this, :vertexBufferObjectSupport, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :CUSTOM_GL_SURFACE_VIEW, true)
         JR.put(this, :stringUtil, StringUtil.jm_getInstance())
@@ -62,7 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
         JR.put(this, :glRenderer, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
         JR.put(this, :glVendor, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
         JR.put(this, :glExtensions, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
-        JR.put(this, :possiblyAccelerated, false)
+        
         JR.put(this, :acceleratedString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
         JR.put(this, :maxTextureSize, 64)
         JR.put(this, :VERSION_1_0, "1.0")
@@ -77,11 +91,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
         JR.put(this, :GL_EXT_GPU_SHADER4, "GL_EXT_gpu_shader4")
         JR.put(this, :glVersion, JR.get(this, :glVersionString))
         JR.put(this, :glInstanceVersion, JR.get(this, :VERSION_UNK))
-        JR.put(this, :glExtensionDrawTexture, false)
-        JR.put(this, :glThreedDrawTexture, false)
-        JR.put(this, :glExtensionGPUShader4, false)
-        JR.put(this, :glExtensionGPUShader100, false)
-        JR.put(this, :vertexBufferObjectSupport, false)
+        
+        
+        
+        
+        
     nil
   end
 
@@ -145,7 +159,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
             JR.lset(f, :openGLImageSpecificFactory, OpenGLImageSpecificFactory.jm_getInstance())
             JR.lset(f, :stringBuffer, StringMaker.jnew())
             JR.put(this, :glVersionString, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_VERSION()]))
-            JR.lset(f, :GL_SHADING_LANGUAGE_VERSION, 0x8b8c)
+            JR.lset(f, :GL_SHADING_LANGUAGE_VERSION, JR.int32(0x8b8c))
             JR.put(this, :glShaderVersionString, JR.call(JR.lget(f, :gl), :jm_glGetString, [JR.lget(f, :GL_SHADING_LANGUAGE_VERSION)]))
             if (JR.get(this, :glShaderVersionString) == nil) do
                 JR.put(this, :glShaderVersionString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
@@ -156,7 +170,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
                     if (JR.lget(f, :startIndex) >= 0) do
                         JR.put(this, :glShaderVersionString, JR.substring(JR.get(this, :glShaderVersionString), JR.int32(JR.lget(f, :startIndex) + 1)))
                     end
-                    JR.put(this, :shaderVersion, String.to_integer(String.trim(JR.call(JR.get(this, :glShaderVersionString), :jm_replace, [JR.get(CommonSeps.jm_getInstance(), :PERIOD), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))))
+                    JR.put(this, :shaderVersion, JR.parse_integer(JR.call(JR.get(this, :glShaderVersionString), :jm_replace, [JR.get(CommonSeps.jm_getInstance(), :PERIOD), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]), 10, 32))
                 end
             catch
                 {:jexception, jexception} ->

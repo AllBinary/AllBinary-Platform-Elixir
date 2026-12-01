@@ -14,7 +14,13 @@
 # package org.allbinary.game.configuration
 
 defmodule GameConfigurationTextInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(:jm_setLabel), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
   def jstatic_set_hashtable(value), do: JR.static_put(__MODULE__, :hashtable, value)
 def jstatic_SIMULATOR_IP(), do: JR.static_get(__MODULE__, :SIMULATOR_IP, fn -> GameConfigurationTextInput.jnew("IP: ", "192.168.1.3") end)
@@ -22,12 +28,17 @@ def jstatic_SIMULATOR_IP(), do: JR.static_get(__MODULE__, :SIMULATOR_IP, fn -> G
 def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn -> GameConfigurationTextInput.jnew("Port: ", "8010") end)
   def jstatic_set_SIMULATOR_PORT(value), do: JR.static_put(__MODULE__, :SIMULATOR_PORT, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :label, nil)
+    JR.put(this, :text, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :label, nil)
-    JR.put(this, :text, nil)
         JR.put(this, :label, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :text, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil

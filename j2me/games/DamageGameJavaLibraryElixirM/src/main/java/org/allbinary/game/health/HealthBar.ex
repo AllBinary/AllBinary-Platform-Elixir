@@ -14,16 +14,27 @@
 # package org.allbinary.game.health
 
 defmodule HealthBar do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [HealthListenerInterface]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationInterface, nil)
+    JR.put(this, :healthInterface, nil)
+    JR.put(this, :allbinaryLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationInterface, nil)
-    JR.put(this, :healthInterface, nil)
-    JR.put(this, :allbinaryLayer, nil)
         
         
         
@@ -61,7 +72,7 @@ defmodule HealthBar do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(JR.get(this, :animationInterface), :jm_onHealthChange, [((JR.call(JR.get(this, :healthInterface), :jm_getHealth, []) * JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, [])) / JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []))])
+        JR.call(JR.get(this, :animationInterface), :jm_onHealthChange, [JR.divide((JR.call(JR.get(this, :healthInterface), :jm_getHealth, []) * JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, [])), JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []))])
     end)
   end
 

@@ -14,11 +14,16 @@
 # package org.allbinary.game.layer
 
 defmodule PathAnimation do
-  def jsuper(), do: Animation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: Animation
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :linePathAnimation, nil)
@@ -27,6 +32,13 @@ defmodule PathAnimation do
     JR.put(this, :startColor, nil)
     JR.put(this, :middleColor, nil)
     JR.put(this, :endColor, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         

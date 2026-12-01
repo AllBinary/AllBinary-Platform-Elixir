@@ -14,15 +14,26 @@
 # package org.allbinary.game.layer.pickup
 
 defmodule IconLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayer
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, fn -> IconLayer.jnew(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), 0, 0) end)
   def jstatic_set_NULL_ICON_LAYER(value), do: JR.static_put(__MODULE__, :NULL_ICON_LAYER, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationInterface, nil)
         
     nil
   end
@@ -41,7 +52,7 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
       JR.lset(f, :animationInterface, p_animationInterface)
       JR.lset(f, :width, p_width)
       JR.lset(f, :height, p_height)
-        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.lget(f, :width), JR.lget(f, :height)), ViewPosition.jm_getInstanceD())
+        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.lget(f, :width), JR.lget(f, :height)), ViewPosition.jm_getInstanceD())
         IconLayer.jinitfields(this)
         JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
     end)

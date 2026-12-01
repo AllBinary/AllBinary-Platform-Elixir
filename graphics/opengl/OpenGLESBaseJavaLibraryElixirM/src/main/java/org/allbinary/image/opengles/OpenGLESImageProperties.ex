@@ -14,11 +14,13 @@
 # package org.allbinary.image.opengles
 
 defmodule OpenGLESImageProperties do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :textureID, 0)
     JR.put(this, :scaleX, 0.0)
@@ -30,12 +32,19 @@ defmodule OpenGLESImageProperties do
     JR.put(this, :greenf, 0.0)
     JR.put(this, :bluef, 0.0)
     JR.put(this, :alphaf, 0.0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :textureID, -1)
         JR.put(this, :scaleX, 1.0)
         JR.put(this, :scaleY, 1.0)
         JR.put(this, :scaleX2, 1.0)
         JR.put(this, :scaleY2, 1.0)
-        JR.put(this, :angle, 0)
+        
         JR.put(this, :redf, 1.0)
         JR.put(this, :greenf, 1.0)
         JR.put(this, :bluef, 1.0)

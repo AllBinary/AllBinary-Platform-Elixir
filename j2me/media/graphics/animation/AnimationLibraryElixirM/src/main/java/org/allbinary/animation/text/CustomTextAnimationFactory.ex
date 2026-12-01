@@ -14,12 +14,15 @@
 # package org.allbinary.animation.text
 
 defmodule CustomTextAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :animationBehaviorFactory, nil)
@@ -30,6 +33,13 @@ defmodule CustomTextAnimationFactory do
     JR.put(this, :dy, 0)
     JR.put(this, :font, nil)
     JR.put(this, :scaleProperties, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
@@ -80,7 +90,7 @@ defmodule CustomTextAnimationFactory do
         JR.put(JR.get(this, :scaleProperties), :scaleHeight, JR.int32(JR.lget(f, :fontSize) - (div(JR.lget(f, :fontSize), 4))))
         JR.put(this, :initScaleHeight, JR.get(JR.get(this, :scaleProperties), :scaleHeight))
         JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
-        JR.put(this, :font, Font.jm_getFont(Font.jstatic_FACE_SYSTEM(), Font.jstatic_STYLE_PLAIN(), JR.get(this, :initScaleHeight)))
+        JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.get(this, :initScaleHeight)))
     end)
   end
 

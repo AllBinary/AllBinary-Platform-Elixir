@@ -14,9 +14,18 @@
 # package org.allbinary.game.configuration
 
 defmodule GameSpeed do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameSpeed.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -43,7 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameSpeed
       f = JR.frame()
       _ = f
         JR.lset(f, :speedGameConfiguration, JR.get(GameConfigurationCentral.jm_getInstance(), :SPEED))
-        throw({:jreturn, (((JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getValue, []), :jm_intValue, [])) + 1))})
+        throw({:jreturn, (JR.add((JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getValue, []), :jm_intValue, [])), 1))})
     end)
   end
 

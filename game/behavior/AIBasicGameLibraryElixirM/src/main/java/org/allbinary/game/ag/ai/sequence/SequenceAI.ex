@@ -14,16 +14,26 @@
 # package org.allbinary.game.ag.ai.sequence
 
 defmodule SequenceAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ArrayAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
 def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Sequence AI" end)
   def jstatic_set_SEQUENCE_AI(value), do: JR.static_put(__MODULE__, :SEQUENCE_AI, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :index, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :index, 0)
-        JR.put(this, :index, 0)
+        
     nil
   end
 
@@ -122,7 +132,7 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
       f = JR.frame()
       _ = f
         JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [ArrayAI.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(ArrayAI, :jm_toString, [this])])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Selected AI: "])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getSelectedArtificialIntelligenceInterface, [])])])
         throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})

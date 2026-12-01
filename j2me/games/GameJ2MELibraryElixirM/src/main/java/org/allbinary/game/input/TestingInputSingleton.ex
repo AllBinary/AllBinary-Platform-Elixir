@@ -14,17 +14,29 @@
 # package org.allbinary.game.input
 
 defmodule TestingInputSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [GameInputInterface]
+  def jparam_type(:jm_initInputProcessorsForTestInput), do: TestInputInterface
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingInputSingleton.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :inputProcessorArray, nil)
+    JR.put(this, :testInputPaintable, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :inputProcessorArray, nil)
-    JR.put(this, :testInputPaintable, nil)
         JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         JR.put(this, :testInputPaintable, NullPaintable.jm_getInstance())
     nil
@@ -75,12 +87,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
       JR.lset(f, :aTestInputInterface, p_aTestInputInterface)
         JR.lset(f, :testInputInterface, JR.lget(f, :aTestInputInterface))
         JR.put(this, :testInputPaintable, JR.lget(f, :testInputInterface))
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_UP(), GameInputProcessor.jnew())
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_DOWN(), GameInputProcessor.jnew())
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_LEFT(), GameInputProcessor.jnew())
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_RIGHT(), GameInputProcessor.jnew())
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM7(), GameInputProcessor.jnew())
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM9(), GameInputProcessor.jnew())
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_UP(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_1.jnew(JR.lget(f, :testInputInterface)))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_DOWN(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_2.jnew(JR.lget(f, :testInputInterface)))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_LEFT(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_3.jnew(JR.lget(f, :testInputInterface)))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_RIGHT(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_4.jnew(JR.lget(f, :testInputInterface)))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM7(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_5.jnew(JR.lget(f, :testInputInterface)))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM9(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_6.jnew(JR.lget(f, :testInputInterface)))
         GameInputProcessorUtil.jm_init(JR.get(this, :inputProcessorArray))
     end)
   end

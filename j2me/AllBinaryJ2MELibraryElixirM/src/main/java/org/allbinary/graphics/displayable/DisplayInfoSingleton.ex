@@ -14,13 +14,18 @@
 # package org.allbinary.graphics.displayable
 
 defmodule DisplayInfoSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: String
+  def jparam_type(:jm_toStringAppend), do: StringMaker
+  def jparam_type(:jm_setScalableListener), do: BaseScalable
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> DisplayInfoSingleton.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonLabels, nil)
@@ -60,6 +65,13 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
     JR.put(this, :FULL, nil)
     JR.put(this, :LAST, nil)
     JR.put(this, :LAST_HALF, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonLabels, CommonLabels.jm_getInstance())
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
@@ -70,17 +82,17 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
         JR.put(this, :last, JR.anew(4, 0, "I"))
         JR.put(this, :lastHalf, JR.anew(4, 0, "I"))
         JR.put(this, :full, JR.anew(4, 0, "I"))
-        JR.put(this, :top, 0)
-        JR.put(this, :left, 0)
-        JR.put(this, :xOffset, 0)
-        JR.put(this, :yOffset, 0)
-        JR.put(this, :scaleLargestTo, 0.0)
+        
+        
+        
+        
+        
         JR.put(this, :WIDTH, 0)
         JR.put(this, :HEIGHT, 1)
         JR.put(this, :CUSTOM_WIDTH, 2)
         JR.put(this, :CUSTOM_HEIGHT, 3)
         JR.put(this, :scalableListener, BaseScalable.jnew())
-        JR.put(this, :displayRatio, 0.0)
+        
         JR.put(this, :ratio, 1.0)
         JR.put(this, :SET_LAST_SIZE_METHOD_NAME, "setLastSize")
         JR.put(this, :FULL_WIDTH, " FullWidth: ")
@@ -221,8 +233,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(this, :FULL_WIDTH)]), :jm_appendint, [JR.lget(f, :aFullWidth)]), :jm_append, [JR.get(this, :FULL_HEIGHT)]), :jm_appendint, [JR.lget(f, :aFullHeight)]), :jm_append, [JR.call(this, :jm_toString, [])]), :jm_toString, []), this, JR.get(this, :SET_LAST_SIZE_METHOD_NAME)])
         JR.lset(f, :operatingSystemInterface, JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []))
         if JR.call(JR.lget(f, :operatingSystemInterface), :jm_isOverScan, []) do
-            JR.lset(f, :aLastWidth, ((JR.lget(f, :aLastWidth) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanXPercent, [])) / 100))
-            JR.lset(f, :aLastHeight, ((JR.lget(f, :aLastHeight) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanYPercent, [])) / 100))
+            JR.lset(f, :aLastWidth, JR.divide((JR.lget(f, :aLastWidth) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanXPercent, [])), 100))
+            JR.lset(f, :aLastHeight, JR.divide((JR.lget(f, :aLastHeight) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanYPercent, [])), 100))
         end
         if JR.call(JR.lget(f, :operatingSystemInterface), :jm_isScalable, []) do
             if JR.call(this, :jm_isPortraitWH, [JR.lget(f, :aLastWidth), JR.lget(f, :aLastHeight)]) do
@@ -372,8 +384,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(this, :UPDATE_FROM_ORIENTATION_CHANGE)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE)])
                 JR.lset(f, :operatingSystemInterface, JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []))
                 if JR.call(JR.lget(f, :operatingSystemInterface), :jm_isOverScan, []) do
-                    JR.lset(f, :aLastWidth, ((JR.lget(f, :aLastWidth) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanXPercent, [])) / 100))
-                    JR.lset(f, :aLastHeight, ((JR.lget(f, :aLastHeight) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanYPercent, [])) / 100))
+                    JR.lset(f, :aLastWidth, JR.divide((JR.lget(f, :aLastWidth) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanXPercent, [])), 100))
+                    JR.lset(f, :aLastHeight, JR.divide((JR.lget(f, :aLastHeight) * JR.call(JR.lget(f, :operatingSystemInterface), :jm_getOverScanYPercent, [])), 100))
                 end
                 if JR.call(JR.lget(f, :operatingSystemInterface), :jm_isScalable, []) do
                     if JR.call(this, :jm_isPortraitWH, [JR.lget(f, :aLastWidth), JR.lget(f, :aLastHeight)]) do

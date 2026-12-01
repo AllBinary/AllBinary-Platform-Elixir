@@ -14,8 +14,13 @@
 # package org.allbinary.logic.util.cache
 
 defmodule AutomaticCacheInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [CacheInterface]
+  def jparam_type(:jm_get), do: Any
+  def jparam_type(_), do: nil
+
 
 
   def jm_get(this, p_key) do

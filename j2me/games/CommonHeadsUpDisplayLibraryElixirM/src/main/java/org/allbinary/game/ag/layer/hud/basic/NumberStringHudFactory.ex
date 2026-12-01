@@ -14,15 +14,24 @@
 # package org.allbinary.game.ag.layer.hud.basic
 
 defmodule NumberStringHudFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.jm_getInstance() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NULL_NUMBER_STRING_HUD, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NULL_NUMBER_STRING_HUD, nil)
         JR.put(this, :NULL_NUMBER_STRING_HUD, JR.call(this, :jm_createHud, []))
     nil
   end

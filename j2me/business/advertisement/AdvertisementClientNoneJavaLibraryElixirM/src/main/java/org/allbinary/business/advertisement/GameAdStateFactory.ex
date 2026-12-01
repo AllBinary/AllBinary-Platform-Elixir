@@ -2,17 +2,27 @@
 # package org.allbinary.business.advertisement
 
 defmodule GameAdStateFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameAdStateFactoryInterface]
+  def jparam_type(:jm_getInstanceForApp), do: SoftwareInformation
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdStateFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameAdStateArray, nil)
+    JR.put(this, :gameAdState, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gameAdStateArray, nil)
-    JR.put(this, :gameAdState, nil)
         JR.put(this, :gameAdStateArray, JR.afrom([GameAdState.jnew(AppNameLicensingAdConfiguration.jnew())]))
         JR.put(this, :gameAdState, JR.aget(JR.get(this, :gameAdStateArray), 0))
     nil

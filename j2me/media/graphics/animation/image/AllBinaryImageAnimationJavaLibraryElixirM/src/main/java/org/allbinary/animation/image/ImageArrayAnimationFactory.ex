@@ -14,17 +14,27 @@
 # package org.allbinary.animation.image
 
 defmodule ImageArrayAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :dx, 0)
     JR.put(this, :dy, 0)
     JR.put(this, :imageArray, nil)
     JR.put(this, :animationBehaviorFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :dx, 0)
         JR.put(this, :dy, 0)
         

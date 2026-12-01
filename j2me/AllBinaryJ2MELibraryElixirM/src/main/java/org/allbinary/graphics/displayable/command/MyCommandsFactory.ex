@@ -14,19 +14,28 @@
 # package org.allbinary.graphics.displayable.command
 
 defmodule MyCommandsFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyCommandsFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NO_COMMAND, nil)
     JR.put(this, :GAUGE_CHANGE, nil)
     JR.put(this, :SET_DISPLAYABLE, nil)
     JR.put(this, :PAUSE_COMMAND, nil)
     JR.put(this, :RESUME_COMMAND, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NO_COMMAND, Command.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), -1, -1))
         JR.put(this, :GAUGE_CHANGE, Command.jnew("GAUGE_CHANGE", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_ITEM(), 1))
         JR.put(this, :SET_DISPLAYABLE, Command.jnew("Display", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 2))

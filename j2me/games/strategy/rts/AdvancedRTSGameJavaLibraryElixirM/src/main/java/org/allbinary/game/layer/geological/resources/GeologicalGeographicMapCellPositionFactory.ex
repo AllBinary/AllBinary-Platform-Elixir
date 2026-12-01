@@ -14,14 +14,25 @@
 # package org.allbinary.game.layer.geological.resources
 
 defmodule GeologicalGeographicMapCellPositionFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GeographicMapCellPositionFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :resourcePerMapCellType, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :resourcePerMapCellType, nil)
         
     nil
   end
@@ -58,7 +69,7 @@ defmodule GeologicalGeographicMapCellPositionFactory do
       JR.lset(f, :width, p_width)
       JR.lset(f, :height, p_height)
         JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :resources, (JR.aget(JR.get(this, :resourcePerMapCellType), JR.call(JR.lget(f, :tiledLayer), :jm_getCell, [JR.lget(f, :i_column), JR.lget(f, :i_row)])) + JR.call(MyRandomFactory.jm_getInstance(), :jm_getAbsoluteNextInt, [1000])))
+        JR.lset(f, :resources, JR.add(JR.aget(JR.get(this, :resourcePerMapCellType), JR.call(JR.lget(f, :tiledLayer), :jm_getCell, [JR.lget(f, :i_column), JR.lget(f, :i_row)])), JR.call(MyRandomFactory.jm_getInstance(), :jm_getAbsoluteNextInt, [1000])))
         throw({:jreturn, GeologicalGeographicMapCellPosition.jnew(JR.lget(f, :i_column), JR.lget(f, :i_row), JR.lget(f, :columns), JR.lget(f, :rows), JR.lget(f, :width), JR.lget(f, :height), GeologicalResource.jnew(JR.lget(f, :resources)))})
     end)
   end

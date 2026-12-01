@@ -14,11 +14,19 @@
 # package org.allbinary.game.input.form
 
 defmodule RTSFormInput do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_process), do: AllBinaryLayerManager
+  def jparam_type(:jm_setSelectedGeographicCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_setSelectedStickyItem), do: ABCustomItem
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :groupCommonFactory, nil)
@@ -29,14 +37,21 @@ defmodule RTSFormInput do
     JR.put(this, :stickyItemSelected, false)
     JR.put(this, :selectedStickyItemIndex, 0)
     JR.put(this, :selectedStickyItem, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
         JR.put(this, :newUnconstructedRTSLayerInterfaceArray, JR.anew(7, nil))
         
         JR.put(this, :selectedGeographicCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
-        JR.put(this, :stickyItemSelected, false)
-        JR.put(this, :selectedStickyItemIndex, 0)
+        
+        
         JR.put(this, :selectedStickyItem, ABCustomItem.jm_getNullInstance())
     nil
   end

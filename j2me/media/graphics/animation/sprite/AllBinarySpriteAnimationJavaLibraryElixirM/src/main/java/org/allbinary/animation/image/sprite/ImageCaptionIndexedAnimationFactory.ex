@@ -14,12 +14,15 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule ImageCaptionIndexedAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :animationFactoryImageScaleUtil, nil)
     JR.put(this, :animationFactorySpriteScaleUtil, nil)
@@ -35,6 +38,13 @@ defmodule ImageCaptionIndexedAnimationFactory do
     JR.put(this, :soundInterface, nil)
     JR.put(this, :scaleProperties, nil)
     JR.put(this, :animationBehaviorFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :animationFactoryImageScaleUtil, AnimationFactoryImageScaleUtil.jm_getInstance())
         JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
         

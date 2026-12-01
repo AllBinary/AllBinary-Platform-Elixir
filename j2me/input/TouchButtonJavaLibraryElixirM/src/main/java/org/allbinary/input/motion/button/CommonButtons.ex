@@ -14,17 +14,26 @@
 # package org.allbinary.input.motion.button
 
 defmodule CommonButtons do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonButtons.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :STANDARD_BUTTON_SIZE, 0)
+    JR.put(this, :NORMAL_BUTTON, nil)
+    JR.put(this, :LARGE_BUTTON, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :STANDARD_BUTTON_SIZE, 0)
-    JR.put(this, :NORMAL_BUTTON, nil)
-    JR.put(this, :LARGE_BUTTON, nil)
         
         
         
@@ -56,8 +65,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonBut
         JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.lset(f, :commonButtonSize, 128)
         JR.jwhile(fn -> (JR.lget(f, :commonButtonSize) > 64) end, fn ->
-            JR.lset(f, :totalColumns, (JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) / JR.lget(f, :commonButtonSize)))
-            JR.lset(f, :totalRows, (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) / JR.lget(f, :commonButtonSize)))
+            JR.lset(f, :totalColumns, JR.divide(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []), JR.lget(f, :commonButtonSize)))
+            JR.lset(f, :totalRows, JR.divide(JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []), JR.lget(f, :commonButtonSize)))
             JR.lset(f, :max, JR.lget(f, :totalColumns))
             if (JR.lget(f, :totalRows) > JR.lget(f, :max)) do
                 JR.lset(f, :max, JR.lget(f, :totalRows))
@@ -68,8 +77,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonBut
             JR.lset(f, :commonButtonSize, Bitwise.bsr(JR.lget(f, :commonButtonSize), 1))
         end)
         JR.put(this, :STANDARD_BUTTON_SIZE, JR.lget(f, :commonButtonSize))
-        JR.put(this, :NORMAL_BUTTON, Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.get(this, :STANDARD_BUTTON_SIZE), JR.get(this, :STANDARD_BUTTON_SIZE)))
-        JR.put(this, :LARGE_BUTTON, Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.int32(Bitwise.bsl(JR.get(this, :STANDARD_BUTTON_SIZE), 1)), JR.int32(Bitwise.bsl(JR.get(this, :STANDARD_BUTTON_SIZE), 1))))
+        JR.put(this, :NORMAL_BUTTON, GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.get(this, :STANDARD_BUTTON_SIZE), JR.get(this, :STANDARD_BUTTON_SIZE)))
+        JR.put(this, :LARGE_BUTTON, GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.int32(Bitwise.bsl(JR.get(this, :STANDARD_BUTTON_SIZE), 1)), JR.int32(Bitwise.bsl(JR.get(this, :STANDARD_BUTTON_SIZE), 1))))
     end)
   end
 end

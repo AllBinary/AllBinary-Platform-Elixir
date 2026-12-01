@@ -14,7 +14,16 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -46,7 +55,7 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
       f = JR.frame()
       _ = f
       JR.lset(f, :level, p_level)
-        TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jm_initImageCache(this, OpenGLImageCacheFactory.jm_getInstance(), JR.lget(f, :level))
+        JR.scall(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, :jm_initImageCache, [this, OpenGLImageCacheFactory.jm_getInstance(), JR.lget(f, :level)])
     end)
   end
 

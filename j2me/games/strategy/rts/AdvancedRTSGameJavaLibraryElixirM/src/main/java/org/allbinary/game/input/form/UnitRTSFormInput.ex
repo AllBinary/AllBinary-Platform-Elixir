@@ -13,16 +13,28 @@
 # package org.allbinary.game.input.form
 
 defmodule UnitRTSFormInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RTSFormInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(_), do: nil
+
 def jstatic_DECAL_ID(), do: JR.static_get(__MODULE__, :DECAL_ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [23]) end)
   def jstatic_set_DECAL_ID(value), do: JR.static_put(__MODULE__, :DECAL_ID, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :noMoneyGameNotificationEvent, nil)
+    JR.put(this, :newUnitGameNotificationEvent, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :noMoneyGameNotificationEvent, nil)
-    JR.put(this, :newUnitGameNotificationEvent, nil)
         
         
     nil
@@ -57,7 +69,7 @@ def jstatic_DECAL_ID(), do: JR.static_get(__MODULE__, :DECAL_ID, fn -> JR.call(S
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        RTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(RTSFormInput, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.call(JR.get(this, :noMoneyGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
@@ -76,7 +88,7 @@ def jstatic_DECAL_ID(), do: JR.static_get(__MODULE__, :DECAL_ID, fn -> JR.call(S
       JR.lset(f, :layerManager, p_layerManager)
       JR.lset(f, :item, p_item)
       JR.lset(f, :itemIndex, p_itemIndex)
-        RTSFormInput.jm_process(this, JR.lget(f, :layerManager))
+        JR.scall(RTSFormInput, :jm_process, [this, JR.lget(f, :layerManager)])
         JR.lset(f, :associatedRtsLayer2, JR.lget(f, :associatedRtsLayer))
         JR.lset(f, :geographicMapCellPositionArea, JR.get(JR.lget(f, :associatedRtsLayer2), :geographicMapCellPositionAreaBase))
         JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionArea), :jm_getNextSurroundingGeographicMapCellPosition, []))

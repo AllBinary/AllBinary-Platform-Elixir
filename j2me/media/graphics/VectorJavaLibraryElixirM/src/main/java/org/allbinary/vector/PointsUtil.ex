@@ -14,9 +14,18 @@
 # package org.allbinary.vector
 
 defmodule PointsUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -63,8 +72,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
             JR.lset(f, :index2, 0)
             JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
                 if (JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 0) != 1000) do
-                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 0, (JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 0) + JR.lget(f, :x)))
-                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 1, (JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 1) + JR.lget(f, :y)))
+                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 0, JR.add(JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 0), JR.lget(f, :x)))
+                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 1, JR.add(JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 1), JR.lget(f, :y)))
                 else
                     JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 0, 1000)
                     JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 1, 1000)
@@ -100,8 +109,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
         JR.lset(f, :index2, 0)
         JR.jfor(fn -> (JR.lget(f, :index2) < JR.alength(JR.lget(f, :points))) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
             if (JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 0) != 1000) do
-                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 0, (JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 0) + JR.lget(f, :x)))
-                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 1, (JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 1) + JR.lget(f, :y)))
+                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 0, JR.add(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 0), JR.lget(f, :x)))
+                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 1, JR.add(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 1), JR.lget(f, :y)))
             else
                 JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 0, 1000)
                 JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 1, 1000)

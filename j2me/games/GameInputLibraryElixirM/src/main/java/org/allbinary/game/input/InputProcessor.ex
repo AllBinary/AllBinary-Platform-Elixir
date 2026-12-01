@@ -14,13 +14,22 @@
 # package org.allbinary.game.input
 
 defmodule InputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameInputStrings, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gameInputStrings, nil)
         JR.put(this, :gameInputStrings, GameInputStrings.jm_getInstance())
     nil
   end

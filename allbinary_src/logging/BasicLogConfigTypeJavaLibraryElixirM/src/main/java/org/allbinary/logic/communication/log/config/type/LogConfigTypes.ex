@@ -14,9 +14,18 @@
 # package org.allbinary.logic.communication.log.config.type
 
 defmodule LogConfigTypes do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_LOGGING(), do: JR.static_get(__MODULE__, :LOGGING, fn -> BasicArrayListD.jnew() end)
   def jstatic_set_LOGGING(value), do: JR.static_put(__MODULE__, :LOGGING, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

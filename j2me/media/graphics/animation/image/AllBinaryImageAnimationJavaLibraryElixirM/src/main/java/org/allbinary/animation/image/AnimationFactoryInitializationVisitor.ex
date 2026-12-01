@@ -14,11 +14,13 @@
 # package org.allbinary.animation.image
 
 defmodule AnimationFactoryInitializationVisitor do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :width, 0)
     JR.put(this, :height, 0)
@@ -26,12 +28,19 @@ defmodule AnimationFactoryInitializationVisitor do
     JR.put(this, :dy, 0)
     JR.put(this, :originalDx, 0)
     JR.put(this, :originalDy, 0)
-        JR.put(this, :width, 0)
-        JR.put(this, :height, 0)
-        JR.put(this, :dx, 0)
-        JR.put(this, :dy, 0)
-        JR.put(this, :originalDx, 0)
-        JR.put(this, :originalDy, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
     nil
   end
 

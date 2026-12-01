@@ -14,15 +14,28 @@
 # package org.allbinary.game.layer.hud.basic
 
 defmodule LapWidget do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicHud
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_update), do: LapInfo
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :LAP_STR, nil)
+    JR.put(this, :OF_STR, nil)
+    JR.put(this, :string, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :LAP_STR, nil)
-    JR.put(this, :OF_STR, nil)
-    JR.put(this, :string, nil)
         JR.put(this, :LAP_STR, "Lap ")
         JR.put(this, :OF_STR, " of ")
         JR.put(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
@@ -74,7 +87,7 @@ defmodule LapWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        BasicHud.jm_paintString(this, JR.lget(f, :graphics), JR.get(this, :string))
+        JR.scall(BasicHud, :jm_paintString, [this, JR.lget(f, :graphics), JR.get(this, :string)])
     end)
   end
 end

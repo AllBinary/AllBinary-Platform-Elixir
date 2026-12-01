@@ -15,18 +15,31 @@
 
 #1.4.2
 defmodule PathFindingInfoFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasePathFindingInfoFactory
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_initMax, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindingInfoFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 def jstatic_MAX(), do: JR.static_get(__MODULE__, :MAX, fn -> 32768 end)
   def jstatic_set_MAX(value), do: JR.static_put(__MODULE__, :MAX, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :pathFindingInfo, nil)
+    JR.put(this, :pathFinder, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :pathFindingInfo, nil)
-    JR.put(this, :pathFinder, nil)
         
         
     nil
@@ -97,7 +110,7 @@ def jstatic_MAX(), do: JR.static_get(__MODULE__, :MAX, fn -> 32768 end)
       JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
       JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
       JR.lset(f, :mapArray, p_mapArray)
-        BasePathFindingInfoFactory.jm_init(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray))
+        JR.scall(BasePathFindingInfoFactory, :jm_init, [this, JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray)])
         JR.call(this, :jm_buildPathFindingNodes, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray)])
     end)
   end

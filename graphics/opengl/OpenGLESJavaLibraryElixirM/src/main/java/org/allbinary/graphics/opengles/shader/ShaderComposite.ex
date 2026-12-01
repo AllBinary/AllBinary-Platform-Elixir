@@ -14,11 +14,16 @@
 # package org.allbinary.graphics.opengles.shader
 
 defmodule ShaderComposite do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: GL10
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :disableProgramShaderOpenGLProcessor, nil)
     JR.put(this, :requiresOpenGLVersion, nil)
@@ -43,6 +48,13 @@ defmodule ShaderComposite do
     JR.put(this, :uniformCameraPositionOpenGLProcessor, nil)
     JR.put(this, :uniformTextureUnitOpenGLProcessor, nil)
     JR.put(this, :programHandle, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -65,7 +77,7 @@ defmodule ShaderComposite do
         JR.put(this, :uniformLightColorOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
         JR.put(this, :uniformCameraPositionOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
         JR.put(this, :uniformTextureUnitOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
-        JR.put(this, :programHandle, 0)
+        
     nil
   end
 

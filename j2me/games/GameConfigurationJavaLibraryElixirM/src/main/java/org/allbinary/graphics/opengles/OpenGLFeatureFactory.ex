@@ -14,13 +14,15 @@
 # package org.allbinary.graphics.opengles
 
 defmodule OpenGLFeatureFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLFeatureFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :OPENGL_OPTIONS, nil)
     JR.put(this, :OPENGL, nil)
@@ -44,6 +46,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLFea
     JR.put(this, :OPENGL_COMPLEX_OBJECT3D_PROCESSOR, nil)
     JR.put(this, :OPENGL_SIMPLE_TEXTURE_PROCESSOR, nil)
     JR.put(this, :OPENGL_COMPLEX_TEXTURE_PROCESSOR, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :OPENGL_OPTIONS, OpenGLFeature.jnew("OpenGL Options"))
         JR.put(this, :OPENGL, OpenGLFeature.jnew("OpenGL"))
         JR.put(this, :OPENGL_SURFACE_VIEW, OpenGLFeature.jnew("GLSurfaceView"))

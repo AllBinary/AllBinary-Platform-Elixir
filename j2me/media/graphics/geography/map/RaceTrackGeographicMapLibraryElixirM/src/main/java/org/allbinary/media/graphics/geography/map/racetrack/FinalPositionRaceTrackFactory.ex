@@ -14,11 +14,24 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule FinalPositionRaceTrackFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_reset, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_FIRST_POSITION(), do: JR.static_get(__MODULE__, :FIRST_POSITION, fn -> 1 end)
   def jstatic_set_FIRST_POSITION(value), do: JR.static_put(__MODULE__, :FIRST_POSITION, value)
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> FinalPositionRaceTrackFactory.jstatic_FIRST_POSITION() end)
   def jstatic_set_index(value), do: JR.static_put(__MODULE__, :index, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

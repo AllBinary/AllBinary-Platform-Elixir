@@ -14,13 +14,22 @@
 # package org.allbinary.game.layer.special
 
 defmodule CollidableDestroyableDamageableBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollidableBaseBehavior
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :damageUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :damageUtil, nil)
         JR.put(this, :damageUtil, DamageUtil.jm_getInstance())
     nil
   end
@@ -51,7 +60,7 @@ defmodule CollidableDestroyableDamageableBehavior do
       JR.lset(f, :ownerLayer, p_ownerLayer)
       JR.lset(f, :collisionLayer, p_collisionLayer)
         if (JR.aget(JR.call(JR.lget(f, :ownerLayer), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(JR.lget(f, :collisionLayer), :jm_getGroupInterface, []), 0)) do
-            throw({:jreturn, CollidableBaseBehavior.jm_isCollision(this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer))})
+            throw({:jreturn, JR.scall(CollidableBaseBehavior, :jm_isCollision, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer)])})
         end
         throw({:jreturn, false})
     end)

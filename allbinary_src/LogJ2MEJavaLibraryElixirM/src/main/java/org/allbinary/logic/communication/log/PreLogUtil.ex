@@ -15,9 +15,18 @@
 
 #ActualPlatform
 defmodule PreLogUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "org.allbinary: " end)
   def jstatic_set_LOG_SUCCESS(value), do: JR.static_put(__MODULE__, :LOG_SUCCESS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

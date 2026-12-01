@@ -14,20 +14,31 @@
 # package org.allbinary.graphics
 
 defmodule Line do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_setP1), do: GPoint
+  def jparam_type(:jm_setP2), do: GPoint
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :p1, nil)
     JR.put(this, :p2, nil)
     JR.put(this, :deltaX, 0.0)
     JR.put(this, :deltaY, 0.0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
-        JR.put(this, :deltaX, 0.0)
-        JR.put(this, :deltaY, 0.0)
+        
+        
     nil
   end
 

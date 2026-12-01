@@ -14,7 +14,16 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule CanvasUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -47,19 +56,19 @@ defmodule CanvasUtil do
       _ = f
       JR.lset(f, :key, p_key)
         JR.lset(f, :commonPhoneStrings, CommonPhoneStrings.jm_getInstance())
-        if (JR.lget(f, :key) == Canvas.jstatic_UP()) do
+        if (JR.lget(f, :key) == MidpCanvas.jstatic_UP()) do
             throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :UP)})
         else
-            if (JR.lget(f, :key) == Canvas.jstatic_DOWN()) do
+            if (JR.lget(f, :key) == MidpCanvas.jstatic_DOWN()) do
             throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :DOWN)})
         else
-            if (JR.lget(f, :key) == Canvas.jstatic_RIGHT()) do
+            if (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT()) do
             throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :RIGHT)})
         else
-            if (JR.lget(f, :key) == Canvas.jstatic_LEFT()) do
+            if (JR.lget(f, :key) == MidpCanvas.jstatic_LEFT()) do
             throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :LEFT)})
         else
-            if (JR.lget(f, :key) == Canvas.jstatic_FIRE()) do
+            if (JR.lget(f, :key) == MidpCanvas.jstatic_FIRE()) do
             throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :FIRE)})
         end
         end

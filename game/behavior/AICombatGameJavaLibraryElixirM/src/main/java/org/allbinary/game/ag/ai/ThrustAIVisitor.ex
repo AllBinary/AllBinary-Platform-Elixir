@@ -14,14 +14,24 @@
 # package org.allbinary.game.ag.ai
 
 defmodule ThrustAIVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Visitor
+  def jparam_type(:jm_visit), do: Any
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :TRUE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :TRUE, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :TRUE, JR.get(BooleanFactory.jm_getInstance(), :TRUE))
     nil
@@ -53,7 +63,7 @@ defmodule ThrustAIVisitor do
       JR.lset(f, :anyType, p_anyType)
         try do
             JR.lset(f, :basicAI, JR.lget(f, :anyType))
-            JR.call(JR.lget(f, :basicAI), :jm_processKeyAI, [Canvas.jstatic_UP()])
+            JR.call(JR.lget(f, :basicAI), :jm_processKeyAI, [MidpCanvas.jstatic_UP()])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

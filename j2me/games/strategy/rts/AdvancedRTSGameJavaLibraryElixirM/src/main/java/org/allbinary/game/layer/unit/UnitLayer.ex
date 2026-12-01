@@ -14,8 +14,31 @@
 # package org.allbinary.game.layer.unit
 
 defmodule UnitLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AdvancedRTSGameLayer
   def jinterfaces(), do: [BuildingEventListenerInterface, TrackingEventListenerInterface]
+  def jstatic_method?(:jm_getStaticType, 0), do: true
+  def jstatic_method?(:jm_getPartialpositionlist, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_updateWaypointBehavior), do: BasicGeographicMap
+  def jparam_type(:jm_construct), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_setClosestGeographicMapCellHistory), do: BasicArrayList
+  def jparam_type(:jm_onMovement), do: TrackingEvent
+  def jparam_type(:jm_onMovementFound), do: TrackingEvent
+  def jparam_type(:jm_processBuiltTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_teleportTo), do: GeographicMapCellPosition
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_accelerate), do: BasicDecimal
+  def jparam_type(:jm_fireAll), do: AllBinaryLayerManager
+  def jparam_type(:jm_trackTo), do: String
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_onBuildingEvent), do: RTSLayerEvent
+  def jparam_type(:jm_handleCost), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_partialPositionList(), do: JR.static_get(__MODULE__, :partialPositionList, fn -> BasicArrayListS.jnew(4) end)
   def jstatic_set_partialPositionList(value), do: JR.static_put(__MODULE__, :partialPositionList, value)
 def jstatic_SENSOR_RANGE_MULTIPLIER(), do: JR.static_get(__MODULE__, :SENSOR_RANGE_MULTIPLIER, fn -> 6 end)
@@ -23,9 +46,7 @@ def jstatic_SENSOR_RANGE_MULTIPLIER(), do: JR.static_get(__MODULE__, :SENSOR_RAN
 def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
   def jstatic_set_MOVE(value), do: JR.static_put(__MODULE__, :MOVE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :groupCommonFactory, nil)
@@ -57,6 +78,13 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
     JR.put(this, :steeringInsideGeographicMapCellPosition, nil)
     JR.put(this, :sensorGeographicMapCellPositionList, nil)
     JR.put(this, :CAPITAL_EVENT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
         JR.put(this, :layerPartialCellPositionsUtil, LayerPartialCellPositionsUtil.jm_getInstance())
@@ -68,9 +96,9 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
         JR.put(this, :accelerationBasicDecimal, BasicDecimal.jnew(1600))
         JR.put(this, :decelerationBasicDecimal, BasicDecimal.jnew(-1000))
         
-        JR.put(this, :damageFloaters, nil)
-        JR.put(this, :damageFloatersPaintableInterface, nil)
-        JR.put(this, :healthBar, nil)
+        
+        
+        
         
         
         JR.put(this, :resourceAnimation, JR.call(NullIndexedAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
@@ -80,7 +108,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
         
         
         JR.put(this, :resourceLoad, 0)
-        JR.put(this, :weaponRange, 0)
+        
         JR.put(this, :rtsLogHelper, RTSLayerLogHelper.jm_getInstance())
         
         JR.put(this, :movementAngle, JR.get(JR.get(this, :angleFactory), :NOT_ANGLE))
@@ -164,7 +192,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        AdvancedRTSGameLayer.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(AdvancedRTSGameLayer, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.call(JR.get(this, :initPathAnimation), :jm_setAllBinaryGameLayerManager, [JR.lget(f, :allBinaryGameLayerManager)])
     end)
   end
@@ -184,7 +212,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
         JR.lset(f, :features, Features.jm_getInstance())
         JR.lset(f, :waypoint, (if J2MEUtil.jm_isHTML(), do: MultipassNoCacheWaypoint.jnew(this, AttackSound.jm_getInstance()), else: NoCacheWaypoint.jnew(this, AttackSound.jm_getInstance())))
         JR.call(JR.call(this, :jm_getWaypointBehavior, []), :jm_setWaypoint, [JR.lget(f, :waypoint)])
-        AdvancedRTSGameLayer.jm_updateWaypointBehavior(this, JR.lget(f, :geographicMapInterface))
+        JR.scall(AdvancedRTSGameLayer, :jm_updateWaypointBehavior, [this, JR.lget(f, :geographicMapInterface)])
         JR.call(this, :jm_initRangeHack, [])
     end)
   end
@@ -196,7 +224,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       f = JR.frame()
       _ = f
       JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-        AdvancedRTSGameLayer.jm_construct(this, JR.lget(f, :rtsPlayerLayerInterface))
+        JR.scall(AdvancedRTSGameLayer, :jm_construct, [this, JR.lget(f, :rtsPlayerLayerInterface)])
         JR.call(TrackingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
         JR.call(WaypointEventHandlerFactory.jm_getInstance(JR.aget(JR.call(this, :jm_getGroupInterface, []), 0)), :jm_addListenerInterface, [JR.call(this, :jm_getUnitWaypointBehavior, [])])
         JR.call(BuildingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
@@ -220,7 +248,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
             JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
             JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
             JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-            JR.lset(f, :totalCells, (((JR.lget(f, :sensorRange) / JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []))) / 2))
+            JR.lset(f, :totalCells, JR.divide((JR.divide(JR.lget(f, :sensorRange), JR.call(JR.lget(f, :tiledLayer), :jm_getCellHeight, []))), 2))
             JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
             JR.lset(f, :column, JR.call(JR.lget(f, :currentGeographicMapCellPosition), :jm_getColumn, []))
             JR.lset(f, :row, JR.call(JR.lget(f, :currentGeographicMapCellPosition), :jm_getRow, []))
@@ -271,7 +299,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       f = JR.frame()
       _ = f
         JR.put(this, :pathAnimation, JR.get(this, :initPathAnimation))
-        AdvancedRTSGameLayer.jm_select(this)
+        JR.scall(AdvancedRTSGameLayer, :jm_select, [this])
     end)
   end
 
@@ -282,7 +310,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       f = JR.frame()
       _ = f
         JR.put(this, :pathAnimation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
-        AdvancedRTSGameLayer.jm_deselect(this)
+        JR.scall(AdvancedRTSGameLayer, :jm_deselect, [this])
     end)
   end
 
@@ -293,7 +321,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       f = JR.frame()
       _ = f
       JR.lset(f, :selected, p_selected)
-        AdvancedRTSGameLayer.jm_setSelected(this, JR.lget(f, :selected))
+        JR.scall(AdvancedRTSGameLayer, :jm_setSelected, [this, JR.lget(f, :selected)])
         if JR.lget(f, :selected) do
             if JR.get(this, :debug) do
                 JR.put(this, :rtsLogHelper, RTSLayerSelectedLogHelper.jm_getInstance())
@@ -429,7 +457,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
                 JR.call(this, :jm_setReadyForExplosion, [true])
             end
         else
-            AdvancedRTSGameLayer.jm_processBuiltTick(this, JR.lget(f, :allBinaryLayerManager))
+            JR.scall(AdvancedRTSGameLayer, :jm_processBuiltTick, [this, JR.lget(f, :allBinaryLayerManager)])
         end
         JR.call(JR.get(this, :captionAnimationHelper), :jm_tick, [])
         JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_processTick, [JR.lget(f, :allBinaryLayerManager)])
@@ -456,7 +484,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       _ = f
         JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-        JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [(JR.get(this, :x) + JR.call(this, :jm_getHalfWidth, [])), (JR.get(this, :y) + JR.call(this, :jm_getHalfHeight, []))]))
+        JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [JR.add(JR.get(this, :x), JR.call(this, :jm_getHalfWidth, [])), JR.add(JR.get(this, :y), JR.call(this, :jm_getHalfHeight, []))]))
         JR.lset(f, :raceTrackGeographicMap, JR.lget(f, :geographicMapInterface))
         if !JR.call(JR.lget(f, :raceTrackGeographicMap), :jm_isValid, [JR.lget(f, :geographicMapCellPosition)]) do
             throw({:jexception, JR.exception("Exception", "Position is not really on the map: " <> JR.str(JR.lget(f, :geographicMapCellPosition)))})
@@ -543,7 +571,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
         JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_POUND(), JR.aget(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM0()))
         JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_DOWN(), SpecialDownGameInputProcessor.jnew(this))
         JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_UP(), SpecialUpGameInputProcessor.jnew(this))
-        AdvancedRTSGameLayer.jm_initInputProcessors(this)
+        JR.scall(AdvancedRTSGameLayer, :jm_initInputProcessors, [this])
     end)
   end
 
@@ -587,7 +615,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       _ = f
       JR.lset(f, :layerManager, p_layerManager)
         JR.lset(f, :angleInfo, JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_getAngleInfoP, []))
-        JR.lset(f, :angle, JR.int32(((JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []) + JR.get(this, :slightAngle)))))
+        JR.lset(f, :angle, JR.int32((JR.add(JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []), JR.get(this, :slightAngle)))))
         JR.call(JR.get(this, :hashtable), :jm_put, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.int32(JR.call(JR.call(AngleFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :angle)]), :jm_getValue, []))])])
         JR.lset(f, :salvoInterface, JR.aget(JR.call(this, :jm_getPartInterfaceArray, []), 0))
         JR.call(JR.lget(f, :salvoInterface), :jm_process, [JR.lget(f, :layerManager), JR.int16(JR.lget(f, :angle)), JR.int16(90)])
@@ -601,7 +629,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       f = JR.frame()
       _ = f
         if (JR.call(this, :jm_getLevel, []) > 1) do
-            AdvancedRTSGameLayer.jm_downgrade(this)
+            JR.scall(AdvancedRTSGameLayer, :jm_downgrade, [this])
         end
     end)
   end
@@ -612,7 +640,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       _ = this
       f = JR.frame()
       _ = f
-        AdvancedRTSGameLayer.jm_upgrade(this)
+        JR.scall(AdvancedRTSGameLayer, :jm_upgrade, [this])
         JR.call(this, :jm_initRangeHack, [])
     end)
   end
@@ -638,8 +666,8 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
         JR.lset(f, :waypointBehaviorBase, JR.get(this, :waypointBehaviorBase))
         JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, JR.call(JR.lget(f, :waypointBehaviorBase), :jm_getNextUnvisitedPathGeographicMapCellPosition, []))
         JR.lset(f, :point, JR.call(JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition), :jm_getMidPoint, []))
-        JR.lset(f, :dx, (((JR.call(this, :jm_getXP, []) + JR.call(this, :jm_getHalfWidth, []))) - JR.call(JR.lget(f, :point), :jm_getX, [])))
-        JR.lset(f, :dy, (((JR.call(this, :jm_getYP, []) + JR.call(this, :jm_getHalfHeight, []))) - JR.call(JR.lget(f, :point), :jm_getY, [])))
+        JR.lset(f, :dx, ((JR.add(JR.call(this, :jm_getXP, []), JR.call(this, :jm_getHalfWidth, []))) - JR.call(JR.lget(f, :point), :jm_getX, [])))
+        JR.lset(f, :dy, ((JR.add(JR.call(this, :jm_getYP, []), JR.call(this, :jm_getHalfHeight, []))) - JR.call(JR.lget(f, :point), :jm_getY, [])))
         JR.call(JR.get(this, :rtsLogHelper), :jm_trackTo, [this, JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition), JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :reason)])
         JR.call(this, :jm_trackToDXY, [JR.lget(f, :dx), JR.lget(f, :dy)])
     end)
@@ -865,8 +893,8 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
                 if (JR.lget(f, :cellPosition) == JR.get(JR.get(this, :cellPositionFactory), :NONE)) do
                     JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
                     JR.lset(f, :tiledLayerUtil, TiledLayerUtil.jm_getInstance())
-                    JR.lset(f, :x, (JR.get(this, :x) + JR.int32(JR.lget(f, :velocityXScaled))))
-                    JR.lset(f, :y, (JR.get(this, :y) + JR.int32(JR.lget(f, :velocityYScaled))))
+                    JR.lset(f, :x, JR.add(JR.get(this, :x), JR.int32(JR.lget(f, :velocityXScaled))))
+                    JR.lset(f, :y, JR.add(JR.get(this, :y), JR.int32(JR.lget(f, :velocityYScaled))))
                     JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(this, :jm_getWidth, [])]))
                     JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(this, :jm_getHeight, [])]))
                     JR.call(this, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :z)])
@@ -912,7 +940,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       _ = f
       JR.lset(f, :graphics, p_graphics)
         if JR.call(this, :jm_isVisible, []) do
-            AdvancedRTSGameLayer.jm_paint(this, JR.lget(f, :graphics))
+            JR.scall(AdvancedRTSGameLayer, :jm_paint, [this, JR.lget(f, :graphics)])
             JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
             JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
             JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
@@ -958,7 +986,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       _ = f
       JR.lset(f, :damage, p_damage)
       JR.lset(f, :damageType, p_damageType)
-        AdvancedRTSGameLayer.jm_damage(this, JR.lget(f, :damage), JR.lget(f, :damageType))
+        JR.scall(AdvancedRTSGameLayer, :jm_damage, [this, JR.lget(f, :damage), JR.lget(f, :damageType)])
         JR.call(JR.get(this, :damageFloaters), :jm_add, [JR.lget(f, :damage)])
         if (JR.lget(f, :damage) > 0) do
             JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_damage, [JR.lget(f, :damage)])
@@ -989,7 +1017,7 @@ def jstatic_MOVE(), do: JR.static_get(__MODULE__, :MOVE, fn -> "Moving" end)
       _ = f
       JR.lset(f, :destroyed, p_destroyed)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "setDestroyed"])
-        AdvancedRTSGameLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        JR.scall(AdvancedRTSGameLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(WaypointEventHandlerFactory.jm_getInstance(JR.aget(JR.call(this, :jm_getGroupInterface, []), 0)), :jm_removeListener, [JR.call(this, :jm_getUnitWaypointBehavior, [])])
             JR.call(TrackingEventHandler.jm_getInstance(), :jm_removeListener, [this])

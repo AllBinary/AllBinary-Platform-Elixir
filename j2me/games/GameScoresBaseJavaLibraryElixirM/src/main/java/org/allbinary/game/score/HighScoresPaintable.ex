@@ -14,12 +14,19 @@
 # package org.allbinary.game.score
 
 defmodule HighScoresPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [ColorChangeListener, UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_setHighScores), do: HighScores
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :myFontProcessor, nil)
@@ -27,12 +34,19 @@ defmodule HighScoresPaintable do
     JR.put(this, :highScores, nil)
     JR.put(this, :anchor, 0)
     JR.put(this, :charHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         JR.put(this, :highScores, NullHighScoresSingletonFactory.jm_getInstance())
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :charHeight, 0)
+        
     nil
   end
 

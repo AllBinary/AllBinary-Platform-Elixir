@@ -14,17 +14,29 @@
 # package org.allbinary.media.graphics.geography.map.platform
 
 defmodule BasicPlatormGeographicMapCellTypeFactory do
-  def jsuper(), do: GeographicMapCellTypeFactory
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: GeographicMapCellTypeFactory
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isPath), do: GeographicMapCellType
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :enumerationUtil, nil)
     JR.put(this, :BLOCK_CELL_TYPE, nil)
     JR.put(this, :JUMP_THRU_CELL_TYPE, nil)
     JR.put(this, :LADDER_CELL_TYPE, nil)
     JR.put(this, :maxTileId, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
         
         

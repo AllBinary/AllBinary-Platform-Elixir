@@ -14,10 +14,27 @@
 # package org.allbinary.game.layer
 
 defmodule NullPathFindingLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathFindingLayerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_handleCost), do: PathFindingLayerInterface
+  def jparam_type(:jm_setTarget), do: PathFindingLayerInterface
+  def jparam_type(:jm_getMoveOutOfBuildAreaPath), do: GeographicMapCellPosition
+  def jparam_type(:jm_setClosestGeographicMapCellHistory), do: BasicArrayList
+  def jparam_type(:jm_teleportTo), do: GeographicMapCellPosition
+  def jparam_type(:jm_trackTo), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_LAYER, fn -> NullPathFindingLayer.jnew() end)
   def jstatic_set_NULL_PATH_FINDING_LAYER(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_LAYER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

@@ -14,8 +14,14 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule GameCanvasRunnableInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [RunnableInterface, PaintableInterface, ItemStateListener, GameStateCompositeInterface]
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_setLoadStateHashtable), do: ABHashtable
+  def jparam_type(_), do: nil
+
 
 
   def jm_getTitle(this) do

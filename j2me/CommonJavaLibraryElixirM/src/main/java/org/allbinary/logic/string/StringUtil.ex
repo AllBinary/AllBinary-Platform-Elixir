@@ -14,13 +14,17 @@
 # package org.allbinary.logic.string
 
 defmodule StringUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getNonNull), do: String
+  def jparam_type(:jm_toString), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :INIT_STRING, nil)
     JR.put(this, :NULL_STRING, nil)
@@ -28,6 +32,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUti
     JR.put(this, :ONE_EMPTY_STRING_ARRAY, nil)
     JR.put(this, :ONE_EMPTY_STRING_ARRAY_OF_ARRAYS, nil)
     JR.put(this, :stringArray, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :INIT_STRING, "")
         JR.put(this, :NULL_STRING, "null")
         JR.put(this, :EMPTY_STRING, "")

@@ -14,9 +14,18 @@
 # package org.allbinary.image.opengles
 
 defmodule ModifierOpenGLESImageProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: OpenGLESImageProcessor
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> ModifierOpenGLESImageProcessor.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

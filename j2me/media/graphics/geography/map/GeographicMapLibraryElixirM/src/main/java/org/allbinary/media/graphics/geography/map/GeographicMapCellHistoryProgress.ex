@@ -14,14 +14,25 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapCellHistoryProgress do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GeographicMapCellHistoryProgressBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :totalVisitedArray, nil)
+    JR.put(this, :geographicMapCellHistoryArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :totalVisitedArray, nil)
-    JR.put(this, :geographicMapCellHistoryArray, nil)
         JR.put(this, :totalVisitedArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
         JR.put(this, :geographicMapCellHistoryArray, GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY())
     nil

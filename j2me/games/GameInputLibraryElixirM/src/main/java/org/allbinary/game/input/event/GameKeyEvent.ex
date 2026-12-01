@@ -14,24 +14,34 @@
 # package org.allbinary.game.input.event
 
 defmodule GameKeyEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryEventObject
+  def jparam_type(:jm_init), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), -1, -1, -1, -1, false) end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :sourceId, 0)
     JR.put(this, :repeated, false)
     JR.put(this, :key, 0)
     JR.put(this, :gameActionKey, 0)
     JR.put(this, :originalKey, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
-        JR.put(this, :repeated, false)
         
-        JR.put(this, :gameActionKey, 0)
-        JR.put(this, :originalKey, 0)
+        
+        
+        
     nil
   end
 

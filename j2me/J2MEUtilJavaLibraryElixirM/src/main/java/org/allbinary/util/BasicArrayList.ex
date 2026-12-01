@@ -3,17 +3,34 @@
 
 #This is a very fast and simple resizable list.
 defmodule BasicArrayList do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: Any
+  def jparam_type(:jm_remove), do: Any
+  def jparam_type(:jm_removeAll2), do: BasicArrayList
+  def jparam_type(:jm_addAll2), do: BasicArrayList
+  def jparam_type(:jm_addAllList), do: BasicArrayList
+  def jparam_type(:jm_indexOf), do: Any
+  def jparam_type(:jm_lastIndexOf), do: Any
+  def jparam_type(:jm_contains), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jstatic_set_SIZE(value), do: JR.static_put(__MODULE__, :SIZE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :arrayUtil, nil)
+    JR.put(this, :objectArray, nil)
+    JR.put(this, :currentIndex, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :arrayUtil, nil)
-    JR.put(this, :objectArray, nil)
-    JR.put(this, :currentIndex, 0)
         JR.put(this, :arrayUtil, ArrayUtil.jm_getInstance())
         
         JR.put(this, :currentIndex, 0)
@@ -163,7 +180,7 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
       f = JR.frame()
       _ = f
       JR.lset(f, :list, p_list)
-        JR.call(this, :jm_ensureCapacity, [(JR.get(this, :currentIndex) + JR.get(JR.lget(f, :list), :currentIndex))])
+        JR.call(this, :jm_ensureCapacity, [JR.add(JR.get(this, :currentIndex), JR.get(JR.lget(f, :list), :currentIndex))])
         JR.lset(f, :listSize, JR.get(JR.lget(f, :list), :currentIndex))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :listSize)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->

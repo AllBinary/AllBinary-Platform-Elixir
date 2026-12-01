@@ -14,15 +14,26 @@
 # package org.allbinary.layer
 
 defmodule LayerProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerProcessorInterface]
+  def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
+  def jparam_type(:jm_process), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :layerManager, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :layerManager, nil)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
     nil

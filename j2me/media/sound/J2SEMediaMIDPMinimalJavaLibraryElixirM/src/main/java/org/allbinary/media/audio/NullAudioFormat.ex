@@ -14,9 +14,20 @@
 # package org.allbinary.media.audio
 
 defmodule NullAudioFormat do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_AUDIO_FORMAT(), do: JR.static_get(__MODULE__, :NULL_AUDIO_FORMAT, fn -> AudioFormat.jnew(JR.get(AudioFormat.jstatic_Encoding(), :PCM_UNSIGNED), 0.0, 0, 0, 0, 0.0, false) end)
   def jstatic_set_NULL_AUDIO_FORMAT(value), do: JR.static_put(__MODULE__, :NULL_AUDIO_FORMAT, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

@@ -14,13 +14,15 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GraphicsFeatureFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GraphicsFeatureFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NONE, nil)
     JR.put(this, :TRANSPARENT_IMAGE_CREATION, nil)
@@ -31,6 +33,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GraphicsF
     JR.put(this, :SPRITE_FULL_GRAPHICS, nil)
     JR.put(this, :VECTOR_GRAPHICS, nil)
     JR.put(this, :VECTOR_TO_IMAGE_GRAPHICS, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NONE, GraphicsFeature.jnew(JR.get(StringUtil.jm_getInstance(), :NULL_STRING)))
         JR.put(this, :TRANSPARENT_IMAGE_CREATION, GraphicsFeature.jnew("Transparent Image Creation"))
         JR.put(this, :IMAGE_GRAPHICS, GraphicsFeature.jnew("Image Graphics"))

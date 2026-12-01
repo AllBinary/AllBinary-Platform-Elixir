@@ -14,16 +14,25 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule SaveHighScoreRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :progressCanvas, nil)
+    JR.put(this, :isLast, false)
+    JR.put(this, :textBox, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :progressCanvas, nil)
-    JR.put(this, :isLast, false)
-    JR.put(this, :textBox, nil)
         JR.put(this, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
         
         

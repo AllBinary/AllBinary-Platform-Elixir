@@ -14,17 +14,27 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonInput do
-  def jsuper(), do: Input
-  def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JavaInput
+  def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jparam_type(:jm_update), do: InputToGameKeyMapping
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :gameKeyEventFactory, nil)
     JR.put(this, :TOUCH_BUTTON_SOURCE_ID, 0)
     JR.put(this, :gameKeyEvent, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
         JR.put(this, :TOUCH_BUTTON_SOURCE_ID, JR.get(JR.get(this, :gameKeyEventFactory), :TOUCH_BUTTON_SOURCE_ID))
@@ -45,7 +55,7 @@ defmodule TouchButtonInput do
       _ = f
       JR.lset(f, :id, p_id)
       JR.lset(f, :name, p_name)
-        Input.jinit(this, JR.lget(f, :id), JR.lget(f, :name))
+        JavaInput.jinit(this, JR.lget(f, :id), JR.lget(f, :name))
         TouchButtonInput.jinitfields(this)
         JR.lset(f, :inputFactory, InputFactory.jm_getInstance())
         JR.call(JR.lget(f, :inputFactory), :jm_add, [JR.call(this, :jm_getId, []), this])

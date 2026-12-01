@@ -14,12 +14,24 @@
 # package org.allbinary.game.layer.weapon
 
 defmodule WeaponLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [TickableInterface]
+  def jparam_type(:jm_setCollidableInferface), do: CollidableBaseBehavior
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_setAnimationInterface), do: Animation
+  def jparam_type(:jm_setInitAnimationInterfaceP), do: Animation
+  def jparam_type(:jm_setOwnerLayerInterface), do: AllBinaryLayer
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_setMovement), do: Movement
+  def jparam_type(:jm_setWeaponPropertiesP), do: WeaponProperties
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :animationInterface, nil)
     JR.put(this, :initAnimationInterface, nil)
@@ -33,12 +45,19 @@ defmodule WeaponLayer do
     JR.put(this, :weaponProperties, nil)
     JR.put(this, :multiPlayerType, 0)
     JR.put(this, :collidableWeaponBehavior, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
         
         
         JR.put(this, :sourceLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
-        JR.put(this, :totalDamage, 0)
-        JR.put(this, :initDamage, 0)
+        
+        
         JR.put(this, :destroyed, true)
         JR.put(this, :scoreableInterface, NoScoreable.jm_getInstance())
         
@@ -84,7 +103,7 @@ defmodule WeaponLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :collidableInferface, p_collidableInferface)
-        MultiPlayerGameLayer.jm_setCollidableInferface(this, JR.lget(f, :collidableInferface))
+        JR.scall(MultiPlayerGameLayer, :jm_setCollidableInferface, [this, JR.lget(f, :collidableInferface)])
         JR.put(this, :collidableWeaponBehavior, JR.call(this, :jm_getCollidableInferface, []))
     end)
   end

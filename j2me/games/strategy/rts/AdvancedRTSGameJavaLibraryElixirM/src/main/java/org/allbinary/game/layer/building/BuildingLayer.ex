@@ -14,12 +14,24 @@
 # package org.allbinary.game.layer.building
 
 defmodule BuildingLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AdvancedRTSGameLayer
   def jinterfaces(), do: [RotationAnimationInterfaceCompositeInterface, TrackingEventListenerInterface]
+  def jstatic_method?(:jm_createSimulated, 0), do: true
+  def jstatic_method?(:jm_getStaticType, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_initVisibility), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_construct), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_onMovement), do: TrackingEvent
+  def jparam_type(:jm_processBuiltTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_getMoveOutOfBuildAreaPath), do: GeographicMapCellPosition
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :buildingLevelCost, 0)
     JR.put(this, :productivity, 0)
@@ -32,8 +44,13 @@ defmodule BuildingLayer do
     JR.put(this, :pathsHashtable, nil)
     JR.put(this, :local, false)
     JR.put(this, :timeDelayHelper, nil)
-        JR.put(this, :buildingLevelCost, 0)
-        JR.put(this, :productivity, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -41,7 +58,9 @@ defmodule BuildingLayer do
         
         
         
-        JR.put(this, :local, false)
+        
+        
+        
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(3000))
     nil
   end
@@ -117,7 +136,7 @@ defmodule BuildingLayer do
         else
             JR.put(this, :local, false)
         end
-        AdvancedRTSGameLayer.jm_initVisibility(this, JR.lget(f, :rtsPlayerLayerInterface))
+        JR.scall(AdvancedRTSGameLayer, :jm_initVisibility, [this, JR.lget(f, :rtsPlayerLayerInterface)])
     end)
   end
 
@@ -128,7 +147,7 @@ defmodule BuildingLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-        AdvancedRTSGameLayer.jm_construct(this, JR.lget(f, :rtsPlayerLayerInterface))
+        JR.scall(AdvancedRTSGameLayer, :jm_construct, [this, JR.lget(f, :rtsPlayerLayerInterface)])
         JR.call(TrackingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
   end
@@ -183,7 +202,7 @@ defmodule BuildingLayer do
                 JR.call(this, :jm_setReadyForExplosion, [true])
             end
         else
-            AdvancedRTSGameLayer.jm_processBuiltTick(this, JR.lget(f, :allBinaryLayerManager))
+            JR.scall(AdvancedRTSGameLayer, :jm_processBuiltTick, [this, JR.lget(f, :allBinaryLayerManager)])
         end
         JR.call(JR.get(this, :indexedButShouldBeRotationAnimationInterface), :jm_nextFrame, [])
     end)
@@ -228,7 +247,7 @@ defmodule BuildingLayer do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :upgradeCost, JR.call(RTSLayerUtil.jm_getInstance(), :jm_getCostExponential, [((((JR.call(this, :jm_getLevel, []) + 1)) * JR.call(this, :jm_getBuildingLevelCost, [])))]))
+        JR.lset(f, :upgradeCost, JR.call(RTSLayerUtil.jm_getInstance(), :jm_getCostExponential, [(((JR.add(JR.call(this, :jm_getLevel, []), 1)) * JR.call(this, :jm_getBuildingLevelCost, [])))]))
         throw({:jreturn, JR.int32(JR.lget(f, :upgradeCost))})
     end)
   end
@@ -239,10 +258,10 @@ defmodule BuildingLayer do
       _ = this
       f = JR.frame()
       _ = f
-        AdvancedRTSGameLayer.jm_downgrade(this)
+        JR.scall(AdvancedRTSGameLayer, :jm_downgrade, [this])
         JR.call(this, :jm_setProductivity, [JR.int32(JR.call(this, :jm_getProductivity, []) - 1)])
         JR.call(this, :jm_setEfficiency, [JR.int32(JR.call(this, :jm_getEfficiency, []) - JR.call(this, :jm_calculateEfficiency, []))])
-        JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_setMaxHealth, [(JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_getMaxHealth, []) - ((((JR.call(this, :jm_getLevel, []) + 1)) * 100)))])
+        JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_setMaxHealth, [(JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_getMaxHealth, []) - (((JR.add(JR.call(this, :jm_getLevel, []), 1)) * 100)))])
     end)
   end
 
@@ -252,10 +271,10 @@ defmodule BuildingLayer do
       _ = this
       f = JR.frame()
       _ = f
-        AdvancedRTSGameLayer.jm_upgrade(this)
+        JR.scall(AdvancedRTSGameLayer, :jm_upgrade, [this])
         JR.call(this, :jm_setProductivity, [JR.int32(JR.call(this, :jm_getProductivity, []) + 1)])
         JR.call(this, :jm_setEfficiency, [JR.int32(JR.call(this, :jm_getEfficiency, []) + JR.call(this, :jm_calculateEfficiency, []))])
-        JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_setMaxHealth, [(JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_getMaxHealth, []) + ((JR.call(this, :jm_getLevel, []) * 100)))])
+        JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_setMaxHealth, [JR.add(JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_getMaxHealth, []), ((JR.call(this, :jm_getLevel, []) * 100)))])
     end)
   end
 
@@ -400,7 +419,7 @@ defmodule BuildingLayer do
       _ = f
       JR.lset(f, :graphics, p_graphics)
         if JR.call(this, :jm_isVisible, []) do
-            AdvancedRTSGameLayer.jm_paint(this, JR.lget(f, :graphics))
+            JR.scall(AdvancedRTSGameLayer, :jm_paint, [this, JR.lget(f, :graphics)])
             JR.call(JR.get(this, :damageFloatersPaintableInterface), :jm_paint, [JR.lget(f, :graphics)])
             JR.call(JR.get(this, :healthBar), :jm_paint, [JR.lget(f, :graphics)])
         end
@@ -415,7 +434,7 @@ defmodule BuildingLayer do
       _ = f
       JR.lset(f, :damage, p_damage)
       JR.lset(f, :damageType, p_damageType)
-        AdvancedRTSGameLayer.jm_damage(this, JR.lget(f, :damage), JR.lget(f, :damageType))
+        JR.scall(AdvancedRTSGameLayer, :jm_damage, [this, JR.lget(f, :damage), JR.lget(f, :damageType)])
         JR.call(JR.get(this, :damageFloaters), :jm_add, [JR.lget(f, :damage)])
         if (JR.lget(f, :damage) > 0) do
             JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_damage, [JR.lget(f, :damage)])
@@ -472,7 +491,7 @@ defmodule BuildingLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :destroyed, p_destroyed)
-        AdvancedRTSGameLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        JR.scall(AdvancedRTSGameLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(DropCellPositionHistory.jm_getInstance(), :jm_removeAll, [this])
             JR.call(TrackingEventHandler.jm_getInstance(), :jm_removeListener, [this])
@@ -554,7 +573,7 @@ defmodule BuildingLayer do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, AdvancedRTSGameLayer.jm_getRotationAnimationInterface(this)})
+        throw({:jreturn, JR.scall(AdvancedRTSGameLayer, :jm_getRotationAnimationInterface, [this])})
     end)
   end
 
@@ -565,7 +584,7 @@ defmodule BuildingLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :index, p_index)
-        AdvancedRTSGameLayer.jm_setFrame(this, JR.lget(f, :index))
+        JR.scall(AdvancedRTSGameLayer, :jm_setFrame, [this, JR.lget(f, :index)])
     end)
   end
 

@@ -15,9 +15,22 @@
 
 #import org.allbinary.logic.communication.log.PreLogUtil;
 defmodule AppletUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_setApplet, 0), do: true
+  def jstatic_method?(:jm_isAppletLoader, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_applet(), do: JR.static_get(__MODULE__, :applet, fn -> false end)
   def jstatic_set_applet(value), do: JR.static_put(__MODULE__, :applet, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

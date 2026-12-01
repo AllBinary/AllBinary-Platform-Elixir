@@ -14,12 +14,17 @@
 # package org.allbinary.graphics.form
 
 defmodule ScrollCurrentSelectionForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ScrollSelectionForm
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_getDiffX), do: ABCustomItem
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :moveForSmallScreen, false)
     JR.put(this, :updateMyFontProcessor, nil)
@@ -29,13 +34,20 @@ defmodule ScrollCurrentSelectionForm do
     JR.put(this, :dx, 0)
     JR.put(this, :dy, 0)
     JR.put(this, :maxWidth, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         JR.put(this, :processor, Processor.jm_getInstance())
         JR.put(this, :preItemIndexDx, ItemIndexDx.jm_getInstance())
-        JR.put(this, :dx, 0)
-        JR.put(this, :dy, 0)
+        
+        
         JR.put(this, :maxWidth, 0)
     nil
   end
@@ -116,7 +128,7 @@ defmodule ScrollCurrentSelectionForm do
       _ = this
       f = JR.frame()
       _ = f
-        JR.put(this, :dx, ((JR.get(this, :x) - 30) + (Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getWidth, []), 1))))
+        JR.put(this, :dx, JR.add((JR.get(this, :x) - 30), (Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getWidth, []), 1))))
         JR.put(this, :dy, JR.get(this, :y))
     end)
   end
@@ -133,10 +145,10 @@ defmodule ScrollCurrentSelectionForm do
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
             JR.lset(f, :item, JR.call(this, :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :totalWidth, JR.int32(JR.lget(f, :totalWidth) + (JR.call(JR.lget(f, :item), :jm_getMinimumWidth, []) + JR.get(this, :border))))
+            JR.lset(f, :totalWidth, JR.int32(JR.lget(f, :totalWidth) + JR.add(JR.call(JR.lget(f, :item), :jm_getMinimumWidth, []), JR.get(this, :border))))
         end)
-        JR.put(this, :dx, ((JR.get(this, :x) + (Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getWidth, []), 1))) - (Bitwise.bsr(JR.lget(f, :totalWidth), 1))))
-        JR.put(this, :dy, (JR.get(this, :y) + (Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getHeight, []), 1))))
+        JR.put(this, :dx, (JR.add(JR.get(this, :x), (Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getWidth, []), 1))) - (Bitwise.bsr(JR.lget(f, :totalWidth), 1))))
+        JR.put(this, :dy, JR.add(JR.get(this, :y), (Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getHeight, []), 1))))
         if JR.get(this, :moveForSmallScreen) do
             JR.lset(f, :maxTitleHeight, 175)
             if (JR.get(this, :dy) < JR.lget(f, :maxTitleHeight)) do
@@ -161,11 +173,11 @@ defmodule ScrollCurrentSelectionForm do
             if (JR.get(this, :maxWidth) < JR.call(JR.lget(f, :item2), :jm_getMinimumWidth, [])) do
                 JR.put(this, :maxWidth, JR.call(JR.lget(f, :item2), :jm_getMinimumWidth, []))
             end
-            JR.lset(f, :totalHeight, JR.int32(JR.lget(f, :totalHeight) + (JR.call(JR.lget(f, :item2), :jm_getMinimumHeight, []) + JR.get(this, :border))))
+            JR.lset(f, :totalHeight, JR.int32(JR.lget(f, :totalHeight) + JR.add(JR.call(JR.lget(f, :item2), :jm_getMinimumHeight, []), JR.get(this, :border))))
         end)
-        JR.put(this, :dx, ((((JR.call(JR.get(this, :rectangle), :jm_getWidth, []) - JR.get(this, :maxWidth))) / 2)))
+        JR.put(this, :dx, (JR.divide(((JR.call(JR.get(this, :rectangle), :jm_getWidth, []) - JR.get(this, :maxWidth))), 2)))
         if (JR.call(this, :jm_size, []) > 0) do
-            JR.put(this, :dy, (JR.get(this, :y) + ((((JR.call(JR.get(this, :rectangle), :jm_getHeight, []) - JR.lget(f, :totalHeight))) / 2))))
+            JR.put(this, :dy, JR.add(JR.get(this, :y), (JR.divide(((JR.call(JR.get(this, :rectangle), :jm_getHeight, []) - JR.lget(f, :totalHeight))), 2))))
             if JR.get(this, :moveForSmallScreen) do
                 JR.lset(f, :maxTitleHeight, 175)
                 if (JR.get(this, :dy) < JR.lget(f, :maxTitleHeight)) do
@@ -220,7 +232,7 @@ defmodule ScrollCurrentSelectionForm do
       JR.lset(f, :item, p_item)
       JR.lset(f, :dx, p_dx)
       JR.lset(f, :dy, p_dy)
-        throw({:jreturn, (JR.call(this, :jm_getDiffX, [JR.lget(f, :item)]) + JR.get(this, :halfBorder))})
+        throw({:jreturn, JR.add(JR.call(this, :jm_getDiffX, [JR.lget(f, :item)]), JR.get(this, :halfBorder))})
     end)
   end
 

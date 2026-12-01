@@ -14,12 +14,16 @@
 # package org.allbinary.animation.text
 
 defmodule TextAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :updateMyFontProcessor, nil)
     JR.put(this, :myFontProcessor, nil)
@@ -28,13 +32,20 @@ defmodule TextAnimation do
     JR.put(this, :fontHeight, 0)
     JR.put(this, :offsetY, 0)
     JR.put(this, :textChangeListener, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         JR.put(this, :textArrayP, JR.get(StringUtil.jm_getInstance(), :ONE_EMPTY_STRING_ARRAY))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         JR.put(this, :fontHeight, 0)
         JR.put(this, :offsetY, 0)
-        JR.put(this, :textChangeListener, TextChangeListener.jm_getInstance())
+        JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
     nil
   end
 
@@ -69,7 +80,7 @@ defmodule TextAnimation do
         JR.lset(f, :adjustedFontHeight, JR.int32(JR.d2i(-(((JR.get(this, :fontHeight) * 1.0) * 2.00)))))
         JR.put(this, :offsetY, (if JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []), do: JR.lget(f, :adjustedFontHeight), else: 0))
         JR.call(JR.get(this, :textChangeListener), :jm_onMeasure, [])
-        JR.put(this, :textChangeListener, TextChangeListener.jm_getInstance())
+        JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end

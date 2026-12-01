@@ -14,9 +14,18 @@
 # package org.allbinary.animation.transition.shake
 
 defmodule NoShakeAnimationListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ShakeAnimationListener
+  def jparam_type(_), do: nil
+
 def jstatic_NO_SHAKE_ANIMATION_LISTENER(), do: JR.static_get(__MODULE__, :NO_SHAKE_ANIMATION_LISTENER, fn -> NoShakeAnimationListener.jnew() end)
   def jstatic_set_NO_SHAKE_ANIMATION_LISTENER(value), do: JR.static_put(__MODULE__, :NO_SHAKE_ANIMATION_LISTENER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

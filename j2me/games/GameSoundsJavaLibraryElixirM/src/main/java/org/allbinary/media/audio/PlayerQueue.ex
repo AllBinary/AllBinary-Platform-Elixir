@@ -14,17 +14,27 @@
 # package org.allbinary.media.audio
 
 defmodule PlayerQueue do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: Sound
+  def jparam_type(_), do: nil
+
 def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queue: " end)
   def jstatic_set_TOTAL(value), do: JR.static_put(__MODULE__, :TOTAL, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :list, nil)
+    JR.put(this, :max, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :list, nil)
-    JR.put(this, :max, 0)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :list, BasicArrayListD.jnew())
         

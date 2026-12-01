@@ -14,13 +14,25 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule PreGameLockableFormPaintableFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ItemPaintableFactory
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstanceItemPaintable), do: PaintableForm
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :lockedIndex, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :lockedIndex, 0)
         
     nil
   end

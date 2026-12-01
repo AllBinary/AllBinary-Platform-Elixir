@@ -14,11 +14,17 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 defmodule RaceTrackDropCellPositionGenerator do
-  def jsuper(), do: BaseDropCellPositionGenerator
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BaseDropCellPositionGenerator
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isDropAllowedAt), do: GeographicMapCellPosition
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :list, nil)
     JR.put(this, :timeDelayHelper, nil)
@@ -26,6 +32,13 @@ defmodule RaceTrackDropCellPositionGenerator do
     JR.put(this, :raceTrackGeographicMap, nil)
     JR.put(this, :raceTrackGeographicMapCellTypeFactory, nil)
     JR.put(this, :basicArrayListUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :list, BasicArrayListD.jnew())
         
         JR.put(this, :STRAIGHTAWAY, 4)

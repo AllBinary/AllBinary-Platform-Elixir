@@ -14,24 +14,33 @@
 # package org.allbinary.graphics
 
 defmodule CellPositionFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPositionFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :NONE, nil)
     JR.put(this, :cellPositionArray, nil)
     JR.put(this, :columns, 0)
     JR.put(this, :rows, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :NONE, CellPosition.jnew(-1, -1, -1, -1))
         JR.put(this, :cellPositionArray, JR.anew_of(0, fn -> JR.anew(0, nil) end))
-        JR.put(this, :columns, 0)
-        JR.put(this, :rows, 0)
+        
+        
     nil
   end
 

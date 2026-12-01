@@ -14,13 +14,23 @@
 # package org.allbinary.game.ag.ai
 
 defmodule ArrayAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :artificialIntelligenceInterfaceArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :artificialIntelligenceInterfaceArray, nil)
         
     nil
   end

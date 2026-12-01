@@ -14,18 +14,28 @@
 # package org.allbinary.game.ag.ai
 
 defmodule HorizontaRotationManeuverAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicAI
   def jinterfaces(), do: [ArtificialIntelligenceTransitionInterface]
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :currentSpeedDivisor, 0)
     JR.put(this, :rotationAnimationInterface, nil)
     JR.put(this, :baseVelocityInterface, nil)
     JR.put(this, :velocityInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(10, J.Integer.jstatic_MAX_VALUE()))
         JR.put(this, :currentSpeedDivisor, 5)
         
@@ -91,22 +101,22 @@ defmodule HorizontaRotationManeuverAI do
             JR.call(this, :jm_drop, [])
         end
         JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        if (((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getX2, []) + JR.call(JR.lget(f, :ownerLayerInterface), :jm_getWidth, [])) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) && (JR.lget(f, :frame) == JR.call(JR.get(JR.lget(f, :angleIncrementInfo), :RIGHT_FRAME), :jm_intValue, []))) do
+        if ((JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getX2, []), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getWidth, [])) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) && (JR.lget(f, :frame) == JR.call(JR.get(JR.lget(f, :angleIncrementInfo), :RIGHT_FRAME), :jm_intValue, []))) do
             JR.call(this, :jm_reverse, [])
             JR.call(this, :jm_accelerate, [])
             JR.call(this, :jm_drop, [])
         end
         JR.lset(f, :index, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
         if ((rem(JR.lget(f, :index), JR.get(this, :currentSpeedDivisor)) == 0) && (rem(JR.lget(f, :index), 2) == 0)) do
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_UP())
-            JR.call(JR.get(this, :velocityInterface), :jm_limitMaxXYVelocity, [(JR.call(JR.get(this, :velocityInterface), :jm_getMaxForwardVelocity, []) / JR.get(this, :currentSpeedDivisor))])
+            BasicAI.jm_processKeyAI(this, MidpCanvas.jstatic_UP())
+            JR.call(JR.get(this, :velocityInterface), :jm_limitMaxXYVelocity, [JR.divide(JR.call(JR.get(this, :velocityInterface), :jm_getMaxForwardVelocity, []), JR.get(this, :currentSpeedDivisor))])
         end
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
         if (JR.lget(f, :frame) == JR.call(JR.get(JR.lget(f, :angleIncrementInfo), :LEFT_FRAME), :jm_intValue, [])) do
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM0())
+            BasicAI.jm_processKeyAI(this, MidpCanvas.jstatic_KEY_NUM0())
         else
             if (JR.lget(f, :frame) == JR.call(JR.get(JR.lget(f, :angleIncrementInfo), :RIGHT_FRAME), :jm_intValue, [])) do
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_POUND())
+            BasicAI.jm_processKeyAI(this, MidpCanvas.jstatic_KEY_POUND())
         end
         end
     end)
@@ -156,10 +166,10 @@ defmodule HorizontaRotationManeuverAI do
         JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
         JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []))
-        if ((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getY2, []) + JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, [])) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
+        if (JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getY2, []), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, [])) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
             JR.lset(f, :y, 0)
         else
-            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + (JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []) + 1)))
+            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []), 1)))
         end
         JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
     end)

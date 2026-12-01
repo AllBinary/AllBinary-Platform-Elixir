@@ -14,13 +14,19 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule RaceTrackGeographicMapCellTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GeographicMapCellTypeFactory
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isPath), do: GeographicMapCellType
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RaceTrackGeographicMapCellTypeFactory.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :EMPTY_CELL_TYPE, nil)
     JR.put(this, :EASY_CELL_TYPE, nil)
@@ -33,6 +39,13 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RaceTra
     JR.put(this, :START_LINE_ROAD_CELL_TYPE, nil)
     JR.put(this, :DEFAULT_FINISH_LINE_ROAD_CELL_TYPE, nil)
     JR.put(this, :FINISH_LINE_ROAD_CELL_TYPE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :EMPTY_CELL_TYPE, GeographicMapCellType.jnew(0, -1))
         JR.put(this, :EASY_CELL_TYPE, JR.get(this, :EMPTY_CELL_TYPE))
         

@@ -14,15 +14,25 @@
 # package org.allbinary.logic.system.security.licensing
 
 defmodule LockedFeatureNotificationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_fireWithColor), do: BasicColor
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LockedFeatureNotificationUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameNotificationEvent, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gameNotificationEvent, nil)
         JR.put(this, :gameNotificationEvent, GameNotificationEvent.jnew(this, JR.get(LicenseStrings.jm_getInstance(), :LOCKED), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [3]), JR.get(BasicColorFactory.jm_getInstance(), :RED), JR.get(BooleanFactory.jm_getInstance(), :FALSE)))
     nil
   end

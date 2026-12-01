@@ -14,7 +14,16 @@
 # package org.allbinary.input.motion.button
 
 defmodule FullTouchButton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TouchButton
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -73,10 +82,10 @@ defmodule FullTouchButton do
             JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
             JR.lset(f, :x, (JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []) * JR.call(JR.get(this, :cellPositionP), :jm_getColumn, [])))
             JR.lset(f, :y, (JR.call(JR.get(this, :rawRectangle), :jm_getHeight, []) * JR.call(JR.get(this, :cellPositionP), :jm_getRow, [])))
-            JR.put(this, :rectangleP, Rectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.lget(f, :x), JR.lget(f, :y)]), (JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []) + ((2 * JR.get(this, :xBorder)))), (JR.call(JR.get(this, :rawRectangle), :jm_getHeight, []) + ((2 * JR.get(this, :yBorder))))))
+            JR.put(this, :rectangleP, GameRectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.lget(f, :x), JR.lget(f, :y)]), JR.add(JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []), ((2 * JR.get(this, :xBorder)))), JR.add(JR.call(JR.get(this, :rawRectangle), :jm_getHeight, []), ((2 * JR.get(this, :yBorder))))))
             JR.lset(f, :point, JR.call(JR.get(this, :rectangleP), :jm_getPoint, []))
-            JR.put(this, :animationX, (JR.call(JR.lget(f, :point), :jm_getX, []) + JR.get(this, :xBorder)))
-            JR.put(this, :animationY, (JR.call(JR.lget(f, :point), :jm_getY, []) + JR.get(this, :yBorder)))
+            JR.put(this, :animationX, JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.get(this, :xBorder)))
+            JR.put(this, :animationY, JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.get(this, :yBorder)))
             JR.put(this, :hintAnimationY, Bitwise.bsr((JR.get(this, :animationY) - JR.call(JR.get(this, :rectangleP), :jm_getHeight, [])), 1))
         catch
             {:jexception, jexception} ->

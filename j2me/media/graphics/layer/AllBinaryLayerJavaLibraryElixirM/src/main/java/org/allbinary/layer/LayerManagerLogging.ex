@@ -14,15 +14,20 @@
 # package org.allbinary.layer
 
 defmodule LayerManagerLogging do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: LayerManagerLoggingBase
+  def jparam_type(:jm_append), do: AllBinaryLayer
+  def jparam_type(:jm_remove), do: AllBinaryLayer
+  def jparam_type(:jm_log), do: LayerManager
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerManagerLogging.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> false end)
   def jstatic_set_removeFailed(value), do: JR.static_put(__MODULE__, :removeFailed, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :stringBuilder, nil)
@@ -34,6 +39,13 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
     JR.put(this, :REMOVE, nil)
     JR.put(this, :DID_NOT_REMOVE, nil)
     JR.put(this, :CLEAR, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :stringBuilder, StringMaker.jnew())
         JR.put(this, :APPEND, "append")

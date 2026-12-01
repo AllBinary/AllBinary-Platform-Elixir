@@ -14,17 +14,27 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureItemStateListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemStateListener]
+  def jparam_type(:jm_itemStateChanged), do: MidpItem
+  def jparam_type(_), do: nil
+
 def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> BasicArrayListD.jnew() end)
   def jstatic_set_toggleList(value), do: JR.static_put(__MODULE__, :toggleList, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :gameOptionsForm, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :gameOptionsForm, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
     nil

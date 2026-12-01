@@ -14,15 +14,25 @@
 # package org.allbinary.game.layer
 
 defmodule BasicLayerPlacement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setLayerType), do: LayerPlacementType
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :layerType, nil)
+    JR.put(this, :width, 0)
+    JR.put(this, :height, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :layerType, nil)
-    JR.put(this, :width, 0)
-    JR.put(this, :height, 0)
         
         
         

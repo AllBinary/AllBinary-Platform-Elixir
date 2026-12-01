@@ -14,12 +14,18 @@
 # package org.allbinary.animation
 
 defmodule Animation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterface, OpenGLSurfaceChangedInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_setBackgroundBasicColorP), do: BasicColor
+  def jparam_type(:jm_changeBasicColor), do: BasicColor
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicSetColorUtil, nil)
     JR.put(this, :basicColor, nil)
@@ -27,12 +33,19 @@ defmodule Animation do
     JR.put(this, :changeBasicColorP, nil)
     JR.put(this, :changeColorP, 0)
     JR.put(this, :alphaP, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
-        JR.put(this, :colorP, 0)
+        
         JR.put(this, :changeBasicColorP, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
-        JR.put(this, :changeColorP, 0)
-        JR.put(this, :alphaP, 0)
+        
+        
     nil
   end
 

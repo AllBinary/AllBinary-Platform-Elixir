@@ -14,18 +14,32 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule WaypointInfoHudPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SelectionHudPaintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_setRtsLayer), do: RTSLayer
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :keyvalueDrawString, nil)
+    JR.put(this, :rtsLayerP, nil)
+    JR.put(this, :textLine2Y, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :keyvalueDrawString, nil)
-    JR.put(this, :rtsLayerP, nil)
-    JR.put(this, :textLine2Y, 0)
         
         JR.put(this, :rtsLayerP, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
-        JR.put(this, :textLine2Y, 0)
+        
     nil
   end
 
@@ -53,9 +67,9 @@ defmodule WaypointInfoHudPaintable do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        SelectionHudPaintable.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.scall(SelectionHudPaintable, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :textLine2Y, ((JR.get(this, :y) + JR.call(JR.lget(f, :font), :jm_getHeight, []))))
+        JR.put(this, :textLine2Y, (JR.add(JR.get(this, :y), JR.call(JR.lget(f, :font), :jm_getHeight, []))))
     end)
   end
 
@@ -100,7 +114,7 @@ defmodule WaypointInfoHudPaintable do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        SelectionHudPaintable.jm_paint(this, JR.lget(f, :graphics))
+        JR.scall(SelectionHudPaintable, :jm_paint, [this, JR.lget(f, :graphics)])
         JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [JR.lget(f, :graphics), JR.get(this, :textLine2Y)])
         JR.call(JR.call(this, :jm_getAnimationInterface, []), :jm_paintXY, [JR.lget(f, :graphics), JR.get(this, :imageX), JR.get(this, :y)])
     end)

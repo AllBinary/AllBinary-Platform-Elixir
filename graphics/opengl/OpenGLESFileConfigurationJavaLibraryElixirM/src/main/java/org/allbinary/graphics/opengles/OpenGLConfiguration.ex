@@ -14,13 +14,22 @@
 # package org.allbinary.graphics.opengles
 
 defmodule OpenGLConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setImageColor), do: OpenGLFeature
+  def jparam_type(:jm_setColor), do: OpenGLFeature
+  def jparam_type(:jm_setVersionSelector), do: OpenGLFeature
+  def jparam_type(:jm_setType), do: OpenGLFeature
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :FILE, nil)
@@ -31,6 +40,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.put(this, :imageColor, nil)
     JR.put(this, :color, nil)
     JR.put(this, :versionSelector, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :FILE, "OpenGLConfiguration.dat")
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())

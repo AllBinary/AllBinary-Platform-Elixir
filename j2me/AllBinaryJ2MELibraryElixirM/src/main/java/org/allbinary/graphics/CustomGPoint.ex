@@ -14,20 +14,29 @@
 # package org.allbinary.graphics
 
 defmodule CustomGPoint do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GPoint
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POINT, fn -> CustomGPoint.jnew(0, 0, 0) end)
   def jstatic_set_NULL_CUSTOM_POINT(value), do: JR.static_put(__MODULE__, :NULL_CUSTOM_POINT, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :cx, 0)
+    JR.put(this, :cy, 0)
+    JR.put(this, :cz, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :cx, 0)
-    JR.put(this, :cy, 0)
-    JR.put(this, :cz, 0)
-        JR.put(this, :cx, 0)
-        JR.put(this, :cy, 0)
-        JR.put(this, :cz, 0)
+        
+        
+        
     nil
   end
 

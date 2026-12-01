@@ -14,13 +14,25 @@
 # package org.allbinary.game.view
 
 defmodule TileLayerPositionIntoViewPosition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ViewPosition
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTiledLayer), do: AllBinaryTiledLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :tiledLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :tiledLayer, nil)
         JR.put(this, :tiledLayer, NullLayer.jm_getInstance())
     nil
   end
@@ -47,7 +59,7 @@ defmodule TileLayerPositionIntoViewPosition do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (ViewPosition.jm_getX(this) - JR.call(JR.get(this, :tiledLayer), :jm_getXP, []))})
+        throw({:jreturn, (JR.scall(ViewPosition, :jm_getX, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getXP, []))})
     end)
   end
 
@@ -57,7 +69,7 @@ defmodule TileLayerPositionIntoViewPosition do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (ViewPosition.jm_getY(this) - JR.call(JR.get(this, :tiledLayer), :jm_getYP, []))})
+        throw({:jreturn, (JR.scall(ViewPosition, :jm_getY, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getYP, []))})
     end)
   end
 
@@ -67,7 +79,7 @@ defmodule TileLayerPositionIntoViewPosition do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (ViewPosition.jm_getZ(this) - JR.call(JR.get(this, :tiledLayer), :jm_getZP, []))})
+        throw({:jreturn, (JR.scall(ViewPosition, :jm_getZ, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getZP, []))})
     end)
   end
 

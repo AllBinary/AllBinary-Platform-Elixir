@@ -14,15 +14,26 @@
 # package org.allbinary.game.identification
 
 defmodule CompositeGroup do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: GameGroup
+  def jparam_type(:jm_isInGroup), do: GameGroup
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :groupInterface, nil)
+    JR.put(this, :list, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :groupInterface, nil)
-    JR.put(this, :list, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         JR.put(this, :list, BasicArrayListD.jnew())

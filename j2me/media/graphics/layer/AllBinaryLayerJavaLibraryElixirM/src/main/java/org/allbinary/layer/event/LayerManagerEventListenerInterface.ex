@@ -14,8 +14,14 @@
 # package org.allbinary.layer.event
 
 defmodule LayerManagerEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jparam_type(:jm_onCreateLayerManagerEvent), do: LayerManagerEvent
+  def jparam_type(:jm_onDeleteLayerManagerEvent), do: LayerManagerEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onCreateLayerManagerEvent(this, p_layerManagerEvent) do

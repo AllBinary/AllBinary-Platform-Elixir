@@ -14,16 +14,25 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule DemoGameStartupRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ABRunnable
+  def jparam_type(_), do: nil
+
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :demoCanvas, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :demoCanvas, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
     nil

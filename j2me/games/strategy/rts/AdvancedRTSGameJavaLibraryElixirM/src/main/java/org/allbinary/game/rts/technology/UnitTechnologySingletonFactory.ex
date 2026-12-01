@@ -14,24 +14,36 @@
 # package org.allbinary.game.rts.technology
 
 defmodule UnitTechnologySingletonFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> UnitTechnologySingletonFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :damage, 0)
     JR.put(this, :health, 0)
     JR.put(this, :reload, 0)
     JR.put(this, :repair, 0)
     JR.put(this, :speed, 0)
-        JR.put(this, :damage, 0)
-        JR.put(this, :health, 0)
-        JR.put(this, :reload, 0)
-        JR.put(this, :repair, 0)
-        JR.put(this, :speed, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
     nil
   end
 

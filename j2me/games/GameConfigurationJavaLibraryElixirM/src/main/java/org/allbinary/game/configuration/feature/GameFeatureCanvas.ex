@@ -14,7 +14,17 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureCanvas do
-  def jsuper(), do: Canvas
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jsuper(), do: MidpCanvas
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,7 +44,7 @@ defmodule GameFeatureCanvas do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      Canvas.jinit(this)
+      MidpCanvas.jinit(this)
       jinitfields(this)
         nil
     end)

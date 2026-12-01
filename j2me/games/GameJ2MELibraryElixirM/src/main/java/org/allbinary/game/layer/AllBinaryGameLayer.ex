@@ -14,18 +14,34 @@
 # package org.allbinary.game.layer
 
 defmodule AllBinaryGameLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [ViewPositionEventListenerInterface, OpenGLSurfaceChangedInterface]
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onChangeEvent), do: ViewPositionEvent
+  def jparam_type(:jm_paintFirst), do: Graphics
+  def jparam_type(:jm_paintDebug), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonStrings, nil)
     JR.put(this, :basicSetColorUtil, nil)
     JR.put(this, :RED, nil)
     JR.put(this, :paintable, nil)
     JR.put(this, :gameKeyEventList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         JR.put(this, :RED, JR.get(BasicColorFactory.jm_getInstance(), :RED))

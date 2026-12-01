@@ -14,11 +14,13 @@
 # package org.allbinary.animation.special
 
 defmodule TitleAnimation do
-  def jsuper(), do: SpecialAnimation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: SpecialAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :systemWrapper, nil)
     JR.put(this, :deltaX, 0.0)
@@ -34,10 +36,17 @@ defmodule TitleAnimation do
     JR.put(this, :lastFrameStartTime, 0)
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :CLEAR_COLOR, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
-        JR.put(this, :deltaX, 0.0)
-        JR.put(this, :deltaY, 0.0)
-        JR.put(this, :deltaZ, 0.0)
+        
+        
+        
         
         
         
@@ -254,7 +263,7 @@ defmodule TitleAnimation do
       JR.lset(f, :ay, p_ay)
         JR.lset(f, :x, 0)
         if (JR.get(this, :widthP) != J.Integer.jstatic_MIN_VALUE()) do
-            JR.lset(f, :x, ((((JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) - JR.get(this, :widthP))) / 2)))
+            JR.lset(f, :x, (JR.divide(((JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) - JR.get(this, :widthP))), 2)))
         end
         JR.lset(f, :deltaX, 0)
         JR.lset(f, :deltaY, 0)

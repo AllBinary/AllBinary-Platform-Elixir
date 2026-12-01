@@ -14,13 +14,15 @@
 # package org.allbinary.game.resource
 
 defmodule ResourceLoadingLevelFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceLoadingLevelFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :LOAD_EARLY, nil)
     JR.put(this, :LOAD_TOUCH, nil)
@@ -29,6 +31,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceL
     JR.put(this, :MAX_LEVEL, nil)
     JR.put(this, :LOAD_ALL, nil)
     JR.put(this, :RESOURCE_LOADING_LEVEL_ARRAY, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :LOAD_EARLY, ResourceLoadingLevel.jnew("Load Early", J.Integer.jstatic_MAX_VALUE()))
         JR.put(this, :LOAD_TOUCH, ResourceLoadingLevel.jnew("Load Touch", JR.int32(J.Integer.jstatic_MAX_VALUE() - 1)))
         JR.put(this, :LOAD_GAME, ResourceLoadingLevel.jnew("Load Game", JR.int32(J.Integer.jstatic_MAX_VALUE() - 2)))

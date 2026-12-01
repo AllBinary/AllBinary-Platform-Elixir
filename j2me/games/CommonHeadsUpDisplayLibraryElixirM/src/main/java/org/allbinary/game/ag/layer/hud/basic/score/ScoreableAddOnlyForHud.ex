@@ -14,13 +14,22 @@
 # package org.allbinary.game.ag.layer.hud.basic.score
 
 defmodule ScoreableAddOnlyForHud do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Scoreable
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :scoreHudWidget, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :scoreHudWidget, nil)
         
     nil
   end
@@ -64,7 +73,7 @@ defmodule ScoreableAddOnlyForHud do
       f = JR.frame()
       _ = f
       JR.lset(f, :points, p_points)
-        Scoreable.jm_addPoints(this, JR.lget(f, :points))
+        JR.scall(Scoreable, :jm_addPoints, [this, JR.lget(f, :points)])
         JR.call(JR.call(this, :jm_getScoreHudWidget, []), :jm_add, [JR.lget(f, :points)])
     end)
   end

@@ -14,14 +14,23 @@
 # package org.allbinary.input.motion.button
 
 defmodule BaseTouchInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :basicArrayListUtil, nil)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil

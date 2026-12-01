@@ -13,8 +13,15 @@
 # package org.allbinary.game.layer.building.event
 
 defmodule BuildingEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onBuildingEvent), do: RTSLayerEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onBuildingEvent(this, p_event) do

@@ -14,15 +14,25 @@
 # package org.allbinary.input.gyro
 
 defmodule AllBinaryOrientationSensor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinarySensor
+  def jparam_type(:jm_setListener), do: CompleteMotionGestureInputEventListenerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_ORIENTATION_SENSOR, fn -> AllBinaryOrientationSensor.jnew() end)
   def jstatic_set_NULL_ALLBINARY_ORIENTATION_SENSOR(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_ORIENTATION_SENSOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :listener, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :listener, nil)
         JR.put(this, :listener, NoCompleteMotionGestureInputEventListener.jm_getInstance())
     nil
   end

@@ -14,14 +14,23 @@
 # package org.allbinary.logic.util.cache
 
 defmodule KeylessBasicArrayListCache do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedBasicArrayListCache
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :basicArrayListUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil
@@ -71,7 +80,7 @@ defmodule KeylessBasicArrayListCache do
       _ = this
       f = JR.frame()
       _ = f
-        IndexedBasicArrayListCache.jm_clear(this)
+        JR.scall(IndexedBasicArrayListCache, :jm_clear, [this])
         JR.lset(f, :basicArrayList, nil)
         JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1))
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->

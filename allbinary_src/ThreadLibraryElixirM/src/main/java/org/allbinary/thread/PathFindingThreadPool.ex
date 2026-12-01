@@ -15,9 +15,22 @@
 
 #This is mainly for network communications.
 defmodule PathFindingThreadPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ThreadPool
+  def jparam_type(:jm_runTaskWithPriority), do: PriorityRunnable
+  def jparam_type(:jm_runTask), do: J.Runnable
+  def jparam_type(:jm_startTask), do: J.Runnable
+  def jparam_type(:jm_completedTask), do: J.Runnable
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindingThreadPool.jnew("PathFinding", 1, 1) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -61,7 +74,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
       f = JR.frame()
       _ = f
       JR.lset(f, :task, p_task)
-        ThreadPool.jm_runTaskWithPriority(this, JR.lget(f, :task))
+        JR.scall(ThreadPool, :jm_runTaskWithPriority, [this, JR.lget(f, :task)])
     end)
   end
 
@@ -72,7 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
       f = JR.frame()
       _ = f
       JR.lset(f, :task, p_task)
-        ThreadPool.jm_runTask(this, JR.lget(f, :task))
+        JR.scall(ThreadPool, :jm_runTask, [this, JR.lget(f, :task)])
     end)
   end
 

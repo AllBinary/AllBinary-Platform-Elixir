@@ -14,16 +14,25 @@
 # package org.allbinary.input.gyro
 
 defmodule OrientationData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> OrientationData.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :ORIENTATION_SENSOR_INPUT, nil)
+    JR.put(this, :ORIENTATION_TYPE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :ORIENTATION_SENSOR_INPUT, nil)
-    JR.put(this, :ORIENTATION_TYPE, nil)
         JR.put(this, :ORIENTATION_SENSOR_INPUT, "Orientation Sensor Input")
         JR.put(this, :ORIENTATION_TYPE, "Orientation Type")
     nil

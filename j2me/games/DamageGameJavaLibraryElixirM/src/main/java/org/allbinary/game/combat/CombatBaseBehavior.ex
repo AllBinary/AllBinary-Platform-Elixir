@@ -14,20 +14,29 @@
 # package org.allbinary.game.combat
 
 defmodule CombatBaseBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_COMBAT_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COMBAT_BEHAVIOR, fn -> CombatBaseBehavior.jnew(DamageableBaseBehavior.jm_getInstance(), DestroyableBaseBehavior.jm_getInstance()) end)
   def jstatic_set_NULL_COMBAT_BEHAVIOR(value), do: JR.static_put(__MODULE__, :NULL_COMBAT_BEHAVIOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :damageableBaseBehavior, nil)
+    JR.put(this, :destroyableBaseBehavior, nil)
+    JR.put(this, :readyForExplosion, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :damageableBaseBehavior, nil)
-    JR.put(this, :destroyableBaseBehavior, nil)
-    JR.put(this, :readyForExplosion, false)
         
         
-        JR.put(this, :readyForExplosion, false)
+        
     nil
   end
 

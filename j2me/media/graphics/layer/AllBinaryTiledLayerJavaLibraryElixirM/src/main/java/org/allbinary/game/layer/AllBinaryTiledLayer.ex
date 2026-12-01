@@ -14,12 +14,18 @@
 # package org.allbinary.game.layer
 
 defmodule AllBinaryTiledLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Layer
   def jinterfaces(), do: [NamedInterface, PaintableInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :cellWidth, 0)
     JR.put(this, :cellHeight, 0)
@@ -28,6 +34,13 @@ defmodule AllBinaryTiledLayer do
     JR.put(this, :halfCellWidth, 0)
     JR.put(this, :halfCellHeight, 0)
     JR.put(this, :dataId, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -59,7 +72,7 @@ defmodule AllBinaryTiledLayer do
         JR.put(this, :dataId, JR.lget(f, :dataId))
         JR.call(this, :jm_setLayerWidth, [JR.lget(f, :width)])
         JR.call(this, :jm_setLayerHeight, [JR.lget(f, :height)])
-        Layer.jm_setPosition(this, 0, 0, 0)
+        JR.scall(Layer, :jm_setPosition, [this, 0, 0, 0])
         JR.put(this, :cellWidth, JR.lget(f, :cellWidth))
         JR.put(this, :cellHeight, JR.lget(f, :cellHeight))
         JR.put(this, :halfWidth, (Bitwise.bsr(JR.call(this, :jm_getWidth, []), 1)))
@@ -162,7 +175,7 @@ defmodule AllBinaryTiledLayer do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.get(this, :x) + JR.call(this, :jm_getWidth, []))})
+        throw({:jreturn, JR.add(JR.get(this, :x), JR.call(this, :jm_getWidth, []))})
     end)
   end
 
@@ -172,7 +185,7 @@ defmodule AllBinaryTiledLayer do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.get(this, :y) + JR.call(this, :jm_getHeight, []))})
+        throw({:jreturn, JR.add(JR.get(this, :y), JR.call(this, :jm_getHeight, []))})
     end)
   end
 
@@ -182,7 +195,7 @@ defmodule AllBinaryTiledLayer do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.int32(((JR.get(this, :z) + JR.call(this, :jm_getDepth, []))))})
+        throw({:jreturn, JR.int32((JR.add(JR.get(this, :z), JR.call(this, :jm_getDepth, []))))})
     end)
   end
 

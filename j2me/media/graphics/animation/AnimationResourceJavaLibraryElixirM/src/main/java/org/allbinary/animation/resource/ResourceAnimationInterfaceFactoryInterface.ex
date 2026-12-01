@@ -14,7 +14,12 @@
 # package org.allbinary.animation.resource
 
 defmodule ResourceAnimationInterfaceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getBasicAnimationInterfaceFactoryInstance), do: String
+  def jparam_type(_), do: nil
+
 
 
   def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do

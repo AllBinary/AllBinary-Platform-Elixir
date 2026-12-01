@@ -14,18 +14,27 @@
 # package org.allbinary.game.ag.ai
 
 defmodule InputProbability do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILITY, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]) end)
   def jstatic_set_INPUT_PROBABILITY(value), do: JR.static_put(__MODULE__, :INPUT_PROBABILITY, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :likelyhoodIntegerArray, nil)
     JR.put(this, :repeatLikelyhoodIntegerArray, nil)
     JR.put(this, :max, 0)
     JR.put(this, :timeDelayHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

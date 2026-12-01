@@ -15,11 +15,14 @@
 
 #In general allow scrolling of the menu and selection the center item
 defmodule CommandFormInputProcessor do
-  def jsuper(), do: BasicMenuInputProcessor
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BasicMenuInputProcessor
+  def jparam_type(:jm_processMotionInput), do: MotionGestureEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :MOTION_GESTURE_SOURCE_ID, 0)
     JR.put(this, :CLICK_DELAY, 0)
@@ -31,6 +34,13 @@ defmodule CommandFormInputProcessor do
     JR.put(this, :hasPressed, false)
     JR.put(this, :PROCESS_COMMAND, nil)
     JR.put(this, :NAME_LABEL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :MOTION_GESTURE_SOURCE_ID, JR.get(GameKeyEventFactory.jm_getInstance(), :MOTION_GESTURE_SOURCE_ID))
         JR.put(this, :CLICK_DELAY, 150)
         JR.put(this, :clickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :CLICK_DELAY)))
@@ -72,12 +82,12 @@ defmodule CommandFormInputProcessor do
       f = JR.frame()
       _ = f
       JR.lset(f, :key, p_key)
-        if ((((JR.lget(f, :key) == Canvas.jstatic_LEFT()) || (JR.lget(f, :key) == Canvas.jstatic_RIGHT())) || (JR.lget(f, :key) == Canvas.jstatic_UP())) || (JR.lget(f, :key) == Canvas.jstatic_DOWN())) do
+        if ((((JR.lget(f, :key) == MidpCanvas.jstatic_LEFT()) || (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT())) || (JR.lget(f, :key) == MidpCanvas.jstatic_UP())) || (JR.lget(f, :key) == MidpCanvas.jstatic_DOWN())) do
             JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
             JR.call(JR.get(this, :form), :jm_processInputKey, [JR.lget(f, :key)])
             throw({:jreturn, 1})
         else
-            if (JR.lget(f, :key) == Canvas.jstatic_FIRE()) do
+            if (JR.lget(f, :key) == MidpCanvas.jstatic_FIRE()) do
             JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
             throw({:jreturn, JR.call(this, :jm_processCommand, [])})
         end
@@ -215,7 +225,7 @@ defmodule CommandFormInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [BasicMenuInputProcessor.jm_toString(this)]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.call(JR.get(this, :form), :jm_toString, [])]), :jm_toString, [])})
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BasicMenuInputProcessor, :jm_toString, [this])]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.call(JR.get(this, :form), :jm_toString, [])]), :jm_toString, [])})
     end)
   end
 end

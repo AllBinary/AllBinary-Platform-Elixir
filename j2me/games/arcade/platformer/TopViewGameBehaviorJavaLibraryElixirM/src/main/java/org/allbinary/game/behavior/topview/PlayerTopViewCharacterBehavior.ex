@@ -14,13 +14,24 @@
 # package org.allbinary.game.behavior.topview
 
 defmodule PlayerTopViewCharacterBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TopViewCharacterBehavior
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
@@ -95,7 +106,7 @@ defmodule PlayerTopViewCharacterBehavior do
       JR.lset(f, :terrainTiledLayer, p_terrainTiledLayer)
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
-        throw({:jreturn, (((((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []) + JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) < JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])) || (JR.lget(f, :x) < 0))) && (((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []) > 0) || (JR.lget(f, :x) > 0))))})
+        throw({:jreturn, ((((JR.add(JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []), JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) < JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])) || (JR.lget(f, :x) < 0))) && (((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []) > 0) || (JR.lget(f, :x) > 0))))})
     end)
   end
 

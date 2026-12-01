@@ -14,17 +14,26 @@
 # package org.allbinary.game.layer.resources
 
 defmodule BasicGameResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> StringMaker.jnew() end)
   def jstatic_set_stringBuffer(value), do: JR.static_put(__MODULE__, :stringBuffer, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :RESOURCE, nil)
+    JR.put(this, :RESOURCE_DESTROY, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :RESOURCE, nil)
-    JR.put(this, :RESOURCE_DESTROY, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :RESOURCE, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :RESOURCE_DESTROY, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))

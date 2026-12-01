@@ -14,16 +14,33 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule WaypointCellPositionHistory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_remove), do: CellPosition
+  def jparam_type(:jm_removeLayer), do: AllBinaryLayer
+  def jparam_type(:jm_isCellPositionWithDrop), do: CellPosition
+  def jparam_type(:jm_anyCellPositionWithDrop), do: BasicArrayList
+  def jparam_type(:jm_getLayerInterface), do: CellPosition
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> WaypointCellPositionHistory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :positionList, nil)
+    JR.put(this, :layerList, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :positionList, nil)
-    JR.put(this, :layerList, nil)
         JR.put(this, :positionList, BasicArrayListD.jnew())
         JR.put(this, :layerList, BasicArrayListD.jnew())
     nil

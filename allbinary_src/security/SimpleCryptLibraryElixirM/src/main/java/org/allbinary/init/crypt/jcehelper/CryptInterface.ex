@@ -14,7 +14,11 @@
 # package org.allbinary.init.crypt.jcehelper
 
 defmodule CryptInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_encrypt(this, p_array) do

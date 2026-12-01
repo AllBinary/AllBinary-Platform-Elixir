@@ -14,15 +14,24 @@
 # package org.allbinary.logic.math.vector
 
 defmodule Vertex do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :x, nil)
+    JR.put(this, :y, nil)
+    JR.put(this, :z, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :x, nil)
-    JR.put(this, :y, nil)
-    JR.put(this, :z, nil)
         JR.put(this, :x, BasicDecimal.jnew(0))
         JR.put(this, :y, BasicDecimal.jnew(0))
         JR.put(this, :z, BasicDecimal.jnew(0))

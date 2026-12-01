@@ -14,18 +14,41 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayerSelectedLogHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RTSLayerLogHelper
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_doneMoving), do: PathFindingLayerInterface
+  def jparam_type(:jm_closeEnough), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingLeft), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingRight), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingUp), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingDown), do: PathFindingLayerInterface
+  def jparam_type(:jm_currentMoveEnded), do: PathFindingLayerInterface
+  def jparam_type(:jm_evade), do: PathFindingLayerInterface
+  def jparam_type(:jm_rotateLeft), do: PathFindingLayerInterface
+  def jparam_type(:jm_rotateRight), do: PathFindingLayerInterface
+  def jparam_type(:jm_noRotation), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLayerSelectedLogHelper.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonSeps, nil)
     JR.put(this, :positionStrings, nil)
     JR.put(this, :TRACKTO_TURNTO, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
         JR.put(this, :positionStrings, PositionStrings.jm_getInstance())

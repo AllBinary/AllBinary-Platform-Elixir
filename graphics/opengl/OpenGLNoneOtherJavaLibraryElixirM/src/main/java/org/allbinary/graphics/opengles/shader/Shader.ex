@@ -14,20 +14,29 @@
 # package org.allbinary.graphics.opengles.shader
 
 defmodule Shader do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :shaderName, nil)
     JR.put(this, :shaderStringList, nil)
     JR.put(this, :shaderAsString, nil)
     JR.put(this, :shaderHandle, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :shaderName, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :shaderStringList, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         JR.put(this, :shaderAsString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :shaderHandle, 0)
+        
     nil
   end
 

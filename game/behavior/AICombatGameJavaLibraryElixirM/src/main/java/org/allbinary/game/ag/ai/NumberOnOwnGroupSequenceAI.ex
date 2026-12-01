@@ -14,13 +14,23 @@
 # package org.allbinary.game.ag.ai
 
 defmodule NumberOnOwnGroupSequenceAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SequenceAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :numberOnSameTeam, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :numberOnSameTeam, nil)
         
     nil
   end
@@ -61,7 +71,7 @@ defmodule NumberOnOwnGroupSequenceAI do
                 JR.call(this, :jm_next, [])
             end
         end
-        SequenceAI.jm_processAI(this, JR.lget(f, :allBinaryLayerManager))
+        JR.scall(SequenceAI, :jm_processAI, [this, JR.lget(f, :allBinaryLayerManager)])
     end)
   end
 end

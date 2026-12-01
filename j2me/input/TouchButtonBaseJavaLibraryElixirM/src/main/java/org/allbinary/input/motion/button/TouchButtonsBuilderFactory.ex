@@ -14,9 +14,18 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonsBuilderFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY(), do: JR.static_get(__MODULE__, :NO_TOUCH_BUTTON_BUILDER_FACTORY, fn -> TouchButtonsBuilderFactory.jnew() end)
   def jstatic_set_NO_TOUCH_BUTTON_BUILDER_FACTORY(value), do: JR.static_put(__MODULE__, :NO_TOUCH_BUTTON_BUILDER_FACTORY, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

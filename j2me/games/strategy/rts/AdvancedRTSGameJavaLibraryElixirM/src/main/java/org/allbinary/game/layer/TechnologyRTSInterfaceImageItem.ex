@@ -14,12 +14,17 @@
 # package org.allbinary.game.layer
 
 defmodule TechnologyRTSInterfaceImageItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ABCustomImageItem
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :rtsInterface, nil)
     JR.put(this, :primitiveLongUtil, nil)
@@ -36,6 +41,13 @@ defmodule TechnologyRTSInterfaceImageItem do
     JR.put(this, :adjustedCostY, 0)
     JR.put(this, :adjustedLevelX, 0)
     JR.put(this, :adjustedLevelY, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(10000))
         JR.put(this, :LEVEL, "Level")
@@ -43,14 +55,14 @@ defmodule TechnologyRTSInterfaceImageItem do
         JR.put(this, :DOLLAR, "$")
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :costString, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
-        JR.put(this, :costLength, 0)
+        
         JR.put(this, :levelString, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
-        JR.put(this, :levelLength, 0)
-        JR.put(this, :adjustedCostLabelY, 0)
-        JR.put(this, :adjustedCostX, 0)
-        JR.put(this, :adjustedCostY, 0)
-        JR.put(this, :adjustedLevelX, 0)
-        JR.put(this, :adjustedLevelY, 0)
+        
+        
+        
+        
+        
+        
     nil
   end
 
@@ -92,10 +104,10 @@ defmodule TechnologyRTSInterfaceImageItem do
         if (JR.lget(f, :image) != NullImage.jstatic_NULL_IMAGE()) do
             JR.lset(f, :imageHeight, JR.call(JR.lget(f, :image), :jm_getHeight, []))
         end
-        JR.put(this, :adjustedCostLabelY, ((-JR.get(this, :yOffset) + JR.lget(f, :imageHeight)) - (JR.int32(3 * JR.lget(f, :fontHeight)))))
-        JR.put(this, :adjustedCostY, ((-JR.get(this, :yOffset) + JR.lget(f, :imageHeight)) - (JR.int32(2 * JR.lget(f, :fontHeight)))))
+        JR.put(this, :adjustedCostLabelY, (JR.add(-JR.get(this, :yOffset), JR.lget(f, :imageHeight)) - (JR.int32(3 * JR.lget(f, :fontHeight)))))
+        JR.put(this, :adjustedCostY, (JR.add(-JR.get(this, :yOffset), JR.lget(f, :imageHeight)) - (JR.int32(2 * JR.lget(f, :fontHeight)))))
         JR.put(this, :adjustedCostX, JR.int32(2 + (JR.int32(byte_size(JR.get(this, :DOLLAR)) * (JR.int32(JR.lget(f, :fontHeight) - 1))))))
-        JR.put(this, :adjustedLevelY, ((-JR.get(this, :yOffset) + JR.lget(f, :imageHeight)) - JR.lget(f, :fontHeight)))
+        JR.put(this, :adjustedLevelY, (JR.add(-JR.get(this, :yOffset), JR.lget(f, :imageHeight)) - JR.lget(f, :fontHeight)))
         JR.put(this, :adjustedLevelX, JR.int32(2 + (JR.int32(byte_size(JR.get(this, :LEVEL)) * (JR.int32(JR.lget(f, :fontHeight) - 1))))))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
@@ -132,7 +144,7 @@ defmodule TechnologyRTSInterfaceImageItem do
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        ABCustomImageItem.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.scall(ABCustomImageItem, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
         JR.lset(f, :xa, JR.int32(JR.lget(f, :x) + 2))
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :COST), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedCostLabelY)), 0])
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :DOLLAR), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.get(this, :adjustedCostY)), 0])

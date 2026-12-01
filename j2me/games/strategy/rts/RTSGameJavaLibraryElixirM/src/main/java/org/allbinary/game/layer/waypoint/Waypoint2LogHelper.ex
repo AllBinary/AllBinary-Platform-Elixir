@@ -14,9 +14,27 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule Waypoint2LogHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTargetPath), do: PathFindingLayerInterface
+  def jparam_type(:jm_wander), do: PathFindingLayerInterface
+  def jparam_type(:jm_targetDestroyed), do: PathFindingLayerInterface
+  def jparam_type(:jm_removeWaypointClear), do: PathFindingLayerInterface
+  def jparam_type(:jm_clearTarget), do: PathFindingLayerInterface
+  def jparam_type(:jm_targetMovedSoRetarget), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Waypoint2LogHelper.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

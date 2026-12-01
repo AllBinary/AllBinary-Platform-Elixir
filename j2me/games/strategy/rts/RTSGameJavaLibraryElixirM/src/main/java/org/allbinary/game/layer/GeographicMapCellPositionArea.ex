@@ -14,11 +14,16 @@
 # package org.allbinary.game.layer
 
 defmodule GeographicMapCellPositionArea do
-  def jsuper(), do: GeographicMapCellPositionAreaBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: GeographicMapCellPositionAreaBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_update), do: BasicGeographicMap
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :cellPositionsUtil, nil)
     JR.put(this, :layerCoveringCellPositionsUtil, nil)
@@ -29,6 +34,13 @@ defmodule GeographicMapCellPositionArea do
     JR.put(this, :LIST, nil)
     JR.put(this, :occupyingGeographicMapCellPositionList, nil)
     JR.put(this, :surroundingGeographicMapCellPositionList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :cellPositionsUtil, CellPositionsUtil.jm_getInstance())
         JR.put(this, :layerCoveringCellPositionsUtil, LayerCoveringCellPositionsUtil.jm_getInstance())
         JR.put(this, :reusableOccupyingGeographicMapCellPositionList, BasicArrayListS.jnew(4))

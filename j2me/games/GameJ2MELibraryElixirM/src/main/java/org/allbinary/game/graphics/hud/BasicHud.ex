@@ -14,12 +14,18 @@
 # package org.allbinary.game.graphics.hud
 
 defmodule BasicHud do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -40,6 +46,13 @@ defmodule BasicHud do
     JR.put(this, :updateMaxWidth, 0)
     JR.put(this, :updateMaxHeight, 0)
     JR.put(this, :offsetY, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
@@ -47,18 +60,18 @@ defmodule BasicHud do
         JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
-        JR.put(this, :location, 0)
-        JR.put(this, :direction, 0)
-        JR.put(this, :bufferZone, 0)
-        JR.put(this, :bufferZoneY, 0)
+        
+        
+        
+        
         JR.put(this, :hudGraphicsPosition, HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION())
-        JR.put(this, :x, 0)
-        JR.put(this, :y, 0)
+        
+        
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
         
-        JR.put(this, :updateMaxWidth, 0)
-        JR.put(this, :updateMaxHeight, 0)
-        JR.put(this, :offsetY, 0)
+        
+        
+        
     nil
   end
 
@@ -146,12 +159,12 @@ defmodule BasicHud do
         if (JR.get(JR.lget(f, :basicHudFactory), :BOTTOMLEFT) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, JR.int32(JR.get(this, :bufferZone) + 2))
             JR.lset(f, :y, JR.int32(JR.int32(JR.lget(f, :height) - JR.lget(f, :maxHeight)) - JR.get(this, :bufferZone)))
-            JR.lset(f, :anchor, (Graphics.jstatic_BOTTOM() and Graphics.jstatic_LEFT()))
+            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_BOTTOM(), Graphics.jstatic_LEFT()))
         else
             if (JR.get(JR.lget(f, :basicHudFactory), :BOTTOMRIGHT) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, JR.int32(JR.lget(f, :width) - JR.lget(f, :maxWidth)))
             JR.lset(f, :y, JR.int32(JR.int32(JR.lget(f, :height) - JR.lget(f, :maxHeight)) - JR.get(this, :bufferZone)))
-            JR.lset(f, :anchor, (Graphics.jstatic_BOTTOM() and Graphics.jstatic_RIGHT()))
+            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_BOTTOM(), Graphics.jstatic_RIGHT()))
         else
             if (JR.get(JR.lget(f, :basicHudFactory), :TOPLEFT) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, JR.int32(JR.get(this, :bufferZone) + 2))
@@ -161,17 +174,17 @@ defmodule BasicHud do
             if (JR.get(JR.lget(f, :basicHudFactory), :TOPRIGHT) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, JR.int32(JR.lget(f, :width) - JR.lget(f, :maxWidth)))
             JR.lset(f, :y, JR.get(this, :bufferZoneY))
-            JR.lset(f, :anchor, (Graphics.jstatic_TOP() and Graphics.jstatic_RIGHT()))
+            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_TOP(), Graphics.jstatic_RIGHT()))
         else
             if (JR.get(JR.lget(f, :basicHudFactory), :TOPCENTER) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, (div((JR.int32(JR.lget(f, :width) - JR.lget(f, :maxWidth))), 2)))
             JR.lset(f, :y, JR.get(this, :bufferZoneY))
-            JR.lset(f, :anchor, (Graphics.jstatic_TOP() and Graphics.jstatic_HCENTER()))
+            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_TOP(), Graphics.jstatic_HCENTER()))
         else
             if (JR.get(JR.lget(f, :basicHudFactory), :BOTTOMCENTER) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, (div((JR.int32(JR.lget(f, :width) - JR.lget(f, :maxWidth))), 2)))
             JR.lset(f, :y, JR.int32(JR.int32(JR.lget(f, :height) - JR.lget(f, :maxHeight)) - JR.get(this, :bufferZone)))
-            JR.lset(f, :anchor, (Graphics.jstatic_BOTTOM() and Graphics.jstatic_HCENTER()))
+            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_BOTTOM(), Graphics.jstatic_HCENTER()))
         else
             if (JR.get(JR.lget(f, :basicHudFactory), :ABSOLUTE) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, JR.lget(f, :maxHeight))

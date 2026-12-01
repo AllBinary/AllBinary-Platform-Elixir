@@ -14,13 +14,24 @@
 # package org.allbinary.game.ag.layer.pickup.points
 
 defmodule PointsLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayer
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_visit), do: ScoreableInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :points, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :points, 0)
         
     nil
   end
@@ -37,7 +48,7 @@ defmodule PointsLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :points, p_points)
-        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
+        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
         PointsLayer.jinitfields(this)
         JR.put(this, :points, JR.lget(f, :points))
     end)

@@ -14,15 +14,24 @@
 # package org.allbinary.game.collision
 
 defmodule CollidableAlwaysPickupNeverCollideBehaviorFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollidableBaseBehaviorFactory
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :instance, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :instance, nil)
         JR.put(this, :instance, CollidableAlwaysPickupNeverCollideBehavior.jnew())
     nil
   end

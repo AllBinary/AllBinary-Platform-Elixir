@@ -14,13 +14,15 @@
 # package org.allbinary.graphics.displayable
 
 defmodule CanvasStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CanvasStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :CONSTRUCTOR, nil)
     JR.put(this, :PAUSE, nil)
@@ -40,6 +42,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CanvasStr
     JR.put(this, :OBJ_MODEL, nil)
     JR.put(this, :MD2_MODEL, nil)
     JR.put(this, :_PNG, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :CONSTRUCTOR, "MyCanvas::MyCanvas")
         JR.put(this, :PAUSE, "MyCanvas::pause")
         JR.put(this, :UN_PAUSE, "MyCanvas::unPause")

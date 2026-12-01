@@ -14,17 +14,31 @@
 # package org.allbinary.game.layer
 
 defmodule Driver do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTurnSpeed), do: J.Integer
+  def jparam_type(:jm_setTrackPathSelectionSkill), do: J.Integer
+  def jparam_type(:jm_setAggression), do: Aggression
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_DRIVER(), do: JR.static_get(__MODULE__, :NULL_DRIVER, fn -> Driver.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), Aggression.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))) end)
   def jstatic_set_NULL_DRIVER(value), do: JR.static_put(__MODULE__, :NULL_DRIVER, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :turnSpeed, nil)
+    JR.put(this, :trackPathSelectionSkill, nil)
+    JR.put(this, :aggression, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :turnSpeed, nil)
-    JR.put(this, :trackPathSelectionSkill, nil)
-    JR.put(this, :aggression, nil)
         JR.put(this, :turnSpeed, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
         JR.put(this, :trackPathSelectionSkill, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
         

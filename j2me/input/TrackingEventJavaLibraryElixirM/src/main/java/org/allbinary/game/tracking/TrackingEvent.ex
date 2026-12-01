@@ -14,13 +14,27 @@
 # package org.allbinary.game.tracking
 
 defmodule TrackingEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: JObject
+  def jparam_type(:jm_setLayerInterface), do: AllBinaryLayer
+  def jparam_type(:jm_setLayerInterfaceForCircularStaticPool), do: AllBinaryLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :layerInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :layerInterface, nil)
         JR.put(this, :layerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
     nil
   end

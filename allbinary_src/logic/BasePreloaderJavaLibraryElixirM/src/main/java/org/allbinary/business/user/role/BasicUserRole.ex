@@ -14,18 +14,28 @@
 # package org.allbinary.business.user.role
 
 defmodule BasicUserRole do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Serializable]
+  def jparam_type(:jm_equals), do: BasicUserRole
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :m_int_RoleId, 0)
     JR.put(this, :role, nil)
     JR.put(this, :displayValue, nil)
     JR.put(this, :sessionTimeout, 0)
     JR.put(this, :sessionInactivityTimeout, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

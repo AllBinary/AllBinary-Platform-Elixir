@@ -14,15 +14,24 @@
 # package org.allbinary.media.audio
 
 defmodule BaseSoundsFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [SoundsFactoryInterface]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :initialized, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :initialized, false)
-        JR.put(this, :initialized, false)
+        
     nil
   end
 

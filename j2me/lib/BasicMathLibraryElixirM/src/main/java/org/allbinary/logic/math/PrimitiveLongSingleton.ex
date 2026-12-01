@@ -14,19 +14,28 @@
 # package org.allbinary.logic.math
 
 defmodule PrimitiveLongSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PrimitiveLongSingleton.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :UNK, nil)
     JR.put(this, :NUMBER_ARRAY, nil)
     JR.put(this, :NUMBER_CHAR_ARRAY, nil)
     JR.put(this, :NUMBER_CHAR_ARRAYS, nil)
     JR.put(this, :ZERO, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :UNK, JR.afrom([?U, ?n, ?k]))
         JR.put(this, :NUMBER_ARRAY, JR.afrom([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]))
         JR.put(this, :NUMBER_CHAR_ARRAY, JR.afrom([?0, ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9]))

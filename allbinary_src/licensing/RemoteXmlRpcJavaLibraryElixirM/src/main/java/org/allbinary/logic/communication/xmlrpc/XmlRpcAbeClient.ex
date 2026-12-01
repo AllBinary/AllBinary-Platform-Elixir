@@ -14,13 +14,20 @@
 # package org.allbinary.logic.communication.xmlrpc
 
 defmodule XmlRpcAbeClient do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_get), do: JObject
+  def jparam_type(:jm_tryAnother), do: JObject
+  def jparam_type(:jm_setClient), do: XmlRpcClient
+  def jparam_type(_), do: nil
+
 def jstatic_isOnline(), do: JR.static_get(__MODULE__, :isOnline, fn -> true end)
   def jstatic_set_isOnline(value), do: JR.static_put(__MODULE__, :isOnline, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -44,20 +51,27 @@ def jstatic_isOnline(), do: JR.static_get(__MODULE__, :isOnline, fn -> true end)
     JR.put(this, :HOST_NOT_RESOLVED_MSG, nil)
     JR.put(this, :HOST_NOT_RESOLVED, nil)
     JR.put(this, :myRandomFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         JR.put(this, :client, NullXmlRpcHandler.jstatic_NULL_XML_RPC_HANDLER())
         
-        JR.put(this, :start, 0)
-        JR.put(this, :maxServers, 0)
+        
+        
         
         JR.put(this, :START_SERVER, "Start With Server \#")
         JR.put(this, :TRYING, "Trying Server \#")
         JR.put(this, :SEP, JR.get(CommonLabels.jm_getInstance(), :COLON_SEP))
         JR.put(this, :CLIENT_INFO, "Client Info: \n")
-        JR.put(this, :RESULT, (JR.get(CommonLabels.jm_getInstance(), :RESULT_) + JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)))
+        JR.put(this, :RESULT, JR.add(JR.get(CommonLabels.jm_getInstance(), :RESULT_), JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)))
         JR.put(this, :INVALID, "License data is Invalid Trying Other Servers")
         JR.put(this, :EXCEPTION_IN_CLIENT, "Exception in client")
         JR.put(this, :SERVER_REPORTED_ERROR, "Server reported error")
@@ -88,7 +102,7 @@ def jstatic_isOnline(), do: JR.static_get(__MODULE__, :isOnline, fn -> true end)
         JR.put(this, :clientInfo, JR.lget(f, :clientInfo))
         if (JR.call(JR.lget(f, :clientInfo), :jm_getNumberOfLicenseServers, []) > 1) do
             JR.put(this, :maxServers, (JR.call(JR.lget(f, :clientInfo), :jm_getNumberOfLicenseServers, []) - 2))
-            JR.put(this, :start, (JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.get(this, :maxServers)]) + 1))
+            JR.put(this, :start, JR.add(JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.get(this, :maxServers)]), 1))
         else
             if (JR.call(JR.lget(f, :clientInfo), :jm_getNumberOfLicenseServers, []) == 1) do
             JR.put(this, :maxServers, 0)
@@ -125,12 +139,12 @@ def jstatic_isOnline(), do: JR.static_get(__MODULE__, :isOnline, fn -> true end)
       f = JR.frame()
       _ = f
       JR.lset(f, :anyType, p_anyType)
-        if (JR.call(this, :jm_getServer, []) < JR.call(this, :jm_getMaxServers, [])) do
-            JR.call(this, :jm_setServer, [JR.int32(JR.call(this, :jm_getServer, []) + 1)])
+        if (JR.implicit(this, __MODULE__, :jm_getServer, []) < JR.implicit(this, __MODULE__, :jm_getMaxServers, [])) do
+            JR.call(this, :jm_setServer, [JR.int32(JR.implicit(this, __MODULE__, :jm_getServer, []) + 1)])
         else
             JR.call(this, :jm_setServer, [0])
         end
-        if ((JR.call(this, :jm_getServer, []) != JR.call(this, :jm_getStart, [])) && !JR.call(this, :jm_isIsDone, [])) do
+        if ((JR.implicit(this, __MODULE__, :jm_getServer, []) != JR.implicit(this, __MODULE__, :jm_getStart, [])) && !JR.implicit(this, __MODULE__, :jm_isIsDone, [])) do
             throw({:jreturn, JR.call(this, :jm_get, [JR.lget(f, :anyType)])})
         else
             JR.call(this, :jm_setIsDone, [true])

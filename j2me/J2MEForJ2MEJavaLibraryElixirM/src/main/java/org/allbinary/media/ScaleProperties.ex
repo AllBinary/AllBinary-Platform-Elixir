@@ -14,24 +14,33 @@
 # package org.allbinary.media
 
 defmodule ScaleProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScaleProperties.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :scaleX, 0.0)
     JR.put(this, :scaleY, 0.0)
     JR.put(this, :scaleWidth, 0)
     JR.put(this, :scaleHeight, 0)
     JR.put(this, :shouldScale, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :scaleX, 1.0)
         JR.put(this, :scaleY, 1.0)
-        JR.put(this, :scaleWidth, 0)
-        JR.put(this, :scaleHeight, 0)
-        JR.put(this, :shouldScale, false)
+        
+        
+        
     nil
   end
 

@@ -14,18 +14,28 @@
 # package org.allbinary.graphics.color
 
 defmodule SmallBasicColorCacheFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: BasicColor
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasicColorCacheFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :SIZE, 0)
     JR.put(this, :INDEX_TO_COLOR, nil)
     JR.put(this, :BASIC_COLOR_ARRAY, nil)
     JR.put(this, :colorIndex, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :SIZE, 255)
         JR.put(this, :INDEX_TO_COLOR, JR.anew(JR.get(this, :SIZE), 0, "I"))
         JR.put(this, :BASIC_COLOR_ARRAY, JR.anew(JR.get(this, :SIZE), nil))

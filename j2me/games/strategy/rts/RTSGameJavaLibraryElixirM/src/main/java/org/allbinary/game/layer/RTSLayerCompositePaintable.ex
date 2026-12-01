@@ -14,17 +14,32 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayerCompositePaintable do
-  def jsuper(), do: Paintable
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: Paintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_update), do: RTSLayer
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setUpgradeCost), do: String
+  def jparam_type(:jm_setDownGradeCost), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :upgradeCost, nil)
     JR.put(this, :downGradeCost, nil)
     JR.put(this, :UPGRADE, nil)
     JR.put(this, :DOWNGRADE, nil)
     JR.put(this, :upgradableRTSLayerHudPaintable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :upgradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :downGradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :UPGRADE, "Up: $")

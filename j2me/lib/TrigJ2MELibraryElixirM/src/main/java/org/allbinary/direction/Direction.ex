@@ -14,18 +14,27 @@
 # package org.allbinary.direction
 
 defmodule Direction do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_directionArray(), do: JR.static_get(__MODULE__, :directionArray, fn -> JR.anew(13, nil) end)
   def jstatic_set_directionArray(value), do: JR.static_put(__MODULE__, :directionArray, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :name, nil)
     JR.put(this, :otherName, nil)
     JR.put(this, :value, 0)
     JR.put(this, :frameFactor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

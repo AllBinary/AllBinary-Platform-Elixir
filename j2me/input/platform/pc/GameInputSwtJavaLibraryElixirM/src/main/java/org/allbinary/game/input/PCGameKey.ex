@@ -14,7 +14,16 @@
 # package org.allbinary.game.input
 
 defmodule PCGameKey do
-  def jsuper(), do: Input
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jsuper(), do: JavaInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,7 +45,7 @@ defmodule PCGameKey do
       _ = f
       JR.lset(f, :keyCode, p_keyCode)
       JR.lset(f, :name, p_name)
-        Input.jinit(this, JR.lget(f, :keyCode), JR.lget(f, :name))
+        JavaInput.jinit(this, JR.lget(f, :keyCode), JR.lget(f, :name))
         PCGameKey.jinitfields(this)
         JR.lset(f, :id, JR.call(this, :jm_getId, []))
         if (JR.lget(f, :id) >= 0) do
@@ -51,7 +60,7 @@ defmodule PCGameKey do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, "PCGameKey: " <> Input.jm_toString(this)})
+        throw({:jreturn, "PCGameKey: " <> JavaInput.jm_toString(this)})
     end)
   end
 
@@ -70,7 +79,7 @@ defmodule PCGameKey do
     end)
   end
 
-  def jm_getString(a1), do: JR.scall(Input, :jm_getString, [a1])
+  def jm_getString(a1), do: JR.scall(JavaInput, :jm_getString, [a1])
 end
 
 

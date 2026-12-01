@@ -14,8 +14,13 @@
 # package org.allbinary.layer
 
 defmodule LayerProcessorInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicLayerProcessorInterface]
+  def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
+  def jparam_type(_), do: nil
+
 
 
   def jm_getLayerManager(this) do

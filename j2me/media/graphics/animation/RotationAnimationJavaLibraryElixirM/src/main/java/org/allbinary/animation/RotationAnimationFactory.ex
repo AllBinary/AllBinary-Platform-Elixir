@@ -14,15 +14,26 @@
 # package org.allbinary.animation
 
 defmodule RotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :totalAngle, 0)
+    JR.put(this, :angleIncrement, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :totalAngle, 0)
-    JR.put(this, :angleIncrement, 0)
         
         
     nil
@@ -34,7 +45,7 @@ defmodule RotationAnimationFactory do
       f = JR.frame()
       _ = f
         JR.lset(f, :totalAngle, JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE))
-        throw({:jreturn, RotationAnimationFactory.jnew(JR.lget(f, :totalAngle), JR.int16(((JR.lget(f, :totalAngle) / JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))))})
+        throw({:jreturn, RotationAnimationFactory.jnew(JR.lget(f, :totalAngle), JR.int16((JR.divide(JR.lget(f, :totalAngle), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))))})
     end)
   end
 

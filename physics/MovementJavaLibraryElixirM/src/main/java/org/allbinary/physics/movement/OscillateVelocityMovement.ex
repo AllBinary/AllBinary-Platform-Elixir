@@ -14,20 +14,30 @@
 # package org.allbinary.physics.movement
 
 defmodule OscillateVelocityMovement do
-  def jsuper(), do: BasicConstantVelocityMovement
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BasicConstantVelocityMovement
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :oscillateMin, 0)
     JR.put(this, :oscillateMax, 0)
     JR.put(this, :oscillate, 0)
     JR.put(this, :oscillatePositive, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
-        JR.put(this, :oscillate, 0)
-        JR.put(this, :oscillatePositive, false)
+        
+        
     nil
   end
 
@@ -59,7 +69,7 @@ defmodule OscillateVelocityMovement do
       f = JR.frame()
       _ = f
       JR.lset(f, :layer, p_layer)
-        BasicConstantVelocityMovement.jm_process(this, JR.lget(f, :layer))
+        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
         if (JR.get(this, :oscillate) < JR.get(this, :oscillateMin)) do
             JR.put(this, :oscillatePositive, true)
         else

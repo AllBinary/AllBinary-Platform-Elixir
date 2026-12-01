@@ -14,13 +14,18 @@
 # package org.allbinary.game.layer
 
 defmodule RTSGameStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :DRAG_TO_SPOT, nil)
     JR.put(this, :NOT_YOURS, nil)
@@ -38,6 +43,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameSt
     JR.put(this, :SELECT_BUILD_SPOT, nil)
     JR.put(this, :BUILD_ON_PATH, nil)
     JR.put(this, :DRAGGABLE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :DRAG_TO_SPOT, "Please Drag")
         JR.put(this, :NOT_YOURS, "Not Yours")
         JR.put(this, :NEW_UNIT, "New Unit")

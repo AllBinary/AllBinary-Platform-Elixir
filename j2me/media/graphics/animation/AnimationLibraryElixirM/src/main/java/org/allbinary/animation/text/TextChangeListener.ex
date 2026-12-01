@@ -13,10 +13,19 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
 
-defmodule TextChangeListener do
+defmodule GameTextChangeListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextChangeListener.jnew() end)
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameTextChangeListener.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -41,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextChang
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        throw({:jreturn, TextChangeListener.jstatic_instance()})
+        throw({:jreturn, GameTextChangeListener.jstatic_instance()})
     end)
   end
 

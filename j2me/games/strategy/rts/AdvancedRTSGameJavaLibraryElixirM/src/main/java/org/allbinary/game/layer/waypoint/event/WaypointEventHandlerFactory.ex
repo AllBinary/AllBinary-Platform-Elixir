@@ -14,9 +14,22 @@
 # package org.allbinary.game.layer.waypoint.event
 
 defmodule WaypointEventHandlerFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(:jm_removeAll, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_eventHandlerArray(), do: JR.static_get(__MODULE__, :eventHandlerArray, fn -> JR.afrom([WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew(), WaypointEventHandler.jnew()]) end)
   def jstatic_set_eventHandlerArray(value), do: JR.static_put(__MODULE__, :eventHandlerArray, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

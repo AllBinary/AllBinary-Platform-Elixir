@@ -14,19 +14,28 @@
 # package org.allbinary.game.layer
 
 defmodule LayerPlacementTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerPlacementTypeFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :MAP, nil)
     JR.put(this, :LEFT, nil)
     JR.put(this, :DOWN, nil)
     JR.put(this, :UP, nil)
     JR.put(this, :RIGHT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :MAP, LayerPlacementType.jnew(J.Integer.jstatic_MAX_VALUE()))
         JR.put(this, :LEFT, LayerPlacementType.jnew(JR.call(JR.get(DirectionFactory.jm_getInstance(), :LEFT), :jm_getValue, [])))
         JR.put(this, :DOWN, LayerPlacementType.jnew(JR.call(JR.get(DirectionFactory.jm_getInstance(), :DOWN), :jm_getValue, [])))

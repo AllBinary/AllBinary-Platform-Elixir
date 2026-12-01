@@ -15,20 +15,32 @@
 
 #TTF
 defmodule TrueTypeFontUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TrueTypeFontUtilBase
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeFontUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :preResourceImageUtil, nil)
     JR.put(this, :widthFloatArray, nil)
     JR.put(this, :fontImage, nil)
     JR.put(this, :widthScale, 0.0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
-        JR.put(this, :widthFloatArray, nil)
+        
         JR.put(this, :fontImage, OpenGLESImage.jstatic_NULL_OPENGL_IMAGE())
         
     nil
@@ -125,10 +137,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
         JR.lset(f, :height, JR.call(JR.lget(f, :image), :jm_getHeight, []))
         JR.lset(f, :pixels, JR.anew(JR.int32(JR.lget(f, :width) * JR.lget(f, :height)), 0, "I"))
         JR.call(JR.lget(f, :image), :jm_getRGB, [JR.lget(f, :pixels), 0, JR.lget(f, :width), 0, 0, JR.lget(f, :width), JR.lget(f, :height)])
-        JR.lset(f, :imageData, ImageData.jnew(JR.lget(f, :width), JR.lget(f, :height), 32, PaletteData.jnew(0xFF0000, 0xFF00, 0xFF)))
+        JR.lset(f, :imageData, ImageData.jnew(JR.lget(f, :width), JR.lget(f, :height), 32, PaletteData.jnew(JR.int32(0xFF0000), JR.int32(0xFF00), JR.int32(0xFF))))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :pixels))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :pixels), JR.lget(f, :index), Bitwise.band(JR.aget(JR.lget(f, :pixels), JR.lget(f, :index)), 0xFFFFFF))
+            JR.aset(JR.lget(f, :pixels), JR.lget(f, :index), Bitwise.band(JR.aget(JR.lget(f, :pixels), JR.lget(f, :index)), JR.int32(0xFFFFFF)))
         end)
         JR.lset(f, :row, 0)
         JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
@@ -136,7 +148,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
         end)
         JR.put(JR.lget(f, :imageData), :transparentPixel, JR.call(JR.lget(f, :imageData), :jm_getPixel, [0, 0]))
         JR.put(JR.lget(f, :imageLoader), :data, JR.afrom([JR.lget(f, :imageData)]))
-        JR.call(JR.lget(f, :imageLoader), :jm_save, [(JR.get(CommonSeps.jm_getInstance(), :PERIOD) + JR.get(CanvasStrings.jm_getInstance(), :FONT_ATLAS)), SWT.jstatic_IMAGE_PNG()])
+        JR.call(JR.lget(f, :imageLoader), :jm_save, [JR.add(JR.get(CommonSeps.jm_getInstance(), :PERIOD), JR.get(CanvasStrings.jm_getInstance(), :FONT_ATLAS)), SWT.jstatic_IMAGE_PNG()])
     end)
   end
 
@@ -223,7 +235,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrueTypeF
                 JR.lset(f, :w, JR.int32(JR.int32(JR.d2i(((JR.aget(JR.get(this, :widthFloatArray), JR.lget(f, :shortPatternIndex)) / 75.0)))) + 19))
                 JR.aset(JR.get(this, :_characterWidth), JR.lget(f, :index), JR.lget(f, :w))
                 if ((JR.aget(JR.get(this, :characterArray), 0) == ?.) || (JR.aget(JR.get(this, :characterArray), 0) == ?1)) do
-                    JR.aset(JR.get(this, :_characterWidth), JR.lget(f, :index), (JR.aget(JR.get(this, :_characterWidth), JR.lget(f, :index)) + 4))
+                    JR.aset(JR.get(this, :_characterWidth), JR.lget(f, :index), JR.add(JR.aget(JR.get(this, :_characterWidth), JR.lget(f, :index)), 4))
                 end
                 if ((JR.aget(JR.get(this, :characterArray), 0) >= ?a) && (JR.aget(JR.get(this, :characterArray), 0) < ?k)) do
                     JR.aset(JR.get(this, :_characterWidth), JR.lget(f, :index), (JR.aget(JR.get(this, :_characterWidth), JR.lget(f, :index)) - 2))

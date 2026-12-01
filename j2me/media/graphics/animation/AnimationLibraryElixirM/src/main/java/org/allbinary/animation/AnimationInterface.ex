@@ -14,8 +14,12 @@
 # package org.allbinary.animation
 
 defmodule AnimationInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [LocationPaintableInterface]
+  def jparam_type(_), do: nil
+
 
 
   def jm_nextFrame(this) do

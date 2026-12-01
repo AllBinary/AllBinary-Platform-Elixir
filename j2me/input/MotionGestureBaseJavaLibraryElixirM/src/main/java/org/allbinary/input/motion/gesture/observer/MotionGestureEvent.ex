@@ -14,21 +14,33 @@
 # package org.allbinary.input.motion.gesture.observer
 
 defmodule MotionGestureEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryEventObject
+  def jparam_type(:jm_setMotionGesture), do: MotionGestureInput
+  def jparam_type(:jm_setPreviousPoint), do: GPoint
+  def jparam_type(:jm_setCurrentPoint), do: GPoint
+  def jparam_type(_), do: nil
+
 def jstatic_PREVIOUS(), do: JR.static_get(__MODULE__, :PREVIOUS, fn -> " Previous: " end)
   def jstatic_set_PREVIOUS(value), do: JR.static_put(__MODULE__, :PREVIOUS, value)
 def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcode: " end)
   def jstatic_set_HASHCODE(value), do: JR.static_put(__MODULE__, :HASHCODE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :motionGesture, nil)
     JR.put(this, :id, 0)
     JR.put(this, :previousPoint, nil)
     JR.put(this, :currentPoint, nil)
     JR.put(this, :commonLabels, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :motionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
         
         JR.put(this, :previousPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))

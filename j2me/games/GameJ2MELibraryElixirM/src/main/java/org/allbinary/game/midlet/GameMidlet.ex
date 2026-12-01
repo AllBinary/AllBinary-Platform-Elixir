@@ -14,12 +14,17 @@
 # package org.allbinary.game.midlet
 
 defmodule GameMidlet do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ProgressMidlet
   def jinterfaces(), do: [CommandListener]
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_setGameCanvasRunnableInterface), do: GameCanvasRunnableInterface
+  def jparam_type(:jm_setLoadGameForm), do: LoadGameForm
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :enumerationUtil, nil)
     JR.put(this, :basicColorFactory, nil)
@@ -49,6 +54,13 @@ defmodule GameMidlet do
     JR.put(this, :isFullScreen, false)
     JR.put(this, :resized, false)
     JR.put(this, :startedBefore, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
         JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.put(this, :features, Features.jm_getInstance())
@@ -74,8 +86,8 @@ defmodule GameMidlet do
         JR.put(this, :allbinaryGameCanvasRunnableInterface, NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE())
         JR.put(this, :thread, NullThread.jstatic_NULL_THREAD())
         
-        JR.put(this, :isFullScreen, false)
-        JR.put(this, :resized, false)
+        
+        
         JR.put(this, :startedBefore, false)
     nil
   end
@@ -620,7 +632,7 @@ defmodule GameMidlet do
         JR.lset(f, :mainFeatureFactory, MainFeatureFactory.jm_getInstance())
         JR.lset(f, :isFullScreen, JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)]))
         JR.lset(f, :displayable, JR.call(JR.call(this, :jm_getDisplay, []), :jm_getCurrent, []))
-        if JR.instance_of(JR.lget(f, :displayable), Canvas) do
+        if JR.instance_of(JR.lget(f, :displayable), MidpCanvas) do
             JR.lset(f, :canvas, JR.lget(f, :displayable))
             JR.call(JR.lget(f, :canvas), :jm_setFullScreenMode, [JR.lget(f, :isFullScreen)])
         end

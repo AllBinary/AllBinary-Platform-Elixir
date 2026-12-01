@@ -14,8 +14,15 @@
 # package org.allbinary.game.layer
 
 defmodule RTSPlayerLayerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameNotificationHudCompositeInterface, BuildMenuCompositeInterface, PlayerGameInputCompositeInterface, DestroyedEventListenerInterface, TickableInterface, PathFindingLayerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: Sound
+  def jparam_type(_), do: nil
+
 
 
   def jm_getCapital(this) do

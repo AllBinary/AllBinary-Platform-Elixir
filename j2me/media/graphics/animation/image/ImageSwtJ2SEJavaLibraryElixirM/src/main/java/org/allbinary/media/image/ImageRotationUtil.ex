@@ -14,16 +14,28 @@
 # package org.allbinary.media.image
 
 defmodule ImageRotationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRotationUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageSwtRotationUtil, nil)
+    JR.put(this, :features, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :imageSwtRotationUtil, nil)
-    JR.put(this, :features, nil)
         JR.put(this, :imageSwtRotationUtil, ImageSwtRotationUtil.jm_getInstance())
         JR.put(this, :features, Features.jm_getInstance())
     nil

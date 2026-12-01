@@ -14,11 +14,15 @@
 # package org.allbinary.input.motion.gesture.configuration
 
 defmodule MotionGestureConfiguration do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_setButton), do: String
+  def jparam_type(:jm_setColor), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :diagonalMotionGestureAllowed, false)
     JR.put(this, :diagonalTolerance, 0)
@@ -28,6 +32,13 @@ defmodule MotionGestureConfiguration do
     JR.put(this, :executingActions, false)
     JR.put(this, :mouseButtonMask, 0)
     JR.put(this, :activeCommands, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :diagonalMotionGestureAllowed, true)
         JR.put(this, :diagonalTolerance, 7)
         JR.put(this, :minimumMotionGesture, 9)

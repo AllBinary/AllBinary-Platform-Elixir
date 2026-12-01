@@ -15,15 +15,25 @@
 
 #implements
 defmodule AppUrlGlobals do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: UrlGlobalsInterface
+  def jparam_type(:jm_setWebappPath), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_GLOBALS, fn -> AppUrlGlobals.jnew() end)
   def jstatic_set_NULL_APP_URL_GLOBALS(value), do: JR.static_put(__MODULE__, :NULL_APP_URL_GLOBALS, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :path, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :path, nil)
         JR.put(this, :path, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end

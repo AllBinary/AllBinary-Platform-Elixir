@@ -14,11 +14,18 @@
 # package org.allbinary.game.layer
 
 defmodule MultiSelectPaintable do
-  def jsuper(), do: SelectionHudPaintable
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: SelectionHudPaintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_update), do: BasicArrayList
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :rootNameList, nil)
     JR.put(this, :totalCharArray, nil)
@@ -27,13 +34,20 @@ defmodule MultiSelectPaintable do
     JR.put(this, :backgroundColor, 0)
     JR.put(this, :totalWidth, 0)
     JR.put(this, :textLine2Y, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :rootNameList, BasicArrayListD.jnew())
         JR.put(this, :totalCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
         JR.put(this, :rootNamesString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :TOTAL, "Total Selected: ")
         JR.put(this, :backgroundColor, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :GREY), :jm_intValue, []))
-        JR.put(this, :totalWidth, 0)
-        JR.put(this, :textLine2Y, 0)
+        
+        
     nil
   end
 
@@ -61,10 +75,10 @@ defmodule MultiSelectPaintable do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        SelectionHudPaintable.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.scall(SelectionHudPaintable, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.put(this, :totalWidth, JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :TOTAL)]))
-        JR.put(this, :textLine2Y, ((JR.get(this, :y) + JR.call(JR.lget(f, :font), :jm_getHeight, []))))
+        JR.put(this, :textLine2Y, (JR.add(JR.get(this, :y), JR.call(JR.lget(f, :font), :jm_getHeight, []))))
     end)
   end
 
@@ -120,7 +134,7 @@ defmodule MultiSelectPaintable do
         JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.call(this, :jm_getX, []), JR.get(this, :y), JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
         JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(this, :jm_getColor, [])])
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :TOTAL), JR.get(this, :textX), JR.get(this, :y), 0])
-        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :totalCharArray), 0, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, []), (JR.get(this, :textX) + JR.get(this, :totalWidth)), JR.get(this, :y), 0])
+        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :totalCharArray), 0, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, []), JR.add(JR.get(this, :textX), JR.get(this, :totalWidth)), JR.get(this, :y), 0])
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :rootNamesString), JR.get(this, :textX), JR.get(this, :textLine2Y), 0])
     end)
   end

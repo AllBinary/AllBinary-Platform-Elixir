@@ -14,16 +14,25 @@
 # package org.allbinary.animation.vector
 
 defmodule AdjustedCircleAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CircleAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :xAdjustment, 0)
+    JR.put(this, :yAdjustment, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :xAdjustment, 0)
-    JR.put(this, :yAdjustment, 0)
-        JR.put(this, :xAdjustment, 0)
-        JR.put(this, :yAdjustment, 0)
+        
+        
     nil
   end
 

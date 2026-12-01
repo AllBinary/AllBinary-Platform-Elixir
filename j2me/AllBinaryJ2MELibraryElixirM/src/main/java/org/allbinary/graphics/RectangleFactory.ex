@@ -14,11 +14,20 @@
 # package org.allbinary.graphics
 
 defmodule RectangleFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0) end)
+  def jparam_type(_), do: nil
+
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0) end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 def jstatic_ARRAY_OF_ARRAYS(), do: JR.static_get(__MODULE__, :ARRAY_OF_ARRAYS, fn -> JR.anew_of(0, fn -> JR.anew(0, nil) end) end)
   def jstatic_set_ARRAY_OF_ARRAYS(value), do: JR.static_put(__MODULE__, :ARRAY_OF_ARRAYS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

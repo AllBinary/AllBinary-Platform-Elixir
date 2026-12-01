@@ -14,13 +14,22 @@
 # package org.allbinary.layer.relationship
 
 defmodule RelativeLayerRelationship do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RelativeRelationship
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :layer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :layer, nil)
         JR.put(this, :layer, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
     nil
   end
@@ -51,7 +60,7 @@ defmodule RelativeLayerRelationship do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(JR.get(this, :layer), :jm_getXP, []) + RelativeRelationship.jm_getX(this))})
+        throw({:jreturn, JR.add(JR.call(JR.get(this, :layer), :jm_getXP, []), JR.scall(RelativeRelationship, :jm_getX, [this]))})
     end)
   end
 
@@ -61,7 +70,7 @@ defmodule RelativeLayerRelationship do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(JR.get(this, :layer), :jm_getYP, []) + RelativeRelationship.jm_getY(this))})
+        throw({:jreturn, JR.add(JR.call(JR.get(this, :layer), :jm_getYP, []), JR.scall(RelativeRelationship, :jm_getY, [this]))})
     end)
   end
 
@@ -71,7 +80,7 @@ defmodule RelativeLayerRelationship do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(JR.get(this, :layer), :jm_getZP, []) + RelativeRelationship.jm_getZ(this))})
+        throw({:jreturn, JR.add(JR.call(JR.get(this, :layer), :jm_getZP, []), JR.scall(RelativeRelationship, :jm_getZ, [this]))})
     end)
   end
 end

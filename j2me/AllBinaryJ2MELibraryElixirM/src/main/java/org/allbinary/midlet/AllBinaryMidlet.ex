@@ -14,14 +14,18 @@
 # package org.allbinary.midlet
 
 defmodule AllBinaryMidlet do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MIDlet
   def jinterfaces(), do: [CommandListener]
+  def jparam_type(:jm_setDisplay), do: Displayable
+  def jparam_type(:jm_setStartStateHashtable), do: ABHashtable
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_MIDLET, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_ALLBINARY_MIDLET(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_MIDLET, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -31,6 +35,13 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
     JR.put(this, :SETTING_NO_TITLE, nil)
     JR.put(this, :hashtable, nil)
     JR.put(this, :midletDestroyed, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :SET_DISPLAY, "setDisplay")
@@ -38,7 +49,7 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
         JR.put(this, :_DISPLAY_, " Display: ")
         JR.put(this, :SETTING_NO_TITLE, "Setting: No Title, Display: ")
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
-        JR.put(this, :midletDestroyed, false)
+        
     nil
   end
 
@@ -94,7 +105,7 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Display.jm_getDisplay(this)})
+        throw({:jreturn, MidpDisplay.jm_getDisplay(this)})
     end)
   end
 
@@ -104,7 +115,7 @@ def jstatic_NULL_ALLBINARY_MIDLET(), do: JR.static_get(__MODULE__, :NULL_ALLBINA
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.call(Display.jm_getDisplay(this), :jm_getCurrent, [])})
+        throw({:jreturn, JR.call(MidpDisplay.jm_getDisplay(this), :jm_getCurrent, [])})
     end)
   end
 

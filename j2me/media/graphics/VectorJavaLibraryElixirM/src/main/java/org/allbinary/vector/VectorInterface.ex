@@ -14,7 +14,11 @@
 # package org.allbinary.vector
 
 defmodule VectorInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_getPoints(this, p_frame) when is_integer(p_frame) do

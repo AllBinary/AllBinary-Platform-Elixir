@@ -14,16 +14,30 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathCacheFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_remove), do: J.Integer
+  def jparam_type(:jm_getOrCreate), do: J.Integer
+  def jparam_type(_), do: nil
+
 def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> PathCacheFactory.jnew() end)
   def jstatic_set_pathFactory(value), do: JR.static_put(__MODULE__, :pathFactory, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :basicArrayListUtil, nil)
+    JR.put(this, :hashtable, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :basicArrayListUtil, nil)
-    JR.put(this, :hashtable, nil)
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
         JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
     nil

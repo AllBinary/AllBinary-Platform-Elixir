@@ -14,9 +14,18 @@
 # package org.allbinary.game.input
 
 defmodule GameKey do
-  def jsuper(), do: Input
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jsuper(), do: JavaInput
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GAME_KEY(), do: JR.static_get(__MODULE__, :NULL_GAME_KEY, fn -> GameKey.jnew(-1, JR.get(StringUtil.jm_getInstance(), :NULL_STRING)) end)
   def jstatic_set_NULL_GAME_KEY(value), do: JR.static_put(__MODULE__, :NULL_GAME_KEY, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,7 +47,7 @@ def jstatic_NULL_GAME_KEY(), do: JR.static_get(__MODULE__, :NULL_GAME_KEY, fn ->
       _ = f
       JR.lset(f, :key, p_key)
       JR.lset(f, :name, p_name)
-        Input.jinit(this, JR.lget(f, :key), JR.lget(f, :name))
+        JavaInput.jinit(this, JR.lget(f, :key), JR.lget(f, :name))
         GameKey.jinitfields(this)
     end)
   end
@@ -49,7 +58,7 @@ def jstatic_NULL_GAME_KEY(), do: JR.static_get(__MODULE__, :NULL_GAME_KEY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["GameKey "]), :jm_append, [Input.jm_toString(this)]), :jm_toString, [])})
+        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["GameKey "]), :jm_append, [JavaInput.jm_toString(this)]), :jm_toString, [])})
     end)
   end
 end

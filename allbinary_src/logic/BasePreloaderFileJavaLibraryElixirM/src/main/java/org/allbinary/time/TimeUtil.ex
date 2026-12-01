@@ -14,11 +14,20 @@
 # package org.allbinary.time
 
 defmodule TimeUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TimeUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calendar.jm_getInstance() end)
   def jstatic_set_calendar(value), do: JR.static_put(__MODULE__, :calendar, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -102,12 +111,12 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
       JR.lset(f, :hoursString, p_hoursString)
       JR.lset(f, :minutesString, p_minutesString)
       JR.lset(f, :secondsString, p_secondsString)
-        JR.lset(f, :year, (JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_YEAR()]) + JR.call(JR.lget(f, :yearsString), :jm_intValue, [])))
-        JR.lset(f, :month, (JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_MONTH()]) + JR.call(JR.lget(f, :monthsString), :jm_intValue, [])))
-        JR.lset(f, :day, (JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_DAY_OF_MONTH()]) + JR.call(JR.lget(f, :daysString), :jm_intValue, [])))
-        JR.lset(f, :hour, (JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_HOUR()]) + JR.call(JR.lget(f, :hoursString), :jm_intValue, [])))
-        JR.lset(f, :minute, (JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_MINUTE()]) + JR.call(JR.lget(f, :minutesString), :jm_intValue, [])))
-        JR.lset(f, :second, (JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_SECOND()]) + JR.call(JR.lget(f, :secondsString), :jm_intValue, [])))
+        JR.lset(f, :year, JR.add(JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_YEAR()]), JR.call(JR.lget(f, :yearsString), :jm_intValue, [])))
+        JR.lset(f, :month, JR.add(JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_MONTH()]), JR.call(JR.lget(f, :monthsString), :jm_intValue, [])))
+        JR.lset(f, :day, JR.add(JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_DAY_OF_MONTH()]), JR.call(JR.lget(f, :daysString), :jm_intValue, [])))
+        JR.lset(f, :hour, JR.add(JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_HOUR()]), JR.call(JR.lget(f, :hoursString), :jm_intValue, [])))
+        JR.lset(f, :minute, JR.add(JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_MINUTE()]), JR.call(JR.lget(f, :minutesString), :jm_intValue, [])))
+        JR.lset(f, :second, JR.add(JR.call(JR.lget(f, :calendar), :jm_get, [J.Calendar.jstatic_SECOND()]), JR.call(JR.lget(f, :secondsString), :jm_intValue, [])))
         JR.call(JR.lget(f, :calendar), :jm_set, [JR.lget(f, :year), JR.lget(f, :month), JR.lget(f, :day), JR.lget(f, :hour), JR.lget(f, :minute), JR.lget(f, :second)])
     end)
   end

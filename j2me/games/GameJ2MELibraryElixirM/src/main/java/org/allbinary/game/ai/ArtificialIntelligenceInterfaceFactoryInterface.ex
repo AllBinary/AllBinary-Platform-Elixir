@@ -14,7 +14,11 @@
 # package org.allbinary.game.ai
 
 defmodule ArtificialIntelligenceInterfaceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do

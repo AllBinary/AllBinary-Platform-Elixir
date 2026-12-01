@@ -14,15 +14,29 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addListener), do: AllBinaryGameLayer
+  def jparam_type(:jm_removeListener), do: EventListenerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GeographicMapEventHandler.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
         JR.put(this, :list, BasicArrayListD.jnew())
     nil
   end
@@ -73,7 +87,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
       f = JR.frame()
       _ = f
         JR.call(JR.get(this, :list), :jm_clear, [])
-        BasicEventHandler.jm_removeAllListeners(this)
+        JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
     end)
   end
 
@@ -85,7 +99,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
       _ = f
       JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
         JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
-        BasicEventHandler.jm_removeListener(this, JR.lget(f, :eventListenerInterface))
+        JR.scall(BasicEventHandler, :jm_removeListener, [this, JR.lget(f, :eventListenerInterface)])
     end)
   end
 

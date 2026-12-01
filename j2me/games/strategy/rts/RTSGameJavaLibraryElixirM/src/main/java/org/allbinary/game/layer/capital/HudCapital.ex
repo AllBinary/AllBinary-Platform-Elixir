@@ -14,13 +14,24 @@
 # package org.allbinary.game.layer.capital
 
 defmodule HudCapital do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Capital
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :capitalGraphic, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :capitalGraphic, nil)
         
     nil
   end
@@ -50,7 +61,7 @@ defmodule HudCapital do
       f = JR.frame()
       _ = f
       JR.lset(f, :points, p_points)
-        Capital.jm_removeMoney(this, JR.lget(f, :points))
+        JR.scall(Capital, :jm_removeMoney, [this, JR.lget(f, :points)])
         JR.call(JR.get(this, :capitalGraphic), :jm_reduce, [JR.lget(f, :points)])
     end)
   end
@@ -74,7 +85,7 @@ defmodule HudCapital do
       f = JR.frame()
       _ = f
       JR.lset(f, :points, p_points)
-        Capital.jm_addMoney(this, JR.lget(f, :points))
+        JR.scall(Capital, :jm_addMoney, [this, JR.lget(f, :points)])
         JR.call(JR.get(this, :capitalGraphic), :jm_add, [JR.lget(f, :points)])
     end)
   end

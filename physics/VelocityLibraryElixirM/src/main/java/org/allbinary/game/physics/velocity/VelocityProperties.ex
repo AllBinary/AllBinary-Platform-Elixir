@@ -14,19 +14,28 @@
 # package org.allbinary.game.physics.velocity
 
 defmodule VelocityProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicVelocityProperties
   def jinterfaces(), do: [VelocityInterface]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELOCITY_PROPERTIES, fn -> VelocityProperties.jnew(0, 0) end)
   def jstatic_set_NULL_VELOCITY_PROPERTIES(value), do: JR.static_put(__MODULE__, :NULL_VELOCITY_PROPERTIES, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :maxForwardVelocity, 0)
+    JR.put(this, :maxReverseVelocity, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :maxForwardVelocity, 0)
-    JR.put(this, :maxReverseVelocity, 0)
-        JR.put(this, :maxForwardVelocity, 0)
-        JR.put(this, :maxReverseVelocity, 0)
+        
+        
     nil
   end
 
@@ -297,7 +306,7 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
       JR.lset(f, :magnitude, p_magnitude)
       JR.lset(f, :angle, p_angle)
       JR.lset(f, :otherAngle, p_otherAngle)
-        BasicVelocityProperties.jm_setVelocityi(this, JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle))
+        JR.scall(BasicVelocityProperties, :jm_setVelocityi, [this, JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
         JR.call(this, :jm_limitXYToForwardAndReverseMaxVelocity, [])
     end)
   end
@@ -313,7 +322,7 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
       JR.lset(f, :magnitude, p_magnitude)
       JR.lset(f, :angle, p_angle)
       JR.lset(f, :otherAngle, p_otherAngle)
-        BasicVelocityProperties.jm_addVelocityi(this, JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle))
+        JR.scall(BasicVelocityProperties, :jm_addVelocityi, [this, JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
         JR.call(this, :jm_limitXYToForwardAndReverseMaxVelocity, [])
     end)
   end

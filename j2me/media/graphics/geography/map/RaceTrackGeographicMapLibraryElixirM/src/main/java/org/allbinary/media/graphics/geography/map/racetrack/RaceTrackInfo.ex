@@ -14,11 +14,20 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule RaceTrackInfo do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setId), do: J.Integer
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setForegroundBasicColor), do: BasicColor
+  def jparam_type(:jm_setBackgroundBasicColor), do: BasicColor
+  def jparam_type(:jm_setRaceTrackFrictionProperties), do: RaceTrackFrictionProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :id, nil)
     JR.put(this, :name, nil)
@@ -28,6 +37,13 @@ defmodule RaceTrackInfo do
     JR.put(this, :qualifyTime, 0)
     JR.put(this, :worstContinuePosition, 0)
     JR.put(this, :totalLaps, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

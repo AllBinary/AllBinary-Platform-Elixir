@@ -14,16 +14,25 @@
 # package org.allbinary.game.layer.pickup
 
 defmodule CountedPickedUpLayerInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PickedUpLayerInterfaceFactory
   def jinterfaces(), do: [CountedPickedUpLayerInterfaceFactoryInterface]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :NULL_COUNTED_PICKUP_LAYER_FACTORY, fn -> CountedPickedUpLayerInterfaceFactory.jnew(JR.get(PickedUpLayerTypeFactory.jm_getInstance(), :NONE), IconLayer.jstatic_NULL_ICON_LAYER(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])) end)
   def jstatic_set_NULL_COUNTED_PICKUP_LAYER_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_COUNTED_PICKUP_LAYER_FACTORY, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :id, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :id, 0)
         
     nil
   end

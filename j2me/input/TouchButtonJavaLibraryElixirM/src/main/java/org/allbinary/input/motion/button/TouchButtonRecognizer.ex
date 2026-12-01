@@ -14,11 +14,13 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonRecognizer do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :rectangleCollisionUtil, nil)
@@ -27,13 +29,20 @@ defmodule TouchButtonRecognizer do
     JR.put(this, :lastPressedTouchButtonInput, nil)
     JR.put(this, :currentlyPressedTouchButtonSingleton, nil)
     JR.put(this, :releaseHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
         JR.put(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
         JR.put(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
         JR.put(this, :lastPressedTouchButtonInput, JR.get(BasicTouchInputFactory.jm_getInstance(), :NONE))
         JR.put(this, :currentlyPressedTouchButtonSingleton, CurrentlyPressedTouchButtonSingleton.jm_getInstance())
-        JR.put(this, :releaseHelper, nil)
+        
     nil
   end
 

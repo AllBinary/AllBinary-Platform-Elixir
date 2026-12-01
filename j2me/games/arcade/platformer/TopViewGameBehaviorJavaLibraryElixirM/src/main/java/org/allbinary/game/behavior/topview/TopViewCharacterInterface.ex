@@ -14,7 +14,13 @@
 # package org.allbinary.game.behavior.topview
 
 defmodule TopViewCharacterInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 
 
   def jm_terrainMove(this, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do

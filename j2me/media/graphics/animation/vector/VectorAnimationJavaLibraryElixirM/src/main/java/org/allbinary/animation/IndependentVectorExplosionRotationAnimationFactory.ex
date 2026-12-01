@@ -14,18 +14,28 @@
 # package org.allbinary.animation
 
 defmodule IndependentVectorExplosionRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :framePoints, nil)
     JR.put(this, :vectorInfo, nil)
     JR.put(this, :basicColor, nil)
     JR.put(this, :vectorAnimationFactoryInterface, nil)
     JR.put(this, :vectorExplosionGenerator, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :framePoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
         
         

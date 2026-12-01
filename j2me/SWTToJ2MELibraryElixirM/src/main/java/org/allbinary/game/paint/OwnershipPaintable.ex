@@ -15,12 +15,20 @@
 
 #SWTToJ2ME
 defmodule OwnershipPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :displayInfo, nil)
@@ -31,6 +39,13 @@ defmodule OwnershipPaintable do
     JR.put(this, :anchor, 0)
     JR.put(this, :COPYRIGHT_Y, 0)
     JR.put(this, :beginWidth, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
@@ -38,8 +53,8 @@ defmodule OwnershipPaintable do
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         JR.put(this, :color, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :COPYRIGHT_Y, 0)
-        JR.put(this, :beginWidth, 0)
+        
+        
     nil
   end
 

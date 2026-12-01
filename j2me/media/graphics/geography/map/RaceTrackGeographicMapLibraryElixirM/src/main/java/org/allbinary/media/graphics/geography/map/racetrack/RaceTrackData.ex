@@ -14,11 +14,18 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule RaceTrackData do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTileSetImage), do: Image
+  def jparam_type(:jm_setMiniTileSetImage), do: Image
+  def jparam_type(:jm_setId), do: J.Integer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :tileSetImage, nil)
     JR.put(this, :miniTileSetImage, nil)
@@ -31,6 +38,13 @@ defmodule RaceTrackData do
     JR.put(this, :NO_OVER_PASSES_ARRAY, nil)
     JR.put(this, :overPassGeographicMapCellPositionArray, nil)
     JR.put(this, :id, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :tileSetImage, NullImage.jstatic_NULL_IMAGE())
         JR.put(this, :miniTileSetImage, NullImage.jstatic_NULL_IMAGE())
         JR.put(this, :cellWidth, 0)

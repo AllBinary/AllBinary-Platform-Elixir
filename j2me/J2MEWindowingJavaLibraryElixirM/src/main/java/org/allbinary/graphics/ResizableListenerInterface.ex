@@ -14,7 +14,11 @@
 # package org.allbinary.graphics
 
 defmodule ResizableListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_onResizable(this, p_isResizable) when is_boolean(p_isResizable) do

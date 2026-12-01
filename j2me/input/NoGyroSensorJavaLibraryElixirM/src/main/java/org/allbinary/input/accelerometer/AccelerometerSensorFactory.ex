@@ -14,9 +14,18 @@
 # package org.allbinary.input.accelerometer
 
 defmodule AccelerometerSensorFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_allBinaryAccelerometerSensor(), do: JR.static_get(__MODULE__, :allBinaryAccelerometerSensor, fn -> AllBinaryOrientationSensor.jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR() end)
   def jstatic_set_allBinaryAccelerometerSensor(value), do: JR.static_put(__MODULE__, :allBinaryAccelerometerSensor, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

@@ -14,14 +14,24 @@
 # package org.allbinary.game.ag.ai
 
 defmodule MultiKeyPressesAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: KeyPressesAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :toggleTimeHelper, nil)
+    JR.put(this, :gameTickTimeDelayHelper, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :toggleTimeHelper, nil)
-    JR.put(this, :gameTickTimeDelayHelper, nil)
         JR.put(this, :toggleTimeHelper, TimeDelayHelper.jnew(600))
         JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
     nil
@@ -94,7 +104,7 @@ defmodule MultiKeyPressesAI do
       f = JR.frame()
       _ = f
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
-            KeyPressesAI.jm_toggle(this)
+            JR.scall(KeyPressesAI, :jm_toggle, [this])
             JR.call(this, :jm_update, [])
         end
     end)
@@ -107,7 +117,7 @@ defmodule MultiKeyPressesAI do
       f = JR.frame()
       _ = f
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
-            KeyPressesAI.jm_disable(this)
+            JR.scall(KeyPressesAI, :jm_disable, [this])
             JR.call(this, :jm_update, [])
         end
     end)
@@ -120,7 +130,7 @@ defmodule MultiKeyPressesAI do
       f = JR.frame()
       _ = f
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
-            KeyPressesAI.jm_enable(this)
+            JR.scall(KeyPressesAI, :jm_enable, [this])
             JR.call(this, :jm_update, [])
         end
     end)

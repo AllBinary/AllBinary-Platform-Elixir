@@ -14,14 +14,25 @@
 # package org.allbinary.game.layer.item
 
 defmodule LayerInterfaceFactoryImageItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ABCustomImageItem
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationArray, nil)
+    JR.put(this, :layerInterfaceFactoryInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationArray, nil)
-    JR.put(this, :layerInterfaceFactoryInterface, nil)
         
         
     nil
@@ -71,7 +82,7 @@ defmodule LayerInterfaceFactoryImageItem do
       JR.lset(f, :graphics, p_graphics)
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
-        ABCustomImageItem.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.scall(ABCustomImageItem, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
         JR.lset(f, :index, JR.alength(JR.get(this, :animationArray)))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationArray), JR.lget(f, :index)), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])

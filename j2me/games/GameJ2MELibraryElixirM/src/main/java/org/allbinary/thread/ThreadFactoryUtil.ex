@@ -14,15 +14,27 @@
 # package org.allbinary.thread
 
 defmodule ThreadFactoryUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getInstanceGameCanvasRunnable), do: GameCanvasRunnableInterface
+  def jparam_type(:jm_getInstanceForRunnable), do: ABRunnable
+  def jparam_type(:jm_start), do: J.Thread
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadFactoryUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end

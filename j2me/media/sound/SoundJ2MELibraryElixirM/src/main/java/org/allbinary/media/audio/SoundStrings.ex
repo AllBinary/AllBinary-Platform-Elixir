@@ -14,13 +14,15 @@
 # package org.allbinary.media.audio
 
 defmodule SoundStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SoundStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :STOP_ALL, nil)
     JR.put(this, :CLOSE_ALL, nil)
@@ -28,6 +30,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SoundStri
     JR.put(this, :INIT_SOUND, nil)
     JR.put(this, :STOPPING_SOUND, nil)
     JR.put(this, :CLOSING_SOUND, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :STOP_ALL, "stopAll")
         JR.put(this, :CLOSE_ALL, "closeAll")
         JR.put(this, :SOUND, " Sound: ")

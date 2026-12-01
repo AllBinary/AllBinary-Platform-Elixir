@@ -14,7 +14,16 @@
 # package org.allbinary.game.layer.special
 
 defmodule CollidableCharacterBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollidableDestroyableDamageableBehavior
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -54,7 +63,7 @@ defmodule CollidableCharacterBehavior do
             JR.lset(f, :collidableDestroyableDamageableLayer, JR.lget(f, :ownerLayer))
             JR.call(JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_getPickupBehavior, []), :jm_doPickupLayer, [JR.lget(f, :collidableInterfaceCompositeInterface)])
         else
-            CollidableDestroyableDamageableBehavior.jm_collide(this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface))
+            JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
         end
     end)
   end

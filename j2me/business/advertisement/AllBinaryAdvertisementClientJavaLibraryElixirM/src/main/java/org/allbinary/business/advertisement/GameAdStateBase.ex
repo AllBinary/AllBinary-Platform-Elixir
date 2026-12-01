@@ -14,18 +14,29 @@
 # package org.allbinary.business.advertisement
 
 defmodule GameAdStateBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_onStart), do: Any
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :adConfigurationP, nil)
+    JR.put(this, :advertisementsP, nil)
+    JR.put(this, :okayToShowAdsP, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :adConfigurationP, nil)
-    JR.put(this, :advertisementsP, nil)
-    JR.put(this, :okayToShowAdsP, false)
         
         JR.put(this, :advertisementsP, Advertisements.jnew())
-        JR.put(this, :okayToShowAdsP, false)
+        
     nil
   end
 

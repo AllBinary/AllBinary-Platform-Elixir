@@ -14,15 +14,24 @@
 # package org.allbinary.game.layer.hud.event
 
 defmodule GameNotificationEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicEventHandler
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameNotificationEventHandler.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :enabled, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :enabled, false)
         JR.put(this, :enabled, true)
     nil
   end
@@ -55,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameNotif
         if (JR.call(JR.lget(f, :list), :jm_size, []) > 0) do
             JR.lset(f, :eventListenerInterface, JR.aget(JR.get(JR.lget(f, :list), :objectArray), 0))
         end
-        BasicEventHandler.jm_removeAllListeners(this)
+        JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
         if (JR.lget(f, :eventListenerInterface) != NullEventListener.jstatic_NULL_EVENT_LISTENER()) do
             JR.call(this, :jm_addListenerInterface, [JR.lget(f, :eventListenerInterface)])
         end

@@ -14,23 +14,32 @@
 # package org.allbinary.graphics.draw
 
 defmodule DrawVerticalStringUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerticalStringUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :EMPTY_STRING, nil)
     JR.put(this, :anchor, 0)
     JR.put(this, :charHeight, 0)
     JR.put(this, :offsetY, 0)
     JR.put(this, :offsetXArray, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :charHeight, 0)
-        JR.put(this, :offsetY, 0)
+        
+        
         JR.put(this, :offsetXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
     nil
   end
@@ -86,7 +95,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawVerti
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
             JR.lset(f, :aChar, JR.char_at(JR.lget(f, :string), JR.lget(f, :index)))
             if JR.call(JR.lget(f, :openGLFeatureUtil), :jm_isAnyThreed, []) do
-                JR.aset(JR.lget(f, :offsetXArray), JR.lget(f, :index), (JR.call(JR.lget(f, :font), :jm_charWidth, [JR.lget(f, :aChar)]) / 2))
+                JR.aset(JR.lget(f, :offsetXArray), JR.lget(f, :index), JR.divide(JR.call(JR.lget(f, :font), :jm_charWidth, [JR.lget(f, :aChar)]), 2))
             end
         end)
         JR.put(this, :offsetXArray, JR.lget(f, :offsetXArray))

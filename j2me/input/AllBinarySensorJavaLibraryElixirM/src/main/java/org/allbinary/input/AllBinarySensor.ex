@@ -14,19 +14,28 @@
 # package org.allbinary.input
 
 defmodule AllBinarySensor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinarySensorListener]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ALLBINARY_SENSOR(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_SENSOR, fn -> AllBinarySensor.jnew() end)
   def jstatic_set_NULL_ALLBINARY_SENSOR(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_SENSOR, value)
 def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
   def jstatic_set_max(value), do: JR.static_put(__MODULE__, :max, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :commonStrings, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
     nil

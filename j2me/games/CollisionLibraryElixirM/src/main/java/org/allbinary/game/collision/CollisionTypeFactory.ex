@@ -14,18 +14,27 @@
 # package org.allbinary.game.collision
 
 defmodule CollisionTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CollisionTypeFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NONE, nil)
     JR.put(this, :DAMAGE, nil)
     JR.put(this, :PICKUP, nil)
     JR.put(this, :COLLISION, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NONE, CollisionType.jnew("None"))
         JR.put(this, :DAMAGE, CollisionType.jnew("Damage"))
         JR.put(this, :PICKUP, CollisionType.jnew("Pickup"))

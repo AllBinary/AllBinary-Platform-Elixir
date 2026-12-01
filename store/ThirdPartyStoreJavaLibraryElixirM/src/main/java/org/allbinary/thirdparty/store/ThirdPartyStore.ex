@@ -14,15 +14,25 @@
 # package org.allbinary.thirdparty.store
 
 defmodule ThirdPartyStore do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_authorize), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :authorized, false)
+    JR.put(this, :name, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :authorized, false)
-    JR.put(this, :name, nil)
-        JR.put(this, :authorized, false)
+        
         
     nil
   end

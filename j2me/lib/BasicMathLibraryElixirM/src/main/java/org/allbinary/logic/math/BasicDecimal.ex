@@ -14,20 +14,34 @@
 # package org.allbinary.logic.math
 
 defmodule BasicDecimal do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_set), do: BasicDecimal
+  def jparam_type(:jm_add), do: BasicDecimal
+  def jparam_type(:jm_subtract), do: BasicDecimal
+  def jparam_type(:jm_multiply), do: BasicDecimal
+  def jparam_type(:jm_divide), do: BasicDecimal
+  def jparam_type(_), do: nil
+
 def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, fn -> BasicDecimal.jnew(0) end)
   def jstatic_set_ZERO_BIGDECIMAL(value), do: JR.static_put(__MODULE__, :ZERO_BIGDECIMAL, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :units, 0)
     JR.put(this, :scaled, 0)
     JR.put(this, :factor, 0)
     JR.put(this, :factorValue, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
-        JR.put(this, :scaled, 0)
+        
         JR.put(this, :factor, JR.get(ScaleFactorFactory.jm_getInstance(), :DEFAULT_SCALE_FACTOR))
         JR.put(this, :factorValue, JR.get(ScaleFactorFactory.jm_getInstance(), :DEFAULT_SCALE_VALUE))
     nil

@@ -14,7 +14,19 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule PreGameScrollSelectionForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ScrollCurrentSelectionForm
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: Rectangle
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -51,7 +63,7 @@ defmodule PreGameScrollSelectionForm do
       f = JR.frame()
       _ = f
       JR.lset(f, :rectangle, p_rectangle)
-        ScrollCurrentSelectionForm.jm_init(this, JR.lget(f, :rectangle), JR.get(FormTypeFactory.jm_getInstance(), :TEMP_HORIZONTAL_FORM))
+        JR.scall(ScrollCurrentSelectionForm, :jm_init, [this, JR.lget(f, :rectangle), JR.get(FormTypeFactory.jm_getInstance(), :TEMP_HORIZONTAL_FORM)])
     end)
   end
 end

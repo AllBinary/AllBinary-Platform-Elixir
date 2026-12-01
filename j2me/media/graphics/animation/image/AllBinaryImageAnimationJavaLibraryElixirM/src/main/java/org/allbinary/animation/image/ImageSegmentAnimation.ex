@@ -14,11 +14,13 @@
 # package org.allbinary.animation.image
 
 defmodule ImageSegmentAnimation do
-  def jsuper(), do: ImageAnimation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: ImageAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :startX, 0)
     JR.put(this, :startY, 0)
@@ -26,6 +28,13 @@ defmodule ImageSegmentAnimation do
     JR.put(this, :drawHeight, 0)
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :sequenceArray, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

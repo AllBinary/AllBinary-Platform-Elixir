@@ -14,7 +14,14 @@
 # package min3d.core
 
 defmodule Renderer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onDrawFrame), do: GL10
+  def jparam_type(_), do: nil
+
 
 
   def jm_onSurfaceCreated(this, p_gl, p_config) do

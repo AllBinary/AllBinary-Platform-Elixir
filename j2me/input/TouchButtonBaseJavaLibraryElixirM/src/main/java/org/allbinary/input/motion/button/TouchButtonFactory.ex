@@ -14,18 +14,28 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setList), do: BasicArrayList
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchButtonFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :LIST, nil)
     JR.put(this, :list, nil)
     JR.put(this, :savedList, nil)
     JR.put(this, :saved, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :LIST, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         JR.put(this, :list, JR.get(this, :LIST))
         JR.put(this, :savedList, JR.get(this, :LIST))

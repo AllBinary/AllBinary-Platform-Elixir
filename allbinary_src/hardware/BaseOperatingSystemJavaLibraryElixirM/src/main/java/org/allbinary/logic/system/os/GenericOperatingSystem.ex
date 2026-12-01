@@ -14,21 +14,30 @@
 # package org.allbinary.logic.system.os
 
 defmodule GenericOperatingSystem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [OperatingSystemInterface]
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :osName, nil)
     JR.put(this, :osArch, nil)
     JR.put(this, :osVersion, nil)
     JR.put(this, :characterSet, nil)
     JR.put(this, :scalable, false)
-        JR.put(this, :osName, nil)
-        JR.put(this, :osArch, nil)
-        JR.put(this, :osVersion, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
         JR.put(this, :characterSet, CharacterSet.jnew())
         JR.put(this, :scalable, false)
     nil

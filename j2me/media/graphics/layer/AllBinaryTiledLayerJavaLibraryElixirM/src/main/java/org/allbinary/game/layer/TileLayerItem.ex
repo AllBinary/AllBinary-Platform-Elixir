@@ -14,14 +14,26 @@
 # package org.allbinary.game.layer
 
 defmodule TileLayerItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ABCustomItem
   def jinterfaces(), do: [ABCustomItemInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setOwner), do: Screen
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :tiledLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :tiledLayer, nil)
         
     nil
   end
@@ -163,7 +175,7 @@ defmodule TileLayerItem do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, ABCustomItem.jm_getLabel(this)})
+        throw({:jreturn, JR.scall(ABCustomItem, :jm_getLabel, [this])})
     end)
   end
 end

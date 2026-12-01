@@ -14,14 +14,26 @@
 # package org.allbinary.business.init
 
 defmodule LicenseInitInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setLicenseId), do: String
+  def jparam_type(:jm_addServer), do: String
+  def jparam_type(:jm_setServerList), do: BasicArrayList
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :id, nil)
+    JR.put(this, :serverList, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :id, nil)
-    JR.put(this, :serverList, nil)
         JR.put(this, :id, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :serverList, BasicArrayListD.jnew())
     nil

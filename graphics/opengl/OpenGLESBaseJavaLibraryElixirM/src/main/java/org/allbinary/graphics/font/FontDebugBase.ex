@@ -3,15 +3,24 @@
 
 #OpenGLESBaseJavaLibrary
 defmodule FontDebugBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> FontDebugBase.jnew() end)
   def jstatic_set_instanceBase(value), do: JR.static_put(__MODULE__, :instanceBase, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :SET_FONT, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :SET_FONT, nil)
         JR.put(this, :SET_FONT, "setFont")
     nil
   end

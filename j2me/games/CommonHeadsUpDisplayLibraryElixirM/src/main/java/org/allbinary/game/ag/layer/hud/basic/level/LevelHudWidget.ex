@@ -14,12 +14,17 @@
 # package org.allbinary.game.ag.layer.hud.basic.level
 
 defmodule LevelHudWidget do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :level, 0)
     JR.put(this, :maxlevel, 0)
@@ -28,12 +33,19 @@ defmodule LevelHudWidget do
     JR.put(this, :levelNumberTotalDigits, 0)
     JR.put(this, :offset, 0)
     JR.put(this, :primitiveLongUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
         JR.put(this, :levelNumberCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
-        JR.put(this, :levelNumberTotalDigits, 0)
-        JR.put(this, :offset, 0)
+        
+        
         
     nil
   end
@@ -87,8 +99,8 @@ defmodule LevelHudWidget do
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * 4))
-        JR.put(this, :offset, (JR.call(JR.lget(f, :font), :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]) + JR.call(JR.lget(f, :font), :jm_getSize, [])))
-        BasicHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.put(this, :offset, JR.add(JR.call(JR.lget(f, :font), :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]), JR.call(JR.lget(f, :font), :jm_getSize, [])))
+        JR.scall(BasicHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
     end)
   end
 
@@ -163,7 +175,7 @@ defmodule LevelHudWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        BasicHud.jm_paintDX(this, JR.lget(f, :graphics), JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString)), JR.get(this, :levelNumberCharArray), 0, JR.get(this, :levelNumberTotalDigits), JR.get(this, :offset))
+        JR.scall(BasicHud, :jm_paintDX, [this, JR.lget(f, :graphics), JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString)), JR.get(this, :levelNumberCharArray), 0, JR.get(this, :levelNumberTotalDigits), JR.get(this, :offset)])
     end)
   end
 

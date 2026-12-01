@@ -14,16 +14,28 @@
 # package org.allbinary.image
 
 defmodule ImageCache do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ImageCacheBase
+  def jparam_type(:jm_addListener), do: Any
+  def jparam_type(:jm_getIndex), do: Any
+  def jparam_type(:jm_getWithKey), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE, fn -> ImageCache.jnew() end)
   def jstatic_set_NULL_IMAGE_CACHE(value), do: JR.static_put(__MODULE__, :NULL_IMAGE_CACHE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :tsUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :tsUtil, nil)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
     nil
@@ -90,7 +102,7 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
         JR.lset(f, :foundIndex, JR.call(this, :jm_getIndexWH, [JR.lget(f, :width), JR.lget(f, :height)]))
         JR.lset(f, :image, JR.call(this, :jm_getFromAvailable, [JR.lget(f, :foundIndex), JR.lget(f, :width), JR.lget(f, :height)]))
         if (JR.lget(f, :image) == NullImage.jstatic_NULL_IMAGE()) do
-            JR.put(this, :volume, (JR.get(this, :volume) + JR.int32(JR.lget(f, :width) * JR.lget(f, :height))))
+            JR.put(this, :volume, JR.add(JR.get(this, :volume), JR.int32(JR.lget(f, :width) * JR.lget(f, :height))))
             if (JR.get(this, :volume) > 32000) do
                 JR.call(JR.get(this, :tsUtil), :jm_gc, [])
                 JR.put(this, :volume, 0)

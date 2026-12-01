@@ -14,11 +14,25 @@
 # package org.allbinary.game.layer
 
 defmodule AdvancedPlayerOwnedRTSLayers do
-  def jsuper(), do: PlayerOwnedRTSLayers
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: PlayerOwnedRTSLayers
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addUnit), do: RTSLayer
+  def jparam_type(:jm_addWaypoint), do: RTSLayer
+  def jparam_type(:jm_addBase), do: RTSLayer
+  def jparam_type(:jm_addGarrison), do: RTSLayer
+  def jparam_type(:jm_addHouse), do: RTSLayer
+  def jparam_type(:jm_addLab), do: RTSLayer
+  def jparam_type(:jm_addFactory), do: RTSLayer
+  def jparam_type(:jm_removeUnit), do: AllBinaryGameLayer
+  def jparam_type(:jm_removeWaypoint), do: AllBinaryGameLayer
+  def jparam_type(:jm_removeBuilding), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :unitsList, nil)
     JR.put(this, :waypointsList, nil)
@@ -28,6 +42,13 @@ defmodule AdvancedPlayerOwnedRTSLayers do
     JR.put(this, :houseList, nil)
     JR.put(this, :labList, nil)
     JR.put(this, :factoryList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :unitsList, BasicArrayListD.jnew())
         JR.put(this, :waypointsList, BasicArrayListD.jnew())
         JR.put(this, :buildingList, BasicArrayListD.jnew())
@@ -280,7 +301,7 @@ defmodule AdvancedPlayerOwnedRTSLayers do
       f = JR.frame()
       _ = f
         JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [PlayerOwnedRTSLayers.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(PlayerOwnedRTSLayers, :jm_toString, [this])])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Bases: "])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(this, :jm_getBaseList, []), :jm_size, [])])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Factory: "])

@@ -14,17 +14,29 @@
 # package org.allbinary.game.layer.item
 
 defmodule RTSLayerTextAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Animation
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :image, nil)
     JR.put(this, :text, nil)
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :fontHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
@@ -75,7 +87,7 @@ defmodule RTSLayerTextAnimation do
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        Animation.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.scall(Animation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
         JR.lset(f, :adjustedCostY, (JR.call(JR.get(this, :image), :jm_getHeight, []) - JR.get(this, :fontHeight)))
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :text), JR.lget(f, :x), JR.int32(JR.lget(f, :y) + JR.lget(f, :adjustedCostY)), 0])
     end)

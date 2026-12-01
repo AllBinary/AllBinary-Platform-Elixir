@@ -14,11 +14,15 @@
 # package org.allbinary.game.layer
 
 defmodule MultipassWaypointPathRunnable do
-  def jsuper(), do: WaypointPathRunnableBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: WaypointPathRunnableBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :basicArrayListUtil, nil)
@@ -31,6 +35,13 @@ defmodule MultipassWaypointPathRunnable do
     JR.put(this, :END_RUNNABLE, nil)
     JR.put(this, :ALREADY_ENDED_RUNNABLE, nil)
     JR.put(this, :currentPassRunnable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
         JR.put(this, :multipassState, MultipassState.jnew())

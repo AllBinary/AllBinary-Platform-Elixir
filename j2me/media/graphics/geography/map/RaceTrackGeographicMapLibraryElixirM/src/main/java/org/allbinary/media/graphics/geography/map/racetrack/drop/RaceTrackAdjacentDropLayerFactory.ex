@@ -14,16 +14,29 @@
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
 defmodule RaceTrackAdjacentDropLayerFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: LayerInterfaceFactoryInterface
+  def jparam_type(_), do: nil
+
 def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACTORY, fn -> RaceTrackAdjacentDropLayerFactory.jnew() end)
   def jstatic_set_DROP_LAYER_FACTORY(value), do: JR.static_put(__MODULE__, :DROP_LAYER_FACTORY, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
-    JR.put(this, :basicArrayListUtil, nil)
         JR.put(this, :list, BasicArrayListD.jnew())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil

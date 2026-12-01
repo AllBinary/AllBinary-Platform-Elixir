@@ -14,18 +14,28 @@
 # package org.allbinary.game.identification
 
 defmodule GroupFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getNextGroupByName), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :NULL_GROUP_ARRAY, nil)
     JR.put(this, :list, nil)
     JR.put(this, :index, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :NULL_GROUP_ARRAY, JR.anew(0, nil))
         JR.put(this, :list, BasicArrayListD.jnew())
@@ -101,7 +111,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
                 JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
                 JR.lset(f, :name, JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :TEAM)]), :jm_appendint, [JR.lget(f, :size)]), :jm_toString, []))
             end
-            JR.call(JR.get(this, :list), :jm_add, [Group.jnew(JR.lget(f, :name), JR.int16((JR.int32(JR.lget(f, :size) + 3))))])
+            JR.call(JR.get(this, :list), :jm_add, [GameGroup.jnew(JR.lget(f, :name), JR.int16((JR.int32(JR.lget(f, :size) + 3))))])
             JR.lpostinc(f, :size, 1)
         end)
     end)

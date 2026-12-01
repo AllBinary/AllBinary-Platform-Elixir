@@ -14,17 +14,26 @@
 # package org.allbinary.logic.communication.log
 
 defmodule Log do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logFormatUtil, nil)
     JR.put(this, :specialMessage, nil)
     JR.put(this, :anyType, nil)
     JR.put(this, :functionName, nil)
     JR.put(this, :exception, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logFormatUtil, LogFormatUtil.jm_getInstance())
         
         

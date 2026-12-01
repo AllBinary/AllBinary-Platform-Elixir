@@ -14,17 +14,27 @@
 # package org.allbinary.game.graphics.hud
 
 defmodule HudGraphicsPosition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setPoint), do: GPoint
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HUD_GRAPHICS_POSITION, fn -> HudGraphicsPosition.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 9) end)
   def jstatic_set_NULL_HUD_GRAPHICS_POSITION(value), do: JR.static_put(__MODULE__, :NULL_HUD_GRAPHICS_POSITION, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :anchor, 0)
+    JR.put(this, :point, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :anchor, 0)
-    JR.put(this, :point, nil)
-        JR.put(this, :anchor, 0)
+        
         JR.put(this, :point, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
     nil
   end

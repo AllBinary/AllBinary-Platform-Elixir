@@ -14,7 +14,12 @@
 # package org.allbinary.input.motion.gesture.observer
 
 defmodule CompleteMotionGestureListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_onMotionGestureCompleted), do: BasicArrayList
+  def jparam_type(_), do: nil
+
 
 
   def jm_onMotionGestureCompleted(this, p_list) do

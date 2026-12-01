@@ -14,12 +14,19 @@
 # package org.allbinary.game.layer.item
 
 defmodule RTSLayerCostAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Animation
   def jinterfaces(), do: [TechEventListenerInterface, UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onTechEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :primitiveLongUtil, nil)
@@ -31,6 +38,13 @@ defmodule RTSLayerCostAnimation do
     JR.put(this, :len, 0)
     JR.put(this, :adjustedCostX, 0)
     JR.put(this, :fontHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(10000))
         JR.put(this, :DOLLAR, "$")
@@ -38,8 +52,8 @@ defmodule RTSLayerCostAnimation do
         
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :costString, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
-        JR.put(this, :len, 0)
-        JR.put(this, :adjustedCostX, 0)
+        
+        
         JR.put(this, :fontHeight, 0)
     nil
   end
@@ -130,7 +144,7 @@ defmodule RTSLayerCostAnimation do
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        Animation.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.scall(Animation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
         JR.lset(f, :adjustedCostY, (JR.call(JR.get(this, :image), :jm_getHeight, []) - JR.get(this, :fontHeight)))
         JR.lset(f, :xa, JR.int32(JR.lget(f, :x) + 2))
         JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :DOLLAR), JR.lget(f, :xa), JR.int32(JR.lget(f, :y) + JR.lget(f, :adjustedCostY)), 0])

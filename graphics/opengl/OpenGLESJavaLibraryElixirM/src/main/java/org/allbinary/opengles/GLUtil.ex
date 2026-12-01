@@ -14,16 +14,29 @@
 # package org.allbinary.opengles
 
 defmodule GLUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_makeFloatBuffer), do: ByteBuffer
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :BYTES_PER_FLOAT, 0)
+    JR.put(this, :NULL_FLOAT_BUFFER, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :BYTES_PER_FLOAT, 0)
-    JR.put(this, :NULL_FLOAT_BUFFER, nil)
         JR.put(this, :BYTES_PER_FLOAT, 4)
         JR.put(this, :NULL_FLOAT_BUFFER, JR.call(ByteBuffer.jm_allocateDirect(0), :jm_asFloatBuffer, []))
     nil
@@ -104,7 +117,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
         JR.lset(f, :unsigned, 0)
         JR.lset(f, :v, 0.0)
         JR.jwhile(fn -> JR.call(JR.lget(f, :byteBuffer), :jm_hasRemaining, []) end, fn ->
-            JR.lset(f, :unsigned, Bitwise.band((JR.int32(JR.call(JR.lget(f, :byteBuffer), :jm_get, []))), 0xFF))
+            JR.lset(f, :unsigned, Bitwise.band((JR.int32(JR.call(JR.lget(f, :byteBuffer), :jm_get, []))), JR.int32(0xFF)))
             JR.lset(f, :v, (((JR.lget(f, :unsigned) * 1.0)) / 255.0))
             JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :v)])
         end)
@@ -144,8 +157,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
             JR.lset(f, :v, JR.aget(JR.lget(f, :uvs), JR.int32(JR.lget(f, :i) + 1)))
             JR.lset(f, :du, (JR.lget(f, :u) - JR.lget(f, :pivotU)))
             JR.lset(f, :dv, (JR.lget(f, :v) - JR.lget(f, :pivotV)))
-            JR.lset(f, :ru, ((((((JR.lget(f, :du) * 1.0) * JR.lget(f, :cosA)) - ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :sinA)))) * 1.0) + JR.lget(f, :pivotU)))
-            JR.lset(f, :rv, ((((((JR.lget(f, :du) * 1.0) * JR.lget(f, :sinA)) + ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :cosA)))) * 1.0) + JR.lget(f, :pivotV)))
+            JR.lset(f, :ru, JR.add((((((JR.lget(f, :du) * 1.0) * JR.lget(f, :cosA)) - ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :sinA)))) * 1.0), JR.lget(f, :pivotU)))
+            JR.lset(f, :rv, JR.add(((JR.add(((JR.lget(f, :du) * 1.0) * JR.lget(f, :sinA)), ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :cosA)))) * 1.0), JR.lget(f, :pivotV)))
             JR.aset(JR.lget(f, :uvs), JR.lget(f, :i), JR.lget(f, :ru))
             JR.aset(JR.lget(f, :uvs), JR.int32(JR.lget(f, :i) + 1), JR.lget(f, :rv))
         end)

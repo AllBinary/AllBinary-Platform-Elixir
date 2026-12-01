@@ -14,14 +14,26 @@
 # package org.allbinary.game.input.form
 
 defmodule TechRTSFormInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RTSFormInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :EVENT, nil)
+    JR.put(this, :noMoneyGameNotificationEvent, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :EVENT, nil)
-    JR.put(this, :noMoneyGameNotificationEvent, nil)
         JR.put(this, :EVENT, AllBinaryEventObject.jnew(this))
         
     nil
@@ -53,7 +65,7 @@ defmodule TechRTSFormInput do
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        RTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(RTSFormInput, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.call(JR.get(this, :noMoneyGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
@@ -71,7 +83,7 @@ defmodule TechRTSFormInput do
       JR.lset(f, :layerManager, p_layerManager)
       JR.lset(f, :item, p_item)
       JR.lset(f, :itemIndex, p_itemIndex)
-        RTSFormInput.jm_process(this, JR.lget(f, :layerManager))
+        JR.scall(RTSFormInput, :jm_process, [this, JR.lget(f, :layerManager)])
         JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
         JR.lset(f, :stringMaker, StringMaker.jnew())
         JR.lset(f, :technologyRTSInterfaceImageItem, JR.lget(f, :item))

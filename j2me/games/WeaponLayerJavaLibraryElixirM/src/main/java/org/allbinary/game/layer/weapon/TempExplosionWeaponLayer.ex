@@ -2,14 +2,24 @@
 # package org.allbinary.game.layer.weapon
 
 defmodule TempExplosionWeaponLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SimpleWeaponLayer
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :weaponProperties, nil)
+    JR.put(this, :timeDelayHelper, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :weaponProperties, nil)
-    JR.put(this, :timeDelayHelper, nil)
         JR.put(this, :weaponProperties, WeaponProperties.jnew(-1, -1, 0, 1000, JR.int16(0)))
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
     nil
@@ -47,9 +57,9 @@ defmodule TempExplosionWeaponLayer do
       JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
             JR.call(JR.call(this, :jm_getCollidableInferface, []), :jm_collide, [this, this])
-            JR.put(this, :totalDamage, (JR.call(this, :jm_getInitDamage, []) + 1))
+            JR.put(this, :totalDamage, JR.add(JR.call(this, :jm_getInitDamage, []), 1))
         end
-        SimpleWeaponLayer.jm_processTick(this, JR.lget(f, :allBinaryLayerManager))
+        JR.scall(SimpleWeaponLayer, :jm_processTick, [this, JR.lget(f, :allBinaryLayerManager)])
     end)
   end
 end

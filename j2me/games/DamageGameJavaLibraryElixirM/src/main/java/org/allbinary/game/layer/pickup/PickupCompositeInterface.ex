@@ -14,7 +14,12 @@
 # package org.allbinary.game.layer.pickup
 
 defmodule PickupCompositeInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setPickupBehavior), do: PickupBehavior
+  def jparam_type(_), do: nil
+
 
 
   def jm_getPickupBehavior(this) do

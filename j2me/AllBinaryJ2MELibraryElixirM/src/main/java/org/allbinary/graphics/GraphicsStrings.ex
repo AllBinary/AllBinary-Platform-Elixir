@@ -14,13 +14,15 @@
 # package org.allbinary.graphics
 
 defmodule GraphicsStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GraphicsStrings.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :ANIMATION, nil)
     JR.put(this, :ANGLE, nil)
@@ -30,6 +32,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GraphicsS
     JR.put(this, :HTML, nil)
     JR.put(this, :WIDTH, nil)
     JR.put(this, :HEIGHT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :ANIMATION, "animation")
         JR.put(this, :ANGLE, "angle")
         JR.put(this, :MOVEMENT_ANGLE, "movement_angle")

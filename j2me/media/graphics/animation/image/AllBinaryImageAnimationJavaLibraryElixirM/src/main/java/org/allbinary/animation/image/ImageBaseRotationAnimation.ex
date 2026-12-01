@@ -14,14 +14,23 @@
 # package org.allbinary.animation.image
 
 defmodule ImageBaseRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RotationAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :image, nil)
+    JR.put(this, :anchor, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :image, nil)
-    JR.put(this, :anchor, 0)
         
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
@@ -42,7 +51,7 @@ defmodule ImageBaseRotationAnimation do
       JR.lset(f, :angleInfo, p_angleInfo)
       JR.lset(f, :totalAngle, p_totalAngle)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance((JR.lget(f, :totalAngle) / JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(JR.lget(f, :totalAngle), JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
         ImageBaseRotationAnimation.jinitfields(this)
         JR.put(this, :image, JR.lget(f, :image))
     end)

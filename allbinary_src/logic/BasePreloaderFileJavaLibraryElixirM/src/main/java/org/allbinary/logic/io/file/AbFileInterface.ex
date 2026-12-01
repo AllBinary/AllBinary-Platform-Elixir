@@ -14,7 +14,12 @@
 # package org.allbinary.logic.io.file
 
 defmodule AbFileInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_listWithFilter), do: FilenameFilter
+  def jparam_type(_), do: nil
+
 
 
   def jm_canRead(this) do

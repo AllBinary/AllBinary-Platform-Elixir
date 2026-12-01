@@ -14,11 +14,13 @@
 # package org.allbinary.animation.caption
 
 defmodule CaptionAnimation do
-  def jsuper(), do: Animation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: Animation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :animationInterface, nil)
     JR.put(this, :overlayAnimationInterface, nil)
@@ -26,6 +28,13 @@ defmodule CaptionAnimation do
     JR.put(this, :captionDy, 0)
     JR.put(this, :dx, 0)
     JR.put(this, :dy, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

@@ -14,20 +14,29 @@
 # package org.allbinary.game.health
 
 defmodule HealthBarAnimation do
-  def jsuper(), do: Animation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: Animation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :x2, 0)
     JR.put(this, :thickness, 0)
     JR.put(this, :location, 0)
     JR.put(this, :allbinaryLayer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.put(this, :x2, 0)
-        JR.put(this, :thickness, 0)
+        
+        
         
         
     nil
@@ -108,7 +117,7 @@ defmodule HealthBarAnimation do
             throw({:jreturn, (JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getY, []) - 4)})
         else
             if (JR.get(this, :location) == JR.get(JR.lget(f, :basicHudFactory), :BOTTOMLEFT)) do
-            throw({:jreturn, (JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getY2, []) + 4)})
+            throw({:jreturn, JR.add(JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getY2, []), 4)})
         end
         end
         throw({:jreturn, -1})

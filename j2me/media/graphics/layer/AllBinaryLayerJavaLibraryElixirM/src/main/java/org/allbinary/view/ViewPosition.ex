@@ -14,13 +14,23 @@
 # package org.allbinary.view
 
 defmodule ViewPosition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ViewPositionBase
+  def jparam_type(:jm_setAllbinaryLayer), do: Any
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :allbinaryLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :allbinaryLayer, nil)
         JR.put(this, :allbinaryLayer, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
     nil
   end
@@ -89,7 +99,7 @@ defmodule ViewPosition do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(this, :jm_getX, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))})
+        throw({:jreturn, JR.add(JR.call(this, :jm_getX, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))})
     end)
   end
 
@@ -99,7 +109,7 @@ defmodule ViewPosition do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(this, :jm_getY, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, []))})
+        throw({:jreturn, JR.add(JR.call(this, :jm_getY, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, []))})
     end)
   end
 
@@ -109,7 +119,7 @@ defmodule ViewPosition do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.int32(((JR.call(this, :jm_getZ, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getDepth, []))))})
+        throw({:jreturn, JR.int32((JR.add(JR.call(this, :jm_getZ, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getDepth, []))))})
     end)
   end
 

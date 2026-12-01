@@ -14,11 +14,13 @@
 # package org.allbinary.game.paint.help
 
 defmodule UpdateMyFontProperties do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :actionStringArray, nil)
     JR.put(this, :keymappingBeginWidthArray, nil)
@@ -27,13 +29,20 @@ defmodule UpdateMyFontProperties do
     JR.put(this, :sepArray, nil)
     JR.put(this, :sepWidthArray, nil)
     JR.put(this, :charHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :actionStringArray, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []))
         JR.put(this, :keymappingBeginWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
         JR.put(this, :actionStringDeltaXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
         JR.put(this, :inputDeltaXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
         JR.put(this, :sepArray, JR.get(StringUtil.jm_getInstance(), :ONE_EMPTY_STRING_ARRAY_OF_ARRAYS))
         JR.put(this, :sepWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
-        JR.put(this, :charHeight, 0)
+        
     nil
   end
 

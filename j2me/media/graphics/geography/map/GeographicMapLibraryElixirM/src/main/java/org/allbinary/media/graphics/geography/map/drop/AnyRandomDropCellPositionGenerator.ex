@@ -14,14 +14,26 @@
 # package org.allbinary.media.graphics.geography.map.drop
 
 defmodule AnyRandomDropCellPositionGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseDropCellPositionGenerator
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :geographicMapInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
-    JR.put(this, :geographicMapInterface, nil)
         JR.put(this, :list, BasicArrayListD.jnew())
         JR.put(this, :geographicMapInterface, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
     nil

@@ -14,7 +14,20 @@
 # package org.allbinary.graphics.opengles
 
 defmodule OpenGLESStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_set), do: GL10
+  def jparam_type(:jm_stringWidth), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

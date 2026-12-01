@@ -14,7 +14,12 @@
 # package org.allbinary.midlet
 
 defmodule MidletCompositeInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setMidlet), do: MIDlet
+  def jparam_type(_), do: nil
+
 
 
   def jm_setMidlet(this, p_midlet) do

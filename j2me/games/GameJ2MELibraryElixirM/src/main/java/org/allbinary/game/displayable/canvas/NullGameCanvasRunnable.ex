@@ -14,16 +14,32 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule NullGameCanvasRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameCanvasRunnableInterface]
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_setLoadStateHashtable), do: ABHashtable
+  def jparam_type(:jm_setGameState), do: GameState
+  def jparam_type(:jm_itemStateChanged), do: MidpItem
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_setThread), do: J.Thread
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, fn -> NullGameCanvasRunnable.jnew() end)
   def jstatic_set_NULL_GAME_CANVAS_RUNNABLE(value), do: JR.static_put(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameStateFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gameStateFactory, nil)
         JR.put(this, :gameStateFactory, GameStateFactory.jm_getInstance())
     nil
   end

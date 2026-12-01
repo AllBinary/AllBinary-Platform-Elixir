@@ -14,16 +14,25 @@
 # package org.allbinary.animation.image
 
 defmodule ImageArraySpecialAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ImageArrayAnimation
   def jinterfaces(), do: [SpecialAnimationInterface]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :timeDelayHelper, nil)
+    JR.put(this, :loopCount, 0)
+    JR.put(this, :loopCountTotal, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :timeDelayHelper, nil)
-    JR.put(this, :loopCount, 0)
-    JR.put(this, :loopCountTotal, 0)
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(270))
         JR.put(this, :loopCount, 0)
         JR.put(this, :loopCountTotal, 1)
@@ -122,7 +131,7 @@ defmodule ImageArraySpecialAnimation do
       JR.lset(f, :y, p_y)
         JR.lset(f, :x, (JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHalfWidth, []) - (Bitwise.bsr(JR.call(JR.call(this, :jm_getImage, [JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])]), :jm_getWidth, []), 1))))
         JR.lset(f, :y, 5)
-        ImageArrayAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+        JR.scall(ImageArrayAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
     end)
   end
 

@@ -14,16 +14,28 @@
 # package org.allbinary.layer
 
 defmodule AllBinaryLayerManager do
-  def jsuper(), do: LayerManager
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: LayerManager
+  def jparam_type(:jm_append), do: AllBinaryLayer
+  def jparam_type(:jm_appendProcessors), do: AllBinaryLayer
+  def jparam_type(:jm_remove), do: AllBinaryLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :layerManagerEventHandler, nil)
     JR.put(this, :createLayerManagerEvent, nil)
     JR.put(this, :deleteLayerManagerEvent, nil)
     JR.put(this, :basicLayerProcessorArray, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :layerManagerEventHandler, LayerManagerEventHandler.jm_getInstance())
         JR.put(this, :createLayerManagerEvent, LayerManagerEvent.jnew(this, JR.get(JR.get(this, :layerManagerEventHandler), :CREATE)))
         JR.put(this, :deleteLayerManagerEvent, LayerManagerEvent.jnew(this, JR.get(JR.get(this, :layerManagerEventHandler), :DELETE)))

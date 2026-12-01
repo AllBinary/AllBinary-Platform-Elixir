@@ -14,9 +14,32 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayerLogHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_doneMoving), do: PathFindingLayerInterface
+  def jparam_type(:jm_closeEnough), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingLeft), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingRight), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingUp), do: PathFindingLayerInterface
+  def jparam_type(:jm_movingDown), do: PathFindingLayerInterface
+  def jparam_type(:jm_currentMoveEnded), do: PathFindingLayerInterface
+  def jparam_type(:jm_evade), do: PathFindingLayerInterface
+  def jparam_type(:jm_rotateLeft), do: PathFindingLayerInterface
+  def jparam_type(:jm_rotateRight), do: PathFindingLayerInterface
+  def jparam_type(:jm_noRotation), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSLayerLogHelper.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

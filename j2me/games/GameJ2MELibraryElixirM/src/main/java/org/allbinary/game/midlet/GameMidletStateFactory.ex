@@ -2,16 +2,26 @@
 # package org.allbinary.game.midlet
 
 defmodule GameMidletStateFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setCurrentGameState), do: GameState
+  def jparam_type(_), do: nil
+
 def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> GameMidletStateFactory.jnew() end)
   def jstatic_set_INSTANCE(value), do: JR.static_put(__MODULE__, :INSTANCE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :currentGameState, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :currentGameState, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :currentGameState, JR.get(GameStateFactory.jm_getInstance(), :NO_GAME_STATE))
     nil

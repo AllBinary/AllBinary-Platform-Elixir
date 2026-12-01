@@ -14,11 +14,18 @@
 # package org.allbinary.game.input.form
 
 defmodule BuildingRTSFormInput do
-  def jsuper(), do: RTSFormInput
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: RTSFormInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_isDemoLocked), do: ABCustomItem
+  def jparam_type(:jm_isSurroundingCellsOffMap), do: RTSLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :isUnitProducer, false)
     JR.put(this, :buildOnPathGameNotificationEvent, nil)
@@ -31,6 +38,13 @@ defmodule BuildingRTSFormInput do
     JR.put(this, :buildingGameNotificationEvent, nil)
     JR.put(this, :mapEdgeGameNotificationEvent, nil)
     JR.put(this, :dropCellPositionHistory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -82,7 +96,7 @@ defmodule BuildingRTSFormInput do
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        RTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(RTSFormInput, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.call(JR.get(this, :buildOnPathGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
@@ -108,7 +122,7 @@ defmodule BuildingRTSFormInput do
       JR.lset(f, :layerManager, p_layerManager)
       JR.lset(f, :item, p_item)
       JR.lset(f, :itemIndex, p_itemIndex)
-        RTSFormInput.jm_process(this, JR.lget(f, :layerManager))
+        JR.scall(RTSFormInput, :jm_process, [this, JR.lget(f, :layerManager)])
         JR.call(this, :jm_buildFromMotionInput, [JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :itemIndex)])
     end)
   end

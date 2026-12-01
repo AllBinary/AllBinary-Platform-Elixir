@@ -14,13 +14,15 @@
 # package org.allbinary.direction
 
 defmodule DirectionFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DirectionFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NAME, nil)
     JR.put(this, :LEFT, nil)
@@ -36,6 +38,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
     JR.put(this, :TOP, nil)
     JR.put(this, :BOTTOM, nil)
     JR.put(this, :ALL_DIRECTION, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NAME, "DIRECTION")
         JR.put(this, :LEFT, Direction.jnew(JR.get(CommonPhoneStrings.jm_getInstance(), :LEFT), "WEST", 0, 1))
         JR.put(this, :RIGHT, Direction.jnew(JR.get(CommonPhoneStrings.jm_getInstance(), :RIGHT), "EAST", 1, 0))

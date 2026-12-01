@@ -14,7 +14,12 @@
 # package org.allbinary.physics.movement
 
 defmodule MovementInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
 
 
   def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do

@@ -14,13 +14,15 @@
 # package javax.microedition.lcdui
 
 defmodule ChoiceGroupImageFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ChoiceGroupImageFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :multiOff, nil)
     JR.put(this, :multiOn, nil)
@@ -36,6 +38,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ChoiceGro
     JR.put(this, :imgRadioOff, nil)
     JR.put(this, :imgRadioOn, nil)
     JR.put(this, :imageArray, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :multiOff, JR.afrom([JR.int8(-119), 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 10, 0, 0, 0, 11, 2, 3, 0, 0, 0, 59, 0, JR.int8(-12), JR.int8(-117), 0, 0, 0, 6, 80, 76, 84, 69, JR.int8(-1), JR.int8(-1), JR.int8(-1), JR.int8(-69), JR.int8(-69), JR.int8(-69), JR.int8(-57), 75, JR.int8(-33), JR.int8(-8), 0, 0, 0, 30, 73, 68, 65, 84, 120, JR.int8(-38), 99, 96, 96, 96, 96, 12, 101, JR.int8(-8), JR.int8(-51), JR.int8(-32), JR.int8(-64), 32, JR.int8(-64), JR.int8(-60), JR.int8(-64), JR.int8(-64), JR.int8(-128), 11, 51, JR.int8(-122), 50, JR.int8(-4), 6, 0, 63, 116, 3, 1, 53, JR.int8(-108), 39, JR.int8(-26), 0, 0, 0, 0, 73, 69, 78, 68, JR.int8(-82), 66, 96, JR.int8(-126)]))
         JR.put(this, :multiOn, JR.afrom([JR.int8(-119), 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 10, 0, 0, 0, 11, 2, 3, 0, 0, 0, 59, 0, JR.int8(-12), JR.int8(-117), 0, 0, 0, 12, 80, 76, 84, 69, JR.int8(-1), JR.int8(-1), JR.int8(-1), JR.int8(-69), JR.int8(-69), JR.int8(-69), 106, 106, 106, 2, 2, 2, 106, JR.int8(-103), 14, JR.int8(-47), 0, 0, 0, 53, 73, 68, 65, 84, 120, JR.int8(-38), 99, 96, 96, 124, JR.int8(-64), JR.int8(-16), JR.int8(-1), JR.int8(-77), 3, JR.int8(-45), 65, JR.int8(-111), 15, 76, 12, 108, 12, 76, 12, JR.int8(-4), 12, 76, 12, 18, 12, 76, JR.int8(-68), 127, 24, JR.int8(-104), 126, 45, 96, 96, JR.int8(-7), JR.int8(-11), JR.int8(-109), JR.int8(-127), JR.int8(-23), JR.int8(-65), 3, 3, JR.int8(-29), 127, JR.int8(-122), JR.int8(-113), 0, 5, 37, 12, JR.int8(-34), 1, JR.int8(-99), JR.int8(-83), 100, 0, 0, 0, 0, 73, 69, 78, 68, JR.int8(-82), 66, 96, JR.int8(-126)]))
         JR.put(this, :radioOff, JR.afrom([JR.int8(-119), 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 11, 0, 0, 0, 11, 2, 3, 0, 0, 0, JR.int8(-44), JR.int8(-62), JR.int8(-97), JR.int8(-75), 0, 0, 0, 9, 80, 76, 84, 69, JR.int8(-1), JR.int8(-1), JR.int8(-1), JR.int8(-69), JR.int8(-69), JR.int8(-69), 106, 106, 106, JR.int8(-44), 13, JR.int8(-1), JR.int8(-24), 0, 0, 0, 42, 73, 68, 65, 84, 120, JR.int8(-38), 99, 96, 90, JR.int8(-59), JR.int8(-64), 32, JR.int8(-63), 48, JR.int8(-127), 65, JR.int8(-127), 65, JR.int8(-127), 41, JR.int8(-127), JR.int8(-31), 5, 19, 3, 3, 3, 50, 102, 80, 96, 80, 96, JR.int8(-6), JR.int8(-63), 80, JR.int8(-64), JR.int8(-64), JR.int8(-76), JR.int8(-118), 1, 0, 113, 24, 5, 61, 73, JR.int8(-68), JR.int8(-100), 98, 0, 0, 0, 0, 73, 69, 78, 68, JR.int8(-82), 66, 96, JR.int8(-126)]))

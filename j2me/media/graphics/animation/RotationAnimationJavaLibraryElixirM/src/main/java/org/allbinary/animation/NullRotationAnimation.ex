@@ -2,7 +2,16 @@
 # package org.allbinary.animation
 
 defmodule NullRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RotationAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -19,7 +28,7 @@ defmodule NullRotationAnimation do
       JR.lset(f, :angleInfo, p_angleInfo)
       JR.lset(f, :totalAngle, p_totalAngle)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        throw({:jreturn, NullRotationAnimation.jnew(JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance((JR.lget(f, :totalAngle) / JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))})
+        throw({:jreturn, NullRotationAnimation.jnew(JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(JR.lget(f, :totalAngle), JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))})
     end)
   end
 

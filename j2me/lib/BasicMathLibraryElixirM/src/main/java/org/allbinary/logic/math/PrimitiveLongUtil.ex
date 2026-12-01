@@ -14,11 +14,13 @@
 # package org.allbinary.logic.math
 
 defmodule PrimitiveLongUtil do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :powerOfTen, 0)
@@ -27,12 +29,19 @@ defmodule PrimitiveLongUtil do
     JR.put(this, :charArray, nil)
     JR.put(this, :currentTotalDigits, 0)
     JR.put(this, :primitiveLongSingleton, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         
         
         
-        JR.put(this, :currentTotalDigits, 0)
+        
         JR.put(this, :primitiveLongSingleton, PrimitiveLongSingleton.jm_getInstance())
     nil
   end

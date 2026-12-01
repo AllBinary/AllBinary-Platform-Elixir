@@ -15,11 +15,31 @@
 
 #J2SEMediaMIDPMinimalJavaLibrary
 defmodule AllBinaryMediaManager do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_isMuted, 0), do: true
+  def jstatic_method?(:jm_setMuted, 1), do: true
+  def jstatic_method?(:jm_update, 0), do: true
+  def jstatic_method?(:jm_init, 1), do: true
+  def jstatic_method?(:jm_shutdown, 1), do: true
+  def jstatic_method?(:jm_createPlayer, 1), do: true
+  def jstatic_method?(:jm_createPlayerFromInputStream, 2), do: true
+  def jstatic_method?(:jm_playTone, 3), do: true
+  def jstatic_method?(:jm_isInitialized, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaManagerPC" end)
   def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
 def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn -> "createPlayer" end)
   def jstatic_set_CREATE_PLAYER(value), do: JR.static_put(__MODULE__, :CREATE_PLAYER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

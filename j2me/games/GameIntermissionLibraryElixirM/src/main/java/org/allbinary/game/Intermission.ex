@@ -14,17 +14,27 @@
 # package org.allbinary.game
 
 defmodule Intermission do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [IntermissionInterface]
+  def jparam_type(:jm_setListener), do: IntermissionEnableListenerInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :enabled, false)
+    JR.put(this, :timeElapsedHelper, nil)
+    JR.put(this, :intermissionEnableListener, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :enabled, false)
-    JR.put(this, :timeElapsedHelper, nil)
-    JR.put(this, :intermissionEnableListener, nil)
-        JR.put(this, :enabled, false)
+        
         JR.put(this, :timeElapsedHelper, TimeDelayHelper.jnew(0))
         JR.put(this, :intermissionEnableListener, NullIntermissionEnableListener.jm_getInstance())
     nil

@@ -14,15 +14,24 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule EndGameProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Processor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameStateFactory, nil)
+    JR.put(this, :gameCanvas, nil)
+    JR.put(this, :WAIT, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gameStateFactory, nil)
-    JR.put(this, :gameCanvas, nil)
-    JR.put(this, :WAIT, 0)
         JR.put(this, :gameStateFactory, GameStateFactory.jm_getInstance())
         
         JR.put(this, :WAIT, 5000)

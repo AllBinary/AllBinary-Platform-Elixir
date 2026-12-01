@@ -14,12 +14,21 @@
 # package org.allbinary.game.layer
 
 defmodule SelectionHudPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: InitUpdatePaintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_setAnimationInterface), do: Animation
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :y, 0)
     JR.put(this, :primitiveLongUtil, nil)
@@ -35,17 +44,24 @@ defmodule SelectionHudPaintable do
     JR.put(this, :name, nil)
     JR.put(this, :animationInterface, nil)
     JR.put(this, :backgroundColor, 0)
-        JR.put(this, :y, (JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE) + 17))
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.put(this, :y, JR.add(JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE), 17))
         
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
-        JR.put(this, :x, 0)
-        JR.put(this, :textX, 0)
-        JR.put(this, :imageX, 0)
+        
+        
+        
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
-        JR.put(this, :color, 0)
-        JR.put(this, :width, 0)
-        JR.put(this, :height, 0)
+        
+        
+        
         JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
         JR.put(this, :backgroundColor, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :GREY), :jm_intValue, []))
@@ -79,7 +95,7 @@ defmodule SelectionHudPaintable do
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.call(this, :jm_setHeight, [(JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE) + JR.call(JR.lget(f, :font), :jm_getHeight, []))])
+        JR.call(this, :jm_setHeight, [JR.add(JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE), JR.call(JR.lget(f, :font), :jm_getHeight, []))])
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -93,10 +109,10 @@ defmodule SelectionHudPaintable do
         JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
         JR.lset(f, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
         JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :x, (JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE) + JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])))
+        JR.put(this, :x, JR.add(JR.get(JR.lget(f, :commonButtons), :STANDARD_BUTTON_SIZE), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])))
         JR.put(this, :textX, JR.int32(JR.call(this, :jm_getX, []) + 4))
         JR.put(this, :width, (JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) - JR.int32(JR.call(this, :jm_getX, []) * 2)))
-        JR.put(this, :imageX, ((JR.call(this, :jm_getWidth, []) + JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])) - 10))
+        JR.put(this, :imageX, (JR.add(JR.call(this, :jm_getWidth, []), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, [])) - 10))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end

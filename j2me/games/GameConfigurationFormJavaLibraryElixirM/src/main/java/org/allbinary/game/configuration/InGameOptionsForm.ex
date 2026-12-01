@@ -14,13 +14,23 @@
 # package org.allbinary.game.configuration
 
 defmodule InGameOptionsForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CommandForm
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(_), do: nil
+
 def jstatic_DISPLAY(), do: JR.static_get(__MODULE__, :DISPLAY, fn -> Command.jnew("Options In Game", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
   def jstatic_set_DISPLAY(value), do: JR.static_put(__MODULE__, :DISPLAY, value)
 def jstatic_SAVE(), do: JR.static_get(__MODULE__, :SAVE, fn -> Command.jnew("Save", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
   def jstatic_set_SAVE(value), do: JR.static_put(__MODULE__, :SAVE, value)
 def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jnew("Default", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
   def jstatic_set_DEFAULT(value), do: JR.static_put(__MODULE__, :DEFAULT, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

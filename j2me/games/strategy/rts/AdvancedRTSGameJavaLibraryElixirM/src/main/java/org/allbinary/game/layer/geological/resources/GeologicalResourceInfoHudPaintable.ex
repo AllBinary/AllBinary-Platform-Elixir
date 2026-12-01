@@ -14,16 +14,29 @@
 # package org.allbinary.game.layer.geological.resources
 
 defmodule GeologicalResourceInfoHudPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: WaypointInfoHudPaintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resources: " end)
   def jstatic_set_RESOURCES(value), do: JR.static_put(__MODULE__, :RESOURCES, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :keyvalueDrawString, nil)
+    JR.put(this, :fontHeight, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :keyvalueDrawString, nil)
-    JR.put(this, :fontHeight, 0)
         
         JR.put(this, :fontHeight, 0)
     nil
@@ -53,7 +66,7 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        WaypointInfoHudPaintable.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.scall(WaypointInfoHudPaintable, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.put(this, :fontHeight, ((2 * JR.call(JR.lget(f, :font), :jm_getHeight, []))))
     end)
@@ -65,7 +78,7 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
       _ = this
       f = JR.frame()
       _ = f
-        WaypointInfoHudPaintable.jm_updateSelectionInfo(this)
+        JR.scall(WaypointInfoHudPaintable, :jm_updateSelectionInfo, [this])
         JR.lset(f, :rtsLayer, JR.get(this, :rtsLayerP))
         JR.lset(f, :list, JR.call(JR.get(JR.lget(f, :rtsLayer), :geographicMapCellPositionAreaBase), :jm_getOccupyingGeographicMapCellPositionList, []))
         JR.lset(f, :total, 0)
@@ -85,8 +98,8 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        WaypointInfoHudPaintable.jm_paint(this, JR.lget(f, :graphics))
-        JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [JR.lget(f, :graphics), ((JR.get(this, :y) + JR.get(this, :fontHeight)))])
+        JR.scall(WaypointInfoHudPaintable, :jm_paint, [this, JR.lget(f, :graphics)])
+        JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [JR.lget(f, :graphics), (JR.add(JR.get(this, :y), JR.get(this, :fontHeight)))])
     end)
   end
 end

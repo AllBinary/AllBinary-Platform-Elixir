@@ -14,15 +14,29 @@
 # package org.allbinary.game.layer
 
 defmodule Aggression do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setRam), do: J.Integer
+  def jparam_type(:jm_setProjectile), do: J.Integer
+  def jparam_type(:jm_setDrops), do: J.Integer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :ram, nil)
+    JR.put(this, :projectile, nil)
+    JR.put(this, :drops, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :ram, nil)
-    JR.put(this, :projectile, nil)
-    JR.put(this, :drops, nil)
         JR.put(this, :ram, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
         JR.put(this, :projectile, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
         JR.put(this, :drops, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))

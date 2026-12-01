@@ -14,13 +14,25 @@
 # package org.allbinary.game.configuration
 
 defmodule GameOptionsForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CommandForm
+  def jparam_type(:jm_closeClientInformation), do: AbeClientInformationInterface
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_save), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :meUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :meUtil, nil)
         JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
     nil
   end
@@ -60,7 +72,7 @@ defmodule GameOptionsForm do
       f = JR.frame()
       _ = f
       JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        CommandForm.jm_close(this)
+        JR.scall(CommandForm, :jm_close, [this])
         JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation)])
     end)
   end

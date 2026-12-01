@@ -14,13 +14,24 @@
 # package org.allbinary.game.layer
 
 defmodule WaypointPathRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: WaypointPathRunnableBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
@@ -57,7 +68,7 @@ defmodule WaypointPathRunnable do
             end
             JR.call(JR.lget(f, :waypointBehavior), :jm_setWaypointPathsList, [JR.call(JR.call(JR.call(JR.get(this, :targetPathFindingLayer), :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_getPathsListRunnable, [JR.lget(f, :geographicMapCellPosition)])])
             JR.call(JR.call(JR.get(this, :pathFindingLayer), :jm_getWaypointRunnableLogHelper, []), :jm_end, [JR.get(this, :pathFindingLayer)])
-            J.Thread.jm_sleep((15 + ((JR.get(this, :priorityP) * 2))))
+            J.Thread.jm_sleep(JR.add(15, ((JR.get(this, :priorityP) * 2))))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

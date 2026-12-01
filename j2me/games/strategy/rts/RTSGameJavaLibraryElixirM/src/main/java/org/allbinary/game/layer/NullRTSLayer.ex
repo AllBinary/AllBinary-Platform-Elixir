@@ -14,10 +14,27 @@
 # package org.allbinary.game.layer
 
 defmodule NullRTSLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: NullPathFindingLayer
   def jinterfaces(), do: [RTSPlayerLayerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_setCurrentScrollSelectionForm), do: ScrollSelectionForm
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onDestroyed), do: DestroyedEvent
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(:jm_add), do: Sound
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn -> NullRTSLayer.jnew() end)
   def jstatic_set_NULL_RTS_LAYER(value), do: JR.static_put(__MODULE__, :NULL_RTS_LAYER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

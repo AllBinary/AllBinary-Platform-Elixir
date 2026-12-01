@@ -14,16 +14,25 @@
 # package org.allbinary.animation.caption
 
 defmodule CaptionAnimationHelper do
-  def jsuper(), do: CaptionAnimationHelperBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: CaptionAnimationHelperBase
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :timeHelper, nil)
     JR.put(this, :textAnimation, nil)
     JR.put(this, :captionAnimation, nil)
     JR.put(this, :animation, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :timeHelper, TimeDelayHelper.jnew(620))
         JR.put(this, :textAnimation, TextAnimation.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), AnimationBehavior.jm_getInstance()))
         

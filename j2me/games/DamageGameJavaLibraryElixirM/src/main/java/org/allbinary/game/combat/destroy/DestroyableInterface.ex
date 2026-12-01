@@ -14,8 +14,12 @@
 # package org.allbinary.game.combat.destroy
 
 defmodule DestroyableInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface]
+  def jparam_type(_), do: nil
+
 
 
   def jm_isDestroyed(this) do

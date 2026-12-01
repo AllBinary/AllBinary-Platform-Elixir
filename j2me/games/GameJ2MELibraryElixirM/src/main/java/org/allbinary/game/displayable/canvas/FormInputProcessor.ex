@@ -14,11 +14,13 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule FormInputProcessor do
-  def jsuper(), do: InputProcessor
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: InputProcessor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -28,6 +30,13 @@ defmodule FormInputProcessor do
     JR.put(this, :inputFactory, nil)
     JR.put(this, :platformKeyFactory, nil)
     JR.put(this, :allBinaryGameCanvas, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())

@@ -14,17 +14,29 @@
 # package org.allbinary.image.opengles
 
 defmodule OpenGLESGL10Image do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: OpenGLESImage
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :textureVertexFloatBuffer, nil)
+    JR.put(this, :realOpenGLESImageDraw, nil)
+    JR.put(this, :openGLESImageDraw, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :textureVertexFloatBuffer, nil)
-    JR.put(this, :realOpenGLESImageDraw, nil)
-    JR.put(this, :openGLESImageDraw, nil)
         JR.put(this, :textureVertexFloatBuffer, JR.call(JR.call(ByteBuffer.jm_allocateDirect(JR.int32(JR.int32(4 * 4) * 2)), :jm_order, [ByteOrder.jm_nativeOrder()]), :jm_asFloatBuffer, []))
-        JR.put(this, :realOpenGLESImageDraw, OpenGLESImageDraw.jnew())
+        JR.put(this, :realOpenGLESImageDraw, OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1.jnew(this))
         JR.put(this, :openGLESImageDraw, OpenGLESImageDraw.jm_getInstance())
     nil
   end
@@ -75,7 +87,7 @@ defmodule OpenGLESGL10Image do
       _ = f
       JR.lset(f, :gl, p_gl)
         JR.lset(f, :gl10, JR.lget(f, :gl))
-        if OpenGLESImage.jm_initTexture(this, JR.lget(f, :gl10)) do
+        if JR.scall(OpenGLESImage, :jm_initTexture, [this, JR.lget(f, :gl10)]) do
             JR.call(JR.get(this, :textureFactory), :jm_load, [JR.lget(f, :gl10), GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
             JR.call(JR.lget(f, :gl10), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
             JR.put(this, :openGLESImageDraw, JR.get(this, :realOpenGLESImageDraw))

@@ -15,17 +15,30 @@
 
 #Many devices don't support this even though it is supposed to
 defmodule OpenGLESGL11ExtImage do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: OpenGLESImage
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :a, 0)
+    JR.put(this, :rectangle, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :a, 0)
-    JR.put(this, :rectangle, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :a, 0)
+        
         
     nil
   end
@@ -78,7 +91,7 @@ defmodule OpenGLESGL11ExtImage do
       JR.lset(f, :gl, p_gl)
         JR.call(this, :jm_onDisplayChangeEvent, [JR.get(DisplayInfoSingleton.jm_getInstance(), :displayChangeEvent)])
         JR.lset(f, :gl11, JR.lget(f, :gl))
-        if OpenGLESImage.jm_initTexture(this, JR.lget(f, :gl11)) do
+        if JR.scall(OpenGLESImage, :jm_initTexture, [this, JR.lget(f, :gl11)]) do
             JR.call(JR.get(this, :textureFactory), :jm_load, [JR.lget(f, :gl11), GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
             JR.call(JR.lget(f, :gl11), :jm_glTexParameteriv, [GL10.jstatic_GL_TEXTURE_2D(), GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES(), JR.get(this, :rectangle), 0])
             JR.call(JR.lget(f, :gl11), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])

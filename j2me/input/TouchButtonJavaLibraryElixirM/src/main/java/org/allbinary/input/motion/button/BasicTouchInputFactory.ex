@@ -14,13 +14,17 @@
 # package org.allbinary.input.motion.button
 
 defmodule BasicTouchInputFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_init), do: InputToGameKeyMapping
+  def jparam_type(:jm_updateAll), do: InputToGameKeyMapping
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :SPECIAL_BUTTON_SEVEN_TESTING_ONLY, nil)
@@ -38,6 +42,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.put(this, :NONE, nil)
     JR.put(this, :initialized, false)
     JR.put(this, :list, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         

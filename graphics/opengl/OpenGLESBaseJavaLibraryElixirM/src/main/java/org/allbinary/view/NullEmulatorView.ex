@@ -14,10 +14,22 @@
 # package org.allbinary.view
 
 defmodule NullEmulatorView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EmulatorViewInterface]
+  def jparam_type(:jm_setMidlet), do: MIDlet
+  def jparam_type(:jm_onEmulatorInitComplete), do: Any
+  def jparam_type(:jm_onSetDisplayable), do: Displayable
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_EMULATOR_VIEW(), do: JR.static_get(__MODULE__, :NULL_EMULATOR_VIEW, fn -> NullEmulatorView.jnew() end)
   def jstatic_set_NULL_EMULATOR_VIEW(value), do: JR.static_put(__MODULE__, :NULL_EMULATOR_VIEW, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

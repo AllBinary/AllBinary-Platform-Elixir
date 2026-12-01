@@ -14,15 +14,26 @@
 # package org.allbinary.business.advertisement
 
 defmodule Advertisements do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_addPage), do: AdvertisementProcessorInterface
+  def jparam_type(:jm_addBanner), do: AdvertisementProcessorInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :bannerList, nil)
+    JR.put(this, :pageList, nil)
+    JR.put(this, :myRandomFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :bannerList, nil)
-    JR.put(this, :pageList, nil)
-    JR.put(this, :myRandomFactory, nil)
         JR.put(this, :bannerList, BasicArrayListD.jnew())
         JR.put(this, :pageList, BasicArrayListD.jnew())
         JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())

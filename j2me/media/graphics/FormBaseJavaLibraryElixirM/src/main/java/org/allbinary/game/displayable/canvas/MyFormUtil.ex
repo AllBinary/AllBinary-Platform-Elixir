@@ -14,17 +14,27 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule MyFormUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyFormUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :popupMenuRectangle, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :popupMenuRectangle, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :popupMenuRectangle, RectangleFactory.jstatic_SINGLETON())
@@ -66,9 +76,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MyFormUti
         JR.lset(f, :width, MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.lget(f, :TOTAL_CHAR_WIDTH)))
         JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
         if (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) < 320) do
-            JR.put(this, :popupMenuRectangle, Rectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [0, 25]), JR.lget(f, :width), (((JR.call(JR.lget(f, :font), :jm_getHeight, []) * 4)) + 2)))
+            JR.put(this, :popupMenuRectangle, GameRectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [0, 25]), JR.lget(f, :width), JR.add(((JR.call(JR.lget(f, :font), :jm_getHeight, []) * 4)), 2)))
         else
-            JR.put(this, :popupMenuRectangle, Rectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [0, (JR.call(JR.lget(f, :displayInfo), :jm_getLastHalfHeight, []) - 70)]), JR.lget(f, :width), ((JR.call(JR.lget(f, :font), :jm_getHeight, []) * 5))))
+            JR.put(this, :popupMenuRectangle, GameRectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [0, (JR.call(JR.lget(f, :displayInfo), :jm_getLastHalfHeight, []) - 70)]), JR.lget(f, :width), ((JR.call(JR.lget(f, :font), :jm_getHeight, []) * 5))))
         end
     end)
   end

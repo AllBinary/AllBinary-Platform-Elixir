@@ -14,15 +14,25 @@
 # package org.allbinary.game.part.weapon
 
 defmodule BasicWeaponPartCircularPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_init), do: BasicWeaponPartFactoryInterface
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, fn -> BasicWeaponPartCircularPool.jnew() end)
   def jstatic_set_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(value), do: JR.static_put(__MODULE__, :NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :basicWeaponPart, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :basicWeaponPart, nil)
         JR.put(this, :basicWeaponPart, BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART())
     nil
   end

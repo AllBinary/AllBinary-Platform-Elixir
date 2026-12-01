@@ -14,12 +14,18 @@
 # package org.allbinary.graphics.paint
 
 defmodule SimpleTextPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :updateMyFontProcessor, nil)
@@ -29,6 +35,13 @@ defmodule SimpleTextPaintable do
     JR.put(this, :topScoresWidth, 0)
     JR.put(this, :fontHeight, 0)
     JR.put(this, :anchor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))

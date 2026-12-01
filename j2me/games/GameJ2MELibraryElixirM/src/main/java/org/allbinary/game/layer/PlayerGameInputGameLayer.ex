@@ -14,14 +14,25 @@
 # package org.allbinary.game.layer
 
 defmodule PlayerGameInputGameLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [PlayerGameInputCompositeInterface]
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :playerGameInput, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :playerGameInput, nil)
         
     nil
   end
@@ -38,7 +49,7 @@ defmodule PlayerGameInputGameLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :playerInputId, p_playerInputId)
-        AllBinaryGameLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), StaticViewPosition.jnew(0, 0, 0))
+        AllBinaryGameLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), StaticViewPosition.jnew(0, 0, 0))
         PlayerGameInputGameLayer.jinitfields(this)
         JR.put(this, :playerGameInput, PlayerGameInput.jnew(JR.call(this, :jm_getGameKeyEventList, []), BasicArrayListD.jnew(), JR.lget(f, :playerInputId)))
         JR.lset(f, :canvasStrings, CanvasStrings.jm_getInstance())

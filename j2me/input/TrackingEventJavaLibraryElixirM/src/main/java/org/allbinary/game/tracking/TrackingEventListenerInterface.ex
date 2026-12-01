@@ -14,8 +14,15 @@
 # package org.allbinary.game.tracking
 
 defmodule TrackingEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onMovement), do: TrackingEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onMovement(this, p_trackingEvent) do

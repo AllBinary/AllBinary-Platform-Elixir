@@ -14,17 +14,30 @@
 # package org.allbinary.media.image
 
 defmodule ImageModifierUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstanceOrCreate, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModifierUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :imageCopyUtil, nil)
+    JR.put(this, :features, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :imageCopyUtil, nil)
-    JR.put(this, :features, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :imageCopyUtil, ImageCopyUtil.jm_getInstance())
         JR.put(this, :features, Features.jm_getInstance())
@@ -95,10 +108,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
             JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
                 JR.lset(f, :index2, 0)
                 JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                    JR.lset(f, :index3, (((JR.lget(f, :index2) * JR.get(JR.lget(f, :imageData), :bytesPerLine))) + (JR.int32(JR.lget(f, :index) * 4))))
-                    JR.lset(f, :rx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3)) and 0xFF)), 16)))
-                    JR.lset(f, :gx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1)) and 0xFF)), 8)))
-                    JR.lset(f, :bx, ((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 2)) and 0xFF)))
+                    JR.lset(f, :index3, JR.add(((JR.lget(f, :index2) * JR.get(JR.lget(f, :imageData), :bytesPerLine))), (JR.int32(JR.lget(f, :index) * 4))))
+                    JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3)), JR.int32(0xFF))), 16)))
+                    JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1)), JR.int32(0xFF))), 8)))
+                    JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 2)), JR.int32(0xFF))))
                     if (((JR.lget(f, :rx) != 0) || (JR.lget(f, :gx) != 0)) || (JR.lget(f, :bx) != 0)) do
                         JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3), JR.int8(JR.lget(f, :r)))
                         JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1), JR.int8(JR.lget(f, :g)))
@@ -150,9 +163,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
             JR.lset(f, :size, JR.alength(JR.get(JR.lget(f, :imageData), :data)))
             JR.lset(f, :index, 0)
             JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lset(f, :index, JR.int32(JR.lget(f, :index) + 4)) end, fn ->
-                JR.lset(f, :rx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index)) and 0xFF)), 16)))
-                JR.lset(f, :gx, JR.int32(Bitwise.bsl(((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 1)) and 0xFF)), 8)))
-                JR.lset(f, :bx, ((JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 2)) and 0xFF)))
+                JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index)), JR.int32(0xFF))), 16)))
+                JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 1)), JR.int32(0xFF))), 8)))
+                JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 2)), JR.int32(0xFF))))
                 JR.lset(f, :rx, JR.int32(JR.d2i((JR.lget(f, :rx) * JR.lget(f, :r)))))
                 JR.lset(f, :gx, JR.int32(JR.d2i((JR.lget(f, :gx) * JR.lget(f, :g)))))
                 JR.lset(f, :bx, JR.int32(JR.d2i((JR.lget(f, :bx) * JR.lget(f, :b)))))

@@ -14,7 +14,17 @@
 # package org.allbinary.game.ag.ai.sequence
 
 defmodule ComboSequenceAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SequenceAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -54,7 +64,7 @@ defmodule ComboSequenceAI do
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
             JR.call(this, :jm_setIndex, [JR.lget(f, :index)])
-            SequenceAI.jm_processAI(this, JR.lget(f, :allBinaryLayerManager))
+            JR.scall(SequenceAI, :jm_processAI, [this, JR.lget(f, :allBinaryLayerManager)])
         end)
     end)
   end

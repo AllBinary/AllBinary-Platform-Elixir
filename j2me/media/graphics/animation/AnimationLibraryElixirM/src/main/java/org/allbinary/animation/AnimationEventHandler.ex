@@ -14,9 +14,18 @@
 # package org.allbinary.animation
 
 defmodule AnimationEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicEventHandler
+  def jparam_type(_), do: nil
+
 def jstatic_eventHandler(), do: JR.static_get(__MODULE__, :eventHandler, fn -> AnimationEventHandler.jnew() end)
   def jstatic_set_eventHandler(value), do: JR.static_put(__MODULE__, :eventHandler, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

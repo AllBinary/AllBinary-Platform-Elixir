@@ -14,8 +14,13 @@
 # package org.allbinary.game.resource
 
 defmodule ResourceRelativeRelationshipFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameFeatureControlledInterface]
+  def jparam_type(:jm_getResourceRelativeRelationshipList), do: String
+  def jparam_type(_), do: nil
+
 
 
   def jm_getResourceRelativeRelationshipList(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do

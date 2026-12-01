@@ -14,15 +14,24 @@
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
 defmodule BasicCrypt do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [CryptInterface]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :byteUtil, nil)
+    JR.put(this, :key, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :byteUtil, nil)
-    JR.put(this, :key, nil)
         JR.put(this, :byteUtil, ByteUtil.jm_getInstance())
         
     nil

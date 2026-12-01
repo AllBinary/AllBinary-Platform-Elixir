@@ -15,18 +15,30 @@
 
 #BasicPlayer
 defmodule PlayerComposite do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [Controllable, Player]
+  def jparam_type(:jm_addPlayerListener), do: PlayerListener
+  def jparam_type(:jm_removePlayerListener), do: PlayerListener
+  def jparam_type(:jm_getControl), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :player, nil)
     JR.put(this, :timeElapsedHelper, nil)
     JR.put(this, :gameTickTimeDelayHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         

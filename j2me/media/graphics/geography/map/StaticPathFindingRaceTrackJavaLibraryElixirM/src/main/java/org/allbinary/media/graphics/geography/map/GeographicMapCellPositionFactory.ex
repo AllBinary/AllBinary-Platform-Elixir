@@ -14,15 +14,28 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule GeographicMapCellPositionFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GeographicMapCellPositionBaseFactory
+  def jstatic_method?(:jm_getHashtable, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstance), do: BasicGeographicMap
+  def jparam_type(_), do: nil
+
 def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
   def jstatic_set_hashtable(value), do: JR.static_put(__MODULE__, :hashtable, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end

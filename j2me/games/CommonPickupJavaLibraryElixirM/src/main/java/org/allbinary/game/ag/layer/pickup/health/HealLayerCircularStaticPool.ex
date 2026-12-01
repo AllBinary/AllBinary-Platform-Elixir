@@ -14,7 +14,17 @@
 # package org.allbinary.game.ag.layer.pickup.health
 
 defmodule HealLayerCircularStaticPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayerCircularPool
+  def jparam_type(:jm_visit), do: AllBinaryLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,7 +48,7 @@ defmodule HealLayerCircularStaticPool do
       JR.lset(f, :total, p_total)
       AllBinaryLayerCircularPool.jinit(this)
       jinitfields(this)
-        AllBinaryLayerCircularPool.jm_initAllBinaryLayerCircularPool(this, JR.lget(f, :allbinaryLayerFactoryInterface), JR.lget(f, :total))
+        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, JR.lget(f, :allbinaryLayerFactoryInterface), JR.lget(f, :total)])
     end)
   end
 

@@ -3,9 +3,19 @@
 
 #Temp should not be in any build
 defmodule NullDisplayable do
-  def jsuper(), do: Canvas
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jsuper(), do: MidpCanvas
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullDisplayable.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,7 +44,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullDis
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      Canvas.jinit(this)
+      MidpCanvas.jinit(this)
       jinitfields(this)
         nil
     end)

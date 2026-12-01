@@ -14,7 +14,14 @@
 # package org.allbinary.game.paint.help
 
 defmodule InputMappingHelpPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: HelpPaintable
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_get), do: BasicArrayList
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_AND(), do: JR.static_get(__MODULE__, :AND, fn -> " and " end)
   def jstatic_set_AND(value), do: JR.static_put(__MODULE__, :AND, value)
 def jstatic_SEP(), do: JR.static_get(__MODULE__, :SEP, fn -> ", " end)
@@ -22,9 +29,7 @@ def jstatic_SEP(), do: JR.static_get(__MODULE__, :SEP, fn -> ", " end)
 def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THAN_TWO_IN_LIST_AND, fn -> ", and " end)
   def jstatic_set_MORE_THAN_TWO_IN_LIST_AND(value), do: JR.static_put(__MODULE__, :MORE_THAN_TWO_IN_LIST_AND, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -39,6 +44,13 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
     JR.put(this, :inputBasicColorArray, nil)
     JR.put(this, :selectedBasicColor, nil)
     JR.put(this, :updateMyFontProperties, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
@@ -50,7 +62,7 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         JR.put(this, :keyMappingArray, JR.anew(0, nil))
         JR.put(this, :actionBasicColor, JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY))
         JR.put(this, :inputBasicColorArray, JR.anew_of(0, fn -> JR.anew(0, nil) end))
-        JR.put(this, :selectedBasicColor, nil)
+        
         JR.put(this, :updateMyFontProperties, UpdateMyFontProperties.jnew())
     nil
   end

@@ -14,14 +14,24 @@
 # package org.allbinary.game.configuration
 
 defmodule GameDifficultyOptions do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CommandForm
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :meUtil, nil)
+    JR.put(this, :list, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :meUtil, nil)
-    JR.put(this, :list, nil)
         JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
         
     nil
@@ -60,7 +70,7 @@ defmodule GameDifficultyOptions do
       _ = this
       f = JR.frame()
       _ = f
-        CommandForm.jm_open(this)
+        JR.scall(CommandForm, :jm_open, [this])
     end)
   end
 
@@ -70,7 +80,7 @@ defmodule GameDifficultyOptions do
       _ = this
       f = JR.frame()
       _ = f
-        CommandForm.jm_close(this)
+        JR.scall(CommandForm, :jm_close, [this])
         JR.call(this, :jm_save, [])
     end)
   end
@@ -108,7 +118,7 @@ defmodule GameDifficultyOptions do
       _ = f
         JR.call(this, :jm_deleteAll, [])
         JR.call(this, :jm_add, [JR.get(this, :list), "Difficulty", Choice.jstatic_EXCLUSIVE()])
-        CommandForm.jm_update(this)
+        JR.scall(CommandForm, :jm_update, [this])
     end)
   end
 

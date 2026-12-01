@@ -2,8 +2,16 @@
 # package javax.microedition.khronos.opengles
 
 defmodule GL11Ext do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL]
+  def jparam_type(:jm_glDrawTexfvOES), do: FloatBuffer
+  def jparam_type(:jm_glDrawTexivOES), do: IntBuffer
+  def jparam_type(:jm_glDrawTexsvOES), do: ShortBuffer
+  def jparam_type(:jm_glDrawTexxvOES), do: IntBuffer
+  def jparam_type(_), do: nil
+
 def jstatic_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES, fn -> 35742 end)
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES, value)
 def jstatic_GL_MATRIX_INDEX_ARRAY_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_OES, fn -> 34884 end)

@@ -14,13 +14,23 @@
 # package org.allbinary.input.motion.button
 
 defmodule CurrentlyPressedTouchButtonSingletonDebug do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CurrentlyPressedTouchButtonSingleton
+  def jparam_type(:jm_append), do: String
+  def jparam_type(:jm_releaseAndFired), do: TouchButtonInput
+  def jparam_type(:jm_releaseAndFired2), do: TouchButtonInput
+  def jparam_type(:jm_releaseAndFiredAssociated), do: TouchButtonInput
+  def jparam_type(:jm_pressedAndFired), do: TouchButtonInput
+  def jparam_type(:jm_pressedAndNotFired), do: TouchButtonInput
+  def jparam_type(:jm_remove), do: TouchButtonInput
+  def jparam_type(:jm_add), do: TouchButtonInput
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CurrentlyPressedTouchButtonSingletonDebug.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :string, nil)
     JR.put(this, :listString, nil)
@@ -31,6 +41,13 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.put(this, :RELEASED_AND_FIRED, nil)
     JR.put(this, :RELEASED_AND_FIRED_2, nil)
     JR.put(this, :RELEASED_AND_NOT_FIRED, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :listString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :appendText, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
@@ -183,7 +200,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
       f = JR.frame()
       _ = f
       JR.lset(f, :index, p_index)
-        JR.lset(f, :touchButtonInput, CurrentlyPressedTouchButtonSingleton.jm_removeAt(this, JR.lget(f, :index)))
+        JR.lset(f, :touchButtonInput, JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_removeAt, [this, JR.lget(f, :index)]))
         JR.put(this, :listString, JR.call(JR.get(this, :list), :jm_toString, []))
         JR.put(this, :string, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :listString)]), :jm_append, [JR.get(this, :appendText)]), :jm_toString, []))
         throw({:jreturn, JR.lget(f, :touchButtonInput)})
@@ -199,7 +216,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
       f = JR.frame()
       _ = f
       JR.lset(f, :touchButtonInput, p_touchButtonInput)
-        JR.lset(f, :isRemoved, CurrentlyPressedTouchButtonSingleton.jm_remove(this, JR.lget(f, :touchButtonInput)))
+        JR.lset(f, :isRemoved, JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_remove, [this, JR.lget(f, :touchButtonInput)]))
         JR.put(this, :listString, JR.call(JR.get(this, :list), :jm_toString, []))
         JR.put(this, :string, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :listString)]), :jm_append, [JR.get(this, :appendText)]), :jm_toString, []))
         throw({:jreturn, JR.lget(f, :isRemoved)})
@@ -213,7 +230,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
       f = JR.frame()
       _ = f
       JR.lset(f, :touchButtonInput, p_touchButtonInput)
-        CurrentlyPressedTouchButtonSingleton.jm_add(this, JR.lget(f, :touchButtonInput))
+        JR.scall(CurrentlyPressedTouchButtonSingleton, :jm_add, [this, JR.lget(f, :touchButtonInput)])
         JR.put(this, :listString, JR.call(JR.get(this, :list), :jm_toString, []))
         JR.put(this, :string, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :listString)]), :jm_append, [JR.get(this, :appendText)]), :jm_toString, []))
     end)

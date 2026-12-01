@@ -14,15 +14,24 @@
 # package org.allbinary.platform.opengles
 
 defmodule PlatformTextureBaseFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_PLATFORM_TEXTURE_BASE_FACTORY, fn -> PlatformTextureBaseFactory.jnew() end)
   def jstatic_set_NULL_PLATFORM_TEXTURE_BASE_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_PLATFORM_TEXTURE_BASE_FACTORY, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
     nil
   end

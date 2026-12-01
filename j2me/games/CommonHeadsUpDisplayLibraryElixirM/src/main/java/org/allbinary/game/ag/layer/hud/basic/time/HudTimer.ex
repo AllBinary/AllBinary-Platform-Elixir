@@ -14,11 +14,13 @@
 # package org.allbinary.game.ag.layer.hud.basic.time
 
 defmodule HudTimer do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :startTime, 0)
     JR.put(this, :hundredthTime, 0)
@@ -29,10 +31,17 @@ defmodule HudTimer do
     JR.put(this, :primitiveLongUtil, nil)
     JR.put(this, :MAX, nil)
     JR.put(this, :gameTickTimeDelayHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :startTime, -1)
-        JR.put(this, :hundredthTime, 0)
         
-        JR.put(this, :modifier, 0)
+        
+        
         JR.put(this, :hundrethsString, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
         JR.put(this, :totalDigits, 1)
         
@@ -88,7 +97,7 @@ defmodule HudTimer do
       f = JR.frame()
       _ = f
         JR.lset(f, :lastLowerTime, JR.get(this, :hundredthTime))
-        JR.lset(f, :currentTime, ((((JR.get(this, :modifier) + JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime))) - JR.get(this, :startTime))))
+        JR.lset(f, :currentTime, (((JR.add(JR.get(this, :modifier), JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime))) - JR.get(this, :startTime))))
         if (JR.lget(f, :currentTime) < 0) do
             JR.lset(f, :currentTime, 0)
         end

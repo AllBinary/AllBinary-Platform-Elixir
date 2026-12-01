@@ -14,11 +14,20 @@
 # package org.allbinary.game.input
 
 defmodule SelectedRTSLayersPlayerGameInput do
-  def jsuper(), do: PlayerGameInput
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: PlayerGameInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_isSelected), do: RTSLayer
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_addSelectedRTSLayer), do: RTSLayer
+  def jparam_type(:jm_setSelectedRTSLayer), do: CollidableDestroyableDamageableLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :inputProcessorArray, nil)
     JR.put(this, :list, nil)
@@ -31,6 +40,13 @@ defmodule SelectedRTSLayersPlayerGameInput do
     JR.put(this, :upgradeGameNotificationEvent, nil)
     JR.put(this, :noMoneyGameNotificationEvent, nil)
     JR.put(this, :downgradeGameNotificationEvent, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         
         JR.put(this, :isSingleKeyProcessing, (JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_REPEAT_PRESS)]) || JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_PRESS)])))

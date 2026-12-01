@@ -14,16 +14,28 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule CellPositionsUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CellPositionsUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :reusableSingleThreadedSurroundingList, nil)
+    JR.put(this, :surroundArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :reusableSingleThreadedSurroundingList, nil)
-    JR.put(this, :surroundArray, nil)
         JR.put(this, :reusableSingleThreadedSurroundingList, BasicArrayListS.jnew(8))
         JR.put(this, :surroundArray, JR.afrom([JR.afrom([-1, -1]), JR.afrom([0, -1]), JR.afrom([1, -1]), JR.afrom([-1, 1]), JR.afrom([0, 1]), JR.afrom([1, 1]), JR.afrom([1, 0]), JR.afrom([-1, 0])]))
     nil
@@ -62,8 +74,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CellPosit
       JR.lset(f, :reusableList, p_reusableList)
         JR.call(JR.lget(f, :reusableList), :jm_clear, [])
         JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-        JR.lset(f, :lastColumn, (JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getColumn, []) + JR.lget(f, :columns)))
-        JR.lset(f, :lastRow, (JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getRow, []) + JR.lget(f, :rows)))
+        JR.lset(f, :lastColumn, JR.add(JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getColumn, []), JR.lget(f, :columns)))
+        JR.lset(f, :lastRow, JR.add(JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getRow, []), JR.lget(f, :rows)))
         if ((((JR.lget(f, :columns) > 1) && (JR.lget(f, :lastColumn) > JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getColumns, [])))) || (((JR.lget(f, :rows) > 1) && (JR.lget(f, :lastRow) > JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getRows, []))))) do
             throw({:jreturn, JR.lget(f, :reusableList)})
         end
@@ -71,7 +83,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CellPosit
         JR.jfor(fn -> (JR.lget(f, :rowIndex) < JR.lget(f, :rows)) end, fn -> JR.lpostinc(f, :rowIndex, 1) end, fn ->
             JR.lset(f, :columnIndex, 0)
             JR.jfor(fn -> (JR.lget(f, :columnIndex) < JR.lget(f, :columns)) end, fn -> JR.lpostinc(f, :columnIndex, 1) end, fn ->
-                JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getColumn, []) + JR.lget(f, :columnIndex)), (JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getRow, []) + JR.lget(f, :rowIndex))]))
+                JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getColumn, []), JR.lget(f, :columnIndex)), JR.add(JR.call(JR.lget(f, :topRightGeographicMapCellPosition), :jm_getRow, []), JR.lget(f, :rowIndex))]))
                 JR.call(JR.lget(f, :reusableList), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
             end)
         end)
@@ -121,8 +133,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CellPosit
         JR.lset(f, :column, 0)
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < 8) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :column, (JR.call(JR.lget(f, :layerGeographicMapCellPosition), :jm_getColumn, []) + JR.aget(JR.aget(JR.get(this, :surroundArray), JR.lget(f, :index)), 0)))
-            JR.lset(f, :row, (JR.call(JR.lget(f, :layerGeographicMapCellPosition), :jm_getRow, []) + JR.aget(JR.aget(JR.get(this, :surroundArray), JR.lget(f, :index)), 1)))
+            JR.lset(f, :column, JR.add(JR.call(JR.lget(f, :layerGeographicMapCellPosition), :jm_getColumn, []), JR.aget(JR.aget(JR.get(this, :surroundArray), JR.lget(f, :index)), 0)))
+            JR.lset(f, :row, JR.add(JR.call(JR.lget(f, :layerGeographicMapCellPosition), :jm_getRow, []), JR.aget(JR.aget(JR.get(this, :surroundArray), JR.lget(f, :index)), 1)))
             if JR.call(JR.lget(f, :tiledLayer), :jm_isOnTileLayer, [JR.lget(f, :column), JR.lget(f, :row)]) do
                 JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)]))
                 JR.call(JR.lget(f, :reusableSurroundingList), :jm_add, [JR.lget(f, :geographicMapCellPosition)])

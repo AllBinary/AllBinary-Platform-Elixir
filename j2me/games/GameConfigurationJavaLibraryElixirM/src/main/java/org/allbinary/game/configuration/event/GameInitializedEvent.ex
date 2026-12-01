@@ -14,16 +14,26 @@
 # package org.allbinary.game.configuration.event
 
 defmodule GameInitializedEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryEventObject
+  def jparam_type(:jm_setResourceLoadingLevel), do: ResourceLoadingLevel
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :resourceLoadingLevel, nil)
+    JR.put(this, :level, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :resourceLoadingLevel, nil)
-    JR.put(this, :level, 0)
         JR.put(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
-        JR.put(this, :level, 0)
+        
     nil
   end
 

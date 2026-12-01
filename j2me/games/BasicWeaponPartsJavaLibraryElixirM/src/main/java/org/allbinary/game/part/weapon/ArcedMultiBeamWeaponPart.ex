@@ -14,15 +14,24 @@
 # package org.allbinary.game.part.weapon
 
 defmodule ArcedMultiBeamWeaponPart do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicWeaponPart
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :weaponLayerCircularStaticPool, nil)
+    JR.put(this, :total, 0)
+    JR.put(this, :TOTAL_ANGLE, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :weaponLayerCircularStaticPool, nil)
-    JR.put(this, :total, 0)
-    JR.put(this, :TOTAL_ANGLE, 0)
         
         
         JR.put(this, :TOTAL_ANGLE, JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)))

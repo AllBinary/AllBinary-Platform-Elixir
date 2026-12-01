@@ -14,16 +14,24 @@
 # package org.allbinary.game.layer.special
 
 defmodule CollidableDestroyableDamageableLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollidableCompositeLayer
   def jinterfaces(), do: [DestroyableInterface, DamageableInterface, PickupCompositeInterface, SpecialGameInputInterface]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_onDestroyed), do: DestroyedEvent
+  def jparam_type(:jm_setPickupBehavior), do: PickupBehavior
+  def jparam_type(:jm_addPart), do: PickedUpLayerInterfaceFactoryInterface
+  def jparam_type(:jm_toStringAppend), do: StringMaker
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, value)
 def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSION, fn -> "ReadyForExplosion: " end)
   def jstatic_set_READYFOREXPLOSION(value), do: JR.static_put(__MODULE__, :READYFOREXPLOSION, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :groupInterface, nil)
     JR.put(this, :readyForExplosion, false)
@@ -38,13 +46,20 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     JR.put(this, :isDraggable, false)
     JR.put(this, :isDragged, false)
     JR.put(this, :isDropped, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
-        JR.put(this, :readyForExplosion, false)
         
         
-        JR.put(this, :initX, 0)
-        JR.put(this, :initY, 0)
-        JR.put(this, :initZ, 0)
+        
+        
+        
+        
         JR.put(this, :partInterfaceArrayP, PartInterfaceUtil.jm_getZeroArray())
         
         JR.put(this, :allBinaryGameLayerManagerP, AllBinaryGameLayerManager.jm_getNullInstance())
@@ -124,7 +139,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        CollidableCompositeLayer.jm_paint(this, JR.lget(f, :graphics))
+        JR.scall(CollidableCompositeLayer, :jm_paint, [this, JR.lget(f, :graphics)])
     end)
   end
 
@@ -550,7 +565,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
       JR.lset(f, :stringBuffer, p_stringBuffer)
         JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
         JR.lset(f, :positionStrings, PositionStrings.jm_getInstance())
-        CollidableCompositeLayer.jm_toStringAppend(this, JR.lget(f, :stringBuffer))
+        JR.scall(CollidableCompositeLayer, :jm_toStringAppend, [this, JR.lget(f, :stringBuffer)])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
         JR.lset(f, :groupInterfaceArray, JR.call(this, :jm_getGroupInterface, []))
         JR.lset(f, :size, JR.alength(JR.lget(f, :groupInterfaceArray)))

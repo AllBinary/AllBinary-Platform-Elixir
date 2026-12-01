@@ -15,13 +15,16 @@
 
 #ActualPlatform
 defmodule LogFormatUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getO), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormatUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :timeStampUtil, nil)
     JR.put(this, :commonSeps, nil)
@@ -36,6 +39,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
     JR.put(this, :stringUtil, nil)
     JR.put(this, :exceptionUtil, nil)
     JR.put(this, :nullUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :timeStampUtil, TimeStampUtil.jm_getInstance())
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
         JR.put(this, :NONE, "None")

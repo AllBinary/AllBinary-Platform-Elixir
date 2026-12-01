@@ -14,7 +14,15 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule RaceTrackGeographicMapInterfaceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getLevelInstance), do: J.Integer
+  def jparam_type(:jm_getTrackInstance), do: J.Integer
+  def jparam_type(_), do: nil
+
 
 
   def jm_getLevelInstance(this, p_id) do

@@ -14,13 +14,15 @@
 # package org.allbinary.business.user.role
 
 defmodule BasicUserRoleFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUserRoleFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :INACTIVITYTIMEOUT, 0)
     JR.put(this, :CUSTOMERTIMEOUT, 0)
@@ -43,6 +45,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUser
     JR.put(this, :WORKFLOWEDITOR, nil)
     JR.put(this, :WIZARD, nil)
     JR.put(this, :VIEWEDITOR, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :INACTIVITYTIMEOUT, 360000000)
         JR.put(this, :CUSTOMERTIMEOUT, 360000000)
         JR.put(this, :CUSTOMERMAXSESSIONTIME, 360000000)

@@ -14,11 +14,13 @@
 # package org.allbinary.game.ag.ai
 
 defmodule NumberInSameGroupSequence do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, nil)
     JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, nil)
@@ -31,6 +33,13 @@ defmodule NumberInSameGroupSequence do
     JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, nil)
     JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE, nil)
     JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

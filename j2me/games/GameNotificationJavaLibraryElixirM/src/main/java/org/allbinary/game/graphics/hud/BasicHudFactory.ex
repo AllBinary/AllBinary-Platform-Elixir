@@ -14,13 +14,15 @@
 # package org.allbinary.game.graphics.hud
 
 defmodule BasicHudFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicHudFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :DIRECTION_EXCEPTION, nil)
     JR.put(this, :VERTICAL, 0)
@@ -32,6 +34,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicHudF
     JR.put(this, :BOTTOMCENTER, 0)
     JR.put(this, :TOPCENTER, 0)
     JR.put(this, :ABSOLUTE, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :DIRECTION_EXCEPTION, "Only Horizontal Direction is Allowed Currently")
         JR.put(this, :VERTICAL, 0)
         JR.put(this, :HORIZONTAL, 1)

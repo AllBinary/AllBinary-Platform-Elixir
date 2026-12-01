@@ -14,21 +14,31 @@
 # package org.allbinary.game.ag.ai.tactical
 
 defmodule BasicRandomAI do
-  def jsuper(), do: BasicAI
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: BasicAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :i_random, 0)
     JR.put(this, :inputProbability, nil)
     JR.put(this, :visitor, nil)
     JR.put(this, :keyArray, nil)
     JR.put(this, :myRandomFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :i_random, 0)
         
         
-        JR.put(this, :keyArray, JR.afrom([Canvas.jstatic_UP(), Canvas.jstatic_DOWN(), Canvas.jstatic_LEFT(), Canvas.jstatic_RIGHT(), Canvas.jstatic_KEY_NUM1(), Canvas.jstatic_KEY_NUM7(), Canvas.jstatic_KEY_NUM9()]))
+        JR.put(this, :keyArray, JR.afrom([MidpCanvas.jstatic_UP(), MidpCanvas.jstatic_DOWN(), MidpCanvas.jstatic_LEFT(), MidpCanvas.jstatic_RIGHT(), MidpCanvas.jstatic_KEY_NUM1(), MidpCanvas.jstatic_KEY_NUM7(), MidpCanvas.jstatic_KEY_NUM9()]))
         JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
     nil
   end

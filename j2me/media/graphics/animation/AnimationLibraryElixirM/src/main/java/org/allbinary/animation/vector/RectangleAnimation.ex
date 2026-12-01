@@ -14,15 +14,25 @@
 # package org.allbinary.animation.vector
 
 defmodule RectangleAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :width, 0)
+    JR.put(this, :height, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :width, 0)
-    JR.put(this, :height, 0)
         
         
     nil
@@ -108,7 +118,7 @@ defmodule RectangleAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Animation.jm_getBasicColorP(this)})
+        throw({:jreturn, JR.scall(Animation, :jm_getBasicColorP, [this])})
     end)
   end
 
@@ -119,7 +129,7 @@ defmodule RectangleAnimation do
       f = JR.frame()
       _ = f
       JR.lset(f, :basicColor, p_basicColor)
-        Animation.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(Animation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
     end)
   end
 end

@@ -2,8 +2,12 @@
 # package javax.microedition.khronos.opengles
 
 defmodule GL11 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL10]
+  def jparam_type(_), do: nil
+
 def jstatic_GL_ACTIVE_TEXTURE(), do: JR.static_get(__MODULE__, :GL_ACTIVE_TEXTURE, fn -> 34016 end)
   def jstatic_set_GL_ACTIVE_TEXTURE(value), do: JR.static_put(__MODULE__, :GL_ACTIVE_TEXTURE, value)
 def jstatic_GL_ADD_SIGNED(), do: JR.static_get(__MODULE__, :GL_ADD_SIGNED, fn -> 34164 end)

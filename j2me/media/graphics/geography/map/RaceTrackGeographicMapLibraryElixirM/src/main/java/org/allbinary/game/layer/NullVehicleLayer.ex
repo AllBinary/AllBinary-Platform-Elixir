@@ -14,10 +14,24 @@
 # package org.allbinary.game.layer
 
 defmodule NullVehicleLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [VehicleLayerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setRotationAnimationInterface), do: RotationAnimation
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_VEHICLE_LAYER(), do: JR.static_get(__MODULE__, :NULL_VEHICLE_LAYER, fn -> NullVehicleLayer.jnew() end)
   def jstatic_set_NULL_VEHICLE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_VEHICLE_LAYER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

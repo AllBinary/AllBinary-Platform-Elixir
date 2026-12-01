@@ -14,13 +14,27 @@
 # package org.allbinary.game.layer
 
 defmodule UpgradableWideRTSLayerPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RTSLayerCompositePaintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_update), do: RTSLayer
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setCost), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :cost, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :cost, nil)
         JR.put(this, :cost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
@@ -49,7 +63,7 @@ defmodule UpgradableWideRTSLayerPaintable do
       f = JR.frame()
       _ = f
       JR.lset(f, :rtsLayer, p_rtsLayer)
-        RTSLayerCompositePaintable.jm_update(this, JR.lget(f, :rtsLayer))
+        JR.scall(RTSLayerCompositePaintable, :jm_update, [this, JR.lget(f, :rtsLayer)])
         JR.call(this, :jm_setCost, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(this, :jm_getUpgradeCost, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.call(this, :jm_getDownGradeCost, [])]), :jm_toString, [])])
     end)
   end

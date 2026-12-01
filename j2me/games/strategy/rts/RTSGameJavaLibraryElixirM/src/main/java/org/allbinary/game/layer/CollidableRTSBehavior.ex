@@ -14,7 +14,18 @@
 # package org.allbinary.game.layer
 
 defmodule CollidableRTSBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollidableDestroyableDamageableBehavior
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -54,7 +65,7 @@ defmodule CollidableRTSBehavior do
             nil
         else
             if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
-            throw({:jreturn, CollidableDestroyableDamageableBehavior.jm_isCollision(this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface))})
+            throw({:jreturn, JR.scall(CollidableDestroyableDamageableBehavior, :jm_isCollision, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])})
         else
             if ((((JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getX2, []) <= JR.call(JR.lget(f, :ownerLayer), :jm_getXP, [])) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getY2, []) <= JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []))) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getYP, []) >= JR.call(JR.lget(f, :ownerLayer), :jm_getY2, []))) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getXP, []) >= JR.call(JR.lget(f, :ownerLayer), :jm_getX2, []))) do
                 throw({:jreturn, false})
@@ -81,7 +92,7 @@ defmodule CollidableRTSBehavior do
             nil
         else
             if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
-            CollidableDestroyableDamageableBehavior.jm_collide(this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface))
+            JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
         else
             JR.call(this, :jm_collideNone, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
         end

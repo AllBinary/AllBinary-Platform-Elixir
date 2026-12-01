@@ -14,12 +14,15 @@
 # package org.allbinary.graphics.draw
 
 defmodule KeyValueDrawCharArray do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :LABEL, nil)
@@ -27,12 +30,19 @@ defmodule KeyValueDrawCharArray do
     JR.put(this, :valueX, 0)
     JR.put(this, :value, nil)
     JR.put(this, :len, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         
         
-        JR.put(this, :valueX, 0)
+        
         JR.put(this, :value, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
-        JR.put(this, :len, 0)
+        
     nil
   end
 

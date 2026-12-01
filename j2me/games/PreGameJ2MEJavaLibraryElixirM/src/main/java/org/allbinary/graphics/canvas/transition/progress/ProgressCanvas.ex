@@ -14,12 +14,22 @@
 # package org.allbinary.graphics.canvas.transition.progress
 
 defmodule ProgressCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RunnableCanvas
   def jinterfaces(), do: [PaintableInterface, UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_init), do: AllBinaryMidlet
+  def jparam_type(:jm_update), do: Graphics
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paint2), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :hasPainted, false)
     JR.put(this, :backgroundBasicColor, nil)
@@ -42,7 +52,14 @@ defmodule ProgressCanvas do
     JR.put(this, :START_BACKGROUND, nil)
     JR.put(this, :ADD_PORTION, nil)
     JR.put(this, :ADD_EARLY_PORTION, nil)
-        JR.put(this, :hasPainted, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
         
         JR.put(this, :GAUGE_PAINTABLE, ProgressPaintable.jnew(this))
         JR.put(this, :maxValue, 100.0)
@@ -51,12 +68,12 @@ defmodule ProgressCanvas do
         JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         JR.put(this, :allbinaryMidlet, AllBinaryMidlet.jm_getNullInstance())
-        JR.put(this, :value, 0.0)
+        
         JR.put(this, :text, JR.get(this, :TEXT))
         JR.put(this, :background, true)
         JR.put(this, :paintable, JR.get(this, :GAUGE_PAINTABLE))
         JR.put(this, :inProgress, false)
-        JR.put(this, :IN_GAME_PROCESSOR, Processor.jnew())
+        JR.put(this, :IN_GAME_PROCESSOR, ProgressCanvas_Anon_IN_GAME_PROCESSOR_1.jnew())
         JR.put(this, :inGameProcessor, Processor.jm_getInstance())
         JR.put(this, :progressEndListener, ProgressEndListener.jstatic_instance())
         JR.put(this, :backgroundLabel, "Background AI Game Loading...")
@@ -95,7 +112,7 @@ defmodule ProgressCanvas do
       _ = f
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.call(JR.get(this, :gauge), :jm_setHeight, [(JR.call(JR.lget(f, :font), :jm_getHeight, []) + 2)])
+        JR.call(JR.get(this, :gauge), :jm_setHeight, [JR.add(JR.call(JR.lget(f, :font), :jm_getHeight, []), 2)])
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -262,7 +279,7 @@ defmodule ProgressCanvas do
       JR.lset(f, :text, p_text)
       JR.lset(f, :index, p_index)
         JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :text)]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :index)]), :jm_toString, [])]), :jm_toString, [])])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [(JR.call(JR.get(this, :gauge), :jm_getValue, []) + (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
     end)
   end
 
@@ -279,7 +296,7 @@ defmodule ProgressCanvas do
       JR.lset(f, :index, p_index)
         JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :text)]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :index)]), :jm_toString, [])]), :jm_toString, [])])
         PreLogUtil.jm_put(JR.get(this, :text), this, JR.get(this, :ADD_PORTION))
-        JR.call(JR.get(this, :gauge), :jm_setValue, [(JR.call(JR.get(this, :gauge), :jm_getValue, []) + (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
     end)
   end
 
@@ -297,7 +314,7 @@ defmodule ProgressCanvas do
             PreLogUtil.jm_put(JR.lget(f, :text), this, JR.get(this, :ADD_PORTION))
         end
         JR.call(this, :jm_setText, [JR.lget(f, :text)])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [(JR.call(JR.get(this, :gauge), :jm_getValue, []) + (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
     end)
   end
 

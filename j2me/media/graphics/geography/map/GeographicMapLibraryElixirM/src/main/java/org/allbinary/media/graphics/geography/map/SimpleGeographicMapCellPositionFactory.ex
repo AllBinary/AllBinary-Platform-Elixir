@@ -14,10 +14,21 @@
 # package org.allbinary.media.graphics.geography.map
 
 defmodule SimpleGeographicMapCellPositionFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [GeographicMapCellPositionFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_POSITION, fn -> GeographicMapCellPosition.jnew(-1, -1, -1, -1, -1, -1) end)
   def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_POSITION(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_POSITION, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

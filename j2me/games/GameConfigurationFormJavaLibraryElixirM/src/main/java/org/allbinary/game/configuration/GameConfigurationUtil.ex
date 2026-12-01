@@ -14,13 +14,17 @@
 # package org.allbinary.game.configuration
 
 defmodule GameConfigurationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_update), do: GameConfigurationGauge
+  def jparam_type(:jm_setDefault), do: GameConfigurationGauge
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameConfigurationUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -28,6 +32,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameConfi
     JR.put(this, :FROM, nil)
     JR.put(this, :TO, nil)
     JR.put(this, :COMPETITION_VALUE, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :GAUGE_UPDATE, "Gauge Update: ")
@@ -82,7 +93,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameConfi
         JR.lset(f, :gameConfigurationSingleton, GameConfigurationSingleton.jm_getInstance())
         JR.lset(f, :gameConfiguration, JR.call(JR.lget(f, :gameConfigurationSingleton), :jm_getInstanceByName, [JR.call(JR.lget(f, :gauge), :jm_getLabel, [])]))
         JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-        JR.lset(f, :value, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [(JR.call(JR.lget(f, :gauge), :jm_getValue, []) + JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_getMinValue, []), :jm_intValue, []))]))
+        JR.lset(f, :value, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :gauge), :jm_getValue, []), JR.call(JR.call(JR.lget(f, :gameConfiguration), :jm_getMinValue, []), :jm_intValue, []))]))
         JR.lset(f, :stringBuffer, StringMaker.jnew())
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :GAUGE_UPDATE)])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :gameConfiguration), :jm_getName, [])])
@@ -168,7 +179,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameConfi
       _ = f
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "updateCompetitionValue"])
         JR.lset(f, :gameConfigurationCentral, GameConfigurationCentral.jm_getInstance())
-        JR.put(this, :COMPETITION_VALUE, (((JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :COLLIDE_DAMAGE), :jm_getValue, []), :jm_intValue, []) + JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :ATTACK_CHALLENGE_LEVEL), :jm_getValue, []), :jm_intValue, [])) + JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :DURABILITY_CHALLENGE_LEVEL), :jm_getValue, []), :jm_intValue, [])) + JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :SPEED_CHALLENGE_LEVEL), :jm_getValue, []), :jm_intValue, [])))
+        JR.put(this, :COMPETITION_VALUE, JR.add(JR.add(JR.add(JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :COLLIDE_DAMAGE), :jm_getValue, []), :jm_intValue, []), JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :ATTACK_CHALLENGE_LEVEL), :jm_getValue, []), :jm_intValue, [])), JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :DURABILITY_CHALLENGE_LEVEL), :jm_getValue, []), :jm_intValue, [])), JR.call(JR.call(JR.get(JR.lget(f, :gameConfigurationCentral), :SPEED_CHALLENGE_LEVEL), :jm_getValue, []), :jm_intValue, [])))
         JR.put(this, :COMPETITION_VALUE, (Bitwise.bsr(JR.get(this, :COMPETITION_VALUE), 2)))
     end)
   end

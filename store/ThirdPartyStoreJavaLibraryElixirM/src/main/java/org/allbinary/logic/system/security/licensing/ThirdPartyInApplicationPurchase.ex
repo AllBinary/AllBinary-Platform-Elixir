@@ -14,8 +14,21 @@
 # package org.allbinary.logic.system.security.licensing
 
 defmodule ThirdPartyInApplicationPurchase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ThirdPartyInApplicationPurchaseInterface]
+  def jparam_type(:jm_isPurchased), do: LockableFeature
+  def jparam_type(:jm_onSaveInstanceState), do: Any
+  def jparam_type(:jm_requestPurchase), do: LockableFeature
+  def jparam_type(:jm_add), do: LockableFeature
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

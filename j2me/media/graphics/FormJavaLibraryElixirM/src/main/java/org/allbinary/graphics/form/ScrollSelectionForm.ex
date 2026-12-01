@@ -14,7 +14,18 @@
 # package org.allbinary.graphics.form
 
 defmodule ScrollSelectionForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PaintableForm
+  def jparam_type(:jm_append), do: ABCustomItem
+  def jparam_type(:jm_getSelectedItem), do: GPoint
+  def jparam_type(:jm_getItemIndex), do: ABCustomItem
+  def jparam_type(:jm_getSelectedIndexForPoint), do: GPoint
+  def jparam_type(:jm_isInForm), do: GPoint
+  def jparam_type(:jm_getDiffX), do: ABCustomItem
+  def jparam_type(:jm_setButtonBasicColor), do: BasicColor
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_SCROLL_SELECTION_FORM(), do: JR.static_get(__MODULE__, :NULL_SCROLL_SELECTION_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_SCROLL_SELECTION_FORM(value), do: JR.static_put(__MODULE__, :NULL_SCROLL_SELECTION_FORM, value)
 def jstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(), do: JR.static_get(__MODULE__, :NULL_SCROLL_SELECTION_HORIZONTAL_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -26,9 +37,7 @@ def jstatic_IS_IN_FORM(), do: JR.static_get(__MODULE__, :IS_IN_FORM, fn -> "isIn
 def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_INDEX, fn -> "getSelectedIndexForPoint" end)
   def jstatic_set_GET_SELECTED_INDEX(value), do: JR.static_put(__MODULE__, :GET_SELECTED_INDEX, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :rectangleCollisionUtil, nil)
     JR.put(this, :border, 0)
@@ -38,6 +47,13 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     JR.put(this, :formTypeItemIndexDx, nil)
     JR.put(this, :paintable, nil)
     JR.put(this, :adjustedExtraBorder, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
         
         
@@ -142,7 +158,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
       _ = f
       JR.lset(f, :rectangle, p_rectangle)
       JR.lset(f, :formType, p_formType)
-        PaintableForm.jm_init(this, JR.lget(f, :rectangle), JR.lget(f, :formType))
+        JR.scall(PaintableForm, :jm_init, [this, JR.lget(f, :rectangle), JR.lget(f, :formType)])
         JR.lset(f, :formTypeFactory, FormTypeFactory.jm_getInstance())
         if (JR.lget(f, :formType) == JR.get(JR.lget(f, :formTypeFactory), :HORIZONTAL_FORM)) do
             JR.put(this, :scrollSelectionFormFormTypeItemIndexPaintable, ScrollSelectionFormHorizontalPaintable.jnew(this))
@@ -275,7 +291,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
       f = JR.frame()
       _ = f
       JR.lset(f, :item, p_item)
-        throw({:jreturn, PaintableForm.jm_append(this, JR.lget(f, :item))})
+        throw({:jreturn, JR.scall(PaintableForm, :jm_append, [this, JR.lget(f, :item)])})
     end)
   end
 
@@ -402,19 +418,19 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
         end
         JR.lset(f, :index, JR.call(this, :jm_getSelectedIndex, []))
         if ((JR.get(this, :formType) == JR.get(JR.lget(f, :formTypeFactory), :HORIZONTAL_FORM)) || (JR.get(this, :formType) == JR.get(JR.lget(f, :formTypeFactory), :TEMP_HORIZONTAL_FORM))) do
-            if (JR.lget(f, :gameKeyCode) == Canvas.jstatic_RIGHT()) do
+            if (JR.lget(f, :gameKeyCode) == MidpCanvas.jstatic_RIGHT()) do
                 JR.lpostinc(f, :index, 1)
             else
-                if (JR.lget(f, :gameKeyCode) == Canvas.jstatic_LEFT()) do
+                if (JR.lget(f, :gameKeyCode) == MidpCanvas.jstatic_LEFT()) do
                 JR.lpostinc(f, :index, -1)
             end
             end
         else
             if (JR.get(this, :formType) == JR.get(JR.lget(f, :formTypeFactory), :VERTICAL_CENTER_FORM)) do
-            if (JR.lget(f, :gameKeyCode) == Canvas.jstatic_DOWN()) do
+            if (JR.lget(f, :gameKeyCode) == MidpCanvas.jstatic_DOWN()) do
                 JR.lpostinc(f, :index, 1)
             else
-                if (JR.lget(f, :gameKeyCode) == Canvas.jstatic_UP()) do
+                if (JR.lget(f, :gameKeyCode) == MidpCanvas.jstatic_UP()) do
                 JR.lpostinc(f, :index, -1)
             end
             end
@@ -449,7 +465,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
       f = JR.frame()
       _ = f
       JR.lset(f, :point, p_point)
-        if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.get(this, :x), (JR.get(this, :y) - JR.get(this, :halfBorder)), (JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) + JR.get(this, :border)), (JR.call(JR.get(this, :rectangle), :jm_getMaxY, []) + JR.get(this, :border)), JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
+        if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.get(this, :x), (JR.get(this, :y) - JR.get(this, :halfBorder)), JR.add(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []), JR.get(this, :border)), JR.add(JR.call(JR.get(this, :rectangle), :jm_getMaxY, []), JR.get(this, :border)), JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :point)])]), :jm_append, [ScrollSelectionForm.jstatic_INSIDE_FORM()]), :jm_toString, []), this, ScrollSelectionForm.jstatic_IS_IN_FORM()])
             throw({:jreturn, true})
         end

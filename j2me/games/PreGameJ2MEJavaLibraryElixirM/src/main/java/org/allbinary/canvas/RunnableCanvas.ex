@@ -14,12 +14,16 @@
 # package org.allbinary.canvas
 
 defmodule RunnableCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MyCanvas
   def jinterfaces(), do: [RunnableInterface]
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_setThread), do: J.Thread
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :nullUtil, nil)
     JR.put(this, :stdUtil, nil)
@@ -42,13 +46,20 @@ defmodule RunnableCanvas do
     JR.put(this, :PROCESS_LOOP_SLEEP, nil)
     JR.put(this, :pauseWait, 0)
     JR.put(this, :notified, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :nullUtil, NullUtil.jm_getInstance())
         JR.put(this, :stdUtil, StdUtil.jm_getInstance())
         JR.put(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
         JR.put(this, :thread, NullThread.jstatic_NULL_THREAD())
         JR.put(this, :currentThread, NullThread.jstatic_NULL_THREAD())
-        JR.put(this, :running, false)
+        
         JR.put(this, :loopTimeHelper, TimeDelayHelper.jnew(JR.get(NullWaitGameRunnable.jm_getInstance(), :WAIT)))
         JR.put(this, :runnableCanvasRefreshHelper, Processor.jm_getInstance())
         JR.put(this, :commonLabels, CommonLabels.jm_getInstance())

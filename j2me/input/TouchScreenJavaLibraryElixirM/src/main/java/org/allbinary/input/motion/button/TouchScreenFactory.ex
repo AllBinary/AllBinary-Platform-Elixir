@@ -14,23 +14,33 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchScreenFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setTouchScreenType), do: TouchScreenType
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchScreenFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :touch, false)
     JR.put(this, :multiTouch, false)
     JR.put(this, :multiTouchDistinct, false)
     JR.put(this, :touchScreenType, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :touch, false)
-        JR.put(this, :multiTouch, false)
-        JR.put(this, :multiTouchDistinct, false)
+        
+        
+        
         JR.put(this, :touchScreenType, JR.get(TouchScreenTypesFactory.jm_getInstance(), :NOTOUCH))
     nil
   end

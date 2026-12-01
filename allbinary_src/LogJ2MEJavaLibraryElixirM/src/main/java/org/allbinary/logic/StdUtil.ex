@@ -15,16 +15,25 @@
 
 #ActualPlatform
 defmodule StdUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StdUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :EMPTY_VECTOR, nil)
+    JR.put(this, :NULL_TABLE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :EMPTY_VECTOR, nil)
-    JR.put(this, :NULL_TABLE, nil)
         JR.put(this, :EMPTY_VECTOR, JR.call(this, :jm_createVector, []))
         JR.put(this, :NULL_TABLE, JR.call(this, :jm_createHashtable, []))
     nil

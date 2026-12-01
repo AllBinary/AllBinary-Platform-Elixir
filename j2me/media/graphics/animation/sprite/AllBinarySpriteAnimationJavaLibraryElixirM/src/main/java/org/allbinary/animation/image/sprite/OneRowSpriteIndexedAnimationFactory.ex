@@ -14,13 +14,22 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule OneRowSpriteIndexedAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseImageAnimationFactory
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationFactorySpriteScaleUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationFactorySpriteScaleUtil, nil)
         JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
     nil
   end
@@ -130,7 +139,7 @@ defmodule OneRowSpriteIndexedAnimationFactory do
       _ = f
       JR.lset(f, :dx, p_dx)
         JR.call(this, :jm_init, [JR.lget(f, :dx), 0])
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, (JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) + -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2))))
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2))))
     end)
   end
 

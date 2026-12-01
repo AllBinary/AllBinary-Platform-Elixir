@@ -14,10 +14,19 @@
 # package org.allbinary.game.health
 
 defmodule NullHealthListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [HealthListenerInterface]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_HEALTH_LISTENER(), do: JR.static_get(__MODULE__, :NULL_HEALTH_LISTENER, fn -> NullHealthListener.jnew() end)
   def jstatic_set_NULL_HEALTH_LISTENER(value), do: JR.static_put(__MODULE__, :NULL_HEALTH_LISTENER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

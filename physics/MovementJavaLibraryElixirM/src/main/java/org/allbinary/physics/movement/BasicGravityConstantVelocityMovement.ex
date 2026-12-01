@@ -14,13 +14,23 @@
 # package org.allbinary.physics.movement
 
 defmodule BasicGravityConstantVelocityMovement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicConstantVelocityMovement
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gravityUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gravityUtil, nil)
         JR.put(this, :gravityUtil, GravityUtil.jm_getInstance())
     nil
   end
@@ -49,7 +59,7 @@ defmodule BasicGravityConstantVelocityMovement do
       f = JR.frame()
       _ = f
       JR.lset(f, :layer, p_layer)
-        BasicConstantVelocityMovement.jm_process(this, JR.lget(f, :layer))
+        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
         JR.call(JR.get(this, :gravityUtil), :jm_process, [JR.call(this, :jm_getVelocityProperties, []), JR.get(JR.get(this, :gravityUtil), :GAME_GRAVITY_VELOCITY)])
     end)
   end

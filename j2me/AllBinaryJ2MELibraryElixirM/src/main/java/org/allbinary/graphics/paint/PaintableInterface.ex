@@ -14,7 +14,13 @@
 # package org.allbinary.graphics.paint
 
 defmodule PaintableInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
 
 
   def jm_paint(this, p_graphics) do

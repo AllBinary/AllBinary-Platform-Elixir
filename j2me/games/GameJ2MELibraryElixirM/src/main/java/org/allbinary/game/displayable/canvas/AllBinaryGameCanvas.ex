@@ -14,16 +14,63 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule AllBinaryGameCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RunnableCanvas
-  def jinterfaces(), do: [AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface]
+  def jinterfaces(), do: [AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, GameMenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_updateMenuFromEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_initConfigurable), do: AbeClientInformationInterface
+  def jparam_type(:jm_initApp), do: AbeClientInformationInterface
+  def jparam_type(:jm_updateCurrentTouchInputFactory), do: BaseTouchInput
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_itemStateChanged), do: MidpItem
+  def jparam_type(:jm_setLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_setGameState), do: GameState
+  def jparam_type(:jm_removeKeyInputListener), do: PlayerGameInput
+  def jparam_type(:jm_loadResourceLoadingLevel), do: ResourceLoadingLevel
+  def jparam_type(:jm_addKeyInputListener), do: PlayerGameInput
+  def jparam_type(:jm_setGameCanvasStartListener), do: DemoPaintableInterface
+  def jparam_type(:jm_setLoadStateHashtable), do: ABHashtable
+  def jparam_type(:jm_paintGameOver), do: Graphics
+  def jparam_type(:jm_draw), do: Graphics
+  def jparam_type(:jm_clear), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_nonBotPaint), do: Graphics
+  def jparam_type(:jm_paintIntermission), do: Graphics
+  def jparam_type(:jm_setProgressPaintable), do: PaintableInterface
+  def jparam_type(:jm_setTouchPaintableP), do: Paintable
+  def jparam_type(:jm_setEndGamePaintable), do: Paintable
+  def jparam_type(:jm_setIntermissionPaintable), do: Paintable
+  def jparam_type(:jm_setHighScoresPaintable), do: Paintable
+  def jparam_type(:jm_addPlayerGameInput), do: PlayerGameInput
+  def jparam_type(:jm_setMenuInputProcessor), do: BasicMenuInputProcessor
+  def jparam_type(:jm_setMenuForm), do: ScrollSelectionForm
+  def jparam_type(:jm_setTouchButtonsPaintable), do: Paintable
+  def jparam_type(:jm_setGameInputProcessor), do: Processor
+  def jparam_type(:jm_setEndGameProcessor), do: Processor
+  def jparam_type(:jm_setEndGameStatePaintable), do: Paintable
+  def jparam_type(:jm_setNonBotPaintableP), do: Paintable
+  def jparam_type(:jm_setStartIntermissionPaintable), do: InitUpdatePaintable
+  def jparam_type(:jm_setMainStateProcessor), do: Processor
+  def jparam_type(:jm_setProcessGameProcessor), do: Processor
+  def jparam_type(:jm_setOpenMenuPaintable), do: Paintable
+  def jparam_type(:jm_setPopupMenuInputProcessor), do: BasicMenuInputProcessor
+  def jparam_type(:jm_setInputProcessor), do: InputProcessor
+  def jparam_type(:jm_setMenuPaintable), do: Paintable
+  def jparam_type(:jm_setFormPaintable), do: Paintable
+  def jparam_type(:jm_setGameSpecificPaintableP), do: Paintable
+  def jparam_type(_), do: nil
+
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :basicSetColorUtil, nil)
@@ -104,6 +151,13 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
     JR.put(this, :rawInputProcessor, nil)
     JR.put(this, :inputProcessor, nil)
     JR.put(this, :YIELD_SLEEP, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         JR.put(this, :touchFeatureFactory, TouchFeatureFactory.jm_getInstance())
@@ -128,17 +182,17 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :endLevelIntermissionInterface, Intermission.jnew())
         JR.put(this, :gameLayerManager, AllBinaryGameLayerManager.jm_getNullInstance())
         JR.put(this, :gameState, JR.get(JR.get(this, :gameStateFactory), :NO_GAME_STATE))
-        JR.put(this, :gameOver, false)
-        JR.put(this, :initialized, false)
+        
+        
         JR.put(this, :gameStateTimeHelper, TimeDelayHelper.jnew(0))
         
-        JR.put(this, :highScoreSubmitted, false)
+        
         JR.put(this, :realHighScoresPaintable, HighScoresPaintable.jnew())
         JR.put(this, :highScoresPaintable, NullPaintable.jm_getInstance())
         JR.put(this, :localPlayerGameInputList, BasicArrayListD.jnew())
-        JR.put(this, :isCheating, false)
+        
         JR.put(this, :hashtable, JR.get(JR.get(this, :stdUtil), :NULL_TABLE))
-        JR.put(this, :isSingleKeyRepeatableProcessing, false)
+        
         JR.put(this, :gameInitializationInterfaceFactoryInterface, BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY())
         JR.put(this, :touchButtonsPaintable, NullPaintable.jm_getInstance())
         JR.put(this, :touchPaintable, NullPaintable.jm_getInstance())
@@ -156,7 +210,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :mainStateProcessor, Processor.jm_getInstance())
         JR.put(this, :processGameProcessor, Processor.jm_getInstance())
         
-        JR.put(this, :startLevel, 0)
+        
         JR.put(this, :mainMenuInputProcessor, NoMenuInputProcessor.jm_getInstance())
         JR.put(this, :popupMenuInputProcessor, NoMenuInputProcessor.jm_getInstance())
         JR.put(this, :menuInputProcessor, NoMenuInputProcessor.jm_getInstance())
@@ -174,10 +228,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :screenCapture, ScreenCaptureFactory.jm_getInstance())
         JR.put(this, :basicMotionGesturesHandler, BasicMotionGesturesHandler.jm_getInstance())
         JR.put(this, :gameKeyEventHandler, GameKeyEventHandler.jm_getInstance())
-        JR.put(this, :gameBehavior, nil)
-        JR.put(this, :menuBehavior, nil)
+        
+        
         JR.put(this, :progressPaintable, ProgressCanvasFactory.jm_getLazyInstance())
-        JR.put(this, :fontHeightP, 0)
+        
         JR.put(this, :gameCanvasStartListener, NullDemoPaintable.jstatic_NULL_DEMO_PAINTABLE())
         JR.put(this, :rawGameInputProcessor, GameCanvasInputProcessor.jnew(this))
         JR.put(this, :rawInputProcessor, FormInputProcessor.jnew(this))

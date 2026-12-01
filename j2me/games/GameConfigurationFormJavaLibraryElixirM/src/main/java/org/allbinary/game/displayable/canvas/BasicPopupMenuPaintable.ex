@@ -14,14 +14,19 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule BasicPopupMenuPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_init), do: GameRectangle
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicSetColorUtil, nil)
     JR.put(this, :drawStringUtil, nil)
@@ -33,16 +38,23 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
     JR.put(this, :heightOffset, 0)
     JR.put(this, :offset, 0)
     JR.put(this, :animationInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         JR.put(this, :drawStringUtil, DrawVerticalStringUtil.jm_getInstance())
         
         
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         
-        JR.put(this, :BORDER, 0)
-        JR.put(this, :heightOffset, 0)
-        JR.put(this, :offset, 0)
-        JR.put(this, :animationInterface, nil)
+        
+        
+        
+        
     nil
   end
 
@@ -87,7 +99,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
         JR.call(JR.get(this, :drawStringUtil), :jm_updateMeasurement, [JR.lget(f, :graphics), JR.get(this, :label)])
         JR.lset(f, :BORDER, 0)
         if (J2MEUtil.jm_isHTML() || JR.lget(f, :isOpenGL)) do
-            JR.lset(f, :BORDER, (MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)) / 2))
+            JR.lset(f, :BORDER, JR.divide(MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)), 2))
         else
             if ((AndroidUtil.jm_isAndroid() || J2MEUtil.jm_isJ2SE()) || SWTUtil.jstatic_isSWT()) do
             JR.lset(f, :BORDER, MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)))
@@ -98,11 +110,11 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MENU" end)
         JR.put(this, :BORDER, JR.lget(f, :BORDER))
         JR.put(this, :heightOffset, (JR.call(JR.get(this, :rectangle), :jm_getHeight, []) - ((JR.call(JR.lget(f, :font), :jm_getHeight, []) * JR.call(BasicPopupMenuPaintable.jstatic_NAME(), :jm_length, [])))))
         if JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) do
-            JR.put(this, :heightOffset, JR.int32(JR.get(this, :heightOffset) - (JR.call(JR.lget(f, :font), :jm_getHeight, []) + 2)))
+            JR.put(this, :heightOffset, JR.int32(JR.get(this, :heightOffset) - JR.add(JR.call(JR.lget(f, :font), :jm_getHeight, []), 2)))
             if AndroidUtil.jm_isAndroid() do
                 JR.put(this, :heightOffset, JR.call(JR.lget(f, :font), :jm_getHeight, []))
             else
-                JR.put(this, :heightOffset, JR.int32(JR.get(this, :heightOffset) - (JR.call(JR.lget(f, :font), :jm_getHeight, []) + 2)))
+                JR.put(this, :heightOffset, JR.int32(JR.get(this, :heightOffset) - JR.add(JR.call(JR.lget(f, :font), :jm_getHeight, []), 2)))
             end
         end
         JR.put(this, :offset, JR.int32((Bitwise.bsr(JR.get(this, :heightOffset), 1)) + ((if JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []), do: 4, else: 0))))

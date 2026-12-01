@@ -15,12 +15,16 @@
 
 #J2SEForJ2ME
 defmodule AboutPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :ABOUT, nil)
@@ -33,14 +37,21 @@ defmodule AboutPaintable do
     JR.put(this, :infoBeginWidth, nil)
     JR.put(this, :developersBeginWidth, nil)
     JR.put(this, :anchor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :ABOUT, JR.get(CanvasStrings.jm_getInstance(), :ABOUT))
         
         
         JR.put(this, :paintableArray, JR.afrom([this]))
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :charHeight, 0)
-        JR.put(this, :aboutBeginWidth, 0)
+        
+        
         
         
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())

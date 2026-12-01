@@ -14,14 +14,24 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule HackRotationSpriteIndexedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RotationAnimation
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :sprite, nil)
+    JR.put(this, :image, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :sprite, nil)
-    JR.put(this, :image, nil)
         
         
     nil
@@ -42,7 +52,7 @@ defmodule HackRotationSpriteIndexedAnimation do
       JR.lset(f, :image, p_image)
       JR.lset(f, :angleInfo, p_angleInfo)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance((360 / JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
         HackRotationSpriteIndexedAnimation.jinitfields(this)
         JR.put(this, :sprite, JR.lget(f, :sprite))
         JR.put(this, :image, JR.lget(f, :image))

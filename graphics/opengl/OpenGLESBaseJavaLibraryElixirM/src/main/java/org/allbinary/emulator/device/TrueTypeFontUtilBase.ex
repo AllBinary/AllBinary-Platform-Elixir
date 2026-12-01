@@ -14,11 +14,13 @@
 # package org.allbinary.emulator.device
 
 defmodule TrueTypeFontUtilBase do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :shortPattern, nil)
     JR.put(this, :patternAsBytes, nil)
@@ -36,6 +38,13 @@ defmodule TrueTypeFontUtilBase do
     JR.put(this, :cellSize, 0)
     JR.put(this, :textureSize, 0)
     JR.put(this, :actualCellsPerRow, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         JR.put(this, :patternAsBytes, JR.afrom([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 32, 32, 32, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 32, 32, 32, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 32, 32, 32, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 32, 32, 32, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 32, 32, 32, 33, 36, 37, 96, JR.int8(-62), JR.int8(-84), JR.int8(-62), JR.int8(-84), 34, JR.int8(-62), JR.int8(-93), JR.int8(-62), JR.int8(-93), 94, 38, 42, 40, 32, 32, 32, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 32, 32, 32, 64, 126, 44, 47, 60, 62, 92, 124, JR.int8(-62), JR.int8(-82), JR.int8(-62), JR.int8(-82), JR.int8(-62), JR.int8(-87), JR.int8(-62), JR.int8(-87)]))
         JR.put(this, :pattern, JR.get(this, :patternAsBytes))
@@ -44,7 +53,7 @@ defmodule TrueTypeFontUtilBase do
         JR.put(this, :characterArray, JR.anew(1, 0, "C"))
         JR.put(this, :size, byte_size(JR.get(this, :pattern)))
         JR.put(this, :lastCapIndex, JR.index_of(JR.get(this, :pattern), ?Z))
-        JR.put(this, :currentFont, Font.jm_getDefaultFont())
+        JR.put(this, :currentFont, MidpFont.jm_getDefaultFont())
         
         
         

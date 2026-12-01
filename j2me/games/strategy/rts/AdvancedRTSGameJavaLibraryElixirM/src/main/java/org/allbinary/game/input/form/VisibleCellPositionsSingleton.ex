@@ -14,14 +14,29 @@
 # package org.allbinary.game.input.form
 
 defmodule VisibleCellPositionsSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BuildingEventListenerInterface, ScrollMapEventListenerInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: SimpleTiledLayer
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onBuildingEvent), do: RTSLayerEvent
+  def jparam_type(:jm_onMoveEvent), do: ScrollMapEvent
+  def jparam_type(:jm_addStationaryCellPositions), do: BasicArrayList
+  def jparam_type(:jm_removeStationaryCellPositions), do: BasicArrayList
+  def jparam_type(:jm_addCellPositions), do: BasicArrayList
+  def jparam_type(:jm_isVisible), do: CellPosition
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setSimpleTiledLayer), do: SimpleTiledLayer
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCellPositionsSingleton.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :stationaryVisibleCellPositions, nil)
     JR.put(this, :visibleCellPositions, nil)
@@ -30,13 +45,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
     JR.put(this, :simpleTiledLayer, nil)
     JR.put(this, :paintSimpleTiledLayer, nil)
     JR.put(this, :currentIndex, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :stationaryVisibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
         JR.put(this, :visibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
         JR.put(this, :currentlyVisibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
         JR.put(this, :ALL_VISIBLE_TILEDLAYER, SimpleTiledLayer.jnew(0, 0, 0, 0))
         JR.put(this, :simpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
         JR.put(this, :paintSimpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
-        JR.put(this, :currentIndex, 0)
+        
     nil
   end
 

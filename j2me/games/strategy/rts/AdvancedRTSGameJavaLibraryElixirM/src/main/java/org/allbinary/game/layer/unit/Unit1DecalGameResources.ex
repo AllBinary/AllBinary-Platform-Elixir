@@ -14,9 +14,21 @@
 # package org.allbinary.game.layer.unit
 
 defmodule Unit1DecalGameResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicGameResources
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -57,7 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         JR.lset(f, :SIZE_FIVE, JR.lget(f, :SMALL))
         JR.lset(f, :SIZE_SIX, JR.lget(f, :SMALL))
         JR.lset(f, :SIZE, JR.afrom([JR.lget(f, :SMALL), JR.lget(f, :MEDIUM), JR.lget(f, :SIZE_FOUR), JR.lget(f, :SIZE_FIVE), JR.lget(f, :SIZE_SIX)]))
-        BasicGameResources.jm_init(this, JR.lget(f, :ROOT), JR.lget(f, :SIZE))
+        JR.scall(BasicGameResources, :jm_init, [this, JR.lget(f, :ROOT), JR.lget(f, :SIZE)])
     end)
   end
 
@@ -69,7 +81,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = f
       JR.lset(f, :ROOT, p_ROOT)
       JR.lset(f, :sizeString, p_sizeString)
-        BasicGameResources.jm_append(this, JR.lget(f, :ROOT), JR.lget(f, :sizeString))
+        JR.scall(BasicGameResources, :jm_append, [this, JR.lget(f, :ROOT), JR.lget(f, :sizeString)])
     end)
   end
 
@@ -84,7 +96,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         if AndroidUtil.jm_isAndroid() do
             throw({:jreturn, JR.call(GameGraphicsResourceUtil.jm_getInstance(), :jm_getStringForFeature, [JR.get(GraphicsFeatureFactory.jm_getInstance(), :SPRITE_QUARTER_ROTATION_GRAPHICS)])})
         else
-            throw({:jreturn, BasicGameResources.jm_getString(this)})
+            throw({:jreturn, JR.scall(BasicGameResources, :jm_getString, [this])})
         end
     end)
   end

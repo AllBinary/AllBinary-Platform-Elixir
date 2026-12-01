@@ -14,7 +14,12 @@
 # package org.allbinary.animation.text
 
 defmodule TextInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
+
 
 
   def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) when (is_binary(p_text) or is_nil(p_text)) do

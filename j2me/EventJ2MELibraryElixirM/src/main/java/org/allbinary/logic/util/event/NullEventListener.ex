@@ -14,10 +14,20 @@
 # package org.allbinary.logic.util.event
 
 defmodule NullEventListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_EVENT_LISTENER(), do: JR.static_get(__MODULE__, :NULL_EVENT_LISTENER, fn -> NullEventListener.jnew() end)
   def jstatic_set_NULL_EVENT_LISTENER(value), do: JR.static_put(__MODULE__, :NULL_EVENT_LISTENER, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

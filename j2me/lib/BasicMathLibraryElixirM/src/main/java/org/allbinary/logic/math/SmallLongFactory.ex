@@ -14,13 +14,15 @@
 # package org.allbinary.logic.math
 
 defmodule SmallLongFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallLongFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NEGATIVE_MAX, 0)
     JR.put(this, :POSITIVE_MAX, 0)
@@ -29,6 +31,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallLong
     JR.put(this, :MIN, 0)
     JR.put(this, :lastMin, 0)
     JR.put(this, :lastNegativeMin, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NEGATIVE_MAX, 500)
         JR.put(this, :POSITIVE_MAX, 0x2D1)
         JR.put(this, :INTEGER_ARRAY, JR.anew(JR.int32(JR.get(this, :NEGATIVE_MAX) + JR.get(this, :POSITIVE_MAX)), nil))

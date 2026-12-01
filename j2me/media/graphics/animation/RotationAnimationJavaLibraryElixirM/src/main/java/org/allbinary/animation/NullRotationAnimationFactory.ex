@@ -14,17 +14,28 @@
 # package org.allbinary.animation
 
 defmodule NullRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ROTATION_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_ROTATION_ANIMATION_FACTORY, fn -> NullRotationAnimationFactory.jnew() end)
   def jstatic_set_NULL_ROTATION_ANIMATION_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_ROTATION_ANIMATION_FACTORY, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NULL_ROTATION_ANIMATION_ARRAY, nil)
+    JR.put(this, :NULL_ANIMATION, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NULL_ROTATION_ANIMATION_ARRAY, nil)
-    JR.put(this, :NULL_ANIMATION, nil)
         JR.put(this, :NULL_ROTATION_ANIMATION_ARRAY, JR.anew(0, nil))
         JR.put(this, :NULL_ANIMATION, NullRotationAnimation2.jnew())
     nil

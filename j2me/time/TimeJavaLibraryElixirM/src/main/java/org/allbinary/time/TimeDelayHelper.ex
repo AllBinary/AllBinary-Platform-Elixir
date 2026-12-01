@@ -14,15 +14,24 @@
 # package org.allbinary.time
 
 defmodule TimeDelayHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :startTime, 0)
+    JR.put(this, :elapsedTimeAtPause, 0)
+    JR.put(this, :delay, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :startTime, 0)
-    JR.put(this, :elapsedTimeAtPause, 0)
-    JR.put(this, :delay, 0)
         JR.put(this, :startTime, -1)
         JR.put(this, :elapsedTimeAtPause, J.Long.jstatic_MIN_VALUE())
         

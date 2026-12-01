@@ -15,12 +15,19 @@
 
 #SwtToJ2ME
 defmodule FullScreenPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfo, nil)
     JR.put(this, :myFontProcessor, nil)
@@ -28,12 +35,19 @@ defmodule FullScreenPaintable do
     JR.put(this, :anchor, 0)
     JR.put(this, :Y, 0)
     JR.put(this, :beginWidth, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :FULLSCREEN_TEXT, "F11 - Toggle Fullscreen")
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :Y, 0)
-        JR.put(this, :beginWidth, 0)
+        
+        
     nil
   end
 

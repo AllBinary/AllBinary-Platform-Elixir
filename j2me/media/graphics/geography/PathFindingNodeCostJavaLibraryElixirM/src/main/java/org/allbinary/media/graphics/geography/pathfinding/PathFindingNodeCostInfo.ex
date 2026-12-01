@@ -14,21 +14,33 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathFindingNodeCostInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [Comparable]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_compareTo), do: PathFindingNodeCostInfo
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :pathFindingNodeCostInfoData, nil)
     JR.put(this, :costFromStartP, 0)
     JR.put(this, :costToEndP, 0)
     JR.put(this, :totalCostP, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :pathFindingNodeCostInfoData, PathFindingNodeCostInfoData.jm_getInstance())
         
         
-        JR.put(this, :totalCostP, 0)
+        
     nil
   end
 

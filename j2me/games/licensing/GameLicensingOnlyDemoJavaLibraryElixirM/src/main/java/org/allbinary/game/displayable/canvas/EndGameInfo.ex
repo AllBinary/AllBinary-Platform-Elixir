@@ -14,17 +14,28 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule EndGameInfo do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_setGameOverStr), do: String
+  def jparam_type(:jm_setWinStr), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NORMAL_GAME_OVER_WIN, nil)
     JR.put(this, :TEASER_DEMO_GAME_END_LAST_LEVEL, nil)
     JR.put(this, :TEASER_DEMO_GAME_END, nil)
     JR.put(this, :gameOverStr, nil)
     JR.put(this, :winStr, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NORMAL_GAME_OVER_WIN, "You Won")
         JR.put(this, :TEASER_DEMO_GAME_END_LAST_LEVEL, "End of Demo.")
         JR.put(this, :TEASER_DEMO_GAME_END, "Demo Game Over.")

@@ -14,13 +14,22 @@
 # package org.allbinary.game.ag.ai
 
 defmodule LurchRotationAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: LurchAI
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rotationAnimationInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :rotationAnimationInterface, nil)
         
     nil
   end
@@ -52,7 +61,7 @@ defmodule LurchRotationAI do
       _ = this
       f = JR.frame()
       _ = f
-        LurchAI.jm_reverse(this)
+        JR.scall(LurchAI, :jm_reverse, [this])
         JR.call(this, :jm_update, [])
     end)
   end

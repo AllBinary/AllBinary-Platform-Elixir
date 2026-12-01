@@ -14,9 +14,19 @@
 # package org.allbinary.game.combat.canvas
 
 defmodule CombatGameCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryGameCanvas
+  def jparam_type(:jm_initApp), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
 def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProcessor, fn -> JR.anew(0, nil) end)
   def jstatic_set_basicLayerProcessor(value), do: JR.static_put(__MODULE__, :basicLayerProcessor, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -65,7 +75,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
       _ = f
       JR.lset(f, :abeClientInformation, p_abeClientInformation)
         JR.call(this, :jm_CombatGameCanvas_init, [])
-        AllBinaryGameCanvas.jm_initApp(this, JR.lget(f, :abeClientInformation))
+        JR.scall(AllBinaryGameCanvas, :jm_initApp, [this, JR.lget(f, :abeClientInformation)])
     end)
   end
 
@@ -99,7 +109,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
       _ = this
       f = JR.frame()
       _ = f
-        AllBinaryGameCanvas.jm_processPlayingGame(this)
+        JR.scall(AllBinaryGameCanvas, :jm_processPlayingGame, [this])
         JR.lset(f, :index, JR.alength(CombatGameCanvas.jstatic_basicLayerProcessor()))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(CombatGameCanvas.jstatic_basicLayerProcessor(), JR.lget(f, :index)), :jm_process, [JR.get(this, :gameLayerManager)])
@@ -113,7 +123,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
       _ = this
       f = JR.frame()
       _ = f
-        AllBinaryGameCanvas.jm_cleanupGame(this)
+        JR.scall(AllBinaryGameCanvas, :jm_cleanupGame, [this])
         JR.lset(f, :index, JR.alength(CombatGameCanvas.jstatic_basicLayerProcessor()))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.call(JR.aget(CombatGameCanvas.jstatic_basicLayerProcessor(), JR.lget(f, :index)), :jm_getList, []), :jm_clear, [])

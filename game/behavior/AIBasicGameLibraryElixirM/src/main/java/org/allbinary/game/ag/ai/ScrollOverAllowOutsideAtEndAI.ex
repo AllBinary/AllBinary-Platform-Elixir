@@ -14,7 +14,17 @@
 # package org.allbinary.game.ag.ai
 
 defmodule ScrollOverAllowOutsideAtEndAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -61,10 +71,10 @@ defmodule ScrollOverAllowOutsideAtEndAI do
             JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), -JR.lget(f, :height), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
         end
         if (JR.lget(f, :x) < -JR.lget(f, :width)) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) + JR.lget(f, :width)), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.add(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []), JR.lget(f, :width)), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
         end
         if (JR.lget(f, :y) < -JR.lget(f, :height)) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) + JR.lget(f, :height)), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), JR.add(JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []), JR.lget(f, :height)), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
         end
     end)
   end

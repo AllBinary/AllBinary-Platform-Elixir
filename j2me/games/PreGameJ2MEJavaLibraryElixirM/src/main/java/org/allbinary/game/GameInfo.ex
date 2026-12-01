@@ -14,15 +14,17 @@
 # package org.allbinary.game
 
 defmodule GameInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameInfo.jnew(JR.get(GameTypeFactory.jm_getInstance(), :NONE), GameMode.jstatic_NONE(), JR.get(PlayerTypesFactory.jm_getInstance(), :PLAYER_TYPE_ONE), -1, -1) end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
 def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVEL" end)
   def jstatic_set_LEVEL_NAME(value), do: JR.static_put(__MODULE__, :LEVEL_NAME, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :gameInfoData, nil)
@@ -34,12 +36,19 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
     JR.put(this, :NEW_LEVEL, nil)
     JR.put(this, :SET_CURRENT_LEVEL, nil)
     JR.put(this, :NEXT_GAME_LEVEL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :gameInfoData, GameInfoData.jm_getInstance())
         
         
         
-        JR.put(this, :highestLevel, 0)
+        
         
         JR.put(this, :NEW_LEVEL, "New Level: ")
         JR.put(this, :SET_CURRENT_LEVEL, "setCurrentLevel")

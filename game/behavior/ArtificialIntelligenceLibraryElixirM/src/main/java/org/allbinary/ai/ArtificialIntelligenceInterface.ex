@@ -14,8 +14,13 @@
 # package org.allbinary.ai
 
 defmodule ArtificialIntelligenceInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [IdentifierInterface]
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
 
 
   def jm_processAI(this, p_layerManager) do

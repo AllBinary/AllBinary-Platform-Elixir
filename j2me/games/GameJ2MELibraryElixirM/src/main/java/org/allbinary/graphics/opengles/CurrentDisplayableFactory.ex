@@ -14,13 +14,20 @@
 # package org.allbinary.graphics.opengles
 
 defmodule CurrentDisplayableFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setMyCanvas), do: MyCanvas
+  def jparam_type(:jm_setDisplayable), do: Displayable
+  def jparam_type(:jm_setOpenGlReadydisplayable), do: Displayable
+  def jparam_type(:jm_setRunnable), do: GameRunnable
+  def jparam_type(:jm_setUsedRunnable), do: GameRunnable
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDisplayableFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonStrings, nil)
     JR.put(this, :canvasStrings, nil)
@@ -36,6 +43,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
     JR.put(this, :openGlReadydisplayable, nil)
     JR.put(this, :runnable, nil)
     JR.put(this, :usedRunnable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
         JR.put(this, :stringUtil, StringUtil.jm_getInstance())

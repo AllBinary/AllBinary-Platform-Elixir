@@ -14,13 +14,22 @@
 # package org.allbinary.game.layer.building
 
 defmodule BuildingInfoHudPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SelectionHudPaintable
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setRtsLayer), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingInfoHudPaintable.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :HEALTH, nil)
@@ -30,6 +39,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingI
     JR.put(this, :maxHealthHud, nil)
     JR.put(this, :rtsLayer, nil)
     JR.put(this, :currentHealth, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :HEALTH, "Health:")
         
@@ -98,8 +114,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingI
       _ = f
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.lset(f, :totalLength, (byte_size(JR.get(this, :HEALTH)) + JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.get(this, :currentHealth)])))
-        JR.call(JR.get(this, :maxHealthHud), :jm_setX, [(JR.get(this, :textX) + MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.lget(f, :totalLength)))])
+        JR.lset(f, :totalLength, JR.add(byte_size(JR.get(this, :HEALTH)), JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [JR.get(this, :currentHealth)])))
+        JR.call(JR.get(this, :maxHealthHud), :jm_setX, [JR.add(JR.get(this, :textX), MyFontProcessor.jm_defaultStringWidth(JR.lget(f, :font), JR.lget(f, :totalLength)))])
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -111,7 +127,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingI
       f = JR.frame()
       _ = f
       JR.lset(f, :basicColor, p_basicColor)
-        SelectionHudPaintable.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(SelectionHudPaintable, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
         JR.call(JR.get(this, :productivityHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
         JR.call(JR.get(this, :efficiencyHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
         JR.call(JR.get(this, :healthHud), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
@@ -126,7 +142,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingI
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        SelectionHudPaintable.jm_paint(this, JR.lget(f, :graphics))
+        JR.scall(SelectionHudPaintable, :jm_paint, [this, JR.lget(f, :graphics)])
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
         JR.call(JR.get(this, :productivityHud), :jm_paint, [JR.lget(f, :graphics)])
         JR.call(JR.get(this, :efficiencyHud), :jm_paint, [JR.lget(f, :graphics)])
@@ -146,7 +162,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingI
         JR.call(this, :jm_setName, [JR.call(JR.lget(f, :buildingLayer), :jm_getName, [])])
         JR.call(this, :jm_setAnimationInterface, [JR.call(JR.lget(f, :buildingLayer), :jm_getVerticleBuildAnimationInterface, [])])
         JR.call(JR.get(this, :productivityHud), :jm_set, [JR.call(JR.lget(f, :buildingLayer), :jm_getProductivity, [])])
-        JR.call(JR.get(this, :efficiencyHud), :jm_set, [(JR.call(JR.lget(f, :buildingLayer), :jm_getEfficiency, []) / 100)])
+        JR.call(JR.get(this, :efficiencyHud), :jm_set, [JR.divide(JR.call(JR.lget(f, :buildingLayer), :jm_getEfficiency, []), 100)])
         JR.put(this, :currentHealth, JR.call(JR.call(JR.lget(f, :buildingLayer), :jm_getHealthInterface, []), :jm_getHealth, []))
         JR.call(JR.get(this, :healthHud), :jm_set, [JR.get(this, :currentHealth)])
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))

@@ -14,16 +14,27 @@
 # package org.allbinary.animation
 
 defmodule VectorRotationAnimationInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :currentPoints, nil)
+    JR.put(this, :basicColor, nil)
+    JR.put(this, :animationBehaviorFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :currentPoints, nil)
-    JR.put(this, :basicColor, nil)
-    JR.put(this, :animationBehaviorFactory, nil)
         JR.put(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         

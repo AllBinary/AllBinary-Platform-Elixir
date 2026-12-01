@@ -14,8 +14,19 @@
 # package org.allbinary.game.ag.layer.pickup.life
 
 defmodule LifeLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [LifeVisitorInterface]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_visit), do: Life
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -35,7 +46,7 @@ defmodule LifeLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
+        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
         LifeLayer.jinitfields(this)
     end)
   end

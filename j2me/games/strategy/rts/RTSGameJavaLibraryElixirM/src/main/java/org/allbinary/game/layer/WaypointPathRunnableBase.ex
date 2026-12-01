@@ -14,23 +14,37 @@
 # package org.allbinary.game.layer
 
 defmodule WaypointPathRunnableBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [RunnableInterface, PriorityRunnable]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_setThread), do: J.Thread
+  def jparam_type(:jm_setTargetLayer), do: PathFindingLayerInterface
+  def jparam_type(:jm_setUnitLayer), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :layerDistanceUtil, nil)
     JR.put(this, :pathFindingLayer, nil)
     JR.put(this, :targetPathFindingLayer, nil)
     JR.put(this, :priorityP, 0)
     JR.put(this, :runningP, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
         JR.put(this, :pathFindingLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
         JR.put(this, :targetPathFindingLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
         JR.put(this, :priorityP, J.Integer.jstatic_MAX_VALUE())
-        JR.put(this, :runningP, false)
+        
     nil
   end
 

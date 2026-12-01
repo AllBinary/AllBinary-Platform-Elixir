@@ -14,15 +14,31 @@
 # package org.allbinary.game.layer.building
 
 defmodule BuildingPropertiesFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getEfficiencyPerLevel), do: BuildingLayer
+  def jparam_type(:jm_getDamageFloaters), do: BuildingLayer
+  def jparam_type(:jm_getHealthBar), do: BuildingLayer
+  def jparam_type(:jm_getTrackingEvent), do: BuildingLayer
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingPropertiesFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :damageFloatersPaintableInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :damageFloatersPaintableInterface, nil)
         JR.put(this, :damageFloatersPaintableInterface, NullPaintable.jm_getInstance())
     nil
   end
@@ -54,7 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingP
       f = JR.frame()
       _ = f
       JR.lset(f, :buildingLayer, p_buildingLayer)
-        throw({:jreturn, ((10000 / JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])) + JR.jrem(10000, JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])))})
+        throw({:jreturn, JR.add(JR.divide(10000, JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])), JR.jrem(10000, JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])))})
     end)
   end
 

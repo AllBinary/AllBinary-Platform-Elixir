@@ -14,17 +14,29 @@
 # package org.allbinary.game.ag.layer.hud.basic.notification
 
 defmodule GameNotificationHud do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [GameNotificationListenerInterface]
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onGameNotificationEvent), do: GameNotificationEvent
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_NOTIFICATION, fn -> GameNotificationHud.jnew(JR.get(BasicHudFactory.jm_getInstance(), :TOPCENTER), JR.get(BasicHudFactory.jm_getInstance(), :HORIZONTAL), 0, JR.get(BasicColorFactory.jm_getInstance(), :RED)) end)
   def jstatic_set_NULL_GAME_NOTIFICATION(value), do: JR.static_put(__MODULE__, :NULL_GAME_NOTIFICATION, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :METHOD_NAME, nil)
+    JR.put(this, :lastGameNotificationEvent, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :METHOD_NAME, nil)
-    JR.put(this, :lastGameNotificationEvent, nil)
         JR.put(this, :METHOD_NAME, "onGameNotificationEvent")
         JR.put(this, :lastGameNotificationEvent, GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT())
     nil

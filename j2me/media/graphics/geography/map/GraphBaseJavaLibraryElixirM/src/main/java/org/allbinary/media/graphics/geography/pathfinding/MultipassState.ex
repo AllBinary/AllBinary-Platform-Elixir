@@ -14,18 +14,27 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule MultipassState do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :step, 0)
+    JR.put(this, :iteration, 0)
+    JR.put(this, :iteration2, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :step, 0)
-    JR.put(this, :iteration, 0)
-    JR.put(this, :iteration2, 0)
-        JR.put(this, :step, 0)
-        JR.put(this, :iteration, 0)
-        JR.put(this, :iteration2, 0)
+        
+        
+        
     nil
   end
 

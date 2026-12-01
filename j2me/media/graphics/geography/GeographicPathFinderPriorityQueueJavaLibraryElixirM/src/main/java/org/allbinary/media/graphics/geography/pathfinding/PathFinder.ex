@@ -14,11 +14,16 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathFinder do
-  def jsuper(), do: GeographicPathFinderBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: GeographicPathFinderBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: BasicGeographicMap
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :basicArrayListUtil, nil)
@@ -27,6 +32,13 @@ defmodule PathFinder do
     JR.put(this, :closedSet, nil)
     JR.put(this, :geographicMapInterface, nil)
     JR.put(this, :costArray, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
         JR.put(this, :mathUtil, MathUtil.jm_getInstance())
@@ -194,7 +206,7 @@ defmodule PathFinder do
         JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :sizeX)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
             JR.lset(f, :row, 0)
             JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :sizeY)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
-                JR.lset(f, :discoveryCalculation, (JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :column) - JR.lget(f, :targetColumn))]) + JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :row) - JR.lget(f, :targetRow))])))
+                JR.lset(f, :discoveryCalculation, JR.add(JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :column) - JR.lget(f, :targetColumn))]), JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :row) - JR.lget(f, :targetRow))])))
                 JR.lset(f, :node, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
                 JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :totalCostP, 0)
                 JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :costToEndP, JR.lget(f, :discoveryCalculation))
@@ -217,16 +229,16 @@ defmodule PathFinder do
             JR.lset(f, :neighborInfo, nil)
             JR.lset(f, :calculatedCost, 0)
             JR.lset(f, :column, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) - 1))
-            JR.jfor(fn -> (JR.lget(f, :column) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) + 2)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.jfor(fn -> (JR.lget(f, :column) < JR.add(JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []), 2)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
                 JR.lset(f, :row, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) - 1))
-                JR.jfor(fn -> (JR.lget(f, :row) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) + 2)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.jfor(fn -> (JR.lget(f, :row) < JR.add(JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []), 2)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
                     if (((((JR.lget(f, :column) > 0) && (JR.lget(f, :row) > 0)) && (JR.lget(f, :column) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getColumns, []))) && (JR.lget(f, :row) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getRows, []))) && JR.call(JR.lget(f, :geographicMapInterface), :jm_isOnMap, [JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)])])) do
                         JR.lset(f, :neighbor, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
                         if JR.call(JR.get(this, :closedSet), :jm_contains, [JR.lget(f, :neighbor)]) do
                             throw(:jcontinue)
                         end
                         JR.lset(f, :neighborInfo, JR.get(JR.lget(f, :neighbor), :pathFindingNodeCostInfoP))
-                        JR.lset(f, :calculatedCost, ((JR.get(JR.lget(f, :neighborInfo), :costToEndP) + JR.get(JR.lget(f, :neighborInfo), :costFromStartP)) + JR.get(JR.get(JR.lget(f, :current), :pathFindingNodeCostInfoP), :totalCostP)))
+                        JR.lset(f, :calculatedCost, JR.add(JR.add(JR.get(JR.lget(f, :neighborInfo), :costToEndP), JR.get(JR.lget(f, :neighborInfo), :costFromStartP)), JR.get(JR.get(JR.lget(f, :current), :pathFindingNodeCostInfoP), :totalCostP)))
                         if ((JR.lget(f, :calculatedCost) < JR.get(JR.lget(f, :neighborInfo), :totalCostP)) || !JR.call(JR.get(this, :openPriorityQueue), :jm_contains, [JR.lget(f, :neighbor)])) do
                             JR.put(JR.lget(f, :neighborInfo), :totalCostP, JR.lget(f, :calculatedCost))
                             JR.put(JR.lget(f, :neighbor), :parent, JR.lget(f, :current))
@@ -265,7 +277,7 @@ defmodule PathFinder do
         JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :sizeX)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
             JR.lset(f, :row, 0)
             JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :sizeY)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
-                JR.lset(f, :discoveryCalculation, (JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :column) - JR.lget(f, :targetColumn))]) + JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :row) - JR.lget(f, :targetRow))])))
+                JR.lset(f, :discoveryCalculation, JR.add(JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :column) - JR.lget(f, :targetColumn))]), JR.call(JR.get(this, :mathUtil), :jm_abs, [JR.int32(JR.lget(f, :row) - JR.lget(f, :targetRow))])))
                 JR.lset(f, :node, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
                 JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :totalCostP, 0)
                 JR.put(JR.get(JR.lget(f, :node), :pathFindingNodeCostInfoP), :costToEndP, JR.lget(f, :discoveryCalculation))
@@ -302,16 +314,16 @@ defmodule PathFinder do
             JR.lset(f, :neighborInfo, nil)
             JR.lset(f, :calculatedCost, 0)
             JR.lset(f, :column, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) - 1))
-            JR.jfor(fn -> (JR.lget(f, :column) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []) + 2)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
+            JR.jfor(fn -> (JR.lget(f, :column) < JR.add(JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getColumn, []), 2)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
                 JR.lset(f, :row, (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) - 1))
-                JR.jfor(fn -> (JR.lget(f, :row) < (JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []) + 2)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
+                JR.jfor(fn -> (JR.lget(f, :row) < JR.add(JR.call(JR.get(JR.lget(f, :current), :geographicMapCellPosition), :jm_getRow, []), 2)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
                     if (((((JR.lget(f, :column) > 0) && (JR.lget(f, :row) > 0)) && (JR.lget(f, :column) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getColumns, []))) && (JR.lget(f, :row) < JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getRows, []))) && JR.call(JR.lget(f, :geographicMapInterface), :jm_isOnMap, [JR.call(JR.lget(f, :basicGeographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)])])) do
                         JR.lset(f, :neighbor, JR.aget(JR.aget(JR.get(this, :costArray), JR.lget(f, :column)), JR.lget(f, :row)))
                         if JR.call(JR.get(this, :closedSet), :jm_contains, [JR.lget(f, :neighbor)]) do
                             throw(:jcontinue)
                         end
                         JR.lset(f, :neighborInfo, JR.get(JR.lget(f, :neighbor), :pathFindingNodeCostInfoP))
-                        JR.lset(f, :calculatedCost, ((JR.get(JR.lget(f, :neighborInfo), :costToEndP) + JR.get(JR.lget(f, :neighborInfo), :costFromStartP)) + JR.get(JR.get(JR.lget(f, :current), :pathFindingNodeCostInfoP), :totalCostP)))
+                        JR.lset(f, :calculatedCost, JR.add(JR.add(JR.get(JR.lget(f, :neighborInfo), :costToEndP), JR.get(JR.lget(f, :neighborInfo), :costFromStartP)), JR.get(JR.get(JR.lget(f, :current), :pathFindingNodeCostInfoP), :totalCostP)))
                         if ((JR.lget(f, :calculatedCost) < JR.get(JR.lget(f, :neighborInfo), :totalCostP)) || !JR.call(JR.get(this, :openPriorityQueue), :jm_contains, [JR.lget(f, :neighbor)])) do
                             JR.put(JR.lget(f, :neighborInfo), :totalCostP, JR.lget(f, :calculatedCost))
                             JR.put(JR.lget(f, :neighbor), :parent, JR.lget(f, :current))

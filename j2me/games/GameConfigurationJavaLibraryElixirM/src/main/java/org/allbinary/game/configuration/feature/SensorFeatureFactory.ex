@@ -14,13 +14,15 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule SensorFeatureFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SensorFeatureFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NO_ORIENTATION, nil)
     JR.put(this, :ORIENTATION_SENSORS, nil)
@@ -30,6 +32,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SensorFea
     JR.put(this, :YAW_MINUS_LEFT_PLUS_RIGHT, nil)
     JR.put(this, :PITCH, nil)
     JR.put(this, :ROLL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NO_ORIENTATION, SensorFeature.jnew("No Orientation"))
         JR.put(this, :ORIENTATION_SENSORS, SensorFeature.jnew("Orientation Sensors"))
         JR.put(this, :SIMULATED_ORIENTATION_SENSORS, SensorFeature.jnew("Simulated Orientation Sensors"))

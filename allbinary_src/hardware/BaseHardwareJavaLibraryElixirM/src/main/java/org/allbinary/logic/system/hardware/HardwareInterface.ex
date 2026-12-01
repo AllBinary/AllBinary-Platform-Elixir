@@ -14,7 +14,13 @@
 # package org.allbinary.logic.system.hardware
 
 defmodule HardwareInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_compareTo), do: HardwareInterface
+  def jparam_type(:jm_difference), do: HardwareInterface
+  def jparam_type(_), do: nil
+
 
 
   def jm_getComponent(this, p_index) when is_integer(p_index) do

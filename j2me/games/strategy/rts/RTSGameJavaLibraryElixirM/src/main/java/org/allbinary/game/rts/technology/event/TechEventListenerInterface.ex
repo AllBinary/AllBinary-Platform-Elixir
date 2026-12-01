@@ -13,8 +13,15 @@
 # package org.allbinary.game.rts.technology.event
 
 defmodule TechEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onTechEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_onTechEvent(this, p_event) do

@@ -14,11 +14,13 @@
 # package org.allbinary.input.motion.gesture
 
 defmodule MotionGestureRecognizer do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :j2seMath, nil)
@@ -30,6 +32,13 @@ defmodule MotionGestureRecognizer do
     JR.put(this, :movedMotionGesturesHandler, nil)
     JR.put(this, :scrolledMotionGesturesHandler, nil)
     JR.put(this, :motionEventCircularPool, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :j2seMath, J2SEMath.jm_getInstance())
         JR.put(this, :origin, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))

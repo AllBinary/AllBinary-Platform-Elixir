@@ -14,11 +14,22 @@
 # package org.allbinary.game.input
 
 defmodule RTSPlayerGameInput do
-  def jsuper(), do: PlayerGameInput
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: PlayerGameInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_processMotionInput), do: AllBinaryLayerManager
+  def jparam_type(:jm_select), do: MotionGestureEvent
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setSelectedRtsFormInput), do: RTSFormInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :inputProcessorArray, nil)
     JR.put(this, :removeInputProcessorArray, nil)
@@ -32,6 +43,13 @@ defmodule RTSPlayerGameInput do
     JR.put(this, :rtsPlayerLayerInterface, nil)
     JR.put(this, :layerPositionFinderInterface, nil)
     JR.put(this, :selectedRtsFormInput, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         JR.put(this, :removeInputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         
@@ -212,8 +230,8 @@ defmodule RTSPlayerGameInput do
         JR.lset(f, :geographicMapCompositeInterface, JR.call(JR.get(this, :gameCanvas), :jm_getLayerManager, []))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.lset(f, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :x, (JR.call(JR.lget(f, :point), :jm_getX, []) + JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getXP, [])))
-        JR.lset(f, :y, (JR.call(JR.lget(f, :point), :jm_getY, []) + JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getYP, [])))
+        JR.lset(f, :x, JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getXP, [])))
+        JR.lset(f, :y, JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getYP, [])))
         JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :x), JR.lget(f, :y)]))
         if (JR.lget(f, :geographicMapCellPosition) != SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) do
             JR.call(SecondaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])

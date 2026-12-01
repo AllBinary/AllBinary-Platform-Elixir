@@ -14,12 +14,21 @@
 # package org.allbinary.game.layer.geographic.map
 
 defmodule MiniMapLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [GeographicMapCellPositionEventListenerInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onRemoveGeographicMapCellPositionEvent), do: GeographicMapCellPositionEvent
+  def jparam_type(:jm_onGeographicMapCellPositionEvent), do: GeographicMapCellPositionEvent
+  def jparam_type(:jm_paintDots), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :allBinaryTiledLayer, nil)
     JR.put(this, :geographicMapCellPositionFactory, nil)
@@ -27,6 +36,13 @@ defmodule MiniMapLayer do
     JR.put(this, :basicColorList, nil)
     JR.put(this, :positionList, nil)
     JR.put(this, :animationInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -151,7 +167,7 @@ defmodule MiniMapLayer do
             JR.lset(f, :basicColor, JR.call(JR.lget(f, :localBasicColorList), :jm_get, [JR.lget(f, :index)]))
             JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.lget(f, :basicColor), :jm_intValue, [])])
             JR.call(JR.get(this, :animationInterface), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
-            JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), (JR.call(JR.lget(f, :point), :jm_getX, []) + JR.get(this, :x)), (JR.call(JR.lget(f, :point), :jm_getY, []) + JR.get(this, :y))])
+            JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.get(this, :x)), JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.get(this, :y))])
         end)
     end)
   end

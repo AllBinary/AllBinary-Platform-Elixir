@@ -14,13 +14,18 @@
 # package org.allbinary.game.score
 
 defmodule RecordStoreHighScores do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: HighScores
+  def jparam_type(:jm_getRecordId), do: AbeClientInformationInterface
+  def jparam_type(:jm_addHighScore), do: HighScore
+  def jparam_type(:jm_isBestScore), do: HighScore
+  def jparam_type(_), do: nil
+
 def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
   def jstatic_set_hashTable(value), do: JR.static_put(__MODULE__, :hashTable, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -31,6 +36,13 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
     JR.put(this, :gameInfo, nil)
     JR.put(this, :abeClientInformation, nil)
     JR.put(this, :recordComparatorInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
@@ -311,7 +323,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       f = JR.frame()
       _ = f
         JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [HighScores.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(HighScores, :jm_toString, [this])])
         JR.lset(f, :list, JR.call(this, :jm_getList, []))
         JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
         JR.lset(f, :index, 0)

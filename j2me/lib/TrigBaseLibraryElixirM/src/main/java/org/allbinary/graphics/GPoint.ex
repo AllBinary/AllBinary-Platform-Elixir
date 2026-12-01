@@ -14,17 +14,26 @@
 # package org.allbinary.graphics
 
 defmodule GPoint do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Point: " end)
   def jstatic_set_POINT_LABEL(value), do: JR.static_put(__MODULE__, :POINT_LABEL, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :x, 0)
+    JR.put(this, :y, 0)
+    JR.put(this, :z, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :x, 0)
-    JR.put(this, :y, 0)
-    JR.put(this, :z, 0)
         
         
         

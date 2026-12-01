@@ -14,14 +14,27 @@
 # package org.allbinary.media.graphics.geography.map.event
 
 defmodule GeographicMapCellPositionEventUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_update), do: GeographicMapCellPositionTracking
+  def jparam_type(:jm_remove), do: GeographicMapCellPositionTracking
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :geographicMapCellPositionEvent, nil)
+    JR.put(this, :geographicMapCellPositionEventHandler, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :geographicMapCellPositionEvent, nil)
-    JR.put(this, :geographicMapCellPositionEventHandler, nil)
         
         JR.put(this, :geographicMapCellPositionEventHandler, GeographicMapCellPositionEventHandler.jm_getInstance())
     nil

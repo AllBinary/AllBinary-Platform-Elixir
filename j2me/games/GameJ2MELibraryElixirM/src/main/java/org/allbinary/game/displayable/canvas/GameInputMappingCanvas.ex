@@ -14,8 +14,15 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule GameInputMappingCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameCommandCanvas
   def jinterfaces(), do: [InputMappingInterface]
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_setSelectedAction), do: GameKey
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMappingCanvas" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 def jstatic_DISPLAY(), do: JR.static_get(__MODULE__, :DISPLAY, fn -> Command.jnew("Controls", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 2) end)
@@ -23,9 +30,7 @@ def jstatic_DISPLAY(), do: JR.static_get(__MODULE__, :DISPLAY, fn -> Command.jne
 def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jnew("Default", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 2) end)
   def jstatic_set_DEFAULT(value), do: JR.static_put(__MODULE__, :DEFAULT, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :paintable, nil)
     JR.put(this, :helpPaintable, nil)
@@ -36,6 +41,13 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     JR.put(this, :selectedGameKey, nil)
     JR.put(this, :selectedInput, nil)
     JR.put(this, :inputFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

@@ -14,15 +14,27 @@
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
 defmodule PathFinderGraphHackVisitorFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PathFinderGraphVisitorFactoryBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstance), do: BasicGeographicMap
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :edgeMinimum, 0)
+    JR.put(this, :minPathWeight, 0)
+    JR.put(this, :maxPathWeight, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :edgeMinimum, 0)
-    JR.put(this, :minPathWeight, 0)
-    JR.put(this, :maxPathWeight, 0)
         
         
         

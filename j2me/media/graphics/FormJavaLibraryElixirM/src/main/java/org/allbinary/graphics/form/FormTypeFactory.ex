@@ -14,19 +14,28 @@
 # package org.allbinary.graphics.form
 
 defmodule FormTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormTypeFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :UNK, nil)
     JR.put(this, :NULL_FORM_TYPE, nil)
     JR.put(this, :TEMP_HORIZONTAL_FORM, nil)
     JR.put(this, :HORIZONTAL_FORM, nil)
     JR.put(this, :VERTICAL_CENTER_FORM, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :UNK, "Unknown FormType")
         JR.put(this, :NULL_FORM_TYPE, FormType.jnew(JR.get(StringUtil.jm_getInstance(), :NULL_STRING)))
         JR.put(this, :TEMP_HORIZONTAL_FORM, FormType.jnew("TempHorizontal"))

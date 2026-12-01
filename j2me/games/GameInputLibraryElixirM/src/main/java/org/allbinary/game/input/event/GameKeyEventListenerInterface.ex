@@ -14,8 +14,12 @@
 # package org.allbinary.game.input.event
 
 defmodule GameKeyEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [DownGameKeyEventListenerInterface, UpGameKeyEventListenerInterface, PressGameKeyEventListenerInterface]
+  def jparam_type(_), do: nil
+
 end
 
 

@@ -14,18 +14,28 @@
 # package org.allbinary.game.combat.weapon
 
 defmodule SimpleWeaponProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_set), do: SimpleWeaponProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :damage, 0)
+    JR.put(this, :dissipation, 0)
+    JR.put(this, :range, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :damage, 0)
-    JR.put(this, :dissipation, 0)
-    JR.put(this, :range, 0)
-        JR.put(this, :damage, 0)
-        JR.put(this, :dissipation, 0)
-        JR.put(this, :range, 0)
+        
+        
+        
     nil
   end
 

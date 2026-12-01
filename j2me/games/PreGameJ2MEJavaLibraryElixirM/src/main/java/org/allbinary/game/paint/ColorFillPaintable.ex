@@ -14,13 +14,23 @@
 # package org.allbinary.game.paint
 
 defmodule ColorFillPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ColorFillBasePaintable
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :displayInfoSingleton, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :displayInfoSingleton, nil)
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
     nil
   end

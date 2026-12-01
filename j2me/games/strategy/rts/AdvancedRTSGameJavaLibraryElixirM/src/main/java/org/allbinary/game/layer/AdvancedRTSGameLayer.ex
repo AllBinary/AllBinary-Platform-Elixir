@@ -14,18 +14,36 @@
 # package org.allbinary.game.layer
 
 defmodule AdvancedRTSGameLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RTSLayer
   def jinterfaces(), do: [DestroyedEventListenerInterface]
+  def jstatic_method?(:jm_createSimulated, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_updateWaypointBehavior), do: BasicGeographicMap
+  def jparam_type(:jm_initVisibility), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_construct), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_setParentLayer), do: PathFindingLayerInterface
+  def jparam_type(:jm_setWaypointBehavior), do: WaypointBehaviorBase
+  def jparam_type(:jm_onDestroyed), do: DestroyedEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :shakeListener, nil)
     JR.put(this, :vibration, nil)
     JR.put(this, :duration, 0)
     JR.put(this, :parentLayer, nil)
     JR.put(this, :waypointBehaviorBase, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -92,7 +110,7 @@ defmodule AdvancedRTSGameLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-        RTSLayer.jm_updateWaypointBehavior(this, JR.lget(f, :geographicMapInterface))
+        JR.scall(RTSLayer, :jm_updateWaypointBehavior, [this, JR.lget(f, :geographicMapInterface)])
         JR.call(JR.call(JR.call(this, :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_setAllBinaryGameLayerManager, [JR.get(this, :allBinaryGameLayerManagerP)])
     end)
   end
@@ -120,7 +138,7 @@ defmodule AdvancedRTSGameLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-        RTSLayer.jm_construct(this, JR.lget(f, :rtsPlayerLayerInterface))
+        JR.scall(RTSLayer, :jm_construct, [this, JR.lget(f, :rtsPlayerLayerInterface)])
         JR.call(this, :jm_initVisibility, [JR.lget(f, :rtsPlayerLayerInterface)])
         JR.call(BuildingEventHandler.jm_getInstance(), :jm_addListenerInterface, [JR.call(JR.call(this, :jm_getWaypointBehavior, []), :jm_getWaypoint, [])])
     end)
@@ -133,7 +151,7 @@ defmodule AdvancedRTSGameLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :destroyed, p_destroyed)
-        RTSLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        JR.scall(RTSLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(BuildingEventHandler.jm_getInstance(), :jm_removeListener, [JR.call(JR.call(this, :jm_getWaypointBehavior, []), :jm_getWaypoint, [])])
             JR.call(BuildingEventHandler.jm_getInstance(), :jm_removeListener, [this])
@@ -257,7 +275,7 @@ defmodule AdvancedRTSGameLayer do
         JR.lset(f, :geographicMapCellPosition, JR.call(this, :jm_getCurrentGeographicMapCellPosition, []))
         JR.lset(f, :buildingDirection, JR.call(GeographicMapDirectionUtil.jm_getInstance(), :jm_getDirectionFromCellPositionToAdjacentCellPosition, [JR.lget(f, :geographicMapCellPosition), JR.lget(f, :cellPosition)]))
         JR.lset(f, :angleInfo, JR.call(JR.call(this, :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, []))
-        JR.lset(f, :angle, JR.call(FrameUtil.jm_getInstance(), :jm_adjustAngleToFrameAngle, [(JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []) + 90)]))
+        JR.lset(f, :angle, JR.call(FrameUtil.jm_getInstance(), :jm_adjustAngleToFrameAngle, [JR.add(JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []), 90)]))
         JR.lset(f, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
         if (JR.lget(f, :buildingDirection) == JR.get(DirectionFactory.jm_getInstance(), :UP)) do
             JR.call(JR.get(this, :rtsLayer2LogHelper), :jm_buildingAbove, [this])
@@ -352,7 +370,7 @@ defmodule AdvancedRTSGameLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :selected, p_selected)
-        RTSLayer.jm_setSelected(this, JR.lget(f, :selected))
+        JR.scall(RTSLayer, :jm_setSelected, [this, JR.lget(f, :selected)])
         if JR.get(this, :debug) do
             if JR.lget(f, :selected) do
                 JR.put(this, :waypointLogHelperP, WaypointSelectedLogHelper.jm_getInstance())

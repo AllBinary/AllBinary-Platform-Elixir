@@ -15,9 +15,18 @@
 
 #ActualPlatform
 defmodule LogFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_LOG(), do: JR.static_get(__MODULE__, :LOG, fn -> Log.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
   def jstatic_set_LOG(value), do: JR.static_put(__MODULE__, :LOG, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

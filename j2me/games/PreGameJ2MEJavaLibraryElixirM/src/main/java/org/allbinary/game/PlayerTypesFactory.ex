@@ -14,17 +14,26 @@
 # package org.allbinary.game
 
 defmodule PlayerTypesFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PlayerTypesFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :PLAYER_TYPE_ONE, nil)
+    JR.put(this, :PLAYER_TYPE_TWO, nil)
+    JR.put(this, :PLAYER_TYPE_THREE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :PLAYER_TYPE_ONE, nil)
-    JR.put(this, :PLAYER_TYPE_TWO, nil)
-    JR.put(this, :PLAYER_TYPE_THREE, nil)
         JR.put(this, :PLAYER_TYPE_ONE, PlayerType.jnew("Player Type One", 0))
         JR.put(this, :PLAYER_TYPE_TWO, PlayerType.jnew("Player Type Two", 1))
         JR.put(this, :PLAYER_TYPE_THREE, PlayerType.jnew("Player Type Three", 2))

@@ -13,13 +13,25 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayerEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setRtsLayer), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rtsLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :rtsLayer, nil)
         JR.put(this, :rtsLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
     nil
   end

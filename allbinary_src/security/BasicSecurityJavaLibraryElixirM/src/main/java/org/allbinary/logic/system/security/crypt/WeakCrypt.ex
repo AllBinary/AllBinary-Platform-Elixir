@@ -14,18 +14,29 @@
 # package org.allbinary.logic.system.security.crypt
 
 defmodule WeakCrypt do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_encrypt), do: String
+  def jparam_type(:jm_decrypt), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_keys(), do: JR.static_get(__MODULE__, :keys, fn -> JR.afrom(["qwres6qewrupoi1132790jfahleavi89398", "143uk32lngf8675gt1tv9214uvt924ut9u9", "12kvjlvlkv11445v12951v512v9m51295v1", "gampipoiupg4g43y5u238tu2485u20u0932", "a93u5uu02s2d2g3259u4395u409u093u9vu", "nlkxzj90je3mln9l8l89qjf0j3v50j23r9j", "2lk5fn5j23nr8f0233vq35n23jn58vhy843", "9q24334m598t092tkn2iv0982456n425j9g", "5m9uvmt9436243m5v34g09d43i52ki35g99", "n123lr1iubiu2br32lv32rbu23b32ub2rlb", "va0u0iovji2ojpvj2oij22poiu4ov2uv28v", "bkk80gn2v9uc902340ut209pcup0u09utc9", "mn32m32neee23c42fn32nf3mf2n3fn2m3fm", "zcxpozo3423voizupovsijevnv3n33o33n3", "v0345324thv93h03893893vh893v8h3vhzz", "v8na898v8wyef9ty39yv98yaw39yeeyf8ye", "45zd36d34jg09434hfshp8uj9sy8s7cyr78", "b098yy0908vdvh983b2lb327980a76s5e5e", "v90y9v9p8y3r98pagsdgsagyr6y3985yhfh", "vblkzhhzp8yvzi8u4t9856456zy3rv8a388", "da7696023rgf28dssfa98asd879hg32hewe", "afo7d6ffkjb3jr3i34gb24ytuvu3jr3uryf", "4gijvqo8vq984hv984hj5j3511h832hf833"]) end)
   def jstatic_set_keys(value), do: JR.static_put(__MODULE__, :keys, value)
 def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(WeakCrypt.jstatic_keys()) end)
   def jstatic_set_KEYMAX(value), do: JR.static_put(__MODULE__, :KEYMAX, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :tsUtil, nil)
+    JR.put(this, :abCrypt, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :tsUtil, nil)
-    JR.put(this, :abCrypt, nil)
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
         JR.put(this, :abCrypt, AbCrypt.jnew(JR.get(KeySpecFactory.jm_getInstance(), :DES)))
     nil

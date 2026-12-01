@@ -14,19 +14,32 @@
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
 defmodule PathFindingInfoFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasePathFindingInfoFactory
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_initMax, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :MAX_DIRECTIONS, 0)
     JR.put(this, :pathFindingInfo, nil)
     JR.put(this, :basicGeographicMapGraph, nil)
     JR.put(this, :basicGeographicMapPathFinder, nil)
     JR.put(this, :pathFinderGraphVisitorFactoryInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :MAX_DIRECTIONS, 4)
         
         
@@ -106,7 +119,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
       JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
       JR.lset(f, :mapArray, p_mapArray)
-        BasePathFindingInfoFactory.jm_init(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray))
+        JR.scall(BasePathFindingInfoFactory, :jm_init, [this, JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray)])
         JR.call(this, :jm_buildPathFindingNodes, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :mapArray)])
     end)
   end

@@ -14,13 +14,17 @@
 # package org.allbinary.layer
 
 defmodule Layer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_toStringAppend), do: StringMaker
+  def jparam_type(_), do: nil
+
 def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]) end)
   def jstatic_set_ID(value), do: JR.static_put(__MODULE__, :ID, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :x, 0)
@@ -29,12 +33,19 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     JR.put(this, :width, 0)
     JR.put(this, :height, 0)
     JR.put(this, :visible, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :x, 0)
-        JR.put(this, :y, 0)
+        
+        
         JR.put(this, :z, 3)
-        JR.put(this, :width, 0)
-        JR.put(this, :height, 0)
+        
+        
         JR.put(this, :visible, true)
     nil
   end

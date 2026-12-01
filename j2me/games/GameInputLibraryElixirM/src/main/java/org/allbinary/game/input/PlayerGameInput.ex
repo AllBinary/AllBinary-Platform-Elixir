@@ -14,15 +14,31 @@
 # package org.allbinary.game.input
 
 defmodule PlayerGameInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameInput
   def jinterfaces(), do: [GameKeyEventListenerInterface]
+  def jparam_type(:jm_onPressGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onDownGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onDownKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onDownKey), do: J.Integer
+  def jparam_type(:jm_onUpGameKeyEvent), do: GameKeyEvent
+  def jparam_type(:jm_onUpKeyEvent), do: J.Integer
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameInputStrings, nil)
+    JR.put(this, :playerInputId, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :gameInputStrings, nil)
-    JR.put(this, :playerInputId, 0)
         JR.put(this, :gameInputStrings, GameInputStrings.jm_getInstance())
         
     nil

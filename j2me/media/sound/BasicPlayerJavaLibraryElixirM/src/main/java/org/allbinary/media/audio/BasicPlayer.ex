@@ -15,23 +15,35 @@
 
 #BasicPlayerJavaLibrary
 defmodule BasicPlayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [Player, Controllable2]
+  def jparam_type(:jm_getControl), do: String
+  def jparam_type(:jm_addPlayerListener), do: PlayerListener
+  def jparam_type(:jm_removePlayerListener), do: PlayerListener
+  def jparam_type(_), do: nil
+
 def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "ToneControl" end)
   def jstatic_set_CONTROL_TYPE(value), do: JR.static_put(__MODULE__, :CONTROL_TYPE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonStrings, nil)
     JR.put(this, :listenersList, nil)
     JR.put(this, :stateP, 0)
     JR.put(this, :loopCountP, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :listenersList, BasicArrayListD.jnew())
-        JR.put(this, :stateP, 0)
-        JR.put(this, :loopCountP, 0)
+        
+        
     nil
   end
 

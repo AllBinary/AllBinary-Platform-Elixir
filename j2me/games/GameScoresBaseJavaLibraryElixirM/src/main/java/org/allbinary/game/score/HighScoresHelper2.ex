@@ -14,14 +14,24 @@
 # package org.allbinary.game.score
 
 defmodule HighScoresHelper2 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: HighScoresHelperBase
+  def jparam_type(:jm_setSelectedHighScores), do: HighScores
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :circularIndexUtil, nil)
+    JR.put(this, :selectedHighScores, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :circularIndexUtil, nil)
-    JR.put(this, :selectedHighScores, nil)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(0, 0))
         JR.put(this, :selectedHighScores, NullHighScoresSingletonFactory.jm_getInstance())
     nil
@@ -66,7 +76,7 @@ defmodule HighScoresHelper2 do
       f = JR.frame()
       _ = f
       JR.lset(f, :highScoresArrayP, p_highScoresArrayP)
-        HighScoresHelperBase.jm_setHighScoresArray(this, JR.lget(f, :highScoresArrayP))
+        JR.scall(HighScoresHelperBase, :jm_setHighScoresArray, [this, JR.lget(f, :highScoresArrayP)])
         JR.call(JR.get(this, :circularIndexUtil), :jm_setSize, [JR.alength(JR.get(this, :highScoresArrayP))])
         JR.call(this, :jm_selectHighScores, [])
     end)

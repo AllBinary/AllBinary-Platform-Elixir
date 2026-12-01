@@ -14,13 +14,23 @@
 # package org.allbinary.game.input.mapping.event
 
 defmodule InputMappingEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryEventObject
+  def jparam_type(:jm_setInputToGameKeyMapping), do: InputToGameKeyMapping
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :inputToGameKeyMapping, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :inputToGameKeyMapping, nil)
         JR.put(this, :inputToGameKeyMapping, InputToGameKeyMapping.jm_getNullInstance())
     nil
   end

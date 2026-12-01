@@ -14,15 +14,24 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureItemCommandListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemCommandListener]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :gameOptionsForm, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :gameOptionsForm, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
     nil

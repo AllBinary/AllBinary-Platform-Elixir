@@ -14,8 +14,13 @@
 # package org.allbinary.animation
 
 defmodule AnimationInterfaceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do

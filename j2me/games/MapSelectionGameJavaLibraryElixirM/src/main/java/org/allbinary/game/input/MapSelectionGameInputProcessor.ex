@@ -14,12 +14,18 @@
 # package org.allbinary.game.input
 
 defmodule MapSelectionGameInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Processor
   def jinterfaces(), do: [GameInputProcessorInterface, PlayerGameInputCompositeInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_onInput), do: BasicArrayList
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :gameCanvas, nil)
@@ -29,6 +35,13 @@ defmodule MapSelectionGameInputProcessor do
     JR.put(this, :playerGameInput, nil)
     JR.put(this, :lockedIndex, 0)
     JR.put(this, :abRunnable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         

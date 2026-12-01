@@ -14,7 +14,22 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule WaypointLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AdvancedRTSGameLayer
+  def jstatic_method?(:jm_getStaticType, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_construct), do: RTSPlayerLayerInterface
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_processTick), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -72,7 +87,7 @@ defmodule WaypointLayer do
       _ = f
       JR.lset(f, :graphics, p_graphics)
         if JR.call(this, :jm_isVisible, []) do
-            AdvancedRTSGameLayer.jm_paint(this, JR.lget(f, :graphics))
+            JR.scall(AdvancedRTSGameLayer, :jm_paint, [this, JR.lget(f, :graphics)])
         end
     end)
   end
@@ -128,7 +143,7 @@ defmodule WaypointLayer do
       f = JR.frame()
       _ = f
       JR.lset(f, :destroyed, p_destroyed)
-        AdvancedRTSGameLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        JR.scall(AdvancedRTSGameLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(WaypointCellPositionHistory.jm_getInstance(), :jm_removeLayer, [this])
         end

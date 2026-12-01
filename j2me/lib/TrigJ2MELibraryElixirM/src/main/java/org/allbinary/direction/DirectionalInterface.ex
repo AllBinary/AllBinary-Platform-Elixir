@@ -14,7 +14,14 @@
 # package org.allbinary.direction
 
 defmodule DirectionalInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setFrameByDirection), do: Direction
+  def jparam_type(:jm_setFrameToAngle), do: Angle
+  def jparam_type(:jm_adjustFrameToAngle), do: Angle
+  def jparam_type(_), do: nil
+
 
 
   def jm_setFrameByDirection(this, p_direction) do

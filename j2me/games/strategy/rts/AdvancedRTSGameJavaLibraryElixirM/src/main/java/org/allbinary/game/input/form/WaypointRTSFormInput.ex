@@ -14,11 +14,17 @@
 # package org.allbinary.game.input.form
 
 defmodule WaypointRTSFormInput do
-  def jsuper(), do: RTSFormInput
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: RTSFormInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_addWayPoint), do: WaypointLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :WAYPOINT_EVENT, nil)
     JR.put(this, :dragToSpotGameNotificationEvent, nil)
@@ -29,6 +35,13 @@ defmodule WaypointRTSFormInput do
     JR.put(this, :noMoneyGameNotificationEvent, nil)
     JR.put(this, :isPrimaryWaypointCreator, false)
     JR.put(this, :stickyAssociatedRtsLayer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :WAYPOINT_EVENT, RTSLayerEvent.jnew(NullRTSLayer.jstatic_NULL_RTS_LAYER()))
         
         
@@ -75,7 +88,7 @@ defmodule WaypointRTSFormInput do
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        RTSFormInput.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(RTSFormInput, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.call(JR.get(this, :dragToSpotGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
@@ -97,14 +110,14 @@ defmodule WaypointRTSFormInput do
       JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
       JR.lset(f, :layerManager, p_layerManager)
       JR.lset(f, :point, p_point)
-        RTSFormInput.jm_process(this, JR.lget(f, :layerManager))
+        JR.scall(RTSFormInput, :jm_process, [this, JR.lget(f, :layerManager)])
         if (JR.call(this, :jm_isStickyItemSelected, []) || (JR.lget(f, :associatedRtsLayer) == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
             if (JR.call(this, :jm_isStickyItemSelected, []) && (JR.lget(f, :associatedRtsLayer) == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
                 JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :layerManager))
                 JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
                 JR.lset(f, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-                JR.lset(f, :x, (JR.call(JR.lget(f, :point), :jm_getX, []) + JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getXP, [])))
-                JR.lset(f, :y, (JR.call(JR.lget(f, :point), :jm_getY, []) + JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getYP, [])))
+                JR.lset(f, :x, JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getXP, [])))
+                JR.lset(f, :y, JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(JR.lget(f, :allBinaryTiledLayer), :jm_getYP, [])))
                 JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellPositionAtXY, [JR.lget(f, :x), JR.lget(f, :y)]))
                 JR.call(this, :jm_processCellPosition, [JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :geographicMapCellPosition)])
             else

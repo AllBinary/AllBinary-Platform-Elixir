@@ -14,13 +14,16 @@
 # package org.allbinary.graphics.opengles
 
 defmodule OpenGLCapabilities do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_initCapabilities), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCapabilities.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :CUSTOM_GL_SURFACE_VIEW, false)
     JR.put(this, :VERSION_1_0, nil)
@@ -34,6 +37,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.put(this, :shaderVersion, 0)
     JR.put(this, :glInstanceVersion, nil)
     JR.put(this, :maxTextureSize, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :CUSTOM_GL_SURFACE_VIEW, true)
         JR.put(this, :VERSION_1_0, "1.0")
         JR.put(this, :VERSION_1_1, "1.1")

@@ -14,12 +14,16 @@
 # package org.allbinary.game.ag.layer.hud.basic
 
 defmodule PlayerGameNotificationHud do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameNotificationHud
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :gameTickTimeDelayHelper, nil)
     JR.put(this, :EMPTY_STRING, nil)
@@ -36,6 +40,13 @@ defmodule PlayerGameNotificationHud do
     JR.put(this, :string, nil)
     JR.put(this, :point, nil)
     JR.put(this, :width, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
         JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
@@ -50,7 +61,7 @@ defmodule PlayerGameNotificationHud do
         JR.put(this, :lastString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :string, JR.get(this, :EMPTY_STRING))
         JR.put(this, :point, CustomGPoint.jstatic_NULL_CUSTOM_POINT())
-        JR.put(this, :width, 0)
+        
     nil
   end
 
@@ -86,7 +97,7 @@ defmodule PlayerGameNotificationHud do
       _ = f
       JR.lset(f, :graphics, p_graphics)
         try do
-            GameNotificationHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
+            JR.scall(GameNotificationHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
             JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
             JR.put(this, :width, JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :string)]))
             JR.call(JR.get(this, :processor), :jm_process, [])
@@ -247,7 +258,7 @@ defmodule PlayerGameNotificationHud do
       _ = f
       JR.lset(f, :graphics, p_graphics)
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        GameNotificationHud.jm_paintString(this, JR.lget(f, :graphics), JR.get(this, :string))
+        JR.scall(GameNotificationHud, :jm_paintString, [this, JR.lget(f, :graphics), JR.get(this, :string)])
     end)
   end
 end

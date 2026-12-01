@@ -14,15 +14,25 @@
 # package org.allbinary.animation.compound
 
 defmodule CompoundIndexedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [CompoundAnimationInterface]
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :circularIndexUtil, nil)
+    JR.put(this, :animationInterfaceArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :circularIndexUtil, nil)
-    JR.put(this, :animationInterfaceArray, nil)
         
         
     nil

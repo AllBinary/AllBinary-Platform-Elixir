@@ -14,7 +14,16 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseResourceAnimationInterfaceFactoryInterfaceFactory
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -143,7 +152,7 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
         else
             JR.call(this, :jm_add, [JR.get(JR.lget(f, :touchButtonStartResource), :HINT), JR.lget(f, :nullAnimationFactory)])
         end
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory.jm_init(this, JR.lget(f, :level))
+        JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_init, [this, JR.lget(f, :level)])
     end)
   end
 
@@ -160,7 +169,7 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
         if (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_TOUCH), :jm_getLevel, [])) do
             throw({:jreturn, true})
         else
-            throw({:jreturn, BaseResourceAnimationInterfaceFactoryInterfaceFactory.jm_isLoadingLevel(this, JR.lget(f, :level))})
+            throw({:jreturn, JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_isLoadingLevel, [this, JR.lget(f, :level)])})
         end
     end)
   end

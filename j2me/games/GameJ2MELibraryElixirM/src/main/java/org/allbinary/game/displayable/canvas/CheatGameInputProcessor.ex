@@ -14,17 +14,26 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule CheatGameInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PlayerGameInput
+  def jparam_type(_), do: nil
+
 def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn -> SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT() end)
   def jstatic_set_inputProcessor(value), do: JR.static_put(__MODULE__, :inputProcessor, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :PROCESS_GAME, nil)
+    JR.put(this, :gameCanvas, nil)
+    JR.put(this, :gameKeyFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :PROCESS_GAME, nil)
-    JR.put(this, :gameCanvas, nil)
-    JR.put(this, :gameKeyFactory, nil)
         JR.put(this, :PROCESS_GAME, "processGame")
         
         JR.put(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())

@@ -14,14 +14,23 @@
 # package org.allbinary.graphics.form.item
 
 defmodule CommandTextItemArrayFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :visitorInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
-    JR.put(this, :visitorInterface, nil)
         JR.put(this, :list, BasicArrayListD.jnew())
         
     nil
@@ -71,7 +80,7 @@ defmodule CommandTextItemArrayFactory do
             if (JR.call(JR.lget(f, :command), :jm_getPriority, []) < JR.lget(f, :priorityLimit)) do
                 JR.lset(f, :aBoolean, JR.call(JR.get(this, :visitorInterface), :jm_visit, [JR.lget(f, :command)]))
                 if JR.call(JR.lget(f, :aBoolean), :jm_booleanValue, []) do
-                    JR.lset(f, :textItem, CommandTextItem.jnew(JR.lget(f, :command), ImageItem.jstatic_LAYOUT_DEFAULT(), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor)))
+                    JR.lset(f, :textItem, CommandTextItem.jnew(JR.lget(f, :command), MidpImageItem.jstatic_LAYOUT_DEFAULT(), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor)))
                     JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :textItem)])
                 end
             end

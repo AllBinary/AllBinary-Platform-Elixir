@@ -14,14 +14,26 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathFindingNode do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setGeographicMapCellPositionP), do: GeographicMapCellPosition
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :parent, nil)
+    JR.put(this, :geographicMapCellPosition, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :parent, nil)
-    JR.put(this, :geographicMapCellPosition, nil)
         JR.put(this, :parent, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
         JR.put(this, :geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
     nil

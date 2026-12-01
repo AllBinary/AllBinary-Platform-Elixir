@@ -14,15 +14,21 @@
 # package org.allbinary.thread
 
 defmodule ThreadPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_runTaskWithPriority), do: PriorityRunnable
+  def jparam_type(:jm_runTask), do: J.Runnable
+  def jparam_type(:jm_startTask), do: J.Runnable
+  def jparam_type(:jm_completedTask), do: J.Runnable
+  def jparam_type(_), do: nil
+
 def jstatic_ROOT_NAME(), do: JR.static_get(__MODULE__, :ROOT_NAME, fn -> "-PooledThread-" end)
   def jstatic_set_ROOT_NAME(value), do: JR.static_put(__MODULE__, :ROOT_NAME, value)
 def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, fn -> J.Thread.jstatic_NORM_PRIORITY() end)
   def jstatic_set_NORMAL_PRIORITY(value), do: JR.static_put(__MODULE__, :NORMAL_PRIORITY, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -36,6 +42,13 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     JR.put(this, :threadID, 0)
     JR.put(this, :numThreads, 0)
     JR.put(this, :runningTask, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :NULL_RUNNABLE, NullRunnable.jm_getInstance())
@@ -45,9 +58,9 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
         
         JR.put(this, :isAlive, false)
         JR.put(this, :taskQueue, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
-        JR.put(this, :threadID, 0)
         
-        JR.put(this, :runningTask, false)
+        
+        
     nil
   end
 

@@ -14,7 +14,18 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathFindingNodeCostInfoFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PathFindingNodeCostInfoFactoryBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -71,7 +82,7 @@ defmodule PathFindingNodeCostInfoFactory do
         JR.lset(f, :geographicMapCellType2, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
         JR.lset(f, :raceTrackGeographicMapCellType, JR.lget(f, :geographicMapCellType))
         JR.lset(f, :raceTrackGeographicMapCellType2, JR.lget(f, :geographicMapCellType2))
-        throw({:jreturn, (JR.call(JR.lget(f, :raceTrackGeographicMapCellType), :jm_getTravelCost, []) + JR.call(JR.lget(f, :raceTrackGeographicMapCellType2), :jm_getTravelCost, []))})
+        throw({:jreturn, JR.add(JR.call(JR.lget(f, :raceTrackGeographicMapCellType), :jm_getTravelCost, []), JR.call(JR.lget(f, :raceTrackGeographicMapCellType2), :jm_getTravelCost, []))})
     end)
   end
 end

@@ -14,14 +14,25 @@
 # package org.allbinary.game.behavior.topview.placement
 
 defmodule PropsTileMapPlacementVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TileMapPlacementVisitor
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :randomFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :randomFactory, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :randomFactory, MyRandomFactory.jm_getInstance())
     nil

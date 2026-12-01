@@ -14,9 +14,18 @@
 # package org.allbinary.media.image
 
 defmodule ImageJ2MEScaleUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageJ2MEScaleUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -97,7 +106,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageJ2ME
                 JR.aset(JR.lget(f, :scaledData), JR.lpostinc(f, :scaledIndex, -1), JR.aget(JR.lget(f, :originalData), JR.int32((JR.int32(JR.lget(f, :sourceWidth) * JR.lget(f, :dy))) + JR.lget(f, :dx))))
             end)
         end)
-        JR.lset(f, :scaledImage, Image.jm_createRGBImage(JR.lget(f, :scaledData), JR.lget(f, :width), JR.lget(f, :height), true))
+        JR.lset(f, :scaledImage, MidpImage.jm_createRGBImage(JR.lget(f, :scaledData), JR.lget(f, :width), JR.lget(f, :height), true))
         throw({:jreturn, JR.lget(f, :scaledImage)})
     end)
   end

@@ -14,11 +14,14 @@
 # package org.allbinary.game.resource
 
 defmodule FeaturedResourceFactory do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: GameFeatureControlledInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :list, nil)
@@ -32,6 +35,13 @@ defmodule FeaturedResourceFactory do
     JR.put(this, :IS_LOADING_LEVEL_LABEL, nil)
     JR.put(this, :IS_FEATURE, nil)
     JR.put(this, :GAME_FEATURE_CONTROLLED, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :list, BasicArrayListD.jnew())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())

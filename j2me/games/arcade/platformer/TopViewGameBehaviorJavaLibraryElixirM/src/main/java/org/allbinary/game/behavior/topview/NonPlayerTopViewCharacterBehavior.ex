@@ -14,14 +14,25 @@
 # package org.allbinary.game.behavior.topview
 
 defmodule NonPlayerTopViewCharacterBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: TopViewCharacterBehavior
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :geographicMapBehavior, nil)
+    JR.put(this, :CLIFF, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :geographicMapBehavior, nil)
-    JR.put(this, :CLIFF, nil)
         JR.put(this, :geographicMapBehavior, MultiGeographicMapBehavior.jnew())
         JR.put(this, :CLIFF, BasicTerrainInfo.jnew(JR.get(AngleFactory.jm_getInstance(), :DOWN)))
     nil
@@ -59,7 +70,7 @@ defmodule NonPlayerTopViewCharacterBehavior do
                 JR.lset(f, :nextTerrainGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) - 1), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, [])]))
             else
                 if (JR.lget(f, :direction) == JR.get(DirectionFactory.jm_getInstance(), :RIGHT)) do
-                JR.lset(f, :nextTerrainGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) + 1), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, [])]))
+                JR.lset(f, :nextTerrainGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []), 1), JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, [])]))
             end
             end
             JR.call(JR.get(this, :geographicMapBehavior), :jm_getCellTypeAt, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :nextTerrainGeographicMapCellPosition)])

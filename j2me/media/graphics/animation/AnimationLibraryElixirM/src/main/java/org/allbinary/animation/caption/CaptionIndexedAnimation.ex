@@ -14,11 +14,13 @@
 # package org.allbinary.animation.caption
 
 defmodule CaptionIndexedAnimation do
-  def jsuper(), do: IndexedAnimation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: IndexedAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :animationInterface, nil)
     JR.put(this, :movieIndexedAnimationInterface, nil)
@@ -30,6 +32,13 @@ defmodule CaptionIndexedAnimation do
     JR.put(this, :END_EVENT, nil)
     JR.put(this, :timeDelayHelper, nil)
     JR.put(this, :player, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

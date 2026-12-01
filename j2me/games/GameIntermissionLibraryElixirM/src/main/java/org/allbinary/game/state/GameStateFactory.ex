@@ -14,19 +14,29 @@
 # package org.allbinary.game.state
 
 defmodule GameStateFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_createGameState), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :index, 0)
     JR.put(this, :NO_GAME_STATE, nil)
     JR.put(this, :PLAYING_GAME_STATE, nil)
     JR.put(this, :SHOW_END_RESULT_GAME_STATE, nil)
     JR.put(this, :SHOW_HIGH_SCORE_GAME_STATE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :index, 0)
         JR.put(this, :NO_GAME_STATE, JR.call(this, :jm_createGameState, ["NO_GAME_STATE"]))
         JR.put(this, :PLAYING_GAME_STATE, JR.call(this, :jm_createGameState, ["PLAYING_GAME_STATE"]))

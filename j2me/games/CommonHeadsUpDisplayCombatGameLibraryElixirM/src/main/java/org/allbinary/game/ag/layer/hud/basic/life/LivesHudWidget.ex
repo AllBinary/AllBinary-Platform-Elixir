@@ -14,16 +14,29 @@
 # package org.allbinary.game.ag.layer.hud.basic.life
 
 defmodule LivesHudWidget do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :lifeInterface, nil)
+    JR.put(this, :xArray, nil)
+    JR.put(this, :animationInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :lifeInterface, nil)
-    JR.put(this, :xArray, nil)
-    JR.put(this, :animationInterface, nil)
         
         
         
@@ -63,11 +76,11 @@ defmodule LivesHudWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        BasicHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.scall(BasicHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
         JR.lset(f, :maxLives, JR.int32(JR.call(JR.call(this, :jm_getLifeInterface, []), :jm_getMaxlives, [])))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :maxLives)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :xArray), JR.lget(f, :index), (JR.call(this, :jm_getX, []) + (JR.int32(JR.lget(f, :index) * 16))))
+            JR.aset(JR.get(this, :xArray), JR.lget(f, :index), JR.add(JR.call(this, :jm_getX, []), (JR.int32(JR.lget(f, :index) * 16))))
         end)
     end)
   end
@@ -79,7 +92,7 @@ defmodule LivesHudWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :displayChangeEvent, p_displayChangeEvent)
-        BasicHud.jm_onDisplayChangeEvent(this, JR.lget(f, :displayChangeEvent))
+        JR.scall(BasicHud, :jm_onDisplayChangeEvent, [this, JR.lget(f, :displayChangeEvent)])
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
@@ -91,7 +104,7 @@ defmodule LivesHudWidget do
       f = JR.frame()
       _ = f
       JR.lset(f, :x, p_x)
-        BasicHud.jm_setX(this, JR.lget(f, :x))
+        JR.scall(BasicHud, :jm_setX, [this, JR.lget(f, :x)])
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end

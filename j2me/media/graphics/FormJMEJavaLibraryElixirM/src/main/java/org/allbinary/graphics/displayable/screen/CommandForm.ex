@@ -14,19 +14,30 @@
 # package org.allbinary.graphics.displayable.screen
 
 defmodule CommandForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Form
-  def jinterfaces(), do: [MyCommandInterface, MenuListener]
+  def jinterfaces(), do: [MyCommandInterface, GameMenuListener]
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_addCommand), do: Command
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COMMAND_FORM(value), do: JR.static_put(__MODULE__, :NULL_COMMAND_FORM, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :repaintProcessor, nil)
     JR.put(this, :commandStack, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :repaintProcessor, JR.call(ScreenRepaintProcessorFactory.jm_getInstance(), :jm_create, [this]))
@@ -133,7 +144,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
       _ = f
       JR.lset(f, :command, p_command)
         JR.call(JR.get(this, :commandStack), :jm_push, [JR.lget(f, :command)])
-        Form.jm_addCommand(this, JR.lget(f, :command))
+        JR.scall(Form, :jm_addCommand, [this, JR.lget(f, :command)])
     end)
   end
 
@@ -146,7 +157,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
         JR.lset(f, :size, JR.call(JR.get(this, :commandStack), :jm_size, []))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            Form.jm_removeCommand(this, JR.call(JR.get(this, :commandStack), :jm_pop, []))
+            JR.scall(Form, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
         end)
     end)
   end

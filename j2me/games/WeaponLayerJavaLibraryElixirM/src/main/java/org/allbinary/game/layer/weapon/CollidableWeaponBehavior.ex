@@ -14,17 +14,28 @@
 # package org.allbinary.game.layer.weapon
 
 defmodule CollidableWeaponBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CollidableDestroyableDamageableBehavior
+  def jparam_type(:jm_init), do: AllBinaryLayer
+  def jparam_type(:jm_getCollisionTypeWith), do: AllBinaryLayer
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_WEAPON_BEHAVIOR, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_COLLIDABLE_WEAPON_BEHAVIOR(value), do: JR.static_put(__MODULE__, :NULL_COLLIDABLE_WEAPON_BEHAVIOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :collided, false)
+    JR.put(this, :collisionHelper, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :collided, false)
-    JR.put(this, :collisionHelper, nil)
-        JR.put(this, :collided, false)
+        
         
     nil
   end
@@ -83,7 +94,7 @@ def jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(), do: JR.static_get(__MODULE__, :NU
       JR.lset(f, :collisionLayer, p_collisionLayer)
         if JR.call(JR.get(this, :collisionHelper), :jm_isCollidable, [JR.lget(f, :collisionLayer)]) do
             if (JR.aget(JR.call(JR.lget(f, :ownerLayer), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(JR.lget(f, :collisionLayer), :jm_getGroupInterface, []), 0)) do
-                throw({:jreturn, CollidableDestroyableDamageableBehavior.jm_isCollision(this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer))})
+                throw({:jreturn, JR.scall(CollidableDestroyableDamageableBehavior, :jm_isCollision, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer)])})
             end
         end
         throw({:jreturn, false})
@@ -98,7 +109,7 @@ def jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(), do: JR.static_get(__MODULE__, :NU
       _ = f
       JR.lset(f, :ownerLayer, p_ownerLayer)
       JR.lset(f, :collisionLayer, p_collisionLayer)
-        CollidableDestroyableDamageableBehavior.jm_collide(this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer))
+        JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer)])
         JR.put(this, :collided, true)
     end)
   end

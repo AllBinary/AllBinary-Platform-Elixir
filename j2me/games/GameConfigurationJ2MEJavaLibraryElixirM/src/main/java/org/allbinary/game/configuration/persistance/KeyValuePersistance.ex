@@ -14,13 +14,23 @@
 # package org.allbinary.game.configuration.persistance
 
 defmodule KeyValuePersistance do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicPersitance
+  def jparam_type(:jm_loadAll), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :tsUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :tsUtil, nil)
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
     nil
   end

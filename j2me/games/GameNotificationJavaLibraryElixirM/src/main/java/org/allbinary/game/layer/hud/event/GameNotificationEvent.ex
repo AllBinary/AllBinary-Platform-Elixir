@@ -14,16 +14,27 @@
 # package org.allbinary.game.layer.hud.event
 
 defmodule GameNotificationEvent do
-  def jsuper(), do: AllBinaryEventObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: AllBinaryEventObject
+  def jparam_type(:jm_setString), do: String
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :string, nil)
     JR.put(this, :seconds, nil)
     JR.put(this, :basicColor, nil)
     JR.put(this, :removeable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))

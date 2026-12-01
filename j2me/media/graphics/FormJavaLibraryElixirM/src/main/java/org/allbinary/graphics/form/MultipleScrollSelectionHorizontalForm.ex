@@ -2,12 +2,17 @@
 # package org.allbinary.graphics.form
 
 defmodule MultipleScrollSelectionHorizontalForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ScrollSelectionForm
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_fillRect), do: Graphics
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :rectPaintable, nil)
     JR.put(this, :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable, nil)
@@ -15,6 +20,13 @@ defmodule MultipleScrollSelectionHorizontalForm do
     JR.put(this, :myFontProcessor, nil)
     JR.put(this, :logged, false)
     JR.put(this, :fontHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :rectPaintable, NullPaintable.jm_getInstance())
         JR.put(this, :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable, ItemIndexPaintable.jm_getInstance())
         JR.put(this, :backgroundColor, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :TRANSPARENT_GREY), :jm_intValue, []))
@@ -91,7 +103,7 @@ defmodule MultipleScrollSelectionHorizontalForm do
       _ = f
       JR.lset(f, :rectangle, p_rectangle)
       JR.lset(f, :formType, p_formType)
-        ScrollSelectionForm.jm_init(this, JR.lget(f, :rectangle), JR.lget(f, :formType))
+        JR.scall(ScrollSelectionForm, :jm_init, [this, JR.lget(f, :rectangle), JR.lget(f, :formType)])
         JR.lset(f, :formTypeFactory, FormTypeFactory.jm_getInstance())
         if (JR.lget(f, :formType) == JR.get(JR.lget(f, :formTypeFactory), :HORIZONTAL_FORM)) do
             JR.put(this, :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable, MultipleScrollSelectionFormHorizontalPaintable.jnew(this))
@@ -133,7 +145,7 @@ defmodule MultipleScrollSelectionHorizontalForm do
       JR.lset(f, :item, p_item)
       JR.lset(f, :dx, p_dx)
       JR.lset(f, :dy, p_dy)
-        JR.lset(f, :dx2, (JR.call(this, :jm_paintItem, [JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :dx), JR.lget(f, :dy)]) + JR.get(this, :border)))
+        JR.lset(f, :dx2, JR.add(JR.call(this, :jm_paintItem, [JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :dx), JR.lget(f, :dy)]), JR.get(this, :border)))
         JR.call(JR.get(this, :paintable), :jm_paint, [JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :dx), JR.lget(f, :dy)])
         JR.lset(f, :dx, JR.lget(f, :dx2))
         throw({:jreturn, JR.lget(f, :dx)})

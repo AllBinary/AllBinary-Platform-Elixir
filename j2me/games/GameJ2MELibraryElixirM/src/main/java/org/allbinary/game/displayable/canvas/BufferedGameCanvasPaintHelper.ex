@@ -14,13 +14,16 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule BufferedGameCanvasPaintHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ProcessPaintable
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end)
   def jstatic_set_MAX_IMAGES(value), do: JR.static_put(__MODULE__, :MAX_IMAGES, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :gameCanvas, nil)
     JR.put(this, :offScreenImage, nil)
@@ -28,6 +31,13 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :drawCircularIndexUtil, nil)
     JR.put(this, :anchor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :gameCanvas, NullCanvas.jstatic_NULL_CANVAS())
         JR.put(this, :offScreenImage, JR.anew(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES(), nil))
         JR.put(this, :previousImage, NullImage.jstatic_NULL_IMAGE())

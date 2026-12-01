@@ -14,15 +14,25 @@
 # package org.allbinary.animation.vector
 
 defmodule RectangleFilledAdjustedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RectangleFilledAnimation
   def jinterfaces(), do: [ColorCompositeInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :offsetX, 0)
+    JR.put(this, :offsetY, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :offsetX, 0)
-    JR.put(this, :offsetY, 0)
         
         
     nil
@@ -72,7 +82,7 @@ defmodule RectangleFilledAdjustedAnimation do
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
-        RectangleFilledAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :offsetX)), JR.int32(JR.lget(f, :y) + JR.get(this, :offsetY)))
+        JR.scall(RectangleFilledAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :offsetX)), JR.int32(JR.lget(f, :y) + JR.get(this, :offsetY))])
     end)
   end
 
@@ -110,7 +120,7 @@ defmodule RectangleFilledAdjustedAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, RectangleFilledAnimation.jm_getBasicColorP(this)})
+        throw({:jreturn, JR.scall(RectangleFilledAnimation, :jm_getBasicColorP, [this])})
     end)
   end
 
@@ -121,7 +131,7 @@ defmodule RectangleFilledAdjustedAnimation do
       f = JR.frame()
       _ = f
       JR.lset(f, :basicColor, p_basicColor)
-        RectangleFilledAnimation.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(RectangleFilledAnimation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
     end)
   end
 end

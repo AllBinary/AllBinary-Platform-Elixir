@@ -14,13 +14,15 @@
 # package org.allbinary.logic.io.file
 
 defmodule SimpleFileUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFileUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :NULL_WRITER, nil)
@@ -28,6 +30,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
     JR.put(this, :commonStrings, nil)
     JR.put(this, :nullUtil, nil)
     JR.put(this, :streamUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :NULL_WRITER, SimpleFileUtil.jm_nullWriter())
         JR.put(this, :NULL_READER, SimpleFileUtil.jm_nullReader())

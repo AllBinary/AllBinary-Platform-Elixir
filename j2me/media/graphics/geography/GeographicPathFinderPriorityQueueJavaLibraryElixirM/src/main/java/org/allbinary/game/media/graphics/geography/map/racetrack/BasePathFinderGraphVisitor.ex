@@ -15,16 +15,29 @@
 
 #1.4.2
 defmodule BasePathFinderGraphVisitor do
-  def jsuper(), do: PathFinderGraphVisitorBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: PathFinderGraphVisitorBase
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isValid), do: JObject
+  def jparam_type(:jm_getInvalidReason), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :geographicMapInterface, nil)
     JR.put(this, :edgeMinimum, 0)
     JR.put(this, :minPathWeight, 0)
     JR.put(this, :maxPathWeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

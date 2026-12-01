@@ -14,20 +14,29 @@
 # package org.allbinary.animation
 
 defmodule IndexedAnimationBehavior do
-  def jsuper(), do: AnimationBehavior
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: AnimationBehavior
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :frameDelayTime, 0)
     JR.put(this, :loopTotal, 0)
     JR.put(this, :elapsedTime, 0)
     JR.put(this, :loopIndex, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
-        JR.put(this, :elapsedTime, 0)
-        JR.put(this, :loopIndex, 0)
+        
+        
     nil
   end
 

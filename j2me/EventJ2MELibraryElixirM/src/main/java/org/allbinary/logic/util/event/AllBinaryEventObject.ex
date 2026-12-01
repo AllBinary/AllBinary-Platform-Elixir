@@ -14,15 +14,25 @@
 # package org.allbinary.logic.util.event
 
 defmodule AllBinaryEventObject do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setSource), do: Any
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_EVENT(), do: JR.static_get(__MODULE__, :NULL_EVENT, fn -> AllBinaryEventObject.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
   def jstatic_set_NULL_EVENT(value), do: JR.static_put(__MODULE__, :NULL_EVENT, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :source, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :source, nil)
         
     nil
   end

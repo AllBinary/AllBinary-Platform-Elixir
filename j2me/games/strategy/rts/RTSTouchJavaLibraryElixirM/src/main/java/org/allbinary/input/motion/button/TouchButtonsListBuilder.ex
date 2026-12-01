@@ -14,13 +14,26 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonsListBuilder do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BaseTouchInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addList), do: BasicArrayList
+  def jparam_type(:jm_add), do: BaseTouchInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :baseTouchInputList, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :baseTouchInputList, nil)
         JR.put(this, :baseTouchInputList, BasicArrayListD.jnew())
     nil
   end

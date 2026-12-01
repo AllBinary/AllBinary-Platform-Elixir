@@ -14,12 +14,16 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule GamePerformanceInitUpdatePaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: InitUpdatePaintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :halfHeight, 0)
     JR.put(this, :yArray, nil)
@@ -27,11 +31,18 @@ defmodule GamePerformanceInitUpdatePaintable do
     JR.put(this, :baseRefreshHelperCharArray, nil)
     JR.put(this, :defaultStringWidth, 0)
     JR.put(this, :RED, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :halfHeight, JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHalfHeight, []))
         JR.put(this, :yArray, JR.afrom([JR.int32(JR.get(this, :halfHeight) + 30), JR.int32(JR.get(this, :halfHeight) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 15), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 15), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 45), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 45)]))
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :baseRefreshHelperCharArray, JR.anew_of(0, fn -> JR.anew(0, 0) end))
-        JR.put(this, :defaultStringWidth, 0)
+        
         JR.put(this, :RED, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, []))
     nil
   end

@@ -14,17 +14,28 @@
 # package org.allbinary.game.input.event
 
 defmodule DownGameKeyEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: DownGameKeyEventHandlerBase
+  def jparam_type(:jm_removeListenerSingleThreaded), do: EventListenerInterface
+  def jparam_type(:jm_removeListener), do: EventListenerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DownGameKeyEventHandler.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn -> JR.afrom([DownGameKeyEventHandlerBase.jnew(), DownGameKeyEventHandlerBase.jnew(), DownGameKeyEventHandlerBase.jnew(), DownGameKeyEventHandlerBase.jnew(), DownGameKeyEventHandlerBase.jnew(), DownGameKeyEventHandlerBase.jnew()]) end)
   def jstatic_set_instanceArray(value), do: JR.static_put(__MODULE__, :instanceArray, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :playerInputIdFactory, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :playerInputIdFactory, nil)
         JR.put(this, :playerInputIdFactory, LocalPlayerInputIdFactory.jm_getInstance())
     nil
   end
@@ -88,7 +99,7 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       _ = this
       f = JR.frame()
       _ = f
-        DownGameKeyEventHandlerBase.jm_removeAllListeners(this)
+        JR.scall(DownGameKeyEventHandlerBase, :jm_removeAllListeners, [this])
         JR.lset(f, :index, JR.int32(JR.alength(DownGameKeyEventHandler.jstatic_instanceArray()) - 1))
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
             JR.call(JR.aget(DownGameKeyEventHandler.jstatic_instanceArray(), JR.lget(f, :index)), :jm_removeAllListeners, [])
@@ -103,7 +114,7 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       f = JR.frame()
       _ = f
       JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        DownGameKeyEventHandlerBase.jm_removeListenerSingleThreaded(this, JR.lget(f, :eventListenerInterface))
+        JR.scall(DownGameKeyEventHandlerBase, :jm_removeListenerSingleThreaded, [this, JR.lget(f, :eventListenerInterface)])
         JR.lset(f, :index, JR.int32(JR.alength(DownGameKeyEventHandler.jstatic_instanceArray()) - 1))
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
             JR.call(JR.aget(DownGameKeyEventHandler.jstatic_instanceArray(), JR.lget(f, :index)), :jm_removeListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
@@ -118,7 +129,7 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       f = JR.frame()
       _ = f
       JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        DownGameKeyEventHandlerBase.jm_removeListener(this, JR.lget(f, :eventListenerInterface))
+        JR.scall(DownGameKeyEventHandlerBase, :jm_removeListener, [this, JR.lget(f, :eventListenerInterface)])
         JR.lset(f, :index, JR.int32(JR.alength(DownGameKeyEventHandler.jstatic_instanceArray()) - 1))
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
             JR.call(JR.aget(DownGameKeyEventHandler.jstatic_instanceArray(), JR.lget(f, :index)), :jm_removeListener, [JR.lget(f, :eventListenerInterface)])

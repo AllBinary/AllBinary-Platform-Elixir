@@ -14,13 +14,15 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatureFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :SOUND, nil)
     JR.put(this, :MUSIC, nil)
@@ -38,6 +40,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
     JR.put(this, :TEST_DESTROYED_LAYER_PROCESSOR, nil)
     JR.put(this, :COLLISIONS_WITH_SOURCE, nil)
     JR.put(this, :COLLISIONS_FORCED_TWO_DIMENSIONAL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :SOUND, GameFeature.jnew("Sound"))
         JR.put(this, :MUSIC, GameFeature.jnew("Music"))
         JR.put(this, :SCREEN_SHAKE, Feature.jnew("Screen Shake"))

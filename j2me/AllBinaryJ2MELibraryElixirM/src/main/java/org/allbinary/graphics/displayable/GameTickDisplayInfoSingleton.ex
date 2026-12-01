@@ -14,19 +14,28 @@
 # package org.allbinary.graphics.displayable
 
 defmodule GameTickDisplayInfoSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameTickDisplayInfoSingleton.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfoSingleton, nil)
     JR.put(this, :lastWidth, 0)
     JR.put(this, :lastHeight, 0)
     JR.put(this, :lastHalfWidth, 0)
     JR.put(this, :lastHalfHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :lastWidth, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []))
         JR.put(this, :lastHeight, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHeight, []))

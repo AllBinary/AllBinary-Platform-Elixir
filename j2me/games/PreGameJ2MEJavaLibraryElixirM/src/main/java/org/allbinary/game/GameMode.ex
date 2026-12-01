@@ -14,7 +14,12 @@
 # package org.allbinary.game
 
 defmodule GameMode do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameMode.jnew(JR.get(StringUtil.jm_getInstance(), :NULL_STRING)) end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
 def jstatic_SERVER(), do: JR.static_get(__MODULE__, :SERVER, fn -> GameMode.jnew("Server") end)
@@ -22,11 +27,16 @@ def jstatic_SERVER(), do: JR.static_get(__MODULE__, :SERVER, fn -> GameMode.jnew
 def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew("Client") end)
   def jstatic_set_CLIENT(value), do: JR.static_put(__MODULE__, :CLIENT, value)
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    nil
+  end
+
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :name, nil)
         JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end

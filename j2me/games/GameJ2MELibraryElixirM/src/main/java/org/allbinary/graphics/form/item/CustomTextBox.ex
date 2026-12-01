@@ -14,15 +14,25 @@
 # package org.allbinary.graphics.form.item
 
 defmodule CustomTextBox do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameCommandCanvas
   def jinterfaces(), do: [RawKeyEventListener]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :textFieldItem, nil)
+    JR.put(this, :inputFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :textFieldItem, nil)
-    JR.put(this, :inputFactory, nil)
         
         JR.put(this, :inputFactory, InputFactory.jm_getInstance())
     nil
@@ -176,7 +186,7 @@ defmodule CustomTextBox do
         if !J2MEUtil.jm_isJ2ME() do
             JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getTitle, []), 8, 1, 0])
         end
-        JR.call(this, :jm_paintXY, [JR.lget(f, :graphics), 8, (JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_getHeight, []) + 2)])
+        JR.call(this, :jm_paintXY, [JR.lget(f, :graphics), 8, JR.add(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_getHeight, []), 2)])
         GameCommandCanvas.jm_paint(this, JR.lget(f, :graphics))
     end)
   end

@@ -14,7 +14,13 @@
 # package org.allbinary.game.resource
 
 defmodule RectangleResourceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getRectangle), do: String
+  def jparam_type(:jm_getRectangleArrayOfArrays), do: String
+  def jparam_type(_), do: nil
+
 
 
   def jm_getRectangle(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do

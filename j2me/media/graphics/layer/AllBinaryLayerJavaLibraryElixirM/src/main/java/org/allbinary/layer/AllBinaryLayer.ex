@@ -14,25 +14,39 @@
 # package org.allbinary.layer
 
 defmodule AllBinaryLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Layer
   def jinterfaces(), do: [LayerInterface]
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_onChangeEvent), do: ViewPositionEvent
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_setViewPosition), do: ViewPositionBase
+  def jparam_type(:jm_toStringAppend), do: StringMaker
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ALLBINARY_LAYER(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_LAYER, fn -> AllBinaryLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION()) end)
   def jstatic_set_NULL_ALLBINARY_LAYER(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_LAYER, value)
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :viewPositionEvent, nil)
     JR.put(this, :halfWidth, 0)
     JR.put(this, :halfHeight, 0)
     JR.put(this, :name, nil)
     JR.put(this, :viewPosition, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :viewPositionEvent, ViewPositionEvent.jnew(this))
-        JR.put(this, :halfWidth, 0)
-        JR.put(this, :halfHeight, 0)
+        
+        
         
         JR.put(this, :viewPosition, ViewPositionBase.jstatic_NULL_VIEW_POSITION())
     nil
@@ -75,7 +89,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
       JR.lset(f, :z, p_z)
-        Layer.jm_setPosition(this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z))
+        JR.scall(Layer, :jm_setPosition, [this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
     end)
   end
 
@@ -90,7 +104,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       JR.lset(f, :dx, p_dx)
       JR.lset(f, :dy, p_dy)
       JR.lset(f, :dz, p_dz)
-        Layer.jm_moveDXYZ(this, JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :dz))
+        JR.scall(Layer, :jm_moveDXYZ, [this, JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :dz)])
     end)
   end
 
@@ -102,7 +116,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Layer.jm_getXP(this)})
+        throw({:jreturn, JR.scall(Layer, :jm_getXP, [this])})
     end)
   end
 
@@ -112,7 +126,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Layer.jm_getYP(this)})
+        throw({:jreturn, JR.scall(Layer, :jm_getYP, [this])})
     end)
   end
 
@@ -122,7 +136,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Layer.jm_getZP(this)})
+        throw({:jreturn, JR.scall(Layer, :jm_getZP, [this])})
     end)
   end
 
@@ -132,7 +146,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Layer.jm_getWidth(this)})
+        throw({:jreturn, JR.scall(Layer, :jm_getWidth, [this])})
     end)
   end
 
@@ -142,7 +156,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Layer.jm_getHeight(this)})
+        throw({:jreturn, JR.scall(Layer, :jm_getHeight, [this])})
     end)
   end
 
@@ -153,7 +167,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       f = JR.frame()
       _ = f
       JR.lset(f, :visible, p_visible)
-        Layer.jm_setVisible(this, JR.lget(f, :visible))
+        JR.scall(Layer, :jm_setVisible, [this, JR.lget(f, :visible)])
     end)
   end
 
@@ -165,7 +179,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, Layer.jm_isVisible(this)})
+        throw({:jreturn, JR.scall(Layer, :jm_isVisible, [this])})
     end)
   end
 
@@ -176,7 +190,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       f = JR.frame()
       _ = f
       JR.lset(f, :graphics, p_graphics)
-        Layer.jm_paint(this, JR.lget(f, :graphics))
+        JR.scall(Layer, :jm_paint, [this, JR.lget(f, :graphics)])
     end)
   end
 
@@ -228,7 +242,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, JR.int32(((JR.call(this, :jm_getZP, []) + JR.call(this, :jm_getDepth, []))))})
+        throw({:jreturn, JR.int32((JR.add(JR.call(this, :jm_getZP, []), JR.call(this, :jm_getDepth, []))))})
     end)
   end
 

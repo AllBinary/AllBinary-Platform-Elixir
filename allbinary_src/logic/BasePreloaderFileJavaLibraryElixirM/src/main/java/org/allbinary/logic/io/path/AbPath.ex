@@ -14,13 +14,19 @@
 # package org.allbinary.logic.io.path
 
 defmodule AbPath do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getSchema), do: String
+  def jparam_type(:jm_getPathFromPath), do: String
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setPath), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/" end)
   def jstatic_set_NETWORK_SEP(value), do: JR.static_put(__MODULE__, :NETWORK_SEP, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonSeps, nil)
     JR.put(this, :abPathData, nil)
@@ -31,6 +37,13 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
     JR.put(this, :nameP, nil)
     JR.put(this, :hasSchemaP, false)
     JR.put(this, :numberOfSeps, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
         JR.put(this, :abPathData, AbPathData.jm_getInstance())
         JR.put(this, :abPathUtil, PathUtil.jm_getInstance())

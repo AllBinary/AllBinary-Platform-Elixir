@@ -15,11 +15,16 @@
 
 #This is not actually VBO impl
 defmodule OpenGLESGL11VBOImage do
-  def jsuper(), do: OpenGLESImage
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: OpenGLESImage
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :glUtil, nil)
     JR.put(this, :textureVertexFloatBuffer, nil)
@@ -27,6 +32,13 @@ defmodule OpenGLESGL11VBOImage do
     JR.put(this, :regionRectangleVertexFloatBuffer, nil)
     JR.put(this, :regionTextureRectangleFloatArray, nil)
     JR.put(this, :regionTextureVertexFloatBuffer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :glUtil, GLUtil.jm_getInstance())
         JR.put(this, :textureVertexFloatBuffer, JR.call(JR.call(ByteBuffer.jm_allocateDirect(JR.int32(JR.int32(4 * 4) * 2)), :jm_order, [ByteOrder.jm_nativeOrder()]), :jm_asFloatBuffer, []))
         JR.put(this, :regionRectangleFloatArray, JR.afrom([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
@@ -84,7 +96,7 @@ defmodule OpenGLESGL11VBOImage do
       _ = f
       JR.lset(f, :gl, p_gl)
         JR.lset(f, :gl10, JR.lget(f, :gl))
-        if OpenGLESImage.jm_initTexture(this, JR.lget(f, :gl10)) do
+        if JR.scall(OpenGLESImage, :jm_initTexture, [this, JR.lget(f, :gl10)]) do
             JR.call(JR.get(this, :textureFactory), :jm_load, [JR.lget(f, :gl10), GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
             JR.call(JR.lget(f, :gl10), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
             JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [JR.lget(f, :gl10), this])
@@ -110,14 +122,14 @@ defmodule OpenGLESGL11VBOImage do
         JR.aset(JR.get(this, :regionRectangleFloatArray), 0, (JR.lget(f, :x) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 7, (JR.int32(JR.lget(f, :viewHeight) - JR.lget(f, :y)) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 1, (JR.aget(JR.get(this, :regionRectangleFloatArray), 7) - JR.lget(f, :height)))
-        JR.aset(JR.get(this, :regionRectangleFloatArray), 3, ((JR.lget(f, :x) * 1.0) + JR.lget(f, :width)))
+        JR.aset(JR.get(this, :regionRectangleFloatArray), 3, JR.add((JR.lget(f, :x) * 1.0), JR.lget(f, :width)))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 4, JR.aget(JR.get(this, :regionRectangleFloatArray), 1))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 6, (JR.lget(f, :x) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 9, JR.aget(JR.get(this, :regionRectangleFloatArray), 3))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 10, JR.aget(JR.get(this, :regionRectangleFloatArray), 7))
         JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 0, (JR.lget(f, :x_src) / JR.call(this, :jm_getWidth, [])))
-        JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 1, (((JR.lget(f, :y_src) + JR.lget(f, :height))) / JR.call(this, :jm_getHeight, [])))
-        JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 2, (((JR.lget(f, :x_src) + JR.lget(f, :width))) / JR.call(this, :jm_getWidth, [])))
+        JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 1, ((JR.add(JR.lget(f, :y_src), JR.lget(f, :height))) / JR.call(this, :jm_getHeight, [])))
+        JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 2, ((JR.add(JR.lget(f, :x_src), JR.lget(f, :width))) / JR.call(this, :jm_getWidth, [])))
         JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 3, JR.aget(JR.get(this, :regionTextureRectangleFloatArray), 1))
         JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 4, JR.aget(JR.get(this, :regionTextureRectangleFloatArray), 0))
         JR.aset(JR.get(this, :regionTextureRectangleFloatArray), 5, (JR.lget(f, :y_src) / JR.call(this, :jm_getHeight, [])))
@@ -153,7 +165,7 @@ defmodule OpenGLESGL11VBOImage do
         JR.aset(JR.get(this, :regionRectangleFloatArray), 0, (JR.lget(f, :x) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 7, (((JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, []) - JR.lget(f, :y))) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 1, (JR.aget(JR.get(this, :regionRectangleFloatArray), 7) - JR.call(this, :jm_getHeight, [])))
-        JR.aset(JR.get(this, :regionRectangleFloatArray), 3, (((JR.lget(f, :x) + JR.call(this, :jm_getWidth, []))) * 1.0))
+        JR.aset(JR.get(this, :regionRectangleFloatArray), 3, ((JR.add(JR.lget(f, :x), JR.call(this, :jm_getWidth, []))) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 4, JR.aget(JR.get(this, :regionRectangleFloatArray), 1))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 6, (JR.lget(f, :x) * 1.0))
         JR.aset(JR.get(this, :regionRectangleFloatArray), 9, JR.aget(JR.get(this, :regionRectangleFloatArray), 3))

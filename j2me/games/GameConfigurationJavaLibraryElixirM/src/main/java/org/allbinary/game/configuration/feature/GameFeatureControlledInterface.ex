@@ -14,7 +14,11 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureControlledInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_init(this, p_level) when is_integer(p_level) do

@@ -14,16 +14,25 @@
 # package org.allbinary.graphics.form.item.validation
 
 defmodule TextFieldItemValidator do
-  def jsuper(), do: ValidatorBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: ValidatorBase
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :textFieldItem, nil)
     JR.put(this, :min, 0)
     JR.put(this, :max, 0)
     JR.put(this, :allowOnEmpty, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

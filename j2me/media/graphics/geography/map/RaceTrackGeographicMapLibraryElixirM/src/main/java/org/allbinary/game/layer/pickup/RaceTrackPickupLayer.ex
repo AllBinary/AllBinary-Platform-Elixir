@@ -14,15 +14,27 @@
 # package org.allbinary.game.layer.pickup
 
 defmodule RaceTrackPickupLayer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PickupLayer
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTiledLayer), do: AllBinaryTiledLayer
+  def jparam_type(_), do: nil
+
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupLayer" end)
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :viewPositionEventHandler, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :viewPositionEventHandler, nil)
         JR.put(this, :viewPositionEventHandler, ViewPositionEventHandler.jm_getInstance())
     nil
   end
@@ -63,7 +75,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupL
       f = JR.frame()
       _ = f
       JR.lset(f, :destroyed, p_destroyed)
-        PickupLayer.jm_setDestroyed(this, JR.lget(f, :destroyed))
+        JR.scall(PickupLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(JR.get(this, :viewPositionEventHandler), :jm_removeListener, [this])
         end

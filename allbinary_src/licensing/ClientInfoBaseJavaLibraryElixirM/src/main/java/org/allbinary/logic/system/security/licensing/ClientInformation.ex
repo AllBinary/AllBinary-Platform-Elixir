@@ -15,12 +15,19 @@
 
 # This is the information sent to the license server
 defmodule ClientInformation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AbeClientInformationInterface]
+  def jparam_type(:jm_isSameId), do: String
+  def jparam_type(:jm_isLargerOrDifferentServerList), do: BasicArrayList
+  def jparam_type(:jm_setOperatingSystemInterface), do: GenericOperatingSystem
+  def jparam_type(:jm_setLicenseId), do: String
+  def jparam_type(:jm_setLicenseServers), do: BasicArrayList
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :operatingSystemInterface, nil)
     JR.put(this, :tsUtil, nil)
@@ -31,6 +38,13 @@ defmodule ClientInformation do
     JR.put(this, :hardSale, false)
     JR.put(this, :licenseId, nil)
     JR.put(this, :licenseServers, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :operatingSystemInterface, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM())
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
         

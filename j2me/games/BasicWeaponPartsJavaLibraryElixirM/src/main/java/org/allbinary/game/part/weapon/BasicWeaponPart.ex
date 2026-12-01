@@ -14,20 +14,34 @@
 # package org.allbinary.game.part.weapon
 
 defmodule BasicWeaponPart do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PartInterface, SalvoInterface]
+  def jparam_type(:jm_setOwnerLayerInterface), do: AllBinaryLayer
+  def jparam_type(:jm_setAnimationInterface), do: Animation
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_paintThreed), do: Graphics
+  def jparam_type(:jm_setWeaponProperties), do: WeaponProperties
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART, fn -> BasicWeaponPart.jm_createBasicWeaponPart(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])) end)
   def jstatic_set_NULL_BASIC_WEAPON_PART(value), do: JR.static_put(__MODULE__, :NULL_BASIC_WEAPON_PART, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :animationInterface, nil)
     JR.put(this, :ownerLayerInterface, nil)
     JR.put(this, :weaponProperties, nil)
     JR.put(this, :scoreableInterface, nil)
     JR.put(this, :relativeRelationship, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
         JR.put(this, :ownerLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
         JR.put(this, :weaponProperties, WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES())

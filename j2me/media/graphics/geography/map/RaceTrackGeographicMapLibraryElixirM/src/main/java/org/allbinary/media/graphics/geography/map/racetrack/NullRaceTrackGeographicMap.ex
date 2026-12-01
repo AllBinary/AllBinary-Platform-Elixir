@@ -14,10 +14,24 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule NullRaceTrackGeographicMap do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [RaceTrackGeographicMapInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getCellTypeAt), do: GeographicMapCellPosition
+  def jparam_type(:jm_setRaceTrackInfo), do: RaceTrackInfo
+  def jparam_type(:jm_setRaceTrackData), do: RaceTrackData
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, fn -> NullRaceTrackGeographicMap.jnew() end)
   def jstatic_set_NULL_RACE_TRACK_GEOGRAPHIC_MAP(value), do: JR.static_put(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

@@ -14,16 +14,32 @@
 # package org.allbinary.game.layer.identification
 
 defmodule GroupLayerManagerListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: LayerManagerEventListener
+  def jparam_type(:jm_getGroupSizeFromInterface), do: GroupInterfaceCompositeInterface
+  def jparam_type(:jm_getGroupSize), do: GameGroup
+  def jparam_type(:jm_getList), do: GameGroup
+  def jparam_type(:jm_areAllOtherGroupsEmpty), do: GameGroup
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onCreateLayerManagerEvent), do: LayerManagerEvent
+  def jparam_type(:jm_onDeleteLayerManagerEvent), do: LayerManagerEvent
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLayerManagerListener.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :list, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :list, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :list, BasicArrayListD.jnew())
     nil

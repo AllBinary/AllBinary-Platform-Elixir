@@ -14,17 +14,35 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayer2SelectedLogHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RTSLayer2LogHelper
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_steeringUp), do: PathFindingLayerInterface
+  def jparam_type(:jm_steeringFireOrStop), do: PathFindingLayerInterface
+  def jparam_type(:jm_buildingAbove), do: PathFindingLayerInterface
+  def jparam_type(:jm_buildingDown), do: PathFindingLayerInterface
+  def jparam_type(:jm_buildingLeft), do: PathFindingLayerInterface
+  def jparam_type(:jm_buildingRight), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLayer2SelectedLogHelper.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :TRACK_TO_FIRE_OR_MOVE, nil)
+    JR.put(this, :BUILDING_CHASE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :TRACK_TO_FIRE_OR_MOVE, nil)
-    JR.put(this, :BUILDING_CHASE, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :TRACK_TO_FIRE_OR_MOVE, "trackTo:fireOrMove")
         JR.put(this, :BUILDING_CHASE, "buildingChase")

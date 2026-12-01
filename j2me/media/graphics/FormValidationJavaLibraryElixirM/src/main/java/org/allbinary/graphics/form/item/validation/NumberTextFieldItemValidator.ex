@@ -14,16 +14,27 @@
 # package org.allbinary.graphics.form.item.validation
 
 defmodule NumberTextFieldItemValidator do
-  def jsuper(), do: ValidatorBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: ValidatorBase
+  def jparam_type(:jm_isNumberValid), do: J.Integer
+  def jparam_type(:jm_toNumberVector), do: J.Integer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :textFieldItem, nil)
     JR.put(this, :min, 0)
     JR.put(this, :max, 0)
     JR.put(this, :maxChars, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         
@@ -88,7 +99,7 @@ defmodule NumberTextFieldItemValidator do
         JR.lset(f, :textLength, byte_size(JR.lget(f, :string)))
         if ((JR.lget(f, :textLength) > 0) && (JR.lget(f, :textLength) < JR.get(this, :maxChars))) do
             try do
-                String.to_integer(String.trim(JR.call(JR.get(this, :textFieldItem), :jm_getString, [])))
+                JR.parse_integer(JR.call(JR.get(this, :textFieldItem), :jm_getString, []), 10, 32)
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
@@ -122,7 +133,7 @@ defmodule NumberTextFieldItemValidator do
         JR.lset(f, :stringMaker, StringMaker.jnew())
         if ((JR.lget(f, :textLength) > 0) && (JR.lget(f, :textLength) < JR.get(this, :maxChars))) do
             try do
-                JR.lset(f, :number, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_createInstance, [String.to_integer(String.trim(JR.call(JR.get(this, :textFieldItem), :jm_getString, [])))]))
+                JR.lset(f, :number, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_createInstance, [JR.parse_integer(JR.call(JR.get(this, :textFieldItem), :jm_getString, []), 10, 32)]))
                 if (JR.call(JR.lget(f, :number), :jm_intValue, []) > JR.get(this, :min)) do
                     JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
                     JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to small"]), :jm_toString, [])])

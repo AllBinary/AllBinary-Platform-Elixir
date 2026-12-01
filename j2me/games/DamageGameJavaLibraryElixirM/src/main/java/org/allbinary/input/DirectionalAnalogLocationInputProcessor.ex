@@ -14,12 +14,14 @@
 # package org.allbinary.input
 
 defmodule DirectionalAnalogLocationInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AnalogLocationInputProcessor
   def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :inputProcessorArray, nil)
@@ -30,6 +32,13 @@ defmodule DirectionalAnalogLocationInputProcessor do
     JR.put(this, :downGameKeyEvent, nil)
     JR.put(this, :leftTriggerGameKeyEvent, nil)
     JR.put(this, :rightTriggerGameKeyEvent, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         JR.put(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())

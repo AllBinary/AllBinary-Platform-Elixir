@@ -14,8 +14,17 @@
 # package org.allbinary.game.ag.ai
 
 defmodule SpinnerAIFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -44,7 +53,7 @@ defmodule SpinnerAIFactory do
       JR.lset(f, :hashtable, p_hashtable)
       JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
       JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :direction, JR.afrom([Canvas.jstatic_LEFT()]))
+        JR.lset(f, :direction, JR.afrom([MidpCanvas.jstatic_LEFT()]))
         throw({:jreturn, SpinnerAI.jnew(JR.lget(f, :direction), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
     end)
   end

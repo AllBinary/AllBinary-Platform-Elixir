@@ -14,19 +14,33 @@
 # package org.allbinary.game.configuration.feature
 
 defmodule GameFeatureUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setDefault), do: ChoiceGroup
+  def jparam_type(:jm_updateMultiple), do: ChoiceGroup
+  def jparam_type(:jm_updateExclusiveForChoiceGroup), do: ChoiceGroup
+  def jparam_type(:jm_isExclusive), do: String
+  def jparam_type(:jm_updateExclusive), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatureUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :tsUtil, nil)
     JR.put(this, :enumerationUtil, nil)
     JR.put(this, :ON_GAME_FEATURE_CHANGE, nil)
     JR.put(this, :GAME_FEATURE_CHANGED, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
         JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())

@@ -14,17 +14,26 @@
 # package org.allbinary.math
 
 defmodule AngleInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
   def jstatic_set_ANGLE(value), do: JR.static_put(__MODULE__, :ANGLE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :angleIncrementInfo, nil)
+    JR.put(this, :angle, 0)
+    JR.put(this, :frameUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :angleIncrementInfo, nil)
-    JR.put(this, :angle, 0)
-    JR.put(this, :frameUtil, nil)
         
         JR.put(this, :angle, 0)
         JR.put(this, :frameUtil, FrameUtil.jm_getInstance())

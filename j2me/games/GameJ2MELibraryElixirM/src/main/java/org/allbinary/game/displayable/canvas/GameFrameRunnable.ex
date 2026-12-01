@@ -14,16 +14,25 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule GameFrameRunnable do
-  def jsuper(), do: GameRunnable
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: GameRunnable
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :gameTickDisplayInfoSingleton, nil)
     JR.put(this, :allBinaryGameCanvas, nil)
     JR.put(this, :gameTickTimeDelayHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :gameTickDisplayInfoSingleton, GameTickDisplayInfoSingleton.jm_getInstance())
         

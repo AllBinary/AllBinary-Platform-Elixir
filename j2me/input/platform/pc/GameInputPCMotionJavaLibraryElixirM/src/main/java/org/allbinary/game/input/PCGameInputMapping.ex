@@ -14,7 +14,19 @@
 # package org.allbinary.game.input
 
 defmodule PCGameInputMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PersistentInputMapping
+  def jparam_type(:jm_init), do: AbeClientInformationInterface
+  def jparam_type(:jm_isDelete), do: JavaInput
+  def jparam_type(:jm_isSystemInput), do: JavaInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -51,7 +63,7 @@ defmodule PCGameInputMapping do
         TouchMotionGestureFactory.jm_getInstance()
         TrackballMotionGestureFactory.jm_getInstance()
         BasicTouchInputFactory.jm_getInstance()
-        PersistentInputMapping.jm_init(this, JR.lget(f, :abeClientInformation))
+        JR.scall(PersistentInputMapping, :jm_init, [this, JR.lget(f, :abeClientInformation)])
         if ((JR.call(this, :jm_getTotalMapped, []) == 0) || JR.call(this, :jm_isDefaultNew, [])) do
             JR.call(JR.call(this, :jm_getInputMapping, []), :jm_addMapping, [JR.call(this, :jm_getDefault, [])])
             JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation)])

@@ -14,14 +14,23 @@
 # package org.allbinary.animation.image
 
 defmodule ImageAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :image, nil)
+    JR.put(this, :anchor, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :image, nil)
-    JR.put(this, :anchor, 0)
         
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil

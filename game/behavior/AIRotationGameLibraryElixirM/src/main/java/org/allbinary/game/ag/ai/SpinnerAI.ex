@@ -14,15 +14,25 @@
 # package org.allbinary.game.ag.ai
 
 defmodule SpinnerAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :isEven, false)
+    JR.put(this, :direction, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :isEven, false)
-    JR.put(this, :direction, nil)
-        JR.put(this, :isEven, false)
+        
         
     nil
   end
@@ -55,10 +65,10 @@ defmodule SpinnerAI do
       _ = f
       JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
         if JR.get(this, :isEven) do
-            BasicAI.jm_processKeyAI(this, JR.aget(JR.get(this, :direction), 0))
+            JR.scall(BasicAI, :jm_processKeyAI, [this, JR.aget(JR.get(this, :direction), 0)])
             JR.put(this, :isEven, false)
         else
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM1())
+            JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM1()])
             JR.put(this, :isEven, true)
         end
     end)

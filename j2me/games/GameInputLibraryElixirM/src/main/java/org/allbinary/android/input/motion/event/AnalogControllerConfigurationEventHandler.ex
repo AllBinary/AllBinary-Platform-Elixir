@@ -14,15 +14,27 @@
 # package org.allbinary.android.input.motion.event
 
 defmodule AnalogControllerConfigurationEventHandler do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicEventHandler
+  def jparam_type(:jm_addListener), do: AnalogControllerConfigurationEventListenerInterface
+  def jparam_type(:jm_removeListener), do: EventListenerInterface
+  def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogControllerConfigurationEventHandler.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
         JR.put(this, :list, BasicArrayListD.jnew())
     nil
   end
@@ -73,7 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
       f = JR.frame()
       _ = f
         JR.call(JR.get(this, :list), :jm_clear, [])
-        BasicEventHandler.jm_removeAllListeners(this)
+        JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
     end)
   end
 
@@ -85,7 +97,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
       _ = f
       JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
         JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
-        BasicEventHandler.jm_removeListener(this, JR.lget(f, :eventListenerInterface))
+        JR.scall(BasicEventHandler, :jm_removeListener, [this, JR.lget(f, :eventListenerInterface)])
     end)
   end
 
@@ -107,7 +119,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
             end
         end)
-        BasicEventHandler.jm_fireEvent(this, JR.lget(f, :eventObject))
+        JR.scall(BasicEventHandler, :jm_fireEvent, [this, JR.lget(f, :eventObject)])
     end)
   end
 

@@ -14,17 +14,26 @@
 # package org.allbinary.logic.communication.log.config.type
 
 defmodule LogConfigTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogConfigTypeFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NO_DESCRIPTION, nil)
+    JR.put(this, :OS, nil)
+    JR.put(this, :FACTORYERROR, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NO_DESCRIPTION, nil)
-    JR.put(this, :OS, nil)
-    JR.put(this, :FACTORYERROR, nil)
         JR.put(this, :NO_DESCRIPTION, "No Description")
         JR.put(this, :OS, LogConfigType.jnew("Operating System", JR.get(this, :NO_DESCRIPTION)))
         JR.put(this, :FACTORYERROR, LogConfigType.jnew("Factory Error", JR.get(this, :NO_DESCRIPTION)))

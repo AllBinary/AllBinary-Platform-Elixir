@@ -14,11 +14,22 @@
 # package org.allbinary.media.graphics.geography.map.racetrack
 
 defmodule RaceTrackGameFeature do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameFeature
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_MINI_MAP(), do: JR.static_get(__MODULE__, :MINI_MAP, fn -> RaceTrackGameFeature.jnew("Mini Map") end)
   def jstatic_set_MINI_MAP(value), do: JR.static_put(__MODULE__, :MINI_MAP, value)
 def jstatic_AUTO_FINISH_AI(), do: JR.static_get(__MODULE__, :AUTO_FINISH_AI, fn -> RaceTrackGameFeature.jnew("Auto Finish AI") end)
   def jstatic_set_AUTO_FINISH_AI(value), do: JR.static_put(__MODULE__, :AUTO_FINISH_AI, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

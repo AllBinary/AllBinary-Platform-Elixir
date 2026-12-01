@@ -14,13 +14,25 @@
 # package org.allbinary.input.gyro
 
 defmodule SensorGameUpdateProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setInputSensor), do: AllBinarySensor
+  def jparam_type(:jm_process), do: Any
+  def jparam_type(:jm_sendNotifications), do: Any
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :inputSensor, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :inputSensor, nil)
         JR.put(this, :inputSensor, NoAllBinarySensor.jm_getInstance())
     nil
   end

@@ -2,15 +2,26 @@
 # package org.allbinary.device
 
 defmodule OpenGLESGraphics do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Graphics
   def jinterfaces(), do: [OpenGLSurfaceChangedInterface, GraphicsInterface]
+  def jparam_type(:jm_updateGL), do: GL
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :gl, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonStrings, nil)
-    JR.put(this, :gl, nil)
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :gl, NullGL10.jstatic_NULL_GL10())
     nil

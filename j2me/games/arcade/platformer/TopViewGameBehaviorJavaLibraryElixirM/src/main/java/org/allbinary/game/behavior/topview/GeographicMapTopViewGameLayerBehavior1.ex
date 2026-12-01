@@ -14,11 +14,15 @@
 # package org.allbinary.game.behavior.topview
 
 defmodule GeographicMapTopViewGameLayerBehavior1 do
-  def jsuper(), do: GeographicMapTopViewLayerBehavior
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: GeographicMapTopViewLayerBehavior
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :gravityUtil, nil)
@@ -26,6 +30,13 @@ defmodule GeographicMapTopViewGameLayerBehavior1 do
     JR.put(this, :autoStepBlocks, false)
     JR.put(this, :offsetY, 0)
     JR.put(this, :previousGeographicMapCellPosition, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :gravityUtil, GravityUtil.jm_getInstance())
         JR.put(this, :geographicMapBehavior, MultiGeographicMapBehavior.jnew())
@@ -90,8 +101,8 @@ defmodule GeographicMapTopViewGameLayerBehavior1 do
       JR.lset(f, :layer, p_layer)
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
-        JR.lset(f, :xCellPosition, ((JR.call(JR.lget(f, :layer), :jm_getXP, []) + -JR.lget(f, :x)) + JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
-        JR.lset(f, :yCellPosition, ((JR.call(JR.lget(f, :layer), :jm_getYP, []) + -JR.lget(f, :y)) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        JR.lset(f, :xCellPosition, JR.add(JR.add(JR.call(JR.lget(f, :layer), :jm_getXP, []), -JR.lget(f, :x)), JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
+        JR.lset(f, :yCellPosition, JR.add(JR.add(JR.call(JR.lget(f, :layer), :jm_getYP, []), -JR.lget(f, :y)), JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
         throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
     end)
   end
@@ -107,7 +118,7 @@ defmodule GeographicMapTopViewGameLayerBehavior1 do
       JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
       JR.lset(f, :layer, p_layer)
         JR.lset(f, :xCellPosition, JR.call(JR.lget(f, :layer), :jm_getXP, []))
-        JR.lset(f, :yCellPosition, (JR.call(JR.lget(f, :layer), :jm_getYP, []) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        JR.lset(f, :yCellPosition, JR.add(JR.call(JR.lget(f, :layer), :jm_getYP, []), JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
         throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
     end)
   end
@@ -120,8 +131,8 @@ defmodule GeographicMapTopViewGameLayerBehavior1 do
       _ = f
       JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
       JR.lset(f, :layer, p_layer)
-        JR.lset(f, :xCellPosition, (JR.call(JR.lget(f, :layer), :jm_getXP, []) + JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
-        JR.lset(f, :yCellPosition, (JR.call(JR.lget(f, :layer), :jm_getYP, []) + JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
+        JR.lset(f, :xCellPosition, JR.add(JR.call(JR.lget(f, :layer), :jm_getXP, []), JR.call(JR.lget(f, :layer), :jm_getWidth, [])))
+        JR.lset(f, :yCellPosition, JR.add(JR.call(JR.lget(f, :layer), :jm_getYP, []), JR.call(JR.lget(f, :layer), :jm_getHeight, [])))
         throw({:jreturn, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), 0), :jm_getCellPositionAtXYNoThrow, [JR.lget(f, :xCellPosition), JR.lget(f, :yCellPosition)])})
     end)
   end

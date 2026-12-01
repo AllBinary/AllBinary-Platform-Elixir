@@ -14,13 +14,27 @@
 # package org.allbinary.game.layer
 
 defmodule RTSLayerInfoPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: InitUpdatePaintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_updateRTSLayerInfoInit), do: InitUpdatePaintable
+  def jparam_type(:jm_updateRTSLayerInfoSelection), do: SelectionHudPaintable
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :initUpdatePaintable, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :initUpdatePaintable, nil)
         JR.put(this, :initUpdatePaintable, NullInitUpdatePaintable.jm_getInstance())
     nil
   end

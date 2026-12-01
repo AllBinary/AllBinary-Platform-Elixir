@@ -6,11 +6,20 @@
 # package org.allbinary.game.multiplayer.layer
 
 defmodule RemoteInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NEW_PLAYER_ID(), do: JR.static_get(__MODULE__, :NEW_PLAYER_ID, fn -> 0 end)
   def jstatic_set_NEW_PLAYER_ID(value), do: JR.static_put(__MODULE__, :NEW_PLAYER_ID, value)
 def jstatic_REMOTE_INFO(), do: JR.static_get(__MODULE__, :REMOTE_INFO, fn -> RemoteInfo.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), -1, -1, RemoteInfo.jstatic_NEW_PLAYER_ID()) end)
   def jstatic_set_REMOTE_INFO(value), do: JR.static_put(__MODULE__, :REMOTE_INFO, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

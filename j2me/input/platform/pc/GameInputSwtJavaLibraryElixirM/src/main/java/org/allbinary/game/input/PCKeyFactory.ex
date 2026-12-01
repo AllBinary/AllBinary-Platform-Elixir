@@ -14,13 +14,23 @@
 # package org.allbinary.game.input
 
 defmodule PCKeyFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_isSubmission), do: JavaInput
+  def jparam_type(:jm_isDelete), do: JavaInput
+  def jparam_type(:jm_isBackSpace), do: JavaInput
+  def jparam_type(:jm_isUp), do: JavaInput
+  def jparam_type(:jm_isDown), do: JavaInput
+  def jparam_type(:jm_isLeft), do: JavaInput
+  def jparam_type(:jm_isRight), do: JavaInput
+  def jparam_type(:jm_isEnter), do: JavaInput
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :UNKNOWN, nil)
     JR.put(this, :ENTER, nil)
@@ -102,6 +112,13 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
     JR.put(this, :PERIOD, nil)
     JR.put(this, :ESCAPE, nil)
     JR.put(this, :BACK_SPACE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :UNKNOWN, PCGameKey.jnew(254, "UNKNOWN"))
         JR.put(this, :ENTER, PCGameKey.jnew(13, "Enter"))
         JR.put(this, :_A, PCGameKey.jnew(65, "A"))

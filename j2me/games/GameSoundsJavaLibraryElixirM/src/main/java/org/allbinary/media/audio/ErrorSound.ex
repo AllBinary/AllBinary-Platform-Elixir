@@ -14,9 +14,18 @@
 # package org.allbinary.media.audio
 
 defmodule ErrorSound do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: CompositeSound
+  def jparam_type(_), do: nil
+
 def jstatic_soundInterface(), do: JR.static_get(__MODULE__, :soundInterface, fn -> ErrorSound.jnew() end)
   def jstatic_set_soundInterface(value), do: JR.static_put(__MODULE__, :soundInterface, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

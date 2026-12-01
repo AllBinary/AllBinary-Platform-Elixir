@@ -14,9 +14,18 @@
 # package org.allbinary.game.input
 
 defmodule GameKeyUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -43,7 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyUt
       f = JR.frame()
       _ = f
       JR.lset(f, :key, p_key)
-        if ((((JR.lget(f, :key) == Canvas.jstatic_UP()) || (JR.lget(f, :key) == Canvas.jstatic_DOWN())) || (JR.lget(f, :key) == Canvas.jstatic_LEFT())) || (JR.lget(f, :key) == Canvas.jstatic_RIGHT())) do
+        if ((((JR.lget(f, :key) == MidpCanvas.jstatic_UP()) || (JR.lget(f, :key) == MidpCanvas.jstatic_DOWN())) || (JR.lget(f, :key) == MidpCanvas.jstatic_LEFT())) || (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT())) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

@@ -14,7 +14,14 @@
 # package org.allbinary.game.input
 
 defmodule LayerPositionFinderInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getLayerInterface), do: GeographicMapCellPosition
+  def jparam_type(_), do: nil
+
 
 
   def jm_getLayerInterface(this, p_geographicMapCellPosition) do

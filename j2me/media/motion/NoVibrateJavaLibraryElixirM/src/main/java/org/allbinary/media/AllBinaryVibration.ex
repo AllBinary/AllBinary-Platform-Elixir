@@ -14,9 +14,18 @@
 # package org.allbinary.media
 
 defmodule AllBinaryVibration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryVibrationME
+  def jparam_type(_), do: nil
+
 def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBinaryNoVibration.jstatic_NO_VIBRATION() end)
   def jstatic_set_VIBRATION(value), do: JR.static_put(__MODULE__, :VIBRATION, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

@@ -14,8 +14,13 @@
 # package org.allbinary.game.input
 
 defmodule GameInputInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface]
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
 
 
   def jm_processInput(this, p_layerManager) do

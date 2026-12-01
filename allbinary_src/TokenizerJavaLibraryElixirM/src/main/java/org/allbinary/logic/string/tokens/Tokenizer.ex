@@ -14,14 +14,27 @@
 # package org.allbinary.logic.string.tokens
 
 defmodule Tokenizer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setSep), do: String
+  def jparam_type(:jm_setEndSep), do: String
+  def jparam_type(:jm_getInsideSep), do: String
+  def jparam_type(:jm_getTokens), do: BasicArrayList
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :sep, nil)
+    JR.put(this, :endSep, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :sep, nil)
-    JR.put(this, :endSep, nil)
         
         JR.put(this, :endSep, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil

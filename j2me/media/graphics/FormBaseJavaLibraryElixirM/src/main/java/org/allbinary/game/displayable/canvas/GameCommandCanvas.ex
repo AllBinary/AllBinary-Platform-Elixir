@@ -14,14 +14,22 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule GameCommandCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: MyCanvas
-  def jinterfaces(), do: [MenuListener, DisplayChangeEventListener, UpdateMyFontInterface]
+  def jinterfaces(), do: [GameMenuListener, DisplayChangeEventListener, UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
+  def jparam_type(:jm_initCommands), do: CommandListener
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_setMenuInputProcessor), do: BasicMenuInputProcessor
+  def jparam_type(_), do: nil
+
 def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :repaintProcessor, nil)
     JR.put(this, :gameInputStrings, nil)
@@ -42,6 +50,13 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     JR.put(this, :menuForm, nil)
     JR.put(this, :isSingleKeyRepeatableProcessing, false)
     JR.put(this, :fontHeight, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :repaintProcessor, JR.call(ScreenRepaintProcessorFactory.jm_getInstance(), :jm_create, [this]))
         JR.put(this, :gameInputStrings, GameInputStrings.jm_getInstance())
         
@@ -195,9 +210,9 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = f
       JR.lset(f, :size, p_size)
         JR.lset(f, :height, JR.int32(JR.lget(f, :size) * JR.get(this, :fontHeight)))
-        JR.lset(f, :startY, ((((JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) * 2) / 3)) - JR.lget(f, :height)))
+        JR.lset(f, :startY, ((JR.divide((JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) * 2), 3)) - JR.lget(f, :height)))
         JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
-        JR.lset(f, :rectangle, Rectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [30, JR.lget(f, :startY)]), (JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - 30), JR.lget(f, :startY)))
+        JR.lset(f, :rectangle, GameRectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [30, JR.lget(f, :startY)]), (JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - 30), JR.lget(f, :startY)))
         throw({:jreturn, JR.lget(f, :rectangle)})
     end)
   end

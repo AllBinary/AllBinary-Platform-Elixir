@@ -14,11 +14,13 @@
 # package org.allbinary.animation.image
 
 defmodule TweenedImageAnimation do
-  def jsuper(), do: IndexedAnimation
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: IndexedAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :image, nil)
     JR.put(this, :dx, 0)
@@ -26,6 +28,13 @@ defmodule TweenedImageAnimation do
     JR.put(this, :totalFrames, 0)
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :anchor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         

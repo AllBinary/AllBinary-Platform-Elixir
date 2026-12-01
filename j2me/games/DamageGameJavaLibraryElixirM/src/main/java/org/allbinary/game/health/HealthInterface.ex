@@ -14,7 +14,12 @@
 # package org.allbinary.game.health
 
 defmodule HealthInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_addListener), do: HealthListenerInterface
+  def jparam_type(_), do: nil
+
 
 
   def jm_isAlive(this) do

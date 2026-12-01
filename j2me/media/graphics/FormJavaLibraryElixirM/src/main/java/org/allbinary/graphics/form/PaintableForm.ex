@@ -2,23 +2,32 @@
 # package org.allbinary.graphics.form
 
 defmodule PaintableForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ABCustomForm
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_NULL_PAINTABLE_FORM(value), do: JR.static_put(__MODULE__, :NULL_PAINTABLE_FORM, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :canvasStrings, nil)
     JR.put(this, :rectangle, nil)
     JR.put(this, :x, 0)
     JR.put(this, :y, 0)
     JR.put(this, :formType, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
         JR.put(this, :rectangle, RectangleFactory.jstatic_SINGLETON())
-        JR.put(this, :x, 0)
-        JR.put(this, :y, 0)
+        
+        
         JR.put(this, :formType, JR.get(FormTypeFactory.jm_getInstance(), :NULL_FORM_TYPE))
     nil
   end

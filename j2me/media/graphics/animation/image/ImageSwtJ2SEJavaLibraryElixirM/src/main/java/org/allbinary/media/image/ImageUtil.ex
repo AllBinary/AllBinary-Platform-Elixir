@@ -14,19 +14,32 @@
 # package org.allbinary.media.image
 
 defmodule ImageUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toString), do: Image
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :commonSeps, nil)
     JR.put(this, :IIOIMAGE_POOL_NAME, nil)
     JR.put(this, :CREATE_BUFFERED_IMAGE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
@@ -97,8 +110,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageUtil
         JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
             JR.lset(f, :bufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), JR.lget(f, :index)))
             JR.lset(f, :imageData, JR.call(JR.lget(f, :bufferedImage), :jm_getImageData, []))
-            JR.lset(f, :newWidth, JR.int32((((JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :percent)) / 100))))
-            JR.lset(f, :newHeight, JR.int32((((JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :percent)) / 100))))
+            JR.lset(f, :newWidth, JR.int32((JR.divide((JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :percent)), 100))))
+            JR.lset(f, :newHeight, JR.int32((JR.divide((JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :percent)), 100))))
             JR.aset(JR.lget(f, :scaledBufferedImageArray), JR.lget(f, :index), JR.call(this, :jm_createBufferedImage5, [JR.lget(f, :bufferedImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), JR.lget(f, :scale)]))
         end)
         throw({:jreturn, JR.lget(f, :scaledBufferedImageArray)})
@@ -236,7 +249,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageUtil
       JR.lset(f, :width, p_width)
       JR.lset(f, :height, p_height)
         JR.lset(f, :imageCanvas, Canvas.jnew(JR.lget(f, :parent), SWT.jstatic_NONE()))
-        JR.call(JR.lget(f, :imageCanvas), :jm_addPaintListener, [PaintListener.jnew()])
+        JR.call(JR.lget(f, :imageCanvas), :jm_addPaintListener, [ImageUtil_Anon_drawTransformedImage_1.jnew(JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :image), JR.lget(f, :width), JR.lget(f, :height))])
         throw({:jreturn, JR.lget(f, :imageCanvas)})
     end)
   end

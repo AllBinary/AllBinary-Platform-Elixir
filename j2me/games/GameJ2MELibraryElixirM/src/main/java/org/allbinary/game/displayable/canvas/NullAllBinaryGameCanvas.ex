@@ -14,10 +14,22 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule NullAllBinaryGameCanvas do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryGameCanvasInterface]
+  def jparam_type(:jm_addCommand), do: Command
+  def jparam_type(:jm_removeCommand), do: Command
+  def jparam_type(:jm_setCommandListener), do: CommandListener
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_GAME_CANVAS, fn -> NullAllBinaryGameCanvas.jnew() end)
   def jstatic_set_NULL_ALLBINARY_GAME_CANVAS(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_GAME_CANVAS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

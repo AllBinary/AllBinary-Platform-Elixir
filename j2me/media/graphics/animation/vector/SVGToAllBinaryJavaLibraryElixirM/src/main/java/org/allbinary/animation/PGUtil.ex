@@ -2,9 +2,21 @@
 # package org.allbinary.animation
 
 defmodule PGUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PGUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -61,8 +73,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PGUtil.jn
             JR.lset(f, :mt2t3, (3 * JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt), JR.lget(f, :mt)]), JR.lget(f, :t)])))
             JR.lset(f, :mtt23, (3 * JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt), JR.lget(f, :t)]), JR.lget(f, :t)])))
             JR.lset(f, :t3, JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t), JR.lget(f, :t)]), JR.lget(f, :t)]))
-            JR.lset(f, :x, (((JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt3), JR.lget(f, :x0)]) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt2t3), JR.lget(f, :x1)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mtt23), JR.lget(f, :x2)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t3), JR.lget(f, :x3)])))
-            JR.lset(f, :y, (((JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt3), JR.lget(f, :y0)]) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt2t3), JR.lget(f, :y1)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mtt23), JR.lget(f, :y2)])) + JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t3), JR.lget(f, :y3)])))
+            JR.lset(f, :x, JR.add(JR.add(JR.add(JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt3), JR.lget(f, :x0)]), JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt2t3), JR.lget(f, :x1)])), JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mtt23), JR.lget(f, :x2)])), JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t3), JR.lget(f, :x3)])))
+            JR.lset(f, :y, JR.add(JR.add(JR.add(JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt3), JR.lget(f, :y0)]), JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mt2t3), JR.lget(f, :y1)])), JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :mtt23), JR.lget(f, :y2)])), JR.call(JR.lget(f, :fixedPoint), :jm_mul, [JR.lget(f, :t3), JR.lget(f, :y3)])))
             if (JR.aget(JR.lget(f, :count), 0) < JR.lget(f, :maxPoints)) do
                 JR.aset(JR.lget(f, :outX), JR.aget(JR.lget(f, :count), 0), JR.lget(f, :x))
                 JR.aset(JR.lget(f, :outY), JR.aget(JR.lget(f, :count), 0), JR.lget(f, :y))

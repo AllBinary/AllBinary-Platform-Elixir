@@ -14,9 +14,19 @@
 # package org.allbinary.platform.graphics
 
 defmodule PlatformBitmapBaseFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_createBitmap), do: MidpImage
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_PLATFORM_BITMAP_BASE_FACTORY, fn -> PlatformBitmapBaseFactory.jnew() end)
   def jstatic_set_NULL_PLATFORM_BITMAP_BASE_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_PLATFORM_BITMAP_BASE_FACTORY, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

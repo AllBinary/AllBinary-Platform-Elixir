@@ -14,7 +14,16 @@
 # package org.allbinary.game.layer.weapon
 
 defmodule WeaponLayerCircularPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryLayerCircularPool
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -54,7 +63,7 @@ defmodule WeaponLayerCircularPool do
       JR.lset(f, :otherAngle, p_otherAngle)
       JR.lset(f, :weaponProperties, p_weaponProperties)
       JR.lset(f, :scoreable, p_scoreable)
-        JR.lset(f, :weaponLayer, AllBinaryLayerCircularPool.jm_getNextInstance(this))
+        JR.lset(f, :weaponLayer, JR.scall(AllBinaryLayerCircularPool, :jm_getNextInstance, [this]))
         JR.call(JR.lget(f, :weaponLayer), :jm_initXYZ, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
         JR.call(JR.lget(f, :weaponLayer), :jm_init, [JR.lget(f, :sourceLayerInterface), JR.lget(f, :angle), JR.lget(f, :otherAngle), JR.lget(f, :weaponProperties), JR.lget(f, :scoreable)])
         throw({:jreturn, JR.lget(f, :weaponLayer)})

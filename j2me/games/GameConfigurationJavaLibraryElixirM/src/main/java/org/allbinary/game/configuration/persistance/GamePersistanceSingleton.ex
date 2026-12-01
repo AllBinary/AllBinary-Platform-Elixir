@@ -14,9 +14,18 @@
 # package org.allbinary.game.configuration.persistance
 
 defmodule GamePersistanceSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: KeyValuePersistance
+  def jparam_type(_), do: nil
+
 def jstatic_GAME_PERSISTANCE(), do: JR.static_get(__MODULE__, :GAME_PERSISTANCE, fn -> GamePersistanceSingleton.jnew() end)
   def jstatic_set_GAME_PERSISTANCE(value), do: JR.static_put(__MODULE__, :GAME_PERSISTANCE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

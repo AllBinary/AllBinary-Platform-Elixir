@@ -14,13 +14,15 @@
 # package org.allbinary.logic.java.bool
 
 defmodule BooleanFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :TRUE, nil)
     JR.put(this, :FALSE, nil)
@@ -28,6 +30,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFa
     JR.put(this, :FALSE_STRING, nil)
     JR.put(this, :YES, nil)
     JR.put(this, :NO, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :TRUE, true)
         JR.put(this, :FALSE, false)
         JR.put(this, :TRUE_STRING, JR.call(JR.get(this, :TRUE), :jm_toString, []))

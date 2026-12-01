@@ -14,11 +14,16 @@
 # package org.allbinary.game.configuration.persistance
 
 defmodule BasicPersitance do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_deleteRecoreStore), do: AbeClientInformationInterface
+  def jparam_type(:jm_deleteAll), do: AbeClientInformationInterface
+  def jparam_type(:jm_getRecordId), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -27,6 +32,13 @@ defmodule BasicPersitance do
     JR.put(this, :recordId, nil)
     JR.put(this, :valueList, nil)
     JR.put(this, :idList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :persistanceStrings, PersistanceStrings.jm_getInstance())

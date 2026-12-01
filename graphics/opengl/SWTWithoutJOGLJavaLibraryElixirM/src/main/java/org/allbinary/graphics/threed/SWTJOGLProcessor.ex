@@ -15,17 +15,30 @@
 
 #SWTWithoutJOGL
 defmodule SWTJOGLProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jparam_type(:jm_setRenderer), do: Any
+  def jparam_type(:jm_onSurfaceChangedForEvent), do: Any
+  def jparam_type(:jm_addListeners), do: MIDlet
+  def jparam_type(:jm_setRatioProcessor), do: RatioProcessor
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SWTJOGLProcessor.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :glHolder, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :glHolder, nil)
-        JR.put(this, :glHolder, GLHolder.jnew())
+        JR.put(this, :glHolder, SWTJOGLProcessor_Anon_glHolder_1.jnew())
     nil
   end
 

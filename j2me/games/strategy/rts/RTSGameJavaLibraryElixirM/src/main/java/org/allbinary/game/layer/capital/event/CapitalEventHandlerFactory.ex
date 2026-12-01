@@ -14,9 +14,22 @@
 # package org.allbinary.game.layer.capital.event
 
 defmodule CapitalEventHandlerFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(:jm_removeAll, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_capitalEventHandlerArray(), do: JR.static_get(__MODULE__, :capitalEventHandlerArray, fn -> JR.anew(10, nil) end)
   def jstatic_set_capitalEventHandlerArray(value), do: JR.static_put(__MODULE__, :capitalEventHandlerArray, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -37,8 +50,8 @@ def jstatic_capitalEventHandlerArray(), do: JR.static_get(__MODULE__, :capitalEv
   end
 
 
-  # Java initializer
-  def jstatic_initializer() do
+  # Java static initializers
+  def jclinit() do
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -47,6 +60,7 @@ def jstatic_capitalEventHandlerArray(), do: JR.static_get(__MODULE__, :capitalEv
             JR.aset(CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray(), JR.lget(f, :index), CapitalEventHandler.jnew())
         end)
     end)
+    nil
   end
 
 

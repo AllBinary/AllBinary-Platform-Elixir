@@ -15,13 +15,22 @@
 
 #GameInputPersistanceLibrary
 defmodule PersistentInputMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setDefault), do: AbeClientInformationInterface
+  def jparam_type(:jm_update), do: AbeClientInformationInterface
+  def jparam_type(:jm_save), do: AbeClientInformationInterface
+  def jparam_type(:jm_init), do: AbeClientInformationInterface
+  def jparam_type(:jm_setInputMappingEventListenerInterface), do: InputMappingEventListenerInterface
+  def jparam_type(:jm_isDelete), do: JavaInput
+  def jparam_type(:jm_isSystemInput), do: JavaInput
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -30,6 +39,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.put(this, :inputMappingEventListenerInterface, nil)
     JR.put(this, :inputPersistance, nil)
     JR.put(this, :inputMappingEvent, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())

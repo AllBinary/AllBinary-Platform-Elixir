@@ -14,13 +14,17 @@
 # package org.allbinary.media.image
 
 defmodule ImageCopyUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_createImageForRotation), do: MidpImage
+  def jparam_type(:jm_createImage), do: MidpImage
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopyUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -29,6 +33,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
     JR.put(this, :gameFeatureFactory, nil)
     JR.put(this, :features, nil)
     JR.put(this, :NO_COPY, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :imageCreationUtil, ImageCreationUtil.jm_getInstance())
@@ -122,8 +133,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
         end
         JR.lset(f, :image, JR.call(JR.get(this, :imageCreationUtil), :jm_createImageWH, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)]))
         if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :halfWidthDelta, (((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))) / 2))
-            JR.lset(f, :halfHeightDelta, (((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))) / 2))
+            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))), 2))
+            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))), 2))
             JR.lset(f, :graphics, JR.call(JR.lget(f, :image), :jm_getGraphics, []))
             JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.lget(f, :originalImage), JR.lget(f, :halfWidthDelta), JR.lget(f, :halfHeightDelta), JR.get(this, :anchor)])
             throw({:jreturn, JR.lget(f, :image)})

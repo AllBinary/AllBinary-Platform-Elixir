@@ -14,10 +14,19 @@
 # package org.allbinary.animation.special
 
 defmodule SpecialAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [SpecialAnimationInterface]
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIAL_ANIMATION, fn -> SpecialAnimation.jnew(IndexedAnimationBehavior.jnew(1, 250)) end)
   def jstatic_set_NULL_SPECIAL_ANIMATION(value), do: JR.static_put(__MODULE__, :NULL_SPECIAL_ANIMATION, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

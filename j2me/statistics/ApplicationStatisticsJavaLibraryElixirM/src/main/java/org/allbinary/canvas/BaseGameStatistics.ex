@@ -14,11 +14,14 @@
 # package org.allbinary.canvas
 
 defmodule BaseGameStatistics do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :timeDelayHelper, nil)
     JR.put(this, :updateDelayHelper, nil)
@@ -34,10 +37,17 @@ defmodule BaseGameStatistics do
     JR.put(this, :X_CHAR, 0)
     JR.put(this, :CHAR_ARRAY, nil)
     JR.put(this, :primitiveLongSingleton, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(J.Integer.jstatic_MAX_VALUE()))
         JR.put(this, :updateDelayHelper, TimeDelayHelper.jnew(2000))
-        JR.put(this, :totalRefreshes, 0)
-        JR.put(this, :totalFrames, 0)
+        
+        
         JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
         JR.put(this, :DEFAULT_SCALE_FACTOR, JR.get(ScaleFactorFactory.jm_getInstance(), :DEFAULT_SCALE_FACTOR))
         JR.put(this, :NOT, "Not enough Time to Calculate")

@@ -14,7 +14,19 @@
 # package org.allbinary.animation.image.sprite
 
 defmodule AllBinarySpriteRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: HackRotationSpriteIndexedAnimation
+  def jparam_type(:jm_setFrameByDirection), do: Direction
+  def jparam_type(:jm_setFrameToAngle), do: Angle
+  def jparam_type(:jm_adjustFrameToAngle), do: Angle
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -37,7 +49,7 @@ defmodule AllBinarySpriteRotationAnimation do
       JR.lset(f, :sprite, p_sprite)
       JR.lset(f, :image, p_image)
       JR.lset(f, :animationBehavior, p_animationBehavior)
-        HackRotationSpriteIndexedAnimation.jinit(this, JR.lget(f, :sprite), JR.lget(f, :image), AngleInfo.jm_getInstance(JR.int16(((JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE) / JR.call(JR.lget(f, :sprite), :jm_getRawFrameCount, []))))), JR.lget(f, :animationBehavior))
+        HackRotationSpriteIndexedAnimation.jinit(this, JR.lget(f, :sprite), JR.lget(f, :image), AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(JR.lget(f, :sprite), :jm_getRawFrameCount, []))))), JR.lget(f, :animationBehavior))
         AllBinarySpriteRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :sprite), :jm_getFrame, [])])
     end)

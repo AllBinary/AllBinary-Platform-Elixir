@@ -14,15 +14,26 @@
 # package org.allbinary.animation
 
 defmodule VectorAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [VectorAnimationInterface]
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_changeBasicColor), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :currentPoints, nil)
+    JR.put(this, :circularIndexUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :currentPoints, nil)
-    JR.put(this, :circularIndexUtil, nil)
         JR.put(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(0))
     nil
@@ -79,7 +90,7 @@ defmodule VectorAnimation do
         if ((JR.call(this, :jm_getBasicColorP, []) == nil) || (JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, []) != JR.call(JR.lget(f, :basicColor), :jm_intValue, []))) do
             JR.lset(f, :changed, true)
         end
-        IndexedAnimation.jm_setBasicColorP(this, JR.lget(f, :basicColor))
+        JR.scall(IndexedAnimation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
         if JR.lget(f, :changed) do
             JR.call(this, :jm_updateModifiers, [])
         end
@@ -97,7 +108,7 @@ defmodule VectorAnimation do
         if ((JR.call(this, :jm_getChangeBasicColor, []) == nil) || (JR.call(JR.call(this, :jm_getChangeBasicColor, []), :jm_intValue, []) != JR.call(JR.lget(f, :basicColor), :jm_intValue, []))) do
             JR.lset(f, :changed, true)
         end
-        IndexedAnimation.jm_changeBasicColor(this, JR.lget(f, :basicColor))
+        JR.scall(IndexedAnimation, :jm_changeBasicColor, [this, JR.lget(f, :basicColor)])
         if JR.lget(f, :changed) do
             JR.call(this, :jm_updateModifiers, [])
         end
@@ -115,7 +126,7 @@ defmodule VectorAnimation do
         if (JR.get(this, :alphaP) != JR.lget(f, :alpha)) do
             JR.lset(f, :changed, true)
         end
-        IndexedAnimation.jm_setAlpha(this, JR.lget(f, :alpha))
+        JR.scall(IndexedAnimation, :jm_setAlpha, [this, JR.lget(f, :alpha)])
         if JR.lget(f, :changed) do
             JR.call(this, :jm_updateModifiers, [])
         end
@@ -331,7 +342,7 @@ defmodule VectorAnimation do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, IndexedAnimation.jm_getBasicColorP(this)})
+        throw({:jreturn, JR.scall(IndexedAnimation, :jm_getBasicColorP, [this])})
     end)
   end
 end

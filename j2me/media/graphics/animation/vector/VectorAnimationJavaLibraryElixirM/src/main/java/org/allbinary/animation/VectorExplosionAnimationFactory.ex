@@ -14,16 +14,27 @@
 # package org.allbinary.animation
 
 defmodule VectorExplosionAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :vectorExplosionGenerator, nil)
+    JR.put(this, :basicColor, nil)
+    JR.put(this, :animationBehaviorFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :vectorExplosionGenerator, nil)
-    JR.put(this, :basicColor, nil)
-    JR.put(this, :animationBehaviorFactory, nil)
         JR.put(this, :vectorExplosionGenerator, VectorExplosionGenerator.jm_getInstance())
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         

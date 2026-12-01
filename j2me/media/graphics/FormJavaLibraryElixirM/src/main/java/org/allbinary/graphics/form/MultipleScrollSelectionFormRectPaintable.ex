@@ -14,13 +14,23 @@
 # package org.allbinary.graphics.form
 
 defmodule MultipleScrollSelectionFormRectPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :multipleScrollSelectionForm, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :multipleScrollSelectionForm, nil)
         
     nil
   end

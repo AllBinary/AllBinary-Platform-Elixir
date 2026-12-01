@@ -2,11 +2,13 @@
 # package org.allbinary.game.score
 
 defmodule BasicHighScoresFactory do
-  def jsuper(), do: HighScoresBase
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: HighScoresBase
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :abeClientInformation, nil)
@@ -15,6 +17,13 @@ defmodule BasicHighScoresFactory do
     JR.put(this, :SCORES, nil)
     JR.put(this, :PERSONAL_HIGH_SCORES, nil)
     JR.put(this, :FETCH, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         JR.put(this, :highScoresArray, JR.anew(1, nil))

@@ -14,8 +14,13 @@
 # package org.allbinary.animation
 
 defmodule ProceduralAnimationInterfaceFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicAnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(_), do: nil
+
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do

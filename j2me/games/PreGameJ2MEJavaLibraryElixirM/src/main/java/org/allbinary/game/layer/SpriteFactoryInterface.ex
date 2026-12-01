@@ -14,7 +14,11 @@
 # package org.allbinary.game.layer
 
 defmodule SpriteFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_createSprite(this, p_image, p_frameWidth, p_frameHeight) when is_integer(p_frameWidth) and is_integer(p_frameHeight) do

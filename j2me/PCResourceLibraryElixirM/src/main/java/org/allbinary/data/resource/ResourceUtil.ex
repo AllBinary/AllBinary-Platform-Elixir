@@ -15,17 +15,28 @@
 
 #J2SE - PC
 defmodule ResourceUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setClassLoader), do: ClassLoader
+  def jparam_type(:jm_getResourceAsStream), do: String
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :path, nil)
+    JR.put(this, :ext, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :path, nil)
-    JR.put(this, :ext, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :path, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :ext, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))

@@ -14,14 +14,24 @@
 # package org.allbinary.logic.util.cache
 
 defmodule BaseCircularPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_init), do: AllBinaryObjectFactoryInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :circularIndexUtil, nil)
+    JR.put(this, :OBJECT_ARRAY, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :circularIndexUtil, nil)
-    JR.put(this, :OBJECT_ARRAY, nil)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL())
         JR.put(this, :OBJECT_ARRAY, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT_ARRAY))
     nil

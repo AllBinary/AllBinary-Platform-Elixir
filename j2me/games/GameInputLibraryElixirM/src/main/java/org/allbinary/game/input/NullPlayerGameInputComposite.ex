@@ -14,10 +14,20 @@
 # package org.allbinary.game.input
 
 defmodule NullPlayerGameInputComposite do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PlayerGameInputCompositeInterface]
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE(), do: JR.static_get(__MODULE__, :NULL_PLAYER_GAME_INPUT_COMPOSITE, fn -> NullPlayerGameInputComposite.jnew() end)
   def jstatic_set_NULL_PLAYER_GAME_INPUT_COMPOSITE(value), do: JR.static_put(__MODULE__, :NULL_PLAYER_GAME_INPUT_COMPOSITE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

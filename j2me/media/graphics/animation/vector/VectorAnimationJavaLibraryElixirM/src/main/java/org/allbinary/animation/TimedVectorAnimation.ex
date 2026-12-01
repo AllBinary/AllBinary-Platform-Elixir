@@ -14,13 +14,22 @@
 # package org.allbinary.animation
 
 defmodule TimedVectorAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: VectorAnimation
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :timeElapsedHelper, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :timeElapsedHelper, nil)
         JR.put(this, :timeElapsedHelper, TimeDelayHelper.jnew(200))
     nil
   end
@@ -51,7 +60,7 @@ defmodule TimedVectorAnimation do
       f = JR.frame()
       _ = f
         if JR.call(JR.get(this, :timeElapsedHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
-            VectorAnimation.jm_nextFrame(this)
+            JR.scall(VectorAnimation, :jm_nextFrame, [this])
         end
     end)
   end

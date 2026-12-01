@@ -14,7 +14,12 @@
 # package org.allbinary.logic.util.event
 
 defmodule EventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
+
 
 
   def jm_onEvent(this, p_eventObject) do

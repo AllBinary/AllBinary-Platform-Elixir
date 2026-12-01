@@ -13,16 +13,26 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
-defmodule Rectangle do
+defmodule GameRectangle do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_setPoint), do: GPoint
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :point, nil)
+    JR.put(this, :width, 0)
+    JR.put(this, :height, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :point, nil)
-    JR.put(this, :width, 0)
-    JR.put(this, :height, 0)
         
         
         
@@ -78,7 +88,7 @@ defmodule Rectangle do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(JR.get(this, :point), :jm_getX, []) + JR.get(this, :width))})
+        throw({:jreturn, JR.add(JR.call(JR.get(this, :point), :jm_getX, []), JR.get(this, :width))})
     end)
   end
 
@@ -88,7 +98,7 @@ defmodule Rectangle do
       _ = this
       f = JR.frame()
       _ = f
-        throw({:jreturn, (JR.call(JR.get(this, :point), :jm_getY, []) + JR.get(this, :height))})
+        throw({:jreturn, JR.add(JR.call(JR.get(this, :point), :jm_getY, []), JR.get(this, :height))})
     end)
   end
 

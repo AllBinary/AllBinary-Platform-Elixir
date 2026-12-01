@@ -14,13 +14,22 @@
 # package org.allbinary.game.layer.special
 
 defmodule SpecialGameInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameInputProcessor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :collidableDestroyableDamageableLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :collidableDestroyableDamageableLayer, nil)
         
     nil
   end

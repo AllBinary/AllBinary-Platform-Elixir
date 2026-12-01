@@ -14,18 +14,37 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule Waypoint do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: WaypointBase
   def jinterfaces(), do: [BuildingEventListenerInterface]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_getPathsListFromCacheOnly), do: GeographicMapCellPosition
+  def jparam_type(:jm_getPathsListRunnable), do: GeographicMapCellPosition
+  def jparam_type(:jm_getEndGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_createPaths), do: GeographicMapCellPosition
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onBuildingEvent), do: RTSLayerEvent
+  def jparam_type(:jm_visit), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :basicArrayListUtil, nil)
     JR.put(this, :ownerLayer, nil)
     JR.put(this, :endList, nil)
     JR.put(this, :paths, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
         
@@ -60,7 +79,7 @@ defmodule Waypoint do
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        WaypointBase.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(WaypointBase, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
         JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
         JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
         JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))

@@ -14,14 +14,27 @@
 # package org.allbinary.animation.compound
 
 defmodule AutoCompoundRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: RotationAnimation
   def jinterfaces(), do: [CompoundAnimationInterface]
+  def jparam_type(:jm_setFrameByDirection), do: Direction
+  def jparam_type(:jm_setFrameToAngle), do: Angle
+  def jparam_type(:jm_adjustFrameToAngle), do: Angle
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :animationInterfaceArray, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :animationInterfaceArray, nil)
         
     nil
   end

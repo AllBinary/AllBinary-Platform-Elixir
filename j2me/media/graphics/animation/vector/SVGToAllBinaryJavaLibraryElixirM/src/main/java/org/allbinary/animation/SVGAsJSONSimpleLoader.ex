@@ -14,13 +14,22 @@
 # package org.allbinary.animation
 
 defmodule SVGAsJSONSimpleLoader do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_load), do: String
+  def jparam_type(:jm_addSeparator), do: BasicArrayList
+  def jparam_type(:jm_toPoints), do: BasicArrayList
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SVGAsJSONSimpleLoader.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :graphicsStrings, nil)
     JR.put(this, :shapeTypeFactory, nil)
@@ -41,6 +50,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SVGAsJSON
     JR.put(this, :EMPTY_POINTS, nil)
     JR.put(this, :SHAPE_SEPARATOR, nil)
     JR.put(this, :CIRCLE_SEGMENTS, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :graphicsStrings, GraphicsStrings.jm_getInstance())
         JR.put(this, :shapeTypeFactory, ShapeTypeFactory.jm_getInstance())
         JR.put(this, :KEY_SVG, "svg")
@@ -196,9 +212,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SVGAsJSON
         JR.lset(f, :radius, JR.call(this, :jm_readInt, [JR.lget(f, :circle), JR.get(this, :KEY_R)]))
         JR.lset(f, :index, 0)
         JR.jfor(fn -> (JR.lget(f, :index) <= JR.get(this, :CIRCLE_SEGMENTS)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :angle, ((((J.Math.jstatic_PI() * 2.0) * JR.lget(f, :index))) / JR.get(this, :CIRCLE_SEGMENTS)))
-            JR.lset(f, :x, JR.int32(round(((JR.lget(f, :cx) * 1.0) + ((:math.cos(JR.lget(f, :angle)) * (JR.lget(f, :radius) * 1.0)))))))
-            JR.lset(f, :y, JR.int32(round(((JR.lget(f, :cy) * 1.0) + ((:math.sin(JR.lget(f, :angle)) * (JR.lget(f, :radius) * 1.0)))))))
+            JR.lset(f, :angle, JR.divide((((J.Math.jstatic_PI() * 2.0) * JR.lget(f, :index))), JR.get(this, :CIRCLE_SEGMENTS)))
+            JR.lset(f, :x, JR.int32(round(JR.add((JR.lget(f, :cx) * 1.0), ((:math.cos(JR.lget(f, :angle)) * (JR.lget(f, :radius) * 1.0)))))))
+            JR.lset(f, :y, JR.int32(round(JR.add((JR.lget(f, :cy) * 1.0), ((:math.sin(JR.lget(f, :angle)) * (JR.lget(f, :radius) * 1.0)))))))
             JR.call(this, :jm_addPoint, [JR.lget(f, :pointVector), JR.lget(f, :x), JR.lget(f, :y)])
         end)
         JR.call(this, :jm_addSeparator, [JR.lget(f, :pointVector)])

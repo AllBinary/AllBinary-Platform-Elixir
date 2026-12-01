@@ -14,9 +14,18 @@
 # package org.allbinary.midlet
 
 defmodule MidletIcon do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_RESOURCE(), do: JR.static_get(__MODULE__, :RESOURCE, fn -> "icon" end)
   def jstatic_set_RESOURCE(value), do: JR.static_put(__MODULE__, :RESOURCE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

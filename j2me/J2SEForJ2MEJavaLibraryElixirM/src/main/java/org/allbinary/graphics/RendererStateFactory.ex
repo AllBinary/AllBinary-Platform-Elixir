@@ -14,16 +14,25 @@
 # package org.allbinary.graphics
 
 defmodule RendererStateFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererStateFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :loaded, false)
+    JR.put(this, :surfaceChanged, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :loaded, false)
-    JR.put(this, :surfaceChanged, false)
         JR.put(this, :loaded, false)
         JR.put(this, :surfaceChanged, false)
     nil

@@ -15,14 +15,24 @@
 
 #GameInputPersistanceLibrary
 defmodule InputPersistance do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicPersitance
+  def jparam_type(:jm_loadAll), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :tsUtil, nil)
+    JR.put(this, :hashtableUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :tsUtil, nil)
-    JR.put(this, :hashtableUtil, nil)
         JR.put(this, :tsUtil, TsUtil.jm_getInstance())
         JR.put(this, :hashtableUtil, HashtableUtil.jm_getInstance())
     nil
@@ -81,10 +91,10 @@ defmodule InputPersistance do
                     JR.lset(f, :value, 0)
                     JR.jwhile(fn -> (JR.call(JR.lget(f, :inputStream), :jm_available, []) > 0) end, fn ->
                         JR.lset(f, :gameActionInputIdAsString, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
-                        JR.lset(f, :value, String.to_integer(String.trim(JR.lget(f, :gameActionInputIdAsString))))
+                        JR.lset(f, :value, JR.parse_integer(JR.lget(f, :gameActionInputIdAsString), 10, 32))
                         JR.lset(f, :gameActionInputId, JR.lget(f, :value))
                         JR.call(JR.lget(f, :inputStream), :jm_readUTF, [])
-                        JR.lset(f, :value, String.to_integer(String.trim(JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))))
+                        JR.lset(f, :value, JR.parse_integer(JR.call(JR.lget(f, :inputStream), :jm_readUTF, []), 10, 32))
                         JR.lset(f, :inputId, JR.lget(f, :value))
                         JR.lset(f, :gameActionInput, JR.call(JR.lget(f, :gameKeyFactory), :jm_getGameKey, [JR.int32(JR.lget(f, :gameActionInputId))]))
                         JR.lset(f, :input, JR.call(JR.lget(f, :inputFactory), :jm_getInstanceById, [JR.int32(JR.lget(f, :inputId))]))

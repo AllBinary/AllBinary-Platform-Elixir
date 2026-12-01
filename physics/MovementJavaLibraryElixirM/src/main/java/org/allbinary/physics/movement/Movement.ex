@@ -14,8 +14,18 @@
 # package org.allbinary.physics.movement
 
 defmodule Movement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [MovementInterface]
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

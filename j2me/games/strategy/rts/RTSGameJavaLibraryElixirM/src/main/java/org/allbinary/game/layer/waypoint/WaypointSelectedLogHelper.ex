@@ -14,17 +14,31 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule WaypointSelectedLogHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: WaypointLogHelper
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_moveAwayFromBuilding), do: PathFindingLayerInterface
+  def jparam_type(:jm_setRandomGeographicMapCellHistory), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> WaypointSelectedLogHelper.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :stringUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :commonSeps, nil)
-    JR.put(this, :stringUtil, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
         JR.put(this, :stringUtil, StringUtil.jm_getInstance())

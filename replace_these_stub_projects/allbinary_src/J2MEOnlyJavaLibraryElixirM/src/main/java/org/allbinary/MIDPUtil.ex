@@ -15,9 +15,19 @@
 
 #like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
 defmodule MIDPUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_createImageFromInputStream), do: J.InputStream
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -54,7 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.
       _ = f
       JR.lset(f, :width, p_width)
       JR.lset(f, :height, p_height)
-        throw({:jreturn, Image.jm_createImage(JR.lget(f, :width), JR.lget(f, :height))})
+        throw({:jreturn, MidpImage.jm_createImage(JR.lget(f, :width), JR.lget(f, :height))})
     end)
   end
 
@@ -67,7 +77,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.
       JR.lset(f, :imageData, p_imageData)
       JR.lset(f, :imageOffset, p_imageOffset)
       JR.lset(f, :imageLength, p_imageLength)
-        throw({:jreturn, Image.jm_createImage(JR.lget(f, :imageData), JR.lget(f, :imageOffset), JR.lget(f, :imageLength))})
+        throw({:jreturn, MidpImage.jm_createImage(JR.lget(f, :imageData), JR.lget(f, :imageOffset), JR.lget(f, :imageLength))})
     end)
   end
 
@@ -78,7 +88,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MIDPUtil.
       f = JR.frame()
       _ = f
       JR.lset(f, :inputStream, p_inputStream)
-        throw({:jreturn, Image.jm_createImage(JR.lget(f, :inputStream))})
+        throw({:jreturn, MidpImage.jm_createImage(JR.lget(f, :inputStream))})
     end)
   end
 

@@ -14,16 +14,26 @@
 # package org.allbinary.game.input.motion.action
 
 defmodule GameKeyCompleteMotionGestureInputEventFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: GameKeyCompleteMotionGestureInputEvent
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameKeyCompleteMotionGestureInputEventFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :eventList, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :eventList, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :eventList, BasicArrayListD.jnew())
     nil

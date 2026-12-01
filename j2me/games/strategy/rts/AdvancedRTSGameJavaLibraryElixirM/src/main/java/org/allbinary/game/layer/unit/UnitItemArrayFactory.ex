@@ -14,18 +14,30 @@
 # package org.allbinary.game.layer.unit
 
 defmodule UnitItemArrayFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemArraySingletonFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_indexOf), do: BasicGameResources
+  def jparam_type(_), do: nil
+
 def jstatic_ITEMS(), do: JR.static_get(__MODULE__, :ITEMS, fn -> JR.get(CustomItemUtil.jm_getInstance(), :CUSTOM_ITEM_ARRAY) end)
   def jstatic_set_ITEMS(value), do: JR.static_put(__MODULE__, :ITEMS, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :basicColor, nil)
+    JR.put(this, :resources, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :commonSeps, nil)
-    JR.put(this, :basicColor, nil)
-    JR.put(this, :resources, nil)
         JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
         JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         

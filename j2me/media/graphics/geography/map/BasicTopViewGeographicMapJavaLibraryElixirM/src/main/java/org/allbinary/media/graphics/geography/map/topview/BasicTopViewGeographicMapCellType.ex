@@ -14,16 +14,29 @@
 # package org.allbinary.media.graphics.geography.map.topview
 
 defmodule BasicTopViewGeographicMapCellType do
-  def jsuper(), do: JObject
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_createType, 3), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isType), do: GeographicMapCellType
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :name, nil)
     JR.put(this, :cost, 0)
     JR.put(this, :types, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         
         

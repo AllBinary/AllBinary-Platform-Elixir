@@ -14,12 +14,16 @@
 # package org.allbinary.game.paint
 
 defmodule PressStartMenuPaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :displayInfo, nil)
     JR.put(this, :PRESS_START, nil)
@@ -32,6 +36,13 @@ defmodule PressStartMenuPaintable do
     JR.put(this, :anchor, 0)
     JR.put(this, :beginWidth, 0)
     JR.put(this, :line, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :PRESS_START, "Press Screen To Start")
         JR.put(this, :KEY_START, "Press or Click F2 To Begin")
@@ -39,10 +50,10 @@ defmodule PressStartMenuPaintable do
         JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :startString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(1100))
-        JR.put(this, :flash, false)
+        
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :beginWidth, 0)
-        JR.put(this, :line, 0)
+        
+        
     nil
   end
 
@@ -80,7 +91,7 @@ defmodule PressStartMenuPaintable do
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.get(this, :startString)]), 1)))
-        JR.put(this, :line, (((4 * MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)))) + (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_getHeight, []), 1))))
+        JR.put(this, :line, JR.add(((4 * MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)))), (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_getHeight, []), 1))))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end

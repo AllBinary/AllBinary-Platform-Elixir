@@ -15,8 +15,14 @@
 
 #OpenGLESNullImageJavaLibrary
 defmodule OpenGLESImage do
-  def jsuper(), do: Image
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jsuper(), do: MidpImage
   def jinterfaces(), do: [OpenGLSurfaceChangedInterface]
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(:jm_initTexture), do: GL10
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_OPENGL_IMAGE(), do: JR.static_get(__MODULE__, :NULL_OPENGL_IMAGE, fn -> OpenGLESImage.jnew(NullImage.jstatic_NULL_IMAGE(), PlatformBitmapBaseFactory.jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory.jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY()) end)
   def jstatic_set_NULL_OPENGL_IMAGE(value), do: JR.static_put(__MODULE__, :NULL_OPENGL_IMAGE, value)
 def jstatic_texture2dList(), do: JR.static_get(__MODULE__, :texture2dList, fn -> BasicArrayListD.jnew() end)
@@ -24,9 +30,7 @@ def jstatic_texture2dList(), do: JR.static_get(__MODULE__, :texture2dList, fn ->
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :commonStrings, nil)
     JR.put(this, :textureFactory, nil)
@@ -34,6 +38,13 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
     JR.put(this, :openGLESImageProperties, nil)
     JR.put(this, :imageProcessor, nil)
     JR.put(this, :openGLESImageTranslate, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
@@ -57,7 +68,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
       JR.lset(f, :image, p_image)
       JR.lset(f, :bitmapFactory, p_bitmapFactory)
       JR.lset(f, :textureFactory, p_textureFactory)
-      Image.jinit(this)
+      MidpImage.jinit(this)
       jinitfields(this)
         JR.put(this, :openGLBitmap, JR.call(JR.lget(f, :bitmapFactory), :jm_createBitmap, [JR.lget(f, :image)]))
         JR.put(this, :textureFactory, JR.lget(f, :textureFactory))
@@ -105,7 +116,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
     end)
   end
 
-  def jm_drawRegion(this, a1, a2, a3, a4, a5, a6, a7, a8, a9), do: JR.scall(Image, :jm_drawRegion, [this, a1, a2, a3, a4, a5, a6, a7, a8, a9])
+  def jm_drawRegion(this, a1, a2, a3, a4, a5, a6, a7, a8, a9), do: JR.scall(MidpImage, :jm_drawRegion, [this, a1, a2, a3, a4, a5, a6, a7, a8, a9])
 
 
   def jm_draw(this, p_gl, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
@@ -121,7 +132,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
     end)
   end
 
-  def jm_draw(this, a1, a2, a3, a4), do: JR.scall(Image, :jm_draw, [this, a1, a2, a3, a4])
+  def jm_draw(this, a1, a2, a3, a4), do: JR.scall(MidpImage, :jm_draw, [this, a1, a2, a3, a4])
 
 
   def jm_getType(this) do

@@ -14,8 +14,16 @@
 # package org.allbinary.game.layer
 
 defmodule PathFindingLayerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [WaypointLayerInterface, GameKeyEventSourceInterface, GroupInterfaceCompositeInterface, DestroyableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_handleCost), do: PathFindingLayerInterface
+  def jparam_type(:jm_setTarget), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
 
 
   def jm_getEndGeographicMapCellPositionList(this) do

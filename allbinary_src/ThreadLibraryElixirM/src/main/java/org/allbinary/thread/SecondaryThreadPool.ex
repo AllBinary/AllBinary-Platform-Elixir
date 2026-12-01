@@ -15,9 +15,21 @@
 
 #This is mainly for network communications.
 defmodule SecondaryThreadPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ThreadPool
+  def jparam_type(:jm_runTask), do: J.Runnable
+  def jparam_type(:jm_startTask), do: J.Runnable
+  def jparam_type(:jm_completedTask), do: J.Runnable
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SecondaryThreadPool.jnew("Secondary", 1, ThreadPool.jstatic_NORMAL_PRIORITY()) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -62,7 +74,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Secondary
       _ = f
       JR.lset(f, :task, p_task)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :task)])]), :jm_appendlong, [:os.system_time(:millisecond)]), :jm_toString, []), this, JR.get(JR.get(this, :threadPoolStrings), :ADD_TASK)])
-        ThreadPool.jm_runTask(this, JR.lget(f, :task))
+        JR.scall(ThreadPool, :jm_runTask, [this, JR.lget(f, :task)])
     end)
   end
 

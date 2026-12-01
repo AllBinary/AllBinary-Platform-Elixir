@@ -14,9 +14,27 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule BaseGameBehavior do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: DemoGameBehavior
+  def jparam_type(:jm_pause), do: AllBinaryGameCanvas
+  def jparam_type(:jm_unPause), do: AllBinaryGameCanvas
+  def jparam_type(:jm_updateTouch), do: AllBinaryGameCanvas
+  def jparam_type(:jm_updateScreenButtonPaintable), do: AllBinaryGameCanvas
+  def jparam_type(:jm_setGameState), do: AllBinaryGameCanvas
+  def jparam_type(:jm_removeAllGameKeyInputListeners), do: AllBinaryGameCanvas
+  def jparam_type(:jm_updateEndGameProcessor), do: AllBinaryGameCanvas
+  def jparam_type(:jm_buildGame), do: AllBinaryGameCanvas
+  def jparam_type(:jm_run), do: AllBinaryGameCanvas
+  def jparam_type(_), do: nil
+
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGameBehavior.jnew() end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

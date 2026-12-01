@@ -14,11 +14,20 @@
 # package javax.microedition.lcdui
 
 defmodule NullImage do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_IMAGE_ARRAY(), do: JR.static_get(__MODULE__, :NULL_IMAGE_ARRAY, fn -> JR.anew(0, nil) end)
   def jstatic_set_NULL_IMAGE_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_IMAGE_ARRAY, value)
-def jstatic_NULL_IMAGE(), do: JR.static_get(__MODULE__, :NULL_IMAGE, fn -> Image.jnew() end)
+def jstatic_NULL_IMAGE(), do: JR.static_get(__MODULE__, :NULL_IMAGE, fn -> MidpImage.jnew() end)
   def jstatic_set_NULL_IMAGE(value), do: JR.static_put(__MODULE__, :NULL_IMAGE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

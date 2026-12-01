@@ -14,13 +14,15 @@
 # package org.allbinary.game.identification
 
 defmodule BasicGroupFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :NAME, nil)
     JR.put(this, :NO_SUCH_GROUP, nil)
@@ -32,12 +34,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.put(this, :ENEMY_ARRAY, nil)
     JR.put(this, :ENEMY_ON_LEVEL_ARRAY, nil)
     JR.put(this, :NONE_ARRAY, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :NAME, "GROUP_NAME")
         JR.put(this, :NO_SUCH_GROUP, "No Such Group: ")
-        JR.put(this, :GOOD, Group.jnew("Good Guys", JR.int16(0)))
-        JR.put(this, :ENEMY, Group.jnew("Bad Guys", JR.int16(1)))
-        JR.put(this, :ENEMY_ON_LEVEL, Group.jnew("Bad Guys on Level", JR.int16(2)))
-        JR.put(this, :NONE, Group.jnew("Not On A Team", JR.int16(3)))
+        JR.put(this, :GOOD, GameGroup.jnew("Good Guys", JR.int16(0)))
+        JR.put(this, :ENEMY, GameGroup.jnew("Bad Guys", JR.int16(1)))
+        JR.put(this, :ENEMY_ON_LEVEL, GameGroup.jnew("Bad Guys on Level", JR.int16(2)))
+        JR.put(this, :NONE, GameGroup.jnew("Not On A Team", JR.int16(3)))
         JR.put(this, :GOOD_ARRAY, JR.afrom([JR.get(this, :GOOD)]))
         JR.put(this, :ENEMY_ARRAY, JR.afrom([JR.get(this, :ENEMY)]))
         JR.put(this, :ENEMY_ON_LEVEL_ARRAY, JR.afrom([JR.get(this, :ENEMY), JR.get(this, :ENEMY_ON_LEVEL)]))

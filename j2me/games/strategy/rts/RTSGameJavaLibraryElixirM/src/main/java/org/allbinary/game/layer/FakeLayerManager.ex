@@ -13,15 +13,26 @@
 # package org.allbinary.game.layer
 
 defmodule FakeLayerManager do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: AllBinaryGameLayerManager
   def jinterfaces(), do: [GeographicMapCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :geographicMapInterfaceArray, nil)
+    JR.put(this, :cachedGeographicMapCellTypes, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :geographicMapInterfaceArray, nil)
-    JR.put(this, :cachedGeographicMapCellTypes, nil)
         JR.put(this, :geographicMapInterfaceArray, BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY())
         JR.put(this, :cachedGeographicMapCellTypes, GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY())
     nil

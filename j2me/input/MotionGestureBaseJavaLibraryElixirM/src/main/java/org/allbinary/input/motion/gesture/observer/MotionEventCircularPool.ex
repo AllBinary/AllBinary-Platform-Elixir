@@ -14,14 +14,24 @@
 # package org.allbinary.input.motion.gesture.observer
 
 defmodule MotionEventCircularPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getInstance), do: MotionGestureInput
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :MIN, 0)
+    JR.put(this, :eventPool, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :MIN, 0)
-    JR.put(this, :eventPool, nil)
         JR.put(this, :MIN, JR.call(JR.get(TouchMotionGestureFactory.jm_getInstance(), :LAST_MOTION), :jm_getId, []))
         JR.put(this, :eventPool, AllBinaryEventCircularPool.jnew((((JR.get(InputFactory.jm_getInstance(), :MAX) - 1)) - JR.get(this, :MIN))))
     nil

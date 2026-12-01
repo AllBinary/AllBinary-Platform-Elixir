@@ -14,13 +14,15 @@
 # package org.allbinary.logic.java.characters
 
 defmodule CharacterSetData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CharacterSetData.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :US_ASCII, nil)
     JR.put(this, :ISO_8859_1, nil)
@@ -28,6 +30,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Character
     JR.put(this, :UTF_16, nil)
     JR.put(this, :UTF_16BE, nil)
     JR.put(this, :UTF_16LE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :US_ASCII, "US-ASCII")
         JR.put(this, :ISO_8859_1, "ISO-8859-1")
         JR.put(this, :UTF_8, "UTF-8")

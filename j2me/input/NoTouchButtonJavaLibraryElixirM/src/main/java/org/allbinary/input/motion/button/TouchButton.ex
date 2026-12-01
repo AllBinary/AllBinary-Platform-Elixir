@@ -14,11 +14,14 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButton do
-  def jsuper(), do: Paintable
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: Paintable
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -31,6 +34,13 @@ defmodule TouchButton do
     JR.put(this, :cellPosition, nil)
     JR.put(this, :animationX, 0)
     JR.put(this, :animationY, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         
@@ -40,8 +50,8 @@ defmodule TouchButton do
         
         JR.put(this, :rectangle, RectangleFactory.jstatic_SINGLETON())
         
-        JR.put(this, :animationX, 0)
-        JR.put(this, :animationY, 0)
+        
+        
     nil
   end
 
@@ -96,7 +106,7 @@ defmodule TouchButton do
             JR.lset(f, :x, (JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []) * JR.call(JR.get(this, :cellPosition), :jm_getColumn, [])))
             JR.lset(f, :y, (JR.call(JR.get(this, :rawRectangle), :jm_getHeight, []) * JR.call(JR.get(this, :cellPosition), :jm_getRow, [])))
             JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
-            JR.put(this, :rectangle, Rectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.int32(JR.lget(f, :x) + JR.get(this, :xBorder)), JR.int32(JR.lget(f, :y) + JR.get(this, :yBorder))]), JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []), JR.call(JR.get(this, :rawRectangle), :jm_getHeight, [])))
+            JR.put(this, :rectangle, GameRectangle.jnew(JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.int32(JR.lget(f, :x) + JR.get(this, :xBorder)), JR.int32(JR.lget(f, :y) + JR.get(this, :yBorder))]), JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []), JR.call(JR.get(this, :rawRectangle), :jm_getHeight, [])))
             JR.lset(f, :point, JR.call(JR.get(this, :rectangle), :jm_getPoint, []))
             JR.put(this, :animationX, JR.call(JR.lget(f, :point), :jm_getX, []))
             JR.put(this, :animationY, JR.call(JR.lget(f, :point), :jm_getY, []))

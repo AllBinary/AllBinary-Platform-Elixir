@@ -14,15 +14,27 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule BasicMenuInputProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: PlayerGameInput
   def jinterfaces(), do: [BaseMotionGestureEventListener]
+  def jparam_type(:jm_onMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_onScrolledMotionGestureEvent), do: MotionGestureEvent
+  def jparam_type(:jm_setCanvas), do: MyCanvas
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :motionGestureEventList, nil)
+    JR.put(this, :canvas, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :motionGestureEventList, nil)
-    JR.put(this, :canvas, nil)
         JR.put(this, :motionGestureEventList, BasicArrayListD.jnew())
         JR.put(this, :canvas, NullCanvas.jstatic_NULL_CANVAS())
     nil

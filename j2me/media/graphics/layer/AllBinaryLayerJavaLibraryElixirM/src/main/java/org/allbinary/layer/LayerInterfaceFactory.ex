@@ -14,17 +14,27 @@
 # package org.allbinary.layer
 
 defmodule LayerInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_add), do: LayerInterfaceFactoryInterface
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> LayerInterfaceFactory.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :list, nil)
+    JR.put(this, :HASHTABLE_LABEL, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :list, nil)
-    JR.put(this, :HASHTABLE_LABEL, nil)
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :list, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         JR.put(this, :HASHTABLE_LABEL, "Hashtable: ")

@@ -14,16 +14,26 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonsPaintable do
-  def jsuper(), do: Paintable
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: Paintable
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :foregroundBasicColor, nil)
     JR.put(this, :foregroundColor, 0)
     JR.put(this, :basicSetColorUtil, nil)
     JR.put(this, :touchButtonFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())

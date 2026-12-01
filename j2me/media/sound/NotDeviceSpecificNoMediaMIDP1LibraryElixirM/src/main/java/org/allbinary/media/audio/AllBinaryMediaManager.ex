@@ -15,9 +15,18 @@
 
 #NotDeviceSpecificNoMediaMIDP1Library
 defmodule AllBinaryMediaManager do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(_), do: nil
+
 def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaManagerNoMediaMIDP1" end)
   def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

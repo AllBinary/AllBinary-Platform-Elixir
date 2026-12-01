@@ -14,7 +14,17 @@
 # package org.allbinary.game.ag.layer.hud.basic.score
 
 defmodule ScoreHudWidget do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: NumberStringHud
+  def jparam_type(:jm_updateMeasurement), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -68,7 +78,7 @@ defmodule ScoreHudWidget do
       JR.lset(f, :graphics, p_graphics)
         JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
         JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * 5))
-        NumberStringHud.jm_updateMeasurement(this, JR.lget(f, :graphics))
+        JR.scall(NumberStringHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
     end)
   end
 end

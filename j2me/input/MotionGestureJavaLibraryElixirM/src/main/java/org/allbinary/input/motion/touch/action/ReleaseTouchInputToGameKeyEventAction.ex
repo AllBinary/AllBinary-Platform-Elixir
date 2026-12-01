@@ -14,15 +14,24 @@
 # package org.allbinary.input.motion.touch.action
 
 defmodule ReleaseTouchInputToGameKeyEventAction do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: GameKeyCompleteMotionGestureInputEvent
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NONE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NONE, nil)
         JR.put(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
     nil
   end

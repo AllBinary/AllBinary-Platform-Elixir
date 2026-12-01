@@ -14,9 +14,19 @@
 # package org.allbinary.emulator.swt
 
 defmodule SWTRunnableProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: SWTProcessor
+  def jparam_type(:jm_process), do: Display
+  def jparam_type(_), do: nil
+
 def jstatic_instanceR(), do: JR.static_get(__MODULE__, :instanceR, fn -> SWTRunnableProcessor.jnew() end)
   def jstatic_set_instanceR(value), do: JR.static_put(__MODULE__, :instanceR, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

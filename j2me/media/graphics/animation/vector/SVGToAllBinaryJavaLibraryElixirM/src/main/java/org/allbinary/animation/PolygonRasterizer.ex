@@ -2,9 +2,21 @@
 # package org.allbinary.animation
 
 defmodule PolygonRasterizer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PolygonRasterizer.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -48,9 +60,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PolygonRa
         JR.lset(f, :pointCount, PathParser.jm_parsePath(JR.lget(f, :svgPath), JR.lget(f, :pathX), JR.lget(f, :pathY), JR.alength(JR.lget(f, :pathX))))
         JR.lset(f, :i, 0)
         JR.jfor(fn -> (JR.lget(f, :i) < JR.alength(JR.lget(f, :pixelBuffer))) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-            JR.aset(JR.lget(f, :pixelBuffer), JR.lget(f, :i), 0xFFFFFFFF)
+            JR.aset(JR.lget(f, :pixelBuffer), JR.lget(f, :i), JR.int32(0xFFFFFFFF))
         end)
-        JR.call(PolygonRasterizer.jm_getInstance(), :jm_fillPolygon, [JR.lget(f, :pathX), JR.lget(f, :pathY), JR.lget(f, :pointCount), JR.lget(f, :pixelBuffer), JR.lget(f, :width), JR.lget(f, :height), 0xFFFF00FF])
+        JR.call(PolygonRasterizer.jm_getInstance(), :jm_fillPolygon, [JR.lget(f, :pathX), JR.lget(f, :pathY), JR.lget(f, :pointCount), JR.lget(f, :pixelBuffer), JR.lget(f, :width), JR.lget(f, :height), JR.int32(0xFFFF00FF)])
         throw({:jreturn, JR.lget(f, :pixelBuffer)})
     end)
   end

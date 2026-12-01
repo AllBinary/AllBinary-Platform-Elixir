@@ -14,13 +14,16 @@
 # package org.allbinary.game.combat.damage
 
 defmodule PtsDamageFloaters do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: DamageFloaters
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
 def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorArrayIndexer, fn -> BasicColorArrayIndexer.jnew(JR.afrom([JR.get(BasicColorFactory.jm_getInstance(), :WHITE), JR.get(BasicColorFactory.jm_getInstance(), :RED), JR.get(BasicColorFactory.jm_getInstance(), :YELLOW), JR.get(BasicColorFactory.jm_getInstance(), :BLUE)])) end)
   def jstatic_set_basicColorArrayIndexer(value), do: JR.static_put(__MODULE__, :basicColorArrayIndexer, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :basicSetColorUtil, nil)
     JR.put(this, :layerInterface, nil)
@@ -30,6 +33,13 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :primitiveLongUtil, nil)
     JR.put(this, :myRandomFactory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
         
         JR.put(this, :lastDamage, JR.anew(5, 0, "I"))

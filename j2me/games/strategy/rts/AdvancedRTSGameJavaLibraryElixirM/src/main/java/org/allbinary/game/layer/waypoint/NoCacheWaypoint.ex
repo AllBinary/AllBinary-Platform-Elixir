@@ -14,14 +14,33 @@
 # package org.allbinary.game.layer.waypoint
 
 defmodule NoCacheWaypoint do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: WaypointBase
   def jinterfaces(), do: [BuildingEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
+  def jparam_type(:jm_getPathsListFromCacheOnly), do: GeographicMapCellPosition
+  def jparam_type(:jm_getPathsListRunnable), do: GeographicMapCellPosition
+  def jparam_type(:jm_getEndGeographicMapCellPosition), do: GeographicMapCellPosition
+  def jparam_type(:jm_createPaths), do: GeographicMapCellPosition
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onBuildingEvent), do: RTSLayerEvent
+  def jparam_type(:jm_visit), do: PathFindingLayerInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :ownerLayer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :ownerLayer, nil)
         
     nil
   end
@@ -52,7 +71,7 @@ defmodule NoCacheWaypoint do
       f = JR.frame()
       _ = f
       JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        WaypointBase.jm_setAllBinaryGameLayerManager(this, JR.lget(f, :allBinaryGameLayerManager))
+        JR.scall(WaypointBase, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
     end)
   end
 

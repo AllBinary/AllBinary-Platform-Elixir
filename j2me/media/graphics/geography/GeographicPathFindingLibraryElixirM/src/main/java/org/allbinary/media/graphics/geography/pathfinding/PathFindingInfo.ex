@@ -14,19 +14,33 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathFindingInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathFindingInfoInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addStartPathFindingNode), do: PathFindingNode
+  def jparam_type(:jm_addEndPathFindingNode), do: PathFindingNode
+  def jparam_type(:jm_setPathFinder), do: GeographicPathFinderBase
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PATH_FINDING_INFO(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_INFO, fn -> PathFindingInfo.jnew(PathFindingNodeCostInfoFactoryBase.jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])) end)
   def jstatic_set_NULL_PATH_FINDING_INFO(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_INFO, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jdefaults(this) do
     _ = this
     JR.put(this, :pathFinder, nil)
     JR.put(this, :startPathFindingNodeList, nil)
     JR.put(this, :endPathFindingNodeList, nil)
     JR.put(this, :pathFindingNodeCostInfoFactoryInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :pathFinder, GeographicPathFinderBase.jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE())
         
         

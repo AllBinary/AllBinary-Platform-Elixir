@@ -14,15 +14,25 @@
 # package org.allbinary.logic.system.hardware
 
 defmodule HardwareFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getInstance), do: OperatingSystemInterface
+  def jparam_type(_), do: nil
+
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HardwareFactory.jnew() end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :SINGLETON, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :SINGLETON, nil)
         JR.put(this, :SINGLETON, NoHardware.jm_getInstance())
     nil
   end

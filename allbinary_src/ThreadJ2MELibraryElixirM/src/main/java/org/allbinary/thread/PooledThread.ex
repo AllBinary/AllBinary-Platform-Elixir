@@ -14,17 +14,26 @@
 # package org.allbinary.thread
 
 defmodule PooledThread do
-  def jsuper(), do: J.Thread
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: J.Thread
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :threadObjectUtil, nil)
     JR.put(this, :threadPool, nil)
     JR.put(this, :INTERRUPT_EXCEPTION, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())

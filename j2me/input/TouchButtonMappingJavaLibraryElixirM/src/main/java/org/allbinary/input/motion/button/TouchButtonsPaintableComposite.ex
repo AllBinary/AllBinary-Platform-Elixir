@@ -14,12 +14,16 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonsPaintableComposite do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: ProcessPaintable
   def jinterfaces(), do: [CompleteMotionGestureInputEventListenerInterface]
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onCompleteMotionGestureInputEvent), do: CompleteMotionGestureInputEvent
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
@@ -31,6 +35,13 @@ defmodule TouchButtonsPaintableComposite do
     JR.put(this, :RELEASE, nil)
     JR.put(this, :FAST_REPEAT, nil)
     JR.put(this, :IGNORE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
         

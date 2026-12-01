@@ -14,14 +14,25 @@
 # package org.allbinary.game.displayable.canvas
 
 defmodule PreGameLockablePaintable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: LockablePaintable
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :halfWidth, 0)
+    JR.put(this, :paintableForm, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :halfWidth, 0)
-    JR.put(this, :paintableForm, nil)
         
         
     nil
@@ -43,7 +54,7 @@ defmodule PreGameLockablePaintable do
         LockablePaintable.jinit(this, JR.lget(f, :lockedIndex))
         PreGameLockablePaintable.jinitfields(this)
         JR.put(this, :paintableForm, JR.lget(f, :paintableForm))
-        JR.put(this, :halfWidth, (JR.call(JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_getWithKey, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getWidth, []) / 2))
+        JR.put(this, :halfWidth, JR.divide(JR.call(JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_getWithKey, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getWidth, []), 2))
     end)
   end
 
@@ -58,7 +69,7 @@ defmodule PreGameLockablePaintable do
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         if (JR.call(LockedUtil.jm_getInstance(), :jm_isLocked, []) && (JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getSelectedIndex, []) >= JR.call(this, :jm_getLockedIndex, []))) do
-            JR.call(JR.call(this, :jm_getAnimation, []), :jm_paintXY, [JR.lget(f, :graphics), (JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDx, []) - JR.get(this, :halfWidth)), (JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDy, []) + 34)])
+            JR.call(JR.call(this, :jm_getAnimation, []), :jm_paintXY, [JR.lget(f, :graphics), (JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDx, []) - JR.get(this, :halfWidth)), JR.add(JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDy, []), 34)])
         end
     end)
   end

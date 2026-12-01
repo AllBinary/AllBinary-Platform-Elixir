@@ -14,8 +14,13 @@
 # package org.allbinary.layer.event
 
 defmodule ScrollMapEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jparam_type(:jm_onMoveEvent), do: ScrollMapEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onMoveEvent(this, p_layerManagerEvent) do

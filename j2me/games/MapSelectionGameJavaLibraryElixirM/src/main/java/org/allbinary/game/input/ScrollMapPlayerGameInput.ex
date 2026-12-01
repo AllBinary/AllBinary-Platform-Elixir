@@ -14,11 +14,16 @@
 # package org.allbinary.game.input
 
 defmodule ScrollMapPlayerGameInput do
-  def jsuper(), do: PlayerGameInput
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jsuper(), do: PlayerGameInput
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_processInput), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :inputProcessorArray, nil)
     JR.put(this, :border, 0)
@@ -28,13 +33,20 @@ defmodule ScrollMapPlayerGameInput do
     JR.put(this, :maxBottom, 0)
     JR.put(this, :maxRight, 0)
     JR.put(this, :scrollMapEvent, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         JR.put(this, :border, 150)
         
         JR.put(this, :isSingleKeyProcessing, (JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_REPEAT_PRESS)]) || JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_PRESS)])))
         
-        JR.put(this, :maxBottom, 0)
-        JR.put(this, :maxRight, 0)
+        
+        
         JR.put(this, :scrollMapEvent, ScrollMapEvent.jnew(this))
     nil
   end
@@ -128,7 +140,7 @@ defmodule ScrollMapPlayerGameInput do
         else
             if (JR.lget(f, :anchor) == Graphics.jstatic_VCENTER()) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Center", this, "scrollY"])
-            JR.lset(f, :diffY, (((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))) / 2))
+            JR.lset(f, :diffY, JR.divide(((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))), 2))
             JR.call(this, :jm_move, [0, JR.lget(f, :diffY)])
         else
             throw({:jexception, JR.exception("Exception", "No Such Anchor Supported")})
@@ -159,7 +171,7 @@ defmodule ScrollMapPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :y, (-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) + 10))
+        JR.lset(f, :y, JR.add(-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []), 10))
         if JR.call(this, :jm_keepOnMapMaxY, [JR.lget(f, :y)]) do
             JR.call(this, :jm_move, [0, 10])
         end
@@ -172,7 +184,7 @@ defmodule ScrollMapPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :x, (JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) + 10))
+        JR.lset(f, :x, JR.add(JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []), 10))
         if JR.call(this, :jm_keepOnMapMinX, [JR.lget(f, :x)]) do
             JR.call(this, :jm_move, [10, 0])
         end
@@ -259,7 +271,7 @@ defmodule ScrollMapPlayerGameInput do
         if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
             throw({:jreturn, (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))})
         else
-            throw({:jreturn, ((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, [])) + JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellHeight, []))})
+            throw({:jreturn, JR.add((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, [])), JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellHeight, []))})
         end
     end)
   end
@@ -275,7 +287,7 @@ defmodule ScrollMapPlayerGameInput do
         if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
             throw({:jreturn, (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []))})
         else
-            throw({:jreturn, ((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])) + JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellWidth, []))})
+            throw({:jreturn, JR.add((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])), JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellWidth, []))})
         end
     end)
   end

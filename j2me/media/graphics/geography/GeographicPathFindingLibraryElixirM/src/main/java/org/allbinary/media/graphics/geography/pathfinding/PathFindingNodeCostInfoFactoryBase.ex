@@ -14,10 +14,21 @@
 # package org.allbinary.media.graphics.geography.pathfinding
 
 defmodule PathFindingNodeCostInfoFactoryBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathFindingNodeCostInfoFactoryBaseInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, fn -> PathFindingNodeCostInfoFactoryBase.jnew() end)
   def jstatic_set_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()

@@ -14,12 +14,15 @@
 # package org.allbinary.animation.image
 
 defmodule BaseImageAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :animationFactoryImageScaleUtil, nil)
     JR.put(this, :image, nil)
@@ -27,6 +30,13 @@ defmodule BaseImageAnimationFactory do
     JR.put(this, :sequenceArray, nil)
     JR.put(this, :animationFactoryInitializationVisitor, nil)
     JR.put(this, :scaleProperties, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         JR.put(this, :animationFactoryImageScaleUtil, AnimationFactoryImageScaleUtil.jm_getInstance())
         
         
@@ -158,7 +168,7 @@ defmodule BaseImageAnimationFactory do
         JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
         JR.lset(f, :commonLabels, CommonLabels.jm_getInstance())
         JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JObject.jm_toString(this)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(JObject, :jm_toString, [this])])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :HEIGHT_LABEL)])
         JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.get(this, :image), :jm_getHeight, []))])
         JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])

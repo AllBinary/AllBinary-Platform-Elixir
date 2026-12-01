@@ -14,13 +14,23 @@
 # package org.allbinary.physics.movement
 
 defmodule DelayedConstantVelocityMovement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicConstantVelocityMovement
+  def jparam_type(:jm_process), do: AllBinaryGameLayer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :timeDelayHelper, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :timeDelayHelper, nil)
         JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(60))
     nil
   end
@@ -66,7 +76,7 @@ defmodule DelayedConstantVelocityMovement do
       _ = f
       JR.lset(f, :layer, p_layer)
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
-            BasicConstantVelocityMovement.jm_process(this, JR.lget(f, :layer))
+            JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
         end
     end)
   end

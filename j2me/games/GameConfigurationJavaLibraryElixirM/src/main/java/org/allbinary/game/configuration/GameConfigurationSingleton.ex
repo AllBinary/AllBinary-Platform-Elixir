@@ -14,16 +14,27 @@
 # package org.allbinary.game.configuration
 
 defmodule GameConfigurationSingleton do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: JObject
+  def jparam_type(:jm_getInstanceByName), do: String
+  def jparam_type(:jm_add), do: GameConfiguration
+  def jparam_type(_), do: nil
+
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameConfigurationSingleton.jnew() end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :list, nil)
+    JR.put(this, :hashtable, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :list, nil)
-    JR.put(this, :hashtable, nil)
         
         
     nil

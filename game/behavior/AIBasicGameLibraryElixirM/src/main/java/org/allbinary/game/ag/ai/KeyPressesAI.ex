@@ -14,14 +14,24 @@
 # package org.allbinary.game.ag.ai
 
 defmodule KeyPressesAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
   def jsuper(), do: BasicAI
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :on, false)
+    JR.put(this, :keys, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :on, false)
-    JR.put(this, :keys, nil)
         JR.put(this, :on, true)
         
     nil
@@ -63,7 +73,7 @@ defmodule KeyPressesAI do
         if JR.get(this, :on) do
             JR.lset(f, :index, 0)
             JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :keys))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                BasicAI.jm_processKeyAI(this, JR.call(JR.aget(JR.get(this, :keys), JR.lget(f, :index)), :jm_intValue, []))
+                JR.scall(BasicAI, :jm_processKeyAI, [this, JR.call(JR.aget(JR.get(this, :keys), JR.lget(f, :index)), :jm_intValue, [])])
             end)
         end
     end)
