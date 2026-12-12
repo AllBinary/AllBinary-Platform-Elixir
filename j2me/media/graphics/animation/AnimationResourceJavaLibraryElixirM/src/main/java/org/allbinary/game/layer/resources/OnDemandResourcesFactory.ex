@@ -17,6 +17,8 @@ defmodule OnDemandResourcesFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,23 +47,14 @@ defmodule OnDemandResourcesFactory do
 
 
   def jm_size(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_remove(this, p_layerId) when is_integer(p_layerId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerId, p_layerId)
-        throw({:jreturn, OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES()})
-    end)
+    _ = this
+    OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES()
   end
 end
 

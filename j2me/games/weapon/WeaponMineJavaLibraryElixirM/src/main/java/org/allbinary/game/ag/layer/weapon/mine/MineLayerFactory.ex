@@ -18,6 +18,8 @@ defmodule MineLayerFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,21 +48,16 @@ defmodule MineLayerFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :viewPositionFactoryInterface, p_viewPositionFactoryInterface)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :viewPositionFactoryInterface, JR.lget(f, :viewPositionFactoryInterface))
+        JR.put(this, :viewPositionFactoryInterface, p_viewPositionFactoryInterface)
     end)
   end
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MineLayer.jnew(JR.call(JR.get(this, :viewPositionFactoryInterface), :jm_getInstance, []))})
-    end)
+    _ = this
+    MineLayer.jnew(JR.call(JR.get(this, :viewPositionFactoryInterface), :jm_getInstance, []))
   end
 end
 

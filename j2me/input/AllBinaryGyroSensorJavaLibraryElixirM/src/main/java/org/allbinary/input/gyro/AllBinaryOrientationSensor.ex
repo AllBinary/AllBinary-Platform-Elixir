@@ -17,6 +17,8 @@ defmodule AllBinaryOrientationSensor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinarySensor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setCompleteMotionGestureInputEventListener), do: CompleteMotionGestureInputEventListenerInterface
   def jparam_type(_), do: nil
 
@@ -43,10 +45,8 @@ def jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR(), do: JR.static_get(__MODULE__, :
   def jm_setCompleteMotionGestureInputEventListener(this, p_completeMotionGestureInputEventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :completeMotionGestureInputEventListenerInterface, p_completeMotionGestureInputEventListenerInterface)
-        JR.put(this, :listener, JR.lget(f, :completeMotionGestureInputEventListenerInterface))
+      _ = nil
+        JR.put(this, :listener, p_completeMotionGestureInputEventListenerInterface)
     end)
   end
 
@@ -71,8 +71,7 @@ def jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR(), do: JR.static_get(__MODULE__, :
   def jm_getOrientation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end

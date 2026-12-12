@@ -17,6 +17,9 @@ defmodule IndexedAnimationToImageArrayUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 3), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,19 +49,18 @@ defmodule IndexedAnimationToImageArrayUtil do
 
   def jm_getInstance(p_width, p_height, p_sequentialAnimationInterface) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :sequentialAnimationInterface, p_sequentialAnimationInterface)
-        JR.lset(f, :size, JR.call(JR.lget(f, :sequentialAnimationInterface), :jm_getAnimationSize, []))
-        JR.lset(f, :imageArray, JR.anew(JR.lget(f, :size), nil))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :sequentialAnimationInterface), :jm_setFrame, [JR.lget(f, :index)])
-            JR.aset(JR.lget(f, :imageArray), JR.lget(f, :index), JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceWH, [JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :sequentialAnimationInterface)]))
-        end)
-        throw({:jreturn, JR.lget(f, :imageArray)})
+      _ = nil
+        l_size = JR.call(p_sequentialAnimationInterface, :jm_getAnimationSize, [])
+        l_imageArray = JR.anew(l_size, nil)
+        (jloop_n65757 = fn jloop_n65757, l_index ->
+          if (l_index < l_size) do
+            JR.call(p_sequentialAnimationInterface, :jm_setFrame, [l_index])
+            JR.aset(l_imageArray, l_index, JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceWH, [p_width, p_height, p_sequentialAnimationInterface]))
+            jloop_n65757.(jloop_n65757, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65757.(jloop_n65757, 0))
+        throw({:jreturn, l_imageArray})
     end)
   end
 end

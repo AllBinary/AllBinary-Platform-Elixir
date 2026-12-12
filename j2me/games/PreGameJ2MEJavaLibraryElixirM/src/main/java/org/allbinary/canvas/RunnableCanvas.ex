@@ -18,6 +18,8 @@ defmodule RunnableCanvas do
 
   def jsuper(), do: MyCanvas
   def jinterfaces(), do: [RunnableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_setThread), do: J.Thread
   def jparam_type(_), do: nil
@@ -88,17 +90,14 @@ defmodule RunnableCanvas do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :childNameList, p_childNameList)
-      JR.lset(f, :hasParam, p_hasParam)
-        MyCanvas.jinit(this, JR.get(CommonStrings.jm_getInstance(), :UNKNOWN), JR.lget(f, :childNameList))
+        MyCanvas.jinit(this, JR.get(CommonStrings.jm_getInstance(), :UNKNOWN), p_childNameList)
         RunnableCanvas.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["RunnableCanvas delay: "]), :jm_appendint, [JR.int32(JR.get(JR.get(this, :loopTimeHelper), :delay))]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.put(this, :runnableCanvasRefreshHelper, RunnableCanvasRefreshHelper.jnew(this))
-        if (JR.lget(f, :commandListener) != nil) do
-            JR.call(this, :jm_initCommands, [JR.lget(f, :commandListener)])
+        if (p_commandListener != nil) do
+            JR.call(this, :jm_initCommands, [p_commandListener])
         else
-            if JR.lget(f, :hasParam) do
+            if p_hasParam do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["commandListener was null", this, "initCommands"])
         end
         end
@@ -109,9 +108,7 @@ defmodule RunnableCanvas do
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this, "initCommands"])
     end)
   end
@@ -120,8 +117,7 @@ defmodule RunnableCanvas do
   def jm_isMainCanvas(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getCustomCommandListener, []) != nil) do
             throw({:jreturn, true})
         else
@@ -134,10 +130,8 @@ defmodule RunnableCanvas do
   def jm_setThread(this, p_thread) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :thread, p_thread)
-        JR.put(this, :thread, JR.lget(f, :thread))
+      _ = nil
+        JR.put(this, :thread, p_thread)
     end)
   end
 
@@ -145,15 +139,13 @@ defmodule RunnableCanvas do
   def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :running, p_running)
-        JR.put(this, :running, JR.lget(f, :running))
+      _ = nil
+        JR.put(this, :running, p_running)
         if !JR.get(this, :running) do
             JR.put(this, :thread, NullThread.jstatic_NULL_THREAD())
-            (
+            JR.synchronized(this, fn ->
                 JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [this])
-            )
+            end)
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :IS_RUNNING)]), :jm_appendboolean, [JR.get(this, :running)]), :jm_toString, []), this, JR.get(this, :SET_RUNNING)])
     end)
@@ -165,21 +157,20 @@ defmodule RunnableCanvas do
   def jm_isRunning(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :thread) == JR.get(this, :currentThread)) do
             throw({:jreturn, JR.get(this, :running)})
         else
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :THREAD)])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :THREAD)])
             if (JR.get(this, :thread) != nil) do
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :thread), :jm_toString, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :thread), :jm_toString, [])])
             end
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :NOT_EQUAL)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :NOT_EQUAL)])
             if (JR.get(this, :currentThread) != nil) do
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :currentThread)])])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :currentThread)])])
             end
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(this, :IS_RUNNING)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :IS_RUNNING)])
             throw({:jreturn, false})
         end
     end)
@@ -187,23 +178,17 @@ defmodule RunnableCanvas do
 
 
   def jm_getLoopTimeHelperP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :loopTimeHelper)})
-    end)
+    _ = this
+    JR.get(this, :loopTimeHelper)
   end
 
 
   def jm_setWait(this, p_wait) when is_integer(p_wait) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :wait, p_wait)
-        JR.put(JR.get(this, :loopTimeHelper), :delay, JR.lget(f, :wait))
-        JR.put(this, :pauseWait, JR.int64(JR.lget(f, :wait) * 3))
+      _ = nil
+        JR.put(JR.get(this, :loopTimeHelper), :delay, p_wait)
+        JR.put(this, :pauseWait, JR.int64(p_wait * 3))
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["setWait - delay: "]), :jm_appendint, [JR.int32(JR.get(JR.get(this, :loopTimeHelper), :delay))]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
     end)
   end
@@ -212,20 +197,15 @@ defmodule RunnableCanvas do
 
 
   def jm_getWait(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(JR.get(this, :loopTimeHelper), :delay)})
-    end)
+    _ = this
+    JR.get(JR.get(this, :loopTimeHelper), :delay)
   end
 
 
   def jm_setCurrentThread(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :currentThread, J.Thread.jm_currentThread())
     end)
   end
@@ -234,8 +214,7 @@ defmodule RunnableCanvas do
   def jm_setCurrentThreadFake(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :currentThread, JR.get(this, :thread))
     end)
   end
@@ -260,12 +239,11 @@ defmodule RunnableCanvas do
   def jm_stopWaiting(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :notified, true)
-        (
+        JR.synchronized(this, fn ->
             JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [this])
-        )
+        end)
         JR.call(this, :jm_repaint, [])
     end)
   end
@@ -274,12 +252,10 @@ defmodule RunnableCanvas do
   def jm_waitOnNotify(this, p_wait) when is_integer(p_wait) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :wait, p_wait)
+      _ = nil
         if !JR.get(this, :notified) do
-            if (JR.lget(f, :wait) > 0) do
-                JR.call(JR.get(this, :threadObjectUtil), :jm_waitObjectFor, [this, JR.lget(f, :wait)])
+            if (p_wait > 0) do
+                JR.call(JR.get(this, :threadObjectUtil), :jm_waitObjectFor, [this, p_wait])
             else
                 JR.call(JR.get(this, :threadObjectUtil), :jm_waitObject, [this])
             end
@@ -293,30 +269,23 @@ defmodule RunnableCanvas do
   def jm_processSleep(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         J.Thread.jm_sleep(JR.get(this, :pauseWait))
     end)
   end
 
 
   def jm_isPausable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_processGameSleep(this, p_sleep) when is_integer(p_sleep) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sleep, p_sleep)
-        J.Thread.jm_sleep(JR.lget(f, :sleep))
+      _ = nil
+        J.Thread.jm_sleep(p_sleep)
     end)
   end
 
@@ -330,47 +299,42 @@ defmodule RunnableCanvas do
       _ = f
         JR.call(JR.get(this, :runnableCanvasRefreshHelper), :jm_process, [])
         if JR.call(this, :jm_isPaused, []) do
-            JR.lset(f, :stringMaker, StringMaker.jnew())
+            l_stringMaker = StringMaker.jnew()
             if (JR.call(this, :jm_isRunning, []) && !JR.call(this, :jm_isSingleThread, [])) do
-                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                JR.lset(f, :currentTimeMillis, JR.call(JR.get(this, :systemWrapper), :jm_currentTimeMillis, []))
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(this, :START_PAUSE)]), :jm_appendlong, [JR.lget(f, :currentTimeMillis)]), :jm_append, [JR.get(this, :PAUSE_SLEEP)]), :jm_appendlong, [JR.get(this, :pauseWait)]), :jm_toString, []), this, JR.get(this, :PROCESS_LOOP_SLEEP)])
+                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                l_currentTimeMillis = JR.call(JR.get(this, :systemWrapper), :jm_currentTimeMillis, [])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :START_PAUSE)]), :jm_appendlong, [l_currentTimeMillis]), :jm_append, [JR.get(this, :PAUSE_SLEEP)]), :jm_appendlong, [JR.get(this, :pauseWait)]), :jm_toString, []), this, JR.get(this, :PROCESS_LOOP_SLEEP)])
                 JR.jwhile(fn -> ((JR.call(this, :jm_isPaused, []) && JR.call(this, :jm_isRunning, [])) && !JR.call(this, :jm_isSingleThread, [])) end, fn ->
                     JR.call(this, :jm_processSleep, [])
                     if !JR.call(this, :jm_isPausable, []) do
-                        JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(this, :END_PAUSE)]), :jm_appendlong, [JR.lget(f, :currentTimeMillis)]), :jm_toString, []), this, JR.get(this, :PROCESS_LOOP_SLEEP)])
+                        JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :END_PAUSE)]), :jm_appendlong, [l_currentTimeMillis]), :jm_toString, []), this, JR.get(this, :PROCESS_LOOP_SLEEP)])
                         throw({:jreturn, nil})
                     end
                 end)
             end
         end
         JR.lset(f, :elapsedTime, JR.call(JR.get(this, :loopTimeHelper), :jm_getElapsedTNT, []))
-        JR.lset(f, :wait, JR.get(JR.get(this, :loopTimeHelper), :delay))
-        if (JR.lget(f, :elapsedTime) > JR.lget(f, :wait)) do
-            JR.lset(f, :elapsedTime, JR.lget(f, :wait))
+        l_wait = JR.get(JR.get(this, :loopTimeHelper), :delay)
+        if (JR.lget(f, :elapsedTime) > l_wait) do
+            JR.lset(f, :elapsedTime, l_wait)
         else
-            JR.call(this, :jm_processGameSleep, [JR.int64(JR.lget(f, :wait) - JR.lget(f, :elapsedTime))])
+            JR.call(this, :jm_processGameSleep, [JR.int64(l_wait - JR.lget(f, :elapsedTime))])
         end
     end)
   end
 
 
   def jm_isSingleThread(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_run(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setCurrentThread, [])
     end)
   end
@@ -379,20 +343,15 @@ defmodule RunnableCanvas do
   def jm_end2(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

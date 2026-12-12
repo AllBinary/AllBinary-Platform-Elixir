@@ -45,8 +45,7 @@ defmodule NullJ2SEControl do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :type, p_type)
-        Control.jinit(this, JR.lget(f, :type))
+        Control.jinit(this, p_type)
         NullJ2SEControl.jinitfields(this)
     end)
   end

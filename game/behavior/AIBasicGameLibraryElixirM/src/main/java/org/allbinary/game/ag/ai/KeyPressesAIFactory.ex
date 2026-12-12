@@ -18,6 +18,8 @@ defmodule KeyPressesAIFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,16 +50,12 @@ defmodule KeyPressesAIFactory do
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :isSingleKeyProcessing, JR.call(InputFeatureFactory.jm_getInstance(), :jm_isSingleKeyProcessing, []))
-        if JR.lget(f, :isSingleKeyProcessing) do
-            throw({:jreturn, KeyPressesAI.jnew(JR.lget(f, :hashtable), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
+      _ = nil
+        l_isSingleKeyProcessing = JR.call(InputFeatureFactory.jm_getInstance(), :jm_isSingleKeyProcessing, [])
+        if l_isSingleKeyProcessing do
+            throw({:jreturn, KeyPressesAI.jnew(p_hashtable, p_ownerLayerInterface, p_gameInput)})
         else
-            throw({:jreturn, MultiKeyPressesAI.jnew(JR.lget(f, :hashtable), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
+            throw({:jreturn, MultiKeyPressesAI.jnew(p_hashtable, p_ownerLayerInterface, p_gameInput)})
         end
     end)
   end

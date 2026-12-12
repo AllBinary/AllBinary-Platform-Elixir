@@ -17,6 +17,9 @@ defmodule ArtificialIntelligenceInterfaceFactoryInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceFromCollection), do: ABHashtable
   def jparam_type(:jm_add), do: ArtificialIntelligenceInterfaceFactoryInterface
   def jparam_type(_), do: nil
@@ -53,32 +56,25 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Artific
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :list, BasicArrayListD.jnew())
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jstatic_SINGLETON()})
-    end)
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jstatic_SINGLETON()
   end
 
 
   def jm_getInstanceFromCollection(this, p_hashtable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-        JR.lset(f, :typeInteger, JR.call(JR.lget(f, :hashtable), :jm_get, [BasicAI.jstatic_ID()]))
-        JR.lset(f, :type, JR.call(JR.lget(f, :typeInteger), :jm_intValue, []))
-        JR.lset(f, :artificialIntelligenceInterfaceFactoryInterface, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.int32(JR.lget(f, :type) - 1)))
-        throw({:jreturn, JR.lget(f, :artificialIntelligenceInterfaceFactoryInterface)})
+      _ = nil
+        l_typeInteger = JR.call(p_hashtable, :jm_get, [BasicAI.jstatic_ID()])
+        l_type = JR.call(l_typeInteger, :jm_intValue, [])
+        l_artificialIntelligenceInterfaceFactoryInterface = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.int32(l_type - 1))
+        throw({:jreturn, l_artificialIntelligenceInterfaceFactoryInterface})
     end)
   end
 
@@ -86,10 +82,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Artific
   def jm_add(this, p_artificialIntelligenceInterfaceFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :artificialIntelligenceInterfaceFactoryInterface, p_artificialIntelligenceInterfaceFactoryInterface)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :artificialIntelligenceInterfaceFactoryInterface)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_artificialIntelligenceInterfaceFactoryInterface])
     end)
   end
 end

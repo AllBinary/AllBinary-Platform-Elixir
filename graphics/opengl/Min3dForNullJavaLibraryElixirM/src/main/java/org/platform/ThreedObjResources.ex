@@ -53,25 +53,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreedObj
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ThreedObjResources.jstatic_instance()})
-    end)
+    ThreedObjResources.jstatic_instance()
   end
 
 
   def jm_get(this, p_resourceName) when (is_binary(p_resourceName) or is_nil(p_resourceName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resourceName, p_resourceName)
-        JR.lset(f, :resourceName2, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :resourceName)]))
-        if (JR.lget(f, :resourceName2) != nil) do
-            throw({:jreturn, JR.lget(f, :resourceName2)})
+      _ = nil
+        l_resourceName2 = JR.call(JR.get(this, :hashtable), :jm_get, [p_resourceName])
+        if (l_resourceName2 != nil) do
+            throw({:jreturn, l_resourceName2})
         end
-        throw({:jreturn, JR.lget(f, :resourceName)})
+        throw({:jreturn, p_resourceName})
     end)
   end
 end

@@ -18,6 +18,9 @@ defmodule Life do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [LifeInterface]
+  def jstatic_method?(:jm_createLife, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_createLife() end)
@@ -67,37 +70,29 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :lives, p_lives)
-      JR.lset(f, :maxlives, p_maxlives)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :maxlives, JR.lget(f, :maxlives))
-        if (JR.lget(f, :lives) > JR.get(this, :maxlives)) do
+        JR.put(this, :maxlives, p_maxlives)
+        if (p_lives > JR.get(this, :maxlives)) do
             throw({:jexception, JR.exception("Exception", "To Many Lives")})
         end
-        JR.put(this, :lives, JR.lget(f, :lives))
-        JR.put(this, :startLives, JR.lget(f, :lives))
+        JR.put(this, :lives, p_lives)
+        JR.put(this, :startLives, p_lives)
     end)
   end
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lives)})
-    end)
+    _ = this
+    JR.get(this, :lives)
   end
 
 
   def jm_set(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lives, p_lives)
-        JR.put(this, :lives, JR.lget(f, :lives))
+      _ = nil
+        JR.put(this, :lives, p_lives)
     end)
   end
 
@@ -105,8 +100,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :lives, JR.get(this, :startLives))
     end)
   end
@@ -115,12 +109,10 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   def jm_add(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lives, p_lives)
+      _ = nil
         if !JR.call(this, :jm_reachedLimit, []) do
-            if (JR.int32(JR.get(this, :lives) + JR.lget(f, :lives)) <= JR.int32(JR.call(this, :jm_getMaxlives, []))) do
-                JR.put(this, :lives, JR.int16((JR.int32(JR.get(this, :lives) + JR.lget(f, :lives)))))
+            if (JR.int32(JR.get(this, :lives) + p_lives) <= JR.int32(JR.call(this, :jm_getMaxlives, []))) do
+                JR.put(this, :lives, JR.int16((JR.int32(JR.get(this, :lives) + p_lives))))
             else
                 JR.put(this, :lives, JR.call(this, :jm_getMaxlives, []))
             end
@@ -132,8 +124,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   def jm_isAlive(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.int32(JR.get(this, :lives)) <= 0) do
             throw({:jreturn, false})
         else
@@ -144,20 +135,15 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
 
 
   def jm_getMaxlives(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxlives)})
-    end)
+    _ = this
+    JR.get(this, :maxlives)
   end
 
 
   def jm_reachedLimit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if ((JR.get(this, :lives) > JR.get(this, :maxlives)) || (JR.int32(JR.get(this, :lives)) < 0)) do
             throw({:jreturn, true})
         else
@@ -170,12 +156,10 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
   def jm_deaths(this, p_lives) when is_integer(p_lives) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lives, p_lives)
+      _ = nil
         if !JR.call(this, :jm_reachedLimit, []) do
-            if (JR.int32(JR.get(this, :lives) - JR.lget(f, :lives)) >= 0) do
-                JR.put(this, :lives, JR.int16((JR.int32(JR.get(this, :lives) - JR.lget(f, :lives)))))
+            if (JR.int32(JR.get(this, :lives) - p_lives) >= 0) do
+                JR.put(this, :lives, JR.int16((JR.int32(JR.get(this, :lives) - p_lives))))
             else
                 JR.put(this, :lives, 0)
             end
@@ -185,22 +169,16 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
 
 
   def jm_getStartLives(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :startLives)})
-    end)
+    _ = this
+    JR.get(this, :startLives)
   end
 
 
   def jm_setStartLives(this, p_startLives) when is_integer(p_startLives) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :startLives, p_startLives)
-        JR.put(this, :startLives, JR.lget(f, :startLives))
+      _ = nil
+        JR.put(this, :startLives, p_startLives)
     end)
   end
 end

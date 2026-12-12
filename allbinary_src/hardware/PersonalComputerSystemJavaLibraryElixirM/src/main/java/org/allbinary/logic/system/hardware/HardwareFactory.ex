@@ -17,6 +17,10 @@ defmodule HardwareFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HardwareFactory.jnew() end)
@@ -36,11 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HardwareF
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HardwareFactory.jstatic_instance()})
-    end)
+    HardwareFactory.jstatic_instance()
   end
 
 
@@ -65,17 +65,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HardwareF
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :os, p_os)
         try do
-            JR.lset(f, :operatingSystems, OperatingSystems.jm_getInstance())
-            if (JR.call(JR.call(JR.lget(f, :os), :jm_getName, []), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :LINUX)]) == 0) do
+            l_operatingSystems = OperatingSystems.jm_getInstance()
+            if (JR.call(JR.call(p_os, :jm_getName, []), :jm_compareTo, [JR.get(l_operatingSystems, :LINUX)]) == 0) do
                 throw({:jreturn, LinuxHardware.jnew()})
             else
-                if (JR.call(JR.call(JR.lget(f, :os), :jm_getName, []), :jm_indexOf, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS)]) >= 0) do
+                if (JR.call(JR.call(p_os, :jm_getName, []), :jm_indexOf, [JR.get(l_operatingSystems, :WINDOWS)]) >= 0) do
                 throw({:jreturn, WindowsHardware.jnew()})
             end
             end
-            throw({:jexception, JR.exception("Exception", "No Hardware Imp for: " <> JR.call(JR.lget(f, :os), :jm_getName, []))})
+            throw({:jexception, JR.exception("Exception", "No Hardware Imp for: " <> JR.call(p_os, :jm_getName, []))})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

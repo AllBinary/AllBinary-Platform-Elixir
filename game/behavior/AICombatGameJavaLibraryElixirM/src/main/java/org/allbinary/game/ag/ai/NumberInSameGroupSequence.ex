@@ -17,6 +17,9 @@ defmodule NumberInSameGroupSequence do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -56,11 +59,7 @@ defmodule NumberInSameGroupSequence do
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NumberInSameGroupSequence.jnew()})
-    end)
+    NumberInSameGroupSequence.jnew()
   end
 
 
@@ -76,17 +75,17 @@ defmodule NumberInSameGroupSequence do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [100]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [101]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_TWO, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [102]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [103]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [104]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [105]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [106]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [107]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [108]))
-        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [109]))
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [100]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [101]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_TWO, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [102]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [103]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [104]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [105]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [106]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [107]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [108]))
+        JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [109]))
         JR.put(this, :NUMBER_ON_SAME_TEAM_SEQUENCE, JR.afrom([JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_THREE), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SIX), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT), JR.get(this, :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE)]))
     end)
   end

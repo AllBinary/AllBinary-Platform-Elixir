@@ -17,6 +17,8 @@ defmodule PasswordValidator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: TextFieldItemValidator
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,11 +45,7 @@ defmodule PasswordValidator do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :textFieldItem, p_textFieldItem)
-      JR.lset(f, :min, p_min)
-      JR.lset(f, :max, p_max)
-      JR.lset(f, :allowOnEmpty, p_allowOnEmpty)
-        TextFieldItemValidator.jinit(this, JR.lget(f, :textFieldItem), JR.lget(f, :min), JR.lget(f, :max), JR.lget(f, :allowOnEmpty))
+        TextFieldItemValidator.jinit(this, p_textFieldItem, p_min, p_max, p_allowOnEmpty)
         PasswordValidator.jinitfields(this)
     end)
   end

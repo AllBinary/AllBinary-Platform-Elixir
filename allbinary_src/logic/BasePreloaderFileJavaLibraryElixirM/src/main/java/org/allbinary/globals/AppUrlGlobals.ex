@@ -18,6 +18,8 @@ defmodule AppUrlGlobals do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: UrlGlobalsInterface
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setWebappPath), do: String
   def jparam_type(_), do: nil
 
@@ -51,32 +53,22 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
 
 
   def jm_isTestingMode(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getWebappPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :path)})
-    end)
+    _ = this
+    JR.get(this, :path)
   end
 
 
   def jm_setWebappPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        JR.put(this, :path, JR.lget(f, :path))
+      _ = nil
+        JR.put(this, :path, p_path)
         if !((String.ends_with?(JR.get(this, :path), "\\") || String.ends_with?(JR.get(this, :path), "/"))) do
             JR.put(this, :path, JR.get(this, :path) <> "\\")
         end
@@ -87,22 +79,14 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
 
 
   def jm_getTestHtmlPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_getMainPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :path)})
-    end)
+    _ = this
+    JR.get(this, :path)
   end
 end
 

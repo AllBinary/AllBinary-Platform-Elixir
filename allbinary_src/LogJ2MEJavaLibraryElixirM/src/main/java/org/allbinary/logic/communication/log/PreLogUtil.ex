@@ -18,6 +18,13 @@ defmodule PreLogUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_put, 3), do: true
+  def jstatic_method?(:jm_putOE, 4), do: true
+  def jstatic_method?(:jm_putS, 3), do: true
+  def jstatic_method?(:jm_putSE, 4), do: true
+  def jstatic_method?(:jm_getClassName, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "org.allbinary: " end)
@@ -55,12 +62,8 @@ def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "or
 
   def jm_put(p_specialMessage, p_anyType, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
-        PreLogUtil.jm_putOE(JR.lget(f, :specialMessage), JR.lget(f, :anyType), JR.lget(f, :functionName), JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+      _ = nil
+        PreLogUtil.jm_putOE(p_specialMessage, p_anyType, p_functionName, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
     end)
   end
 
@@ -69,55 +72,37 @@ def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "or
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :exception, p_exception)
         JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
-        if (JR.class_name(JR.lget(f, :anyType)) != nil) do
-            JR.lset(f, :className, JR.class_name(JR.lget(f, :anyType)))
+        if (JR.class_name(p_anyType) != nil) do
+            JR.lset(f, :className, JR.new_string(JR.class_name(p_anyType)))
         end
-        JR.lset(f, :message, JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [JR.lget(f, :className), JR.lget(f, :functionName), JR.lget(f, :specialMessage), JR.lget(f, :exception)]))
+        l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [JR.lget(f, :className), p_functionName, p_specialMessage, p_exception])
         IO.puts(JR.str(PreLogUtil.jstatic_LOG_SUCCESS()))
-        IO.puts(JR.str(JR.lget(f, :message)))
+        IO.puts(JR.str(l_message))
     end)
   end
 
 
   def jm_putS(p_specialMessage, p_className, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-        PreLogUtil.jm_putSE(JR.lget(f, :specialMessage), JR.lget(f, :className), JR.lget(f, :functionName), JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+      _ = nil
+        PreLogUtil.jm_putSE(p_specialMessage, p_className, p_functionName, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
     end)
   end
 
 
   def jm_putSE(p_specialMessage, p_className, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :exception, p_exception)
-        JR.lset(f, :message, JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [JR.lget(f, :className), JR.lget(f, :functionName), JR.lget(f, :specialMessage), JR.lget(f, :exception)]))
+      _ = nil
+        l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [p_className, p_functionName, p_specialMessage, p_exception])
         IO.puts(JR.str(PreLogUtil.jstatic_LOG_SUCCESS()))
-        IO.puts(JR.str(JR.lget(f, :message)))
+        IO.puts(JR.str(l_message))
     end)
   end
 
 
   def jm_getClassName(p_anyType) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, JR.class_name(JR.lget(f, :anyType))})
-    end)
+    JR.class_name(p_anyType)
   end
 end
 

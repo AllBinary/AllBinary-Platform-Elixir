@@ -18,6 +18,9 @@ defmodule ArtificialIntelligence do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -40,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Artificia
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ArtificialIntelligence.jstatic_instance()})
-    end)
+    ArtificialIntelligence.jstatic_instance()
   end
 
 
@@ -68,21 +67,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Artificia
   def jm_processAI(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 1})
-    end)
+    _ = this
+    1
   end
 end
 

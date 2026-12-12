@@ -18,6 +18,9 @@ defmodule LockedUtil do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [LockedUtilInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isLockedFeature), do: LockableFeature
   def jparam_type(_), do: nil
 
@@ -49,32 +52,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LockedUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LockedUtil.jstatic_instance()})
-    end)
+    LockedUtil.jstatic_instance()
   end
 
 
   def jm_isLocked(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_isLockedFeature(this, p_lockableFeatrue) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lockableFeatrue, p_lockableFeatrue)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 end
 

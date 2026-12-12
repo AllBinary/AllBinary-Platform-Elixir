@@ -17,7 +17,9 @@ defmodule VisitorInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -27,7 +29,6 @@ defmodule VisitorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
       throw({:jexception, JR.exception("AbstractMethodError", "visit")})
     end)
   end

@@ -17,6 +17,9 @@ defmodule GameEventHandlerUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_removeAllListeners, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,8 +49,7 @@ defmodule GameEventHandlerUtil do
 
   def jm_removeAllListeners() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(UpGameKeyEventHandler.jm_getInstance(), :jm_removeAllListeners, [])
         JR.call(DownGameKeyEventHandler.jm_getInstance(), :jm_removeAllListeners, [])
     end)

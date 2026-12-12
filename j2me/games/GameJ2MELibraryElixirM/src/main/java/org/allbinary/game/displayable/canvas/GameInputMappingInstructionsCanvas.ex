@@ -17,6 +17,8 @@ defmodule GameInputMappingInstructionsCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GameCommandCanvas
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -61,12 +63,10 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMapping
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        GameCommandCanvas.jinit(this, JR.lget(f, :commandListener), GameInputMappingInstructionsCanvas.jstatic_NAME(), JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getForegroundBasicColor, []))
+        GameCommandCanvas.jinit(this, p_commandListener, GameInputMappingInstructionsCanvas.jstatic_NAME(), JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), JR.call(p_allBinaryGameLayerManager, :jm_getForegroundBasicColor, []))
         GameInputMappingInstructionsCanvas.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), false]))
+        JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), false]))
     end)
   end
 
@@ -74,12 +74,10 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMapping
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         JR.call(this, :jm_removeAllCommands, [])
         JR.call(this, :jm_addCommand, [GameInputMappingInstructionsCanvas.jstatic_CLOSE()])
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -87,17 +85,15 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "GameInputMapping
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :colorFillPaintable), :jm_paint, [JR.lget(f, :graphics)])
-        JR.lset(f, :halfWidth, JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []))
-        JR.lset(f, :beginWidth, (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.get(this, :TITLE)]), 1)))
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :foregroundColor)])
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :TITLE), JR.int32(JR.lget(f, :halfWidth) - JR.lget(f, :beginWidth)), JR.get(this, :fontHeight), JR.get(this, :anchor)])
-        JR.call(JR.get(this, :drawStringUtil), :jm_drawCenterStrings, [JR.lget(f, :graphics), JR.get(this, :instructions), JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.get(this, :fontHeight), JR.lget(f, :halfWidth), (3 * JR.get(this, :fontHeight))])
-        GameCommandCanvas.jm_paint(this, JR.lget(f, :graphics))
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.call(JR.get(this, :colorFillPaintable), :jm_paint, [p_graphics])
+        l_halfWidth = JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, [])
+        l_beginWidth = (Bitwise.bsr(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :TITLE)]), 1))
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :foregroundColor)])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :TITLE), JR.int32(l_halfWidth - l_beginWidth), JR.get(this, :fontHeight), JR.get(this, :anchor)])
+        JR.call(JR.get(this, :drawStringUtil), :jm_drawCenterStrings, [p_graphics, JR.get(this, :instructions), JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.get(this, :fontHeight), l_halfWidth, (3 * JR.get(this, :fontHeight))])
+        JR.scall(GameCommandCanvas, :jm_paint, [this, p_graphics])
     end)
   end
 end

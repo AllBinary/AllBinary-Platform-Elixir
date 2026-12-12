@@ -17,6 +17,9 @@ defmodule NumberStringHudFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.jm_getInstance() end)
@@ -50,8 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (NumberStringHudFactory.jstatic_instance() == NullUtil.jm_getInstance()) do
             NumberStringHudFactory.jstatic_set_instance(NumberStringHudFactory.jnew())
         end
@@ -70,9 +72,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.lget(f, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            l_logUtil = LogUtil.jm_getInstance()
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CONSTRUCTOR), JR.lget(f, :e)])
             throw({:jexception, JR.exception("RuntimeException", "")})
         end
     end)

@@ -17,6 +17,9 @@ defmodule SmallBasicColorCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: BasicColor
   def jparam_type(_), do: nil
 
@@ -45,11 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SmallBasicColorCacheFactory.jstatic_instance()})
-    end)
+    SmallBasicColorCacheFactory.jstatic_instance()
   end
 
 
@@ -73,11 +72,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
   def jm_add(this, p_basicDefaultColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicDefaultColor, p_basicDefaultColor)
-        JR.aset(JR.get(this, :BASIC_COLOR_ARRAY), JR.get(this, :colorIndex), JR.lget(f, :basicDefaultColor))
-        JR.aset(JR.get(this, :INDEX_TO_COLOR), JR.get(this, :colorIndex), JR.call(JR.lget(f, :basicDefaultColor), :jm_intValue, []))
+      _ = nil
+        JR.aset(JR.get(this, :BASIC_COLOR_ARRAY), JR.get(this, :colorIndex), p_basicDefaultColor)
+        JR.aset(JR.get(this, :INDEX_TO_COLOR), JR.get(this, :colorIndex), JR.call(p_basicDefaultColor, :jm_intValue, []))
         JR.postinc(this, :colorIndex, 1)
     end)
   end
@@ -88,16 +85,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallBasi
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :colorAsInt, p_colorAsInt)
         JR.lset(f, :basicColor, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :SIZE)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if (JR.aget(JR.get(this, :INDEX_TO_COLOR), JR.lget(f, :index)) == JR.lget(f, :colorAsInt)) do
-                throw({:jreturn, JR.aget(JR.get(this, :BASIC_COLOR_ARRAY), JR.lget(f, :index))})
+        (jloop_n66180 = fn jloop_n66180, l_index ->
+          if (l_index < JR.get(this, :SIZE)) do
+            if (JR.aget(JR.get(this, :INDEX_TO_COLOR), l_index) == p_colorAsInt) do
+                throw({:jreturn, JR.aget(JR.get(this, :BASIC_COLOR_ARRAY), l_index)})
             end
-        end)
-        JR.lset(f, :ALPHA_MASK, 0xFF000000)
-        JR.lset(f, :basicColor, JR.call(BasicColorFactory.jm_getInstance(), :jm_createInstanceAN, [Bitwise.band(JR.lget(f, :colorAsInt), JR.lget(f, :ALPHA_MASK)), Bitwise.band(JR.lget(f, :colorAsInt), 0x00FFFFFF), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
+            jloop_n66180.(jloop_n66180, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66180.(jloop_n66180, 0))
+        l_ALPHA_MASK = JR.int32(0xFF000000)
+        JR.lset(f, :basicColor, JR.call(BasicColorFactory.jm_getInstance(), :jm_createInstanceAN, [Bitwise.band(p_colorAsInt, l_ALPHA_MASK), Bitwise.band(p_colorAsInt, JR.int32(0x00FFFFFF)), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
         JR.call(this, :jm_add, [JR.lget(f, :basicColor)])
         throw({:jreturn, JR.lget(f, :basicColor)})
     end)

@@ -17,6 +17,8 @@ defmodule MotionGestureEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setMotionGesture), do: MotionGestureInput
   def jparam_type(:jm_setPreviousPoint), do: GPoint
   def jparam_type(:jm_setCurrentPoint), do: GPoint
@@ -60,76 +62,55 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :source, p_source)
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :motionGesture, p_motionGesture)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :source))
+        AllBinaryEventObject.jinit(this, p_source)
         MotionGestureEvent.jinitfields(this)
-        JR.put(this, :id, JR.lget(f, :id))
-        JR.call(this, :jm_setMotionGesture, [JR.lget(f, :motionGesture)])
+        JR.put(this, :id, p_id)
+        JR.call(this, :jm_setMotionGesture, [p_motionGesture])
     end)
   end
 
 
   def jm_getMotionGesture(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :motionGesture)})
-    end)
+    _ = this
+    JR.get(this, :motionGesture)
   end
 
 
   def jm_setMotionGesture(this, p_motionGesture) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGesture, p_motionGesture)
-        JR.put(this, :motionGesture, JR.lget(f, :motionGesture))
+      _ = nil
+        JR.put(this, :motionGesture, p_motionGesture)
     end)
   end
 
 
   def jm_getPreviousPoint(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :previousPoint)})
-    end)
+    _ = this
+    JR.get(this, :previousPoint)
   end
 
 
   def jm_setPreviousPoint(this, p_previousPoint) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :previousPoint, p_previousPoint)
-        JR.put(this, :previousPoint, JR.lget(f, :previousPoint))
+      _ = nil
+        JR.put(this, :previousPoint, p_previousPoint)
     end)
   end
 
 
   def jm_getCurrentPoint(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :currentPoint)})
-    end)
+    _ = this
+    JR.get(this, :currentPoint)
   end
 
 
   def jm_setCurrentPoint(this, p_currentPoint) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentPoint, p_currentPoint)
-        JR.put(this, :currentPoint, JR.lget(f, :currentPoint))
+      _ = nil
+        JR.put(this, :currentPoint, p_currentPoint)
     end)
   end
 
@@ -137,29 +118,24 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(this, :motionGesture)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonLabels), :CURRENT)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(this, :currentPoint)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [MotionGestureEvent.jstatic_PREVIOUS()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(this, :previousPoint)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [MotionGestureEvent.jstatic_HASHCODE()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :motionGesture)])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonLabels), :CURRENT)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :currentPoint)])])
+        JR.call(l_stringBuffer, :jm_append, [MotionGestureEvent.jstatic_PREVIOUS()])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :previousPoint)])])
+        JR.call(l_stringBuffer, :jm_append, [MotionGestureEvent.jstatic_HASHCODE()])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 end
 

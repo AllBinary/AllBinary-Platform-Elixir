@@ -18,6 +18,8 @@ defmodule CompoundIndexedAnimation do
 
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [CompoundAnimationInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_set), do: GL
   def jparam_type(_), do: nil
 
@@ -49,11 +51,9 @@ defmodule CompoundIndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterfaceArray, p_animationInterfaceArray)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
+        IndexedAnimation.jinit(this, p_animationBehavior)
         CompoundIndexedAnimation.jinitfields(this)
-        JR.put(this, :animationInterfaceArray, JR.lget(f, :animationInterfaceArray))
+        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :animationInterfaceArray))))
     end)
   end
@@ -62,11 +62,9 @@ defmodule CompoundIndexedAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :indexedAnimation, JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
-        JR.call(JR.lget(f, :indexedAnimation), :jm_setFrame, [JR.lget(f, :index)])
+      _ = nil
+        l_indexedAnimation = JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
+        JR.call(l_indexedAnimation, :jm_setFrame, [p_index])
     end)
   end
 
@@ -76,10 +74,9 @@ defmodule CompoundIndexedAnimation do
   def jm_getFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :indexedAnimation, JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
-        throw({:jreturn, JR.call(JR.lget(f, :indexedAnimation), :jm_getFrame, [])})
+      _ = nil
+        l_indexedAnimation = JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
+        throw({:jreturn, JR.call(l_indexedAnimation, :jm_getFrame, [])})
     end)
   end
 
@@ -87,10 +84,9 @@ defmodule CompoundIndexedAnimation do
   def jm_getSize(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :indexedAnimation, JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
-        throw({:jreturn, JR.call(JR.lget(f, :indexedAnimation), :jm_getSize, [])})
+      _ = nil
+        l_indexedAnimation = JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
+        throw({:jreturn, JR.call(l_indexedAnimation, :jm_getSize, [])})
     end)
   end
 
@@ -98,10 +94,9 @@ defmodule CompoundIndexedAnimation do
   def jm_previousFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :indexedAnimation, JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
-        JR.call(JR.lget(f, :indexedAnimation), :jm_previousFrame, [])
+      _ = nil
+        l_indexedAnimation = JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
+        JR.call(l_indexedAnimation, :jm_previousFrame, [])
     end)
   end
 
@@ -109,29 +104,22 @@ defmodule CompoundIndexedAnimation do
   def jm_setSequence(this, p_sequence) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sequence, p_sequence)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSequence(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveIntUtil.jm_getArrayInstance()})
-    end)
+    _ = this
+    PrimitiveIntUtil.jm_getArrayInstance()
   end
 
 
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_nextFrame, [])
     end)
   end
@@ -140,12 +128,8 @@ defmodule CompoundIndexedAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_paintXY, [p_graphics, p_x, p_y])
     end)
   end
 
@@ -155,13 +139,8 @@ defmodule CompoundIndexedAnimation do
   def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_paintThreedXYZ, [p_graphics, p_x, p_y, p_z])
     end)
   end
 
@@ -169,23 +148,18 @@ defmodule CompoundIndexedAnimation do
 
 
   def jm_getCurrentAnimation(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :animationInterfaceArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
   end
 
 
   def jm_nextAnimation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :frame, JR.call(this, :jm_getFrame, []))
+      _ = nil
+        l_frame = JR.call(this, :jm_getFrame, [])
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
-        JR.call(this, :jm_setFrame, [JR.lget(f, :frame)])
+        JR.call(this, :jm_setFrame, [l_frame])
     end)
   end
 
@@ -193,11 +167,10 @@ defmodule CompoundIndexedAnimation do
   def jm_previousAnimation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :frame, JR.call(this, :jm_getFrame, []))
+      _ = nil
+        l_frame = JR.call(this, :jm_getFrame, [])
         JR.call(JR.get(this, :circularIndexUtil), :jm_previous, [])
-        JR.call(this, :jm_setFrame, [JR.lget(f, :frame)])
+        JR.call(this, :jm_setFrame, [l_frame])
     end)
   end
 
@@ -205,12 +178,10 @@ defmodule CompoundIndexedAnimation do
   def jm_setAnimation(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :frame, JR.call(this, :jm_getFrame, []))
-        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [JR.lget(f, :index)])
-        JR.call(this, :jm_setFrame, [JR.lget(f, :frame)])
+      _ = nil
+        l_frame = JR.call(this, :jm_getFrame, [])
+        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [p_index])
+        JR.call(this, :jm_setFrame, [l_frame])
     end)
   end
 
@@ -218,22 +189,16 @@ defmodule CompoundIndexedAnimation do
 
 
   def jm_getAnimationInterfaceArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationInterfaceArray)})
-    end)
+    _ = this
+    JR.get(this, :animationInterfaceArray)
   end
 
 
   def jm_setAnimationInterfaceArray(this, p_animationInterfaceArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterfaceArray, p_animationInterfaceArray)
-        JR.put(this, :animationInterfaceArray, JR.lget(f, :animationInterfaceArray))
+      _ = nil
+        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 
@@ -243,10 +208,9 @@ defmodule CompoundIndexedAnimation do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_set, [JR.lget(f, :gl)])
+            JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_set, [p_gl])
         end)
     end)
   end

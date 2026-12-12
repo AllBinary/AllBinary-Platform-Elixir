@@ -18,6 +18,9 @@ defmodule LevelHudWidget do
 
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
+  def jstatic_method?(:jm_createHud, 3), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
@@ -52,14 +55,7 @@ defmodule LevelHudWidget do
 
 
   def jm_createHud(p_maxlevel, p_location, p_direction) when is_integer(p_maxlevel) and is_integer(p_location) and is_integer(p_direction) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxlevel, p_maxlevel)
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-        throw({:jreturn, LevelHudWidget.jnew(JR.lget(f, :maxlevel), JR.lget(f, :location), JR.lget(f, :direction))})
-    end)
+    LevelHudWidget.jnew(p_maxlevel, p_location, p_direction)
   end
 
   def jm_createHud(a1, a2, a3), do: JR.scall(BasicHud, :jm_createHud, [a1, a2, a3])
@@ -75,16 +71,13 @@ defmodule LevelHudWidget do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxlevel, p_maxlevel)
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), 2, JR.get(BasicColorFactory.jm_getInstance(), :GREY))
+        BasicHud.jinit(this, p_location, p_direction, 2, JR.get(BasicColorFactory.jm_getInstance(), :GREY))
         LevelHudWidget.jinitfields(this)
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
-        JR.lset(f, :LEVEL, "Lv ")
-        JR.put(this, :levelString, JR.call(JR.lget(f, :LEVEL), :jm_toCharArray, []))
-        JR.put(this, :maxlevel, JR.lget(f, :maxlevel))
-        JR.put(this, :level, JR.lget(f, :maxlevel))
+        l_LEVEL = "Lv "
+        JR.put(this, :levelString, JR.call(l_LEVEL, :jm_toCharArray, []))
+        JR.put(this, :maxlevel, p_maxlevel)
+        JR.put(this, :level, p_maxlevel)
         JR.call(this, :jm_update, [])
         JR.put(this, :updateMaxHeight, 14)
     end)
@@ -94,13 +87,11 @@ defmodule LevelHudWidget do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :font), :jm_getSize, []) * 4))
-        JR.put(this, :offset, JR.add(JR.call(JR.lget(f, :font), :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]), JR.call(JR.lget(f, :font), :jm_getSize, [])))
-        JR.scall(BasicHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :updateMaxWidth, (JR.call(l_font, :jm_getSize, []) * 4))
+        JR.put(this, :offset, JR.add(JR.call(l_font, :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]), JR.call(l_font, :jm_getSize, [])))
+        JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
 
@@ -108,8 +99,7 @@ defmodule LevelHudWidget do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :levelNumberCharArray, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.get(this, :level)]))
         JR.put(this, :levelNumberTotalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
     end)
@@ -119,10 +109,8 @@ defmodule LevelHudWidget do
   def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.put(this, :level, JR.lget(f, :level))
+      _ = nil
+        JR.put(this, :level, p_level)
         JR.call(this, :jm_update, [])
     end)
   end
@@ -133,8 +121,7 @@ defmodule LevelHudWidget do
   def jm_nextLevel(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.postinc(this, :level, 1)
         JR.call(this, :jm_update, [])
     end)
@@ -144,8 +131,7 @@ defmodule LevelHudWidget do
   def jm_previousLevel(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.postinc(this, :level, -1)
         if (JR.get(this, :level) < 0) do
             JR.put(this, :level, 0)
@@ -158,8 +144,7 @@ defmodule LevelHudWidget do
   def jm_isComplete(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :level) <= JR.get(this, :maxlevel)) do
             throw({:jreturn, false})
         else
@@ -172,10 +157,8 @@ defmodule LevelHudWidget do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(BasicHud, :jm_paintDX, [this, JR.lget(f, :graphics), JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString)), JR.get(this, :levelNumberCharArray), 0, JR.get(this, :levelNumberTotalDigits), JR.get(this, :offset)])
+      _ = nil
+        JR.scall(BasicHud, :jm_paintDX, [this, p_graphics, JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString)), JR.get(this, :levelNumberCharArray), 0, JR.get(this, :levelNumberTotalDigits), JR.get(this, :offset)])
     end)
   end
 
@@ -183,9 +166,7 @@ defmodule LevelHudWidget do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

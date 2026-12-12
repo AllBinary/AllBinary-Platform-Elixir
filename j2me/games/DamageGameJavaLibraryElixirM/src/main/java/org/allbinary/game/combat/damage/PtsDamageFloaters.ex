@@ -17,6 +17,8 @@ defmodule PtsDamageFloaters do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: DamageFloaters
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -62,16 +64,18 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
       DamageFloaters.jinit(this)
       jinitfields(this)
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(100000))
-        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
-        JR.lset(f, :CHAR_ARRAY, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :lastDamageString)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :lastDamageString), JR.lget(f, :index), JR.lget(f, :CHAR_ARRAY))
-        end)
+        JR.put(this, :layerInterface, p_layerInterface)
+        l_CHAR_ARRAY = JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, [])
+        (jloop_n66608 = fn jloop_n66608, l_index ->
+          if (l_index >= 0) do
+            JR.aset(JR.get(this, :lastDamageString), l_index, l_CHAR_ARRAY)
+            jloop_n66608.(jloop_n66608, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66608.(jloop_n66608, JR.int32(JR.alength(JR.get(this, :lastDamageString)) - 1)))
     end)
   end
 
@@ -79,13 +83,11 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
   def jm_add(this, p_damage) when is_integer(p_damage) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-        JR.lset(f, :index, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
-        JR.aset(JR.get(this, :lastDamage), JR.lget(f, :index), JR.lget(f, :damage))
-        JR.aset(JR.get(this, :lastDamageString), JR.lget(f, :index), JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.aget(JR.get(this, :lastDamage), JR.lget(f, :index))]))
-        JR.aset(JR.get(this, :lastDamageStringSizeArray), JR.lget(f, :index), JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
+      _ = nil
+        l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
+        JR.aset(JR.get(this, :lastDamage), l_index, p_damage)
+        JR.aset(JR.get(this, :lastDamageString), l_index, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.aget(JR.get(this, :lastDamage), l_index)]))
+        JR.aset(JR.get(this, :lastDamageStringSizeArray), l_index, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
   end
@@ -96,22 +98,23 @@ def jstatic_basicColorArrayIndexer(), do: JR.static_get(__MODULE__, :basicColorA
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :viewPosition, JR.call(JR.get(this, :layerInterface), :jm_getViewPosition, []))
-        JR.lset(f, :x, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
-        JR.lset(f, :y, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :lastDamage)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            if (JR.aget(JR.get(this, :lastDamage), JR.lget(f, :index)) != 0) do
-                JR.lset(f, :delta, JR.int32(10 * (JR.int32(JR.lget(f, :index) + 2))))
-                JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [JR.lget(f, :graphics), JR.call(PtsDamageFloaters.jstatic_basicColorArrayIndexer(), :jm_get, [])])
-                JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.aget(JR.get(this, :lastDamageString), JR.lget(f, :index)), 0, JR.aget(JR.get(this, :lastDamageStringSizeArray), JR.lget(f, :index)), (JR.lget(f, :x) - JR.call(JR.get(this, :myRandomFactory), :jm_getNextInt, [JR.lget(f, :delta)])), JR.int32(JR.lget(f, :y) - JR.lget(f, :delta)), 0])
+      _ = nil
+        l_viewPosition = JR.call(JR.get(this, :layerInterface), :jm_getViewPosition, [])
+        l_x = JR.call(l_viewPosition, :jm_getX, [])
+        l_y = JR.call(l_viewPosition, :jm_getY, [])
+        (jloop_n67268 = fn jloop_n67268, l_index ->
+          if (l_index >= 0) do
+            if (JR.aget(JR.get(this, :lastDamage), l_index) != 0) do
+                l_delta = JR.int32(10 * (JR.int32(l_index + 2)))
+                JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [p_graphics, JR.call(PtsDamageFloaters.jstatic_basicColorArrayIndexer(), :jm_get, [])])
+                JR.call(p_graphics, :jm_drawChars, [JR.aget(JR.get(this, :lastDamageString), l_index), 0, JR.aget(JR.get(this, :lastDamageStringSizeArray), l_index), (l_x - JR.call(JR.get(this, :myRandomFactory), :jm_getNextInt, [l_delta])), JR.int32(l_y - l_delta), 0])
                 JR.call(PtsDamageFloaters.jstatic_basicColorArrayIndexer(), :jm_next, [])
             end
-            JR.aset(JR.get(this, :lastDamage), JR.lget(f, :index), 0)
-        end)
+            JR.aset(JR.get(this, :lastDamage), l_index, 0)
+            jloop_n67268.(jloop_n67268, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67268.(jloop_n67268, JR.int32(JR.alength(JR.get(this, :lastDamage)) - 1)))
     end)
   end
 end

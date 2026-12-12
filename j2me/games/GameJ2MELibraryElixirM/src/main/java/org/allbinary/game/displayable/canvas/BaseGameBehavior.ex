@@ -17,6 +17,9 @@ defmodule BaseGameBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: DemoGameBehavior
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_pause), do: AllBinaryGameCanvas
   def jparam_type(:jm_unPause), do: AllBinaryGameCanvas
   def jparam_type(:jm_updateTouch), do: AllBinaryGameCanvas
@@ -56,21 +59,16 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BaseGameBehavior.jstatic_instanceC()})
-    end)
+    BaseGameBehavior.jstatic_instanceC()
   end
 
 
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :gameAdState, JR.call(GameAdStateFactory.jm_getInstance(), :jm_getCurrentInstance, []))
-        JR.call(JR.lget(f, :gameAdState), :jm_playingAdState, [])
+      _ = nil
+        l_gameAdState = JR.call(GameAdStateFactory.jm_getInstance(), :jm_getCurrentInstance, [])
+        JR.call(l_gameAdState, :jm_playingAdState, [])
     end)
   end
 
@@ -78,13 +76,11 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_pause(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.lset(f, :features, Features.jm_getInstance())
-        if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AS_GAME_THREAD)]) do
-            JR.lset(f, :currentDisplayableFactory, CurrentDisplayableFactory.jm_getInstance())
-            JR.call(JR.lget(f, :currentDisplayableFactory), :jm_setRunnable, [JR.get(JR.lget(f, :allBinaryGameCanvas), :gamePauseRunnable)])
+      _ = nil
+        l_features = Features.jm_getInstance()
+        if JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AS_GAME_THREAD)]) do
+            l_currentDisplayableFactory = CurrentDisplayableFactory.jm_getInstance()
+            JR.call(l_currentDisplayableFactory, :jm_setRunnable, [JR.get(p_allBinaryGameCanvas, :gamePauseRunnable)])
         end
     end)
   end
@@ -93,13 +89,11 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_unPause(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+      _ = nil
         if JR.call(Features.jm_getInstance(), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AS_GAME_THREAD)]) do
-            JR.lset(f, :currentDisplayableFactory, CurrentDisplayableFactory.jm_getInstance())
-            JR.call(JR.lget(f, :currentDisplayableFactory), :jm_setRunnable, [JR.get(JR.lget(f, :allBinaryGameCanvas), :gameRunnable)])
-            JR.call(JR.lget(f, :currentDisplayableFactory), :jm_setDisplayable, [JR.lget(f, :allBinaryGameCanvas)])
+            l_currentDisplayableFactory = CurrentDisplayableFactory.jm_getInstance()
+            JR.call(l_currentDisplayableFactory, :jm_setRunnable, [JR.get(p_allBinaryGameCanvas, :gameRunnable)])
+            JR.call(l_currentDisplayableFactory, :jm_setDisplayable, [p_allBinaryGameCanvas])
         end
     end)
   end
@@ -108,10 +102,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_updateTouch(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_updateTouch2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_updateTouch2, [])
     end)
   end
 
@@ -119,10 +111,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_updateScreenButtonPaintable(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_updateScreenButtonPaintable2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_updateScreenButtonPaintable2, [])
     end)
   end
 
@@ -130,10 +120,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_setGameState(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_updateGameState, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_updateGameState, [])
     end)
   end
 
@@ -141,10 +129,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_removeAllGameKeyInputListeners(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_removeAllGameKeyInputListeners2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_removeAllGameKeyInputListeners2, [])
     end)
   end
 
@@ -152,10 +138,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_updateEndGameProcessor(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_updateEndGameProcessor2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_updateEndGameProcessor2, [])
     end)
   end
 
@@ -163,10 +147,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_buildGame(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_buildGame2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_buildGame2, [])
     end)
   end
 
@@ -174,10 +156,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_run(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_run2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_run2, [])
     end)
   end
 
@@ -185,15 +165,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> BaseGam
   def jm_setHighScore(this, p_abeClientInformation, p_allBinaryGameCanvas, p_name, p_score, p_autoSubmit, p_isLast) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_score) and is_boolean(p_autoSubmit) and is_boolean(p_isLast) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :score, p_score)
-      JR.lset(f, :autoSubmit, p_autoSubmit)
-      JR.lset(f, :isLast, p_isLast)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_setHighScore2, [JR.lget(f, :abeClientInformation), JR.lget(f, :name), JR.lget(f, :score), JR.lget(f, :autoSubmit), JR.lget(f, :isLast)])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_setHighScore2, [p_abeClientInformation, p_name, p_score, p_autoSubmit, p_isLast])
     end)
   end
 

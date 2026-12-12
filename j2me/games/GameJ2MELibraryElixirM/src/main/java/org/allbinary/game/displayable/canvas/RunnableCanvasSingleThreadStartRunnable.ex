@@ -17,6 +17,8 @@ defmodule RunnableCanvasSingleThreadStartRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GameRunnable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,10 +49,9 @@ defmodule RunnableCanvasSingleThreadStartRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :demoCanvas, p_demoCanvas)
       GameRunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :runnableCanvas, JR.lget(f, :demoCanvas))
+        JR.put(this, :runnableCanvas, p_demoCanvas)
     end)
   end
 
@@ -65,8 +66,8 @@ defmodule RunnableCanvasSingleThreadStartRunnable do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :RUN), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
         end
     end)
   end
@@ -75,8 +76,7 @@ defmodule RunnableCanvasSingleThreadStartRunnable do
   def jm_processLoopSleep(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :runnableCanvas), :jm_processLoopSleep, [])
     end)
   end

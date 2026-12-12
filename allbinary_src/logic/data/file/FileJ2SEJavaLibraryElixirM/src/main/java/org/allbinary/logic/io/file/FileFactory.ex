@@ -17,6 +17,9 @@ defmodule FileFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: String
   def jparam_type(:jm_isFile), do: String
   def jparam_type(_), do: nil
@@ -49,45 +52,28 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FileFacto
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FileFactory.jstatic_instance()})
-    end)
+    FileFactory.jstatic_instance()
   end
 
 
   def jm_getInstance(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filePath, p_filePath)
-        throw({:jreturn, AbFile.jm_createAbFileFromRawPath(JR.lget(f, :filePath))})
-    end)
+    _ = this
+    AbFile.jm_createAbFileFromRawPath(p_filePath)
   end
 
 
   def jm_getInstance(this, p_file, p_childFilePath) when (is_binary(p_childFilePath) or is_nil(p_childFilePath)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-      JR.lset(f, :childFilePath, p_childFilePath)
-        throw({:jreturn, AbFile.jm_createAbFileWithChild(JR.lget(f, :file), JR.lget(f, :childFilePath))})
-    end)
+    _ = this
+    AbFile.jm_createAbFileWithChild(p_file, p_childFilePath)
   end
 
 
   def jm_isFile(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        JR.lset(f, :file, AbFile.jm_createAbFile(JR.lget(f, :path)))
-        if JR.call(JR.lget(f, :file), :jm_exists, []) do
+      _ = nil
+        l_file = AbFile.jm_createAbFile(p_path)
+        if JR.call(l_file, :jm_exists, []) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

@@ -18,6 +18,8 @@ defmodule HealthBar do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [HealthListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -52,15 +54,11 @@ defmodule HealthBar do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :healthInterface, p_healthInterface)
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :direction, p_direction)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :allbinaryLayer, JR.lget(f, :layerInterface))
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
-        JR.put(this, :healthInterface, JR.lget(f, :healthInterface))
+        JR.put(this, :allbinaryLayer, p_layerInterface)
+        JR.put(this, :animationInterface, p_animationInterface)
+        JR.put(this, :healthInterface, p_healthInterface)
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
         JR.call(this, :jm_onHealthChange, [])
     end)
@@ -70,8 +68,7 @@ defmodule HealthBar do
   def jm_onHealthChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :animationInterface), :jm_onHealthChange, [JR.divide((JR.call(JR.get(this, :healthInterface), :jm_getHealth, []) * JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, [])), JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []))])
     end)
   end
@@ -80,10 +77,8 @@ defmodule HealthBar do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, 0, 0])
     end)
   end
 
@@ -91,10 +86,8 @@ defmodule HealthBar do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), 0, 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, 0, 0, 0])
     end)
   end
 end

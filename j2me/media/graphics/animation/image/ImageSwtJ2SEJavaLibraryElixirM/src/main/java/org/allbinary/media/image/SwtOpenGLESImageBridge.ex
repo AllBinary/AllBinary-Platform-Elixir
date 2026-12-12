@@ -47,54 +47,27 @@ defmodule SwtOpenGLESImageBridge do
 
 
   def jm_addImage(p_util, p_image) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :util, p_util)
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.call(JR.lget(f, :util), :jm_addImage, [JR.lget(f, :image)])})
-    end)
+    JR.call(p_util, :jm_addImage, [p_image])
   end
 
 
   def jm_isCustomScaling(p_util, p_image) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :util, p_util)
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.call(JR.lget(f, :util), :jm_isCustomScaling, [JR.lget(f, :image)])})
-    end)
+    JR.call(p_util, :jm_isCustomScaling, [p_image])
   end
 
 
   def jm_getOpenGLESImage(p_image) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.lget(f, :image)})
-    end)
+    p_image
   end
 
 
   def jm_getBitmapImage(p_image) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.call(JR.get(JR.lget(f, :image), :openGLBitmap), :jm_getImage, [])})
-    end)
+    JR.call(JR.get(p_image, :openGLBitmap), :jm_getImage, [])
   end
 
 
   def jm_asImage(p_image) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.lget(f, :image)})
-    end)
+    p_image
   end
 end
 

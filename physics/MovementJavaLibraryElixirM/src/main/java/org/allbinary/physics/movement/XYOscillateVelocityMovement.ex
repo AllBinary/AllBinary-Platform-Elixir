@@ -17,6 +17,8 @@ defmodule XYOscillateVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicConstantVelocityMovement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -52,13 +54,10 @@ defmodule XYOscillateVelocityMovement do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :oscillateMin, p_oscillateMin)
-      JR.lset(f, :oscillateMax, p_oscillateMax)
-        BasicConstantVelocityMovement.jinit(this, JR.lget(f, :speedBasicDecimal), VelocityProperties.jnew(JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, [])), JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, []))))
+        BasicConstantVelocityMovement.jinit(this, p_speedBasicDecimal, VelocityProperties.jnew(JR.int32(JR.call(p_speedBasicDecimal, :jm_getUnscaled, [])), JR.int32(JR.call(p_speedBasicDecimal, :jm_getUnscaled, []))))
         XYOscillateVelocityMovement.jinitfields(this)
-        JR.put(this, :oscillateMin, JR.lget(f, :oscillateMin))
-        JR.put(this, :oscillateMax, JR.lget(f, :oscillateMax))
+        JR.put(this, :oscillateMin, p_oscillateMin)
+        JR.put(this, :oscillateMax, p_oscillateMax)
     end)
   end
 
@@ -66,10 +65,8 @@ defmodule XYOscillateVelocityMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
+      _ = nil
+        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, p_layer])
         if (JR.get(this, :oscillate) < JR.get(this, :oscillateMin)) do
             JR.put(this, :oscillatePositive, true)
             JR.call(JR.call(JR.call(this, :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_addint, [3000])

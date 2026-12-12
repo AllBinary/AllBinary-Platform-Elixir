@@ -18,6 +18,8 @@ defmodule CountedPickedUpLayerInterfaceFactory do
 
   def jsuper(), do: PickedUpLayerInterfaceFactory
   def jinterfaces(), do: [CountedPickedUpLayerInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :NULL_COUNTED_PICKUP_LAYER_FACTORY, fn -> CountedPickedUpLayerInterfaceFactory.jnew(JR.get(PickedUpLayerTypeFactory.jm_getInstance(), :NONE), IconLayer.jstatic_NULL_ICON_LAYER(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])) end)
@@ -48,14 +50,11 @@ def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :pickeUpLayerType, p_pickeUpLayerType)
-      JR.lset(f, :iconLayer, p_iconLayer)
-      JR.lset(f, :animationInterface, p_animationInterface)
-        PickedUpLayerInterfaceFactory.jinit(this, JR.lget(f, :pickeUpLayerType), JR.lget(f, :iconLayer), JR.lget(f, :animationInterface))
+        PickedUpLayerInterfaceFactory.jinit(this, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
         CountedPickedUpLayerInterfaceFactory.jinitfields(this)
-        JR.lset(f, :list, JR.call(CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance(), :jm_getList, []))
-        JR.put(this, :id, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.call(JR.lget(f, :list), :jm_add, [this])
+        l_list = JR.call(CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance(), :jm_getList, [])
+        JR.put(this, :id, JR.call(l_list, :jm_size, []))
+        JR.call(l_list, :jm_add, [this])
     end)
   end
 
@@ -63,12 +62,7 @@ def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :
   def jm_getNextInstance(this, p_hashtable, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
     end)
   end
@@ -77,22 +71,14 @@ def jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :
 
 
   def jm_getTotal(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 end
 

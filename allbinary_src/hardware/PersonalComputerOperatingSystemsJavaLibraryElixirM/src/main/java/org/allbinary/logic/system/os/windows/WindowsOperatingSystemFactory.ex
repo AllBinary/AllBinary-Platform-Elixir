@@ -17,6 +17,9 @@ defmodule WindowsOperatingSystemFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WindowsOperatingSystemFactory.jnew() end)
@@ -38,11 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WindowsOp
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, WindowsOperatingSystemFactory.jstatic_instance()})
-    end)
+    WindowsOperatingSystemFactory.jstatic_instance()
   end
 
 
@@ -69,31 +68,31 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WindowsOp
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :operatingSystems, OperatingSystems.jm_getInstance())
-            JR.lset(f, :osName, JR.call(SystemProperties.jm_getInstance(), :jm_getName, []))
+            l_operatingSystems = OperatingSystems.jm_getInstance()
+            l_osName = JR.call(SystemProperties.jm_getInstance(), :jm_getName, [])
             JR.lset(f, :operatingSystemInterface, nil)
-            if (JR.call(JR.lget(f, :osName), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS_NT)]) == 0) do
+            if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :WINDOWS_NT)]) == 0) do
                 JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
             else
-                if (JR.call(JR.lget(f, :osName), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS_10)]) == 0) do
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :WINDOWS_10)]) == 0) do
                 JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
             else
-                if (JR.call(JR.lget(f, :osName), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS_11)]) == 0) do
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :WINDOWS_11)]) == 0) do
                 JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
             else
-                if (JR.call(JR.lget(f, :osName), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS2000)]) == 0) do
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :WINDOWS2000)]) == 0) do
                 JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
             else
-                if (JR.call(JR.lget(f, :osName), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS_XP)]) == 0) do
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :WINDOWS_XP)]) == 0) do
                 JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
             else
-                if (JR.call(JR.lget(f, :osName), :jm_compareTo, [JR.get(JR.lget(f, :operatingSystems), :WINDOWS_VISTA)]) == 0) do
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :WINDOWS_VISTA)]) == 0) do
                 JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
             else
-                if JR.call(JR.lget(f, :operatingSystems), :jm_isUnknownSpecificOSAllowed, []) do
+                if JR.call(l_operatingSystems, :jm_isUnknownSpecificOSAllowed, []) do
                     JR.lset(f, :operatingSystemInterface, WindowsOS.jnew())
                 else
-                    throw({:jexception, JR.exception("Exception", "Specific Windows OS Not Supported: " <> JR.lget(f, :osName))})
+                    throw({:jexception, JR.exception("Exception", "Specific Windows OS Not Supported: " <> l_osName)})
                 end
             end
             end
@@ -106,8 +105,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WindowsOp
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
             if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :FACTORYERROR)]) do
-                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
             end
             throw({:jreturn, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM()})
         end

@@ -17,6 +17,9 @@ defmodule BasicCryptUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicCryptUtil.jnew() end)
@@ -53,11 +56,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicCryp
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicCryptUtil.jstatic_instance()})
-    end)
+    BasicCryptUtil.jstatic_instance()
   end
 
 
@@ -66,22 +65,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicCryp
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :inputStream, p_inputStream)
-      JR.lset(f, :cryptInterface, p_cryptInterface)
-        JR.lset(f, :buffer, J.ByteArrayOutputStream.jnew())
+        l_buffer = J.ByteArrayOutputStream.jnew()
         JR.lset(f, :ch, 0)
         JR.jwhile(fn -> true end, fn ->
-            JR.lset(f, :ch, JR.call(JR.lget(f, :inputStream), :jm_read, []))
+            JR.lset(f, :ch, JR.call(p_inputStream, :jm_read, []))
             if (JR.lget(f, :ch) == -1) do
                 throw(:jbreak)
             end
-            JR.call(JR.lget(f, :buffer), :jm_write, [JR.lget(f, :ch)])
+            JR.call(l_buffer, :jm_write, [JR.lget(f, :ch)])
         end)
-        JR.lset(f, :decrypted, JR.call(JR.lget(f, :cryptInterface), :jm_decrypt, [JR.call(JR.lget(f, :buffer), :jm_toByteArray, [])]))
-        JR.lset(f, :decryptedString, JR.lget(f, :decrypted))
-        JR.lset(f, :index, JR.index_of(JR.lget(f, :decryptedString), JR.get(this, :XML_START)))
-        if (JR.lget(f, :index) > 0) do
-            JR.lset(f, :decryptedString, JR.substring(JR.lget(f, :decryptedString), JR.lget(f, :index)))
+        l_decrypted = JR.call(p_cryptInterface, :jm_decrypt, [JR.call(l_buffer, :jm_toByteArray, [])])
+        JR.lset(f, :decryptedString, JR.new_string(l_decrypted))
+        l_index = JR.index_of(JR.lget(f, :decryptedString), JR.get(this, :XML_START))
+        if (l_index > 0) do
+            JR.lset(f, :decryptedString, JR.substring(JR.lget(f, :decryptedString), l_index))
         end
         throw({:jreturn, ByteArrayInputStream.jnew(JR.call(JR.get(this, :tsUtil), :jm_getByteArray, [JR.lget(f, :decryptedString)]))})
     end)

@@ -17,6 +17,8 @@ defmodule AllMotionRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
@@ -57,12 +59,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
@@ -71,12 +68,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
@@ -85,12 +77,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
@@ -99,12 +86,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jm_processMovedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
@@ -113,24 +95,15 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jm_processScrolledMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 end
 

@@ -17,6 +17,11 @@ defmodule NullGameCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryGameCanvas
+  def jstatic_method?(:jm_createNull, 0), do: true
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_createCanvas, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_draw), do: Graphics
   def jparam_type(_), do: nil
@@ -61,8 +66,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (NullGameCanvas.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             NullGameCanvas.jstatic_set_instance(NullGameCanvas.jm_createNull())
         end
@@ -73,13 +77,11 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
   def jm_createCanvas(p_gameLayerManager) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameLayerManager, p_gameLayerManager)
-        JR.lset(f, :nullGameCanvas, NullGameCanvas.jnew(JR.lget(f, :gameLayerManager)))
-        JR.call(JR.lget(f, :nullGameCanvas), :jm_setInitialized, [true])
-        JR.call(JR.lget(f, :nullGameCanvas), :jm_setTitle, [NullGameCanvas.jstatic_NO_GAME()])
-        throw({:jreturn, JR.lget(f, :nullGameCanvas)})
+      _ = nil
+        l_nullGameCanvas = NullGameCanvas.jnew(p_gameLayerManager)
+        JR.call(l_nullGameCanvas, :jm_setInitialized, [true])
+        JR.call(l_nullGameCanvas, :jm_setTitle, [NullGameCanvas.jstatic_NO_GAME()])
+        throw({:jreturn, l_nullGameCanvas})
     end)
   end
 
@@ -94,31 +96,24 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameLayerManager, p_gameLayerManager)
-        AllBinaryGameCanvas.jinit(this, NullCommandListener.jstatic_NULL_COMMAND_LISTENER(), JR.lget(f, :gameLayerManager), NoHighScoresFactory.jm_getInstance(), BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(), false)
+        AllBinaryGameCanvas.jinit(this, NullCommandListener.jstatic_NULL_COMMAND_LISTENER(), p_gameLayerManager, NoHighScoresFactory.jm_getInstance(), BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(), false)
         NullGameCanvas.jinitfields(this)
-        AllBinaryGameCanvas.jm_setWait(this, 1200)
+        JR.scall(AllBinaryGameCanvas, :jm_setWait, [this, 1200])
     end)
   end
 
 
   def jm_isGameOver(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :running, p_running)
-        JR.put(this, :runningNull, JR.lget(f, :running))
+      _ = nil
+        JR.put(this, :runningNull, p_running)
     end)
   end
 
@@ -126,20 +121,15 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
 
   def jm_isRunning(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :runningNull)})
-    end)
+    _ = this
+    JR.get(this, :runningNull)
   end
 
 
   def jm_pause(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setPaused, [true])
     end)
   end
@@ -148,8 +138,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   def jm_unPause(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setPaused, [false])
     end)
   end
@@ -158,11 +147,9 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         JR.call(this, :jm_removeAllCommands, [])
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -170,9 +157,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   def jm_buildGameInit(this, p_isProgress) when is_boolean(p_isProgress) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isProgress, p_isProgress)
+      _ = nil
         nil
     end)
   end
@@ -183,9 +168,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
   def jm_draw(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -209,12 +192,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullGameCanvas.jstatic_TYPE()})
-    end)
+    _ = this
+    NullGameCanvas.jstatic_TYPE()
   end
 end
 

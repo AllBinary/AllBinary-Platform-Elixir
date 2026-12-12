@@ -18,6 +18,8 @@ defmodule PickupLayer do
 
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [PickedUpLayerInterface, PickupableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(:jm_set), do: GL
@@ -53,19 +55,12 @@ defmodule PickupLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :total, p_total)
-      JR.lset(f, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        MultiPlayerGameLayer.jinit(this, JR.lget(f, :remoteInfo), JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY), JR.lget(f, :name), JR.lget(f, :rectangle), JR.lget(f, :viewPosition))
+        MultiPlayerGameLayer.jinit(this, p_remoteInfo, JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY), p_name, p_rectangle, p_viewPosition)
         PickupLayer.jinitfields(this)
         JR.call(this, :jm_setCollidableInferface, [JR.call(CollidableAlwaysPickupNeverCollideBehaviorFactory.jm_getInstance(), :jm_createBehavior, [])])
         JR.call(this, :jm_setLayerWidth, [10])
         JR.call(this, :jm_setLayerHeight, [10])
-        JR.call(this, :jm_init, [JR.lget(f, :pickedUpLayerInterfaceFactoryInterface), JR.lget(f, :animationInterface)])
+        JR.call(this, :jm_init, [p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface])
     end)
   end
 
@@ -73,12 +68,9 @@ defmodule PickupLayer do
   def jm_init(this, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
-      JR.lset(f, :animationInterface, p_animationInterface)
-        JR.put(this, :pickedUpLayerInterfaceFactoryInterface, JR.lget(f, :pickedUpLayerInterfaceFactoryInterface))
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+      _ = nil
+        JR.put(this, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
+        JR.put(this, :animationInterface, p_animationInterface)
         JR.call(this, :jm_setDestroyed, [false])
     end)
   end
@@ -87,12 +79,8 @@ defmodule PickupLayer do
   def jm_initXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.call(this, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
+      _ = nil
+        JR.call(this, :jm_setPosition, [p_x, p_y, p_z])
     end)
   end
 
@@ -102,13 +90,11 @@ defmodule PickupLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
-        JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
-        JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+      _ = nil
+        l_viewPosition = JR.call(this, :jm_getViewPosition, [])
+        l_viewX = JR.call(l_viewPosition, :jm_getX, [])
+        l_viewY = JR.call(l_viewPosition, :jm_getY, [])
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, l_viewX, l_viewY])
     end)
   end
 
@@ -116,54 +102,41 @@ defmodule PickupLayer do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
-        JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
-        JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY), 3])
+      _ = nil
+        l_viewPosition = JR.call(this, :jm_getViewPosition, [])
+        l_viewX = JR.call(l_viewPosition, :jm_getX, [])
+        l_viewY = JR.call(l_viewPosition, :jm_getY, [])
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, l_viewX, l_viewY, 3])
     end)
   end
 
 
   def jm_getPickedUpLayerInterfaceFactoryInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :pickedUpLayerInterfaceFactoryInterface)})
-    end)
+    _ = this
+    JR.get(this, :pickedUpLayerInterfaceFactoryInterface)
   end
 
 
   def jm_setPickedUp(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setDestroyed, [true])
     end)
   end
 
 
   def jm_isDestroyed(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :destroyed)})
-    end)
+    _ = this
+    JR.get(this, :destroyed)
   end
 
 
   def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyed, p_destroyed)
-        JR.put(this, :destroyed, JR.lget(f, :destroyed))
+      _ = nil
+        JR.put(this, :destroyed, p_destroyed)
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(DestroyedLayerProcessor.jm_getInstance(), :jm_add, [this])
         end
@@ -176,10 +149,7 @@ defmodule PickupLayer do
   def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         nil
     end)
   end
@@ -188,13 +158,8 @@ defmodule PickupLayer do
 
 
   def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damageType, p_damageType)
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
   def jm_getDamage(this, a1), do: JR.scall(MultiPlayerGameLayer, :jm_getDamage, [this, a1])
@@ -203,11 +168,9 @@ defmodule PickupLayer do
   def jm_set(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-        JR.lset(f, :openGLSurfaceChangedInterface, JR.get(this, :animationInterface))
-        JR.call(JR.lget(f, :openGLSurfaceChangedInterface), :jm_set, [JR.lget(f, :gl)])
+      _ = nil
+        l_openGLSurfaceChangedInterface = JR.get(this, :animationInterface)
+        JR.call(l_openGLSurfaceChangedInterface, :jm_set, [p_gl])
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule KeyValueDrawCharArray do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(_), do: nil
 
@@ -57,12 +59,10 @@ defmodule KeyValueDrawCharArray do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :x, p_x)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :LABEL, JR.lget(f, :label))
-        JR.put(this, :labelX, JR.lget(f, :x))
+        JR.put(this, :LABEL, p_label)
+        JR.put(this, :labelX, p_x)
     end)
   end
 
@@ -70,11 +70,9 @@ defmodule KeyValueDrawCharArray do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :labelWidth, (JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.get(this, :LABEL)]) - byte_size(JR.get(this, :LABEL))))
-        JR.put(this, :valueX, JR.int32(JR.lget(f, :labelWidth) + JR.get(this, :labelX)))
+      _ = nil
+        l_labelWidth = (JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :LABEL)]) - JR.string_length(JR.get(this, :LABEL)))
+        JR.put(this, :valueX, JR.int32(l_labelWidth + JR.get(this, :labelX)))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -83,13 +81,10 @@ defmodule KeyValueDrawCharArray do
   def jm_paint(this, p_graphics, p_y) when is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :LABEL), JR.get(this, :labelX), JR.lget(f, :y), 0])
-        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :value), 0, JR.get(this, :len), JR.get(this, :valueX), JR.lget(f, :y), 0])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :LABEL), JR.get(this, :labelX), p_y, 0])
+        JR.call(p_graphics, :jm_drawChars, [JR.get(this, :value), 0, JR.get(this, :len), JR.get(this, :valueX), p_y, 0])
     end)
   end
 
@@ -97,12 +92,9 @@ defmodule KeyValueDrawCharArray do
   def jm_update(this, p_value, p_len) when is_integer(p_len) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :len, p_len)
-        JR.put(this, :value, JR.lget(f, :value))
-        JR.put(this, :len, JR.lget(f, :len))
+      _ = nil
+        JR.put(this, :value, p_value)
+        JR.put(this, :len, p_len)
     end)
   end
 end

@@ -18,6 +18,9 @@ defmodule PathFindingThreadPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ThreadPool
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_runTaskWithPriority), do: PriorityRunnable
   def jparam_type(:jm_runTask), do: J.Runnable
   def jparam_type(:jm_startTask), do: J.Runnable
@@ -41,11 +44,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PathFindingThreadPool.jstatic_instance()})
-    end)
+    PathFindingThreadPool.jstatic_instance()
   end
 
 
@@ -59,10 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :poolName, p_poolName)
-      JR.lset(f, :numThreads, p_numThreads)
-      JR.lset(f, :priority, p_priority)
-        ThreadPool.jinit(this, JR.lget(f, :poolName), JR.lget(f, :numThreads), ThreadPool.jstatic_NORMAL_PRIORITY())
+        ThreadPool.jinit(this, p_poolName, p_numThreads, ThreadPool.jstatic_NORMAL_PRIORITY())
         PathFindingThreadPool.jinitfields(this)
     end)
   end
@@ -71,10 +67,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
   def jm_runTaskWithPriority(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
-        JR.scall(ThreadPool, :jm_runTaskWithPriority, [this, JR.lget(f, :task)])
+      _ = nil
+        JR.scall(ThreadPool, :jm_runTaskWithPriority, [this, p_task])
     end)
   end
 
@@ -82,10 +76,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
   def jm_runTask(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
-        JR.scall(ThreadPool, :jm_runTask, [this, JR.lget(f, :task)])
+      _ = nil
+        JR.scall(ThreadPool, :jm_runTask, [this, p_task])
     end)
   end
 
@@ -93,9 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
   def jm_startTask(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
+      _ = nil
         nil
     end)
   end
@@ -104,9 +94,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathFindi
   def jm_completedTask(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
+      _ = nil
         nil
     end)
   end

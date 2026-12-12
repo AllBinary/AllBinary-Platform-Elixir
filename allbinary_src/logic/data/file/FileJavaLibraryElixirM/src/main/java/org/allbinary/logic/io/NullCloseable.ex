@@ -18,6 +18,8 @@ defmodule NullCloseable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [Closeable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_CLOSEABLE(), do: JR.static_get(__MODULE__, :NULL_CLOSEABLE, fn -> NullCloseable.jnew() end)
@@ -50,8 +52,7 @@ def jstatic_NULL_CLOSEABLE(), do: JR.static_get(__MODULE__, :NULL_CLOSEABLE, fn 
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

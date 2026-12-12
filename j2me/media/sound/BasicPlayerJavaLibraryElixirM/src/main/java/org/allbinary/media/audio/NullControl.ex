@@ -18,6 +18,8 @@ defmodule NullControl do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [MidpMediaControl]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

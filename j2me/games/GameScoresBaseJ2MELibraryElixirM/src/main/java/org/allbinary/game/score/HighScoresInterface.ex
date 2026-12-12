@@ -17,6 +17,8 @@ defmodule HighScoresInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addHighScore), do: HighScore
   def jparam_type(:jm_isBestScore), do: HighScore
   def jparam_type(_), do: nil
@@ -38,7 +40,6 @@ defmodule HighScoresInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :newHighScore, p_newHighScore)
       throw({:jexception, JR.exception("AbstractMethodError", "addHighScore")})
     end)
   end
@@ -59,7 +60,6 @@ defmodule HighScoresInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :newHighScore, p_newHighScore)
       throw({:jexception, JR.exception("AbstractMethodError", "isBestScore")})
     end)
   end

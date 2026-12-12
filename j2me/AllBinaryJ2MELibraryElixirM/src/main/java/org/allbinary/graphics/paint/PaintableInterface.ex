@@ -17,6 +17,8 @@ defmodule PaintableInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -28,7 +30,6 @@ defmodule PaintableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
       throw({:jexception, JR.exception("AbstractMethodError", "paint")})
     end)
   end
@@ -39,7 +40,6 @@ defmodule PaintableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
       throw({:jexception, JR.exception("AbstractMethodError", "paintThreed")})
     end)
   end

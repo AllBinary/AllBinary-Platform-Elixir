@@ -17,6 +17,8 @@ defmodule SelectableTextItem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ABTextItem
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,41 +45,28 @@ defmodule SelectableTextItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ABTextItem.jinit(this, JR.lget(f, :label), JR.lget(f, :layout), JR.lget(f, :altText), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ABTextItem.jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
         SelectableTextItem.jinitfields(this)
     end)
   end
 
 
   def jm_isFocusable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :stringComponent, JR.call(this, :jm_getLabelStringComponent, []))
-        if (JR.lget(f, :stringComponent) != nil) do
-            JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.call(JR.lget(f, :stringComponent), :jm_getForegroundBasicColor, []), :jm_intValue, [])])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        l_stringComponent = JR.call(this, :jm_getLabelStringComponent, [])
+        if (l_stringComponent != nil) do
+            JR.call(p_graphics, :jm_setColor, [JR.call(JR.call(l_stringComponent, :jm_getForegroundBasicColor, []), :jm_intValue, [])])
         end
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getLabel, []), JR.int32(JR.lget(f, :x) + 2), JR.lget(f, :y), 0])
+        JR.call(p_graphics, :jm_drawString, [JR.call(this, :jm_getLabel, []), JR.int32(p_x + 2), p_y, 0])
     end)
   end
 

@@ -17,6 +17,8 @@ defmodule NullReader do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Reader
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> NullReader.jnew() end)
@@ -47,48 +49,28 @@ def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> Nul
 
 
   def jm_read(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_read(this, p_cbuf, p_off, p_len) when is_integer(p_off) and is_integer(p_len) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cbuf, p_cbuf)
-      JR.lset(f, :off, p_off)
-      JR.lset(f, :len, p_len)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
   def jm_read(this, a1, a2, a3), do: JR.scall(Reader, :jm_read, [this, a1, a2, a3])
 
 
   def jm_ready(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_skip(this, p_n) when is_integer(p_n) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :n, p_n)
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
   def jm_skip(this, a1), do: JR.scall(Reader, :jm_skip, [this, a1])
@@ -97,8 +79,7 @@ def jstatic_NULL_READER(), do: JR.static_get(__MODULE__, :NULL_READER, fn -> Nul
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

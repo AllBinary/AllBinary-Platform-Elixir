@@ -17,6 +17,8 @@ defmodule FeaturedResourceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: GameFeatureControlledInterface
   def jparam_type(_), do: nil
 
@@ -78,39 +80,40 @@ defmodule FeaturedResourceFactory do
   def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :featureInterface, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
-            JR.lset(f, :isLoadingLevel, JR.call(JR.lget(f, :featureInterface), :jm_isLoadingLevel, [JR.lget(f, :level)]))
-            JR.lset(f, :isFeature, JR.call(JR.lget(f, :featureInterface), :jm_isFeature, []))
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :GAME_FEATURE_CONTROLLED)]), :jm_append, [JR.call(JR.lget(f, :featureInterface), :jm_toString, [])]), :jm_append, [JR.get(this, :IS_LOADING_LEVEL_LABEL)]), :jm_append, [JR.call(ResourceLoadingLevelFactory.jm_getInstance(), :jm_getLevelString, [JR.lget(f, :level)])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)]), :jm_appendboolean, [JR.lget(f, :isLoadingLevel)]), :jm_append, [JR.get(this, :IS_FEATURE)]), :jm_appendboolean, [JR.lget(f, :isFeature)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
-            if (JR.lget(f, :isLoadingLevel) && JR.lget(f, :isFeature)) do
-                JR.call(JR.lget(f, :featureInterface), :jm_init, [JR.lget(f, :level)])
+      _ = nil
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
+        (jloop_n66468 = fn jloop_n66468, l_index ->
+          if (l_index < l_size) do
+            l_featureInterface = JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index)
+            l_isLoadingLevel = JR.call(l_featureInterface, :jm_isLoadingLevel, [p_level])
+            l_isFeature = JR.call(l_featureInterface, :jm_isFeature, [])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :GAME_FEATURE_CONTROLLED)]), :jm_append, [JR.call(l_featureInterface, :jm_toString, [])]), :jm_append, [JR.get(this, :IS_LOADING_LEVEL_LABEL)]), :jm_append, [JR.call(ResourceLoadingLevelFactory.jm_getInstance(), :jm_getLevelString, [p_level])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)]), :jm_appendboolean, [l_isLoadingLevel]), :jm_append, [JR.get(this, :IS_FEATURE)]), :jm_appendboolean, [l_isFeature]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            if (l_isLoadingLevel && l_isFeature) do
+                JR.call(l_featureInterface, :jm_init, [p_level])
             end
-        end)
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :graphicsFeatureFactory, GraphicsFeatureFactory.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :ANIMATION_FEATURES)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :VECTOR_GRAPHICS)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :IMAGE_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_GRAPHICS)])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
-        if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_GRAPHICS)]) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :IMAGE_GRAPHICS_ARRAY)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_TO_ARRAY_GRAPHICS)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :IMAGE_GRAPHICS_ROTATION)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_TO_ARRAY_GRAPHICS)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPRITE_QUARTER)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_QUARTER_ROTATION_GRAPHICS)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPRITE_FULL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_FULL_GRAPHICS)])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            jloop_n66468.(jloop_n66468, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66468.(jloop_n66468, 0))
+        l_features = Features.jm_getInstance()
+        l_graphicsFeatureFactory = GraphicsFeatureFactory.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :ANIMATION_FEATURES)])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :VECTOR_GRAPHICS)])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :IMAGE_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_GRAPHICS)])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+        if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_GRAPHICS)]) do
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :IMAGE_GRAPHICS_ARRAY)])
+            JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_TO_ARRAY_GRAPHICS)])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :IMAGE_GRAPHICS_ROTATION)])
+            JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_TO_ARRAY_GRAPHICS)])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPRITE_QUARTER)])
+            JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :SPRITE_QUARTER_ROTATION_GRAPHICS)])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPRITE_FULL)])
+            JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :SPRITE_FULL_GRAPHICS)])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
         end
     end)
   end
@@ -119,8 +122,7 @@ defmodule FeaturedResourceFactory do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)
   end
@@ -129,22 +131,16 @@ defmodule FeaturedResourceFactory do
   def jm_add(this, p_featureInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :featureInterface, p_featureInterface)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :featureInterface)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD)])
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :featureInterface)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_featureInterface])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD)])
+        JR.call(JR.get(this, :list), :jm_add, [p_featureInterface])
     end)
   end
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 end
 

@@ -17,6 +17,9 @@ defmodule GameLevelDisplayChangeEventListenersFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: DisplayChangeEventListener
   def jparam_type(_), do: nil
 
@@ -50,22 +53,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameLevel
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameLevelDisplayChangeEventListenersFactory.jstatic_instance()})
-    end)
+    GameLevelDisplayChangeEventListenersFactory.jstatic_instance()
   end
 
 
   def jm_add(this, p_displayChangeEventListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :displayChangeEventListener, p_displayChangeEventListener)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :displayChangeEventListener)])
-        JR.call(DisplayChangeEventHandler.jm_getInstance(), :jm_addListenerInterface, [JR.lget(f, :displayChangeEventListener)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_displayChangeEventListener])
+        JR.call(DisplayChangeEventHandler.jm_getInstance(), :jm_addListenerInterface, [p_displayChangeEventListener])
     end)
   end
 
@@ -75,12 +72,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameLevel
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :displayChangeEventHandler, DisplayChangeEventHandler.jm_getInstance())
+        l_displayChangeEventHandler = DisplayChangeEventHandler.jm_getInstance()
         JR.lset(f, :displayChangeEventListener, nil)
         JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :displayChangeEventListener, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :displayChangeEventHandler), :jm_removeListener, [JR.lget(f, :displayChangeEventListener)])
+            JR.call(l_displayChangeEventHandler, :jm_removeListener, [JR.lget(f, :displayChangeEventListener)])
         end)
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)

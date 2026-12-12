@@ -5,6 +5,9 @@ defmodule AnalogLocationInputFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogLocationInputFactory.jnew() end)
@@ -26,11 +29,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogLoc
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnalogLocationInputFactory.jstatic_instance()})
-    end)
+    AnalogLocationInputFactory.jstatic_instance()
   end
 
 
@@ -56,13 +55,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogLoc
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
         JR.lset(f, :analogLocationInput, AnalogLocationInput.jstatic_NULL_ANALOG_LOCATION_INPUT())
-        if (JR.lget(f, :playerInputId) < JR.call(JR.get(this, :list), :jm_size, [])) do
-            JR.lset(f, :analogLocationInput, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :playerInputId)]))
+        if (p_playerInputId < JR.call(JR.get(this, :list), :jm_size, [])) do
+            JR.lset(f, :analogLocationInput, JR.call(JR.get(this, :list), :jm_get, [p_playerInputId]))
         end
         if (JR.lget(f, :analogLocationInput) == AnalogLocationInput.jstatic_NULL_ANALOG_LOCATION_INPUT()) do
-            JR.lset(f, :analogLocationInput, AnalogLocationInput.jnew(JR.lget(f, :playerInputId)))
+            JR.lset(f, :analogLocationInput, AnalogLocationInput.jnew(p_playerInputId))
             JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :analogLocationInput)])
         end
     end)
@@ -70,23 +68,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogLoc
 
 
   def jm_getInstanceForPlayer(this, p_playerInputId) when is_integer(p_playerInputId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :playerInputId)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_get, [p_playerInputId])
   end
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 end
 

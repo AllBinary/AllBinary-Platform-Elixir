@@ -18,6 +18,10 @@ defmodule AllBinarySensor do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinarySensorListener]
+  def jstatic_method?(:jm_setMax, 1), do: true
+  def jstatic_method?(:jm_getMax, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_ALLBINARY_SENSOR(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_SENSOR, fn -> AllBinarySensor.jnew() end)
@@ -62,8 +66,7 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -72,8 +75,7 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -81,38 +83,27 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
 
   def jm_setMax(p_max) when is_integer(p_max) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :max, p_max)
-        AllBinarySensor.jstatic_set_max(JR.lget(f, :max))
+      _ = nil
+        AllBinarySensor.jstatic_set_max(p_max)
     end)
   end
 
 
   def jm_getMax() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AllBinarySensor.jstatic_max()})
-    end)
+    AllBinarySensor.jstatic_max()
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AllBinarySensor.jm_getMax()})
-    end)
+    _ = this
+    AllBinarySensor.jm_getMax()
   end
 
 
   def jm_shutdown(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "shutdown"])
     end)
   end
@@ -121,8 +112,7 @@ def jstatic_max(), do: JR.static_get(__MODULE__, :max, fn -> 100 end)
   def jm_onSensorChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this)
     end)
   end

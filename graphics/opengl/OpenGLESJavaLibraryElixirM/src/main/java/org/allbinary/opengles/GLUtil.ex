@@ -55,30 +55,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GLUtil.jstatic_instance()})
-    end)
+    GLUtil.jstatic_instance()
   end
 
 
   def jm_makeFloatBuffer3(this, p_p_a, p_p_b, p_p_c) when is_number(p_p_a) and is_number(p_p_b) and is_number(p_p_c) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :p_a, p_p_a)
-      JR.lset(f, :p_b, p_p_b)
-      JR.lset(f, :p_c, p_p_c)
-        JR.lset(f, :b, ByteBuffer.jm_allocateDirect(JR.int32(3 * JR.get(this, :BYTES_PER_FLOAT))))
-        JR.call(JR.lget(f, :b), :jm_order, [ByteOrder.jm_nativeOrder()])
-        JR.lset(f, :buffer, JR.call(JR.lget(f, :b), :jm_asFloatBuffer, []))
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_a)])
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_b)])
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_c)])
-        JR.call(this, :jm_position, [JR.lget(f, :buffer), 0])
-        throw({:jreturn, JR.lget(f, :buffer)})
+      _ = nil
+        l_b = ByteBuffer.jm_allocateDirect(JR.int32(3 * JR.get(this, :BYTES_PER_FLOAT)))
+        JR.call(l_b, :jm_order, [ByteOrder.jm_nativeOrder()])
+        l_buffer = JR.call(l_b, :jm_asFloatBuffer, [])
+        JR.call(l_buffer, :jm_put, [p_p_a])
+        JR.call(l_buffer, :jm_put, [p_p_b])
+        JR.call(l_buffer, :jm_put, [p_p_c])
+        JR.call(this, :jm_position, [l_buffer, 0])
+        throw({:jreturn, l_buffer})
     end)
   end
 
@@ -86,21 +78,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
   def jm_makeFloatBuffer4(this, p_p_a, p_p_b, p_p_c, p_p_d) when is_number(p_p_a) and is_number(p_p_b) and is_number(p_p_c) and is_number(p_p_d) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :p_a, p_p_a)
-      JR.lset(f, :p_b, p_p_b)
-      JR.lset(f, :p_c, p_p_c)
-      JR.lset(f, :p_d, p_p_d)
-        JR.lset(f, :b, ByteBuffer.jm_allocateDirect(JR.int32(4 * JR.get(this, :BYTES_PER_FLOAT))))
-        JR.call(JR.lget(f, :b), :jm_order, [ByteOrder.jm_nativeOrder()])
-        JR.lset(f, :buffer, JR.call(JR.lget(f, :b), :jm_asFloatBuffer, []))
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_a)])
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_b)])
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_c)])
-        JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :p_d)])
-        JR.call(this, :jm_position, [JR.lget(f, :buffer), 0])
-        throw({:jreturn, JR.lget(f, :buffer)})
+      _ = nil
+        l_b = ByteBuffer.jm_allocateDirect(JR.int32(4 * JR.get(this, :BYTES_PER_FLOAT)))
+        JR.call(l_b, :jm_order, [ByteOrder.jm_nativeOrder()])
+        l_buffer = JR.call(l_b, :jm_asFloatBuffer, [])
+        JR.call(l_buffer, :jm_put, [p_p_a])
+        JR.call(l_buffer, :jm_put, [p_p_b])
+        JR.call(l_buffer, :jm_put, [p_p_c])
+        JR.call(l_buffer, :jm_put, [p_p_d])
+        JR.call(this, :jm_position, [l_buffer, 0])
+        throw({:jreturn, l_buffer})
     end)
   end
 
@@ -110,32 +97,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :byteBuffer, p_byteBuffer)
-        JR.lset(f, :b, ByteBuffer.jm_allocateDirect((JR.call(JR.lget(f, :byteBuffer), :jm_limit, []) * JR.get(this, :BYTES_PER_FLOAT))))
-        JR.call(JR.lget(f, :b), :jm_order, [ByteOrder.jm_nativeOrder()])
-        JR.lset(f, :buffer, JR.call(JR.lget(f, :b), :jm_asFloatBuffer, []))
+        l_b = ByteBuffer.jm_allocateDirect((JR.call(p_byteBuffer, :jm_limit, []) * JR.get(this, :BYTES_PER_FLOAT)))
+        JR.call(l_b, :jm_order, [ByteOrder.jm_nativeOrder()])
+        l_buffer = JR.call(l_b, :jm_asFloatBuffer, [])
         JR.lset(f, :unsigned, 0)
         JR.lset(f, :v, 0.0)
-        JR.jwhile(fn -> JR.call(JR.lget(f, :byteBuffer), :jm_hasRemaining, []) end, fn ->
-            JR.lset(f, :unsigned, Bitwise.band((JR.int32(JR.call(JR.lget(f, :byteBuffer), :jm_get, []))), JR.int32(0xFF)))
+        JR.jwhile(fn -> JR.call(p_byteBuffer, :jm_hasRemaining, []) end, fn ->
+            JR.lset(f, :unsigned, Bitwise.band((JR.int32(JR.call(p_byteBuffer, :jm_get, []))), JR.int32(0xFF)))
             JR.lset(f, :v, (((JR.lget(f, :unsigned) * 1.0)) / 255.0))
-            JR.call(JR.lget(f, :buffer), :jm_put, [JR.lget(f, :v)])
+            JR.call(l_buffer, :jm_put, [JR.lget(f, :v)])
         end)
-        JR.call(this, :jm_position, [JR.lget(f, :buffer), 0])
-        throw({:jreturn, JR.lget(f, :buffer)})
+        JR.call(this, :jm_position, [l_buffer, 0])
+        throw({:jreturn, l_buffer})
     end)
   end
 
 
   def jm_position(this, p_buffer, p_newPosition) when is_integer(p_newPosition) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :buffer, p_buffer)
-      JR.lset(f, :newPosition, p_newPosition)
-        throw({:jreturn, JR.call(JR.lget(f, :buffer), :jm_position, [JR.lget(f, :newPosition)])})
-    end)
+    _ = this
+    JR.call(p_buffer, :jm_position, [p_newPosition])
   end
 
 
@@ -144,23 +124,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :uvs, p_uvs)
-      JR.lset(f, :angleDegrees, p_angleDegrees)
-      JR.lset(f, :pivotU, p_pivotU)
-      JR.lset(f, :pivotV, p_pivotV)
-        JR.lset(f, :angleRad, :math.toRadians((JR.lget(f, :angleDegrees) * 1.0)))
-        JR.lset(f, :cosA, :math.cos(JR.lget(f, :angleRad)))
-        JR.lset(f, :sinA, :math.sin(JR.lget(f, :angleRad)))
+        l_angleRad = :math.toRadians((p_angleDegrees * 1.0))
+        l_cosA = :math.cos(l_angleRad)
+        l_sinA = :math.sin(l_angleRad)
         JR.lset(f, :i, 0)
-        JR.jfor(fn -> (JR.lget(f, :i) < JR.alength(JR.lget(f, :uvs))) end, fn -> JR.lset(f, :i, JR.int32(JR.lget(f, :i) + 2)) end, fn ->
-            JR.lset(f, :u, JR.aget(JR.lget(f, :uvs), JR.lget(f, :i)))
-            JR.lset(f, :v, JR.aget(JR.lget(f, :uvs), JR.int32(JR.lget(f, :i) + 1)))
-            JR.lset(f, :du, (JR.lget(f, :u) - JR.lget(f, :pivotU)))
-            JR.lset(f, :dv, (JR.lget(f, :v) - JR.lget(f, :pivotV)))
-            JR.lset(f, :ru, JR.add((((((JR.lget(f, :du) * 1.0) * JR.lget(f, :cosA)) - ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :sinA)))) * 1.0), JR.lget(f, :pivotU)))
-            JR.lset(f, :rv, JR.add(((JR.add(((JR.lget(f, :du) * 1.0) * JR.lget(f, :sinA)), ((JR.lget(f, :dv) * 1.0) * JR.lget(f, :cosA)))) * 1.0), JR.lget(f, :pivotV)))
-            JR.aset(JR.lget(f, :uvs), JR.lget(f, :i), JR.lget(f, :ru))
-            JR.aset(JR.lget(f, :uvs), JR.int32(JR.lget(f, :i) + 1), JR.lget(f, :rv))
+        JR.jfor(fn -> (JR.lget(f, :i) < JR.alength(p_uvs)) end, fn -> JR.lset(f, :i, JR.int32(JR.lget(f, :i) + 2)) end, fn ->
+            l_u = JR.aget(p_uvs, JR.lget(f, :i))
+            l_v = JR.aget(p_uvs, JR.int32(JR.lget(f, :i) + 1))
+            l_du = (l_u - p_pivotU)
+            l_dv = (l_v - p_pivotV)
+            l_ru = JR.add((((((l_du * 1.0) * l_cosA) - ((l_dv * 1.0) * l_sinA))) * 1.0), p_pivotU)
+            l_rv = JR.add(((JR.add(((l_du * 1.0) * l_sinA), ((l_dv * 1.0) * l_cosA))) * 1.0), p_pivotV)
+            JR.aset(p_uvs, JR.lget(f, :i), l_ru)
+            JR.aset(p_uvs, JR.int32(JR.lget(f, :i) + 1), l_rv)
         end)
     end)
   end

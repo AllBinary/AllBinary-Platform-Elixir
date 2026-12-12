@@ -18,6 +18,8 @@ defmodule CircleAnimation do
 
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(_), do: nil
 
@@ -51,14 +53,11 @@ defmodule CircleAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :basicColor, p_basicColor)
       Animation.jinit(this)
       jinitfields(this)
-        JR.put(this, :width, JR.lget(f, :width))
-        JR.put(this, :height, JR.lget(f, :height))
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.put(this, :width, p_width)
+        JR.put(this, :height, p_height)
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
     end)
   end
 
@@ -66,8 +65,7 @@ defmodule CircleAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -76,13 +74,9 @@ defmodule CircleAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
-        JR.call(JR.lget(f, :graphics), :jm_drawArc, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :width), JR.get(this, :height), 0, JR.get(this, :TOTAL_ANGLE)])
+      _ = nil
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+        JR.call(p_graphics, :jm_drawArc, [p_x, p_y, JR.get(this, :width), JR.get(this, :height), 0, JR.get(this, :TOTAL_ANGLE)])
     end)
   end
 
@@ -90,22 +84,16 @@ defmodule CircleAnimation do
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Animation, :jm_getBasicColorP, [this])})
-    end)
+    _ = this
+    JR.scall(Animation, :jm_getBasicColorP, [this])
   end
 
 
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.scall(Animation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
+      _ = nil
+        JR.scall(Animation, :jm_setBasicColorP, [this, p_basicColor])
     end)
   end
 end

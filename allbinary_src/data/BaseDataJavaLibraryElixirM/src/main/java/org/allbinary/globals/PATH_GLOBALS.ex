@@ -17,6 +17,9 @@ defmodule PATH_GLOBALS do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PATH_GLOBALS.jnew() end)
@@ -46,11 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PATH_GLOB
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PATH_GLOBALS.jstatic_instance()})
-    end)
+    PATH_GLOBALS.jstatic_instance()
   end
 
 
@@ -66,31 +65,31 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PATH_GLOB
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :abPathData, AbPathData.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["data"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :abPathData), :SEPARATOR)])
-        JR.put(this, :DATA_PATH, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :DATA_PATH)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonStrings.jm_getInstance(), :INIT)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :abPathData), :SEPARATOR)])
-        JR.put(this, :INIT_PATH, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :DATA_PATH)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["log"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :abPathData), :SEPARATOR)])
-        JR.put(this, :LOG_PATH, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :DATA_PATH)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["backup"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :abPathData), :SEPARATOR)])
-        JR.put(this, :BACKUP_PATH, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :INIT_PATH)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["views"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :abPathData), :SEPARATOR)])
-        JR.put(this, :VIEWS_PATH, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+        l_stringBuffer = StringMaker.jnew()
+        l_abPathData = AbPathData.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, ["data"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_abPathData, :SEPARATOR)])
+        JR.put(this, :DATA_PATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :DATA_PATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonStrings.jm_getInstance(), :INIT)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_abPathData, :SEPARATOR)])
+        JR.put(this, :INIT_PATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :DATA_PATH)])
+        JR.call(l_stringBuffer, :jm_append, ["log"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_abPathData, :SEPARATOR)])
+        JR.put(this, :LOG_PATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :DATA_PATH)])
+        JR.call(l_stringBuffer, :jm_append, ["backup"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_abPathData, :SEPARATOR)])
+        JR.put(this, :BACKUP_PATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :INIT_PATH)])
+        JR.call(l_stringBuffer, :jm_append, ["views"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_abPathData, :SEPARATOR)])
+        JR.put(this, :VIEWS_PATH, JR.call(l_stringBuffer, :jm_toString, []))
     end)
   end
 end

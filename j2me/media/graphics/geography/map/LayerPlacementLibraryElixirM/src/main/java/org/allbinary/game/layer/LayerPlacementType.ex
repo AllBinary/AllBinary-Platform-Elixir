@@ -17,6 +17,8 @@ defmodule LayerPlacementType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,31 +47,24 @@ defmodule LayerPlacementType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :type, p_type)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :type, JR.lget(f, :type))
+        JR.put(this, :type, p_type)
     end)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :type)})
-    end)
+    _ = this
+    JR.get(this, :type)
   end
 
 
   def jm_setType(this, p_type) when is_integer(p_type) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        JR.put(this, :type, JR.lget(f, :type))
+      _ = nil
+        JR.put(this, :type, p_type)
     end)
   end
 end

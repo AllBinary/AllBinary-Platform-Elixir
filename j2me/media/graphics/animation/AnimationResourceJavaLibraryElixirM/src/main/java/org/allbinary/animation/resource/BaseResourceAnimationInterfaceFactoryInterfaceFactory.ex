@@ -18,6 +18,8 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [FeatureResourceAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getBasicAnimationInterfaceFactoryInstance), do: String
   def jparam_type(:jm_getRectangle), do: String
   def jparam_type(:jm_getRectangleArrayOfArrays), do: String
@@ -61,38 +63,28 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :rectangleHashtable, p_rectangleHashtable)
-      JR.lset(f, :rectangleArrayHashtable, p_rectangleArrayHashtable)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :hashtable, JR.lget(f, :hashtable))
-        JR.put(this, :rectangleHashtable, JR.lget(f, :rectangleHashtable))
-        JR.put(this, :rectangleArrayOfArraysHashtable, JR.lget(f, :rectangleArrayHashtable))
-        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :hashtable, p_hashtable)
+        JR.put(this, :rectangleHashtable, p_rectangleHashtable)
+        JR.put(this, :rectangleArrayOfArraysHashtable, p_rectangleArrayHashtable)
+        JR.put(this, :name, p_name)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Available List of Animations: "]), :jm_append, [JR.call(JR.get(this, :hashtable), :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Available List of Animations: "]), :jm_append, [JR.call(JR.get(this, :hashtable), :jm_toString, [])]), :jm_toString, []), this, JR.get(l_commonStrings, :INIT)])
         JR.call(this, :jm_setInitialized, [true])
     end)
   end
@@ -101,10 +93,7 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_initImageCache(this, p_imageCache, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :level, p_level)
+      _ = nil
         nil
     end)
   end
@@ -113,14 +102,11 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_add(this, p_resource, p_animationInterfaceFactoryInterface) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
-        if JR.call(JR.get(this, :hashtable), :jm_containsKey, [JR.lget(f, :resource)]) do
-            throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Resource Already Created: "]), :jm_append, [JR.lget(f, :resource)]), :jm_toString, []))})
+      _ = nil
+        if JR.call(JR.get(this, :hashtable), :jm_containsKey, [p_resource]) do
+            throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Resource Already Created: "]), :jm_append, [p_resource]), :jm_toString, []))})
         end
-        JR.call(JR.get(this, :hashtable), :jm_put, [JR.lget(f, :resource), JR.lget(f, :animationInterfaceFactoryInterface)])
+        JR.call(JR.get(this, :hashtable), :jm_put, [p_resource, p_animationInterfaceFactoryInterface])
     end)
   end
 
@@ -128,14 +114,12 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-        JR.lset(f, :basicAnimationInterfaceFactoryInterfaceCanBeNull, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :resource)]))
-        if (JR.lget(f, :basicAnimationInterfaceFactoryInterfaceCanBeNull) == nil) do
+      _ = nil
+        l_basicAnimationInterfaceFactoryInterfaceCanBeNull = JR.call(JR.get(this, :hashtable), :jm_get, [p_resource])
+        if (l_basicAnimationInterfaceFactoryInterfaceCanBeNull == nil) do
             throw({:jreturn, NullAnimationFactory.jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY()})
         end
-        throw({:jreturn, JR.lget(f, :basicAnimationInterfaceFactoryInterfaceCanBeNull)})
+        throw({:jreturn, l_basicAnimationInterfaceFactoryInterfaceCanBeNull})
     end)
   end
 
@@ -143,14 +127,12 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_getRectangle(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-        JR.lset(f, :rectangleCanBeNull, JR.call(JR.get(this, :rectangleHashtable), :jm_get, [JR.lget(f, :resource)]))
-        if (JR.lget(f, :rectangleCanBeNull) == nil) do
+      _ = nil
+        l_rectangleCanBeNull = JR.call(JR.get(this, :rectangleHashtable), :jm_get, [p_resource])
+        if (l_rectangleCanBeNull == nil) do
             throw({:jreturn, RectangleFactory.jstatic_SINGLETON()})
         end
-        throw({:jreturn, JR.lget(f, :rectangleCanBeNull)})
+        throw({:jreturn, l_rectangleCanBeNull})
     end)
   end
 
@@ -158,11 +140,8 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_addRectangle(this, p_resource, p_rectangle) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :rectangle, p_rectangle)
-        JR.call(JR.get(this, :rectangleHashtable), :jm_put, [JR.lget(f, :resource), JR.lget(f, :rectangle)])
+      _ = nil
+        JR.call(JR.get(this, :rectangleHashtable), :jm_put, [p_resource, p_rectangle])
     end)
   end
 
@@ -170,13 +149,11 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_getRectangleArrayOfArrays(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-        JR.lset(f, :valueCanBeNull, JR.call(JR.get(this, :rectangleArrayOfArraysHashtable), :jm_get, [JR.lget(f, :resource)]))
-        if (JR.lget(f, :valueCanBeNull) != nil) do
-            JR.lset(f, :rectangleArrayOfArrays, JR.lget(f, :valueCanBeNull))
-            throw({:jreturn, JR.lget(f, :rectangleArrayOfArrays)})
+      _ = nil
+        l_valueCanBeNull = JR.call(JR.get(this, :rectangleArrayOfArraysHashtable), :jm_get, [p_resource])
+        if (l_valueCanBeNull != nil) do
+            l_rectangleArrayOfArrays = l_valueCanBeNull
+            throw({:jreturn, l_rectangleArrayOfArrays})
         else
             throw({:jreturn, RectangleFactory.jstatic_ARRAY_OF_ARRAYS()})
         end
@@ -187,33 +164,24 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_addRectangleArrayOfArrays(this, p_resource, p_rectangleArrayOfArrays) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :rectangleArrayOfArrays, p_rectangleArrayOfArrays)
-        JR.call(JR.get(this, :rectangleArrayOfArraysHashtable), :jm_put, [JR.lget(f, :resource), JR.lget(f, :rectangleArrayOfArrays)])
+      _ = nil
+        JR.call(JR.get(this, :rectangleArrayOfArraysHashtable), :jm_put, [p_resource, p_rectangleArrayOfArrays])
     end)
   end
 
 
   def jm_isFeature(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :resourceLoadingLevelFactory, ResourceLoadingLevelFactory.jm_getInstance())
-        if (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_ALL), :jm_getLevel, [])) do
+      _ = nil
+        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+        if (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL), :jm_getLevel, [])) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -223,63 +191,41 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.class_name(this)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SEMICOLON)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(this, :name)]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.class_name(this)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SEMICOLON)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(this, :name)]), :jm_toString, [])
   end
 
 
   def jm_getHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hashtable)})
-    end)
+    _ = this
+    JR.get(this, :hashtable)
   end
 
 
   def jm_getRectangleHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rectangleHashtable)})
-    end)
+    _ = this
+    JR.get(this, :rectangleHashtable)
   end
 
 
   def jm_getRectangleArrayOfArraysHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rectangleArrayOfArraysHashtable)})
-    end)
+    _ = this
+    JR.get(this, :rectangleArrayOfArraysHashtable)
   end
 
 
   def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :initialized, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :initialized, p_initialized)
     end)
   end
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initialized)})
-    end)
+    _ = this
+    JR.get(this, :initialized)
   end
 end
 

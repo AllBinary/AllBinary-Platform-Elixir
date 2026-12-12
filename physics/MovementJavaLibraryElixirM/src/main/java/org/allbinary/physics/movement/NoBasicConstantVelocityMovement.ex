@@ -17,6 +17,8 @@ defmodule NoBasicConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicConstantVelocityMovement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -53,9 +55,7 @@ defmodule NoBasicConstantVelocityMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
+      _ = nil
         nil
     end)
   end

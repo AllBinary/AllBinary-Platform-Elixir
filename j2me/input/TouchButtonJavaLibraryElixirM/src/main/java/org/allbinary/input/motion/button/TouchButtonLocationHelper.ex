@@ -17,6 +17,8 @@ defmodule TouchButtonLocationHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -57,97 +59,72 @@ defmodule TouchButtonLocationHelper do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :buttonSize, JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :totalColumns, round(((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) * 1.0) / (JR.lget(f, :buttonSize) * 1.0))))
-        JR.put(this, :totalRows, round(((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) * 1.0) / (JR.lget(f, :buttonSize) * 1.0))))
-        JR.put(this, :columnsRemainder, JR.jrem(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []), JR.lget(f, :buttonSize)))
+        l_buttonSize = JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE)
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        JR.put(this, :totalColumns, round(((JR.call(l_displayInfo, :jm_getLastWidth, []) * 1.0) / (l_buttonSize * 1.0))))
+        JR.put(this, :totalRows, round(((JR.call(l_displayInfo, :jm_getLastHeight, []) * 1.0) / (l_buttonSize * 1.0))))
+        JR.put(this, :columnsRemainder, JR.jrem(JR.call(l_displayInfo, :jm_getLastWidth, []), l_buttonSize))
         JR.put(this, :columnsRemainderHalf, (Bitwise.bsr(JR.get(this, :columnsRemainder), 1)))
-        JR.put(this, :rowsRemainder, JR.jrem(JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []), JR.lget(f, :buttonSize)))
+        JR.put(this, :rowsRemainder, JR.jrem(JR.call(l_displayInfo, :jm_getLastHeight, []), l_buttonSize))
         JR.put(this, :rowsRemainderHalf, (Bitwise.bsr(JR.get(this, :rowsRemainder), 1)))
     end)
   end
 
 
   def jm_getTotalColumns(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :totalColumns)})
-    end)
+    _ = this
+    JR.get(this, :totalColumns)
   end
 
 
   def jm_getTotalRows(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :totalRows)})
-    end)
+    _ = this
+    JR.get(this, :totalRows)
   end
 
 
   def jm_getColumnsRemainder(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :columnsRemainder)})
-    end)
+    _ = this
+    JR.get(this, :columnsRemainder)
   end
 
 
   def jm_getRowsRemainder(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rowsRemainder)})
-    end)
+    _ = this
+    JR.get(this, :rowsRemainder)
   end
 
 
   def jm_getColumnsRemainderHalf(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :columnsRemainderHalf)})
-    end)
+    _ = this
+    JR.get(this, :columnsRemainderHalf)
   end
 
 
   def jm_getRowsRemainderHalf(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rowsRemainderHalf)})
-    end)
+    _ = this
+    JR.get(this, :rowsRemainderHalf)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["totalColumns: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :totalColumns)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" totalRows: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :totalRows)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" columnsRemainder: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :columnsRemainder)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" rowsRemainder: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :rowsRemainder)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" columnsRemainderHalf: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :columnsRemainderHalf)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" rowsRemainderHalf: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :rowsRemainderHalf)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["totalColumns: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :totalColumns)])
+        JR.call(l_stringBuffer, :jm_append, [" totalRows: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :totalRows)])
+        JR.call(l_stringBuffer, :jm_append, [" columnsRemainder: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :columnsRemainder)])
+        JR.call(l_stringBuffer, :jm_append, [" rowsRemainder: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :rowsRemainder)])
+        JR.call(l_stringBuffer, :jm_append, [" columnsRemainderHalf: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :columnsRemainderHalf)])
+        JR.call(l_stringBuffer, :jm_append, [" rowsRemainderHalf: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :rowsRemainderHalf)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

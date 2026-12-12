@@ -17,6 +17,8 @@ defmodule PlayerType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,43 +49,29 @@ defmodule PlayerType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :value, p_value)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :id, JR.lget(f, :value))
+        JR.put(this, :name, p_name)
+        JR.put(this, :id, p_value)
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getName, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getName, [])
   end
 end
 

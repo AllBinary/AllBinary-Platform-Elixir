@@ -18,6 +18,8 @@ defmodule Init do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [InitInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -50,8 +52,7 @@ defmodule Init do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

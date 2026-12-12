@@ -17,6 +17,8 @@ defmodule BaseTouchInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -55,22 +57,14 @@ defmodule BaseTouchInput do
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 end
 

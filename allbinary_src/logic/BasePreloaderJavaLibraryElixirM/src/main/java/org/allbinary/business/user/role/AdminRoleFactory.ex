@@ -17,6 +17,9 @@ defmodule AdminRoleFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRoleFactory.jnew() end)
@@ -58,11 +61,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRole
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AdminRoleFactory.jstatic_instance()})
-    end)
+    AdminRoleFactory.jstatic_instance()
   end
 
 
@@ -78,153 +77,109 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRole
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :basicUserRoleFactory, BasicUserRoleFactory.jm_getInstance())
-        JR.call(JR.get(this, :adminRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :storeAdminRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :storeAdminRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :CUSTOMERMANAGER)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADJUSTER)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :PRODUCTMANAGER)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :REVIEWER)])
-        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :SHIPPING)])
-        JR.call(JR.get(this, :productManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :productManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :productManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :PRODUCTMANAGER)])
-        JR.call(JR.get(this, :reviewManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :reviewManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :reviewManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :REVIEWER)])
-        JR.call(JR.get(this, :customerManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :customerManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :customerManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :CUSTOMERMANAGER)])
-        JR.call(JR.get(this, :workflowManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :workflowManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :workflowManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WORKFLOWEDITOR)])
-        JR.call(JR.get(this, :orderManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :orderManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :adjusterManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :adjusterManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :adjusterManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADJUSTER)])
-        JR.call(JR.get(this, :shippingManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :shippingManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :shippingManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :SHIPPING)])
-        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :ADMINISTRATOR)])
-        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :STOREMANAGER)])
-        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WEBMANAGER)])
-        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WORKFLOWEDITOR)])
-        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :VIEWEDITOR)])
+        l_basicUserRoleFactory = BasicUserRoleFactory.jm_getInstance()
+        JR.call(JR.get(this, :adminRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :storeAdminRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :storeAdminRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :CUSTOMERMANAGER)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADJUSTER)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :PRODUCTMANAGER)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :REVIEWER)])
+        JR.call(JR.get(this, :storeManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :SHIPPING)])
+        JR.call(JR.get(this, :productManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :productManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :productManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :PRODUCTMANAGER)])
+        JR.call(JR.get(this, :reviewManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :reviewManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :reviewManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :REVIEWER)])
+        JR.call(JR.get(this, :customerManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :customerManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :customerManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :CUSTOMERMANAGER)])
+        JR.call(JR.get(this, :workflowManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :workflowManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :workflowManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :WORKFLOWEDITOR)])
+        JR.call(JR.get(this, :orderManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :orderManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :adjusterManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :adjusterManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :adjusterManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADJUSTER)])
+        JR.call(JR.get(this, :shippingManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :shippingManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :shippingManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :SHIPPING)])
+        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :ADMINISTRATOR)])
+        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :STOREMANAGER)])
+        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :WEBMANAGER)])
+        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :WORKFLOWEDITOR)])
+        JR.call(JR.get(this, :webManagementRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :VIEWEDITOR)])
     end)
   end
 
 
   def jm_getProductManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :productManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :productManagementRoles)
   end
 
 
   def jm_getAdminRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :adminRoles)})
-    end)
+    _ = this
+    JR.get(this, :adminRoles)
   end
 
 
   def jm_getStoreAdminRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :storeAdminRoles)})
-    end)
+    _ = this
+    JR.get(this, :storeAdminRoles)
   end
 
 
   def jm_getStoreManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :storeManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :storeManagementRoles)
   end
 
 
   def jm_getReviewManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :reviewManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :reviewManagementRoles)
   end
 
 
   def jm_getCustomerManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :customerManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :customerManagementRoles)
   end
 
 
   def jm_getWorkflowManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :workflowManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :workflowManagementRoles)
   end
 
 
   def jm_getWebManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :webManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :webManagementRoles)
   end
 
 
   def jm_getShippingManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :shippingManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :shippingManagementRoles)
   end
 
 
   def jm_getAdjusterManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :adjusterManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :adjusterManagementRoles)
   end
 
 
   def jm_getOrderManagementRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :orderManagementRoles)})
-    end)
+    _ = this
+    JR.get(this, :orderManagementRoles)
   end
 end
 

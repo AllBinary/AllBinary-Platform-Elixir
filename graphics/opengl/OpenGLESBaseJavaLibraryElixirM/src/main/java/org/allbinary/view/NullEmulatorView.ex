@@ -18,8 +18,10 @@ defmodule NullEmulatorView do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EmulatorViewInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setMidlet), do: MIDlet
-  def jparam_type(:jm_onEmulatorInitComplete), do: Any
+  def jparam_type(:jm_onEmulatorInitComplete), do: JObject
   def jparam_type(:jm_onSetDisplayable), do: Displayable
   def jparam_type(_), do: nil
 
@@ -53,9 +55,7 @@ def jstatic_NULL_EMULATOR_VIEW(), do: JR.static_get(__MODULE__, :NULL_EMULATOR_V
   def jm_setMidlet(this, p_midlet) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :midlet, p_midlet)
+      _ = nil
         nil
     end)
   end
@@ -64,9 +64,7 @@ def jstatic_NULL_EMULATOR_VIEW(), do: JR.static_get(__MODULE__, :NULL_EMULATOR_V
   def jm_onEmulatorInitComplete(this, p_midletActivity) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :midletActivity, p_midletActivity)
+      _ = nil
         nil
     end)
   end
@@ -75,9 +73,7 @@ def jstatic_NULL_EMULATOR_VIEW(), do: JR.static_get(__MODULE__, :NULL_EMULATOR_V
   def jm_onSetDisplayable(this, p_displayable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :displayable, p_displayable)
+      _ = nil
         nil
     end)
   end

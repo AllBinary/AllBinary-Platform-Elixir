@@ -17,6 +17,9 @@ defmodule J2MEKeyFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isSubmission), do: JavaInput
   def jparam_type(:jm_isDelete), do: JavaInput
   def jparam_type(:jm_isBackSpace), do: JavaInput
@@ -46,11 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, J2MEKeyFactory.jstatic_instance()})
-    end)
+    J2MEKeyFactory.jstatic_instance()
   end
 
 
@@ -76,11 +75,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :gameKeyArray, JR.afrom([JR.get(JR.get(this, :gameKeyFactory), :DOWN), JR.get(JR.get(this, :gameKeyFactory), :FIRE), JR.get(JR.get(this, :gameKeyFactory), :GAME_A), JR.get(JR.get(this, :gameKeyFactory), :GAME_B), JR.get(JR.get(this, :gameKeyFactory), :GAME_C), JR.get(JR.get(this, :gameKeyFactory), :GAME_D), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM0), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM1), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM2), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM3), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM4), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM5), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM6), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM7), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM8), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM9), JR.get(JR.get(this, :gameKeyFactory), :KEY_POUND), JR.get(JR.get(this, :gameKeyFactory), :KEY_STAR), JR.get(JR.get(this, :gameKeyFactory), :LEFT), JR.get(JR.get(this, :gameKeyFactory), :LEVEL_DOWN), JR.get(JR.get(this, :gameKeyFactory), :LEVEL_UP), JR.get(JR.get(this, :gameKeyFactory), :NONE), JR.get(JR.get(this, :gameKeyFactory), :RIGHT), JR.get(JR.get(this, :gameKeyFactory), :UP)]))
-        JR.lset(f, :inputFactory, InputFactory.jm_getInstance())
-        JR.lset(f, :index, JR.alength(JR.lget(f, :gameKeyArray)))
+        l_gameKeyArray = JR.afrom([JR.get(JR.get(this, :gameKeyFactory), :DOWN), JR.get(JR.get(this, :gameKeyFactory), :FIRE), JR.get(JR.get(this, :gameKeyFactory), :GAME_A), JR.get(JR.get(this, :gameKeyFactory), :GAME_B), JR.get(JR.get(this, :gameKeyFactory), :GAME_C), JR.get(JR.get(this, :gameKeyFactory), :GAME_D), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM0), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM1), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM2), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM3), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM4), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM5), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM6), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM7), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM8), JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM9), JR.get(JR.get(this, :gameKeyFactory), :KEY_POUND), JR.get(JR.get(this, :gameKeyFactory), :KEY_STAR), JR.get(JR.get(this, :gameKeyFactory), :LEFT), JR.get(JR.get(this, :gameKeyFactory), :LEVEL_DOWN), JR.get(JR.get(this, :gameKeyFactory), :LEVEL_UP), JR.get(JR.get(this, :gameKeyFactory), :NONE), JR.get(JR.get(this, :gameKeyFactory), :RIGHT), JR.get(JR.get(this, :gameKeyFactory), :UP)])
+        l_inputFactory = InputFactory.jm_getInstance()
+        JR.lset(f, :index, JR.alength(l_gameKeyArray))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.call(JR.lget(f, :inputFactory), :jm_add, [JR.call(JR.aget(JR.lget(f, :gameKeyArray), JR.lget(f, :index)), :jm_getId, []), JR.aget(JR.lget(f, :gameKeyArray), JR.lget(f, :index))])
+            JR.call(l_inputFactory, :jm_add, [JR.call(JR.aget(l_gameKeyArray, JR.lget(f, :index)), :jm_getId, []), JR.aget(l_gameKeyArray, JR.lget(f, :index))])
         end)
     end)
   end
@@ -89,10 +88,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
   def jm_isSubmission(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :FIRE)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :FIRE)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -103,10 +100,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
   def jm_isDelete(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :GAME_D)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :GAME_D)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -115,23 +110,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
 
 
   def jm_isBackSpace(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_isUp(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :UP)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :UP)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -142,10 +130,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
   def jm_isDown(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :DOWN)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :DOWN)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -156,10 +142,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
   def jm_isLeft(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :LEFT)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :LEFT)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -170,10 +154,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
   def jm_isRight(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :RIGHT)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :RIGHT)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -184,10 +166,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2MEKeyFa
   def jm_isEnter(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(JR.get(this, :gameKeyFactory), :FIRE)) do
+      _ = nil
+        if (p_input == JR.get(JR.get(this, :gameKeyFactory), :FIRE)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

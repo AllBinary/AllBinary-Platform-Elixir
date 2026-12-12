@@ -18,6 +18,8 @@ defmodule SpinnerAIFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,13 +50,9 @@ defmodule SpinnerAIFactory do
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :direction, JR.afrom([MidpCanvas.jstatic_LEFT()]))
-        throw({:jreturn, SpinnerAI.jnew(JR.lget(f, :direction), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
+      _ = nil
+        l_direction = JR.afrom([MidpCanvas.jstatic_LEFT()])
+        throw({:jreturn, SpinnerAI.jnew(l_direction, p_ownerLayerInterface, p_gameInput)})
     end)
   end
 end

@@ -17,6 +17,9 @@ defmodule ImageRotationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRotationUtil.jnew() end)
@@ -38,11 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRota
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageRotationUtil.jstatic_instance()})
-    end)
+    ImageRotationUtil.jstatic_instance()
   end
 
 
@@ -64,14 +63,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRota
 
 
   def jm_createRotatedImage(this, p_originalImage, p_rotationInDegrees) when is_integer(p_rotationInDegrees) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :rotationInDegrees, p_rotationInDegrees)
-        throw({:jreturn, JR.lget(f, :originalImage)})
-    end)
+    _ = this
+    p_originalImage
   end
 end
 

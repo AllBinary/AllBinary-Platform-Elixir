@@ -17,6 +17,13 @@ defmodule URLGLOBALS do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_init, 1), do: true
+  def jstatic_method?(:jm_isTestingMode, 0), do: true
+  def jstatic_method?(:jm_getWebappPath, 0), do: true
+  def jstatic_method?(:jm_getTestHtmlPath, 0), do: true
+  def jstatic_method?(:jm_getMainPath, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_urlGlobalsInterface(), do: JR.static_get(__MODULE__, :urlGlobalsInterface, fn -> AppUrlGlobals.jstatic_NULL_APP_URL_GLOBALS() end)
@@ -48,47 +55,29 @@ def jstatic_urlGlobalsInterface(), do: JR.static_get(__MODULE__, :urlGlobalsInte
 
   def jm_init(p_urlGlobalsInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :urlGlobalsInterface, p_urlGlobalsInterface)
-        URLGLOBALS.jstatic_set_urlGlobalsInterface(JR.lget(f, :urlGlobalsInterface))
+      _ = nil
+        URLGLOBALS.jstatic_set_urlGlobalsInterface(p_urlGlobalsInterface)
     end)
   end
 
 
   def jm_isTestingMode() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_isTestingMode, [])})
-    end)
+    JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_isTestingMode, [])
   end
 
 
   def jm_getWebappPath() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_getWebappPath, [])})
-    end)
+    JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_getWebappPath, [])
   end
 
 
   def jm_getTestHtmlPath() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_getTestHtmlPath, [])})
-    end)
+    JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_getTestHtmlPath, [])
   end
 
 
   def jm_getMainPath() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_getMainPath, [])})
-    end)
+    JR.call(URLGLOBALS.jstatic_urlGlobalsInterface(), :jm_getMainPath, [])
   end
 end
 

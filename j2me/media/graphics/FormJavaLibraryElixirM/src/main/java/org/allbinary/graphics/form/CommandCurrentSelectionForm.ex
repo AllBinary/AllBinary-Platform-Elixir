@@ -18,6 +18,8 @@ defmodule CommandCurrentSelectionForm do
 
   def jsuper(), do: ScrollCurrentSelectionForm
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_append), do: ABCustomItem
   def jparam_type(:jm_paint), do: Graphics
@@ -51,16 +53,10 @@ defmodule CommandCurrentSelectionForm do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :items, p_items)
-      JR.lset(f, :border, p_border)
-      JR.lset(f, :moveForSmallScreen, p_moveForSmallScreen)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ScrollCurrentSelectionForm.jinit(this, JR.lget(f, :title), JR.lget(f, :items), ItemPaintableFactory.jm_getInstance(), JR.lget(f, :border), -3, JR.lget(f, :moveForSmallScreen), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ScrollCurrentSelectionForm.jinit(this, p_title, p_items, ItemPaintableFactory.jm_getInstance(), p_border, -3, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
         CommandCurrentSelectionForm.jinitfields(this)
         JR.call(this, :jm_initAnimations, [])
-        JR.call(this, :jm_addAll, [JR.lget(f, :items)])
+        JR.call(this, :jm_addAll, [p_items])
     end)
   end
 
@@ -68,11 +64,9 @@ defmodule CommandCurrentSelectionForm do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(this, :jm_updateAll, [JR.lget(f, :graphics), JR.call(this, :jm_getAllitems, [])])
-        JR.scall(ScrollCurrentSelectionForm, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(this, :jm_updateAll, [p_graphics, JR.call(this, :jm_getAllitems, [])])
+        JR.scall(ScrollCurrentSelectionForm, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
 
@@ -82,14 +76,14 @@ defmodule CommandCurrentSelectionForm do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :nullAnimation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        l_nullAnimation = JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])
         JR.lset(f, :index, JR.alength(JR.get(this, :selectedAnimationArray)))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.aset(JR.get(this, :selectedAnimationArray), JR.lget(f, :index), JR.lget(f, :nullAnimation))
+            JR.aset(JR.get(this, :selectedAnimationArray), JR.lget(f, :index), l_nullAnimation)
         end)
         JR.lset(f, :index, JR.alength(JR.get(this, :unSelectedAnimationArray)))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.aset(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index), JR.lget(f, :nullAnimation))
+            JR.aset(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index), l_nullAnimation)
         end)
     end)
   end
@@ -100,10 +94,9 @@ defmodule CommandCurrentSelectionForm do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :items, p_items)
-        JR.lset(f, :index, JR.alength(JR.lget(f, :items)))
+        JR.lset(f, :index, JR.alength(p_items))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.call(this, :jm_addAt, [JR.lget(f, :index), JR.aget(JR.lget(f, :items), JR.lget(f, :index))])
+            JR.call(this, :jm_addAt, [JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index))])
         end)
     end)
   end
@@ -114,27 +107,25 @@ defmodule CommandCurrentSelectionForm do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :item, p_item)
-        JR.lset(f, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.lset(f, :buttonColor, JR.get(JR.lget(f, :basicColorFactory), :TRANSPARENT_GREY))
-        JR.lset(f, :selectedButtonColor, JR.get(JR.lget(f, :basicColorFactory), :TRANSPARENT_RED))
-        JR.lset(f, :width, JR.call(JR.lget(f, :item), :jm_getMinimumWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :item), :jm_getMinimumHeight, []))
+        l_basicColorFactory = BasicColorFactory.jm_getInstance()
+        l_buttonColor = JR.get(l_basicColorFactory, :TRANSPARENT_GREY)
+        l_selectedButtonColor = JR.get(l_basicColorFactory, :TRANSPARENT_RED)
+        l_width = JR.call(p_item, :jm_getMinimumWidth, [])
+        l_height = JR.call(p_item, :jm_getMinimumHeight, [])
         JR.lset(f, :adjustedBorder, 3)
-        JR.lset(f, :offset, -(JR.add(JR.get(this, :halfBorder), JR.lget(f, :adjustedBorder))))
-        JR.lset(f, :rectWidth, (JR.add(JR.lget(f, :width), JR.get(this, :border)) - JR.lget(f, :adjustedBorder)))
-        JR.lset(f, :rectHeight, (JR.add(JR.lget(f, :height), JR.get(this, :border)) - JR.lget(f, :adjustedBorder)))
+        l_offset = -(JR.add(JR.get(this, :halfBorder), JR.lget(f, :adjustedBorder)))
+        l_rectWidth = (JR.add(l_width, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
+        l_rectHeight = (JR.add(l_height, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
         if (J2MEUtil.jm_isJ2ME() || J2MEUtil.jm_isHTML()) do
-            JR.aset(JR.get(this, :selectedAnimationArray), JR.lget(f, :index), RectangleAdjustedAnimation.jnew(JR.lget(f, :rectWidth), JR.lget(f, :rectHeight), JR.lget(f, :offset), JR.lget(f, :offset), JR.lget(f, :selectedButtonColor)))
+            JR.aset(JR.get(this, :selectedAnimationArray), p_index, RectangleAdjustedAnimation.jnew(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor))
         else
-            JR.aset(JR.get(this, :selectedAnimationArray), JR.lget(f, :index), RectangleFilledAdjustedAnimation.jnew(JR.lget(f, :rectWidth), JR.lget(f, :rectHeight), JR.lget(f, :offset), JR.lget(f, :offset), JR.lget(f, :selectedButtonColor)))
+            JR.aset(JR.get(this, :selectedAnimationArray), p_index, RectangleFilledAdjustedAnimation.jnew(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor))
         end
         JR.lset(f, :adjustedBorder, 4)
         if (J2MEUtil.jm_isJ2ME() || J2MEUtil.jm_isHTML()) do
-            JR.aset(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index), RectangleAdjustedAnimation.jnew(JR.lget(f, :rectWidth), JR.lget(f, :rectHeight), JR.lget(f, :offset), JR.lget(f, :offset), JR.lget(f, :buttonColor)))
+            JR.aset(JR.get(this, :unSelectedAnimationArray), p_index, RectangleAdjustedAnimation.jnew(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor))
         else
-            JR.aset(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index), RectangleFilledAdjustedAnimation.jnew(JR.lget(f, :rectWidth), JR.lget(f, :rectHeight), JR.lget(f, :offset), JR.lget(f, :offset), JR.lget(f, :buttonColor)))
+            JR.aset(JR.get(this, :unSelectedAnimationArray), p_index, RectangleFilledAdjustedAnimation.jnew(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor))
         end
     end)
   end
@@ -147,12 +138,10 @@ defmodule CommandCurrentSelectionForm do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :items, p_items)
-        JR.lset(f, :index, JR.alength(JR.lget(f, :items)))
+        JR.lset(f, :index, JR.alength(p_items))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.call(JR.aget(JR.lget(f, :items), JR.lget(f, :index)), :jm_preMeasurement, [JR.lget(f, :graphics)])
-            JR.call(this, :jm_updateAt, [JR.lget(f, :index), JR.aget(JR.lget(f, :items), JR.lget(f, :index))])
+            JR.call(JR.aget(p_items, JR.lget(f, :index)), :jm_preMeasurement, [p_graphics])
+            JR.call(this, :jm_updateAt, [JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index))])
         end)
     end)
   end
@@ -163,47 +152,45 @@ defmodule CommandCurrentSelectionForm do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :item, p_item)
-        JR.lset(f, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.lset(f, :buttonColor, JR.get(JR.lget(f, :basicColorFactory), :TRANSPARENT_GREY))
-        JR.lset(f, :selectedButtonColor, JR.get(JR.lget(f, :basicColorFactory), :TRANSPARENT_RED))
-        JR.lset(f, :width, JR.call(JR.lget(f, :item), :jm_getMinimumWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :item), :jm_getMinimumHeight, []))
+        l_basicColorFactory = BasicColorFactory.jm_getInstance()
+        l_buttonColor = JR.get(l_basicColorFactory, :TRANSPARENT_GREY)
+        l_selectedButtonColor = JR.get(l_basicColorFactory, :TRANSPARENT_RED)
+        l_width = JR.call(p_item, :jm_getMinimumWidth, [])
+        l_height = JR.call(p_item, :jm_getMinimumHeight, [])
         JR.lset(f, :adjustedBorder, 3)
-        JR.lset(f, :offset, -(JR.add(JR.get(this, :halfBorder), JR.lget(f, :adjustedBorder))))
-        JR.lset(f, :rectWidth, (JR.add(JR.lget(f, :width), JR.get(this, :border)) - JR.lget(f, :adjustedBorder)))
-        JR.lset(f, :rectHeight, (JR.add(JR.lget(f, :height), JR.get(this, :border)) - JR.lget(f, :adjustedBorder)))
+        l_offset = -(JR.add(JR.get(this, :halfBorder), JR.lget(f, :adjustedBorder)))
+        l_rectWidth = (JR.add(l_width, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
+        l_rectHeight = (JR.add(l_height, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
         if (J2MEUtil.jm_isJ2ME() || J2MEUtil.jm_isHTML()) do
-            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :selectedAnimationArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [JR.lget(f, :rectWidth)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [JR.lget(f, :rectHeight)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [JR.lget(f, :selectedButtonColor)])
+            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :selectedAnimationArray), p_index))
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [l_rectWidth])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [l_rectHeight])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [l_selectedButtonColor])
         else
-            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :selectedAnimationArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [JR.lget(f, :rectWidth)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [JR.lget(f, :rectHeight)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [JR.lget(f, :selectedButtonColor)])
+            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :selectedAnimationArray), p_index))
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [l_rectWidth])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [l_rectHeight])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [l_selectedButtonColor])
         end
         JR.lset(f, :adjustedBorder, 4)
         if (J2MEUtil.jm_isJ2ME() || J2MEUtil.jm_isHTML()) do
-            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [JR.lget(f, :rectWidth)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [JR.lget(f, :rectHeight)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [JR.lget(f, :buttonColor)])
+            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :unSelectedAnimationArray), p_index))
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [l_rectWidth])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [l_rectHeight])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [l_buttonColor])
         else
-            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [JR.lget(f, :rectWidth)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [JR.lget(f, :rectHeight)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [JR.lget(f, :offset)])
-            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [JR.lget(f, :buttonColor)])
+            JR.lset(f, :rectangleAdjustedAnimation, JR.aget(JR.get(this, :unSelectedAnimationArray), p_index))
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setWidth, [l_rectWidth])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setHeight, [l_rectHeight])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetX, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setOffsetY, [l_offset])
+            JR.call(JR.lget(f, :rectangleAdjustedAnimation), :jm_setBasicColorP, [l_buttonColor])
         end
     end)
   end
@@ -214,11 +201,10 @@ defmodule CommandCurrentSelectionForm do
   def jm_getSelectedCommand(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :index, JR.scall(ScrollCurrentSelectionForm, :jm_getSelectedIndex, [this]))
-        JR.lset(f, :commandTextItem, JR.call(this, :jm_get, [JR.lget(f, :index)]))
-        throw({:jreturn, JR.call(JR.lget(f, :commandTextItem), :jm_getCommand, [])})
+      _ = nil
+        l_index = JR.scall(ScrollCurrentSelectionForm, :jm_getSelectedIndex, [this])
+        l_commandTextItem = JR.call(this, :jm_get, [l_index])
+        throw({:jreturn, JR.call(l_commandTextItem, :jm_getCommand, [])})
     end)
   end
 
@@ -226,12 +212,10 @@ defmodule CommandCurrentSelectionForm do
   def jm_append(this, p_item) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :item, p_item)
-        JR.lset(f, :result, JR.scall(ScrollCurrentSelectionForm, :jm_append, [this, JR.lget(f, :item)]))
-        JR.call(this, :jm_addAt, [JR.lget(f, :result), JR.lget(f, :item)])
-        throw({:jreturn, JR.lget(f, :result)})
+      _ = nil
+        l_result = JR.scall(ScrollCurrentSelectionForm, :jm_append, [this, p_item])
+        JR.call(this, :jm_addAt, [l_result, p_item])
+        throw({:jreturn, l_result})
     end)
   end
 
@@ -239,10 +223,8 @@ defmodule CommandCurrentSelectionForm do
   def jm_delete(this, p_itemNum) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
-        JR.scall(ScrollCurrentSelectionForm, :jm_delete, [this, JR.lget(f, :itemNum)])
+      _ = nil
+        JR.scall(ScrollCurrentSelectionForm, :jm_delete, [this, p_itemNum])
     end)
   end
 
@@ -252,8 +234,7 @@ defmodule CommandCurrentSelectionForm do
   def jm_deleteAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_initAnimations, [])
         JR.scall(ScrollCurrentSelectionForm, :jm_deleteAll, [this])
     end)
@@ -263,11 +244,8 @@ defmodule CommandCurrentSelectionForm do
   def jm_insert(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
-      JR.lset(f, :item, p_item)
-        JR.scall(ScrollCurrentSelectionForm, :jm_insert, [this, JR.lget(f, :itemNum), JR.lget(f, :item)])
+      _ = nil
+        JR.scall(ScrollCurrentSelectionForm, :jm_insert, [this, p_itemNum, p_item])
     end)
   end
 
@@ -277,11 +255,8 @@ defmodule CommandCurrentSelectionForm do
   def jm_set(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
-      JR.lset(f, :item, p_item)
-        JR.scall(ScrollCurrentSelectionForm, :jm_set, [this, JR.lget(f, :itemNum), JR.lget(f, :item)])
+      _ = nil
+        JR.scall(ScrollCurrentSelectionForm, :jm_set, [this, p_itemNum, p_item])
     end)
   end
 
@@ -291,11 +266,9 @@ defmodule CommandCurrentSelectionForm do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.scall(ScrollCurrentSelectionForm, :jm_paint, [this, JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.scall(ScrollCurrentSelectionForm, :jm_paint, [this, p_graphics])
     end)
   end
 
@@ -303,15 +276,9 @@ defmodule CommandCurrentSelectionForm do
   def jm_paintItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.aget(JR.get(this, :selectedAnimationArray), JR.lget(f, :index)), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
-        throw({:jreturn, JR.scall(ScrollCurrentSelectionForm, :jm_paintItem, [this, JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :x), JR.lget(f, :y)])})
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :selectedAnimationArray), p_index), :jm_paintXY, [p_graphics, p_x, p_y])
+        throw({:jreturn, JR.scall(ScrollCurrentSelectionForm, :jm_paintItem, [this, p_graphics, p_index, p_item, p_x, p_y])})
     end)
   end
 
@@ -321,15 +288,9 @@ defmodule CommandCurrentSelectionForm do
   def jm_paintUnselectedItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.aget(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index)), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
-        throw({:jreturn, JR.scall(ScrollCurrentSelectionForm, :jm_paintUnselectedItem, [this, JR.lget(f, :graphics), JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :x), JR.lget(f, :y)])})
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :unSelectedAnimationArray), p_index), :jm_paintXY, [p_graphics, p_x, p_y])
+        throw({:jreturn, JR.scall(ScrollCurrentSelectionForm, :jm_paintUnselectedItem, [this, p_graphics, p_index, p_item, p_x, p_y])})
     end)
   end
 

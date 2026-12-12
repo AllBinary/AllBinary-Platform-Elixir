@@ -50,21 +50,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ModelView
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ModelViewProjection.jstatic_instance()})
-    end)
+    ModelViewProjection.jstatic_instance()
   end
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, nil})
-    end)
+    _ = this
+    nil
   end
 end
 

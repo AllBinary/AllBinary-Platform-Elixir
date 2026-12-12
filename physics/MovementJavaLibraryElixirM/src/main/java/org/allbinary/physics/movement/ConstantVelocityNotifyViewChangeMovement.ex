@@ -17,6 +17,8 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Movement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -61,14 +63,10 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
   def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.put(this, :speedBasicDecimal, JR.lget(f, :speedBasicDecimal))
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
-        JR.call(JR.get(this, :basicVelocityProperties), :jm_setVelocityWithBigDecimal, [JR.lget(f, :speedBasicDecimal), JR.call(JR.lget(f, :angleFactory), :jm_getAt, [JR.lget(f, :angle)]), JR.call(JR.lget(f, :angleFactory), :jm_getAt, [JR.lget(f, :otherAngle)])])
+      _ = nil
+        JR.put(this, :speedBasicDecimal, p_speedBasicDecimal)
+        l_angleFactory = AngleFactory.jm_getInstance()
+        JR.call(JR.get(this, :basicVelocityProperties), :jm_setVelocityWithBigDecimal, [p_speedBasicDecimal, JR.call(l_angleFactory, :jm_getAt, [p_angle]), JR.call(l_angleFactory, :jm_getAt, [p_otherAngle])])
     end)
   end
 
@@ -78,17 +76,12 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
   def jm_moveOutsideRadius(this, p_layer, p_radius, p_angle, p_otherAngle) when is_integer(p_radius) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :radius, p_radius)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.lset(f, :scaleFactorValue, JR.call(JR.get(this, :speedBasicDecimal), :jm_getScaledFactorValue, []))
-        JR.lset(f, :xVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :radius), JR.lget(f, :angle)]), JR.lget(f, :scaleFactorValue)))))
-        JR.lset(f, :yVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :radius), JR.lget(f, :angle)]), JR.lget(f, :scaleFactorValue)))))
-        JR.lset(f, :zVector, JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [JR.lget(f, :radius), JR.lget(f, :otherAngle)]), JR.lget(f, :scaleFactorValue)))))
-        JR.call(JR.lget(f, :layer), :jm_moveDXYZ, [JR.lget(f, :xVector), JR.lget(f, :yVector), JR.lget(f, :zVector)])
+      _ = nil
+        l_scaleFactorValue = JR.call(JR.get(this, :speedBasicDecimal), :jm_getScaledFactorValue, [])
+        l_xVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_radius, p_angle]), l_scaleFactorValue)))
+        l_yVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_radius, p_angle]), l_scaleFactorValue)))
+        l_zVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_radius, p_otherAngle]), l_scaleFactorValue)))
+        JR.call(p_layer, :jm_moveDXYZ, [l_xVector, l_yVector, l_zVector])
     end)
   end
 
@@ -98,15 +91,13 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-        JR.lset(f, :x, JR.call(JR.call(JR.get(this, :basicVelocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, []))
-        JR.lset(f, :y, JR.call(JR.call(JR.get(this, :basicVelocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, []))
-        JR.lset(f, :z, JR.call(JR.call(JR.get(this, :basicVelocityProperties), :jm_getVelocityZBasicDecimalP, []), :jm_getScaled, []))
-        JR.call(JR.lget(f, :layer), :jm_moveDXYZ, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
-        if (((JR.lget(f, :x) != 0) || (JR.lget(f, :y) != 0)) || (JR.lget(f, :z) != 0)) do
-            JR.call(JR.lget(f, :layer), :jm_onViewPositionChangeEvent, [])
+      _ = nil
+        l_x = JR.call(JR.call(JR.get(this, :basicVelocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])
+        l_y = JR.call(JR.call(JR.get(this, :basicVelocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])
+        l_z = JR.call(JR.call(JR.get(this, :basicVelocityProperties), :jm_getVelocityZBasicDecimalP, []), :jm_getScaled, [])
+        JR.call(p_layer, :jm_moveDXYZ, [l_x, l_y, l_z])
+        if (((l_x != 0) || (l_y != 0)) || (l_z != 0)) do
+            JR.call(p_layer, :jm_onViewPositionChangeEvent, [])
         end
     end)
   end
@@ -115,8 +106,7 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
   def jm_stop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :basicVelocityProperties), :jm_zero, [])
     end)
   end

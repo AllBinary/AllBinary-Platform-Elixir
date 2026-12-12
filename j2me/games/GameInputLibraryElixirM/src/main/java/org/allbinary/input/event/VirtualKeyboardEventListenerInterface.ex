@@ -18,6 +18,8 @@ defmodule VirtualKeyboardEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onVirtualKeyboardEvent), do: VirtualKeyboardEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule VirtualKeyboardEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :virtualKeyboardEvent, p_virtualKeyboardEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onVirtualKeyboardEvent")})
     end)
   end

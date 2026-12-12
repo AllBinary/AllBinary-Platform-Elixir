@@ -17,6 +17,10 @@ defmodule CircularIndexUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_createInstance, 1), do: true
+  def jstatic_method?(:jm_createInstanceAt, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRCULAR_INDEX_UTIL, fn -> CircularIndexUtil.jnew(0, 0) end)
@@ -51,12 +55,10 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :size, p_size)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setSize, [JR.lget(f, :size)])
-        JR.call(this, :jm_setIndex, [JR.lget(f, :index)])
+        JR.call(this, :jm_setSize, [p_size])
+        JR.call(this, :jm_setIndex, [p_index])
     end)
   end
 
@@ -64,8 +66,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   def jm_next(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :index) >= JR.get(this, :lastIndex)) do
             JR.put(this, :index, 0)
         else
@@ -79,8 +80,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   def jm_previous(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :index) < 1) do
             JR.put(this, :index, JR.get(this, :lastIndex))
         else
@@ -94,76 +94,52 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
   def jm_setIndex(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        if (JR.lget(f, :index) > JR.get(this, :lastIndex)) do
+      _ = nil
+        if (p_index > JR.get(this, :lastIndex)) do
             throw({:jreturn, nil})
         end
-        JR.put(this, :index, JR.lget(f, :index))
+        JR.put(this, :index, p_index)
     end)
   end
 
 
   def jm_getIndex(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :index)})
-    end)
+    _ = this
+    JR.get(this, :index)
   end
 
 
   def jm_createInstance(p_max) when is_integer(p_max) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :max, p_max)
-        throw({:jreturn, CircularIndexUtil.jnew(0, JR.lget(f, :max))})
-    end)
+    CircularIndexUtil.jnew(0, p_max)
   end
 
 
   def jm_createInstanceAt(p_index, p_max) when is_integer(p_index) and is_integer(p_max) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :max, p_max)
-        throw({:jreturn, CircularIndexUtil.jnew(JR.lget(f, :index), JR.lget(f, :max))})
-    end)
+    CircularIndexUtil.jnew(p_index, p_max)
   end
 
 
   def jm_setSize(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :size, p_size)
-        JR.put(this, :size, JR.lget(f, :size))
-        JR.put(this, :lastIndex, JR.int32(JR.lget(f, :size) - 1))
+      _ = nil
+        JR.put(this, :size, p_size)
+        JR.put(this, :lastIndex, JR.int32(p_size - 1))
         JR.put(this, :index, 0)
     end)
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :size)})
-    end)
+    _ = this
+    JR.get(this, :size)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)]), :jm_appendint, [JR.get(this, :index)]), :jm_append, ["lastIndex: "]), :jm_appendint, [JR.get(this, :lastIndex)]), :jm_append, ["size: "]), :jm_appendint, [JR.get(this, :size)]), :jm_toString, [])})
     end)
   end

@@ -17,7 +17,10 @@ defmodule OpenGLCapabilities do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_initCapabilities), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_initCapabilities), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCapabilities.jnew() end)
@@ -61,11 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLCapabilities.jstatic_instance()})
-    end)
+    OpenGLCapabilities.jstatic_instance()
   end
 
 
@@ -87,64 +86,41 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_initCapabilities(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isGlExtensionDrawTexture(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getGlVersion(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :glVersion)})
-    end)
+    _ = this
+    JR.get(this, :glVersion)
   end
 
 
   def jm_isVertexBufferObjectSupport(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_isTextureSizeValid(this, p_widthAndHeight) when is_integer(p_widthAndHeight) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :widthAndHeight, p_widthAndHeight)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 end
 

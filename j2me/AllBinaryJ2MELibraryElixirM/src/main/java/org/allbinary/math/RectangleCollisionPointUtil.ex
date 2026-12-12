@@ -17,6 +17,10 @@ defmodule RectangleCollisionPointUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_allPointsInside, 5), do: true
+  def jstatic_method?(:jm_allPointsInsideCell, 7), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -54,17 +58,12 @@ defmodule RectangleCollisionPointUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rectX1, p_rectX1)
-      JR.lset(f, :rectY1, p_rectY1)
-      JR.lset(f, :rectX2, p_rectX2)
-      JR.lset(f, :rectY2, p_rectY2)
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
+        l_rectangleCollisionUtil = RectangleCollisionUtil.jm_getInstance()
         JR.lset(f, :point, nil)
-        JR.lset(f, :index, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, JR.call(p_list, :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :point, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            if !JR.call(JR.lget(f, :rectangleCollisionUtil), :jm_isInside, [JR.lget(f, :rectX1), JR.lget(f, :rectY1), JR.lget(f, :rectX2), JR.lget(f, :rectY2), JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
+            JR.lset(f, :point, JR.aget(JR.get(p_list, :objectArray), JR.lget(f, :index)))
+            if !JR.call(l_rectangleCollisionUtil, :jm_isInside, [p_rectX1, p_rectY1, p_rectX2, p_rectY2, JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
                 throw({:jreturn, false})
             end
         end)
@@ -77,19 +76,12 @@ defmodule RectangleCollisionPointUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rectX1, p_rectX1)
-      JR.lset(f, :rectY1, p_rectY1)
-      JR.lset(f, :rectX2, p_rectX2)
-      JR.lset(f, :rectY2, p_rectY2)
-      JR.lset(f, :list, p_list)
-      JR.lset(f, :xCellSize, p_xCellSize)
-      JR.lset(f, :yCellSize, p_yCellSize)
-        JR.lset(f, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
+        l_rectangleCollisionUtil = RectangleCollisionUtil.jm_getInstance()
         JR.lset(f, :point, nil)
-        JR.lset(f, :index, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, JR.call(p_list, :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :point, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            if !JR.call(JR.lget(f, :rectangleCollisionUtil), :jm_isInside, [JR.lget(f, :rectX1), JR.lget(f, :rectY1), JR.lget(f, :rectX2), JR.lget(f, :rectY2), (JR.call(JR.lget(f, :point), :jm_getX, []) * JR.lget(f, :xCellSize)), (JR.call(JR.lget(f, :point), :jm_getY, []) * JR.lget(f, :yCellSize))]) do
+            JR.lset(f, :point, JR.aget(JR.get(p_list, :objectArray), JR.lget(f, :index)))
+            if !JR.call(l_rectangleCollisionUtil, :jm_isInside, [p_rectX1, p_rectY1, p_rectX2, p_rectY2, (JR.call(JR.lget(f, :point), :jm_getX, []) * p_xCellSize), (JR.call(JR.lget(f, :point), :jm_getY, []) * p_yCellSize)]) do
                 throw({:jreturn, false})
             end
         end)

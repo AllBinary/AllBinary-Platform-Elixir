@@ -18,6 +18,8 @@ defmodule VectorRotationAnimationInterfaceFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
@@ -52,56 +54,40 @@ defmodule VectorRotationAnimationInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :currentPoints, p_currentPoints)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :currentPoints, JR.lget(f, :currentPoints))
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
+        JR.put(this, :currentPoints, p_currentPoints)
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
     end)
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, VectorRotationAnimation.jnew(JR.get(this, :currentPoints), JR.call(this, :jm_getBasicColorP, []), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
-    end)
+    _ = this
+    VectorRotationAnimation.jnew(JR.get(this, :currentPoints), JR.call(this, :jm_getBasicColorP, []), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
   end
 
 
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

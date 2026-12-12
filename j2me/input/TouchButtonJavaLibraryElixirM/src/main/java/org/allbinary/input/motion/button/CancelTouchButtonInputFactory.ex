@@ -17,6 +17,9 @@ defmodule CancelTouchButtonInputFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getCancel), do: TouchButtonInput
   def jparam_type(_), do: nil
 
@@ -40,8 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (CancelTouchButtonInputFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             CancelTouchButtonInputFactory.jstatic_set_instance(CancelTouchButtonInputFactory.jnew())
         end
@@ -62,27 +64,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :basicTouchInputFactory, BasicTouchInputFactory.jm_getInstance())
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :cancelInputArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :cancelInputArray), JR.lget(f, :index), JR.get(JR.lget(f, :basicTouchInputFactory), :NONE))
-        end)
-        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(JR.lget(f, :basicTouchInputFactory), :UP), :jm_getSourceId, []), JR.get(JR.lget(f, :basicTouchInputFactory), :DOWN))
-        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(JR.lget(f, :basicTouchInputFactory), :DOWN), :jm_getSourceId, []), JR.get(JR.lget(f, :basicTouchInputFactory), :UP))
-        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(JR.lget(f, :basicTouchInputFactory), :LEFT), :jm_getSourceId, []), JR.get(JR.lget(f, :basicTouchInputFactory), :RIGHT))
-        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(JR.lget(f, :basicTouchInputFactory), :RIGHT), :jm_getSourceId, []), JR.get(JR.lget(f, :basicTouchInputFactory), :LEFT))
+        l_basicTouchInputFactory = BasicTouchInputFactory.jm_getInstance()
+        (jloop_n66030 = fn jloop_n66030, l_index ->
+          if (l_index >= 0) do
+            JR.aset(JR.get(this, :cancelInputArray), l_index, JR.get(l_basicTouchInputFactory, :NONE))
+            jloop_n66030.(jloop_n66030, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66030.(jloop_n66030, JR.int32(JR.alength(JR.get(this, :cancelInputArray)) - 1)))
+        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(l_basicTouchInputFactory, :UP), :jm_getSourceId, []), JR.get(l_basicTouchInputFactory, :DOWN))
+        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(l_basicTouchInputFactory, :DOWN), :jm_getSourceId, []), JR.get(l_basicTouchInputFactory, :UP))
+        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(l_basicTouchInputFactory, :LEFT), :jm_getSourceId, []), JR.get(l_basicTouchInputFactory, :RIGHT))
+        JR.aset(JR.get(this, :cancelInputArray), JR.call(JR.get(l_basicTouchInputFactory, :RIGHT), :jm_getSourceId, []), JR.get(l_basicTouchInputFactory, :LEFT))
     end)
   end
 
 
   def jm_getCancel(this, p_touchButtonInput) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touchButtonInput, p_touchButtonInput)
-        throw({:jreturn, JR.aget(JR.get(this, :cancelInputArray), JR.call(JR.lget(f, :touchButtonInput), :jm_getSourceId, []))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :cancelInputArray), JR.call(p_touchButtonInput, :jm_getSourceId, []))
   end
 end
 

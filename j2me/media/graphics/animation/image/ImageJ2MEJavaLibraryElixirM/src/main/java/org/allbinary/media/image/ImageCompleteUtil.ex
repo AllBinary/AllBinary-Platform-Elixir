@@ -17,6 +17,9 @@ defmodule ImageCompleteUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCompleteUtil.jnew() end)
@@ -47,21 +50,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageComp
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCompleteUtil.jstatic_instance()})
-    end)
+    ImageCompleteUtil.jstatic_instance()
   end
 
 
   def jm_waitForImage(this, p_image, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :name, p_name)
+      _ = nil
         nil
     end)
   end

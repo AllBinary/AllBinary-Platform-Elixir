@@ -17,6 +17,9 @@ defmodule CompositeShaderUpdater do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ShaderUpdater
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onSurfaceDestroyed), do: GL10
   def jparam_type(_), do: nil
 
@@ -39,11 +42,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CompositeShaderUpdater.jstatic_instanceC()})
-    end)
+    CompositeShaderUpdater.jstatic_instanceC()
   end
 
 
@@ -57,10 +56,6 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :uniformBlockArray, p_uniformBlockArray)
-      JR.lset(f, :uniformArray, p_uniformArray)
-      JR.lset(f, :attributeArray, p_attributeArray)
-      JR.lset(f, :attributeHandleArray, p_attributeHandleArray)
       ShaderUpdater.jinit(this)
       jinitfields(this)
         nil
@@ -71,11 +66,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
   def jm_onSurfaceCreated(this, p_gl, p_eglConfig, p_programHandle) when is_integer(p_programHandle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :eglConfig, p_eglConfig)
-      JR.lset(f, :programHandle, p_programHandle)
+      _ = nil
         nil
     end)
   end
@@ -86,9 +77,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
   def jm_onSurfaceDestroyed(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end

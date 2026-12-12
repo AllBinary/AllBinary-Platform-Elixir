@@ -18,6 +18,8 @@ defmodule UpKeyEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onUpKeyEvent), do: J.Integer
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule UpKeyEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyAsInteger, p_keyAsInteger)
       throw({:jexception, JR.exception("AbstractMethodError", "onUpKeyEvent")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule GameFeatureEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,32 +47,22 @@ defmodule GameFeatureEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :whatChanged, p_whatChanged)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         GameFeatureEvent.jinitfields(this)
-        JR.put(this, :whatChanged, JR.lget(f, :whatChanged))
+        JR.put(this, :whatChanged, p_whatChanged)
     end)
   end
 
 
   def jm_getWhatChanged(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :whatChanged)})
-    end)
+    _ = this
+    JR.get(this, :whatChanged)
   end
 
 
   def jm_getGameOption(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getSource, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getSource, [])
   end
 end
 

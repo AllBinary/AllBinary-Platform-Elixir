@@ -17,6 +17,8 @@ defmodule LayerManagerEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setLayerInterface), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -48,32 +50,24 @@ defmodule LayerManagerEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :crud, p_crud)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :layerManager))
+        AllBinaryEventObject.jinit(this, p_layerManager)
         LayerManagerEvent.jinitfields(this)
-        JR.put(this, :crud, JR.lget(f, :crud))
+        JR.put(this, :crud, p_crud)
     end)
   end
 
 
   def jm_getLayerInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :layerInterface)})
-    end)
+    _ = this
+    JR.get(this, :layerInterface)
   end
 
 
   def jm_setLayerInterface(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
+      _ = nil
+        JR.put(this, :layerInterface, p_layerInterface)
     end)
   end
 
@@ -81,15 +75,14 @@ defmodule LayerManagerEvent do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["LayerManagerEvent: \n"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["LayerInterface: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(this, :jm_getLayerInterface, []), :jm_toString, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nCRUD: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :crud)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["LayerManagerEvent: \n"])
+        JR.call(l_stringBuffer, :jm_append, ["LayerInterface: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getLayerInterface, []), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, ["\nCRUD: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :crud)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

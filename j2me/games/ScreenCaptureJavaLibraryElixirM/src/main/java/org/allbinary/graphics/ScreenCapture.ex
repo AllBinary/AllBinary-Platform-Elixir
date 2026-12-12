@@ -17,6 +17,8 @@ defmodule ScreenCapture do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,8 +49,7 @@ defmodule ScreenCapture do
   def jm_saveFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -57,8 +58,7 @@ defmodule ScreenCapture do
   def jm_startRecording(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -67,8 +67,7 @@ defmodule ScreenCapture do
   def jm_endRecording(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

@@ -18,6 +18,8 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
 
   def jsuper(), do: HighScoresCanvasInputProcessor
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -56,8 +58,7 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :highScoresCanvas, p_highScoresCanvas)
-        HighScoresCanvasInputProcessor.jinit(this, JR.lget(f, :highScoresCanvas))
+        HighScoresCanvasInputProcessor.jinit(this, p_highScoresCanvas)
         HighScoresCanvasLevelChangeInputProcessor.jinitfields(this)
     end)
   end
@@ -66,11 +67,9 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -79,8 +78,7 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(GameKeyEventHandler.jm_getInstance(), :jm_addListener, [this])
     end)
   end
@@ -89,8 +87,7 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(GameKeyEventHandler.jm_getInstance(), :jm_removeListener, [this])
     end)
   end
@@ -99,24 +96,26 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :list, JR.call(this, :jm_getGameKeyEventList, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :anyType, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.lset(f, :key, GameKeyEventUtil.jm_getKey(JR.lget(f, :anyType)))
-            if (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT()) do
+      _ = nil
+        l_list = JR.call(this, :jm_getGameKeyEventList, [])
+        l_size = JR.call(l_list, :jm_size, [])
+        (jloop_n66700 = fn jloop_n66700, l_index ->
+          if (l_index < l_size) do
+            l_anyType = JR.aget(JR.get(l_list, :objectArray), l_index)
+            l_key = GameKeyEventUtil.jm_getKey(l_anyType)
+            if (l_key == MidpCanvas.jstatic_RIGHT()) do
                 JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_nextGameLevel, [])
             else
-                if (JR.lget(f, :key) == MidpCanvas.jstatic_LEFT()) do
+                if (l_key == MidpCanvas.jstatic_LEFT()) do
                 JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_previousGameLevel, [])
             end
             end
             JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_executeUpdate, [])
-        end)
-        JR.call(JR.lget(f, :list), :jm_clear, [])
+            jloop_n66700.(jloop_n66700, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66700.(jloop_n66700, 0))
+        JR.call(l_list, :jm_clear, [])
     end)
   end
 
@@ -124,13 +123,11 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :width, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []))
-        JR.lset(f, :topScoresWidth, (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.get(this, :INSTRUCTIONS)]), 1)))
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :INSTRUCTIONS), JR.int32((Bitwise.bsr(JR.lget(f, :width), 1)) - JR.lget(f, :topScoresWidth)), JR.int32(JR.get(this, :fontHeight) * 2), JR.get(this, :anchor)])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        l_width = JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, [])
+        l_topScoresWidth = (Bitwise.bsr(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :INSTRUCTIONS)]), 1))
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :INSTRUCTIONS), JR.int32((Bitwise.bsr(l_width, 1)) - l_topScoresWidth), JR.int32(JR.get(this, :fontHeight) * 2), JR.get(this, :anchor)])
     end)
   end
 end

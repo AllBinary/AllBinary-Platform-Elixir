@@ -17,6 +17,8 @@ defmodule PlayerQueue do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: Sound
   def jparam_type(_), do: nil
 
@@ -52,10 +54,9 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :max, p_max)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :max, JR.lget(f, :max))
+        JR.put(this, :max, p_max)
     end)
   end
 
@@ -65,10 +66,9 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :sound, p_sound)
         try do
-            if !JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :sound)]) do
-                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :sound)])
+            if !JR.call(JR.get(this, :list), :jm_contains, [p_sound]) do
+                JR.call(JR.get(this, :list), :jm_add, [p_sound])
             end
         catch
             {:jexception, jexception} ->
@@ -115,20 +115,15 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [PlayerQueue.jstatic_TOTAL()]), :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [PlayerQueue.jstatic_TOTAL()]), :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])]), :jm_toString, [])
   end
 end
 

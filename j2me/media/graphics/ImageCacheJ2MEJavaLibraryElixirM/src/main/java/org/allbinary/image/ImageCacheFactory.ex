@@ -17,6 +17,10 @@ defmodule ImageCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_init, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :IMAGE_CACHE, fn -> ImageCache.jnew() end)
@@ -47,18 +51,13 @@ def jstatic_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :IMAGE_CACHE, fn -> Ima
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCacheFactory.jstatic_IMAGE_CACHE()})
-    end)
+    ImageCacheFactory.jstatic_IMAGE_CACHE()
   end
 
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

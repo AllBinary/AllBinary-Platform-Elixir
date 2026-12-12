@@ -39,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullShade
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullShaderComposite.jstatic_instance()})
-    end)
+    NullShaderComposite.jstatic_instance()
   end
 
 
@@ -57,15 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullShade
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :requiresOpenGLVersion, p_requiresOpenGLVersion)
-      JR.lset(f, :shaderArray, p_shaderArray)
-      JR.lset(f, :compositeShaderUpdater, p_compositeShaderUpdater)
-      JR.lset(f, :shaderInitializer, p_shaderInitializer)
-      JR.lset(f, :modelViewProjection, p_modelViewProjection)
-      JR.lset(f, :colorOpenGLProcessor, p_colorOpenGLProcessor)
-      JR.lset(f, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
-      JR.lset(f, :disableProgramShaderOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
-        ShaderComposite.jinit(this, JR.lget(f, :requiresOpenGLVersion), JR.lget(f, :shaderArray), JR.lget(f, :compositeShaderUpdater), JR.lget(f, :shaderInitializer), JR.lget(f, :modelViewProjection), JR.lget(f, :colorOpenGLProcessor), JR.lget(f, :vertexOpenGLProcessor), JR.lget(f, :disableProgramShaderOpenGLProcessor))
+        ShaderComposite.jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
         NullShaderComposite.jinitfields(this)
         JR.put(this, :useProgramShaderOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
     end)

@@ -17,6 +17,8 @@ defmodule LurchAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -48,9 +50,7 @@ defmodule LurchAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         LurchAI.jinitfields(this)
     end)
   end
@@ -61,19 +61,18 @@ defmodule LurchAI do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
         if (JR.get(this, :currentSpeed) == -1) do
             JR.put(this, :currentSpeed, 5)
         else
             JR.put(this, :currentSpeed, -1)
         end
-        JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :x, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []))
-        if ((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []) - JR.get(this, :currentSpeed)) <= 0) do
+        l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        JR.lset(f, :x, JR.call(l_ownerLayerInterface, :jm_getXP, []))
+        if ((JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.get(this, :currentSpeed)) <= 0) do
             JR.call(this, :jm_reverse, [])
             JR.call(this, :jm_drop, [])
         end
-        if (JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getX2, []), JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
+        if (JR.add(JR.call(l_ownerLayerInterface, :jm_getX2, []), JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
             JR.call(this, :jm_reverse, [])
             JR.call(this, :jm_accelerate, [])
             JR.call(this, :jm_drop, [])
@@ -85,7 +84,7 @@ defmodule LurchAI do
             JR.lset(f, :x, JR.int32(JR.lget(f, :x) - JR.get(this, :currentSpeed)))
         end
         end
-        JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+        JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.lget(f, :x), JR.call(l_ownerLayerInterface, :jm_getYP, []), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         if (JR.get(this, :currentRelativeAngle) == 0) do
             JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM0()])
         else
@@ -100,8 +99,7 @@ defmodule LurchAI do
   def jm_reverse(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :currentRelativeAngle) == 180) do
             JR.put(this, :currentRelativeAngle, 0)
         else
@@ -116,8 +114,7 @@ defmodule LurchAI do
   def jm_accelerate(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :currentSpeed) < 20) do
             JR.postinc(this, :currentSpeed, 1)
         end
@@ -130,14 +127,14 @@ defmodule LurchAI do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []))
-        if (JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getY2, []), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, [])) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, [])) do
+        l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        JR.lset(f, :y, JR.call(l_ownerLayerInterface, :jm_getYP, []))
+        if (JR.add(JR.call(l_ownerLayerInterface, :jm_getY2, []), JR.call(l_ownerLayerInterface, :jm_getHeight, [])) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, [])) do
             JR.lset(f, :y, 0)
         else
-            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.add(JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []), 1)))
+            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.add(JR.call(l_ownerLayerInterface, :jm_getHeight, []), 1)))
         end
-        JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+        JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.call(l_ownerLayerInterface, :jm_getXP, []), JR.lget(f, :y), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule SaveHighScoreRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -50,12 +52,10 @@ defmodule SaveHighScoreRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :isLast, p_isLast)
-      JR.lset(f, :textBox, p_textBox)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :isLast, JR.lget(f, :isLast))
-        JR.put(this, :textBox, JR.lget(f, :textBox))
+        JR.put(this, :isLast, p_isLast)
+        JR.put(this, :textBox, p_textBox)
     end)
   end
 
@@ -65,7 +65,7 @@ defmodule SaveHighScoreRunnable do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
+        l_logUtil = LogUtil.jm_getInstance()
         try do
             if JR.get(this, :isLast) do
                 JR.call(JR.get(this, :textBox), :jm_submit, [])
@@ -75,8 +75,8 @@ defmodule SaveHighScoreRunnable do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.lget(f, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "run", JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "run", JR.lget(f, :e)])
             JR.call(JR.get(this, :progressCanvas), :jm_end, [])
         end
     end)

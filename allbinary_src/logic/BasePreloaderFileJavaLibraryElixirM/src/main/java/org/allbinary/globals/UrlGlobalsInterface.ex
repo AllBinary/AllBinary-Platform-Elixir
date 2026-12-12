@@ -17,6 +17,8 @@ defmodule UrlGlobalsInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,42 +47,26 @@ defmodule UrlGlobalsInterface do
 
 
   def jm_getMainPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_getTestHtmlPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_getWebappPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_isTestingMode(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

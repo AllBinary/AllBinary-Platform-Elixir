@@ -18,6 +18,8 @@ defmodule AnimationInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [LocationPaintableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -37,10 +39,6 @@ defmodule AnimationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
       throw({:jexception, JR.exception("AbstractMethodError", "paintThreedXYZ")})
     end)
   end

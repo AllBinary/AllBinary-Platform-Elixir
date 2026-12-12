@@ -17,6 +17,9 @@ defmodule PrimaryThreadPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ThreadPool
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_runTask), do: J.Runnable
   def jparam_type(:jm_startTask), do: J.Runnable
   def jparam_type(:jm_completedTask), do: J.Runnable
@@ -39,11 +42,7 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimaryThreadPool.jstatic_THREAD_POOL()})
-    end)
+    PrimaryThreadPool.jstatic_THREAD_POOL()
   end
 
 
@@ -57,10 +56,7 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :poolName, p_poolName)
-      JR.lset(f, :numThreads, p_numThreads)
-      JR.lset(f, :priority, p_priority)
-        ThreadPool.jinit(this, JR.lget(f, :poolName), JR.lget(f, :numThreads), JR.lget(f, :priority))
+        ThreadPool.jinit(this, p_poolName, p_numThreads, p_priority)
         PrimaryThreadPool.jinitfields(this)
     end)
   end
@@ -69,11 +65,9 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
   def jm_runTask(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :task)])]), :jm_appendlong, [:os.system_time(:millisecond)]), :jm_toString, []), this, JR.get(JR.get(this, :threadPoolStrings), :ADD_TASK)])
-        JR.scall(ThreadPool, :jm_runTask, [this, JR.lget(f, :task)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_task])]), :jm_appendlong, [:os.system_time(:millisecond)]), :jm_toString, []), this, JR.get(JR.get(this, :threadPoolStrings), :ADD_TASK)])
+        JR.scall(ThreadPool, :jm_runTask, [this, p_task])
     end)
   end
 
@@ -81,10 +75,8 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
   def jm_startTask(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :threadPoolStrings), :START_TASK)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :task)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :threadPoolStrings), :START_TASK)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_task])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
     end)
   end
 
@@ -92,10 +84,8 @@ def jstatic_THREAD_POOL(), do: JR.static_get(__MODULE__, :THREAD_POOL, fn -> Thr
   def jm_completedTask(this, p_task) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :task, p_task)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :threadPoolStrings), :COMPLETE_TASK)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :task)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :threadPoolStrings), :COMPLETE_TASK)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_task])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
     end)
   end
 end

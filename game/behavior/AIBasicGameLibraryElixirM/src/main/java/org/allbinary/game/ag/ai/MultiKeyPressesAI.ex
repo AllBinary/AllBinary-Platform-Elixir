@@ -17,6 +17,8 @@ defmodule MultiKeyPressesAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: KeyPressesAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -48,10 +50,7 @@ defmodule MultiKeyPressesAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        KeyPressesAI.jinit(this, JR.lget(f, :hashtable), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        KeyPressesAI.jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
         MultiKeyPressesAI.jinitfields(this)
         JR.call(this, :jm_update, [])
     end)
@@ -61,9 +60,7 @@ defmodule MultiKeyPressesAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         nil
     end)
   end
@@ -74,25 +71,31 @@ defmodule MultiKeyPressesAI do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :gameInput, JR.call(this, :jm_getGameInput, []))
-        JR.lset(f, :keys, JR.get(this, :keys))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :keys)))
+        l_gameInput = JR.call(this, :jm_getGameInput, [])
+        l_keys = JR.get(this, :keys)
+        l_size = JR.alength(l_keys)
         if JR.call(this, :jm_isOn, []) do
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :key, JR.call(JR.aget(JR.lget(f, :keys), JR.lget(f, :index)), :jm_intValue, []))
+            (jloop_n66538 = fn jloop_n66538, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :key, JR.call(JR.aget(l_keys, l_index), :jm_intValue, []))
                 if (JR.lget(f, :key) != -1) do
-                    JR.call(JR.lget(f, :gameInput), :jm_add, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
+                    JR.call(l_gameInput, :jm_add, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
                 end
-            end)
+                jloop_n66538.(jloop_n66538, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66538.(jloop_n66538, 0))
         else
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :key, JR.call(JR.aget(JR.lget(f, :keys), JR.lget(f, :index)), :jm_intValue, []))
+            (jloop_n66317 = fn jloop_n66317, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :key, JR.call(JR.aget(l_keys, l_index), :jm_intValue, []))
                 if (JR.lget(f, :key) != -1) do
-                    JR.call(JR.lget(f, :gameInput), :jm_addForRemoval, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
+                    JR.call(l_gameInput, :jm_addForRemoval, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
                 end
-            end)
+                jloop_n66317.(jloop_n66317, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66317.(jloop_n66317, 0))
         end
     end)
   end
@@ -101,8 +104,7 @@ defmodule MultiKeyPressesAI do
   def jm_toggle(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             JR.scall(KeyPressesAI, :jm_toggle, [this])
             JR.call(this, :jm_update, [])
@@ -114,8 +116,7 @@ defmodule MultiKeyPressesAI do
   def jm_disable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             JR.scall(KeyPressesAI, :jm_disable, [this])
             JR.call(this, :jm_update, [])
@@ -127,8 +128,7 @@ defmodule MultiKeyPressesAI do
   def jm_enable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             JR.scall(KeyPressesAI, :jm_enable, [this])
             JR.call(this, :jm_update, [])

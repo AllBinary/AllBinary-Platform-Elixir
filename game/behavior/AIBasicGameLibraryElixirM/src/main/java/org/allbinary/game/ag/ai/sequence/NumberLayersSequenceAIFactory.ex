@@ -17,6 +17,8 @@ defmodule NumberLayersSequenceAIFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,16 +47,8 @@ defmodule NumberLayersSequenceAIFactory do
 
 
   def jm_getInstance(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) when is_integer(p_numberOfEnemiesLeft) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :numberOfEnemiesLeft, p_numberOfEnemiesLeft)
-      JR.lset(f, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        throw({:jreturn, NumberLayersSequenceAI.jnew(JR.lget(f, :numberOfEnemiesLeft), JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
-    end)
+    _ = this
+    NumberLayersSequenceAI.jnew(p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
   end
 end
 

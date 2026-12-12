@@ -17,6 +17,8 @@ defmodule DisplayChangeEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule DisplayChangeEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         DisplayChangeEvent.jinitfields(this)
     end)
   end

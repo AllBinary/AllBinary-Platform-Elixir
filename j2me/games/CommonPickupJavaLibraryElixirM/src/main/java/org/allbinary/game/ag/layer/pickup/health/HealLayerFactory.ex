@@ -18,6 +18,8 @@ defmodule HealLayerFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,12 +48,8 @@ defmodule HealLayerFactory do
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HealLayer.jnew()})
-    end)
+    _ = this
+    HealLayer.jnew()
   end
 end
 

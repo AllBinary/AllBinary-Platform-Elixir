@@ -48,9 +48,7 @@ defmodule ShaderOpenGLProcessor do
   def jm_process0(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end
@@ -59,9 +57,7 @@ defmodule ShaderOpenGLProcessor do
   def jm_process1(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end
@@ -70,9 +66,7 @@ defmodule ShaderOpenGLProcessor do
   def jm_process(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end
@@ -81,9 +75,7 @@ defmodule ShaderOpenGLProcessor do
   def jm_process2(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end
@@ -92,9 +84,7 @@ defmodule ShaderOpenGLProcessor do
   def jm_process3(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end

@@ -17,6 +17,9 @@ defmodule AngleIncrementInfoFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleIncrementInfoFactory.jnew() end)
@@ -49,11 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleIncr
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AngleIncrementInfoFactory.jstatic_instance()})
-    end)
+    AngleIncrementInfoFactory.jstatic_instance()
   end
 
 
@@ -62,16 +61,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleIncr
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :angleIncrement, p_angleIncrement)
-        JR.lset(f, :halfAngleIncrement, (Bitwise.bsr(JR.int32(JR.lget(f, :angleIncrement)), 1)))
+        l_halfAngleIncrement = (Bitwise.bsr(JR.int32(p_angleIncrement), 1))
         JR.lset(f, :angleIncrementInfo, nil)
-        JR.lset(f, :angleIncrementInfoCanBeNull, JR.aget(JR.get(this, :angleIncrementInfo), JR.lget(f, :halfAngleIncrement)))
-        if (JR.lget(f, :angleIncrementInfoCanBeNull) == nil) do
-            JR.lset(f, :angleIncrementInfo, AngleIncrementInfo.jnew(JR.lget(f, :angleIncrement)))
-            JR.aset(JR.get(this, :angleIncrementInfo), JR.lget(f, :halfAngleIncrement), JR.lget(f, :angleIncrementInfo))
+        l_angleIncrementInfoCanBeNull = JR.aget(JR.get(this, :angleIncrementInfo), l_halfAngleIncrement)
+        if (l_angleIncrementInfoCanBeNull == nil) do
+            JR.lset(f, :angleIncrementInfo, AngleIncrementInfo.jnew(p_angleIncrement))
+            JR.aset(JR.get(this, :angleIncrementInfo), l_halfAngleIncrement, JR.lget(f, :angleIncrementInfo))
             throw({:jreturn, JR.lget(f, :angleIncrementInfo)})
         else
-            JR.lset(f, :angleIncrementInfo, JR.lget(f, :angleIncrementInfoCanBeNull))
+            JR.lset(f, :angleIncrementInfo, l_angleIncrementInfoCanBeNull)
         end
         throw({:jreturn, JR.lget(f, :angleIncrementInfo)})
     end)

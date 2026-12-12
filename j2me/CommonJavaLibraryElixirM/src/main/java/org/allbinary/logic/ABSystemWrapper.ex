@@ -17,6 +17,9 @@ defmodule ABSystemWrapper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ABSystemWrapper.jnew() end)
@@ -47,36 +50,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ABSystemW
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ABSystemWrapper.jstatic_instance()})
-    end)
+    ABSystemWrapper.jstatic_instance()
   end
 
 
   def jm_arraycopy(this, p_src, p_srcPos, p_dest, p_destPos, p_length) when is_integer(p_srcPos) and is_integer(p_destPos) and is_integer(p_length) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :src, p_src)
-      JR.lset(f, :srcPos, p_srcPos)
-      JR.lset(f, :dest, p_dest)
-      JR.lset(f, :destPos, p_destPos)
-      JR.lset(f, :length, p_length)
-        JR.arraycopy(JR.lget(f, :src), JR.lget(f, :srcPos), JR.lget(f, :dest), JR.lget(f, :destPos), JR.lget(f, :length))
+      _ = nil
+        JR.arraycopy(p_src, p_srcPos, p_dest, p_destPos, p_length)
     end)
   end
 
 
   def jm_currentTimeMillis(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, :os.system_time(:millisecond)})
-    end)
+    _ = this
+    :os.system_time(:millisecond)
   end
 end
 

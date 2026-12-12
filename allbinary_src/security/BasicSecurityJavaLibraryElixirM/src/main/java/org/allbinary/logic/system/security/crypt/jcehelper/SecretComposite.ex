@@ -17,6 +17,8 @@ defmodule SecretComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseSecretComposite
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,14 +53,11 @@ defmodule SecretComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :secretKey, p_secretKey)
-      JR.lset(f, :cipher, p_cipher)
-      JR.lset(f, :key, p_key)
       BaseSecretComposite.jinit(this)
       jinitfields(this)
-        JR.put(this, :secretKey, JR.lget(f, :secretKey))
-        JR.put(this, :cipher, JR.lget(f, :cipher))
-        JR.put(this, :key, JR.lget(f, :key))
+        JR.put(this, :secretKey, p_secretKey)
+        JR.put(this, :cipher, p_cipher)
+        JR.put(this, :key, p_key)
     end)
   end
 
@@ -79,11 +78,9 @@ defmodule SecretComposite do
   def jm_decrypt(this, p_array) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :array, p_array)
+      _ = nil
         JR.call(JR.get(this, :cipher), :jm_init, [Cipher.jstatic_DECRYPT_MODE(), JR.get(this, :secretKey)])
-        throw({:jreturn, JR.call(this, :jm_mutilate, [JR.call(JR.get(this, :cipher), :jm_doFinal, [JR.lget(f, :array)])])})
+        throw({:jreturn, JR.call(this, :jm_mutilate, [JR.call(JR.get(this, :cipher), :jm_doFinal, [p_array])])})
     end)
   end
 
@@ -94,13 +91,16 @@ defmodule SecretComposite do
       f = JR.frame()
       _ = f
       JR.lset(f, :array, p_array)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :key))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :value, JR.aget(JR.get(this, :key), JR.lget(f, :index)))
-            if ((JR.int32(JR.lget(f, :value)) < 8) && (JR.int32(JR.lget(f, :value)) > 0)) do
-                JR.lset(f, :array, JR.call(JR.get(this, :byteUtil), :jm_xorByte, [JR.lget(f, :array), JR.int32(JR.lget(f, :value))]))
+        (jloop_n66442 = fn jloop_n66442, l_index ->
+          if (l_index < JR.alength(JR.get(this, :key))) do
+            l_value = JR.aget(JR.get(this, :key), l_index)
+            if ((JR.int32(l_value) < 8) && (JR.int32(l_value) > 0)) do
+                JR.lset(f, :array, JR.call(JR.get(this, :byteUtil), :jm_xorByte, [JR.lget(f, :array), JR.int32(l_value)]))
             end
-        end)
+            jloop_n66442.(jloop_n66442, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66442.(jloop_n66442, 0))
         throw({:jreturn, JR.lget(f, :array)})
     end)
   end

@@ -18,6 +18,8 @@ defmodule ScoreComparator do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [RecordComparator]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,21 +50,16 @@ defmodule ScoreComparator do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :isHighestBest, p_isHighestBest)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :isHighestBest, JR.lget(f, :isHighestBest))
+        JR.put(this, :isHighestBest, p_isHighestBest)
     end)
   end
 
 
   def jm_getBestScore(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (if JR.get(this, :isHighestBest), do: J.Long.jstatic_MAX_VALUE(), else: 0)})
-    end)
+    _ = this
+    (if JR.get(this, :isHighestBest), do: J.Long.jstatic_MAX_VALUE(), else: 0)
   end
 
 
@@ -71,19 +68,17 @@ defmodule ScoreComparator do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :recordOne, p_recordOne)
-      JR.lset(f, :recordTwo, p_recordTwo)
-        JR.lset(f, :byteArrayInputStreamOne, ByteArrayInputStream.jnew(JR.lget(f, :recordOne)))
-        JR.lset(f, :inputStreamOne, DataInputStream.jnew(JR.lget(f, :byteArrayInputStreamOne)))
-        JR.lset(f, :byteArrayInputStreamTwo, ByteArrayInputStream.jnew(JR.lget(f, :recordTwo)))
-        JR.lset(f, :inputStreamTwo, DataInputStream.jnew(JR.lget(f, :byteArrayInputStreamTwo)))
+        l_byteArrayInputStreamOne = ByteArrayInputStream.jnew(p_recordOne)
+        l_inputStreamOne = DataInputStream.jnew(l_byteArrayInputStreamOne)
+        l_byteArrayInputStreamTwo = ByteArrayInputStream.jnew(p_recordTwo)
+        l_inputStreamTwo = DataInputStream.jnew(l_byteArrayInputStreamTwo)
         JR.lset(f, :scoreOne, 0)
         JR.lset(f, :scoreTwo, 0)
         try do
-            JR.call(JR.lget(f, :inputStreamOne), :jm_readUTF, [])
-            JR.call(JR.lget(f, :inputStreamTwo), :jm_readUTF, [])
-            JR.lset(f, :scoreOne, JR.call(JR.lget(f, :inputStreamOne), :jm_readLong, []))
-            JR.lset(f, :scoreTwo, JR.call(JR.lget(f, :inputStreamTwo), :jm_readLong, []))
+            JR.call(l_inputStreamOne, :jm_readUTF, [])
+            JR.call(l_inputStreamTwo, :jm_readUTF, [])
+            JR.lset(f, :scoreOne, JR.call(l_inputStreamOne, :jm_readLong, []))
+            JR.lset(f, :scoreTwo, JR.call(l_inputStreamTwo, :jm_readLong, []))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -102,14 +97,11 @@ defmodule ScoreComparator do
   def jm_getHighTooLow(this, p_scoreOne, p_scoreTwo) when is_integer(p_scoreOne) and is_integer(p_scoreTwo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scoreOne, p_scoreOne)
-      JR.lset(f, :scoreTwo, p_scoreTwo)
-        if (JR.lget(f, :scoreOne) > JR.lget(f, :scoreTwo)) do
+      _ = nil
+        if (p_scoreOne > p_scoreTwo) do
             throw({:jreturn, RecordComparator.jstatic_PRECEDES()})
         else
-            if (JR.lget(f, :scoreOne) < JR.lget(f, :scoreTwo)) do
+            if (p_scoreOne < p_scoreTwo) do
             throw({:jreturn, RecordComparator.jstatic_FOLLOWS()})
         else
             throw({:jreturn, RecordComparator.jstatic_EQUIVALENT()})
@@ -122,14 +114,11 @@ defmodule ScoreComparator do
   def jm_getLowTooHigh(this, p_scoreOne, p_scoreTwo) when is_integer(p_scoreOne) and is_integer(p_scoreTwo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scoreOne, p_scoreOne)
-      JR.lset(f, :scoreTwo, p_scoreTwo)
-        if (JR.lget(f, :scoreOne) < JR.lget(f, :scoreTwo)) do
+      _ = nil
+        if (p_scoreOne < p_scoreTwo) do
             throw({:jreturn, RecordComparator.jstatic_PRECEDES()})
         else
-            if (JR.lget(f, :scoreOne) > JR.lget(f, :scoreTwo)) do
+            if (p_scoreOne > p_scoreTwo) do
             throw({:jreturn, RecordComparator.jstatic_FOLLOWS()})
         else
             throw({:jreturn, RecordComparator.jstatic_EQUIVALENT()})

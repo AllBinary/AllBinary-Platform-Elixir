@@ -18,6 +18,8 @@ defmodule MotionGestureEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [BaseMotionGestureEventListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onPressedMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_onUpMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_onDownMotionGestureEvent), do: MotionGestureEvent
@@ -37,7 +39,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onPressedMotionGestureEvent")})
     end)
   end
@@ -48,7 +49,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onUpMotionGestureEvent")})
     end)
   end
@@ -59,7 +59,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onDownMotionGestureEvent")})
     end)
   end
@@ -70,7 +69,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onLeftMotionGestureEvent")})
     end)
   end
@@ -81,7 +79,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onRightMotionGestureEvent")})
     end)
   end
@@ -92,7 +89,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onDiagonalDownRightMotionGestureEvent")})
     end)
   end
@@ -103,7 +99,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onDiagonalDownLeftMotionGestureEvent")})
     end)
   end
@@ -114,7 +109,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onDiagonalUpRightMotionGestureEvent")})
     end)
   end
@@ -125,7 +119,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "onDiagonalUpLeftMotionGestureEvent")})
     end)
   end
@@ -136,7 +129,6 @@ defmodule MotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
       throw({:jexception, JR.exception("AbstractMethodError", "released")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule InputProbability do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILITY, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]) end)
@@ -53,68 +55,47 @@ def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILIT
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :likelyhoodIntegerArray, p_likelyhoodIntegerArray)
-      JR.lset(f, :repeatLikelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray)
-      JR.lset(f, :max, p_max)
-      JR.lset(f, :timeDelayHelper, p_timeDelayHelper)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :likelyhoodIntegerArray, JR.lget(f, :likelyhoodIntegerArray))
-        JR.put(this, :repeatLikelyhoodIntegerArray, JR.lget(f, :repeatLikelyhoodIntegerArray))
-        JR.put(this, :max, JR.lget(f, :max))
-        JR.put(this, :timeDelayHelper, JR.lget(f, :timeDelayHelper))
+        JR.put(this, :likelyhoodIntegerArray, p_likelyhoodIntegerArray)
+        JR.put(this, :repeatLikelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray)
+        JR.put(this, :max, p_max)
+        JR.put(this, :timeDelayHelper, p_timeDelayHelper)
     end)
   end
 
 
   def jm_getLikelyhoodIntegerArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :likelyhoodIntegerArray)})
-    end)
+    _ = this
+    JR.get(this, :likelyhoodIntegerArray)
   end
 
 
   def jm_getRepeatLikelyhoodIntegerArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :repeatLikelyhoodIntegerArray)})
-    end)
+    _ = this
+    JR.get(this, :repeatLikelyhoodIntegerArray)
   end
 
 
   def jm_getMax(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :max)})
-    end)
+    _ = this
+    JR.get(this, :max)
   end
 
 
   def jm_getTimeDelayHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :timeDelayHelper)})
-    end)
+    _ = this
+    JR.get(this, :timeDelayHelper)
   end
 
 
   def jm_toHashtable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
-        JR.call(JR.lget(f, :hashtable), :jm_put, [InputProbability.jstatic_INPUT_PROBABILITY(), this])
-        throw({:jreturn, JR.lget(f, :hashtable)})
+      _ = nil
+        l_hashtable = JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])
+        JR.call(l_hashtable, :jm_put, [InputProbability.jstatic_INPUT_PROBABILITY(), this])
+        throw({:jreturn, l_hashtable})
     end)
   end
 end

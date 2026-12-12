@@ -17,6 +17,8 @@ defmodule ImageAnimationSingletonInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SingletonAnimationInterfaceFactory
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,10 +45,7 @@ defmodule ImageAnimationSingletonInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-        SingletonAnimationInterfaceFactory.jinit(this, ImageAnimation.jnew(JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceWH, [JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :animationInterface)]), AnimationBehavior.jm_getInstance()))
+        SingletonAnimationInterfaceFactory.jinit(this, ImageAnimation.jnew(JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceWH, [p_width, p_height, p_animationInterface]), AnimationBehavior.jm_getInstance()))
         ImageAnimationSingletonInterfaceFactory.jinitfields(this)
     end)
   end

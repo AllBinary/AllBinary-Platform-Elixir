@@ -17,6 +17,8 @@ defmodule BasicColor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -63,129 +65,97 @@ defmodule BasicColor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :alphaValue, p_alphaValue)
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :name, p_name)
         JR.lset(f, :tempValue, 0)
-        JR.lset(f, :basicColorUtil, BasicColorUtil.jm_getInstance())
-        if JR.get(JR.lget(f, :basicColorUtil), :isAlpha) do
-            if JR.get(JR.lget(f, :basicColorUtil), :ffOpaque) do
-                JR.lset(f, :tempValue, Bitwise.bor(JR.lget(f, :alphaValue), JR.lget(f, :value)))
+        l_basicColorUtil = BasicColorUtil.jm_getInstance()
+        if JR.get(l_basicColorUtil, :isAlpha) do
+            if JR.get(l_basicColorUtil, :ffOpaque) do
+                JR.lset(f, :tempValue, Bitwise.bor(p_alphaValue, p_value))
             else
-                JR.lset(f, :tempValue, Bitwise.bor(0x00000000, JR.lget(f, :value)))
+                JR.lset(f, :tempValue, Bitwise.bor(JR.int32(0x00000000), p_value))
             end
         else
-            JR.lset(f, :tempValue, JR.lget(f, :value))
+            JR.lset(f, :tempValue, p_value)
         end
-        JR.lset(f, :alphaInt, (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 24)), 255)))
-        JR.put(this, :alpha, JR.int16(JR.lget(f, :alphaInt)))
-        JR.put(this, :alphaComponent, (((JR.lget(f, :alphaInt) * 1.0)) / 255.0))
-        JR.lset(f, :redInt, (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 16)), 255)))
-        JR.put(this, :red, JR.int16(JR.lget(f, :redInt)))
-        JR.put(this, :redComponent, (((JR.lget(f, :redInt) * 1.0)) / 255.0))
-        JR.lset(f, :greenInt, (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 8)), 255)))
-        JR.put(this, :green, JR.int16(JR.lget(f, :greenInt)))
-        JR.put(this, :greenComponent, (((JR.lget(f, :greenInt) * 1.0)) / 255.0))
-        JR.lset(f, :blueInt, (Bitwise.band((JR.lget(f, :tempValue)), 255)))
-        JR.put(this, :blue, JR.int16(JR.lget(f, :blueInt)))
-        JR.put(this, :blueComponent, (((JR.lget(f, :blueInt) * 1.0)) / 255.0))
+        l_alphaInt = (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 24)), 255))
+        JR.put(this, :alpha, JR.int16(l_alphaInt))
+        JR.put(this, :alphaComponent, (((l_alphaInt * 1.0)) / 255.0))
+        l_redInt = (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 16)), 255))
+        JR.put(this, :red, JR.int16(l_redInt))
+        JR.put(this, :redComponent, (((l_redInt * 1.0)) / 255.0))
+        l_greenInt = (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 8)), 255))
+        JR.put(this, :green, JR.int16(l_greenInt))
+        JR.put(this, :greenComponent, (((l_greenInt * 1.0)) / 255.0))
+        l_blueInt = (Bitwise.band((JR.lget(f, :tempValue)), 255))
+        JR.put(this, :blue, JR.int16(l_blueInt))
+        JR.put(this, :blueComponent, (((l_blueInt * 1.0)) / 255.0))
         JR.put(this, :value, JR.lget(f, :tempValue))
     end)
   end
 
 
   def jm_intValue(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_toInt(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["BasicColor: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Alpha: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.get(this, :alpha)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Red: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.get(this, :red)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Green: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.get(this, :green)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Blue: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.get(this, :blue)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Value: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :value)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["BasicColor: "])
+        JR.call(l_stringBuffer, :jm_append, ["Alpha: "])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :alpha)])
+        JR.call(l_stringBuffer, :jm_append, [" Red: "])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :red)])
+        JR.call(l_stringBuffer, :jm_append, [" Green: "])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :green)])
+        JR.call(l_stringBuffer, :jm_append, [" Blue: "])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :blue)])
+        JR.call(l_stringBuffer, :jm_append, [" Value: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :value)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_getRedComponent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :redComponent)})
-    end)
+    _ = this
+    JR.get(this, :redComponent)
   end
 
 
   def jm_getGreenComponent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :greenComponent)})
-    end)
+    _ = this
+    JR.get(this, :greenComponent)
   end
 
 
   def jm_getBlueComponent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :blueComponent)})
-    end)
+    _ = this
+    JR.get(this, :blueComponent)
   end
 
 
   def jm_getAlphaComponent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :alphaComponent)})
-    end)
+    _ = this
+    JR.get(this, :alphaComponent)
   end
 end
 

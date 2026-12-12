@@ -17,6 +17,10 @@ defmodule Feature do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(:jm_add, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
@@ -47,54 +51,37 @@ def jstatic_hashtable(), do: JR.static_get(__MODULE__, :hashtable, fn -> JR.call
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        Feature.jm_add(JR.lget(f, :name), this)
+        JR.put(this, :name, p_name)
+        Feature.jm_add(p_name, this)
         JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_add, [this])
     end)
   end
 
 
   def jm_getInstance(p_name) when (is_binary(p_name) or is_nil(p_name)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        throw({:jreturn, JR.call(Feature.jstatic_hashtable(), :jm_get, [JR.lget(f, :name)])})
-    end)
+    JR.call(Feature.jstatic_hashtable(), :jm_get, [p_name])
   end
 
 
   def jm_add(p_name, p_gameFeature) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :gameFeature, p_gameFeature)
-        JR.call(Feature.jstatic_hashtable(), :jm_put, [JR.lget(f, :name), JR.lget(f, :gameFeature)])
+      _ = nil
+        JR.call(Feature.jstatic_hashtable(), :jm_put, [p_name, p_gameFeature])
     end)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getName, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getName, [])
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 end
 

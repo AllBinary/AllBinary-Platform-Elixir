@@ -17,6 +17,8 @@ defmodule NoPlayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicPlayer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getControl), do: String
   def jparam_type(_), do: nil
 
@@ -56,43 +58,29 @@ def jstatic_NO_PLAYER(), do: JR.static_get(__MODULE__, :NO_PLAYER, fn -> NoPlaye
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getContentType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :NULL_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :NULL_STRING)
   end
 
 
   def jm_getControl(this, p_controlType) when (is_binary(p_controlType) or is_nil(p_controlType)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :controlType, p_controlType)
-        throw({:jreturn, NullControl.jnew()})
-    end)
+    _ = this
+    NullControl.jnew()
   end
 
   def jm_getControl(this, a1), do: JR.scall(BasicPlayer, :jm_getControl, [this, a1])
 
 
   def jm_getControls(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.anew(0, nil)})
-    end)
+    _ = this
+    JR.anew(0, nil)
   end
 end
 

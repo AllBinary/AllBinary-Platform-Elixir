@@ -17,7 +17,9 @@ defmodule LimitCommandsVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Visitor
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -48,8 +50,8 @@ defmodule LimitCommandsVisitor do
       _ = f
       Visitor.jinit(this)
       jinitfields(this)
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :isNotSmallDisplay, (((JR.call(JR.lget(f, :displayInfo), :jm_isPortrait, []) && (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) > JR.get(ScreenInfo.jm_getInstance(), :SMALL_WIDTH)))) || ((!JR.call(JR.lget(f, :displayInfo), :jm_isPortrait, []) && (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) > JR.get(ScreenInfo.jm_getInstance(), :SMALL_HEIGHT))))))
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        JR.put(this, :isNotSmallDisplay, (((JR.call(l_displayInfo, :jm_isPortrait, []) && (JR.call(l_displayInfo, :jm_getLastHeight, []) > JR.get(ScreenInfo.jm_getInstance(), :SMALL_WIDTH)))) || ((!JR.call(l_displayInfo, :jm_isPortrait, []) && (JR.call(l_displayInfo, :jm_getLastHeight, []) > JR.get(ScreenInfo.jm_getInstance(), :SMALL_HEIGHT))))))
     end)
   end
 
@@ -57,15 +59,13 @@ defmodule LimitCommandsVisitor do
   def jm_visit(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :command, JR.lget(f, :anyType))
-        JR.lset(f, :booleanFactory, BooleanFactory.jm_getInstance())
-        if (((JR.get(this, :isNotSmallDisplay) || (JR.call(JR.lget(f, :command), :jm_getPriority, []) == 1)) || (JR.lget(f, :command) == JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND))) || (JR.lget(f, :command) == JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_WITHOUT_PROGRESS_COMMAND))) do
-            throw({:jreturn, JR.get(JR.lget(f, :booleanFactory), :TRUE)})
+      _ = nil
+        l_command = p_anyType
+        l_booleanFactory = BooleanFactory.jm_getInstance()
+        if (((JR.get(this, :isNotSmallDisplay) || (JR.call(l_command, :jm_getPriority, []) == 1)) || (l_command == JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND))) || (l_command == JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_WITHOUT_PROGRESS_COMMAND))) do
+            throw({:jreturn, JR.get(l_booleanFactory, :TRUE)})
         else
-            throw({:jreturn, JR.get(JR.lget(f, :booleanFactory), :FALSE)})
+            throw({:jreturn, JR.get(l_booleanFactory, :FALSE)})
         end
     end)
   end

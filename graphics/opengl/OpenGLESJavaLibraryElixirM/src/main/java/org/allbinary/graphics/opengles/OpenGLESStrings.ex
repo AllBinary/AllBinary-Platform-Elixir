@@ -51,9 +51,7 @@ defmodule OpenGLESStrings do
   def jm_set(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -62,11 +60,7 @@ defmodule OpenGLESStrings do
   def jm_initFont(this, p_gl, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -75,11 +69,7 @@ defmodule OpenGLESStrings do
   def jm_update(this, p_gl, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -88,14 +78,7 @@ defmodule OpenGLESStrings do
   def jm_drawChar(this, p_gl, p_graphics, p_character, p_x, p_y, p_anchor) when is_integer(p_character) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :character, p_character)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :anchor, p_anchor)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -104,16 +87,7 @@ defmodule OpenGLESStrings do
   def jm_drawChars(this, p_gl, p_graphics, p_data, p_offset, p_length, p_x, p_y, p_anchor) when is_integer(p_offset) and is_integer(p_length) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :data, p_data)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :length, p_length)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :anchor, p_anchor)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -122,14 +96,7 @@ defmodule OpenGLESStrings do
   def jm_drawString(this, p_gl, p_graphics, p_string, p_x, p_y, p_anchor) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :anchor, p_anchor)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -138,16 +105,7 @@ defmodule OpenGLESStrings do
   def jm_drawSubstring(this, p_gl, p_graphics, p_string, p_offset, p_len, p_x, p_y, p_anchor) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_offset) and is_integer(p_len) and is_integer(p_x) and is_integer(p_y) and is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :len, p_len)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :anchor, p_anchor)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -156,9 +114,7 @@ defmodule OpenGLESStrings do
   def jm_charWidth(this, p_ch) when is_integer(p_ch) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ch, p_ch)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -167,11 +123,7 @@ defmodule OpenGLESStrings do
   def jm_charsWidth(this, p_ch, p_offset, p_length) when is_integer(p_offset) and is_integer(p_length) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ch, p_ch)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :length, p_length)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -180,9 +132,7 @@ defmodule OpenGLESStrings do
   def jm_stringWidth(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -191,11 +141,7 @@ defmodule OpenGLESStrings do
   def jm_stringWidth(this, p_string, p_offset, p_len) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_offset) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :len, p_len)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

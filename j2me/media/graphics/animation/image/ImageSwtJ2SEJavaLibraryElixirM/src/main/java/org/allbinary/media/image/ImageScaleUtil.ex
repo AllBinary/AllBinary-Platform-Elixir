@@ -51,11 +51,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScal
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageScaleUtil.jstatic_instance()})
-    end)
+    ImageScaleUtil.jstatic_instance()
   end
 
 
@@ -77,45 +73,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScal
 
 
   def jm_createImage2(this, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) when is_number(p_scaleNominatorX) and is_number(p_scaleDenominatorX) and is_number(p_scaleNominatorY) and is_number(p_scaleDenominatorY) and is_boolean(p_cached) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :scaleNominatorX, p_scaleNominatorX)
-      JR.lset(f, :scaleDenominatorX, p_scaleDenominatorX)
-      JR.lset(f, :scaleNominatorY, p_scaleNominatorY)
-      JR.lset(f, :scaleDenominatorY, p_scaleDenominatorY)
-      JR.lset(f, :cached, p_cached)
-        throw({:jreturn, JR.call(this, :jm_createImage3, [JR.lget(f, :imageCache), JR.lget(f, :originalImage), JR.lget(f, :scaleNominatorX), JR.lget(f, :scaleDenominatorX), JR.lget(f, :scaleNominatorY), JR.lget(f, :scaleDenominatorY), JR.lget(f, :cached), true])})
-    end)
+    _ = this
+    JR.call(this, :jm_createImage3, [p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, true])
   end
 
 
   def jm_createImage3(this, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) when is_number(p_scaleNominatorX) and is_number(p_scaleDenominatorX) and is_number(p_scaleNominatorY) and is_number(p_scaleDenominatorY) and is_boolean(p_cached) and is_boolean(p_mutable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :scaleNominatorX, p_scaleNominatorX)
-      JR.lset(f, :scaleDenominatorX, p_scaleDenominatorX)
-      JR.lset(f, :scaleNominatorY, p_scaleNominatorY)
-      JR.lset(f, :scaleDenominatorY, p_scaleDenominatorY)
-      JR.lset(f, :cached, p_cached)
-      JR.lset(f, :mutable, p_mutable)
+      _ = nil
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
-        JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
-        JR.lset(f, :scaleX, (JR.lget(f, :scaleNominatorX) / JR.lget(f, :scaleDenominatorX)))
-        JR.lset(f, :scaleY, (JR.lget(f, :scaleNominatorY) / JR.lget(f, :scaleDenominatorY)))
-        JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageCopyUtil), :jm_createImageWH, [JR.lget(f, :originalImage), JR.int32(JR.d2i(((JR.lget(f, :scaleX) * (JR.lget(f, :width) * 1.0))))), JR.int32(JR.d2i(((JR.lget(f, :scaleY) * (JR.lget(f, :height) * 1.0))))), JR.lget(f, :mutable)]))
-        throw({:jreturn, JR.lget(f, :scaledImage)})
+        l_width = JR.call(p_originalImage, :jm_getWidth, [])
+        l_height = JR.call(p_originalImage, :jm_getHeight, [])
+        l_scaleX = (p_scaleNominatorX / p_scaleDenominatorX)
+        l_scaleY = (p_scaleNominatorY / p_scaleDenominatorY)
+        l_scaledImage = JR.call(JR.get(this, :imageCopyUtil), :jm_createImageWH, [p_originalImage, JR.int32(JR.d2i(((l_scaleX * (l_width * 1.0))))), JR.int32(JR.d2i(((l_scaleY * (l_height * 1.0))))), p_mutable])
+        throw({:jreturn, l_scaledImage})
     end)
   end
 
@@ -123,17 +99,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScal
   def jm_scale2(this, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY) when is_integer(p_unused) and is_number(p_scaleX) and is_number(p_scaleY) and is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :originalImageArray, p_originalImageArray)
-      JR.lset(f, :ximageToShowArray, p_ximageToShowArray)
-      JR.lset(f, :unused, p_unused)
-      JR.lset(f, :scaleX, p_scaleX)
-      JR.lset(f, :scaleY, p_scaleY)
-      JR.lset(f, :maxScaleX, p_maxScaleX)
-      JR.lset(f, :maxScaleY, p_maxScaleY)
-        JR.call(this, :jm_scale, [JR.lget(f, :originalImage), JR.lget(f, :originalImageArray), JR.lget(f, :ximageToShowArray), JR.lget(f, :unused), JR.lget(f, :scaleX), JR.lget(f, :scaleY), JR.lget(f, :maxScaleX), JR.lget(f, :maxScaleY), true])
+      _ = nil
+        JR.call(this, :jm_scale, [p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY, true])
     end)
   end
 
@@ -141,21 +108,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScal
   def jm_scale(this, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY, p_mutable) when is_integer(p_unused) and is_number(p_scaleX) and is_number(p_scaleY) and is_number(p_maxScaleX) and is_number(p_maxScaleY) and is_boolean(p_mutable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :originalImageArray, p_originalImageArray)
-      JR.lset(f, :ximageToShowArray, p_ximageToShowArray)
-      JR.lset(f, :unused, p_unused)
-      JR.lset(f, :scaleX, p_scaleX)
-      JR.lset(f, :scaleY, p_scaleY)
-      JR.lset(f, :maxScaleX, p_maxScaleX)
-      JR.lset(f, :maxScaleY, p_maxScaleY)
-      JR.lset(f, :mutable, p_mutable)
-        JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
-        JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageCopyUtil), :jm_createImageWH, [JR.lget(f, :originalImage), JR.int32(JR.d2i(((JR.lget(f, :scaleX) * (JR.lget(f, :width) * 1.0))))), JR.int32(JR.d2i(((JR.lget(f, :scaleY) * (JR.lget(f, :height) * 1.0))))), JR.lget(f, :mutable)]))
-        JR.aset(JR.lget(f, :originalImageArray), 0, JR.lget(f, :scaledImage))
+      _ = nil
+        l_width = JR.call(p_originalImage, :jm_getWidth, [])
+        l_height = JR.call(p_originalImage, :jm_getHeight, [])
+        l_scaledImage = JR.call(JR.get(this, :imageCopyUtil), :jm_createImageWH, [p_originalImage, JR.int32(JR.d2i(((p_scaleX * (l_width * 1.0))))), JR.int32(JR.d2i(((p_scaleY * (l_height * 1.0))))), p_mutable])
+        JR.aset(p_originalImageArray, 0, l_scaledImage)
     end)
   end
 end

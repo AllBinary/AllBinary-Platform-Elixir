@@ -17,6 +17,9 @@ defmodule ThreadUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isRunning), do: J.Thread
   def jparam_type(:jm_join), do: J.Thread
   def jparam_type(_), do: nil
@@ -53,21 +56,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ThreadUtil.jstatic_instance()})
-    end)
+    ThreadUtil.jstatic_instance()
   end
 
 
   def jm_isRunning(this, p_thread) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :thread, p_thread)
-        if ((JR.lget(f, :thread) != nil) && JR.call(JR.lget(f, :thread), :jm_isAlive, [])) do
+      _ = nil
+        if ((p_thread != nil) && JR.call(p_thread, :jm_isAlive, [])) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -79,12 +76,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadUti
   def jm_join(this, p_thread) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :thread, p_thread)
-        if JR.call(ThreadUtil.jm_getInstance(), :jm_isRunning, [JR.lget(f, :thread)]) do
+      _ = nil
+        if JR.call(ThreadUtil.jm_getInstance(), :jm_isRunning, [p_thread]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Waiting for Thread To Join/End", this, JR.get(this, :JOIN)])
-            JR.call(JR.lget(f, :thread), :jm_join, [])
+            JR.call(p_thread, :jm_join, [])
         end
     end)
   end

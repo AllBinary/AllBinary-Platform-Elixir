@@ -53,19 +53,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrackingE
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TrackingEventCircularStaticPool.jstatic_instance()})
-    end)
+    TrackingEventCircularStaticPool.jstatic_instance()
   end
 
 
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :EVENT_POOL), :jm_initAllBinaryEventCircularPool, [TrackingEventFactory.jnew()])
     end)
   end
@@ -74,12 +69,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrackingE
   def jm_getNextInstance(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        JR.lset(f, :trackingEvent, JR.call(JR.get(this, :EVENT_POOL), :jm_getNextInstance, []))
-        JR.call(JR.lget(f, :trackingEvent), :jm_setLayerInterfaceForCircularStaticPool, [JR.lget(f, :layerInterface)])
-        throw({:jreturn, JR.lget(f, :trackingEvent)})
+      _ = nil
+        l_trackingEvent = JR.call(JR.get(this, :EVENT_POOL), :jm_getNextInstance, [])
+        JR.call(l_trackingEvent, :jm_setLayerInterfaceForCircularStaticPool, [p_layerInterface])
+        throw({:jreturn, l_trackingEvent})
     end)
   end
 end

@@ -17,6 +17,8 @@ defmodule BottomToTopImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ImageSegmentAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,9 +51,7 @@ defmodule BottomToTopImageAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        ImageSegmentAnimation.jinit(this, JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.lget(f, :animationBehavior))
+        ImageSegmentAnimation.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_animationBehavior)
         BottomToTopImageAnimation.jinitfields(this)
         JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
     end)
@@ -61,9 +61,8 @@ defmodule BottomToTopImageAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        ImageSegmentAnimation.jm_previousFrame(this)
+      _ = nil
+        JR.scall(ImageSegmentAnimation, :jm_previousFrame, [this])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -72,9 +71,8 @@ defmodule BottomToTopImageAnimation do
   def jm_previousFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        ImageSegmentAnimation.jm_nextFrame(this)
+      _ = nil
+        JR.scall(ImageSegmentAnimation, :jm_nextFrame, [this])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -83,10 +81,8 @@ defmodule BottomToTopImageAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        ImageSegmentAnimation.jm_setFrame(this, JR.lget(f, :index))
+      _ = nil
+        JR.scall(ImageSegmentAnimation, :jm_setFrame, [this, p_index])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -97,8 +93,7 @@ defmodule BottomToTopImageAnimation do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :startHeight, JR.divide((JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
         JR.put(this, :currentHeight, (JR.call(this, :jm_getDrawHeight, []) - JR.get(this, :startHeight)))
     end)
@@ -108,12 +103,8 @@ defmodule BottomToTopImageAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.lget(f, :graphics), :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.get(this, :startHeight), JR.call(this, :jm_getDrawWidth, []), JR.get(this, :currentHeight), Sprite.jstatic_TRANS_NONE(), JR.lget(f, :x), JR.int32(JR.lget(f, :y) + JR.get(this, :startHeight)), JR.get(this, :anchor)])
+      _ = nil
+        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.get(this, :startHeight), JR.call(this, :jm_getDrawWidth, []), JR.get(this, :currentHeight), Sprite.jstatic_TRANS_NONE(), p_x, JR.int32(p_y + JR.get(this, :startHeight)), JR.get(this, :anchor)])
     end)
   end
 

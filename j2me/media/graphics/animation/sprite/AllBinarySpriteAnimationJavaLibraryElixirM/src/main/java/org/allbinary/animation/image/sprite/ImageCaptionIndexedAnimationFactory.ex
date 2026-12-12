@@ -18,6 +18,8 @@ defmodule ImageCaptionIndexedAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -73,33 +75,22 @@ defmodule ImageCaptionIndexedAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :captionImage, p_captionImage)
-      JR.lset(f, :spriteMovieImage, p_spriteMovieImage)
-      JR.lset(f, :soundInterface, p_soundInterface)
-      JR.lset(f, :frameWidth, p_frameWidth)
-      JR.lset(f, :frameHeight, p_frameHeight)
-      JR.lset(f, :captionDx, p_captionDx)
-      JR.lset(f, :captionDy, p_captionDy)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :time, p_time)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
-        if (JR.lget(f, :animationBehaviorFactory) == AnimationBehaviorFactory.jm_getInstance()) do
+        if (p_animationBehaviorFactory == AnimationBehaviorFactory.jm_getInstance()) do
             ForcedLogUtil.jm_log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
         end
-        JR.put(this, :captionImage, JR.lget(f, :captionImage))
-        JR.put(this, :spriteMovieImage, JR.lget(f, :spriteMovieImage))
-        JR.put(this, :frameWidth, JR.lget(f, :frameWidth))
-        JR.put(this, :frameHeight, JR.lget(f, :frameHeight))
-        JR.put(this, :captionDx, JR.lget(f, :captionDx))
-        JR.put(this, :captionDy, JR.lget(f, :captionDy))
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
-        JR.put(this, :time, JR.lget(f, :time))
-        JR.put(this, :soundInterface, JR.lget(f, :soundInterface))
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
+        JR.put(this, :captionImage, p_captionImage)
+        JR.put(this, :spriteMovieImage, p_spriteMovieImage)
+        JR.put(this, :frameWidth, p_frameWidth)
+        JR.put(this, :frameHeight, p_frameHeight)
+        JR.put(this, :captionDx, p_captionDx)
+        JR.put(this, :captionDy, p_captionDy)
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
+        JR.put(this, :time, p_time)
+        JR.put(this, :soundInterface, p_soundInterface)
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
     end)
   end
 
@@ -107,18 +98,16 @@ defmodule ImageCaptionIndexedAnimationFactory do
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        JR.lset(f, :scaledImage, JR.call(JR.get(this, :animationFactoryImageScaleUtil), :jm_createImage, [JR.get(this, :captionImage), JR.call(JR.get(this, :captionImage), :jm_getWidth, []), JR.call(JR.get(this, :captionImage), :jm_getHeight, []), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)]))
-        JR.lset(f, :animationInterface, ImageAnimation.jnew(JR.lget(f, :scaledImage), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, [])))
-        JR.lset(f, :sprite, JR.call(JR.get(this, :animationFactorySpriteScaleUtil), :jm_createImage, [JR.get(this, :spriteMovieImage), JR.get(this, :frameWidth), JR.get(this, :frameHeight), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)]))
-        JR.lset(f, :movieIndexedAnimationInterface, SpriteIndexedAnimation.jnew(JR.lget(f, :sprite), JR.get(this, :spriteMovieImage), JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, [])))
-        JR.lset(f, :player, JR.call(JR.get(this, :soundInterface), :jm_getPlayerP, []))
-        if (JR.lget(f, :player) == nil) do
+      _ = nil
+        l_scaledImage = JR.call(JR.get(this, :animationFactoryImageScaleUtil), :jm_createImage, [JR.get(this, :captionImage), JR.call(JR.get(this, :captionImage), :jm_getWidth, []), JR.call(JR.get(this, :captionImage), :jm_getHeight, []), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)])
+        l_animationInterface = ImageAnimation.jnew(l_scaledImage, JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
+        l_sprite = JR.call(JR.get(this, :animationFactorySpriteScaleUtil), :jm_createImage, [JR.get(this, :spriteMovieImage), JR.get(this, :frameWidth), JR.get(this, :frameHeight), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)])
+        l_movieIndexedAnimationInterface = SpriteIndexedAnimation.jnew(l_sprite, JR.get(this, :spriteMovieImage), JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
+        l_player = JR.call(JR.get(this, :soundInterface), :jm_getPlayerP, [])
+        if (l_player == nil) do
             throw({:jexception, JR.exception("Exception", "Sound Was not Initialized")})
         end
-        throw({:jreturn, CaptionIndexedAnimation.jnew(JR.lget(f, :animationInterface), JR.lget(f, :movieIndexedAnimationInterface), JR.lget(f, :player), JR.get(this, :captionDx), JR.get(this, :captionDy), JR.get(this, :dx), JR.get(this, :dy), JR.get(this, :time), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+        throw({:jreturn, CaptionIndexedAnimation.jnew(l_animationInterface, l_movieIndexedAnimationInterface, l_player, JR.get(this, :captionDx), JR.get(this, :captionDy), JR.get(this, :dx), JR.get(this, :dy), JR.get(this, :time), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
     end)
   end
 
@@ -126,10 +115,8 @@ defmodule ImageCaptionIndexedAnimationFactory do
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
-        JR.put(this, :scaleProperties, JR.lget(f, :scaleProperties))
+      _ = nil
+        JR.put(this, :scaleProperties, p_scaleProperties)
     end)
   end
 end

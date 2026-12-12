@@ -18,6 +18,8 @@ defmodule NullPriorityRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PriorityRunnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,30 +48,21 @@ defmodule NullPriorityRunnable do
 
 
   def jm_getPriority(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_isDone(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -78,8 +71,7 @@ defmodule NullPriorityRunnable do
   def jm_run(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

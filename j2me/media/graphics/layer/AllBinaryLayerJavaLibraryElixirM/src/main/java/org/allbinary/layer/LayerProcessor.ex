@@ -18,6 +18,8 @@ defmodule LayerProcessor do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerProcessorInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
   def jparam_type(:jm_process), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
@@ -50,10 +52,9 @@ defmodule LayerProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :layerManager, JR.lget(f, :layerManager))
+        JR.put(this, :layerManager, p_layerManager)
     end)
   end
 
@@ -61,11 +62,7 @@ defmodule LayerProcessor do
   def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -74,36 +71,31 @@ defmodule LayerProcessor do
   def jm_isProcessorLayer(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
 
 
   def jm_getLayerManager(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :layerManager)})
-    end)
+    _ = this
+    JR.get(this, :layerManager)
   end
 
 
   def jm_process(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :layerManager, JR.call(this, :jm_getLayerManager, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :layerManager), :jm_getSize, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(this, :jm_processAt, [JR.lget(f, :allBinaryLayerManager), JR.call(JR.lget(f, :layerManager), :jm_getLayerAt, [JR.lget(f, :index)]), JR.lget(f, :index)])
-        end)
+      _ = nil
+        l_layerManager = JR.call(this, :jm_getLayerManager, [])
+        l_size = JR.call(l_layerManager, :jm_getSize, [])
+        (jloop_n66245 = fn jloop_n66245, l_index ->
+          if (l_index < l_size) do
+            JR.call(this, :jm_processAt, [p_allBinaryLayerManager, JR.call(l_layerManager, :jm_getLayerAt, [l_index]), l_index])
+            jloop_n66245.(jloop_n66245, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66245.(jloop_n66245, 0))
     end)
   end
 end

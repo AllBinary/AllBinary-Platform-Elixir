@@ -17,6 +17,8 @@ defmodule UpdateMyFontProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: MyFontProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: Graphics
   def jparam_type(_), do: nil
 
@@ -46,10 +48,9 @@ defmodule UpdateMyFontProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyValueDrawCharArray, p_keyValueDrawCharArray)
       MyFontProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :updateMeasurementProcessor, JR.lget(f, :keyValueDrawCharArray))
+        JR.put(this, :updateMeasurementProcessor, p_keyValueDrawCharArray)
     end)
   end
 
@@ -57,10 +58,8 @@ defmodule UpdateMyFontProcessor do
   def jm_process(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :updateMeasurementProcessor), :jm_updateMeasurement, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :updateMeasurementProcessor), :jm_updateMeasurement, [p_graphics])
     end)
   end
 end

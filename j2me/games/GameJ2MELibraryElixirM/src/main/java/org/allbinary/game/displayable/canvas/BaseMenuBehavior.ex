@@ -17,6 +17,9 @@ defmodule BaseMenuBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initSpecialPaint), do: AllBinaryGameCanvas
   def jparam_type(:jm_initMenu), do: AllBinaryGameCanvas
   def jparam_type(:jm_updateMenu), do: AllBinaryGameCanvas
@@ -52,21 +55,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BaseMenuB
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BaseMenuBehavior.jstatic_instance()})
-    end)
+    BaseMenuBehavior.jstatic_instance()
   end
 
 
   def jm_onDisplayChangeEvent(this, p_allBinaryGameCanvas, p_displayChangeEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-      JR.lset(f, :displayChangeEvent, p_displayChangeEvent)
+      _ = nil
         nil
     end)
   end
@@ -75,10 +71,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BaseMenuB
   def jm_initSpecialPaint(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_setNonBotPaintableP, [NullPaintable.jm_getInstance()])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_setNonBotPaintableP, [NullPaintable.jm_getInstance()])
     end)
   end
 
@@ -86,9 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BaseMenuB
   def jm_initMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+      _ = nil
         nil
     end)
   end
@@ -97,9 +89,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BaseMenuB
   def jm_updateMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+      _ = nil
         nil
     end)
   end
@@ -108,9 +98,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BaseMenuB
   def jm_popupMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+      _ = nil
         nil
     end)
   end
@@ -119,9 +107,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BaseMenuB
   def jm_closeMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+      _ = nil
         nil
     end)
   end

@@ -18,6 +18,8 @@ defmodule GameAdState do
 
   def jsuper(), do: GameAdStateBase
   def jinterfaces(), do: [VirtualKeyboardEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onVirtualKeyboardEvent), do: VirtualKeyboardEvent
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(_), do: nil
@@ -46,8 +48,7 @@ defmodule GameAdState do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :adConfiguration, p_adConfiguration)
-        GameAdStateBase.jinit(this, JR.lget(f, :adConfiguration))
+        GameAdStateBase.jinit(this, p_adConfiguration)
         GameAdState.jinitfields(this)
         JR.call(VirtualKeyboardEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
@@ -57,9 +58,7 @@ defmodule GameAdState do
   def jm_onVirtualKeyboardEvent(this, p_virtualKeyboardEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :virtualKeyboardEvent, p_virtualKeyboardEvent)
+      _ = nil
         nil
     end)
   end
@@ -68,10 +67,8 @@ defmodule GameAdState do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-        JR.scall(GameAdStateBase, :jm_onEvent, [this, JR.lget(f, :eventObject)])
+      _ = nil
+        JR.scall(GameAdStateBase, :jm_onEvent, [this, p_eventObject])
     end)
   end
 end

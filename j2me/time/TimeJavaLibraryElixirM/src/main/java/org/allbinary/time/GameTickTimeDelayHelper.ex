@@ -17,6 +17,8 @@ defmodule GameTickTimeDelayHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,10 +51,9 @@ defmodule GameTickTimeDelayHelper do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :startTime, p_startTime)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :startTime, JR.lget(f, :startTime))
+        JR.put(this, :startTime, p_startTime)
         JR.put(this, :lastStartTime, 0)
     end)
   end
@@ -61,8 +62,7 @@ defmodule GameTickTimeDelayHelper do
   def jm_setStartTime(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :startTime, :os.system_time(:millisecond))
         throw({:jreturn, JR.get(this, :startTime)})
     end)
@@ -72,8 +72,7 @@ defmodule GameTickTimeDelayHelper do
   def jm_loop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :lastStartTime) == J.Long.jstatic_MIN_VALUE()) do
             JR.put(this, :timeDelta, 0)
         else
@@ -84,12 +83,8 @@ defmodule GameTickTimeDelayHelper do
 
 
   def jm_getTimeFromStart(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.int64(JR.get(this, :startTime) - JR.get(this, :lastStartTime))})
-    end)
+    _ = this
+    JR.int64(JR.get(this, :startTime) - JR.get(this, :lastStartTime))
   end
 end
 

@@ -17,6 +17,8 @@ defmodule ScalableListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,7 +28,6 @@ defmodule ScalableListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ratio, p_ratio)
       throw({:jexception, JR.exception("AbstractMethodError", "getRatio")})
     end)
   end
@@ -37,7 +38,6 @@ defmodule ScalableListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :xOffset, p_xOffset)
       throw({:jexception, JR.exception("AbstractMethodError", "getLeft")})
     end)
   end
@@ -48,7 +48,6 @@ defmodule ScalableListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :yOffset, p_yOffset)
       throw({:jexception, JR.exception("AbstractMethodError", "getTop")})
     end)
   end
@@ -59,7 +58,6 @@ defmodule ScalableListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ratio, p_ratio)
       throw({:jexception, JR.exception("AbstractMethodError", "scale")})
     end)
   end

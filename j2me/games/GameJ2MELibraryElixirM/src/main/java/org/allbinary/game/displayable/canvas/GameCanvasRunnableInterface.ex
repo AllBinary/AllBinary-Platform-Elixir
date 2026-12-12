@@ -18,6 +18,8 @@ defmodule GameCanvasRunnableInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [RunnableInterface, PaintableInterface, ItemStateListener, GameStateCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_setLoadStateHashtable), do: ABHashtable
   def jparam_type(_), do: nil
@@ -89,7 +91,6 @@ defmodule GameCanvasRunnableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :highScoreSubmitted, p_highScoreSubmitted)
       throw({:jexception, JR.exception("AbstractMethodError", "setHighScoreSubmitted")})
     end)
   end
@@ -120,7 +121,6 @@ defmodule GameCanvasRunnableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
       throw({:jexception, JR.exception("AbstractMethodError", "initCommands")})
     end)
   end
@@ -151,7 +151,6 @@ defmodule GameCanvasRunnableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
       throw({:jexception, JR.exception("AbstractMethodError", "setLoadStateHashtable")})
     end)
   end

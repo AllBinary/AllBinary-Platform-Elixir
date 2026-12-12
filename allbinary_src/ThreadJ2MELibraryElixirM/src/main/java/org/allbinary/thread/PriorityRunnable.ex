@@ -18,6 +18,8 @@ defmodule PriorityRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

@@ -17,6 +17,9 @@ defmodule AnimationFrameToImageUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnimationFrameToImageUtil.jnew() end)
@@ -47,30 +50,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnimationFrameToImageUtil.jstatic_instance()})
-    end)
+    AnimationFrameToImageUtil.jstatic_instance()
   end
 
 
   def jm_getInstanceTranslate(this, p_width, p_height, p_animationInterface) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :animationInterface, p_animationInterface)
-        JR.lset(f, :image, JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(AnimationFrameToImageUtil.jstatic_instance()), (Bitwise.bsr((JR.int32(JR.lget(f, :width) * 3)), 1)), (Bitwise.bsr((JR.int32(JR.lget(f, :height) * 3)), 1))]))
-        JR.lset(f, :graphics, JR.call(JR.lget(f, :image), :jm_getGraphics, []))
-        JR.lset(f, :tranlateX, (Bitwise.bsr(JR.lget(f, :width), 2)))
-        JR.lset(f, :tranlateY, (Bitwise.bsr(JR.lget(f, :height), 2)))
-        JR.call(JR.lget(f, :graphics), :jm_translate, [JR.lget(f, :tranlateX), JR.lget(f, :tranlateY)])
-        JR.call(JR.lget(f, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
-        JR.call(JR.lget(f, :graphics), :jm_translate, [-JR.lget(f, :tranlateX), -JR.lget(f, :tranlateY)])
-        throw({:jreturn, JR.lget(f, :image)})
+      _ = nil
+        l_image = JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(AnimationFrameToImageUtil.jstatic_instance()), (Bitwise.bsr((JR.int32(p_width * 3)), 1)), (Bitwise.bsr((JR.int32(p_height * 3)), 1))])
+        l_graphics = JR.call(l_image, :jm_getGraphics, [])
+        l_tranlateX = (Bitwise.bsr(p_width, 2))
+        l_tranlateY = (Bitwise.bsr(p_height, 2))
+        JR.call(l_graphics, :jm_translate, [l_tranlateX, l_tranlateY])
+        JR.call(p_animationInterface, :jm_paintXY, [l_graphics, 0, 0])
+        JR.call(l_graphics, :jm_translate, [-l_tranlateX, -l_tranlateY])
+        throw({:jreturn, l_image})
     end)
   end
 
@@ -78,15 +73,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
   def jm_getInstanceWH(this, p_width, p_height, p_animationInterface) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :animationInterface, p_animationInterface)
-        JR.lset(f, :image, JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(AnimationFrameToImageUtil.jstatic_instance()), JR.lget(f, :width), JR.lget(f, :height)]))
-        JR.lset(f, :graphics, JR.call(JR.lget(f, :image), :jm_getGraphics, []))
-        JR.call(JR.lget(f, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
-        throw({:jreturn, JR.lget(f, :image)})
+      _ = nil
+        l_image = JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(AnimationFrameToImageUtil.jstatic_instance()), p_width, p_height])
+        l_graphics = JR.call(l_image, :jm_getGraphics, [])
+        JR.call(p_animationInterface, :jm_paintXY, [l_graphics, 0, 0])
+        throw({:jreturn, l_image})
     end)
   end
 end

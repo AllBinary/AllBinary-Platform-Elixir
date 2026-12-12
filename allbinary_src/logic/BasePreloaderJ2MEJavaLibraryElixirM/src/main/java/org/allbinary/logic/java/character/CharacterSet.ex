@@ -18,6 +18,8 @@ defmodule CharacterSet do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -54,8 +56,7 @@ defmodule CharacterSet do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, "Default Character Set: Empty Implementation"})
     end)
   end

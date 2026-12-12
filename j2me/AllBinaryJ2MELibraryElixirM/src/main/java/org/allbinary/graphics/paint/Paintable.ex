@@ -18,6 +18,8 @@ defmodule Paintable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PaintableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
@@ -51,9 +53,7 @@ defmodule Paintable do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         nil
     end)
   end
@@ -62,9 +62,7 @@ defmodule Paintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -73,9 +71,7 @@ defmodule Paintable do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

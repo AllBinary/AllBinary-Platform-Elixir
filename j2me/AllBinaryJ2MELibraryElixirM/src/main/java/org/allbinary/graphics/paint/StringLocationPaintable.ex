@@ -17,6 +17,8 @@ defmodule StringLocationPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LocationPaintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule StringLocationPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :value, p_value)
       LocationPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :value, JR.lget(f, :value))
+        JR.put(this, :value, p_value)
     end)
   end
 
@@ -56,12 +57,8 @@ defmodule StringLocationPaintable do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :value), JR.lget(f, :x), JR.lget(f, :y), 0])
+      _ = nil
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :value), p_x, p_y, 0])
     end)
   end
 

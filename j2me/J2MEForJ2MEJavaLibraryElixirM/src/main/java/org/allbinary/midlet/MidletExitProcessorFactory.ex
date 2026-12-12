@@ -17,6 +17,9 @@ defmodule MidletExitProcessorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getExitInstance), do: MIDlet
   def jparam_type(_), do: nil
 
@@ -48,24 +51,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MidletExi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MidletExitProcessorFactory.jstatic_instance()})
-    end)
+    MidletExitProcessorFactory.jstatic_instance()
   end
 
 
   def jm_getExitInstance(this, p_midlet) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :midlet, p_midlet)
-        if (AppletUtil.jm_isAppletLoader(JR.lget(f, :midlet)) || J2MEUtil.jm_isJ2ME()) do
+      _ = nil
+        if (AppletUtil.jm_isAppletLoader(p_midlet) || J2MEUtil.jm_isJ2ME()) do
             throw({:jreturn, Processor.jm_getInstance()})
         else
-            throw({:jreturn, MidletExitProcessor.jnew(JR.lget(f, :midlet))})
+            throw({:jreturn, MidletExitProcessor.jnew(p_midlet)})
         end
     end)
   end

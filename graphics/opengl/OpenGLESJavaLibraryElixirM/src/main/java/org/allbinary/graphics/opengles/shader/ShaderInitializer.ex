@@ -52,24 +52,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderIni
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ShaderInitializer.jstatic_instance()})
-    end)
+    ShaderInitializer.jstatic_instance()
   end
 
 
   def jm_init(this, p_gl, p_shader, p_attributeArray) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :shader, p_shader)
-      JR.lset(f, :attributeArray, p_attributeArray)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

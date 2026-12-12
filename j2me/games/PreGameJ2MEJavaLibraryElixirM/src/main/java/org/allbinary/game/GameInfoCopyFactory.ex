@@ -17,6 +17,10 @@ defmodule GameInfoCopyFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstanceMaxLevel, 2), do: true
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,23 +49,12 @@ defmodule GameInfoCopyFactory do
 
 
   def jm_getInstanceMaxLevel(p_gameInfo, p_maxLevel) when is_integer(p_maxLevel) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :maxLevel, p_maxLevel)
-        throw({:jreturn, GameInfo.jnew(JR.call(JR.lget(f, :gameInfo), :jm_getGameType, []), JR.call(JR.lget(f, :gameInfo), :jm_getGameMode, []), JR.call(JR.lget(f, :gameInfo), :jm_getPlayerType, []), JR.lget(f, :maxLevel), JR.call(JR.lget(f, :gameInfo), :jm_getCurrentLevel, []))})
-    end)
+    GameInfo.jnew(JR.call(p_gameInfo, :jm_getGameType, []), JR.call(p_gameInfo, :jm_getGameMode, []), JR.call(p_gameInfo, :jm_getPlayerType, []), p_maxLevel, JR.call(p_gameInfo, :jm_getCurrentLevel, []))
   end
 
 
   def jm_getInstance(p_gameInfo) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-        throw({:jreturn, GameInfo.jnew(JR.call(JR.lget(f, :gameInfo), :jm_getGameType, []), JR.call(JR.lget(f, :gameInfo), :jm_getGameMode, []), JR.call(JR.lget(f, :gameInfo), :jm_getPlayerType, []), JR.call(JR.lget(f, :gameInfo), :jm_getHighestLevel, []), JR.call(JR.lget(f, :gameInfo), :jm_getCurrentLevel, []))})
-    end)
+    GameInfo.jnew(JR.call(p_gameInfo, :jm_getGameType, []), JR.call(p_gameInfo, :jm_getGameMode, []), JR.call(p_gameInfo, :jm_getPlayerType, []), JR.call(p_gameInfo, :jm_getHighestLevel, []), JR.call(p_gameInfo, :jm_getCurrentLevel, []))
   end
 end
 

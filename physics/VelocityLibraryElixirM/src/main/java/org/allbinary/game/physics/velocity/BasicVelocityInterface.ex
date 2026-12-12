@@ -17,6 +17,8 @@ defmodule BasicVelocityInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -56,9 +58,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
       throw({:jexception, JR.exception("AbstractMethodError", "setVelocityWithBigDecimalAndDirection")})
     end)
   end
@@ -69,9 +68,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
       throw({:jexception, JR.exception("AbstractMethodError", "addVelocityWithBigDecimalAndDirection")})
     end)
   end
@@ -82,9 +78,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
       throw({:jexception, JR.exception("AbstractMethodError", "setVelocityWithDirection")})
     end)
   end
@@ -95,9 +88,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
       throw({:jexception, JR.exception("AbstractMethodError", "addVelocityWithDirection")})
     end)
   end
@@ -108,9 +98,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "setVelocityWithBigDecimal")})
     end)
   end
@@ -121,9 +108,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "addVelocityWithBigDecimal")})
     end)
   end
@@ -134,9 +118,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "setVelocity")})
     end)
   end
@@ -147,9 +128,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "addVelocity")})
     end)
   end
@@ -160,9 +138,6 @@ defmodule BasicVelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "addVelocityi")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule HighScoresHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: HighScoresHelperBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,10 +53,8 @@ defmodule HighScoresHelper do
   def jm_setHighScoresArray(this, p_highScoresArrayP) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :highScoresArrayP, p_highScoresArrayP)
-        JR.scall(HighScoresHelperBase, :jm_setHighScoresArray, [this, JR.lget(f, :highScoresArrayP)])
+      _ = nil
+        JR.scall(HighScoresHelperBase, :jm_setHighScoresArray, [this, p_highScoresArrayP])
         JR.call(JR.get(this, :circularIndexUtil), :jm_setSize, [JR.alength(JR.get(this, :highScoresArrayP))])
     end)
   end
@@ -88,13 +88,16 @@ defmodule HighScoresHelper do
         end
         JR.lset(f, :anyScores, false)
         JR.lset(f, :highScores, nil)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :highScoresArrayP)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArrayP), JR.lget(f, :index)))
+        (jloop_n66389 = fn jloop_n66389, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArrayP), l_index))
             if (JR.call(JR.lget(f, :highScores), :jm_getTotal, []) > 0) do
                 JR.lset(f, :anyScores, true)
             end
-        end)
+            jloop_n66389.(jloop_n66389, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66389.(jloop_n66389, JR.int32(JR.alength(JR.get(this, :highScoresArrayP)) - 1)))
         throw({:jreturn, JR.lget(f, :anyScores)})
     end)
   end

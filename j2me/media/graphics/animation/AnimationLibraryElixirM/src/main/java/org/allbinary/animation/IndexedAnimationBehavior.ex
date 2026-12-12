@@ -17,6 +17,8 @@ defmodule IndexedAnimationBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AnimationBehavior
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,12 +53,10 @@ defmodule IndexedAnimationBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :loopTotal, p_loopTotal)
-      JR.lset(f, :frameDelayTime, p_frameDelayTime)
       AnimationBehavior.jinit(this)
       jinitfields(this)
-        JR.put(this, :loopTotal, JR.lget(f, :loopTotal))
-        JR.put(this, :frameDelayTime, JR.lget(f, :frameDelayTime))
+        JR.put(this, :loopTotal, p_loopTotal)
+        JR.put(this, :frameDelayTime, p_frameDelayTime)
     end)
   end
 
@@ -64,8 +64,7 @@ defmodule IndexedAnimationBehavior do
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :loopIndex, 0)
     end)
   end

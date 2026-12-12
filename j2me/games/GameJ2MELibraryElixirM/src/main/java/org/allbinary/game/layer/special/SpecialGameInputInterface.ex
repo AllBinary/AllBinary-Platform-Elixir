@@ -18,6 +18,8 @@ defmodule SpecialGameInputInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PaintableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -87,8 +89,6 @@ defmodule SpecialGameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "fire")})
     end)
   end
@@ -99,8 +99,6 @@ defmodule SpecialGameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "special1")})
     end)
   end
@@ -111,8 +109,6 @@ defmodule SpecialGameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "special2")})
     end)
   end
@@ -123,8 +119,6 @@ defmodule SpecialGameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "special3")})
     end)
   end
@@ -135,8 +129,6 @@ defmodule SpecialGameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "special4")})
     end)
   end
@@ -147,8 +139,6 @@ defmodule SpecialGameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "special5")})
     end)
   end

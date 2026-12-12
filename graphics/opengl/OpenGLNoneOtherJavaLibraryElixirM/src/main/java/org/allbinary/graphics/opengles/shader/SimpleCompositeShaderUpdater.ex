@@ -17,6 +17,8 @@ defmodule SimpleCompositeShaderUpdater do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CompositeShaderUpdater
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,11 +45,7 @@ defmodule SimpleCompositeShaderUpdater do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :uniformBlockArray, p_uniformBlockArray)
-      JR.lset(f, :uniformArray, p_uniformArray)
-      JR.lset(f, :attributeArray, p_attributeArray)
-      JR.lset(f, :attributeHandleArray, p_attributeHandleArray)
-        CompositeShaderUpdater.jinit(this, JR.lget(f, :uniformBlockArray), JR.lget(f, :uniformArray), JR.lget(f, :attributeArray), JR.lget(f, :attributeHandleArray))
+        CompositeShaderUpdater.jinit(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
         SimpleCompositeShaderUpdater.jinitfields(this)
     end)
   end

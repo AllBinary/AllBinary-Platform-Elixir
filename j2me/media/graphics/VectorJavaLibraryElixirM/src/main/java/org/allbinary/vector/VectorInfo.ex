@@ -17,6 +17,8 @@ defmodule VectorInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,100 +53,72 @@ defmodule VectorInfo do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :totalFrames, p_totalFrames)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :width, JR.lget(f, :width))
-        JR.put(this, :height, JR.lget(f, :height))
-        JR.put(this, :points, JR.lget(f, :points))
-        JR.put(this, :totalFrames, JR.lget(f, :totalFrames))
+        JR.put(this, :width, p_width)
+        JR.put(this, :height, p_height)
+        JR.put(this, :points, p_points)
+        JR.put(this, :totalFrames, p_totalFrames)
     end)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :width)})
-    end)
+    _ = this
+    JR.get(this, :width)
   end
 
 
   def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-        JR.put(this, :width, JR.lget(f, :width))
+      _ = nil
+        JR.put(this, :width, p_width)
     end)
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :height)})
-    end)
+    _ = this
+    JR.get(this, :height)
   end
 
 
   def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :height, p_height)
-        JR.put(this, :height, JR.lget(f, :height))
+      _ = nil
+        JR.put(this, :height, p_height)
     end)
   end
 
 
   def jm_getPoints(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :points)})
-    end)
+    _ = this
+    JR.get(this, :points)
   end
 
 
   def jm_setPoints(this, p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.put(this, :points, JR.lget(f, :points))
+      _ = nil
+        JR.put(this, :points, p_points)
     end)
   end
 
 
   def jm_getTotalFrames(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :totalFrames)})
-    end)
+    _ = this
+    JR.get(this, :totalFrames)
   end
 
 
   def jm_setTotalFrames(this, p_totalFrames) when is_integer(p_totalFrames) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :totalFrames, p_totalFrames)
-        JR.put(this, :totalFrames, JR.lget(f, :totalFrames))
+      _ = nil
+        JR.put(this, :totalFrames, p_totalFrames)
     end)
   end
 end

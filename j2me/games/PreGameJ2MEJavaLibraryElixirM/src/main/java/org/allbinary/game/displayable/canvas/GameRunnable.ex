@@ -18,6 +18,8 @@ defmodule GameRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -60,8 +62,7 @@ defmodule GameRunnable do
   def jm_run(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_process, [])
     end)
   end
@@ -70,8 +71,7 @@ defmodule GameRunnable do
   def jm_processLoopSleep(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         J.Thread.jm_sleep(JR.get(this, :waitInMillis))
     end)
   end

@@ -17,6 +17,8 @@ defmodule HardwareInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_compareTo), do: HardwareInterface
   def jparam_type(:jm_difference), do: HardwareInterface
   def jparam_type(_), do: nil
@@ -28,7 +30,6 @@ defmodule HardwareInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :index, p_index)
       throw({:jexception, JR.exception("AbstractMethodError", "getComponent")})
     end)
   end
@@ -49,7 +50,6 @@ defmodule HardwareInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hardwareInterface, p_hardwareInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "compareTo")})
     end)
   end
@@ -60,7 +60,6 @@ defmodule HardwareInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hardwareInterface, p_hardwareInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "difference")})
     end)
   end

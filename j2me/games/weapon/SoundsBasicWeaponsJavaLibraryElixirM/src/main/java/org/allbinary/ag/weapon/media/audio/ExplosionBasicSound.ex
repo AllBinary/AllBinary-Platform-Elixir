@@ -17,6 +17,9 @@ defmodule ExplosionBasicSound do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CompositeSound
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_soundInterface(), do: JR.static_get(__MODULE__, :soundInterface, fn -> ExplosionBasicSound.jnew() end)
@@ -52,11 +55,7 @@ def jstatic_soundInterface(), do: JR.static_get(__MODULE__, :soundInterface, fn 
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ExplosionBasicSound.jstatic_soundInterface()})
-    end)
+    ExplosionBasicSound.jstatic_soundInterface()
   end
 end
 

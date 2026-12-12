@@ -17,6 +17,8 @@ defmodule GameInitializedEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setResourceLoadingLevel), do: ResourceLoadingLevel
   def jparam_type(_), do: nil
 
@@ -48,8 +50,7 @@ defmodule GameInitializedEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         GameInitializedEvent.jinitfields(this)
     end)
   end
@@ -58,10 +59,8 @@ defmodule GameInitializedEvent do
   def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.put(this, :level, JR.lget(f, :level))
+      _ = nil
+        JR.put(this, :level, p_level)
         JR.put(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
     end)
   end
@@ -70,34 +69,24 @@ defmodule GameInitializedEvent do
 
 
   def jm_getLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :level)})
-    end)
+    _ = this
+    JR.get(this, :level)
   end
 
 
   def jm_setResourceLoadingLevel(this, p_resourceLoadingLevel) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resourceLoadingLevel, p_resourceLoadingLevel)
-        JR.put(this, :resourceLoadingLevel, JR.lget(f, :resourceLoadingLevel))
+      _ = nil
+        JR.put(this, :resourceLoadingLevel, p_resourceLoadingLevel)
         JR.put(this, :level, JR.call(JR.get(this, :resourceLoadingLevel), :jm_getLevel, []))
     end)
   end
 
 
   def jm_getResourceLoadingLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :resourceLoadingLevel)})
-    end)
+    _ = this
+    JR.get(this, :resourceLoadingLevel)
   end
 end
 

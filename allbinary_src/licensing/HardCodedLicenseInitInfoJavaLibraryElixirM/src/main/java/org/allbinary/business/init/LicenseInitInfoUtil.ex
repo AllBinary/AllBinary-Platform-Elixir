@@ -17,6 +17,9 @@ defmodule LicenseInitInfoUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setFilePath), do: String
   def jparam_type(:jm_write), do: LicenseInitInfo
   def jparam_type(_), do: nil
@@ -46,20 +49,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LicenseIn
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LicenseInitInfoUtil.jstatic_instance()})
-    end)
+    LicenseInitInfoUtil.jstatic_instance()
   end
 
 
   def jm_setFilePath(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filePath, p_filePath)
+      _ = nil
         nil
     end)
   end
@@ -85,34 +82,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LicenseIn
   def jm_write(this, p_initData) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initData, p_initData)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_read(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_readAgain, [0])})
-    end)
+    _ = this
+    JR.call(this, :jm_readAgain, [0])
   end
 
 
   def jm_readAgain(this, p_initializeCounter) when is_integer(p_initializeCounter) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initializeCounter, p_initializeCounter)
-        JR.lset(f, :licenseInitInfo, LicenseInitInfo.jnew())
-        JR.call(JR.lget(f, :licenseInitInfo), :jm_clearServers, [])
-        JR.call(JR.lget(f, :licenseInitInfo), :jm_addServer, [JR.get(this, :OFFICIAL_ALLBINARY_SERVICES_SERVER)])
-        throw({:jreturn, JR.lget(f, :licenseInitInfo)})
+      _ = nil
+        l_licenseInitInfo = LicenseInitInfo.jnew()
+        JR.call(l_licenseInitInfo, :jm_clearServers, [])
+        JR.call(l_licenseInitInfo, :jm_addServer, [JR.get(this, :OFFICIAL_ALLBINARY_SERVICES_SERVER)])
+        throw({:jreturn, l_licenseInitInfo})
     end)
   end
 end

@@ -17,6 +17,8 @@ defmodule OpenGLOptions do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,21 +49,20 @@ defmodule OpenGLOptions do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_OPTIONS)]) do
-            JR.lset(f, :openGLMultipleList, BasicArrayListD.jnew())
-            JR.call(JR.lget(f, :openGLMultipleList), :jm_add, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL)])
-            JR.call(GameFeatureChoiceGroups.jm_getMultipleInstance(), :jm_add, ["OpenGL (Complete Restart)", JR.lget(f, :openGLMultipleList)])
-            JR.lset(f, :openGLVersionSelectorMultipleList, BasicArrayListD.jnew())
-            JR.call(JR.lget(f, :openGLVersionSelectorMultipleList), :jm_add, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_AUTO_SELECT)])
-            JR.call(JR.lget(f, :openGLVersionSelectorMultipleList), :jm_add, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_MINIMUM)])
-            JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_add, ["OpenGL Version Selector", JR.lget(f, :openGLVersionSelectorMultipleList)])
-            JR.lset(f, :openGLImageColorMultipleList, BasicArrayListD.jnew())
-            JR.call(JR.lget(f, :openGLImageColorMultipleList), :jm_add, [JR.get(JR.lget(f, :openGLFeatureFactory), :IMAGE_COLOR_DEPTH_4444)])
-            JR.call(JR.lget(f, :openGLImageColorMultipleList), :jm_add, [JR.get(JR.lget(f, :openGLFeatureFactory), :IMAGE_COLOR_DEPTH_8888)])
-            JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_add, ["OpenGL Image Color RGBA", JR.lget(f, :openGLImageColorMultipleList)])
+      _ = nil
+        l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(l_openGLFeatureFactory, :OPENGL_OPTIONS)]) do
+            l_openGLMultipleList = BasicArrayListD.jnew()
+            JR.call(l_openGLMultipleList, :jm_add, [JR.get(l_openGLFeatureFactory, :OPENGL)])
+            JR.call(GameFeatureChoiceGroups.jm_getMultipleInstance(), :jm_add, ["OpenGL (Complete Restart)", l_openGLMultipleList])
+            l_openGLVersionSelectorMultipleList = BasicArrayListD.jnew()
+            JR.call(l_openGLVersionSelectorMultipleList, :jm_add, [JR.get(l_openGLFeatureFactory, :OPENGL_AUTO_SELECT)])
+            JR.call(l_openGLVersionSelectorMultipleList, :jm_add, [JR.get(l_openGLFeatureFactory, :OPENGL_MINIMUM)])
+            JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_add, ["OpenGL Version Selector", l_openGLVersionSelectorMultipleList])
+            l_openGLImageColorMultipleList = BasicArrayListD.jnew()
+            JR.call(l_openGLImageColorMultipleList, :jm_add, [JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_4444)])
+            JR.call(l_openGLImageColorMultipleList, :jm_add, [JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_8888)])
+            JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_add, ["OpenGL Image Color RGBA", l_openGLImageColorMultipleList])
         end
     end)
   end

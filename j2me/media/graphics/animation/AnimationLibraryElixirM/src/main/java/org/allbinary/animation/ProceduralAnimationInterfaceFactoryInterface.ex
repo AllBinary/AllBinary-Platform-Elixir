@@ -18,6 +18,8 @@ defmodule ProceduralAnimationInterfaceFactoryInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceAnimation), do: Animation
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule ProceduralAnimationInterfaceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "getInstanceAnimation")})
     end)
   end

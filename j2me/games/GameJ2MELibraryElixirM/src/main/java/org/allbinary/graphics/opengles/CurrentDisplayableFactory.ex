@@ -17,6 +17,9 @@ defmodule CurrentDisplayableFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setMyCanvas), do: MyCanvas
   def jparam_type(:jm_setDisplayable), do: Displayable
   def jparam_type(:jm_setOpenGlReadydisplayable), do: Displayable
@@ -69,11 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CurrentDisplayableFactory.jstatic_instance()})
-    end)
+    CurrentDisplayableFactory.jstatic_instance()
   end
 
 
@@ -101,16 +100,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
   def jm_setMyCanvas(this, p_displayable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :displayable, p_displayable)
+      _ = nil
         if JR.instance_of(JR.get(this, :displayable), MyCanvas) do
-            if JR.call(JR.lget(f, :displayable), :jm_hasChild, [JR.get(this, :displayable)]) do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Child Displayable is already set for: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :displayable)])]), :jm_toString, []), this, JR.get(this, :SET_DISPLAYABLE))
+            if JR.call(p_displayable, :jm_hasChild, [JR.get(this, :displayable)]) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Child Displayable is already set for: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_displayable])]), :jm_toString, []), this, JR.get(this, :SET_DISPLAYABLE))
                 throw({:jreturn, nil})
             end
         end
-        JR.call(this, :jm_setDisplayable, [JR.lget(f, :displayable)])
+        JR.call(this, :jm_setDisplayable, [p_displayable])
     end)
   end
 
@@ -118,11 +115,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
   def jm_setDisplayable(this, p_displayable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :displayable, p_displayable)
-        JR.put(this, :displayable, JR.lget(f, :displayable))
-        JR.call(this, :jm_setOpenGlReadydisplayable, [JR.lget(f, :displayable)])
+      _ = nil
+        JR.put(this, :displayable, p_displayable)
+        JR.call(this, :jm_setOpenGlReadydisplayable, [p_displayable])
     end)
   end
 
@@ -130,37 +125,29 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
   def jm_setOpenGlReadydisplayable(this, p_openGlReadydisplayable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :openGlReadydisplayable, p_openGlReadydisplayable)
-        JR.put(this, :openGlReadydisplayable, JR.lget(f, :openGlReadydisplayable))
+      _ = nil
+        JR.put(this, :openGlReadydisplayable, p_openGlReadydisplayable)
         JR.call(this, :jm_update, [])
     end)
   end
 
 
   def jm_getOpenGlReadydisplayable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :openGlReadydisplayable)})
-    end)
+    _ = this
+    JR.get(this, :openGlReadydisplayable)
   end
 
 
   def jm_setRunnable(this, p_runnable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :runnable, p_runnable)
-        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :runnable)])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
-        JR.put(this, :runnable, JR.lget(f, :runnable))
+      _ = nil
+        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
+        JR.put(this, :runnable, p_runnable)
         if (JR.get(this, :usedRunnable) != JR.get(this, :runnable)) do
             JR.call(this, :jm_update, [])
         else
-            PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE_WAS_ALREADY_IN_USE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :runnable)])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE_WAS_ALREADY_IN_USE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
         end
     end)
   end
@@ -169,8 +156,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
   def jm_clearRunnable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [NullRunnable.jm_getInstance()])]), :jm_toString, []), this, JR.get(this, :CLEAR_RUNNABLE))
         JR.call(this, :jm_setUsedRunnable, [NullWaitGameRunnable.jm_getInstance()])
     end)
@@ -180,63 +166,52 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        (
-            JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-            JR.lset(f, :features, Features.jm_getInstance())
-            JR.lset(f, :stringMaker, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :openGlReadydisplayable)])])
-            if (SWTUtil.jstatic_isSWT() && !JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [SWTUtil.jstatic_SWT()]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [NullRunnable.jm_getInstance()])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
+      _ = nil
+        JR.synchronized(this, fn ->
+            l_commonSeps = CommonSeps.jm_getInstance()
+            l_features = Features.jm_getInstance()
+            l_stringMaker = StringMaker.jnew()
+            JR.call(l_stringMaker, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :openGlReadydisplayable)])])
+            if (SWTUtil.jstatic_isSWT() && !JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [SWTUtil.jstatic_SWT()]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [NullRunnable.jm_getInstance()])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
                 JR.call(this, :jm_setUsedRunnable, [NullWaitGameRunnable.jm_getInstance()])
             else
                 if J2MEUtil.jm_isHTML() do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.get(GraphicsStrings.jm_getInstance(), :HTML)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.get(GraphicsStrings.jm_getInstance(), :HTML)]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
                 JR.call(this, :jm_setUsedRunnable, [JR.get(this, :runnable)])
             else
-                if ((JR.instance_of(JR.get(this, :openGlReadydisplayable), DemoCanvas) || JR.instance_of(JR.get(this, :openGlReadydisplayable), AllBinaryGameCanvas)) || JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.call(JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL), :jm_toString, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
+                if ((JR.instance_of(JR.get(this, :openGlReadydisplayable), DemoCanvas) || JR.instance_of(JR.get(this, :openGlReadydisplayable), AllBinaryGameCanvas)) || JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.call(JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL), :jm_toString, [])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
                 JR.call(this, :jm_setUsedRunnable, [JR.get(this, :runnable)])
             else
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [NullRunnable.jm_getInstance()])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [NullRunnable.jm_getInstance()])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE))
                 JR.call(this, :jm_setUsedRunnable, [NullWaitGameRunnable.jm_getInstance()])
             end
             end
             end
-        )
+        end)
     end)
   end
 
 
   def jm_getDisplayable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :displayable)})
-    end)
+    _ = this
+    JR.get(this, :displayable)
   end
 
 
   def jm_getUsedRunnable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :usedRunnable)})
-    end)
+    _ = this
+    JR.get(this, :usedRunnable)
   end
 
 
   def jm_setUsedRunnable(this, p_usedRunnable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :usedRunnable, p_usedRunnable)
-        PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :usedRunnable)])]), :jm_toString, []), this, JR.get(this, :SET_USED_RUNNABLE))
-        JR.put(this, :usedRunnable, JR.lget(f, :usedRunnable))
+      _ = nil
+        PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_usedRunnable])]), :jm_toString, []), this, JR.get(this, :SET_USED_RUNNABLE))
+        JR.put(this, :usedRunnable, p_usedRunnable)
     end)
   end
 end

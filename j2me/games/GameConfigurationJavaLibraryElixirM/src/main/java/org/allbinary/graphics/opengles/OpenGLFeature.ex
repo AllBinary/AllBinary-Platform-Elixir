@@ -17,6 +17,8 @@ defmodule OpenGLFeature do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Feature
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule OpenGLFeature do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-        Feature.jinit(this, JR.lget(f, :name))
+        Feature.jinit(this, p_name)
         OpenGLFeature.jinitfields(this)
     end)
   end

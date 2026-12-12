@@ -17,6 +17,10 @@ defmodule SystemHardwareFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_static_toString, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: GenericOperatingSystem
   def jparam_type(_), do: nil
 
@@ -43,11 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHar
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SystemHardwareFactory.jstatic_instance()})
-    end)
+    SystemHardwareFactory.jstatic_instance()
   end
 
 
@@ -73,10 +73,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHar
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :operatingSystemInterface, p_operatingSystemInterface)
         try do
             if (JR.get(this, :hardwareInterface) == NoHardware.jm_getInstance()) do
-                JR.put(this, :hardwareInterface, JR.call(HardwareFactory.jm_getInstance(), :jm_getInstance, [JR.lget(f, :operatingSystemInterface)]))
+                JR.put(this, :hardwareInterface, JR.call(HardwareFactory.jm_getInstance(), :jm_getInstance, [p_operatingSystemInterface]))
             end
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Found Hardware", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         catch
@@ -91,17 +90,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHar
 
   def jm_static_toString() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :systemHardwareFactory, SystemHardwareFactory.jm_getInstance())
-        JR.lset(f, :osBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :osBuffer), :jm_append, ["Hardware Info: \n"])
-        if (JR.get(JR.lget(f, :systemHardwareFactory), :hardwareInterface) != nil) do
-            JR.call(JR.lget(f, :osBuffer), :jm_append, [JR.call(JR.get(JR.lget(f, :systemHardwareFactory), :hardwareInterface), :jm_toString, [])])
+      _ = nil
+        l_systemHardwareFactory = SystemHardwareFactory.jm_getInstance()
+        l_osBuffer = StringMaker.jnew()
+        JR.call(l_osBuffer, :jm_append, ["Hardware Info: \n"])
+        if (JR.get(l_systemHardwareFactory, :hardwareInterface) != nil) do
+            JR.call(l_osBuffer, :jm_append, [JR.call(JR.get(l_systemHardwareFactory, :hardwareInterface), :jm_toString, [])])
         else
-            JR.call(JR.lget(f, :osBuffer), :jm_append, [JR.get(StringUtil.jm_getInstance(), :NULL_STRING)])
+            JR.call(l_osBuffer, :jm_append, [JR.get(StringUtil.jm_getInstance(), :NULL_STRING)])
         end
-        throw({:jreturn, JR.call(JR.lget(f, :osBuffer), :jm_toString, [])})
+        throw({:jreturn, JR.call(l_osBuffer, :jm_toString, [])})
     end)
   end
 end

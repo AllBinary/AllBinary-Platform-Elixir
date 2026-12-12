@@ -18,6 +18,8 @@ defmodule ResourceRelativeRelationshipFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ResourceRelativeRelationshipFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getResourceRelativeRelationshipList), do: String
   def jparam_type(_), do: nil
 
@@ -55,9 +57,7 @@ defmodule ResourceRelativeRelationshipFactory do
   def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
+      _ = nil
         JR.call(this, :jm_setInitialized, [true])
     end)
   end
@@ -66,14 +66,12 @@ defmodule ResourceRelativeRelationshipFactory do
   def jm_getResourceRelativeRelationshipList(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-        JR.lset(f, :listCanBeNull, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :resource)]))
-        if (JR.lget(f, :listCanBeNull) == nil) do
+      _ = nil
+        l_listCanBeNull = JR.call(JR.get(this, :hashtable), :jm_get, [p_resource])
+        if (l_listCanBeNull == nil) do
             throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
         end
-        throw({:jreturn, JR.lget(f, :listCanBeNull)})
+        throw({:jreturn, l_listCanBeNull})
     end)
   end
 
@@ -83,57 +81,40 @@ defmodule ResourceRelativeRelationshipFactory do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :hardPoint, p_hardPoint)
-        JR.lset(f, :list, JR.call(this, :jm_getResourceRelativeRelationshipList, [JR.lget(f, :resource)]))
+        JR.lset(f, :list, JR.call(this, :jm_getResourceRelativeRelationshipList, [p_resource]))
         if (JR.lget(f, :list) == JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])) do
             JR.lset(f, :list, BasicArrayListD.jnew())
         end
-        JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :hardPoint)])
-        JR.call(JR.get(this, :hashtable), :jm_put, [JR.lget(f, :resource), JR.lget(f, :list)])
+        JR.call(JR.lget(f, :list), :jm_add, [p_hardPoint])
+        JR.call(JR.get(this, :hashtable), :jm_put, [p_resource, JR.lget(f, :list)])
     end)
   end
 
 
   def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_isFeature(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :initialized, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :initialized, p_initialized)
     end)
   end
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initialized)})
-    end)
+    _ = this
+    JR.get(this, :initialized)
   end
 end
 

@@ -18,6 +18,9 @@ defmodule BaseImageAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(:jm_createFactoryBase, 5), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -48,16 +51,7 @@ defmodule BaseImageAnimationFactory do
 
 
   def jm_createFactoryBase(p_image, p_sequenceArray, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :sequenceArray, p_sequenceArray)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        throw({:jreturn, BaseImageAnimationFactory.jnew(JR.lget(f, :image), JR.lget(f, :sequenceArray), JR.lget(f, :width), JR.lget(f, :height), 0, 0, JR.lget(f, :animationBehaviorFactory))})
-    end)
+    BaseImageAnimationFactory.jnew(p_image, p_sequenceArray, p_width, p_height, 0, 0, p_animationBehaviorFactory)
   end
 
 
@@ -71,65 +65,43 @@ defmodule BaseImageAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :sequenceArray, p_sequenceArray)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :animationFactoryInitializationVisitor, AnimationFactoryInitializationVisitor.jnew())
-        JR.put(this, :image, JR.lget(f, :image))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :width, JR.lget(f, :width))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :height, JR.lget(f, :height))
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
-        JR.put(this, :sequenceArray, JR.lget(f, :sequenceArray))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.lget(f, :dx))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, JR.lget(f, :dy))
+        JR.put(this, :image, p_image)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :width, p_width)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :height, p_height)
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.put(this, :sequenceArray, p_sequenceArray)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, p_dx)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, p_dy)
     end)
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [JR.lget(f, :instanceId)])})
-    end)
+    _ = this
+    JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [p_instanceId])
   end
 
 
   def jm_getImage(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :image)})
-    end)
+    _ = this
+    JR.get(this, :image)
   end
 
 
   def jm_getSequenceArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :sequenceArray)})
-    end)
+    _ = this
+    JR.get(this, :sequenceArray)
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
-        JR.put(this, :scaleProperties, JR.lget(f, :scaleProperties))
+      _ = nil
+        JR.put(this, :scaleProperties, p_scaleProperties)
         if JR.get(JR.get(this, :scaleProperties), :shouldScale) do
             JR.put(JR.get(this, :scaleProperties), :scaleWidth, JR.int32(((JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width) * JR.get(JR.get(this, :scaleProperties), :scaleX)))))
             JR.put(JR.get(this, :scaleProperties), :scaleHeight, JR.int32(((JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height) * JR.get(JR.get(this, :scaleProperties), :scaleY)))))
@@ -141,39 +113,30 @@ defmodule BaseImageAnimationFactory do
 
 
   def jm_getAnimationFactoryInitializationVisitorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationFactoryInitializationVisitor)})
-    end)
+    _ = this
+    JR.get(this, :animationFactoryInitializationVisitor)
   end
 
 
   def jm_getScalePropertiesP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :scaleProperties)})
-    end)
+    _ = this
+    JR.get(this, :scaleProperties)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :commonLabels, CommonLabels.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(JObject, :jm_toString, [this])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :HEIGHT_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.get(this, :image), :jm_getHeight, []))])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :animationFactoryInitializationVisitor), :jm_toString, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_commonLabels = CommonLabels.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.scall(JObject, :jm_toString, [this])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonLabels, :HEIGHT_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.int32(JR.call(JR.get(this, :image), :jm_getHeight, []))])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :animationFactoryInitializationVisitor), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule CountedLayerInterfaceFactoryPart do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PartInterface, UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
@@ -67,12 +69,10 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :total, p_total)
-      JR.lset(f, :countedPickedUpLayerInterfaceFactory, p_countedPickedUpLayerInterfaceFactory)
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
-        JR.call(this, :jm_init, [JR.lget(f, :total), JR.lget(f, :countedPickedUpLayerInterfaceFactory)])
+        JR.call(this, :jm_init, [p_total, p_countedPickedUpLayerInterfaceFactory])
     end)
   end
 
@@ -80,11 +80,9 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.call(this, :jm_setXOffset, [JR.add(JR.call(JR.lget(f, :font), :jm_charsWidth, [JR.get(this, :totalString), 0, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, [])]), (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_getSize, []), 1)))])
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.call(this, :jm_setXOffset, [JR.add(JR.call(l_font, :jm_charsWidth, [JR.get(this, :totalString), 0, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, [])]), (Bitwise.bsr(JR.call(l_font, :jm_getSize, []), 1)))])
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -93,12 +91,9 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   def jm_init(this, p_total, p_countedPickedUpLayerInterfaceFactory) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :total, p_total)
-      JR.lset(f, :countedPickedUpLayerInterfaceFactory, p_countedPickedUpLayerInterfaceFactory)
-        JR.call(this, :jm_setCountedPickedUpLayerInterfaceFactory, [JR.lget(f, :countedPickedUpLayerInterfaceFactory)])
-        JR.put(this, :total, JR.lget(f, :total))
+      _ = nil
+        JR.call(this, :jm_setCountedPickedUpLayerInterfaceFactory, [p_countedPickedUpLayerInterfaceFactory])
+        JR.put(this, :total, p_total)
     end)
   end
 
@@ -106,15 +101,10 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   def jm_getInstance(this, p_hashtable, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
+      _ = nil
         if (JR.get(this, :total) > 0) do
             JR.call(this, :jm_setTotal, [JR.int32(JR.get(this, :total) - 1)])
-            throw({:jreturn, JR.call(JR.call(this, :jm_getCountedPickedUpLayerInterfaceFactory, []), :jm_getNextInstance, [JR.lget(f, :hashtable), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])})
+            throw({:jreturn, JR.call(JR.call(this, :jm_getCountedPickedUpLayerInterfaceFactory, []), :jm_getNextInstance, [p_hashtable, p_x, p_y, p_z])})
         else
             throw({:jexception, JR.exception("Exception", "No more left. Could use a listener to automatically remove")})
         end
@@ -123,23 +113,17 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
 
 
   def jm_getTotal(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :total)})
-    end)
+    _ = this
+    JR.get(this, :total)
   end
 
 
   def jm_setTotal(this, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :total, p_total)
-        JR.put(this, :total, JR.lget(f, :total))
-        JR.put(this, :totalString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.lget(f, :total)]))
+      _ = nil
+        JR.put(this, :total, p_total)
+        JR.put(this, :totalString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [p_total]))
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
@@ -148,10 +132,8 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
     end)
   end
 
@@ -159,83 +141,59 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationInterface)})
-    end)
+    _ = this
+    JR.get(this, :animationInterface)
   end
 
 
   def jm_setAnimationInterface(this, p_animationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+      _ = nil
+        JR.put(this, :animationInterface, p_animationInterface)
     end)
   end
 
 
   def jm_getXOffset(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :xOffset)})
-    end)
+    _ = this
+    JR.get(this, :xOffset)
   end
 
 
   def jm_setXOffset(this, p_totalStringWidth) when is_integer(p_totalStringWidth) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :totalStringWidth, p_totalStringWidth)
-        JR.put(this, :xOffset, JR.lget(f, :totalStringWidth))
+      _ = nil
+        JR.put(this, :xOffset, p_totalStringWidth)
     end)
   end
 
 
   def jm_getTotalString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :totalString)})
-    end)
+    _ = this
+    JR.get(this, :totalString)
   end
 
 
   def jm_getCountedPickedUpLayerInterfaceFactory(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :countedPickedUpLayerInterfaceFactory)})
-    end)
+    _ = this
+    JR.get(this, :countedPickedUpLayerInterfaceFactory)
   end
 
 
   def jm_setCountedPickedUpLayerInterfaceFactory(this, p_countedPickedUpLayerInterfaceFactory) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :countedPickedUpLayerInterfaceFactory, p_countedPickedUpLayerInterfaceFactory)
-        JR.put(this, :countedPickedUpLayerInterfaceFactory, JR.lget(f, :countedPickedUpLayerInterfaceFactory))
+      _ = nil
+        JR.put(this, :countedPickedUpLayerInterfaceFactory, p_countedPickedUpLayerInterfaceFactory)
     end)
   end
 end

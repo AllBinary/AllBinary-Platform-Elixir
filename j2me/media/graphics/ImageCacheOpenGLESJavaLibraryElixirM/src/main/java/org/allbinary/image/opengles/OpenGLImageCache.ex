@@ -71,10 +71,8 @@ defmodule OpenGLImageCache do
   def jm_addListener(this, p_renderer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :renderer, p_renderer)
-        JR.put(this, :renderer, JR.lget(f, :renderer))
+      _ = nil
+        JR.put(this, :renderer, p_renderer)
     end)
   end
 
@@ -82,19 +80,20 @@ defmodule OpenGLImageCache do
   def jm_update(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-        JR.put(this, :gl, JR.lget(f, :gl))
-        (
-            JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1))
-            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                JR.lset(f, :openGLESImage, (JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))))
-                if (JR.lget(f, :openGLESImage) != OpenGLESImage.jstatic_NULL_OPENGL_IMAGE()) do
-                    JR.call(JR.lget(f, :openGLESImage), :jm_set, [JR.lget(f, :gl)])
+      _ = nil
+        JR.put(this, :gl, p_gl)
+        JR.synchronized(JR.get(this, :lock), fn ->
+            (jloop_n66355 = fn jloop_n66355, l_index ->
+              if (l_index >= 0) do
+                l_openGLESImage = (JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index))
+                if (l_openGLESImage != OpenGLESImage.jstatic_NULL_OPENGL_IMAGE()) do
+                    JR.call(l_openGLESImage, :jm_set, [p_gl])
                 end
-            end)
-        )
+                jloop_n66355.(jloop_n66355, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n66355.(jloop_n66355, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1)))
+        end)
     end)
   end
 
@@ -104,7 +103,6 @@ defmodule OpenGLImageCache do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :caller, p_caller)
       JR.lset(f, :width, p_width)
       JR.lset(f, :height, p_height)
         JR.lset(f, :textureSize, JR.lget(f, :width))
@@ -116,14 +114,14 @@ defmodule OpenGLImageCache do
         end)
         JR.lset(f, :width, JR.lget(f, :textureSize))
         JR.lset(f, :height, JR.lget(f, :textureSize))
-        JR.lset(f, :image2, JR.call(JR.get(this, :imageCache), :jm_get, [JR.lget(f, :caller), JR.lget(f, :width), JR.lget(f, :height)]))
-        JR.lset(f, :image, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [JR.lget(f, :image2)]))
-        (
-            if (JR.lget(f, :image) != NullImage.jstatic_NULL_IMAGE()) do
-                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
+        l_image2 = JR.call(JR.get(this, :imageCache), :jm_get, [p_caller, JR.lget(f, :width), JR.lget(f, :height)])
+        l_image = JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [l_image2])
+        JR.synchronized(JR.get(this, :lock), fn ->
+            if (l_image != NullImage.jstatic_NULL_IMAGE()) do
+                JR.call(JR.get(this, :list), :jm_add, [l_image])
             end
-        )
-        throw({:jreturn, JR.lget(f, :image)})
+        end)
+        throw({:jreturn, l_image})
     end)
   end
 
@@ -133,29 +131,22 @@ defmodule OpenGLImageCache do
   def jm_createImageFromInputStream(this, p_key, p_inputStream) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-      JR.lset(f, :inputStream, p_inputStream)
-        JR.lset(f, :cachedImage, JR.call(JR.get(this, :imageCache), :jm_getWithKey, [JR.lget(f, :key)]))
-        JR.lset(f, :image, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [JR.lget(f, :cachedImage)]))
-        (
-            if (JR.lget(f, :image) != NullImage.jstatic_NULL_IMAGE()) do
-                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
+      _ = nil
+        l_cachedImage = JR.call(JR.get(this, :imageCache), :jm_getWithKey, [p_key])
+        l_image = JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [l_cachedImage])
+        JR.synchronized(JR.get(this, :lock), fn ->
+            if (l_image != NullImage.jstatic_NULL_IMAGE()) do
+                JR.call(JR.get(this, :list), :jm_add, [l_image])
             end
-        )
-        throw({:jreturn, JR.lget(f, :image)})
+        end)
+        throw({:jreturn, l_image})
     end)
   end
 
 
   def jm_getGlP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gl)})
-    end)
+    _ = this
+    JR.get(this, :gl)
   end
 
 
@@ -164,15 +155,14 @@ defmodule OpenGLImageCache do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
         try do
-            (
-                if JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :image)]) do
+            JR.synchronized(JR.get(this, :lock), fn ->
+                if JR.call(JR.get(this, :list), :jm_contains, [p_image]) do
                     throw({:jexception, JR.exception("RuntimeException", "")})
                 end
-                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
-            )
-            JR.call(JR.get(this, :renderer), :jm_add, [JR.lget(f, :image)])
+                JR.call(JR.get(this, :list), :jm_add, [p_image])
+            end)
+            JR.call(JR.get(this, :renderer), :jm_add, [p_image])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

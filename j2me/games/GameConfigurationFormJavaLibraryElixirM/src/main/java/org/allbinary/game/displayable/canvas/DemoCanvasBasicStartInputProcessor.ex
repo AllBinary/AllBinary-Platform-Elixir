@@ -17,6 +17,8 @@ defmodule DemoCanvasBasicStartInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicMenuInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,9 +45,7 @@ defmodule DemoCanvasBasicStartInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKeyEventList, p_gameKeyEventList)
-      JR.lset(f, :gameCanvas, p_gameCanvas)
-        BasicMenuInputProcessor.jinit(this, JR.lget(f, :gameKeyEventList), -1, JR.lget(f, :gameCanvas))
+        BasicMenuInputProcessor.jinit(this, p_gameKeyEventList, -1, p_gameCanvas)
         DemoCanvasBasicStartInputProcessor.jinitfields(this)
     end)
   end
@@ -56,16 +56,19 @@ defmodule DemoCanvasBasicStartInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :list, JR.call(this, :jm_getGameKeyEventList, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        l_list = JR.call(this, :jm_getGameKeyEventList, [])
+        l_size = JR.call(l_list, :jm_size, [])
         JR.lset(f, :gameKeyEvent, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :gameKeyEvent, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
+        (jloop_n66033 = fn jloop_n66033, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), l_index))
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Start GameKey: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :gameKeyEvent)])]), :jm_toString, []), this, JR.get(GameInputStrings.jm_getInstance(), :PROCESS_INPUT)])
-        end)
+            jloop_n66033.(jloop_n66033, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66033.(jloop_n66033, 0))
         JR.call(JR.call(JR.call(this, :jm_getCanvas, []), :jm_getCustomCommandListener, []), :jm_commandAction, [JR.get(GameCommandsFactory.jm_getInstance(), :START_COMMAND), NullCanvas.jstatic_NULL_CANVAS()])
-        throw({:jreturn, JR.lget(f, :size)})
+        throw({:jreturn, l_size})
     end)
   end
 end

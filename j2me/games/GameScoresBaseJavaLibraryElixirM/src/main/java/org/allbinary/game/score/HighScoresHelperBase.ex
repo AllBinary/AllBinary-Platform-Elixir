@@ -18,6 +18,8 @@ defmodule HighScoresHelperBase do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresHelperBaseInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setSelectedHighScores), do: HighScores
   def jparam_type(_), do: nil
 
@@ -55,34 +57,28 @@ defmodule HighScoresHelperBase do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :highScoresArrayP, p_highScoresArrayP)
-        if (JR.lget(f, :highScoresArrayP) != nil) do
+        if (p_highScoresArrayP != nil) do
             JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.lget(f, :commonStrings), :START)]), :jm_appendint, [JR.alength(JR.lget(f, :highScoresArrayP))]), :jm_toString, []), this, "setHighScoresArray"])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.lget(f, :commonStrings), :START)]), :jm_appendint, [JR.alength(p_highScoresArrayP)]), :jm_toString, []), this, "setHighScoresArray"])
         else
             JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), this, "setHighScoresArray"])
         end
-        JR.put(this, :highScoresArrayP, JR.lget(f, :highScoresArrayP))
+        JR.put(this, :highScoresArrayP, p_highScoresArrayP)
     end)
   end
 
 
   def jm_getNextHighScores(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullHighScoresSingletonFactory.jm_getInstance()})
-    end)
+    _ = this
+    NullHighScoresSingletonFactory.jm_getInstance()
   end
 
 
   def jm_isAnyHighScores(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -91,39 +87,28 @@ defmodule HighScoresHelperBase do
   def jm_setSelectedHighScores(this, p_selectedHighScores) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedHighScores, p_selectedHighScores)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSelectedHighScores(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullHighScoresSingletonFactory.jm_getInstance()})
-    end)
+    _ = this
+    NullHighScoresSingletonFactory.jm_getInstance()
   end
 
 
   def jm_getHighScoresArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :highScoresArrayP)})
-    end)
+    _ = this
+    JR.get(this, :highScoresArrayP)
   end
 
 
   def jm_selectHighScores(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

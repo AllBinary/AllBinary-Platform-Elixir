@@ -18,6 +18,8 @@ defmodule BasicAI do
 
   def jsuper(), do: ArtificialIntelligence
   def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -61,12 +63,10 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
       ArtificialIntelligence.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownerLayerInterface, JR.lget(f, :ownerLayerInterface))
-        JR.put(this, :gameInput, JR.lget(f, :gameInput))
+        JR.put(this, :ownerLayerInterface, p_ownerLayerInterface)
+        JR.put(this, :gameInput, p_gameInput)
     end)
   end
 
@@ -74,9 +74,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -85,11 +83,9 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_processKeyAI(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        if (JR.lget(f, :key) != -1) do
-            JR.call(JR.get(this, :gameInput), :jm_add, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
+      _ = nil
+        if (p_key != -1) do
+            JR.call(JR.get(this, :gameInput), :jm_add, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, p_key])])
         end
     end)
   end
@@ -100,10 +96,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_setLastKey(this, p_lastKey) when is_integer(p_lastKey) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lastKey, p_lastKey)
-        JR.put(this, :lastKey, JR.lget(f, :lastKey))
+      _ = nil
+        JR.put(this, :lastKey, p_lastKey)
     end)
   end
 
@@ -111,67 +105,46 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
 
 
   def jm_getLastKey(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lastKey)})
-    end)
+    _ = this
+    JR.get(this, :lastKey)
   end
 
 
   def jm_getOwnerLayerInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :ownerLayerInterface)})
-    end)
+    _ = this
+    JR.get(this, :ownerLayerInterface)
   end
 
 
   def jm_getGameInput(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameInput)})
-    end)
+    _ = this
+    JR.get(this, :gameInput)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" LastKey: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [CanvasUtil.jm_getKeyName(JR.call(this, :jm_getLastKey, []))])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [" LastKey: "])
+        JR.call(l_stringBuffer, :jm_append, [CanvasUtil.jm_getKeyName(JR.call(this, :jm_getLastKey, []))])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 1})
-    end)
+    _ = this
+    1
   end
 end
 

@@ -17,6 +17,9 @@ defmodule GameConfigurationSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceByName), do: String
   def jparam_type(:jm_add), do: GameConfiguration
   def jparam_type(_), do: nil
@@ -42,11 +45,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameCon
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameConfigurationSingleton.jstatic_SINGLETON()})
-    end)
+    GameConfigurationSingleton.jstatic_SINGLETON()
   end
 
 
@@ -69,44 +68,29 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameCon
 
 
   def jm_getInstanceByName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        throw({:jreturn, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :name)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :hashtable), :jm_get, [p_name])
   end
 
 
   def jm_getOptionsBasicArrayList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 
 
   def jm_add(this, p_gameConfiguration) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameConfiguration, p_gameConfiguration)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :gameConfiguration)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_gameConfiguration])
     end)
   end
 
 
   def jm_getHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hashtable)})
-    end)
+    _ = this
+    JR.get(this, :hashtable)
   end
 end
 

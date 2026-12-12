@@ -17,6 +17,10 @@ defmodule MineLayerCircularStaticPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_init, 1), do: true
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), do: JR.static_get(__MODULE__, :WEAPON_LAYER_CIRCULAR_STATIC_POOL, fn -> WeaponLayerCircularPool.jnew() end)
@@ -48,21 +52,15 @@ def jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), do: JR.static_get(__MODULE__, :
 
   def jm_init(p_viewPositionFactoryInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :viewPositionFactoryInterface, p_viewPositionFactoryInterface)
+      _ = nil
         MineCountedPickedUpLayerInterfaceFactory.jm_init()
-        JR.call(MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), :jm_initAllBinaryLayerCircularPool, [MineLayerFactory.jnew(JR.lget(f, :viewPositionFactoryInterface)), 20])
+        JR.call(MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), :jm_initAllBinaryLayerCircularPool, [MineLayerFactory.jnew(p_viewPositionFactoryInterface), 20])
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL()})
-    end)
+    MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL()
   end
 end
 

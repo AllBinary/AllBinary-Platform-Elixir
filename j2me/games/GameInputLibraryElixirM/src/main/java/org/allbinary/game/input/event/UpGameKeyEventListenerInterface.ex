@@ -18,6 +18,8 @@ defmodule UpGameKeyEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onUpGameKeyEvent), do: GameKeyEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule UpGameKeyEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onUpGameKeyEvent")})
     end)
   end

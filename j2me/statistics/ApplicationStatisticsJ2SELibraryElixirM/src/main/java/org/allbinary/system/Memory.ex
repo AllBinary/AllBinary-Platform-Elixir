@@ -18,6 +18,9 @@ defmodule Memory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInfo, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,16 +50,15 @@ defmodule Memory do
 
   def jm_getInfo() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Memory: Free: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_freeMemory, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Max: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_maxMemory, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Total: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_totalMemory, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Memory: Free: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_freeMemory, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Max: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_maxMemory, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Total: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_totalMemory, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

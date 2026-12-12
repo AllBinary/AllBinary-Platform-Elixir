@@ -17,6 +17,10 @@ defmodule GameConfigurationTextInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_update, 1), do: true
+  def jstatic_method?(:jm_getHashtable, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setText), do: String
   def jparam_type(:jm_setLabel), do: String
   def jparam_type(_), do: nil
@@ -55,12 +59,10 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :text, p_text)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setText, [JR.lget(f, :text)])
-        JR.call(this, :jm_setLabel, [JR.lget(f, :label)])
+        JR.call(this, :jm_setText, [p_text])
+        JR.call(this, :jm_setLabel, [p_label])
         JR.call(GameConfigurationTextInput.jstatic_hashtable(), :jm_put, [JR.call(this, :jm_getLabel, []), this])
     end)
   end
@@ -68,12 +70,10 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
 
   def jm_update(p_textField) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :textField, p_textField)
-        JR.lset(f, :anyType, JR.call(JR.lget(f, :textField), :jm_getLabel, []))
-        JR.lset(f, :gameConfigurationTextInput, JR.call(GameConfigurationTextInput.jstatic_hashtable(), :jm_get, [JR.lget(f, :anyType)]))
-        JR.call(JR.lget(f, :gameConfigurationTextInput), :jm_setText, [JR.call(JR.lget(f, :textField), :jm_getString, [])])
+      _ = nil
+        l_anyType = JR.call(p_textField, :jm_getLabel, [])
+        l_gameConfigurationTextInput = JR.call(GameConfigurationTextInput.jstatic_hashtable(), :jm_get, [l_anyType])
+        JR.call(l_gameConfigurationTextInput, :jm_setText, [JR.call(p_textField, :jm_getString, [])])
     end)
   end
 
@@ -81,51 +81,35 @@ def jstatic_SIMULATOR_PORT(), do: JR.static_get(__MODULE__, :SIMULATOR_PORT, fn 
   def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-        JR.put(this, :text, JR.lget(f, :text))
+      _ = nil
+        JR.put(this, :text, p_text)
     end)
   end
 
 
   def jm_getText(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :text)})
-    end)
+    _ = this
+    JR.get(this, :text)
   end
 
 
   def jm_setLabel(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :label, p_label)
-        JR.put(this, :label, JR.lget(f, :label))
+      _ = nil
+        JR.put(this, :label, p_label)
     end)
   end
 
 
   def jm_getLabel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :label)})
-    end)
+    _ = this
+    JR.get(this, :label)
   end
 
 
   def jm_getHashtable() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameConfigurationTextInput.jstatic_hashtable()})
-    end)
+    GameConfigurationTextInput.jstatic_hashtable()
   end
 end
 

@@ -17,6 +17,9 @@ defmodule RendererStateFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererStateFactory.jnew() end)
@@ -51,53 +54,37 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererS
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RendererStateFactory.jstatic_instance()})
-    end)
+    RendererStateFactory.jstatic_instance()
   end
 
 
   def jm_setLoaded(this, p_loaded) when is_boolean(p_loaded) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :loaded, p_loaded)
-        JR.put(this, :loaded, JR.lget(f, :loaded))
+      _ = nil
+        JR.put(this, :loaded, p_loaded)
     end)
   end
 
 
   def jm_isLoaded(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :loaded)})
-    end)
+    _ = this
+    JR.get(this, :loaded)
   end
 
 
   def jm_setSurfaceChanged(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :surfaceChanged, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :surfaceChanged, p_initialized)
     end)
   end
 
 
   def jm_isSurfaceChanged(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :surfaceChanged)})
-    end)
+    _ = this
+    JR.get(this, :surfaceChanged)
   end
 end
 

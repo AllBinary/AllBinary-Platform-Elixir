@@ -17,6 +17,10 @@ defmodule GPoint do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(:jm_toStringStatic, 3), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Point: " end)
@@ -42,12 +46,7 @@ def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Po
 
 
   def jm_getInstance(p_point) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :point, p_point)
-        throw({:jreturn, GPoint.jnew(JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(JR.lget(f, :point), :jm_getZ, []))})
-    end)
+    GPoint.jnew(JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, []), JR.call(p_point, :jm_getZ, []))
   end
 
 
@@ -61,107 +60,72 @@ def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Po
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :x, JR.lget(f, :x))
-        JR.put(this, :y, JR.lget(f, :y))
-        JR.put(this, :z, JR.lget(f, :z))
+        JR.put(this, :x, p_x)
+        JR.put(this, :y, p_y)
+        JR.put(this, :z, p_z)
     end)
   end
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :x)})
-    end)
+    _ = this
+    JR.get(this, :x)
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :y)})
-    end)
+    _ = this
+    JR.get(this, :y)
   end
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :z)})
-    end)
+    _ = this
+    JR.get(this, :z)
   end
 
 
   def jm_getRawX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :x)})
-    end)
+    _ = this
+    JR.get(this, :x)
   end
 
 
   def jm_getRawY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :y)})
-    end)
+    _ = this
+    JR.get(this, :y)
   end
 
 
   def jm_getRawZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :z)})
-    end)
+    _ = this
+    JR.get(this, :z)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GPoint.jm_toStringStatic(JR.call(this, :jm_getX, []), JR.call(this, :jm_getY, []), JR.call(this, :jm_getZ, []))})
-    end)
+    _ = this
+    GPoint.jm_toStringStatic(JR.call(this, :jm_getX, []), JR.call(this, :jm_getY, []), JR.call(this, :jm_getZ, []))
   end
 
 
   def jm_toStringStatic(p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :positionStrings, PositionStrings.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [GPoint.jstatic_POINT_LABEL()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :X_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :x)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Y_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :y)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Z_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :z)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_positionStrings = PositionStrings.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, [GPoint.jstatic_POINT_LABEL()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :X_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_x])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Y_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_y])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Z_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_z])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

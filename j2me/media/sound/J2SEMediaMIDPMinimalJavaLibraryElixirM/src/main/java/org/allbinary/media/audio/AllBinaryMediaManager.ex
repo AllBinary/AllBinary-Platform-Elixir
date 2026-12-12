@@ -67,54 +67,40 @@ def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn ->
 
 
   def jm_isMuted() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    false
   end
 
 
   def jm_setMuted(p_aMuted) when is_boolean(p_aMuted) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aMuted, p_aMuted)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_update() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    true
   end
 
 
   def jm_init(p_soundsFactoryInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :soundsFactoryInterface, p_soundsFactoryInterface)
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-        JR.lset(f, :commonString, CommonStrings.jm_getInstance())
-        JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonString), :START), AllBinaryMediaManager.jstatic_THIS(), JR.get(JR.lget(f, :commonString), :INIT)])
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonString = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.get(l_commonString, :START), AllBinaryMediaManager.jstatic_THIS(), JR.get(l_commonString, :INIT)])
         JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_addNormalPortion, [50, "Media Manager"])
-        JR.call(Sounds.jnew(JR.lget(f, :soundsFactoryInterface)), :jm_init, [])
+        JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_init, [])
     end)
   end
 
 
   def jm_shutdown(p_soundsFactoryInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :soundsFactoryInterface, p_soundsFactoryInterface)
-        JR.call(Sounds.jnew(JR.lget(f, :soundsFactoryInterface)), :jm_stopAll, [])
-        JR.call(Sounds.jnew(JR.lget(f, :soundsFactoryInterface)), :jm_closeAll, [])
+      _ = nil
+        JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_stopAll, [])
+        JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_closeAll, [])
         JR.call(TsUtil.jm_getInstance(), :jm_gc, [])
     end)
   end
@@ -124,21 +110,20 @@ def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn ->
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
-        if String.starts_with?(JR.lget(f, :resource), Manager.jstatic_TONE_DEVICE_LOCATOR()) do
+        if String.starts_with?(p_resource, Manager.jstatic_TONE_DEVICE_LOCATOR()) do
             throw({:jreturn, AllBinaryMediaManager.jm_createPlayerFromInputStream(ByteArrayInputStream.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)), JR.call(JR.get(AudioContentTypeDataFactory.jm_getInstance(), :MIME_AUDIO_TONE), :jm_getName, []))})
         else
             if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :SOUND)]) do
             try do
-                JR.lset(f, :inputStream, JR.call(ResourceUtil.jm_getInstance(), :jm_getResourceAsStream, [JR.lget(f, :resource)]))
-                JR.lset(f, :bufferedInputStream, BufferedInputStream.jnew(JR.lget(f, :inputStream)))
-                throw({:jreturn, PCClipWavPlayer.jnew(JR.lget(f, :bufferedInputStream))})
+                l_inputStream = JR.call(ResourceUtil.jm_getInstance(), :jm_getResourceAsStream, [p_resource])
+                l_bufferedInputStream = BufferedInputStream.jnew(l_inputStream)
+                throw({:jreturn, PCClipWavPlayer.jnew(l_bufferedInputStream)})
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
-                JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-                JR.lset(f, :commonString, CommonStrings.jm_getInstance())
-                JR.call(JR.lget(f, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonString), :EXCEPTION), AllBinaryMediaManager.jstatic_THIS(), AllBinaryMediaManager.jstatic_CREATE_PLAYER(), JR.lget(f, :e)])
+                l_logUtil = LogUtil.jm_getInstance()
+                l_commonString = CommonStrings.jm_getInstance()
+                JR.call(l_logUtil, :jm_put, [JR.get(l_commonString, :EXCEPTION), AllBinaryMediaManager.jstatic_THIS(), AllBinaryMediaManager.jstatic_CREATE_PLAYER(), JR.lget(f, :e)])
                 throw({:jreturn, NoPlayer.jstatic_NO_PLAYER()})
             end
         else
@@ -151,10 +136,7 @@ def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn ->
 
   def jm_createPlayerFromInputStream(p_stream, p_type) when (is_binary(p_type) or is_nil(p_type)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stream, p_stream)
-      JR.lset(f, :type, p_type)
+      _ = nil
         throw({:jexception, MediaException.jnew("No Impl")})
     end)
   end
@@ -162,22 +144,14 @@ def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn ->
 
   def jm_playTone(p_frequency, p_time, p_volume) when is_integer(p_frequency) and is_integer(p_time) and is_integer(p_volume) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :frequency, p_frequency)
-      JR.lset(f, :time, p_time)
-      JR.lset(f, :volume, p_volume)
+      _ = nil
         throw({:jexception, MediaException.jnew("No Impl")})
     end)
   end
 
 
   def jm_isInitialized() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    true
   end
 end
 

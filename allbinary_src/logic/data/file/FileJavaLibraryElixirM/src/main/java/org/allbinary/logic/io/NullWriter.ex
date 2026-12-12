@@ -17,6 +17,8 @@ defmodule NullWriter do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Writer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> NullWriter.jnew() end)
@@ -49,9 +51,7 @@ def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> Nul
   def jm_write(this, p_c) when is_integer(p_c) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :c, p_c)
+      _ = nil
         nil
     end)
   end
@@ -59,9 +59,7 @@ def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> Nul
   def jm_write(this, p_str) when (is_binary(p_str) or is_nil(p_str)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :str, p_str)
+      _ = nil
         nil
     end)
   end
@@ -72,11 +70,7 @@ def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> Nul
   def jm_write(this, p_str, p_off, p_len) when (is_binary(p_str) or is_nil(p_str)) and is_integer(p_off) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :str, p_str)
-      JR.lset(f, :off, p_off)
-      JR.lset(f, :len, p_len)
+      _ = nil
         nil
     end)
   end
@@ -84,11 +78,7 @@ def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> Nul
   def jm_write(this, p_cbuf, p_off, p_len) when is_integer(p_off) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cbuf, p_cbuf)
-      JR.lset(f, :off, p_off)
-      JR.lset(f, :len, p_len)
+      _ = nil
         nil
     end)
   end
@@ -101,8 +91,7 @@ def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> Nul
   def jm_flush(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -111,8 +100,7 @@ def jstatic_NULL_WRITER(), do: JR.static_get(__MODULE__, :NULL_WRITER, fn -> Nul
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

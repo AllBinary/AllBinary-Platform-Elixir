@@ -18,6 +18,8 @@ defmodule RectangleAdjustedAnimation do
 
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(_), do: nil
 
@@ -53,18 +55,13 @@ defmodule RectangleAdjustedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :offsetX, p_offsetX)
-      JR.lset(f, :offsetY, p_offsetY)
-      JR.lset(f, :basicColor, p_basicColor)
       Animation.jinit(this)
       jinitfields(this)
-        JR.put(this, :width, JR.lget(f, :width))
-        JR.put(this, :height, JR.lget(f, :height))
-        JR.put(this, :offsetX, JR.lget(f, :offsetX))
-        JR.put(this, :offsetY, JR.lget(f, :offsetY))
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.put(this, :width, p_width)
+        JR.put(this, :height, p_height)
+        JR.put(this, :offsetX, p_offsetX)
+        JR.put(this, :offsetY, p_offsetY)
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
     end)
   end
 
@@ -72,8 +69,7 @@ defmodule RectangleAdjustedAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -82,13 +78,9 @@ defmodule RectangleAdjustedAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
-        JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.int32(JR.lget(f, :x) + JR.get(this, :offsetX)), JR.int32(JR.lget(f, :y) + JR.get(this, :offsetY)), JR.get(this, :width), JR.get(this, :height)])
+      _ = nil
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+        JR.call(p_graphics, :jm_drawRect, [JR.int32(p_x + JR.get(this, :offsetX)), JR.int32(p_y + JR.get(this, :offsetY)), JR.get(this, :width), JR.get(this, :height)])
     end)
   end
 
@@ -98,10 +90,8 @@ defmodule RectangleAdjustedAnimation do
   def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-        JR.put(this, :width, JR.lget(f, :width))
+      _ = nil
+        JR.put(this, :width, p_width)
     end)
   end
 
@@ -111,10 +101,8 @@ defmodule RectangleAdjustedAnimation do
   def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :height, p_height)
-        JR.put(this, :height, JR.lget(f, :height))
+      _ = nil
+        JR.put(this, :height, p_height)
     end)
   end
 
@@ -124,10 +112,8 @@ defmodule RectangleAdjustedAnimation do
   def jm_setOffsetX(this, p_offsetX) when is_integer(p_offsetX) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :offsetX, p_offsetX)
-        JR.put(this, :offsetX, JR.lget(f, :offsetX))
+      _ = nil
+        JR.put(this, :offsetX, p_offsetX)
     end)
   end
 
@@ -137,10 +123,8 @@ defmodule RectangleAdjustedAnimation do
   def jm_setOffsetY(this, p_offsetY) when is_integer(p_offsetY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :offsetY, p_offsetY)
-        JR.put(this, :offsetY, JR.lget(f, :offsetY))
+      _ = nil
+        JR.put(this, :offsetY, p_offsetY)
     end)
   end
 
@@ -148,22 +132,16 @@ defmodule RectangleAdjustedAnimation do
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Animation, :jm_getBasicColorP, [this])})
-    end)
+    _ = this
+    JR.scall(Animation, :jm_getBasicColorP, [this])
   end
 
 
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.scall(Animation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
+      _ = nil
+        JR.scall(Animation, :jm_setBasicColorP, [this, p_basicColor])
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule DownKeyEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onDownKeyEvent), do: GameKeyEvent
   def jparam_type(:jm_onDownKey), do: J.Integer
   def jparam_type(_), do: nil
@@ -29,7 +31,6 @@ defmodule DownKeyEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyInteger, p_keyInteger)
       throw({:jexception, JR.exception("AbstractMethodError", "onDownKeyEvent")})
     end)
   end
@@ -40,7 +41,6 @@ defmodule DownKeyEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyInteger, p_keyInteger)
       throw({:jexception, JR.exception("AbstractMethodError", "onDownKey")})
     end)
   end

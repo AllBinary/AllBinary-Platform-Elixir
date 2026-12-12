@@ -17,6 +17,8 @@ defmodule HighScoresHelper2 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: HighScoresHelperBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setSelectedHighScores), do: HighScores
   def jparam_type(_), do: nil
 
@@ -52,31 +54,23 @@ defmodule HighScoresHelper2 do
   def jm_setSelectedHighScores(this, p_selectedHighScores) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedHighScores, p_selectedHighScores)
-        JR.put(this, :selectedHighScores, JR.lget(f, :selectedHighScores))
+      _ = nil
+        JR.put(this, :selectedHighScores, p_selectedHighScores)
     end)
   end
 
 
   def jm_getSelectedHighScores(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :selectedHighScores)})
-    end)
+    _ = this
+    JR.get(this, :selectedHighScores)
   end
 
 
   def jm_setHighScoresArray(this, p_highScoresArrayP) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :highScoresArrayP, p_highScoresArrayP)
-        JR.scall(HighScoresHelperBase, :jm_setHighScoresArray, [this, JR.lget(f, :highScoresArrayP)])
+      _ = nil
+        JR.scall(HighScoresHelperBase, :jm_setHighScoresArray, [this, p_highScoresArrayP])
         JR.call(JR.get(this, :circularIndexUtil), :jm_setSize, [JR.alength(JR.get(this, :highScoresArrayP))])
         JR.call(this, :jm_selectHighScores, [])
     end)

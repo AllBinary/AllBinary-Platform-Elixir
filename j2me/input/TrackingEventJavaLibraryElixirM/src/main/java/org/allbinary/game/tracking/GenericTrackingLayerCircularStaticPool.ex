@@ -56,11 +56,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Generic
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GenericTrackingLayerCircularStaticPool.jstatic_SINGLETON()})
-    end)
+    GenericTrackingLayerCircularStaticPool.jstatic_SINGLETON()
   end
 end
 

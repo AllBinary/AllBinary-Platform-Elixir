@@ -17,6 +17,8 @@ defmodule AnimationCompositePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: InitUpdatePaintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -47,10 +49,9 @@ defmodule AnimationCompositePaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
       InitUpdatePaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+        JR.put(this, :animationInterface, p_animationInterface)
     end)
   end
 
@@ -58,10 +59,8 @@ defmodule AnimationCompositePaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, 0, 0])
     end)
   end
 
@@ -69,10 +68,8 @@ defmodule AnimationCompositePaintable do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), 0, 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, 0, 0, 0])
     end)
   end
 end

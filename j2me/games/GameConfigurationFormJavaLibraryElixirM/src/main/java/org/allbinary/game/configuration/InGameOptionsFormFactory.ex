@@ -17,6 +17,9 @@ defmodule InGameOptionsFormFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -52,8 +55,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (InGameOptionsFormFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             InGameOptionsFormFactory.jstatic_set_instance(InGameOptionsFormFactory.jnew())
         end
@@ -67,33 +69,24 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :initInterface, p_initInterface)
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
         try do
             if (JR.get(this, :SINGLETON) == CommandForm.jm_getNullCommandForm()) do
-                JR.call(JR.lget(f, :initInterface), :jm_init, [])
-                JR.put(this, :SINGLETON, InGameOptionsForm.jnew(JR.lget(f, :commandListener), JR.lget(f, :title), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor)))
+                JR.call(p_initInterface, :jm_init, [])
+                JR.put(this, :SINGLETON, InGameOptionsForm.jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor))
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :INIT), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e)])
         end
     end)
   end
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :SINGLETON)})
-    end)
+    _ = this
+    JR.get(this, :SINGLETON)
   end
 end
 

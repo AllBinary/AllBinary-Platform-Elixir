@@ -17,6 +17,9 @@ defmodule BasicColorUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColorUtil.jnew() end)
@@ -36,7 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
     _ = f
     _ = this
         JR.put(this, :ZERO_ARRAY, JR.anew(0, nil))
-        JR.put(this, :ALPHA, 0xFF000000)
+        JR.put(this, :ALPHA, JR.int32(0xFF000000))
         JR.put(this, :isAlpha, true)
         JR.put(this, :ffOpaque, true)
     nil
@@ -55,11 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicColorUtil.jstatic_instance()})
-    end)
+    BasicColorUtil.jstatic_instance()
   end
 
 
@@ -68,57 +67,35 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :red, p_red)
-      JR.lset(f, :green, p_green)
-      JR.lset(f, :blue, p_blue)
         JR.lset(f, :value, 0)
         if JR.get(this, :isAlpha) do
             if JR.get(this, :ffOpaque) do
                 JR.lset(f, :value, JR.get(this, :ALPHA))
             end
         end
-        JR.lset(f, :value, Bitwise.bor((JR.int32(Bitwise.bsl(JR.lget(f, :red), 16))), JR.lget(f, :value)))
-        JR.lset(f, :value, Bitwise.bor((JR.int32(Bitwise.bsl(JR.lget(f, :green), 8))), JR.lget(f, :value)))
-        JR.lset(f, :value, Bitwise.bor(JR.lget(f, :blue), JR.lget(f, :value)))
+        JR.lset(f, :value, Bitwise.bor((JR.int32(Bitwise.bsl(p_red, 16))), JR.lget(f, :value)))
+        JR.lset(f, :value, Bitwise.bor((JR.int32(Bitwise.bsl(p_green, 8))), JR.lget(f, :value)))
+        JR.lset(f, :value, Bitwise.bor(p_blue, JR.lget(f, :value)))
         throw({:jreturn, JR.lget(f, :value)})
     end)
   end
 
 
   def jm_getARGB(this, p_alphaValue, p_r, p_g, p_b) when is_integer(p_alphaValue) and is_integer(p_r) and is_integer(p_g) and is_integer(p_b) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :alphaValue, p_alphaValue)
-      JR.lset(f, :r, p_r)
-      JR.lset(f, :g, p_g)
-      JR.lset(f, :b, p_b)
-        throw({:jreturn, JR.int32(JR.int32(JR.int32((Bitwise.band((JR.int32(Bitwise.bsl(JR.lget(f, :alphaValue), 24))), JR.get(this, :ALPHA))) + (Bitwise.band((JR.int32(Bitwise.bsl(JR.lget(f, :r), 16))), 0x00FF0000))) + (Bitwise.band((JR.int32(Bitwise.bsl(JR.lget(f, :g), 8))), 0x0000FF00))) + (Bitwise.band(JR.lget(f, :b), 0x000000FF)))})
-    end)
+    _ = this
+    JR.int32(JR.int32(JR.int32((Bitwise.band((JR.int32(Bitwise.bsl(p_alphaValue, 24))), JR.get(this, :ALPHA))) + (Bitwise.band((JR.int32(Bitwise.bsl(p_r, 16))), JR.int32(0x00FF0000)))) + (Bitwise.band((JR.int32(Bitwise.bsl(p_g, 8))), JR.int32(0x0000FF00)))) + (Bitwise.band(p_b, JR.int32(0x000000FF))))
   end
 
 
   def jm_get(this, p_alphaValue, p_color) when is_integer(p_alphaValue) and is_integer(p_color) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :alphaValue, p_alphaValue)
-      JR.lset(f, :color, p_color)
-        throw({:jreturn, JR.int32((Bitwise.band((JR.int32(Bitwise.bsl(JR.lget(f, :alphaValue), 24))), JR.get(this, :ALPHA))) + JR.lget(f, :color))})
-    end)
+    _ = this
+    JR.int32((Bitwise.band((JR.int32(Bitwise.bsl(p_alphaValue, 24))), JR.get(this, :ALPHA))) + p_color)
   end
 
 
   def jm_invert(this, p_color) when is_integer(p_color) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :color, p_color)
-        throw({:jreturn, Bitwise.bor((JR.int32(0xFFFFFF - JR.lget(f, :color))), JR.get(this, :ALPHA))})
-    end)
+    _ = this
+    Bitwise.bor((JR.int32(JR.int32(0xFFFFFF) - p_color)), JR.get(this, :ALPHA))
   end
 end
 

@@ -51,13 +51,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AllBinary
 
   def jm_shutdown(p_soundsFactoryInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :soundsFactoryInterface, p_soundsFactoryInterface)
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), AllBinaryMediaManagerShutdown.jstatic_instance(), "shutdown"])
-        AllBinaryMediaManager.jm_shutdown(JR.lget(f, :soundsFactoryInterface))
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.get(l_commonStrings, :START), AllBinaryMediaManagerShutdown.jstatic_instance(), "shutdown"])
+        AllBinaryMediaManager.jm_shutdown(p_soundsFactoryInterface)
     end)
   end
 end

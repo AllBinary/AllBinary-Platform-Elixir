@@ -18,6 +18,8 @@ defmodule BasicMenuInputProcessor do
 
   def jsuper(), do: PlayerGameInput
   def jinterfaces(), do: [BaseMotionGestureEventListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_onScrolledMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_setCanvas), do: MyCanvas
@@ -51,12 +53,9 @@ defmodule BasicMenuInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKeyEventList, p_gameKeyEventList)
-      JR.lset(f, :playerInputId, p_playerInputId)
-      JR.lset(f, :gameCanvas, p_gameCanvas)
-        PlayerGameInput.jinit(this, JR.lget(f, :gameKeyEventList), BasicArrayListD.jnew(), JR.lget(f, :playerInputId))
+        PlayerGameInput.jinit(this, p_gameKeyEventList, BasicArrayListD.jnew(), p_playerInputId)
         BasicMenuInputProcessor.jinitfields(this)
-        JR.put(this, :canvas, JR.lget(f, :gameCanvas))
+        JR.put(this, :canvas, p_gameCanvas)
     end)
   end
 
@@ -64,10 +63,8 @@ defmodule BasicMenuInputProcessor do
   def jm_onMotionGestureEvent(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
-        JR.call(JR.get(this, :motionGestureEventList), :jm_add, [JR.lget(f, :motionGestureEvent)])
+      _ = nil
+        JR.call(JR.get(this, :motionGestureEventList), :jm_add, [p_motionGestureEvent])
     end)
   end
 
@@ -75,9 +72,7 @@ defmodule BasicMenuInputProcessor do
   def jm_onScrolledMotionGestureEvent(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
+      _ = nil
         nil
     end)
   end
@@ -86,31 +81,21 @@ defmodule BasicMenuInputProcessor do
   def jm_setCanvas(this, p_canvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :canvas, p_canvas)
-        JR.put(this, :canvas, JR.lget(f, :canvas))
+      _ = nil
+        JR.put(this, :canvas, p_canvas)
     end)
   end
 
 
   def jm_getCanvas(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :canvas)})
-    end)
+    _ = this
+    JR.get(this, :canvas)
   end
 
 
   def jm_processInputList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

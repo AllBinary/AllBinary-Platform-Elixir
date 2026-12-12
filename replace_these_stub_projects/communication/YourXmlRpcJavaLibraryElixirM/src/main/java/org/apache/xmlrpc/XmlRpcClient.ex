@@ -6,6 +6,8 @@ defmodule XmlRpcClient do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [XmlRpcHandler]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -34,58 +36,37 @@ defmodule XmlRpcClient do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :url, p_url)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :url, URL.jnew(JR.lget(f, :url)))
+        JR.put(this, :url, URL.jnew(p_url))
     end)
   end
 
 
   def jm_getURL(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :url)})
-    end)
+    _ = this
+    JR.get(this, :url)
   end
 
 
   def jm_setBasicAuthentication(this, p_user, p_password) when (is_binary(p_user) or is_nil(p_user)) and (is_binary(p_password) or is_nil(p_password)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :user, p_user)
-      JR.lset(f, :password, p_password)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_execute(this, p_method, p_params) when (is_binary(p_method) or is_nil(p_method)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :method, p_method)
-      JR.lset(f, :params, p_params)
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
-    end)
+    _ = this
+    JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)
   end
 
 
   def jm_executeWithCrypt(this, p_method, p_params, p_cryptInterface) when (is_binary(p_method) or is_nil(p_method)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :method, p_method)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :cryptInterface, p_cryptInterface)
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
-    end)
+    _ = this
+    JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)
   end
 end
 

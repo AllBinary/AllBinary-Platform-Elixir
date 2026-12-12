@@ -6,6 +6,8 @@ defmodule AllBinaryMidletViewInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [MidletCompositeInterface, EmulatorViewInterface, DemoGameMidletEventListener, GameInitializedListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

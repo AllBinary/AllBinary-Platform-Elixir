@@ -17,6 +17,9 @@ defmodule MathData do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathData.jnew() end)
@@ -48,11 +51,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathData.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MathData.jstatic_instance()})
-    end)
+    MathData.jstatic_instance()
   end
 
 
@@ -68,10 +67,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathData.
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :EQUALS, JR.get(JR.lget(f, :commonSeps), :EQUALS))
-        JR.put(this, :MINUS, JR.get(JR.lget(f, :commonSeps), :DASH))
-        JR.put(this, :DIVIDE, JR.get(JR.lget(f, :commonSeps), :FORWARD_SLASH))
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.put(this, :EQUALS, JR.get(l_commonSeps, :EQUALS))
+        JR.put(this, :MINUS, JR.get(l_commonSeps, :DASH))
+        JR.put(this, :DIVIDE, JR.get(l_commonSeps, :FORWARD_SLASH))
         JR.put(this, :MULTIPLY, JR.get(CommonPhoneStrings.jm_getInstance(), :STAR))
     end)
   end

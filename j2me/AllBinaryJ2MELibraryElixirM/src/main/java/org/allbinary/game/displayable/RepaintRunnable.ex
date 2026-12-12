@@ -17,6 +17,8 @@ defmodule RepaintRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ARunnable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule RepaintRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :canvas, p_canvas)
       ARunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :canvas, JR.lget(f, :canvas))
+        JR.put(this, :canvas, p_canvas)
     end)
   end
 
@@ -64,9 +65,9 @@ defmodule RepaintRunnable do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-            JR.call(JR.lget(f, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :RUN), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            l_logUtil = LogUtil.jm_getInstance()
+            JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
         end
     end)
   end

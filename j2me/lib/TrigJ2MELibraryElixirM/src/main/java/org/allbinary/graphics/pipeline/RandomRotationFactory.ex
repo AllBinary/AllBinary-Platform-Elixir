@@ -17,6 +17,9 @@ defmodule RandomRotationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RandomRotationFactory.jnew() end)
@@ -51,37 +54,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RandomRot
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RandomRotationFactory.jstatic_instance()})
-    end)
+    RandomRotationFactory.jstatic_instance()
   end
 
 
   def jm_getInstanceList(this, p_vector, p_howMuch) when is_integer(p_howMuch) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :vector, p_vector)
-      JR.lset(f, :howMuch, p_howMuch)
-        JR.lset(f, :graphicsPipe, BasicGraphicsPipeline.jnew(JR.lget(f, :vector)))
-        JR.call(JR.lget(f, :graphicsPipe), :jm_createMatrix, [])
-        JR.call(JR.lget(f, :graphicsPipe), :jm_rotateToAngle, [JR.call(JR.get(this, :angleFactory), :jm_getAt, [JR.call(this, :jm_getNextRandomAngle, [JR.lget(f, :howMuch)])])])
-        throw({:jreturn, JR.call(JR.lget(f, :graphicsPipe), :jm_getMatrix, [])})
+      _ = nil
+        l_graphicsPipe = BasicGraphicsPipeline.jnew(p_vector)
+        JR.call(l_graphicsPipe, :jm_createMatrix, [])
+        JR.call(l_graphicsPipe, :jm_rotateToAngle, [JR.call(JR.get(this, :angleFactory), :jm_getAt, [JR.call(this, :jm_getNextRandomAngle, [p_howMuch])])])
+        throw({:jreturn, JR.call(l_graphicsPipe, :jm_getMatrix, [])})
     end)
   end
 
 
   def jm_getNextRandomAngle(this, p_howMuch) when is_integer(p_howMuch) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :howMuch, p_howMuch)
-        throw({:jreturn, JR.call(JR.get(this, :myRandomFactory), :jm_getNextInt, [JR.int32(JR.lget(f, :howMuch) * 10)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :myRandomFactory), :jm_getNextInt, [JR.int32(p_howMuch * 10)])
   end
 end
 

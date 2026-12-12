@@ -5,6 +5,9 @@ defmodule PaintableForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ABCustomForm
+  def jstatic_method?(:jm_getNullPaintableForm, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -35,8 +38,7 @@ def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE
 
   def jm_getNullPaintableForm() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (PaintableForm.jstatic_NULL_PAINTABLE_FORM() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             PaintableForm.jstatic_set_NULL_PAINTABLE_FORM(PaintableForm.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.anew(0, nil), JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
         end
@@ -55,11 +57,7 @@ def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :items, p_items)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ABCustomForm.jinit(this, JR.lget(f, :title), JR.lget(f, :items), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ABCustomForm.jinit(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
         PaintableForm.jinitfields(this)
         JR.call(this, :jm_setSelectedIndex, [0])
     end)
@@ -69,26 +67,19 @@ def jstatic_NULL_PAINTABLE_FORM(), do: JR.static_get(__MODULE__, :NULL_PAINTABLE
   def jm_init(this, p_rectangle, p_formType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :formType, p_formType)
-        JR.put(this, :rectangle, JR.lget(f, :rectangle))
-        JR.lset(f, :point, JR.call(JR.get(this, :rectangle), :jm_getPoint, []))
-        JR.put(this, :x, JR.call(JR.lget(f, :point), :jm_getX, []))
-        JR.put(this, :y, JR.call(JR.lget(f, :point), :jm_getY, []))
-        JR.put(this, :formType, JR.lget(f, :formType))
+      _ = nil
+        JR.put(this, :rectangle, p_rectangle)
+        l_point = JR.call(JR.get(this, :rectangle), :jm_getPoint, [])
+        JR.put(this, :x, JR.call(l_point, :jm_getX, []))
+        JR.put(this, :y, JR.call(l_point, :jm_getY, []))
+        JR.put(this, :formType, p_formType)
     end)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :rectangle), :jm_getWidth, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :rectangle), :jm_getWidth, [])
   end
 end
 

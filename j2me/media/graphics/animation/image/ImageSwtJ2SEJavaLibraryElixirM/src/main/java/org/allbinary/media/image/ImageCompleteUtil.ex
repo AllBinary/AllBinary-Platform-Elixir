@@ -50,21 +50,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageComp
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCompleteUtil.jstatic_instance()})
-    end)
+    ImageCompleteUtil.jstatic_instance()
   end
 
 
   def jm_waitForImage(this, p_image, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :name, p_name)
+      _ = nil
         nil
     end)
   end

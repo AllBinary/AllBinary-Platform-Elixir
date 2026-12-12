@@ -17,6 +17,8 @@ defmodule ArtificialIntelligenceInterfaceFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,9 +28,6 @@ defmodule ArtificialIntelligenceInterfaceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
       throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
     end)
   end

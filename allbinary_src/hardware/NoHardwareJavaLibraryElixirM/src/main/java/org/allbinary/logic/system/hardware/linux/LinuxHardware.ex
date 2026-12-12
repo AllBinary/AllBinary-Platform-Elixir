@@ -18,6 +18,8 @@ defmodule LinuxHardware do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HardwareInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_compareTo), do: HardwareInterface
   def jparam_type(:jm_difference), do: HardwareInterface
   def jparam_type(:jm_isNextHardware), do: String
@@ -57,9 +59,7 @@ defmodule LinuxHardware do
   def jm_getMultimedia(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -68,9 +68,7 @@ defmodule LinuxHardware do
   def jm_getBridge(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -79,9 +77,7 @@ defmodule LinuxHardware do
   def jm_getCpu(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -90,9 +86,7 @@ defmodule LinuxHardware do
   def jm_getEthernet(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -101,9 +95,7 @@ defmodule LinuxHardware do
   def jm_getFireWire(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -112,9 +104,7 @@ defmodule LinuxHardware do
   def jm_getHardDriveController(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -123,9 +113,7 @@ defmodule LinuxHardware do
   def jm_getHardDrive(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -134,9 +122,7 @@ defmodule LinuxHardware do
   def jm_getMachineAccessControlAddress(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -145,9 +131,7 @@ defmodule LinuxHardware do
   def jm_getMonitor(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -156,9 +140,7 @@ defmodule LinuxHardware do
   def jm_getUsb(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -167,9 +149,7 @@ defmodule LinuxHardware do
   def jm_getVideo(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -178,54 +158,33 @@ defmodule LinuxHardware do
   def jm_getComponent(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_compareTo(this, p_hardwareInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hardwareInterface, p_hardwareInterface)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_difference(this, p_hardwareInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hardwareInterface, p_hardwareInterface)
-        throw({:jreturn, JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)})
-    end)
+    _ = this
+    JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)
   end
 
 
   def jm_isNextHardware(this, p_nextLine) when (is_binary(p_nextLine) or is_nil(p_nextLine)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :nextLine, p_nextLine)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

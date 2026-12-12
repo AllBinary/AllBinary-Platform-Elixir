@@ -17,6 +17,9 @@ defmodule TouchButtonsPaintableCompositeFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,13 +48,7 @@ defmodule TouchButtonsPaintableCompositeFactory do
 
 
   def jm_getInstance(p_inputMappingInterface, p_basicColor) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputMappingInterface, p_inputMappingInterface)
-      JR.lset(f, :basicColor, p_basicColor)
-        throw({:jreturn, TouchButtonsPaintableComposite.jnew(JR.lget(f, :inputMappingInterface), JR.lget(f, :basicColor))})
-    end)
+    TouchButtonsPaintableComposite.jnew(p_inputMappingInterface, p_basicColor)
   end
 end
 

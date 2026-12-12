@@ -17,6 +17,8 @@ defmodule VelocityBehaviorBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,11 +49,7 @@ defmodule VelocityBehaviorBase do
   def jm_reduce(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-      JR.lset(f, :denominator, p_denominator)
+      _ = nil
         nil
     end)
   end
@@ -60,11 +58,7 @@ defmodule VelocityBehaviorBase do
   def jm_reduceX(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-      JR.lset(f, :denominator, p_denominator)
+      _ = nil
         nil
     end)
   end
@@ -73,11 +67,7 @@ defmodule VelocityBehaviorBase do
   def jm_reduceY(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-      JR.lset(f, :denominator, p_denominator)
+      _ = nil
         nil
     end)
   end

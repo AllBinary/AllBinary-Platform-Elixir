@@ -17,6 +17,8 @@ defmodule UpDownVectorAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -48,12 +50,10 @@ defmodule UpDownVectorAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         UpDownVectorAI.jinitfields(this)
-        JR.lset(f, :velocityInterfaceCompositeInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.put(this, :velocityInterface, JR.call(JR.lget(f, :velocityInterfaceCompositeInterface), :jm_getVelocityProperties, []))
+        l_velocityInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        JR.put(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
         JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
     end)
   end
@@ -64,22 +64,21 @@ defmodule UpDownVectorAI do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :y, (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getHeight, []) * 270))
+        l_y = (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getHeight, []) * 270)
         if (JR.get(this, :index) < 5) do
             JR.lset(f, :basicDecimal, JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []))
             JR.call(JR.lget(f, :basicDecimal), :jm_setint, [0])
-            JR.call(JR.lget(f, :basicDecimal), :jm_addint, [JR.lget(f, :y)])
+            JR.call(JR.lget(f, :basicDecimal), :jm_addint, [l_y])
             JR.postinc(this, :index, 1)
         else
             if (JR.get(this, :index) < 10) do
             JR.lset(f, :basicDecimal, JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []))
             JR.call(JR.lget(f, :basicDecimal), :jm_setint, [0])
-            JR.call(JR.lget(f, :basicDecimal), :jm_subtractint, [JR.lget(f, :y)])
+            JR.call(JR.lget(f, :basicDecimal), :jm_subtractint, [l_y])
             JR.postinc(this, :index, 1)
         else
             JR.put(this, :index, 0)
-            JR.call(this, :jm_processAI, [JR.lget(f, :allBinaryLayerManager)])
+            JR.call(this, :jm_processAI, [p_allBinaryLayerManager])
         end
         end
     end)

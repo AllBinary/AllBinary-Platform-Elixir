@@ -17,6 +17,8 @@ defmodule TextInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setText), do: String
   def jparam_type(_), do: nil
 
@@ -27,8 +29,6 @@ defmodule TextInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :textChangeListener, p_textChangeListener)
       throw({:jexception, JR.exception("AbstractMethodError", "setTextWithOnMeasure")})
     end)
   end
@@ -49,7 +49,6 @@ defmodule TextInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :text, p_text)
       throw({:jexception, JR.exception("AbstractMethodError", "setText")})
     end)
   end

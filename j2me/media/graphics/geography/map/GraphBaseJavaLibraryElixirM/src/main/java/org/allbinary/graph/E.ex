@@ -5,6 +5,8 @@ defmodule E do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_e(), do: JR.static_get(__MODULE__, :e, fn -> E.jnew() end)
@@ -35,12 +37,8 @@ def jstatic_e(), do: JR.static_get(__MODULE__, :e, fn -> E.jnew() end)
 
 
   def jm_newInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, E.jstatic_e()})
-    end)
+    _ = this
+    E.jstatic_e()
   end
 end
 

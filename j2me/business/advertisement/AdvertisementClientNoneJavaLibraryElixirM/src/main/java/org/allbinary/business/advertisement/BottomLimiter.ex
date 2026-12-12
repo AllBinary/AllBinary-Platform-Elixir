@@ -17,6 +17,9 @@ defmodule BottomLimiter do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLimiter.jnew() end)
@@ -44,11 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLim
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BottomLimiter.jstatic_instance()})
-    end)
+    BottomLimiter.jstatic_instance()
   end
 
 
@@ -72,12 +71,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLim
   def jm_init(this, p_lower, p_higher) when is_integer(p_lower) and is_integer(p_higher) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lower, p_lower)
-      JR.lset(f, :higher, p_higher)
-        JR.put(this, :lower, JR.lget(f, :lower))
-        JR.put(this, :higher, JR.lget(f, :higher))
+      _ = nil
+        JR.put(this, :lower, p_lower)
+        JR.put(this, :higher, p_higher)
     end)
   end
 
@@ -85,37 +81,28 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BottomLim
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.lset(f, :gameAdState, JR.call(GameAdStateFactory.jm_getInstance(), :jm_getCurrentInstance, []))
-        if JR.call(JR.lget(f, :gameAdState), :jm_isShowingAt, []) do
+      _ = nil
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        l_gameAdState = JR.call(GameAdStateFactory.jm_getInstance(), :jm_getCurrentInstance, [])
+        if JR.call(l_gameAdState, :jm_isShowingAt, []) do
             JR.put(this, :deltaY, JR.get(this, :higher))
         else
             JR.put(this, :deltaY, JR.get(this, :lower))
         end
-        JR.put(this, :bottom, (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.get(this, :deltaY)))
+        JR.put(this, :bottom, (JR.call(l_displayInfo, :jm_getLastHeight, []) - JR.get(this, :deltaY)))
     end)
   end
 
 
   def jm_getDeltaY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :deltaY)})
-    end)
+    _ = this
+    JR.get(this, :deltaY)
   end
 
 
   def jm_getBottom(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :bottom)})
-    end)
+    _ = this
+    JR.get(this, :bottom)
   end
 end
 

@@ -17,6 +17,8 @@ defmodule HorizontalItemIndexDx do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ItemIndexDx
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,25 +47,16 @@ defmodule HorizontalItemIndexDx do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :scrollCurrentSelectionForm, p_scrollCurrentSelectionForm)
       ItemIndexDx.jinit(this)
       jinitfields(this)
-        JR.put(this, :scrollCurrentSelectionForm, JR.lget(f, :scrollCurrentSelectionForm))
+        JR.put(this, :scrollCurrentSelectionForm, p_scrollCurrentSelectionForm)
     end)
   end
 
 
   def jm_getDx(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        throw({:jreturn, JR.call(JR.get(this, :scrollCurrentSelectionForm), :jm_getXHorizontalForm, [JR.lget(f, :index), JR.lget(f, :item), JR.lget(f, :dx), JR.lget(f, :dy)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :scrollCurrentSelectionForm), :jm_getXHorizontalForm, [p_index, p_item, p_dx, p_dy])
   end
 
   def jm_getDx(this, a1, a2, a3, a4), do: JR.scall(ItemIndexDx, :jm_getDx, [this, a1, a2, a3, a4])

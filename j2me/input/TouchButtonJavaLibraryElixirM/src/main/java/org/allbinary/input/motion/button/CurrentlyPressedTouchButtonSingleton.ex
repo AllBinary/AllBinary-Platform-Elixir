@@ -17,6 +17,9 @@ defmodule CurrentlyPressedTouchButtonSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_remove), do: TouchButtonInput
   def jparam_type(:jm_contains), do: TouchButtonInput
   def jparam_type(:jm_add), do: TouchButtonInput
@@ -41,11 +44,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Currently
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CurrentlyPressedTouchButtonSingleton.jstatic_instance()})
-    end)
+    CurrentlyPressedTouchButtonSingleton.jstatic_instance()
   end
 
 
@@ -67,66 +66,40 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Currently
 
 
   def jm_size(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_size, [])
   end
 
 
   def jm_removeAt(this, p_index) when is_integer(p_index) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_removeAt, [JR.lget(f, :index)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_removeAt, [p_index])
   end
 
 
   def jm_remove(this, p_touchButtonInput) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touchButtonInput, p_touchButtonInput)
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :touchButtonInput)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_remove, [p_touchButtonInput])
   end
 
 
   def jm_get(this, p_index) when is_integer(p_index) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        throw({:jreturn, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))})
-    end)
+    _ = this
+    JR.aget(JR.get(JR.get(this, :list), :objectArray), p_index)
   end
 
 
   def jm_contains(this, p_touchButtonInput) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touchButtonInput, p_touchButtonInput)
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :touchButtonInput)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_contains, [p_touchButtonInput])
   end
 
 
   def jm_add(this, p_touchButtonInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touchButtonInput, p_touchButtonInput)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :touchButtonInput)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_touchButtonInput])
     end)
   end
 end

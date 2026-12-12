@@ -18,6 +18,8 @@ defmodule GameScrollMenuPaintable do
 
   def jsuper(), do: BasicGameDemoPaintable
   def jinterfaces(), do: [ColorChangeListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_setColor), do: BasicColor
   def jparam_type(_), do: nil
@@ -46,13 +48,9 @@ defmodule GameScrollMenuPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :mainDemoStatePaintable, p_mainDemoStatePaintable)
-      JR.lset(f, :ownershipPaintable, p_ownershipPaintable)
-      JR.lset(f, :helpPaintableInterface, p_helpPaintableInterface)
-      JR.lset(f, :basicColor, p_basicColor)
-        BasicGameDemoPaintable.jinit(this, JR.lget(f, :mainDemoStatePaintable), JR.lget(f, :ownershipPaintable), JR.lget(f, :helpPaintableInterface))
+        BasicGameDemoPaintable.jinit(this, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface)
         GameScrollMenuPaintable.jinitfields(this)
-        JR.call(this, :jm_setColor, [JR.lget(f, :basicColor)])
+        JR.call(this, :jm_setColor, [p_basicColor])
         JR.call(ColorChangeEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
   end
@@ -61,9 +59,7 @@ defmodule GameScrollMenuPaintable do
   def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :state, p_state)
+      _ = nil
         JR.call(this, :jm_setCurrentStatePaintable, [JR.call(this, :jm_getMainDemoStatePaintable, [])])
     end)
   end
@@ -74,9 +70,7 @@ defmodule GameScrollMenuPaintable do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         nil
     end)
   end
@@ -87,22 +81,24 @@ defmodule GameScrollMenuPaintable do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.lset(f, :mainGameDemoStatePaintable, JR.call(this, :jm_getMainDemoStatePaintable, []))
-        JR.lset(f, :formPaintable, JR.call(JR.lget(f, :mainGameDemoStatePaintable), :jm_getMenuPaintableInterface, []))
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :formPaintable), :jm_getForm, []))
-        JR.call(JR.call(JR.lget(f, :mainGameDemoStatePaintable), :jm_getOwnershipPaintableInterface, []), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
-        JR.call(JR.lget(f, :scrollSelectionForm), :jm_setButtonBasicColor, [JR.lget(f, :basicColor)])
+        l_mainGameDemoStatePaintable = JR.call(this, :jm_getMainDemoStatePaintable, [])
+        l_formPaintable = JR.call(l_mainGameDemoStatePaintable, :jm_getMenuPaintableInterface, [])
+        l_scrollSelectionForm = JR.call(l_formPaintable, :jm_getForm, [])
+        JR.call(JR.call(l_mainGameDemoStatePaintable, :jm_getOwnershipPaintableInterface, []), :jm_setBasicColorP, [p_basicColor])
+        JR.call(l_scrollSelectionForm, :jm_setButtonBasicColor, [p_basicColor])
         JR.lset(f, :item, nil)
         JR.lset(f, :stringComponent, nil)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :scrollSelectionForm), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :item, JR.call(JR.lget(f, :scrollSelectionForm), :jm_get, [JR.lget(f, :index)]))
+        (jloop_n66621 = fn jloop_n66621, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :item, JR.call(l_scrollSelectionForm, :jm_get, [l_index]))
             JR.lset(f, :stringComponent, JR.call(JR.lget(f, :item), :jm_getLabelStringComponent, []))
             if (JR.lget(f, :stringComponent) != nil) do
-                JR.call(JR.lget(f, :stringComponent), :jm_setForegroundBasicColor, [JR.lget(f, :basicColor)])
+                JR.call(JR.lget(f, :stringComponent), :jm_setForegroundBasicColor, [p_basicColor])
             end
-        end)
+            jloop_n66621.(jloop_n66621, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66621.(jloop_n66621, JR.int32(JR.call(l_scrollSelectionForm, :jm_size, []) - 1)))
     end)
   end
 end

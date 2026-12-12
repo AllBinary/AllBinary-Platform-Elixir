@@ -17,6 +17,9 @@ defmodule ForcedLogUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_log, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,14 +51,12 @@ defmodule ForcedLogUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :message, p_message)
-      JR.lset(f, :anyType, p_anyType)
         try do
-            throw({:jexception, JR.exception("Exception", JR.lget(f, :message))})
+            throw({:jexception, JR.exception("Exception", p_message)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            PreLogUtil.jm_putOE(JR.get(CommonStrings.jm_getInstance(), :EXCEPTION), JR.lget(f, :anyType), "log", JR.lget(f, :e))
+            PreLogUtil.jm_putOE(JR.get(CommonStrings.jm_getInstance(), :EXCEPTION), p_anyType, "log", JR.lget(f, :e))
         end
     end)
   end

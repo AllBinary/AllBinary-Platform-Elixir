@@ -17,6 +17,8 @@ defmodule DesktopGameInputMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PCGameInputMapping
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,12 +47,8 @@ defmodule DesktopGameInputMapping do
 
 
   def jm_getDefault(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(DesktopDefaultGameInputMapping.jnew(), :jm_getInputMapping, [])})
-    end)
+    _ = this
+    JR.call(DesktopDefaultGameInputMapping.jnew(), :jm_getInputMapping, [])
   end
 end
 

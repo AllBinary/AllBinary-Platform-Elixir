@@ -17,6 +17,8 @@ defmodule CustomGravityConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicConstantVelocityMovement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -48,11 +50,9 @@ defmodule CustomGravityConstantVelocityMovement do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :customGravity, p_customGravity)
-        BasicConstantVelocityMovement.jinit(this, JR.lget(f, :speedBasicDecimal), VelocityProperties.jnew(JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, [])), JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, []))))
+        BasicConstantVelocityMovement.jinit(this, p_speedBasicDecimal, VelocityProperties.jnew(JR.int32(JR.call(p_speedBasicDecimal, :jm_getUnscaled, [])), JR.int32(JR.call(p_speedBasicDecimal, :jm_getUnscaled, []))))
         CustomGravityConstantVelocityMovement.jinitfields(this)
-        JR.put(this, :customGravity, JR.lget(f, :customGravity))
+        JR.put(this, :customGravity, p_customGravity)
     end)
   end
 
@@ -60,13 +60,11 @@ defmodule CustomGravityConstantVelocityMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
+      _ = nil
+        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, p_layer])
         JR.call(JR.get(this, :gravityUtil), :jm_process, [JR.call(this, :jm_getVelocityProperties, []), JR.get(this, :customGravity)])
-        JR.lset(f, :velocityProperties, JR.call(this, :jm_getVelocityProperties, []))
-        JR.call(JR.lget(f, :velocityProperties), :jm_limitMaxYForwardVelocity, [])
+        l_velocityProperties = JR.call(this, :jm_getVelocityProperties, [])
+        JR.call(l_velocityProperties, :jm_limitMaxYForwardVelocity, [])
     end)
   end
 end

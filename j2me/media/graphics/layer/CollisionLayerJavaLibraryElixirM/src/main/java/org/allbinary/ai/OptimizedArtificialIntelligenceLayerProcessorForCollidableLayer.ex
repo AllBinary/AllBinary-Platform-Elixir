@@ -17,6 +17,8 @@ defmodule OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LayerProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -53,13 +55,9 @@ defmodule OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer do
   def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :artificialIntelligenceCompositeInterface, JR.lget(f, :layerInterface))
-        JR.call(JR.call(JR.lget(f, :artificialIntelligenceCompositeInterface), :jm_getArtificialIntelligenceInterface, []), :jm_processAI, [JR.lget(f, :allBinaryLayerManager)])
+      _ = nil
+        l_artificialIntelligenceCompositeInterface = p_layerInterface
+        JR.call(JR.call(l_artificialIntelligenceCompositeInterface, :jm_getArtificialIntelligenceInterface, []), :jm_processAI, [p_allBinaryLayerManager])
     end)
   end
 
@@ -69,10 +67,8 @@ defmodule OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer do
   def jm_isProcessorLayer(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if JR.call(JR.lget(f, :layerInterface), :jm_implmentsArtificialIntelligenceCompositeInterface, []) do
+      _ = nil
+        if JR.call(p_layerInterface, :jm_implmentsArtificialIntelligenceCompositeInterface, []) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

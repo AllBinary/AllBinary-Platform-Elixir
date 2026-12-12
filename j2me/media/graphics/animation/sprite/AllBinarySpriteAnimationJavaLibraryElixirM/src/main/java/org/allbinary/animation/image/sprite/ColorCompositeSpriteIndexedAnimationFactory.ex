@@ -18,6 +18,8 @@ defmodule ColorCompositeSpriteIndexedAnimationFactory do
 
   def jsuper(), do: BaseImageAnimationFactory
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceAnimation), do: Animation
   def jparam_type(_), do: nil
 
@@ -49,14 +51,9 @@ defmodule ColorCompositeSpriteIndexedAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :basicColorArray, p_basicColorArray)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        BaseImageAnimationFactory.jinit(this, JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.lget(f, :width), JR.lget(f, :height), 0, 0, JR.lget(f, :animationBehaviorFactory))
+        BaseImageAnimationFactory.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_width, p_height, 0, 0, p_animationBehaviorFactory)
         ColorCompositeSpriteIndexedAnimationFactory.jinitfields(this)
-        JR.put(this, :basicColorArray, JR.lget(f, :basicColorArray))
+        JR.put(this, :basicColorArray, p_basicColorArray)
     end)
   end
 
@@ -64,11 +61,9 @@ defmodule ColorCompositeSpriteIndexedAnimationFactory do
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        JR.lset(f, :sprite, JR.call(JR.get(this, :animationFactorySpriteScaleUtil), :jm_createImage, [JR.call(this, :jm_getImage, []), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)]))
-        throw({:jreturn, SpriteIndexedAnimation.jnew(JR.lget(f, :sprite), JR.call(this, :jm_getImage, []), JR.get(this, :basicColorArray), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+      _ = nil
+        l_sprite = JR.call(JR.get(this, :animationFactorySpriteScaleUtil), :jm_createImage, [JR.call(this, :jm_getImage, []), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)])
+        throw({:jreturn, SpriteIndexedAnimation.jnew(l_sprite, JR.call(this, :jm_getImage, []), JR.get(this, :basicColorArray), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
     end)
   end
 
@@ -76,13 +71,8 @@ defmodule ColorCompositeSpriteIndexedAnimationFactory do
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        throw({:jreturn, JR.call(this, :jm_getInstance, [0])})
-    end)
+    _ = this
+    JR.call(this, :jm_getInstance, [0])
   end
 end
 

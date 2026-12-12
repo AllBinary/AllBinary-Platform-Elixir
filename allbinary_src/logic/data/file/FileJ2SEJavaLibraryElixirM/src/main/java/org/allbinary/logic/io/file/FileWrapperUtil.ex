@@ -17,6 +17,10 @@ defmodule FileWrapperUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_wrapFiles, 1), do: true
+  def jstatic_method?(:jm_wrapFile, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,14 +52,16 @@ defmodule FileWrapperUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :files, p_files)
         try do
-            JR.lset(f, :abFileArray, JR.anew(JR.alength(JR.lget(f, :files)), nil))
-            JR.lset(f, :index, JR.int32(JR.alength(JR.lget(f, :files)) - 1))
-            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                JR.aset(JR.lget(f, :abFileArray), JR.lget(f, :index), AbFile.jnew(JR.aget(JR.lget(f, :files), JR.lget(f, :index))))
-            end)
-            throw({:jreturn, JR.lget(f, :abFileArray)})
+            l_abFileArray = JR.anew(JR.alength(p_files), nil)
+            (jloop_n65763 = fn jloop_n65763, l_index ->
+              if (l_index >= 0) do
+                JR.aset(l_abFileArray, l_index, AbFile.jnew(JR.aget(p_files, l_index)))
+                jloop_n65763.(jloop_n65763, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n65763.(jloop_n65763, JR.int32(JR.alength(p_files) - 1)))
+            throw({:jreturn, l_abFileArray})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -70,9 +76,8 @@ defmodule FileWrapperUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :file, p_file)
         try do
-            throw({:jreturn, AbFile.jnew(JR.lget(f, :file))})
+            throw({:jreturn, AbFile.jnew(p_file)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

@@ -17,6 +17,8 @@ defmodule AdjustedVectorAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: VectorAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,15 +49,10 @@ defmodule AdjustedVectorAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :currentPoints, p_currentPoints)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        VectorAnimation.jinit(this, JR.lget(f, :currentPoints), JR.lget(f, :basicColor), JR.lget(f, :animationBehavior))
+        VectorAnimation.jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
         AdjustedVectorAnimation.jinitfields(this)
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -63,12 +60,8 @@ defmodule AdjustedVectorAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.scall(VectorAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
+      _ = nil
+        JR.scall(VectorAnimation, :jm_paintXY, [this, p_graphics, JR.int32(p_x + JR.get(this, :dx)), JR.int32(p_y + JR.get(this, :dy))])
     end)
   end
 

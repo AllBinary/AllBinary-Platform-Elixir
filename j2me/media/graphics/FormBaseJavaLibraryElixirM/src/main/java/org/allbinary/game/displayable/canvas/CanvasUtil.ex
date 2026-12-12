@@ -17,6 +17,9 @@ defmodule CanvasUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getKeyName, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,24 +55,22 @@ defmodule CanvasUtil do
 
   def jm_getKeyName(p_key) when is_integer(p_key) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        JR.lset(f, :commonPhoneStrings, CommonPhoneStrings.jm_getInstance())
-        if (JR.lget(f, :key) == MidpCanvas.jstatic_UP()) do
-            throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :UP)})
+      _ = nil
+        l_commonPhoneStrings = CommonPhoneStrings.jm_getInstance()
+        if (p_key == MidpCanvas.jstatic_UP()) do
+            throw({:jreturn, JR.get(l_commonPhoneStrings, :UP)})
         else
-            if (JR.lget(f, :key) == MidpCanvas.jstatic_DOWN()) do
-            throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :DOWN)})
+            if (p_key == MidpCanvas.jstatic_DOWN()) do
+            throw({:jreturn, JR.get(l_commonPhoneStrings, :DOWN)})
         else
-            if (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT()) do
-            throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :RIGHT)})
+            if (p_key == MidpCanvas.jstatic_RIGHT()) do
+            throw({:jreturn, JR.get(l_commonPhoneStrings, :RIGHT)})
         else
-            if (JR.lget(f, :key) == MidpCanvas.jstatic_LEFT()) do
-            throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :LEFT)})
+            if (p_key == MidpCanvas.jstatic_LEFT()) do
+            throw({:jreturn, JR.get(l_commonPhoneStrings, :LEFT)})
         else
-            if (JR.lget(f, :key) == MidpCanvas.jstatic_FIRE()) do
-            throw({:jreturn, JR.get(JR.lget(f, :commonPhoneStrings), :FIRE)})
+            if (p_key == MidpCanvas.jstatic_FIRE()) do
+            throw({:jreturn, JR.get(l_commonPhoneStrings, :FIRE)})
         end
         end
         end

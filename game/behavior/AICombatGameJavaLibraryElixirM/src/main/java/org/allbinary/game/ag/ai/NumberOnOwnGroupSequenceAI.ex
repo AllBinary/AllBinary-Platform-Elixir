@@ -17,6 +17,8 @@ defmodule NumberOnOwnGroupSequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SequenceAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -46,13 +48,9 @@ defmodule NumberOnOwnGroupSequenceAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :numberOnSameTeam, p_numberOnSameTeam)
-      JR.lset(f, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        SequenceAI.jinit(this, JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        SequenceAI.jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
         NumberOnOwnGroupSequenceAI.jinitfields(this)
-        JR.put(this, :numberOnSameTeam, JR.lget(f, :numberOnSameTeam))
+        JR.put(this, :numberOnSameTeam, p_numberOnSameTeam)
     end)
   end
 
@@ -60,18 +58,16 @@ defmodule NumberOnOwnGroupSequenceAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :layerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :index, JR.call(this, :jm_getIndex, []))
-        if (JR.alength(JR.get(this, :numberOnSameTeam)) > JR.lget(f, :index)) do
-            JR.lset(f, :size, JR.call(GroupLayerManagerListener.jm_getInstance(), :jm_getGroupSizeFromInterface, [JR.lget(f, :layerInterface)]))
-            if (JR.call(JR.aget(JR.get(this, :numberOnSameTeam), JR.lget(f, :index)), :jm_intValue, []) > JR.lget(f, :size)) do
+      _ = nil
+        l_layerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        l_index = JR.call(this, :jm_getIndex, [])
+        if (JR.alength(JR.get(this, :numberOnSameTeam)) > l_index) do
+            l_size = JR.call(GroupLayerManagerListener.jm_getInstance(), :jm_getGroupSizeFromInterface, [l_layerInterface])
+            if (JR.call(JR.aget(JR.get(this, :numberOnSameTeam), l_index), :jm_intValue, []) > l_size) do
                 JR.call(this, :jm_next, [])
             end
         end
-        JR.scall(SequenceAI, :jm_processAI, [this, JR.lget(f, :allBinaryLayerManager)])
+        JR.scall(SequenceAI, :jm_processAI, [this, p_allBinaryLayerManager])
     end)
   end
 end

@@ -57,12 +57,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_open(this, p_format, p_data, p_offset, p_bufferSize) when is_integer(p_offset) and is_integer(p_bufferSize) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :format, p_format)
-      JR.lset(f, :data, p_data)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :bufferSize, p_bufferSize)
+      _ = nil
         nil
     end)
   end
@@ -71,40 +66,28 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_open(this, p_stream) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stream, p_stream)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getFrameLength(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getMicrosecondLength(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_setFramePosition(this, p_frames) when is_integer(p_frames) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :frames, p_frames)
+      _ = nil
         nil
     end)
   end
@@ -113,9 +96,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_setMicrosecondPosition(this, p_microseconds) when is_integer(p_microseconds) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :microseconds, p_microseconds)
+      _ = nil
         nil
     end)
   end
@@ -124,10 +105,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_setLoopPoints(this, p_start, p_end) when is_integer(p_start) and is_integer(p_end) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :start, p_start)
-      JR.lset(f, :end, p_end)
+      _ = nil
         nil
     end)
   end
@@ -136,9 +114,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_loop(this, p_count) when is_integer(p_count) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :count, p_count)
+      _ = nil
         nil
     end)
   end
@@ -147,8 +123,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_drain(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -157,8 +132,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_flush(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -167,8 +141,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_start(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -177,118 +150,76 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_stop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isRunning(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_isActive(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getFormat(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullAudioFormat.jstatic_NULL_AUDIO_FORMAT()})
-    end)
+    _ = this
+    NullAudioFormat.jstatic_NULL_AUDIO_FORMAT()
   end
 
 
   def jm_getBufferSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_available(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getFramePosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getLongFramePosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getMicrosecondPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0.0})
-    end)
+    _ = this
+    0.0
   end
 
 
   def jm_getLineInfo(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, Info.jnew(JR.class_name(this), NullAudioFormat.jstatic_NULL_AUDIO_FORMAT())})
-    end)
+    _ = this
+    Info.jnew(JR.class_name(this), NullAudioFormat.jstatic_NULL_AUDIO_FORMAT())
   end
 
 
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -297,61 +228,40 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isOpen(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getControls(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.anew(0, nil)})
-    end)
+    _ = this
+    JR.anew(0, nil)
   end
 
 
   def jm_isControlSupported(this, p_control) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :control, p_control)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getControl(this, p_control) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :control, p_control)
-        throw({:jreturn, NullClip.jstatic_NULL_CONTROL()})
-    end)
+    _ = this
+    NullClip.jstatic_NULL_CONTROL()
   end
 
 
   def jm_addLineListener(this, p_listener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :listener, p_listener)
+      _ = nil
         nil
     end)
   end
@@ -360,9 +270,7 @@ def jstatic_NULL_CONTROL(), do: JR.static_get(__MODULE__, :NULL_CONTROL, fn -> N
   def jm_removeLineListener(this, p_listener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :listener, p_listener)
+      _ = nil
         nil
     end)
   end

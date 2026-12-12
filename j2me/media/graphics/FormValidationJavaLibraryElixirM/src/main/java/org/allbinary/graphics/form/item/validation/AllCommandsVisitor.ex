@@ -17,7 +17,9 @@ defmodule AllCommandsVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Visitor
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -52,13 +54,8 @@ defmodule AllCommandsVisitor do
 
 
   def jm_visit(this, p_anyType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
-    end)
+    _ = this
+    JR.get(BooleanFactory.jm_getInstance(), :TRUE)
   end
 end
 

@@ -17,6 +17,9 @@ defmodule SimpleWeaponLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: WeaponLayer
+  def jstatic_method?(:jm_createDestroyed, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -34,11 +37,7 @@ defmodule SimpleWeaponLayer do
 
 
   def jm_createDestroyed() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_getProcedural, [JR.get(ExplosionResources.jm_getInstance(), :THIRD_EXPLOSION_RESOURCE)]), :jm_getInstanceAnimation, [JR.call(NullIndexedAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])])})
-    end)
+    JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_getProcedural, [JR.get(ExplosionResources.jm_getInstance(), :THIRD_EXPLOSION_RESOURCE)]), :jm_getInstanceAnimation, [JR.call(NullIndexedAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])])
   end
 
 
@@ -52,15 +51,7 @@ defmodule SimpleWeaponLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :multiPlayerType, p_multiPlayerType)
-      JR.lset(f, :movement, p_movement)
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :destroyedAnimationInterface, p_destroyedAnimationInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        WeaponLayer.jinit(this, JR.lget(f, :name), JR.lget(f, :remoteInfo), JR.lget(f, :multiPlayerType), JR.lget(f, :movement), JR.lget(f, :animationInterface), JR.lget(f, :destroyedAnimationInterface), JR.lget(f, :rectangle), JR.lget(f, :viewPosition))
+        WeaponLayer.jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
         SimpleWeaponLayer.jinitfields(this)
         JR.call(this, :jm_setCollidableInferface, [CollidableWeaponBehavior.jnew(true)])
     end)

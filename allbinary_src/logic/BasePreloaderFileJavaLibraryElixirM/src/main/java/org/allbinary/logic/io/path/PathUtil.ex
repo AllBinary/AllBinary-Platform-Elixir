@@ -18,6 +18,9 @@ defmodule PathUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getExtensionWithAbFilePath), do: AbFilePath
   def jparam_type(:jm_getExtensionWithAbPath), do: AbPath
   def jparam_type(:jm_getWithoutExtensionWithAbFilePath), do: AbFilePath
@@ -53,11 +56,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PathUtil.jstatic_instance()})
-    end)
+    PathUtil.jstatic_instance()
   end
 
 
@@ -79,46 +78,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
 
 
   def jm_getExtensionWithAbFilePath(this, p_abFilePath) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abFilePath, p_abFilePath)
-        throw({:jreturn, JR.call(JR.get(this, :abPathData), :jm_getExtension, [JR.call(JR.lget(f, :abFilePath), :jm_toString, [])])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :abPathData), :jm_getExtension, [JR.call(p_abFilePath, :jm_toString, [])])
   end
 
 
   def jm_getExtensionWithAbPath(this, p_abPath) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abPath, p_abPath)
-        throw({:jreturn, JR.call(JR.get(this, :abPathData), :jm_getExtension, [JR.call(JR.lget(f, :abPath), :jm_toString, [])])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :abPathData), :jm_getExtension, [JR.call(p_abPath, :jm_toString, [])])
   end
 
 
   def jm_getWithoutExtensionWithAbFilePath(this, p_abFilePath) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abFilePath, p_abFilePath)
-        throw({:jreturn, JR.call(this, :jm_getWithoutExtension, [JR.call(JR.lget(f, :abFilePath), :jm_toString, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_getWithoutExtension, [JR.call(p_abFilePath, :jm_toString, [])])
   end
 
 
   def jm_getWithoutExtensionWithAbPath(this, p_abPath) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abPath, p_abPath)
-        throw({:jreturn, JR.call(this, :jm_getWithoutExtension, [JR.call(JR.lget(f, :abPath), :jm_toString, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_getWithoutExtension, [JR.call(p_abPath, :jm_toString, [])])
   end
 
 
@@ -127,11 +106,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :filePath, p_filePath)
-        JR.lset(f, :indexOfFileExtensionDelmiter, JR.call(JR.get(this, :abPathData), :jm_getExtensionIndex, [JR.lget(f, :filePath)]))
-        JR.lset(f, :pathWithoutExtension, JR.lget(f, :filePath))
-        if (JR.lget(f, :indexOfFileExtensionDelmiter) >= 0) do
-            JR.lset(f, :pathWithoutExtension, JR.substring(JR.lget(f, :filePath), 0, JR.lget(f, :indexOfFileExtensionDelmiter)))
+        l_indexOfFileExtensionDelmiter = JR.call(JR.get(this, :abPathData), :jm_getExtensionIndex, [p_filePath])
+        JR.lset(f, :pathWithoutExtension, p_filePath)
+        if (l_indexOfFileExtensionDelmiter >= 0) do
+            JR.lset(f, :pathWithoutExtension, JR.substring(p_filePath, 0, l_indexOfFileExtensionDelmiter))
         end
         throw({:jreturn, JR.lget(f, :pathWithoutExtension)})
     end)
@@ -141,11 +119,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
   def jm_isValid(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        if JR.call(this, :jm_isValidStart, [JR.lget(f, :path)]) do
-            if JR.call(this, :jm_isValidEnd, [JR.lget(f, :path)]) do
+      _ = nil
+        if JR.call(this, :jm_isValidStart, [p_path]) do
+            if JR.call(this, :jm_isValidEnd, [p_path]) do
                 throw({:jreturn, true})
             end
         end
@@ -157,10 +133,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
   def jm_isValidStart(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        if ((JR.char_at(JR.lget(f, :path), 0) == JR.get(JR.get(this, :abPathData), :SEPARATORCHAR)) || (JR.char_at(JR.lget(f, :path), 0) == ?.)) do
+      _ = nil
+        if ((JR.char_at(p_path, 0) == JR.get(JR.get(this, :abPathData), :SEPARATORCHAR)) || (JR.char_at(p_path, 0) == ?.)) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -172,14 +146,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
   def jm_isValidEnd(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        JR.lset(f, :stringValidationUtil, StringValidationUtil.jm_getInstance())
-        if JR.call(JR.lget(f, :stringValidationUtil), :jm_isEmpty, [JR.lget(f, :path)]) do
+      _ = nil
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [p_path]) do
             throw({:jreturn, false})
         end
-        if (JR.char_at(JR.lget(f, :path), JR.int32(byte_size(JR.lget(f, :path)) - 1)) == JR.get(JR.get(this, :abPathData), :SEPARATORCHAR)) do
+        if (JR.char_at(p_path, JR.int32(JR.string_length(p_path) - 1)) == JR.get(JR.get(this, :abPathData), :SEPARATORCHAR)) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -222,8 +194,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       f = JR.frame()
       _ = f
       JR.lset(f, :path, p_path)
-        JR.lset(f, :stringValidationUtil, StringValidationUtil.jm_getInstance())
-        if JR.call(JR.lget(f, :stringValidationUtil), :jm_isEmpty, [JR.lget(f, :path)]) do
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.lget(f, :path)]) do
             throw({:jreturn, JR.get(JR.get(this, :abPathData), :SEPARATOR)})
         end
         if (JR.index_of(JR.lget(f, :path), "\\") >= 0) do
@@ -239,19 +211,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :path, p_path)
-        JR.lset(f, :endIndex, JR.call(JR.lget(f, :path), :jm_lastIndexOf, [JR.get(JR.get(this, :abPathData), :SEPARATOR)]))
+        JR.lset(f, :endIndex, JR.call(p_path, :jm_lastIndexOf, [JR.get(JR.get(this, :abPathData), :SEPARATOR)]))
         if (JR.lget(f, :endIndex) < 0) do
-            JR.lset(f, :endIndex, JR.call(JR.lget(f, :path), :jm_lastIndexOf, [JR.get(JR.get(this, :filePathData), :SEPARATORCHAR)]))
+            JR.lset(f, :endIndex, JR.call(p_path, :jm_lastIndexOf, [JR.get(JR.get(this, :filePathData), :SEPARATORCHAR)]))
         end
         if (JR.lget(f, :endIndex) < 0) do
             throw({:jreturn, AbPath.jm_createAbPath()})
         end
-        if (byte_size(JR.lget(f, :path)) == JR.int32(JR.lget(f, :endIndex) + 1)) do
-            throw({:jreturn, JR.call(this, :jm_removeNameFromPath, [JR.substring(JR.lget(f, :path), 0, JR.int32(JR.lget(f, :endIndex) - 1))])})
+        if (JR.string_length(p_path) == JR.int32(JR.lget(f, :endIndex) + 1)) do
+            throw({:jreturn, JR.call(this, :jm_removeNameFromPath, [JR.substring(p_path, 0, JR.int32(JR.lget(f, :endIndex) - 1))])})
         else
-            JR.lset(f, :pathWithoutName, JR.substring(JR.lget(f, :path), 0, JR.lget(f, :endIndex)))
-            throw({:jreturn, AbPath.jnew(JR.lget(f, :pathWithoutName), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))})
+            l_pathWithoutName = JR.substring(p_path, 0, JR.lget(f, :endIndex))
+            throw({:jreturn, AbPath.jnew(l_pathWithoutName, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))})
         end
     end)
   end

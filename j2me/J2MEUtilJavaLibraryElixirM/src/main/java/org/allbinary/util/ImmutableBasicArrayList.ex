@@ -17,7 +17,9 @@ defmodule ImmutableBasicArrayList do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicArrayListS
-  def jparam_type(:jm_add), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -46,11 +48,9 @@ defmodule ImmutableBasicArrayList do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :size, p_size)
-        BasicArrayListS.jinit(this, JR.lget(f, :size))
+        BasicArrayListS.jinit(this, p_size)
         ImmutableBasicArrayList.jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :name, p_name)
     end)
   end
 
@@ -58,9 +58,7 @@ defmodule ImmutableBasicArrayList do
   def jm_add(this, p_e) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :e, p_e)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(this, :name), this)
         throw({:jreturn, true})
     end)
@@ -70,10 +68,7 @@ defmodule ImmutableBasicArrayList do
   def jm_addAt(this, p_index, p_element) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :element, p_element)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(this, :name), this)
     end)
   end
@@ -82,12 +77,8 @@ defmodule ImmutableBasicArrayList do
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 end
 

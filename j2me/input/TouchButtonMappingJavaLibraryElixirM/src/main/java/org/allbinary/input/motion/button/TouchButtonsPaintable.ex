@@ -17,6 +17,8 @@ defmodule TouchButtonsPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Paintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -52,11 +54,10 @@ defmodule TouchButtonsPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :foregroundBasicColor, JR.lget(f, :basicColor))
-        JR.put(this, :foregroundColor, JR.call(JR.lget(f, :basicColor), :jm_intValue, []))
+        JR.put(this, :foregroundBasicColor, p_basicColor)
+        JR.put(this, :foregroundColor, JR.call(p_basicColor, :jm_intValue, []))
     end)
   end
 
@@ -66,19 +67,18 @@ defmodule TouchButtonsPaintable do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :list, JR.call(JR.get(this, :touchButtonFactory), :jm_getList, []))
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.get(this, :foregroundBasicColor), JR.get(this, :foregroundColor)])
+        l_list = JR.call(JR.get(this, :touchButtonFactory), :jm_getList, [])
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.get(this, :foregroundBasicColor), JR.get(this, :foregroundColor)])
         JR.lset(f, :touchButton, nil)
-        JR.lset(f, :index, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, JR.call(l_list, :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :touchButton, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :touchButton), :jm_paint, [JR.lget(f, :graphics)])
+            JR.lset(f, :touchButton, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
+            JR.call(JR.lget(f, :touchButton), :jm_paint, [p_graphics])
         end)
-        JR.lset(f, :index, JR.call(JR.lget(f, :list), :jm_size, []))
+        JR.lset(f, :index, JR.call(l_list, :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :touchButton, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :touchButton), :jm_paintHint, [JR.lget(f, :graphics)])
+            JR.lset(f, :touchButton, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
+            JR.call(JR.lget(f, :touchButton), :jm_paintHint, [p_graphics])
         end)
     end)
   end

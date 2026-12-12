@@ -17,6 +17,8 @@ defmodule AnalogControllerVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,10 +49,7 @@ defmodule AnalogControllerVisitor do
   def jm_process(this, p_allbinaryLayerManager, p_analogLocationInputProcessor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :analogLocationInputProcessor, p_analogLocationInputProcessor)
+      _ = nil
         nil
     end)
   end

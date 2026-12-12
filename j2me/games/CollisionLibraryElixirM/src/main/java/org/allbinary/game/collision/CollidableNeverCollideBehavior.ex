@@ -17,6 +17,8 @@ defmodule CollidableNeverCollideBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CollidableBaseBehavior
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,32 +45,22 @@ defmodule CollidableNeverCollideBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :isCollidable, p_isCollidable)
-        CollidableBaseBehavior.jinit(this, JR.lget(f, :isCollidable))
+        CollidableBaseBehavior.jinit(this, p_isCollidable)
         CollidableNeverCollideBehavior.jinitfields(this)
     end)
   end
 
 
   def jm_isCollision(this, p_ownerLayer, p_allbinaryCollidableLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :allbinaryCollidableLayer, p_allbinaryCollidableLayer)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_collide(this, p_ownerLayer, p_allbinaryCollidableLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :allbinaryCollidableLayer, p_allbinaryCollidableLayer)
+      _ = nil
         nil
     end)
   end
@@ -77,24 +69,15 @@ defmodule CollidableNeverCollideBehavior do
   def jm_collideInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isCollisionInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

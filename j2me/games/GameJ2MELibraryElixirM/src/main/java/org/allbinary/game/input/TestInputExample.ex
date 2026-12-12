@@ -18,6 +18,8 @@ defmodule TestInputExample do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [TestInputInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -52,8 +54,7 @@ defmodule TestInputExample do
   def jm_up(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -62,8 +63,7 @@ defmodule TestInputExample do
   def jm_down(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -72,8 +72,7 @@ defmodule TestInputExample do
   def jm_left(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.postinc(this, :testValue, 1)
     end)
   end
@@ -82,8 +81,7 @@ defmodule TestInputExample do
   def jm_right(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.postinc(this, :testValue, -1)
     end)
   end
@@ -92,8 +90,7 @@ defmodule TestInputExample do
   def jm_strafeLeft(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -102,8 +99,7 @@ defmodule TestInputExample do
   def jm_strafeRight(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -112,9 +108,7 @@ defmodule TestInputExample do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -123,9 +117,7 @@ defmodule TestInputExample do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

@@ -18,6 +18,8 @@ defmodule CreateGameRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -54,12 +56,10 @@ defmodule CreateGameRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :demoGameMidlet, p_demoGameMidlet)
-      JR.lset(f, :hashtable, p_hashtable)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :demoGameMidlet, JR.lget(f, :demoGameMidlet))
-        JR.put(this, :hashtable, JR.lget(f, :hashtable))
+        JR.put(this, :demoGameMidlet, p_demoGameMidlet)
+        JR.put(this, :hashtable, p_hashtable)
         JR.put(this, :startGameMidletEvent, DemoGameMidletEvent.jnew(this, JR.get(DemoGameMidletStateFactory.jm_getInstance(), :START_GAME)))
     end)
   end
@@ -72,8 +72,8 @@ defmodule CreateGameRunnable do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
-            JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-            JR.call(JR.get(this, :demoGameMidlet), :jm_commandAction, [JR.get(MyCommandsFactory.jm_getInstance(), :SET_DISPLAYABLE), JR.lget(f, :progressCanvas)])
+            l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+            JR.call(JR.get(this, :demoGameMidlet), :jm_commandAction, [JR.get(MyCommandsFactory.jm_getInstance(), :SET_DISPLAYABLE), l_progressCanvas])
             JR.call(JR.get(this, :demoGameMidlet), :jm_stopGameCanvasRunnableInterface, [])
             JR.call(JR.get(this, :demoGameMidlet), :jm_setGameCanvasRunnableInterface, [JR.call(JR.get(this, :demoGameMidlet), :jm_createGameCanvasRunnableInterface, [])])
             JR.call(JR.call(JR.get(this, :demoGameMidlet), :jm_getGameCanvasRunnableInterface, []), :jm_setLoadStateHashtable, [JR.get(this, :hashtable)])

@@ -17,6 +17,9 @@ defmodule CustomGameMenuUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_add, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,17 +49,15 @@ defmodule CustomGameMenuUtil do
 
   def jm_add(p_canvas) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :canvas, p_canvas)
-        JR.lset(f, :gameCommandsFactory, GameCommandsFactory.jm_getInstance())
-        if AppletUtil.jm_isAppletLoader(JR.lget(f, :canvas)) do
+      _ = nil
+        l_gameCommandsFactory = GameCommandsFactory.jm_getInstance()
+        if AppletUtil.jm_isAppletLoader(p_canvas) do
             nil
         else
             if J2MEUtil.jm_isHTML() do
             nil
         else
-            JR.call(JR.lget(f, :canvas), :jm_addCommand, [JR.get(JR.lget(f, :gameCommandsFactory), :EXIT_COMMAND)])
+            JR.call(p_canvas, :jm_addCommand, [JR.get(l_gameCommandsFactory, :EXIT_COMMAND)])
         end
         end
     end)

@@ -18,6 +18,8 @@ defmodule BasicCrypt do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CryptInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,17 +50,16 @@ defmodule BasicCrypt do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyAsString, p_keyAsString)
       JObject.jinit(this)
       jinitfields(this)
         JR.lset(f, :key, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY))
         try do
-            JR.lset(f, :key, JR.call(TsUtil.jm_getInstance(), :jm_getByteArray, [JR.lget(f, :keyAsString)]))
+            JR.lset(f, :key, JR.call(TsUtil.jm_getInstance(), :jm_getByteArray, [p_keyAsString]))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "AbCrypt(alg,key)", JR.lget(f, :e))
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, "AbCrypt(alg,key)", JR.lget(f, :e))
         end
         JR.put(this, :key, JR.lget(f, :key))
     end)
@@ -70,9 +71,8 @@ defmodule BasicCrypt do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :array, p_array)
         try do
-            throw({:jreturn, JR.call(this, :jm_mutilate, [JR.lget(f, :array)])})
+            throw({:jreturn, JR.call(this, :jm_mutilate, [p_array])})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -88,9 +88,8 @@ defmodule BasicCrypt do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :array, p_array)
         try do
-            throw({:jreturn, JR.call(this, :jm_mutilate, [JR.lget(f, :array)])})
+            throw({:jreturn, JR.call(this, :jm_mutilate, [p_array])})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -108,11 +107,14 @@ defmodule BasicCrypt do
       _ = f
       JR.lset(f, :array, p_array)
         JR.lset(f, :value, 0)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :key))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :value, JR.aget(JR.get(this, :key), JR.lget(f, :index)))
+        (jloop_n66660 = fn jloop_n66660, l_index ->
+          if (l_index < JR.alength(JR.get(this, :key))) do
+            JR.lset(f, :value, JR.aget(JR.get(this, :key), l_index))
             JR.lset(f, :array, JR.call(JR.get(this, :byteUtil), :jm_xor, [JR.lget(f, :array), JR.lget(f, :value)]))
-        end)
+            jloop_n66660.(jloop_n66660, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66660.(jloop_n66660, 0))
         throw({:jreturn, JR.lget(f, :array)})
     end)
   end

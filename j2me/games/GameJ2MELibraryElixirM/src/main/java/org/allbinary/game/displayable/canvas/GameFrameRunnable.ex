@@ -17,6 +17,8 @@ defmodule GameFrameRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GameRunnable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,10 +53,9 @@ defmodule GameFrameRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
       GameRunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :allBinaryGameCanvas, JR.lget(f, :allBinaryGameCanvas))
+        JR.put(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
     end)
   end
 
@@ -65,18 +66,18 @@ defmodule GameFrameRunnable do
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :allBinaryGameCanvas, JR.get(this, :allBinaryGameCanvas))
-            JR.call(JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_getLoopTimeHelperP, []), :jm_setStartTime, [JR.call(JR.get(this, :gameTickTimeDelayHelper), :jm_setStartTime, [])])
+            l_allBinaryGameCanvas = JR.get(this, :allBinaryGameCanvas)
+            JR.call(JR.call(l_allBinaryGameCanvas, :jm_getLoopTimeHelperP, []), :jm_setStartTime, [JR.call(JR.get(this, :gameTickTimeDelayHelper), :jm_setStartTime, [])])
             JR.call(JR.get(this, :gameTickDisplayInfoSingleton), :jm_update, [])
-            JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_processGame, [])
-            if (!JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_isRunning, []) || JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_isPaused, [])) do
-                JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_notifyDonePainting, [])
+            JR.call(l_allBinaryGameCanvas, :jm_processGame, [])
+            if (!JR.call(l_allBinaryGameCanvas, :jm_isRunning, []) || JR.call(l_allBinaryGameCanvas, :jm_isPaused, [])) do
+                JR.call(l_allBinaryGameCanvas, :jm_notifyDonePainting, [])
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :RUN), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
         end
     end)
   end

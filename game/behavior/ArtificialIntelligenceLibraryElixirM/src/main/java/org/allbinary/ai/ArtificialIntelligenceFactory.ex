@@ -18,7 +18,9 @@ defmodule ArtificialIntelligenceFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceFactoryInterface]
-  def jparam_type(:jm_getInstance), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstance), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -49,9 +51,7 @@ defmodule ArtificialIntelligenceFactory do
   def jm_getInstance(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

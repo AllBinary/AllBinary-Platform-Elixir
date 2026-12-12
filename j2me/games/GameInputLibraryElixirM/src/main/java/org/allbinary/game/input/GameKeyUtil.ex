@@ -17,6 +17,9 @@ defmodule GameKeyUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyUtil.jnew() end)
@@ -49,10 +52,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyUt
   def jm_isDirectionKey(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        if ((((JR.lget(f, :key) == MidpCanvas.jstatic_UP()) || (JR.lget(f, :key) == MidpCanvas.jstatic_DOWN())) || (JR.lget(f, :key) == MidpCanvas.jstatic_LEFT())) || (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT())) do
+      _ = nil
+        if ((((p_key == MidpCanvas.jstatic_UP()) || (p_key == MidpCanvas.jstatic_DOWN())) || (p_key == MidpCanvas.jstatic_LEFT())) || (p_key == MidpCanvas.jstatic_RIGHT())) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -62,11 +63,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyUt
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameKeyUtil.jstatic_instance()})
-    end)
+    GameKeyUtil.jstatic_instance()
   end
 end
 

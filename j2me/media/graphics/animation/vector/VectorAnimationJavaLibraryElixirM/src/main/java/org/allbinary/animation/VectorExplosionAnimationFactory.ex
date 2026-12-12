@@ -18,6 +18,8 @@ defmodule VectorExplosionAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceAnimation), do: Animation
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(_), do: nil
@@ -52,12 +54,10 @@ defmodule VectorExplosionAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
     end)
   end
 
@@ -65,14 +65,12 @@ defmodule VectorExplosionAnimationFactory do
   def jm_getInstanceAnimation(this, p_animationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        JR.lset(f, :vectorRotationAnimationInterface, JR.lget(f, :animationInterface))
-        JR.lset(f, :frame, JR.call(JR.lget(f, :vectorRotationAnimationInterface), :jm_getFrame, []))
-        JR.lset(f, :framePoints, JR.call(JR.lget(f, :vectorRotationAnimationInterface), :jm_getPoints, [JR.lget(f, :frame)]))
-        JR.lset(f, :points, JR.call(JR.get(this, :vectorExplosionGenerator), :jm_getInstance, [JR.lget(f, :framePoints), 6, JR.get(JR.get(this, :vectorExplosionGenerator), :ROTATION)]))
-        throw({:jreturn, VectorRotationAnimation.jnew(JR.lget(f, :points), JR.call(this, :jm_getBasicColorP, []), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+      _ = nil
+        l_vectorRotationAnimationInterface = p_animationInterface
+        l_frame = JR.call(l_vectorRotationAnimationInterface, :jm_getFrame, [])
+        l_framePoints = JR.call(l_vectorRotationAnimationInterface, :jm_getPoints, [l_frame])
+        l_points = JR.call(JR.get(this, :vectorExplosionGenerator), :jm_getInstance, [l_framePoints, 6, JR.get(JR.get(this, :vectorExplosionGenerator), :ROTATION)])
+        throw({:jreturn, VectorRotationAnimation.jnew(l_points, JR.call(this, :jm_getBasicColorP, []), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
     end)
   end
 
@@ -80,21 +78,15 @@ defmodule VectorExplosionAnimationFactory do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 end
 

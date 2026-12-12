@@ -5,6 +5,9 @@ defmodule PlacedLayerFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: AllBinaryLayerFactoryInterface
   def jparam_type(_), do: nil
 
@@ -48,49 +51,34 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PlacedLay
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PlacedLayerFactory.jstatic_instance()})
-    end)
+    PlacedLayerFactory.jstatic_instance()
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_size, [])
   end
 
 
   def jm_getRandomInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getRandom, [JR.get(this, :list)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :basicArrayListUtil), :jm_getRandom, [JR.get(this, :list)])
   end
 
 
   def jm_add(this, p_layerInterfaceFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :layerInterfaceFactoryInterface)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_layerInterfaceFactoryInterface])
     end)
   end
 end

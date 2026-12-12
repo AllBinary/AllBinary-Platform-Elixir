@@ -18,6 +18,8 @@ defmodule NullHealthListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HealthListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_HEALTH_LISTENER(), do: JR.static_get(__MODULE__, :NULL_HEALTH_LISTENER, fn -> NullHealthListener.jnew() end)
@@ -50,8 +52,7 @@ def jstatic_NULL_HEALTH_LISTENER(), do: JR.static_get(__MODULE__, :NULL_HEALTH_L
   def jm_onHealthChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

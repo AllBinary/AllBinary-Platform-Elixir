@@ -18,6 +18,8 @@ defmodule HighScoreUtil do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresResultsListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_update), do: String
   def jparam_type(:jm_submit), do: MyCanvas
   def jparam_type(_), do: nil
@@ -66,21 +68,14 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :highScoresFactoryInterface, p_highScoresFactoryInterface)
-      JR.lset(f, :highScoresHelper, p_highScoresHelper)
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :cmdListener, p_cmdListener)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :highScore, p_highScore)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :highScoresFactoryInterface, JR.lget(f, :highScoresFactoryInterface))
-        JR.put(this, :highScoresHelper, JR.lget(f, :highScoresHelper))
+        JR.put(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
+        JR.put(this, :highScoresHelper, p_highScoresHelper)
         JR.put(this, :highScoresArray, JR.call(JR.get(this, :highScoresHelper), :jm_getHighScoresArray, []))
-        JR.put(this, :highScore, JR.lget(f, :highScore))
-        JR.put(this, :abeClientInformation, JR.lget(f, :abeClientInformation))
-        JR.put(this, :gameInfo, JR.lget(f, :gameInfo))
+        JR.put(this, :highScore, p_highScore)
+        JR.put(this, :abeClientInformation, p_abeClientInformation)
+        JR.put(this, :gameInfo, p_gameInfo)
     end)
   end
 
@@ -88,10 +83,8 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
   def jm_setHighScoresArray(this, p_highScoresArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :highScoresArray, p_highScoresArray)
-        JR.put(this, :highScoresArray, JR.lget(f, :highScoresArray))
+      _ = nil
+        JR.put(this, :highScoresArray, p_highScoresArray)
         JR.put(this, :firstTime, false)
         JR.call(this, :jm_saveHighScore, [])
     end)
@@ -101,11 +94,9 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
   def jm_update(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.call(HighScoreNamePersistanceSingleton.jm_getInstance(), :jm_save, [JR.get(this, :abeClientInformation), JR.get(this, :gameInfo), JR.lget(f, :name)])
-        JR.call(JR.get(this, :highScore), :jm_setName, [JR.lget(f, :name)])
+      _ = nil
+        JR.call(HighScoreNamePersistanceSingleton.jm_getInstance(), :jm_save, [JR.get(this, :abeClientInformation), JR.get(this, :gameInfo), p_name])
+        JR.call(JR.get(this, :highScore), :jm_setName, [p_name])
     end)
   end
 
@@ -116,21 +107,24 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
       f = JR.frame()
       _ = f
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :START)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :highScore)])]), :jm_toString, []), this, "saveHighScore"])
-        JR.lset(f, :size, JR.alength(JR.get(this, :highScoresArray)))
-        if (JR.get(this, :firstTime) && (JR.lget(f, :size) == 0)) do
+        l_size = JR.alength(JR.get(this, :highScoresArray))
+        if (JR.get(this, :firstTime) && (l_size == 0)) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Games canvas did not give us any HighScores", this, "saveHighScore"])
             JR.call(JR.get(this, :highScoresFactoryInterface), :jm_fetchHighScores, [JR.get(this, :gameInfo), this])
             throw({:jreturn, nil})
         end
         JR.lset(f, :highScores, nil)
         JR.lset(f, :highScoresAsString, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArray), JR.lget(f, :index)))
+        (jloop_n67512 = fn jloop_n67512, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArray), l_index))
             JR.call(JR.lget(f, :highScores), :jm_addHighScore, [JR.get(this, :highScore)])
             JR.lset(f, :highScoresAsString, JR.call(JR.lget(f, :highScores), :jm_toString, []))
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added/Adding Score: "]), :jm_append, [JR.lget(f, :highScoresAsString)]), :jm_toString, []), this, "saveHighScore"])
-        end)
+            jloop_n67512.(jloop_n67512, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67512.(jloop_n67512, 0))
         JR.call(JR.get(this, :highScoresHelper), :jm_setHighScoresArray, [JR.get(this, :highScoresArray)])
     end)
   end
@@ -139,11 +133,9 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
   def jm_submit(this, p_myCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :myCanvas, p_myCanvas)
-        JR.lset(f, :commandListener, JR.call(JR.lget(f, :myCanvas), :jm_getCustomCommandListener, []))
-        JR.call(JR.lget(f, :commandListener), :jm_commandAction, [HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND(), JR.lget(f, :myCanvas)])
+      _ = nil
+        l_commandListener = JR.call(p_myCanvas, :jm_getCustomCommandListener, [])
+        JR.call(l_commandListener, :jm_commandAction, [HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND(), p_myCanvas])
     end)
   end
 end

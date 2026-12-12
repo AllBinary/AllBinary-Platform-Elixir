@@ -18,6 +18,8 @@ defmodule SimpleTextPaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_setBasicColorP), do: BasicColor
@@ -64,12 +66,10 @@ defmodule SimpleTextPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :basicColor, p_basicColor)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :text, JR.lget(f, :text))
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+        JR.put(this, :text, p_text)
+        JR.put(this, :basicColor, p_basicColor)
     end)
   end
 
@@ -77,12 +77,10 @@ defmodule SimpleTextPaintable do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :topScoresWidth, (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :text)]), 1)))
-        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :topScoresWidth, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.get(this, :text)]), 1)))
+        JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -91,13 +89,11 @@ defmodule SimpleTextPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :width, JR.aget(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLast, []), JR.get(JR.get(this, :displayInfoSingleton), :WIDTH)))
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, [])])
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :text), JR.int32((Bitwise.bsr(JR.lget(f, :width), 1)) - JR.get(this, :topScoresWidth)), JR.get(this, :fontHeight), JR.get(this, :anchor)])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        l_width = JR.aget(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLast, []), JR.get(JR.get(this, :displayInfoSingleton), :WIDTH))
+        JR.call(p_graphics, :jm_setColor, [JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, [])])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :text), JR.int32((Bitwise.bsr(l_width, 1)) - JR.get(this, :topScoresWidth)), JR.get(this, :fontHeight), JR.get(this, :anchor)])
     end)
   end
 
@@ -105,31 +101,23 @@ defmodule SimpleTextPaintable do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 
 
   def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-        JR.put(this, :text, JR.lget(f, :text))
+      _ = nil
+        JR.put(this, :text, p_text)
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
@@ -138,12 +126,8 @@ defmodule SimpleTextPaintable do
 
 
   def jm_getText(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :text)})
-    end)
+    _ = this
+    JR.get(this, :text)
   end
 end
 

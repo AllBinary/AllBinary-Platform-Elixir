@@ -17,6 +17,8 @@ defmodule MotionGestureInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JavaInput
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,12 +45,10 @@ defmodule MotionGestureInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :name, p_name)
-        JavaInput.jinit(this, JR.lget(f, :id), JR.lget(f, :name))
+        JavaInput.jinit(this, p_id, p_name)
         MotionGestureInput.jinitfields(this)
-        JR.lset(f, :inputFactory, InputFactory.jm_getInstance())
-        JR.call(JR.lget(f, :inputFactory), :jm_add, [JR.call(this, :jm_getId, []), this])
+        l_inputFactory = InputFactory.jm_getInstance()
+        JR.call(l_inputFactory, :jm_add, [JR.call(this, :jm_getId, []), this])
     end)
   end
 end

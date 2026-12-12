@@ -17,6 +17,8 @@ defmodule PCGameInputMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PersistentInputMapping
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_init), do: AbeClientInformationInterface
   def jparam_type(:jm_isDelete), do: JavaInput
   def jparam_type(:jm_isSystemInput), do: JavaInput
@@ -55,18 +57,16 @@ defmodule PCGameInputMapping do
   def jm_init(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :INIT)])
         PCKeyFactory.jm_getInstance()
         TouchMotionGestureFactory.jm_getInstance()
         TrackballMotionGestureFactory.jm_getInstance()
         BasicTouchInputFactory.jm_getInstance()
-        JR.scall(PersistentInputMapping, :jm_init, [this, JR.lget(f, :abeClientInformation)])
+        JR.scall(PersistentInputMapping, :jm_init, [this, p_abeClientInformation])
         if ((JR.call(this, :jm_getTotalMapped, []) == 0) || JR.call(this, :jm_isDefaultNew, [])) do
             JR.call(JR.call(this, :jm_getInputMapping, []), :jm_addMapping, [JR.call(this, :jm_getDefault, [])])
-            JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation)])
+            JR.call(this, :jm_save, [p_abeClientInformation])
         end
     end)
   end
@@ -75,10 +75,8 @@ defmodule PCGameInputMapping do
   def jm_isDelete(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(PCKeyFactory.jm_getInstance(), :DEL)) do
+      _ = nil
+        if (p_input == JR.get(PCKeyFactory.jm_getInstance(), :DEL)) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -88,13 +86,8 @@ defmodule PCGameInputMapping do
 
 
   def jm_isSystemInput(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

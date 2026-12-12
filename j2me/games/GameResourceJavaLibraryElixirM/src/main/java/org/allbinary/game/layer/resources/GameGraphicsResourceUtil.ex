@@ -17,6 +17,9 @@ defmodule GameGraphicsResourceUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getStringForFeature), do: GraphicsFeature
   def jparam_type(_), do: nil
 
@@ -46,8 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (GameGraphicsResourceUtil.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             GameGraphicsResourceUtil.jstatic_set_instance(GameGraphicsResourceUtil.jnew())
         end
@@ -73,8 +75,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CONSTRUCTOR), JR.lget(f, :e)])
         end
     end)
   end
@@ -85,20 +87,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :graphicsFeatureFactory, GraphicsFeatureFactory.jm_getInstance())
-        JR.lset(f, :graphicsFeature, JR.get(JR.lget(f, :graphicsFeatureFactory), :NONE))
-        JR.lset(f, :features, Features.jm_getInstance())
-        if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_TO_ARRAY_GRAPHICS)]) do
-            JR.lset(f, :graphicsFeature, JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_TO_ARRAY_GRAPHICS))
+        l_graphicsFeatureFactory = GraphicsFeatureFactory.jm_getInstance()
+        JR.lset(f, :graphicsFeature, JR.get(l_graphicsFeatureFactory, :NONE))
+        l_features = Features.jm_getInstance()
+        if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_TO_ARRAY_GRAPHICS)]) do
+            JR.lset(f, :graphicsFeature, JR.get(l_graphicsFeatureFactory, :IMAGE_TO_ARRAY_GRAPHICS))
         else
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_FULL_GRAPHICS)]) do
-            JR.lset(f, :graphicsFeature, JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_FULL_GRAPHICS))
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :SPRITE_FULL_GRAPHICS)]) do
+            JR.lset(f, :graphicsFeature, JR.get(l_graphicsFeatureFactory, :SPRITE_FULL_GRAPHICS))
         else
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_QUARTER_ROTATION_GRAPHICS)]) do
-            JR.lset(f, :graphicsFeature, JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_QUARTER_ROTATION_GRAPHICS))
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :SPRITE_QUARTER_ROTATION_GRAPHICS)]) do
+            JR.lset(f, :graphicsFeature, JR.get(l_graphicsFeatureFactory, :SPRITE_QUARTER_ROTATION_GRAPHICS))
         else
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_ROTATION_ON_THE_FLY)]) do
-            JR.lset(f, :graphicsFeature, JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_ROTATION_ON_THE_FLY))
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_ROTATION_ON_THE_FLY)]) do
+            JR.lset(f, :graphicsFeature, JR.get(l_graphicsFeatureFactory, :IMAGE_ROTATION_ON_THE_FLY))
         end
         end
         end
@@ -111,26 +113,24 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_getStringForFeature(this, p_graphicsFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphicsFeature, p_graphicsFeature)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :graphicsFeatureFactory, GraphicsFeatureFactory.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.lset(f, :features, Features.jm_getInstance())
-        if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :VECTOR_GRAPHICS)]) do
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_graphicsFeatureFactory = GraphicsFeatureFactory.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        l_features = Features.jm_getInstance()
+        if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :VECTOR_GRAPHICS)]) do
             nil
         else
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_GRAPHICS)]) do
-            if ((JR.lget(f, :graphicsFeature) == JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_TO_ARRAY_GRAPHICS)) || (JR.lget(f, :graphicsFeature) == JR.get(JR.lget(f, :graphicsFeatureFactory), :IMAGE_ROTATION_ON_THE_FLY))) do
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_graphicsFeatureFactory, :IMAGE_GRAPHICS)]) do
+            if ((p_graphicsFeature == JR.get(l_graphicsFeatureFactory, :IMAGE_TO_ARRAY_GRAPHICS)) || (p_graphicsFeature == JR.get(l_graphicsFeatureFactory, :IMAGE_ROTATION_ON_THE_FLY))) do
                 nil
             else
-                if (JR.lget(f, :graphicsFeature) == JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_FULL_GRAPHICS)) do
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPRITE)])
+                if (p_graphicsFeature == JR.get(l_graphicsFeatureFactory, :SPRITE_FULL_GRAPHICS)) do
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPRITE)])
             else
-                if (JR.lget(f, :graphicsFeature) == JR.get(JR.lget(f, :graphicsFeatureFactory), :SPRITE_QUARTER_ROTATION_GRAPHICS)) do
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :QUARTER)])
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPRITE)])
+                if (p_graphicsFeature == JR.get(l_graphicsFeatureFactory, :SPRITE_QUARTER_ROTATION_GRAPHICS)) do
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :QUARTER)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPRITE)])
             else
                 throw({:jexception, JR.exception("Exception", "None/Unknown Sub Image Resource Type Specified")})
             end
@@ -138,24 +138,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             end
         else
             if JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CanvasStrings.jm_getInstance(), :OBJ_MODEL)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CanvasStrings.jm_getInstance(), :OBJ_MODEL)])
         else
             throw({:jexception, JR.exception("Exception", "None/Unknown Main Image Resource Type Specified")})
         end
         end
         end
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 end
 

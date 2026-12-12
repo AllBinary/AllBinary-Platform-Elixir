@@ -17,7 +17,9 @@ defmodule TextItemUserIdentifierVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Visitor
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -58,15 +60,14 @@ defmodule TextItemUserIdentifierVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :value, JR.lget(f, :anyType))
-        if (byte_size(JR.lget(f, :value)) < 2) do
-            JR.lset(f, :charValue, JR.char_at(JR.lget(f, :value), 0))
-            JR.lset(f, :stringValidationUtil, StringValidationUtil.jm_getInstance())
-            if JR.call(JR.lget(f, :stringValidationUtil), :jm_isNumber, [JR.lget(f, :value)]) do
+        l_value = p_anyType
+        if (JR.string_length(l_value) < 2) do
+            l_charValue = JR.char_at(l_value, 0)
+            l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+            if JR.call(l_stringValidationUtil, :jm_isNumber, [l_value]) do
                 throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
             else
-                if JR.call(this, :jm_isLetter, [JR.lget(f, :charValue)]) do
+                if JR.call(this, :jm_isLetter, [l_charValue]) do
                 throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
             else
                 try do
@@ -74,8 +75,8 @@ defmodule TextItemUserIdentifierVisitor do
                 catch
                     {:jexception, jexception} ->
                         JR.lset(f, :e, jexception)
-                    JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :VISIT), JR.lget(f, :e)])
+                    l_commonStrings = CommonStrings.jm_getInstance()
+                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :VISIT), JR.lget(f, :e)])
                 end
                 throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :FALSE)})
             end
@@ -90,11 +91,9 @@ defmodule TextItemUserIdentifierVisitor do
   def jm_isLetter(this, p_charValue) when is_integer(p_charValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :charValue, p_charValue)
-        JR.lset(f, :value, JR.int32(JR.lget(f, :charValue)))
-        throw({:jreturn, ((((JR.lget(f, :value) > 64) && (JR.lget(f, :value) < 91))) || (((JR.lget(f, :value) > 96) && (JR.lget(f, :value) < 123))))})
+      _ = nil
+        l_value = JR.int32(p_charValue)
+        throw({:jreturn, ((((l_value > 64) && (l_value < 91))) || (((l_value > 96) && (l_value < 123))))})
     end)
   end
 

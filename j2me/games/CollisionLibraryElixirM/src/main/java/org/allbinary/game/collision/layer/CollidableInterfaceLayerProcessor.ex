@@ -17,6 +17,8 @@ defmodule CollidableInterfaceLayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LayerProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -53,14 +55,10 @@ defmodule CollidableInterfaceLayerProcessor do
   def jm_processAt(this, p_allBinaryLayerManager, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :collidableInterfaceCompositeInterface, JR.lget(f, :layerInterface))
-        if JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_isCollidable, [JR.lget(f, :collidableInterfaceCompositeInterface)]) do
-            JR.call(AllBinaryCollisionManager.jm_getInstance(), :jm_process, [JR.call(this, :jm_getLayerManager, []), JR.lget(f, :collidableInterfaceCompositeInterface), JR.lget(f, :index)])
+      _ = nil
+        l_collidableInterfaceCompositeInterface = p_layerInterface
+        if JR.call(JR.call(l_collidableInterfaceCompositeInterface, :jm_getCollidableInferface, []), :jm_isCollidable, [l_collidableInterfaceCompositeInterface]) do
+            JR.call(AllBinaryCollisionManager.jm_getInstance(), :jm_process, [JR.call(this, :jm_getLayerManager, []), l_collidableInterfaceCompositeInterface, p_index])
         end
     end)
   end
@@ -71,10 +69,8 @@ defmodule CollidableInterfaceLayerProcessor do
   def jm_isProcessorLayer(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if JR.call(JR.lget(f, :layerInterface), :jm_implmentsCollidableInterface, []) do
+      _ = nil
+        if JR.call(p_layerInterface, :jm_implmentsCollidableInterface, []) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

@@ -17,6 +17,9 @@ defmodule BasicUserRoles do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getRole), do: String
   def jparam_type(_), do: nil
 
@@ -50,41 +53,34 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUser
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicUserRoles.jstatic_instance()})
-    end)
+    BasicUserRoles.jstatic_instance()
   end
 
 
   def jm_getRole(this, p_role) when (is_binary(p_role) or is_nil(p_role)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :role, p_role)
-        JR.lset(f, :roleVector, JR.call(this, :jm_getAll, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :roleVector), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :userRole, JR.call(JR.lget(f, :roleVector), :jm_get, [JR.lget(f, :index)]))
-            if (JR.call(JR.lget(f, :role), :jm_compareTo, [JR.call(JR.lget(f, :userRole), :jm_toString, [])]) == 0) do
-                throw({:jreturn, JR.lget(f, :userRole)})
+      _ = nil
+        l_roleVector = JR.call(this, :jm_getAll, [])
+        l_size = JR.call(l_roleVector, :jm_size, [])
+        (jloop_n65925 = fn jloop_n65925, l_index ->
+          if (l_index < l_size) do
+            l_userRole = JR.call(l_roleVector, :jm_get, [l_index])
+            if (JR.call(p_role, :jm_compareTo, [JR.call(l_userRole, :jm_toString, [])]) == 0) do
+                throw({:jreturn, l_userRole})
             end
-        end)
+            jloop_n65925.(jloop_n65925, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65925.(jloop_n65925, 0))
         throw({:jexception, JR.exception("Exception", "Unable to get role - Unknown Role")})
     end)
   end
 
 
   def jm_getAll(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :roleVector)})
-    end)
+    _ = this
+    JR.get(this, :roleVector)
   end
 end
 

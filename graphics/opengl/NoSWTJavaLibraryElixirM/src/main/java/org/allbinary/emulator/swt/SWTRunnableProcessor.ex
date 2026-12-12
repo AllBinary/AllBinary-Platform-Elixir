@@ -17,6 +17,9 @@ defmodule SWTRunnableProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SWTProcessor
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: Display
   def jparam_type(_), do: nil
 
@@ -48,20 +51,14 @@ def jstatic_instanceR(), do: JR.static_get(__MODULE__, :instanceR, fn -> SWTRunn
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SWTRunnableProcessor.jstatic_instanceR()})
-    end)
+    SWTRunnableProcessor.jstatic_instanceR()
   end
 
 
   def jm_process(this, p_display) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :display, p_display)
+      _ = nil
         nil
     end)
   end

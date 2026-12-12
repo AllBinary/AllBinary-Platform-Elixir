@@ -17,6 +17,12 @@ defmodule AbFileOutputStream do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: FileOutputStream
+  def jstatic_method?(:jm_createFromAbFile, 1), do: true
+  def jstatic_method?(:jm_createFromAbFileAppend, 2), do: true
+  def jstatic_method?(:jm_createFromFilePath, 1), do: true
+  def jstatic_method?(:jm_createFromFilePathAppend, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -34,48 +40,26 @@ defmodule AbFileOutputStream do
 
 
   def jm_createFromAbFile(p_file) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-        throw({:jreturn, AbFileOutputStream.jnew(JR.call(JR.lget(f, :file), :jm_getPath, []), false)})
-    end)
+    AbFileOutputStream.jnew(JR.call(p_file, :jm_getPath, []), false)
   end
 
 
   def jm_createFromAbFileAppend(p_file, p_append) when is_boolean(p_append) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-      JR.lset(f, :append, p_append)
-        throw({:jreturn, AbFileOutputStream.jnew(JR.call(JR.lget(f, :file), :jm_getPath, []), JR.lget(f, :append))})
-    end)
+    AbFileOutputStream.jnew(JR.call(p_file, :jm_getPath, []), p_append)
   end
 
   def jm_createFromAbFileAppend(a1, a2), do: JR.scall(FileOutputStream, :jm_createFromAbFileAppend, [a1, a2])
 
 
   def jm_createFromFilePath(p_name) when (is_binary(p_name) or is_nil(p_name)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        throw({:jreturn, AbFileOutputStream.jnew(JR.lget(f, :name), false)})
-    end)
+    AbFileOutputStream.jnew(p_name, false)
   end
 
   def jm_createFromFilePath(a1), do: JR.scall(FileOutputStream, :jm_createFromFilePath, [a1])
 
 
   def jm_createFromFilePathAppend(p_name, p_append) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_append) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :append, p_append)
-        throw({:jreturn, AbFileOutputStream.jnew(JR.lget(f, :name), JR.lget(f, :append))})
-    end)
+    AbFileOutputStream.jnew(p_name, p_append)
   end
 
   def jm_createFromFilePathAppend(a1, a2), do: JR.scall(FileOutputStream, :jm_createFromFilePathAppend, [a1, a2])
@@ -91,9 +75,7 @@ defmodule AbFileOutputStream do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :append, p_append)
-        FileOutputStream.jinit(this, JR.lget(f, :name), JR.lget(f, :append))
+        FileOutputStream.jinit(this, p_name, p_append)
         AbFileOutputStream.jinitfields(this)
     end)
   end

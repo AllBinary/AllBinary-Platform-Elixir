@@ -17,6 +17,9 @@ defmodule PlatformKeyFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isSubmission), do: JavaInput
   def jparam_type(:jm_isDelete), do: JavaInput
   def jparam_type(:jm_isBackSpace), do: JavaInput
@@ -56,8 +59,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (PlatformKeyFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             PlatformKeyFactory.jstatic_set_instance(PlatformKeyFactory.jnew())
         end
@@ -67,101 +69,56 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
 
   def jm_getString(this, p_keyCode) when is_integer(p_keyCode) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        throw({:jreturn, J2MEGameKey.jm_getString(JR.lget(f, :keyCode))})
-    end)
+    _ = this
+    J2MEGameKey.jm_getString(p_keyCode)
   end
 
 
   def jm_isSubmission(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isSubmission, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isSubmission, [p_input])
   end
 
 
   def jm_isDelete(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isDelete, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isDelete, [p_input])
   end
 
 
   def jm_isBackSpace(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isBackSpace, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isBackSpace, [p_input])
   end
 
 
   def jm_isLeft(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isLeft, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isLeft, [p_input])
   end
 
 
   def jm_isRight(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isRight, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isRight, [p_input])
   end
 
 
   def jm_isUp(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isUp, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isUp, [p_input])
   end
 
 
   def jm_isDown(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isDown, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isDown, [p_input])
   end
 
 
   def jm_isEnter(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isEnter, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(J2MEKeyFactory.jm_getInstance(), :jm_isEnter, [p_input])
   end
 end
 

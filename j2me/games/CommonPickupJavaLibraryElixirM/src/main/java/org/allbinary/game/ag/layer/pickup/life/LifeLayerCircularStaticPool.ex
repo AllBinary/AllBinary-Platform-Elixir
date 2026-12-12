@@ -17,6 +17,8 @@ defmodule LifeLayerCircularStaticPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryLayerCircularPool
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_visit), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -44,11 +46,9 @@ defmodule LifeLayerCircularStaticPool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerFactoryInterface, p_allbinaryLayerFactoryInterface)
-      JR.lset(f, :total, p_total)
       AllBinaryLayerCircularPool.jinit(this)
       jinitfields(this)
-        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, JR.lget(f, :allbinaryLayerFactoryInterface), JR.lget(f, :total)])
+        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, p_allbinaryLayerFactoryInterface, p_total])
     end)
   end
 
@@ -56,13 +56,11 @@ defmodule LifeLayerCircularStaticPool do
   def jm_visit(this, p_sourceLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-        JR.lset(f, :lifeLayer, JR.call(this, :jm_getNextInstance, []))
-        JR.lset(f, :lifeInterfaceCompositeInterface, JR.lget(f, :sourceLayerInterface))
-        JR.lset(f, :lifeInterface, JR.call(JR.lget(f, :lifeInterfaceCompositeInterface), :jm_getLifeInterface, []))
-        JR.call(JR.lget(f, :lifeLayer), :jm_visit, [JR.lget(f, :lifeInterface)])
+      _ = nil
+        l_lifeLayer = JR.call(this, :jm_getNextInstance, [])
+        l_lifeInterfaceCompositeInterface = p_sourceLayerInterface
+        l_lifeInterface = JR.call(l_lifeInterfaceCompositeInterface, :jm_getLifeInterface, [])
+        JR.call(l_lifeLayer, :jm_visit, [l_lifeInterface])
     end)
   end
 end

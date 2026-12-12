@@ -18,6 +18,8 @@ defmodule DestroyEventFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,21 +48,16 @@ defmodule DestroyEventFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :combatGameCanvas, p_combatGameCanvas)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :combatGameCanvas, JR.lget(f, :combatGameCanvas))
+        JR.put(this, :combatGameCanvas, p_combatGameCanvas)
     end)
   end
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DestroyedEvent.jnew(JR.get(this, :combatGameCanvas))})
-    end)
+    _ = this
+    DestroyedEvent.jnew(JR.get(this, :combatGameCanvas))
   end
 end
 

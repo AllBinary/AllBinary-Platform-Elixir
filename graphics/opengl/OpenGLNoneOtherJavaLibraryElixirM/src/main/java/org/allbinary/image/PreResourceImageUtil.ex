@@ -17,6 +17,9 @@ defmodule PreResourceImageUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_encapsulate), do: MidpImage
   def jparam_type(_), do: nil
 
@@ -48,32 +51,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PreResour
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PreResourceImageUtil.jstatic_instance()})
-    end)
+    PreResourceImageUtil.jstatic_instance()
   end
 
 
   def jm_encapsulate(this, p_image) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.lget(f, :image)})
-    end)
+    _ = this
+    p_image
   end
 
 
   def jm_updateGL(this, p_gl, p_image) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :image, p_image)
+      _ = nil
         nil
     end)
   end
@@ -82,10 +73,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PreResour
   def jm_update(this, p_graphics, p_image) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :image, p_image)
+      _ = nil
         nil
     end)
   end

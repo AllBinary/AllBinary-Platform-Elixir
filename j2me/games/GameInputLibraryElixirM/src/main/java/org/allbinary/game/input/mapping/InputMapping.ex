@@ -17,6 +17,8 @@ defmodule InputMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addMapping), do: InputToGameKeyMapping
   def jparam_type(:jm_isMapped), do: JavaInput
   def jparam_type(:jm_getMappedInput), do: JavaInput
@@ -62,40 +64,27 @@ defmodule InputMapping do
 
 
   def jm_getTotalMapped(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :hashtable), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :hashtable), :jm_size, [])
   end
 
 
   def jm_isDefaultNew(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getDefault(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, InputToGameKeyMapping.jm_getNullInstance()})
-    end)
+    _ = this
+    InputToGameKeyMapping.jm_getNullInstance()
   end
 
 
   def jm_removeAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :hashtable), :jm_clear, [])
         JR.call(JR.get(this, :mappedList), :jm_clear, [])
     end)
@@ -105,34 +94,31 @@ defmodule InputMapping do
   def jm_remove(this, p_input, p_mappedToInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-      JR.lset(f, :mappedToInput, p_mappedToInput)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :input)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" == "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :mappedToInput)])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "InputMapping::remove"])
-        JR.lset(f, :list, JR.call(this, :jm_getMappedInput, [JR.lget(f, :input)]))
-        if JR.call(JR.lget(f, :list), :jm_contains, [JR.lget(f, :mappedToInput)]) do
-            JR.call(JR.lget(f, :list), :jm_remove, [JR.lget(f, :mappedToInput)])
-            JR.call(JR.get(this, :mappedList), :jm_remove, [JR.lget(f, :mappedToInput)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Removed: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :input)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" == "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :mappedToInput)])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "InputMapping::remove"])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_input])])
+        JR.call(l_stringBuffer, :jm_append, [" == "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_mappedToInput])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "InputMapping::remove"])
+        l_list = JR.call(this, :jm_getMappedInput, [p_input])
+        if JR.call(l_list, :jm_contains, [p_mappedToInput]) do
+            JR.call(l_list, :jm_remove, [p_mappedToInput])
+            JR.call(JR.get(this, :mappedList), :jm_remove, [p_mappedToInput])
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, ["Removed: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_input])])
+            JR.call(l_stringBuffer, :jm_append, [" == "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_mappedToInput])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "InputMapping::remove"])
         else
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Not Deleted: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :input)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" == "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :mappedToInput)])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "InputMapping::remove"])
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, ["Not Deleted: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_input])])
+            JR.call(l_stringBuffer, :jm_append, [" == "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_mappedToInput])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "InputMapping::remove"])
         end
     end)
   end
@@ -141,9 +127,7 @@ defmodule InputMapping do
   def jm_addMapping(this, p_inputToGameKeyMapping) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -152,54 +136,40 @@ defmodule InputMapping do
   def jm_add(this, p_input, p_mappedToInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-      JR.lset(f, :mappedToInput, p_mappedToInput)
-        JR.lset(f, :list, JR.call(this, :jm_getMappedInput, [JR.lget(f, :input)]))
-        if !JR.call(JR.lget(f, :list), :jm_contains, [JR.lget(f, :mappedToInput)]) do
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :mappedToInput)])
-            JR.call(JR.get(this, :mappedList), :jm_add, [JR.lget(f, :mappedToInput)])
+      _ = nil
+        l_list = JR.call(this, :jm_getMappedInput, [p_input])
+        if !JR.call(l_list, :jm_contains, [p_mappedToInput]) do
+            JR.call(l_list, :jm_add, [p_mappedToInput])
+            JR.call(JR.get(this, :mappedList), :jm_add, [p_mappedToInput])
         end
     end)
   end
 
 
   def jm_isMapped(this, p_input) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        throw({:jreturn, JR.call(JR.get(this, :mappedList), :jm_contains, [JR.lget(f, :input)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :mappedList), :jm_contains, [p_input])
   end
 
 
   def jm_getMappedInput(this, p_id) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :id, p_id)
-        JR.lset(f, :mappingInputCanBeNullList, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :id)]))
-        if (JR.lget(f, :mappingInputCanBeNullList) == nil) do
-            JR.lset(f, :list, BasicArrayListD.jnew())
-            JR.call(JR.get(this, :hashtable), :jm_put, [JR.lget(f, :id), JR.lget(f, :list)])
-            throw({:jreturn, JR.lget(f, :list)})
+      _ = nil
+        l_mappingInputCanBeNullList = JR.call(JR.get(this, :hashtable), :jm_get, [p_id])
+        if (l_mappingInputCanBeNullList == nil) do
+            l_list = BasicArrayListD.jnew()
+            JR.call(JR.get(this, :hashtable), :jm_put, [p_id, l_list])
+            throw({:jreturn, l_list})
         end
-        throw({:jreturn, JR.lget(f, :mappingInputCanBeNullList)})
+        throw({:jreturn, l_mappingInputCanBeNullList})
     end)
   end
 
 
   def jm_getHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hashtable)})
-    end)
+    _ = this
+    JR.get(this, :hashtable)
   end
 end
 

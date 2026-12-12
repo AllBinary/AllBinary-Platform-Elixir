@@ -42,11 +42,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLStr
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLStrings.jstatic_instance()})
-    end)
+    OpenGLStrings.jstatic_instance()
   end
 end
 

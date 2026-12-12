@@ -17,6 +17,8 @@ defmodule AllMotionRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: MotionRecognizer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
@@ -73,20 +75,15 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
   def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
-        if JR.call(JR.get(this, :touchButtonRecognizer), :jm_pressTouchButtonInput, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :deviceId)]) do
+      _ = nil
+        if JR.call(JR.get(this, :touchButtonRecognizer), :jm_pressTouchButtonInput, [p_x, p_y, p_deviceId]) do
             JR.put(this, :touchButtonProcessing, true)
         end
         if !JR.get(this, :touchButtonProcessing) do
-            JR.lset(f, :point, JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, []))
-            JR.call(JR.lget(f, :point), :jm_setX, [JR.lget(f, :x)])
-            JR.call(JR.lget(f, :point), :jm_setY, [JR.lget(f, :y)])
-            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processPressedMotionEvent, [JR.lget(f, :point), JR.lget(f, :deviceId), JR.lget(f, :modifiers)])
+            l_point = JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, [])
+            JR.call(l_point, :jm_setX, [p_x])
+            JR.call(l_point, :jm_setY, [p_y])
+            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processPressedMotionEvent, [l_point, p_deviceId, p_modifiers])
         end
     end)
   end
@@ -97,20 +94,15 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
   def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
-        if JR.call(JR.get(this, :touchButtonRecognizer), :jm_releaseTouchButtonInput, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :deviceId)]) do
+      _ = nil
+        if JR.call(JR.get(this, :touchButtonRecognizer), :jm_releaseTouchButtonInput, [p_x, p_y, p_deviceId]) do
             nil
         end
         if !JR.get(this, :touchButtonProcessing) do
-            JR.lset(f, :point, JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, []))
-            JR.call(JR.lget(f, :point), :jm_setX, [JR.lget(f, :x)])
-            JR.call(JR.lget(f, :point), :jm_setY, [JR.lget(f, :y)])
-            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processReleasedMotionEvent, [JR.lget(f, :point), JR.lget(f, :deviceId), JR.lget(f, :modifiers)])
+            l_point = JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, [])
+            JR.call(l_point, :jm_setX, [p_x])
+            JR.call(l_point, :jm_setY, [p_y])
+            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processReleasedMotionEvent, [l_point, p_deviceId, p_modifiers])
         end
         if JR.get(this, :touchButtonProcessing) do
             JR.put(this, :touchButtonProcessing, false)
@@ -124,20 +116,15 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
   def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         if JR.get(this, :touchButtonProcessing) do
-            JR.call(JR.get(this, :touchButtonRecognizer), :jm_pressTouchButtonInput, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :deviceId)])
+            JR.call(JR.get(this, :touchButtonRecognizer), :jm_pressTouchButtonInput, [p_x, p_y, p_deviceId])
         end
         if !JR.get(this, :touchButtonProcessing) do
-            JR.lset(f, :point, JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, []))
-            JR.call(JR.lget(f, :point), :jm_setX, [JR.lget(f, :x)])
-            JR.call(JR.lget(f, :point), :jm_setY, [JR.lget(f, :y)])
-            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processDraggedMotionEvent, [JR.lget(f, :point), JR.lget(f, :deviceId), JR.lget(f, :modifiers)])
+            l_point = JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, [])
+            JR.call(l_point, :jm_setX, [p_x])
+            JR.call(l_point, :jm_setY, [p_y])
+            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processDraggedMotionEvent, [l_point, p_deviceId, p_modifiers])
         end
     end)
   end
@@ -148,19 +135,14 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
   def jm_processMovedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
-        if ((JR.lget(f, :x) != JR.get(this, :lastX)) || (JR.lget(f, :y) != JR.get(this, :lastY))) do
-            JR.put(this, :lastX, JR.lget(f, :x))
-            JR.put(this, :lastY, JR.lget(f, :y))
-            JR.lset(f, :point, JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, []))
-            JR.call(JR.lget(f, :point), :jm_setX, [JR.lget(f, :x)])
-            JR.call(JR.lget(f, :point), :jm_setY, [JR.lget(f, :y)])
-            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processMovedMotionEvent, [JR.lget(f, :point), JR.lget(f, :deviceId), JR.lget(f, :modifiers)])
+      _ = nil
+        if ((p_x != JR.get(this, :lastX)) || (p_y != JR.get(this, :lastY))) do
+            JR.put(this, :lastX, p_x)
+            JR.put(this, :lastY, p_y)
+            l_point = JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, [])
+            JR.call(l_point, :jm_setX, [p_x])
+            JR.call(l_point, :jm_setY, [p_y])
+            JR.call(JR.get(this, :motionGestureRecognizer), :jm_processMovedMotionEvent, [l_point, p_deviceId, p_modifiers])
         end
     end)
   end
@@ -171,16 +153,11 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
   def jm_processScrolledMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
-        JR.lset(f, :point, JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, []))
-        JR.call(JR.lget(f, :point), :jm_setX, [JR.lget(f, :x)])
-        JR.call(JR.lget(f, :point), :jm_setY, [JR.lget(f, :y)])
-        JR.call(JR.get(this, :motionGestureRecognizer), :jm_processScrolledMotionEvent, [JR.lget(f, :point), JR.lget(f, :deviceId), JR.lget(f, :modifiers)])
+      _ = nil
+        l_point = JR.call(AllMotionRecognizer.jstatic_pointCircularPool(), :jm_getNextInstance, [])
+        JR.call(l_point, :jm_setX, [p_x])
+        JR.call(l_point, :jm_setY, [p_y])
+        JR.call(JR.get(this, :motionGestureRecognizer), :jm_processScrolledMotionEvent, [l_point, p_deviceId, p_modifiers])
     end)
   end
 
@@ -188,12 +165,8 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
 
 
   def jm_getMotionGestureRecognizer(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :motionGestureRecognizer)})
-    end)
+    _ = this
+    JR.get(this, :motionGestureRecognizer)
   end
 end
 

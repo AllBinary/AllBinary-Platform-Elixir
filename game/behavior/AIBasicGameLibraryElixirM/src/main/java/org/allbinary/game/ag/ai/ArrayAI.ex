@@ -17,6 +17,8 @@ defmodule ArrayAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -46,12 +48,9 @@ defmodule ArrayAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         ArrayAI.jinitfields(this)
-        JR.put(this, :artificialIntelligenceInterfaceArray, JR.lget(f, :artificialIntelligenceInterface))
+        JR.put(this, :artificialIntelligenceInterfaceArray, p_artificialIntelligenceInterface)
     end)
   end
 
@@ -59,25 +58,22 @@ defmodule ArrayAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :size, JR.alength(JR.get(this, :artificialIntelligenceInterfaceArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :artificialIntelligenceInterfaceArray), JR.lget(f, :index)), :jm_processAI, [JR.lget(f, :allBinaryLayerManager)])
-        end)
+      _ = nil
+        l_size = JR.alength(JR.get(this, :artificialIntelligenceInterfaceArray))
+        (jloop_n65956 = fn jloop_n65956, l_index ->
+          if (l_index < l_size) do
+            JR.call(JR.aget(JR.get(this, :artificialIntelligenceInterfaceArray), l_index), :jm_processAI, [p_allBinaryLayerManager])
+            jloop_n65956.(jloop_n65956, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65956.(jloop_n65956, 0))
     end)
   end
 
 
   def jm_getArtificialIntelligenceInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :artificialIntelligenceInterfaceArray)})
-    end)
+    _ = this
+    JR.get(this, :artificialIntelligenceInterfaceArray)
   end
 end
 

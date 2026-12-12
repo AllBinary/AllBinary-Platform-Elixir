@@ -18,6 +18,8 @@ defmodule AbCrypt do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CryptInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_init), do: String
   def jparam_type(_), do: nil
 
@@ -51,10 +53,9 @@ defmodule AbCrypt do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :algorithm, p_algorithm)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :algorithm, JR.lget(f, :algorithm))
+        JR.put(this, :algorithm, p_algorithm)
     end)
   end
 
@@ -64,26 +65,25 @@ defmodule AbCrypt do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyAsString, p_keyAsString)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        l_commonStrings = CommonStrings.jm_getInstance()
         try do
             try do
                 Security.jm_addProvider(BouncyCastleProvider.jnew())
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
-                PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :INIT), JR.lget(f, :e))
+                PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e))
             end
-            JR.lset(f, :key, JR.call(JR.get(this, :tsUtil), :jm_getByteArray, [JR.lget(f, :keyAsString)]))
-            JR.lset(f, :keySpec, JR.call(KeySpecFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :algorithm), JR.lget(f, :key)]))
-            JR.lset(f, :keyFactory, SecretKeyFactory.jm_getInstance(JR.get(this, :algorithm)))
-            JR.lset(f, :secretKey, JR.call(JR.lget(f, :keyFactory), :jm_generateSecret, [JR.lget(f, :keySpec)]))
-            JR.lset(f, :cipher, Cipher.jm_getInstance(JR.get(this, :algorithm)))
-            JR.put(this, :secretComposite, SecretComposite.jnew(JR.lget(f, :secretKey), JR.lget(f, :cipher), JR.lget(f, :key)))
+            l_key = JR.call(JR.get(this, :tsUtil), :jm_getByteArray, [p_keyAsString])
+            l_keySpec = JR.call(KeySpecFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :algorithm), l_key])
+            l_keyFactory = SecretKeyFactory.jm_getInstance(JR.get(this, :algorithm))
+            l_secretKey = JR.call(l_keyFactory, :jm_generateSecret, [l_keySpec])
+            l_cipher = Cipher.jm_getInstance(JR.get(this, :algorithm))
+            JR.put(this, :secretComposite, SecretComposite.jnew(l_secretKey, l_cipher, l_key))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            PreLogUtil.jm_putOE("init Failed", this, JR.get(JR.lget(f, :commonStrings), :INIT), JR.lget(f, :e))
+            PreLogUtil.jm_putOE("init Failed", this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e))
         end
     end)
   end
@@ -94,9 +94,8 @@ defmodule AbCrypt do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :array, p_array)
         try do
-            throw({:jreturn, JR.call(JR.get(this, :secretComposite), :jm_encrypt, [JR.lget(f, :array)])})
+            throw({:jreturn, JR.call(JR.get(this, :secretComposite), :jm_encrypt, [p_array])})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -112,9 +111,8 @@ defmodule AbCrypt do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :array, p_array)
         try do
-            throw({:jreturn, JR.call(JR.get(this, :secretComposite), :jm_decrypt, [JR.lget(f, :array)])})
+            throw({:jreturn, JR.call(JR.get(this, :secretComposite), :jm_decrypt, [p_array])})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

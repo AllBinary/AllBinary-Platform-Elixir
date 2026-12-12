@@ -18,6 +18,8 @@ defmodule BaseMotionGestureEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_onScrolledMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(_), do: nil
@@ -29,7 +31,6 @@ defmodule BaseMotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onMotionGestureEvent")})
     end)
   end
@@ -40,7 +41,6 @@ defmodule BaseMotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onScrolledMotionGestureEvent")})
     end)
   end

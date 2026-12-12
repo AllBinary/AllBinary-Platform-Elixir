@@ -17,6 +17,8 @@ defmodule PickedUpLayerInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PickedUpLayerInterfaceFactoryBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,45 +51,30 @@ defmodule PickedUpLayerInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :pickeUpLayerType, p_pickeUpLayerType)
-      JR.lset(f, :iconLayer, p_iconLayer)
-      JR.lset(f, :animationInterface, p_animationInterface)
       PickedUpLayerInterfaceFactoryBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :pickedUpLayerType, JR.lget(f, :pickeUpLayerType))
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
-        JR.put(this, :iconLayer, JR.lget(f, :iconLayer))
+        JR.put(this, :pickedUpLayerType, p_pickeUpLayerType)
+        JR.put(this, :animationInterface, p_animationInterface)
+        JR.put(this, :iconLayer, p_iconLayer)
     end)
   end
 
 
   def jm_getIconLayer(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :iconLayer)})
-    end)
+    _ = this
+    JR.get(this, :iconLayer)
   end
 
 
   def jm_getAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationInterface)})
-    end)
+    _ = this
+    JR.get(this, :animationInterface)
   end
 
 
   def jm_getPickedUpLayerType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :pickedUpLayerType)})
-    end)
+    _ = this
+    JR.get(this, :pickedUpLayerType)
   end
 end
 

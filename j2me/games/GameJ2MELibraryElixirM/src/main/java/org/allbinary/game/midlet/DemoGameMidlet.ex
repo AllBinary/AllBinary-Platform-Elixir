@@ -17,6 +17,8 @@ defmodule DemoGameMidlet do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GameMidlet
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_createGameCanvasRunnable), do: AllBinaryGameLayerManager
   def jparam_type(_), do: nil
 
@@ -44,8 +46,7 @@ defmodule DemoGameMidlet do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :clientInformationFactory, p_clientInformationFactory)
-        GameMidlet.jinit(this, JR.lget(f, :clientInformationFactory))
+        GameMidlet.jinit(this, p_clientInformationFactory)
         DemoGameMidlet.jinitfields(this)
     end)
   end
@@ -54,10 +55,9 @@ defmodule DemoGameMidlet do
   def jm_isContinue(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :hashtable, JR.call(this, :jm_getStartStateHashtable, []))
-        if ((JR.lget(f, :hashtable) != nil) && (JR.call(JR.lget(f, :hashtable), :jm_size, []) > 0)) do
+      _ = nil
+        l_hashtable = JR.call(this, :jm_getStartStateHashtable, [])
+        if ((l_hashtable != nil) && (JR.call(l_hashtable, :jm_size, []) > 0)) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -67,20 +67,15 @@ defmodule DemoGameMidlet do
 
 
   def jm_getHighestLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 1})
-    end)
+    _ = this
+    1
   end
 
 
   def jm_createDemoGameCanvasRunnableInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this, JR.get(JR.get(this, :commonStrings), :CREATE)])
         throw({:jreturn, NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE()})
     end)
@@ -90,29 +85,22 @@ defmodule DemoGameMidlet do
   def jm_createGameCanvasRunnable(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
 
 
   def jm_createGameCanvasRunnableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_createGameCanvasRunnable, [JR.call(this, :jm_createGameLayerManager, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_createGameCanvasRunnable, [JR.call(this, :jm_createGameLayerManager, [])])
   end
 
 
   def jm_demoSetup(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -121,8 +109,7 @@ defmodule DemoGameMidlet do
   def jm_postDemoSetup(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -131,11 +118,10 @@ defmodule DemoGameMidlet do
   def jm_setDemo(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "setDemo"])
-        JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-        JR.call(JR.lget(f, :progressCanvas), :jm_start, [])
+        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+        JR.call(l_progressCanvas, :jm_start, [])
         JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [DemoRunnable.jnew(this)])
     end)
   end
@@ -144,27 +130,22 @@ defmodule DemoGameMidlet do
   def jm_createGame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :CREATE_GAME, "createGame")
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.lget(f, :CREATE_GAME)])
-        JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-        JR.call(JR.lget(f, :progressCanvas), :jm_start, [])
-        JR.lset(f, :hashtable, JR.call(this, :jm_getStartStateHashtable, []))
+      _ = nil
+        l_CREATE_GAME = "createGame"
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, l_CREATE_GAME])
+        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+        JR.call(l_progressCanvas, :jm_start, [])
+        l_hashtable = JR.call(this, :jm_getStartStateHashtable, [])
         JR.call(this, :jm_setStartStateHashtable, [JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)])
-        JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [CreateGameRunnable.jnew(this, JR.lget(f, :hashtable))])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.lget(f, :CREATE_GAME)])
+        JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [CreateGameRunnable.jnew(this, l_hashtable)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, l_CREATE_GAME])
     end)
   end
 
 
   def jm_isReady(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 end
 

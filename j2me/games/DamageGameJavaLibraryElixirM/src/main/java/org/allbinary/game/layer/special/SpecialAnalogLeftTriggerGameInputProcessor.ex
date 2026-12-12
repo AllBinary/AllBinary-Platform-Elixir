@@ -17,6 +17,8 @@ defmodule SpecialAnalogLeftTriggerGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SpecialGameInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule SpecialAnalogLeftTriggerGameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-        SpecialGameInputProcessor.jinit(this, JR.lget(f, :collidableDestroyableDamageableLayer))
+        SpecialGameInputProcessor.jinit(this, p_collidableDestroyableDamageableLayer)
         SpecialAnalogLeftTriggerGameInputProcessor.jinitfields(this)
     end)
   end
@@ -53,12 +54,8 @@ defmodule SpecialAnalogLeftTriggerGameInputProcessor do
   def jm_processAnalog(this, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) when is_integer(p_yAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-      JR.lset(f, :yAnalogValue, p_yAnalogValue)
-        JR.call(JR.get(this, :collidableDestroyableDamageableLayer), :jm_leftTrigger, [JR.lget(f, :allbinaryLayerManager), JR.lget(f, :gameKeyEvent), JR.lget(f, :yAnalogValue)])
+      _ = nil
+        JR.call(JR.get(this, :collidableDestroyableDamageableLayer), :jm_leftTrigger, [p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue])
     end)
   end
 

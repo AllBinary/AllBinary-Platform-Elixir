@@ -17,6 +17,9 @@ defmodule HardwareFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: OperatingSystemInterface
   def jparam_type(_), do: nil
 
@@ -39,11 +42,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HardwareF
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HardwareFactory.jstatic_instance()})
-    end)
+    HardwareFactory.jstatic_instance()
   end
 
 
@@ -69,7 +68,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HardwareF
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :os, p_os)
         try do
             throw({:jreturn, JR.get(this, :SINGLETON)})
         catch

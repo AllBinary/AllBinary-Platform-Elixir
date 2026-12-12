@@ -17,6 +17,9 @@ defmodule AllBinaryGameLayerManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryLayerManager
+  def jstatic_method?(:jm_getNullInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBackgroundBasicColor), do: BasicColor
   def jparam_type(:jm_setForegroundBasicColor), do: BasicColor
   def jparam_type(:jm_setGameInfo), do: GameInfo
@@ -52,8 +55,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
 
   def jm_getNullInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             AllBinaryGameLayerManager.jstatic_set_NULL_ALLBINARY_LAYER_MANAGER(AllBinaryGameLayerManager.jnew(JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE), GameInfo.jstatic_NONE()))
         end
@@ -72,102 +74,76 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-      JR.lset(f, :gameInfo, p_gameInfo)
       AllBinaryLayerManager.jinit(this)
       jinitfields(this)
-        JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
-        JR.put(this, :foregroundBasicColor, JR.lget(f, :foregroundBasicColor))
-        JR.lset(f, :itemColorFactory, ItemColorFactory.jm_getInstance())
-        JR.put(JR.lget(f, :itemColorFactory), :INVERT_PAINT, JR.call(JR.get(this, :backgroundBasicColor), :jm_intValue, []))
-        JR.put(JR.lget(f, :itemColorFactory), :PAINT, JR.call(JR.get(this, :foregroundBasicColor), :jm_intValue, []))
-        JR.put(this, :gameInfo, JR.lget(f, :gameInfo))
+        JR.put(this, :backgroundBasicColor, p_backgroundBasicColor)
+        JR.put(this, :foregroundBasicColor, p_foregroundBasicColor)
+        l_itemColorFactory = ItemColorFactory.jm_getInstance()
+        JR.put(l_itemColorFactory, :INVERT_PAINT, JR.call(JR.get(this, :backgroundBasicColor), :jm_intValue, []))
+        JR.put(l_itemColorFactory, :PAINT, JR.call(JR.get(this, :foregroundBasicColor), :jm_intValue, []))
+        JR.put(this, :gameInfo, p_gameInfo)
     end)
   end
 
 
   def jm_getLayerManager(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, this})
-    end)
+    _ = this
+    this
   end
 
 
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getBackgroundBasicColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :backgroundBasicColor)})
-    end)
+    _ = this
+    JR.get(this, :backgroundBasicColor)
   end
 
 
   def jm_setBackgroundBasicColor(this, p_backgroundBasicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-        JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
+      _ = nil
+        JR.put(this, :backgroundBasicColor, p_backgroundBasicColor)
         JR.put(ItemColorFactory.jm_getInstance(), :INVERT_PAINT, JR.call(JR.get(this, :backgroundBasicColor), :jm_intValue, []))
     end)
   end
 
 
   def jm_getForegroundBasicColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :foregroundBasicColor)})
-    end)
+    _ = this
+    JR.get(this, :foregroundBasicColor)
   end
 
 
   def jm_setForegroundBasicColor(this, p_foregroundBasicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        JR.put(this, :foregroundBasicColor, JR.lget(f, :foregroundBasicColor))
+      _ = nil
+        JR.put(this, :foregroundBasicColor, p_foregroundBasicColor)
         JR.put(ItemColorFactory.jm_getInstance(), :PAINT, JR.call(JR.get(this, :foregroundBasicColor), :jm_intValue, []))
     end)
   end
 
 
   def jm_getGameInfo(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameInfo)})
-    end)
+    _ = this
+    JR.get(this, :gameInfo)
   end
 
 
   def jm_setGameInfo(this, p_gameInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-        JR.put(this, :gameInfo, JR.lget(f, :gameInfo))
+      _ = nil
+        JR.put(this, :gameInfo, p_gameInfo)
     end)
   end
 
@@ -175,16 +151,17 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_setLayerProcessorList(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :layerProcessorInterfaceArray, JR.anew(JR.call(JR.lget(f, :list), :jm_size, []), nil))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :layerProcessorInterfaceArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :layerProcessorInterfaceArray), JR.lget(f, :index), JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-        end)
-        JR.call(this, :jm_setLayerProcessorArray, [JR.lget(f, :layerProcessorInterfaceArray)])
+      _ = nil
+        l_layerProcessorInterfaceArray = JR.anew(JR.call(p_list, :jm_size, []), nil)
+        l_size = JR.alength(l_layerProcessorInterfaceArray)
+        (jloop_n67357 = fn jloop_n67357, l_index ->
+          if (l_index < l_size) do
+            JR.aset(l_layerProcessorInterfaceArray, l_index, JR.aget(JR.get(p_list, :objectArray), l_index))
+            jloop_n67357.(jloop_n67357, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67357.(jloop_n67357, 0))
+        JR.call(this, :jm_setLayerProcessorArray, [l_layerProcessorInterfaceArray])
     end)
   end
 
@@ -192,21 +169,15 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_setPlayerGameInputCompositeInterface(this, p_playerGameInputCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerGameInputCompositeInterface, p_playerGameInputCompositeInterface)
-        JR.put(this, :playerGameInputCompositeInterface, JR.lget(f, :playerGameInputCompositeInterface))
+      _ = nil
+        JR.put(this, :playerGameInputCompositeInterface, p_playerGameInputCompositeInterface)
     end)
   end
 
 
   def jm_getPlayerGameInputCompositeInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :playerGameInputCompositeInterface)})
-    end)
+    _ = this
+    JR.get(this, :playerGameInputCompositeInterface)
   end
 end
 

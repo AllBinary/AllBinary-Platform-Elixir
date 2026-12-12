@@ -18,7 +18,9 @@ defmodule AutomaticCacheInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CacheInterface]
-  def jparam_type(:jm_get), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_get), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -28,7 +30,6 @@ defmodule AutomaticCacheInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :key, p_key)
       throw({:jexception, JR.exception("AbstractMethodError", "get")})
     end)
   end

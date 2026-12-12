@@ -17,6 +17,9 @@ defmodule HighScoreNamePersistanceSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getRecordId), do: AbeClientInformationInterface
   def jparam_type(_), do: nil
 
@@ -62,19 +65,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HighScoreNamePersistanceSingleton.jstatic_SINGLETON()})
-    end)
+    HighScoreNamePersistanceSingleton.jstatic_SINGLETON()
   end
 
 
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     end)
   end
@@ -83,29 +81,24 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
   def jm_deleteAll(this, p_abeClientInformation, p_gameInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-        JR.lset(f, :size, JR.call(JR.get(this, :nameBasicArrayList), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :integer, JR.aget(JR.get(JR.get(this, :nameBasicArrayList), :objectArray), JR.lget(f, :index)))
-            JR.call(this, :jm_delete, [JR.lget(f, :abeClientInformation), JR.lget(f, :gameInfo), JR.call(JR.lget(f, :integer), :jm_intValue, [])])
-        end)
+      _ = nil
+        l_size = JR.call(JR.get(this, :nameBasicArrayList), :jm_size, [])
+        (jloop_n66784 = fn jloop_n66784, l_index ->
+          if (l_index < l_size) do
+            l_integer = JR.aget(JR.get(JR.get(this, :nameBasicArrayList), :objectArray), l_index)
+            JR.call(this, :jm_delete, [p_abeClientInformation, p_gameInfo, JR.call(l_integer, :jm_intValue, [])])
+            jloop_n66784.(jloop_n66784, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66784.(jloop_n66784, 0))
         JR.call(this, :jm_clear, [])
     end)
   end
 
 
   def jm_getRecordId(this, p_abeClientInformation) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        throw({:jreturn, JR.call(JR.get(this, :platformRecordIdUtil), :jm_getRecordId, [JR.lget(f, :abeClientInformation), JR.get(this, :RECORD_ID)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :platformRecordIdUtil), :jm_getRecordId, [p_abeClientInformation, JR.get(this, :RECORD_ID)])
   end
 
 
@@ -114,14 +107,11 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :deleteId, p_deleteId)
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Deleting: "]), :jm_appendint, [JR.lget(f, :deleteId)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :delete)])
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]), true))
-            JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [JR.lget(f, :deleteId)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Deleting: "]), :jm_appendint, [p_deleteId]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :delete)])
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+            JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [p_deleteId])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -137,12 +127,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
 
 
   def jm_getIds(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :nameBasicArrayList)})
-    end)
+    _ = this
+    JR.get(this, :nameBasicArrayList)
   end
 
 
@@ -151,34 +137,32 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
             if (JR.get(this, :name) == JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) do
-                JR.lset(f, :LOADING_ID, "Loading id: ")
-                JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]), true))
-                JR.lset(f, :recordEnum, JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true]))
-                JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
+                l_LOADING_ID = "Loading id: "
+                JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+                l_recordEnum = JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
+                l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
                 JR.lset(f, :recordAsBytes, nil)
                 JR.lset(f, :byteArrayInputStream, nil)
                 JR.lset(f, :inputStream, nil)
-                JR.jwhile(fn -> JR.call(JR.lget(f, :recordEnum), :jm_hasNextElement, []) end, fn ->
-                    JR.lset(f, :id, JR.call(JR.lget(f, :recordEnum), :jm_nextRecordId, []))
-                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :LOADING_ID)]), :jm_appendint, [JR.lget(f, :id)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :LOAD)])
-                    JR.lset(f, :recordAsBytes, JR.call(JR.get(this, :tsUtil), :jm_getRecord, [JR.lget(f, :recordStore), JR.lget(f, :id)]))
+                JR.jwhile(fn -> JR.call(l_recordEnum, :jm_hasNextElement, []) end, fn ->
+                    l_id = JR.call(l_recordEnum, :jm_nextRecordId, [])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_LOADING_ID]), :jm_appendint, [l_id]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :LOAD)])
+                    JR.lset(f, :recordAsBytes, JR.call(JR.get(this, :tsUtil), :jm_getRecord, [JR.lget(f, :recordStore), l_id]))
                     JR.lset(f, :byteArrayInputStream, ByteArrayInputStream.jnew(JR.lget(f, :recordAsBytes)))
                     JR.lset(f, :inputStream, DataInputStream.jnew(JR.lget(f, :byteArrayInputStream)))
                     JR.jwhile(fn -> (JR.call(JR.lget(f, :inputStream), :jm_available, []) > 0) end, fn ->
                         JR.put(this, :name, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
                     end)
-                    JR.call(JR.get(this, :nameBasicArrayList), :jm_add, [JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.lget(f, :id)])])
+                    JR.call(JR.get(this, :nameBasicArrayList), :jm_add, [JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [l_id])])
                 end)
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation), JR.lget(f, :gameInfo), JR.get(this, :name)])
+            JR.call(this, :jm_save, [p_abeClientInformation, p_gameInfo, JR.get(this, :name)])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(ExceptionUtil.jm_getInstance(), :jm_getStackTrace, [JR.lget(f, :e)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :LOAD)])
         after
             try do
@@ -202,19 +186,16 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :name, p_name)
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Saving: "]), :jm_append, [JR.lget(f, :name)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :SAVE)])
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]), true))
-            JR.lset(f, :byteArrayOutputStream, J.ByteArrayOutputStream.jnew())
-            JR.lset(f, :outputStream, DataOutputStream.jnew(JR.lget(f, :byteArrayOutputStream)))
-            JR.call(JR.lget(f, :outputStream), :jm_writeUTF, [JR.lget(f, :name)])
-            JR.lset(f, :savedGameBytes, JR.call(JR.lget(f, :byteArrayOutputStream), :jm_toByteArray, []))
-            JR.call(JR.lget(f, :recordStore), :jm_addRecord, [JR.lget(f, :savedGameBytes), 0, JR.alength(JR.lget(f, :savedGameBytes))])
-            JR.put(this, :name, JR.lget(f, :name))
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Saving: "]), :jm_append, [p_name]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :SAVE)])
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+            l_byteArrayOutputStream = J.ByteArrayOutputStream.jnew()
+            l_outputStream = DataOutputStream.jnew(l_byteArrayOutputStream)
+            JR.call(l_outputStream, :jm_writeUTF, [p_name])
+            l_savedGameBytes = JR.call(l_byteArrayOutputStream, :jm_toByteArray, [])
+            JR.call(JR.lget(f, :recordStore), :jm_addRecord, [l_savedGameBytes, 0, JR.alength(l_savedGameBytes)])
+            JR.put(this, :name, p_name)
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

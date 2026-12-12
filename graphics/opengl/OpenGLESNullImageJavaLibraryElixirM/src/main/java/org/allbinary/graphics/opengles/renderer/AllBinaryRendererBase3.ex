@@ -17,6 +17,8 @@ defmodule AllBinaryRendererBase3 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_update), do: GL10
   def jparam_type(:jm_add), do: MidpImage
   def jparam_type(_), do: nil
@@ -51,13 +53,11 @@ defmodule AllBinaryRendererBase3 do
   def jm_update(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         JR.jwhile(fn -> (JR.call(JR.get(this, :list), :jm_size, []) > 0) end, fn ->
-            JR.lset(f, :openGLESImage, JR.call(JR.get(this, :list), :jm_removeAt, [0]))
-            if (JR.lget(f, :openGLESImage) != nil) do
-                JR.call(JR.lget(f, :openGLESImage), :jm_set, [JR.lget(f, :gl)])
+            l_openGLESImage = JR.call(JR.get(this, :list), :jm_removeAt, [0])
+            if (l_openGLESImage != nil) do
+                JR.call(l_openGLESImage, :jm_set, [p_gl])
             end
         end)
     end)
@@ -67,10 +67,8 @@ defmodule AllBinaryRendererBase3 do
   def jm_add(this, p_image) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :image)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_image])
     end)
   end
 end

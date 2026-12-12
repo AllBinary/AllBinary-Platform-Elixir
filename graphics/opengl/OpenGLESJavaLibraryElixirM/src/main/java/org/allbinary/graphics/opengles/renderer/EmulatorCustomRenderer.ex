@@ -57,15 +57,13 @@ defmodule EmulatorCustomRenderer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :eglConfig, p_eglConfig)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED)])
-        JR.lset(f, :initEmulatorFactory, InitEmulatorFactory.jm_getInstance())
-        if !JR.call(JR.lget(f, :initEmulatorFactory), :jm_isInitEmulator, []) do
+        l_initEmulatorFactory = InitEmulatorFactory.jm_getInstance()
+        if !JR.call(l_initEmulatorFactory, :jm_isInitEmulator, []) do
             try do
-                JR.lset(f, :WAIT_FOR_EMULATOR, "Waiting on Emulator Initialization")
-                JR.jwhile(fn -> !JR.call(JR.lget(f, :initEmulatorFactory), :jm_isInitEmulator, []) end, fn ->
-                    PreLogUtil.jm_put(JR.lget(f, :WAIT_FOR_EMULATOR), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED))
+                l_WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
+                JR.jwhile(fn -> !JR.call(l_initEmulatorFactory, :jm_isInitEmulator, []) end, fn ->
+                    PreLogUtil.jm_put(l_WAIT_FOR_EMULATOR, this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED))
                     J.Thread.jm_sleep(180)
                 end)
             catch

@@ -17,6 +17,8 @@ defmodule BasicPaintablesCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GameCommandCanvas
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -48,14 +50,10 @@ defmodule BasicPaintablesCanvas do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-      JR.lset(f, :paintableArray, p_paintableArray)
-        GameCommandCanvas.jinit(this, JR.lget(f, :cmdListener), JR.lget(f, :name), JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getForegroundBasicColor, []))
+        GameCommandCanvas.jinit(this, p_cmdListener, p_name, JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), JR.call(p_allBinaryGameLayerManager, :jm_getForegroundBasicColor, []))
         BasicPaintablesCanvas.jinitfields(this)
-        JR.put(this, :paintableArray, JR.lget(f, :paintableArray))
-        JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), false]))
+        JR.put(this, :paintableArray, p_paintableArray)
+        JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), false]))
     end)
   end
 
@@ -63,16 +61,17 @@ defmodule BasicPaintablesCanvas do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :colorFillPaintable), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :foregroundColor)])
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :paintableArray), JR.lget(f, :index)), :jm_paint, [JR.lget(f, :graphics)])
-        end)
-        GameCommandCanvas.jm_paint(this, JR.lget(f, :graphics))
+      _ = nil
+        JR.call(JR.get(this, :colorFillPaintable), :jm_paint, [p_graphics])
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :foregroundColor)])
+        (jloop_n66206 = fn jloop_n66206, l_index ->
+          if (l_index >= 0) do
+            JR.call(JR.aget(JR.get(this, :paintableArray), l_index), :jm_paint, [p_graphics])
+            jloop_n66206.(jloop_n66206, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66206.(jloop_n66206, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
+        JR.scall(GameCommandCanvas, :jm_paint, [this, p_graphics])
     end)
   end
 end

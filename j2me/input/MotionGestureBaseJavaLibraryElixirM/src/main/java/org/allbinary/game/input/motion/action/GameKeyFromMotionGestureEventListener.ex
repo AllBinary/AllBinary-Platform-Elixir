@@ -17,6 +17,8 @@ defmodule GameKeyFromMotionGestureEventListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CompleteMotionGestureInputEventListener
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onCompleteMotionGestureInputEvent), do: CompleteMotionGestureInputEvent
   def jparam_type(_), do: nil
@@ -53,9 +55,7 @@ defmodule GameKeyFromMotionGestureEventListener do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -66,24 +66,23 @@ defmodule GameKeyFromMotionGestureEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :completeMotionGestureInputEvent, p_completeMotionGestureInputEvent)
         try do
-            JR.lset(f, :gameKeyCompleteMotionGestureInputEvent, JR.lget(f, :completeMotionGestureInputEvent))
-            JR.lset(f, :gameKeyEvent, JR.call(JR.lget(f, :gameKeyCompleteMotionGestureInputEvent), :jm_getGameKeyEvent, []))
-            if (JR.lget(f, :gameKeyEvent) != JR.get(this, :previousGameKeyEvent)) do
+            l_gameKeyCompleteMotionGestureInputEvent = p_completeMotionGestureInputEvent
+            l_gameKeyEvent = JR.call(l_gameKeyCompleteMotionGestureInputEvent, :jm_getGameKeyEvent, [])
+            if (l_gameKeyEvent != JR.get(this, :previousGameKeyEvent)) do
                 if (JR.get(this, :previousGameKeyEvent) != GameKeyEvent.jstatic_NONE()) do
                     JR.call(UpGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :previousGameKeyEvent)])
                 end
-                JR.put(this, :previousGameKeyEvent, JR.lget(f, :gameKeyEvent))
-                if ((JR.lget(f, :gameKeyEvent) != nil) && (JR.lget(f, :gameKeyEvent) != GameKeyEvent.jstatic_NONE())) do
-                    JR.call(DownGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+                JR.put(this, :previousGameKeyEvent, l_gameKeyEvent)
+                if ((l_gameKeyEvent != nil) && (l_gameKeyEvent != GameKeyEvent.jstatic_NONE())) do
+                    JR.call(DownGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [l_gameKeyEvent])
                 end
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "onCompleteMotionGestureInputEvent", JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "onCompleteMotionGestureInputEvent", JR.lget(f, :e)])
         end
     end)
   end

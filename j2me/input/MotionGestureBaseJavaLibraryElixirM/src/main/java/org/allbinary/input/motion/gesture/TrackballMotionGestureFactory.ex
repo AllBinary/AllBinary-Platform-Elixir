@@ -17,6 +17,9 @@ defmodule TrackballMotionGestureFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -45,8 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (TrackballMotionGestureFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             TrackballMotionGestureFactory.jstatic_set_instance(TrackballMotionGestureFactory.jnew())
         end
@@ -67,11 +69,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :MAX, JR.get(InputFactory.jm_getInstance(), :MAX))
-        JR.put(this, :LEFT, MotionGestureInput.jnew(JR.int32(JR.lget(f, :MAX) - 26), "L Trackball"))
-        JR.put(this, :RIGHT, MotionGestureInput.jnew(JR.int32(JR.lget(f, :MAX) - 27), "R Trackball"))
-        JR.put(this, :UP, MotionGestureInput.jnew(JR.int32(JR.lget(f, :MAX) - 28), "Up Trackball"))
-        JR.put(this, :DOWN, MotionGestureInput.jnew(JR.int32(JR.lget(f, :MAX) - 29), "D Trackball"))
+        l_MAX = JR.get(InputFactory.jm_getInstance(), :MAX)
+        JR.put(this, :LEFT, MotionGestureInput.jnew(JR.int32(l_MAX - 26), "L Trackball"))
+        JR.put(this, :RIGHT, MotionGestureInput.jnew(JR.int32(l_MAX - 27), "R Trackball"))
+        JR.put(this, :UP, MotionGestureInput.jnew(JR.int32(l_MAX - 28), "Up Trackball"))
+        JR.put(this, :DOWN, MotionGestureInput.jnew(JR.int32(l_MAX - 29), "D Trackball"))
     end)
   end
 end

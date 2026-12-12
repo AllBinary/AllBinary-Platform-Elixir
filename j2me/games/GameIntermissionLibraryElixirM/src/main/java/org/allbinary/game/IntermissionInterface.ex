@@ -17,6 +17,8 @@ defmodule IntermissionInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setListener), do: IntermissionEnableListenerInterface
   def jparam_type(_), do: nil
 
@@ -47,7 +49,6 @@ defmodule IntermissionInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :value, p_value)
       throw({:jexception, JR.exception("AbstractMethodError", "setEnabled")})
     end)
   end
@@ -58,7 +59,6 @@ defmodule IntermissionInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :enableListener, p_enableListener)
       throw({:jexception, JR.exception("AbstractMethodError", "setListener")})
     end)
   end

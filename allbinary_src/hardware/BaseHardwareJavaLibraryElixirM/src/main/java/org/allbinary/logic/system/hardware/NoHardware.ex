@@ -18,6 +18,9 @@ defmodule NoHardware do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HardwareInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_compareTo), do: HardwareInterface
   def jparam_type(:jm_difference), do: HardwareInterface
   def jparam_type(_), do: nil
@@ -50,54 +53,34 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHardwar
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoHardware.jstatic_instance()})
-    end)
+    NoHardware.jstatic_instance()
   end
 
 
   def jm_getComponent(this, p_index) when is_integer(p_index) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        throw({:jreturn, NoHardwareComponent.jm_getInstance()})
-    end)
+    _ = this
+    NoHardwareComponent.jm_getInstance()
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, "No Hardware"})
     end)
   end
 
 
   def jm_compareTo(this, p_hardwareInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hardwareInterface, p_hardwareInterface)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_difference(this, p_hardwareInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hardwareInterface, p_hardwareInterface)
-        throw({:jreturn, JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)})
-    end)
+    _ = this
+    JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)
   end
 end
 

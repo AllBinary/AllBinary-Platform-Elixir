@@ -18,7 +18,10 @@ defmodule LogFormatUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_getO), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getO), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormatUtil.jnew() end)
@@ -38,11 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LogFormatUtil.jstatic_instance()})
-    end)
+    LogFormatUtil.jstatic_instance()
   end
 
 
@@ -66,12 +65,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_get(this, p_className, p_functionName, p_specialMessage, p_exception) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) and (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :exception, p_exception)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -80,11 +74,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_getS(this, p_className, p_functionName, p_specialMessage) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) and (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :specialMessage, p_specialMessage)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -93,9 +83,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_getO(this, p_exception) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :exception, p_exception)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

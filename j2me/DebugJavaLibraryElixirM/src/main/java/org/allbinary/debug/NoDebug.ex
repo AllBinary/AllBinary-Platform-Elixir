@@ -18,6 +18,9 @@ defmodule NoDebug do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [DebugInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoDebug.jnew() end)
@@ -48,19 +51,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoDebug
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoDebug.jstatic_SINGLETON()})
-    end)
+    NoDebug.jstatic_SINGLETON()
   end
 
 
   def jm_start(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -69,40 +67,27 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoDebug
   def jm_stop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getMaxTime(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 10000})
-    end)
+    _ = this
+    10000
   end
 
 
   def jm_getStartTime(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_isRunning(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

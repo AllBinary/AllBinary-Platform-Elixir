@@ -17,6 +17,8 @@ defmodule CustomTextBox2 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CustomTextBox
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,15 +45,7 @@ defmodule CustomTextBox2 do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :maxSize, p_maxSize)
-      JR.lset(f, :constraints, p_constraints)
-      JR.lset(f, :font, p_font)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        CustomTextBox.jinit(this, JR.lget(f, :cmdListener), JR.lget(f, :label), JR.lget(f, :text), JR.lget(f, :maxSize), JR.lget(f, :constraints), JR.lget(f, :font), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        CustomTextBox.jinit(this, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
         CustomTextBox2.jinitfields(this)
         JR.call(JR.call(this, :jm_getTextFieldItem, []), :jm_setFocus, [true])
     end)

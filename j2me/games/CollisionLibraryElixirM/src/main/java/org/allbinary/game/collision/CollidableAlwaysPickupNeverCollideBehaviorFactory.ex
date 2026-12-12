@@ -17,6 +17,9 @@ defmodule CollidableAlwaysPickupNeverCollideBehaviorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CollidableBaseBehaviorFactory
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew() end)
@@ -49,21 +52,13 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Collida
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CollidableAlwaysPickupNeverCollideBehaviorFactory.jstatic_instanceC()})
-    end)
+    CollidableAlwaysPickupNeverCollideBehaviorFactory.jstatic_instanceC()
   end
 
 
   def jm_createBehavior(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :instance)})
-    end)
+    _ = this
+    JR.get(this, :instance)
   end
 end
 

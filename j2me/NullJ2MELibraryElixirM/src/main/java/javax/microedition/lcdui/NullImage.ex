@@ -17,6 +17,8 @@ defmodule NullImage do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_IMAGE_ARRAY(), do: JR.static_get(__MODULE__, :NULL_IMAGE_ARRAY, fn -> JR.anew(0, nil) end)

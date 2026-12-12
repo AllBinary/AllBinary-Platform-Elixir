@@ -18,6 +18,8 @@ defmodule GameFeatureListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onGameFeatureChange), do: GameFeatureEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule GameFeatureListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameFeatureEvent, p_gameFeatureEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onGameFeatureChange")})
     end)
   end

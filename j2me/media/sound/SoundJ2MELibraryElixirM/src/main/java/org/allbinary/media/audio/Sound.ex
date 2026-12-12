@@ -18,6 +18,8 @@ defmodule Sound do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [SoundInterface, J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setPlayerP), do: Player
   def jparam_type(_), do: nil
 
@@ -49,41 +51,30 @@ defmodule Sound do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :resource, JR.lget(f, :resource))
+        JR.put(this, :resource, p_resource)
     end)
   end
 
 
   def jm_getResource(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :resource)})
-    end)
+    _ = this
+    JR.get(this, :resource)
   end
 
 
   def jm_getPlayerP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :player)})
-    end)
+    _ = this
+    JR.get(this, :player)
   end
 
 
   def jm_setPlayerP(this, p_player) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :player, p_player)
-        JR.put(this, :player, JR.lget(f, :player))
+      _ = nil
+        JR.put(this, :player, p_player)
     end)
   end
 
@@ -91,20 +82,15 @@ defmodule Sound do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getDuration(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
@@ -118,8 +104,8 @@ defmodule Sound do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            PreLogUtil.jm_put(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :RUN))
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_put(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN))
         end
     end)
   end

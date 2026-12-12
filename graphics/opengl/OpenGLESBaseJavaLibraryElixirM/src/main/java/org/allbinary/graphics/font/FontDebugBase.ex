@@ -6,6 +6,9 @@ defmodule FontDebugBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> FontDebugBase.jnew() end)
@@ -38,23 +41,14 @@ def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> F
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FontDebugBase.jstatic_instanceBase()})
-    end)
+    FontDebugBase.jstatic_instanceBase()
   end
 
 
   def jm_debugMetrics(this, p_currentFont, p_convertedTextSize, p_displayMetrics, p_stringBuffer) when is_number(p_convertedTextSize) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentFont, p_currentFont)
-      JR.lset(f, :convertedTextSize, p_convertedTextSize)
-      JR.lset(f, :displayMetrics, p_displayMetrics)
-      JR.lset(f, :stringBuffer, p_stringBuffer)
+      _ = nil
         nil
     end)
   end
@@ -63,10 +57,7 @@ def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> F
   def jm_debugDpi(this, p_densityDpi, p_stringBuffer) when is_integer(p_densityDpi) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :densityDpi, p_densityDpi)
-      JR.lset(f, :stringBuffer, p_stringBuffer)
+      _ = nil
         nil
     end)
   end
@@ -75,12 +66,7 @@ def jstatic_instanceBase(), do: JR.static_get(__MODULE__, :instanceBase, fn -> F
   def jm_debugDimension(this, p_currentFont, p_convertedTextSize, p_longestDimensionTotalPixels, p_stringBuffer) when is_number(p_convertedTextSize) and is_integer(p_longestDimensionTotalPixels) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentFont, p_currentFont)
-      JR.lset(f, :convertedTextSize, p_convertedTextSize)
-      JR.lset(f, :longestDimensionTotalPixels, p_longestDimensionTotalPixels)
-      JR.lset(f, :stringBuffer, p_stringBuffer)
+      _ = nil
         nil
     end)
   end

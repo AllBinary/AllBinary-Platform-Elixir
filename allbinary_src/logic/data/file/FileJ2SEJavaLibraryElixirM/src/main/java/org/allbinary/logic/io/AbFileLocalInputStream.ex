@@ -17,6 +17,8 @@ defmodule AbFileLocalInputStream do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AbFileInputStream
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule AbFileLocalInputStream do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :file, p_file)
-        AbFileInputStream.jinit(this, JR.call(AbFileNativeUtil.jm_get(JR.lget(f, :file)), :jm_getPath, []))
+        AbFileInputStream.jinit(this, JR.call(AbFileNativeUtil.jm_get(p_file), :jm_getPath, []))
         AbFileLocalInputStream.jinitfields(this)
     end)
   end

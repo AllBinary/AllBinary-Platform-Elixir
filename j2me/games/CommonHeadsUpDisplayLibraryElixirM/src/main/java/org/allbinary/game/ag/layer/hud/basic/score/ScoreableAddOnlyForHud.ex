@@ -17,6 +17,8 @@ defmodule ScoreableAddOnlyForHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Scoreable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule ScoreableAddOnlyForHud do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :scoreVectorGraphic, p_scoreVectorGraphic)
         Scoreable.jinit(this, 0)
         ScoreableAddOnlyForHud.jinitfields(this)
-        JR.put(this, :scoreHudWidget, JR.lget(f, :scoreVectorGraphic))
+        JR.put(this, :scoreHudWidget, p_scoreVectorGraphic)
         JR.call(JR.call(this, :jm_getScoreHudWidget, []), :jm_set, [0])
     end)
   end
@@ -57,9 +58,7 @@ defmodule ScoreableAddOnlyForHud do
   def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
+      _ = nil
         nil
     end)
   end
@@ -70,11 +69,9 @@ defmodule ScoreableAddOnlyForHud do
   def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.scall(Scoreable, :jm_addPoints, [this, JR.lget(f, :points)])
-        JR.call(JR.call(this, :jm_getScoreHudWidget, []), :jm_add, [JR.lget(f, :points)])
+      _ = nil
+        JR.scall(Scoreable, :jm_addPoints, [this, p_points])
+        JR.call(JR.call(this, :jm_getScoreHudWidget, []), :jm_add, [p_points])
     end)
   end
 
@@ -82,12 +79,8 @@ defmodule ScoreableAddOnlyForHud do
 
 
   def jm_getScoreHudWidget(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :scoreHudWidget)})
-    end)
+    _ = this
+    JR.get(this, :scoreHudWidget)
   end
 end
 

@@ -5,6 +5,9 @@ defmodule ScreenRelationalUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getScaleImage), do: MidpImage
   def jparam_type(_), do: nil
 
@@ -36,34 +39,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenRel
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ScreenRelationalUtil.jstatic_instance()})
-    end)
+    ScreenRelationalUtil.jstatic_instance()
   end
 
 
   def jm_getScaleImage(this, p_image) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.call(this, :jm_getScaleWH, [JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.call(JR.lget(f, :image), :jm_getHeight, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_getScaleWH, [JR.call(p_image, :jm_getWidth, []), JR.call(p_image, :jm_getHeight, [])])
   end
 
 
   def jm_getScaleWH(this, p_aWidth, p_aHeight) when is_integer(p_aWidth) and is_integer(p_aHeight) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aWidth, p_aWidth)
-      JR.lset(f, :aHeight, p_aHeight)
-        throw({:jreturn, JR.call(this, :jm_getScaleWHA, [JR.lget(f, :aWidth), JR.lget(f, :aHeight), 20])})
-    end)
+    _ = this
+    JR.call(this, :jm_getScaleWHA, [p_aWidth, p_aHeight, 20])
   end
 
 
@@ -72,45 +60,29 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenRel
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :aWidth, p_aWidth)
-      JR.lset(f, :aHeight, p_aHeight)
-      JR.lset(f, :add, p_add)
-        JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.lset(f, :last, JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLast, []))
-        JR.lset(f, :width, (JR.aget(JR.lget(f, :last), JR.get(JR.lget(f, :displayInfoSingleton), :WIDTH)) * 1.0))
-        JR.lset(f, :height, (JR.aget(JR.lget(f, :last), JR.get(JR.lget(f, :displayInfoSingleton), :HEIGHT)) * 1.0))
-        JR.lset(f, :largestSize, JR.lget(f, :width))
-        if (JR.lget(f, :largestSize) < JR.lget(f, :height)) do
-            JR.lset(f, :largestSize, JR.lget(f, :height))
+        l_displayInfoSingleton = DisplayInfoSingleton.jm_getInstance()
+        l_last = JR.call(l_displayInfoSingleton, :jm_getLast, [])
+        l_width = (JR.aget(l_last, JR.get(l_displayInfoSingleton, :WIDTH)) * 1.0)
+        l_height = (JR.aget(l_last, JR.get(l_displayInfoSingleton, :HEIGHT)) * 1.0)
+        JR.lset(f, :largestSize, l_width)
+        if (JR.lget(f, :largestSize) < l_height) do
+            JR.lset(f, :largestSize, l_height)
         end
-        JR.lset(f, :scale, ((JR.lget(f, :largestSize)) / (JR.lget(f, :aWidth) * 1.0)))
-        throw({:jreturn, JR.lget(f, :scale)})
+        l_scale = ((JR.lget(f, :largestSize)) / (p_aWidth * 1.0))
+        throw({:jreturn, l_scale})
     end)
   end
 
 
   def jm_getScaledHeight(this, p_aWidth, p_aHeight) when is_integer(p_aWidth) and is_integer(p_aHeight) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aWidth, p_aWidth)
-      JR.lset(f, :aHeight, p_aHeight)
-        throw({:jreturn, JR.int32(JR.d2i(((JR.call(this, :jm_getScaleWH, [JR.lget(f, :aWidth), JR.lget(f, :aHeight)]) * (JR.lget(f, :aHeight) * 1.0)))))})
-    end)
+    _ = this
+    JR.int32(JR.d2i(((JR.call(this, :jm_getScaleWH, [p_aWidth, p_aHeight]) * (p_aHeight * 1.0)))))
   end
 
 
   def jm_getScaledHeightAdd(this, p_aWidth, p_aHeight, p_add) when is_integer(p_aWidth) and is_integer(p_aHeight) and is_integer(p_add) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aWidth, p_aWidth)
-      JR.lset(f, :aHeight, p_aHeight)
-      JR.lset(f, :add, p_add)
-        throw({:jreturn, JR.int32(JR.d2i(((JR.call(this, :jm_getScaleWHA, [JR.lget(f, :aWidth), JR.lget(f, :aHeight), JR.lget(f, :add)]) * (JR.lget(f, :aHeight) * 1.0)))))})
-    end)
+    _ = this
+    JR.int32(JR.d2i(((JR.call(this, :jm_getScaleWHA, [p_aWidth, p_aHeight, p_add]) * (p_aHeight * 1.0)))))
   end
 end
 

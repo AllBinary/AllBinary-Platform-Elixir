@@ -18,6 +18,8 @@ defmodule DemoRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,10 +54,9 @@ defmodule DemoRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :demoGameMidlet, p_demoGameMidlet)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :demoGameMidlet, JR.lget(f, :demoGameMidlet))
+        JR.put(this, :demoGameMidlet, p_demoGameMidlet)
         JR.put(this, :startDemoGameMidletEvent, DemoGameMidletEvent.jnew(JR.get(this, :demoGameMidlet), JR.get(DemoGameMidletStateFactory.jm_getInstance(), :START_DEMO)))
     end)
   end

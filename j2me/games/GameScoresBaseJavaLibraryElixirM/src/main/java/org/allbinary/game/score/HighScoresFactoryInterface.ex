@@ -17,6 +17,8 @@ defmodule HighScoresFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,8 +28,6 @@ defmodule HighScoresFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
       throw({:jexception, JR.exception("AbstractMethodError", "fetchHighScores")})
     end)
   end
@@ -38,9 +38,6 @@ defmodule HighScoresFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
-      JR.lset(f, :preload, p_preload)
       throw({:jexception, JR.exception("AbstractMethodError", "fetchHighScoresPreload")})
     end)
   end

@@ -18,6 +18,8 @@ defmodule MultiPlayerGameLayer do
 
   def jsuper(), do: CollidableDestroyableDamageableLayer
   def jinterfaces(), do: [MultiPlayerGameLayerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -44,33 +46,22 @@ defmodule MultiPlayerGameLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :groupInterface, p_groupInterface)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :layerInfo, p_layerInfo)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        CollidableDestroyableDamageableLayer.jinit(this, JR.lget(f, :groupInterface), JR.lget(f, :name), JR.lget(f, :layerInfo), JR.lget(f, :viewPosition))
+        CollidableDestroyableDamageableLayer.jinit(this, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
         MultiPlayerGameLayer.jinitfields(this)
     end)
   end
 
 
   def jm_getMultiplayerBehavior(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MultiplayerBehavior.jstatic_NULL_MULTIPLAYER_BEHAVIOR()})
-    end)
+    _ = this
+    MultiplayerBehavior.jstatic_NULL_MULTIPLAYER_BEHAVIOR()
   end
 
 
   def jm_setPingInfo(this, p_show) when is_boolean(p_show) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :show, p_show)
+      _ = nil
         nil
     end)
   end
@@ -81,9 +72,7 @@ defmodule MultiPlayerGameLayer do
   def jm_setFiring(this, p_firing) when is_integer(p_firing) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :firing, p_firing)
+      _ = nil
         nil
     end)
   end
@@ -92,12 +81,8 @@ defmodule MultiPlayerGameLayer do
 
 
   def jm_getFiring(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

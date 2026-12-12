@@ -17,6 +17,8 @@ defmodule GameOptionsForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CommandForm
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_closeClientInformation), do: AbeClientInformationInterface
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_save), do: AbeClientInformationInterface
@@ -48,18 +50,14 @@ defmodule GameOptionsForm do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        CommandForm.jinit(this, JR.lget(f, :commandListener), JR.lget(f, :title), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor))
+        CommandForm.jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
         GameOptionsForm.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.call(this, :jm_addConfiguration, [])
-        JR.lset(f, :gameFeatureFormUtil, GameFeatureFormUtil.jm_getInstance())
-        JR.call(JR.lget(f, :gameFeatureFormUtil), :jm_addChoiceGroup, [this, JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), Choice.jstatic_EXCLUSIVE()])
-        JR.call(JR.lget(f, :gameFeatureFormUtil), :jm_addChoiceGroup, [this, JR.call(GameFeatureChoiceGroups.jm_getMultipleInstance(), :jm_get, []), Choice.jstatic_MULTIPLE()])
-        JR.call(this, :jm_initCommands, [JR.lget(f, :commandListener)])
+        l_gameFeatureFormUtil = GameFeatureFormUtil.jm_getInstance()
+        JR.call(l_gameFeatureFormUtil, :jm_addChoiceGroup, [this, JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), Choice.jstatic_EXCLUSIVE()])
+        JR.call(l_gameFeatureFormUtil, :jm_addChoiceGroup, [this, JR.call(GameFeatureChoiceGroups.jm_getMultipleInstance(), :jm_get, []), Choice.jstatic_MULTIPLE()])
+        JR.call(this, :jm_initCommands, [p_commandListener])
         JR.call(this, :jm_setItemStateListener, [GameFeatureItemStateListener.jnew(this)])
         JR.call(this, :jm_addTextFieldsIfSimulated, [])
     end)
@@ -69,11 +67,9 @@ defmodule GameOptionsForm do
   def jm_closeClientInformation(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
+      _ = nil
         JR.scall(CommandForm, :jm_close, [this])
-        JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation)])
+        JR.call(this, :jm_save, [p_abeClientInformation])
     end)
   end
 
@@ -81,15 +77,14 @@ defmodule GameOptionsForm do
   def jm_addTextFieldsIfSimulated(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :key, JR.get(OrientationData.jm_getInstance(), :ORIENTATION_SENSOR_INPUT))
-        JR.lset(f, :hashtable, JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []))
-        if (JR.lget(f, :hashtable) != nil) do
-            JR.lset(f, :listCanBeNull, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.lget(f, :key)]))
-            if (JR.lget(f, :listCanBeNull) != nil) do
-                JR.lset(f, :list, JR.lget(f, :listCanBeNull))
-                if JR.call(JR.lget(f, :list), :jm_contains, [JR.get(SensorFeatureFactory.jm_getInstance(), :SIMULATED_ORIENTATION_SENSORS)]) do
+      _ = nil
+        l_key = JR.get(OrientationData.jm_getInstance(), :ORIENTATION_SENSOR_INPUT)
+        l_hashtable = JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, [])
+        if (l_hashtable != nil) do
+            l_listCanBeNull = JR.call(l_hashtable, :jm_get, [l_key])
+            if (l_listCanBeNull != nil) do
+                l_list = l_listCanBeNull
+                if JR.call(l_list, :jm_contains, [JR.get(SensorFeatureFactory.jm_getInstance(), :SIMULATED_ORIENTATION_SENSORS)]) do
                     JR.call(this, :jm_addTextFields, [])
                 end
             end
@@ -103,17 +98,20 @@ defmodule GameOptionsForm do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :hashtable, GameConfigurationTextInput.jm_getHashtable())
-        JR.lset(f, :size, JR.call(JR.lget(f, :hashtable), :jm_size, []))
-        JR.lset(f, :objectArray, JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [JR.lget(f, :hashtable)]))
+        l_hashtable = GameConfigurationTextInput.jm_getHashtable()
+        l_size = JR.call(l_hashtable, :jm_size, [])
+        l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [l_hashtable])
         JR.lset(f, :gameConfigurationTextInput, nil)
         JR.lset(f, :textField, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :gameConfigurationTextInput, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.aget(JR.lget(f, :objectArray), JR.lget(f, :index))]))
+        (jloop_n67650 = fn jloop_n67650, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :gameConfigurationTextInput, JR.call(l_hashtable, :jm_get, [JR.aget(l_objectArray, l_index)]))
             JR.lset(f, :textField, TextField.jnew(JR.call(JR.lget(f, :gameConfigurationTextInput), :jm_getLabel, []), JR.call(JR.lget(f, :gameConfigurationTextInput), :jm_getText, []), 30, TextField.jstatic_ANY()))
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, JR.lget(f, :textField)])
-        end)
+            jloop_n67650.(jloop_n67650, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67650.(jloop_n67650, 0))
     end)
   end
 
@@ -123,24 +121,27 @@ defmodule GameOptionsForm do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :METHOD_NAME, "addConfiguration")
-        JR.lset(f, :NAME, "Name: ")
-        JR.lset(f, :list, JR.call(GameConfigurationSingleton.jm_getInstance(), :jm_getOptionsBasicArrayList, []))
-        JR.lset(f, :GAUGE_CHANGE, JR.get(MyCommandsFactory.jm_getInstance(), :GAUGE_CHANGE))
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        l_METHOD_NAME = "addConfiguration"
+        l_NAME = "Name: "
+        l_list = JR.call(GameConfigurationSingleton.jm_getInstance(), :jm_getOptionsBasicArrayList, [])
+        l_GAUGE_CHANGE = JR.get(MyCommandsFactory.jm_getInstance(), :GAUGE_CHANGE)
+        l_stringMaker = StringMaker.jnew()
+        l_size = JR.call(l_list, :jm_size, [])
         JR.lset(f, :gameConfiguration, nil)
         JR.lset(f, :gauge, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :gameConfiguration, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :NAME)]), :jm_append, [JR.call(JR.lget(f, :gameConfiguration), :jm_toString, [])]), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
+        (jloop_n68288 = fn jloop_n68288, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :gameConfiguration, JR.aget(JR.get(l_list, :objectArray), l_index))
+            JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_NAME]), :jm_append, [JR.call(JR.lget(f, :gameConfiguration), :jm_toString, [])]), :jm_toString, []), this, l_METHOD_NAME])
             JR.lset(f, :gauge, GameConfigurationGauge.jnew(JR.lget(f, :gameConfiguration)))
-            JR.call(JR.lget(f, :gauge), :jm_setDefaultCommand, [JR.lget(f, :GAUGE_CHANGE)])
+            JR.call(JR.lget(f, :gauge), :jm_setDefaultCommand, [l_GAUGE_CHANGE])
             JR.call(JR.lget(f, :gauge), :jm_setItemCommandListener, [GameFeatureItemCommandListener.jnew(this)])
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, JR.lget(f, :gauge)])
-        end)
+            jloop_n68288.(jloop_n68288, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68288.(jloop_n68288, 0))
     end)
   end
 
@@ -148,14 +149,12 @@ defmodule GameOptionsForm do
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
-        JR.lset(f, :gameCommandsFactory, GameCommandsFactory.jm_getInstance())
+      _ = nil
+        l_gameCommandsFactory = GameCommandsFactory.jm_getInstance()
         JR.call(this, :jm_removeAllCommands, [])
-        JR.call(this, :jm_addCommand, [JR.get(JR.lget(f, :gameCommandsFactory), :CLOSE_OPTIONS)])
-        JR.call(this, :jm_addCommand, [JR.get(JR.lget(f, :gameCommandsFactory), :DEFAULT_OPTIONS)])
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_addCommand, [JR.get(l_gameCommandsFactory, :CLOSE_OPTIONS)])
+        JR.call(this, :jm_addCommand, [JR.get(l_gameCommandsFactory, :DEFAULT_OPTIONS)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -165,12 +164,11 @@ defmodule GameOptionsForm do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        JR.lset(f, :size, JR.call(this, :jm_size, []))
+        l_size = JR.call(this, :jm_size, [])
         JR.lset(f, :item, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :item, JR.call(this, :jm_get, [JR.lget(f, :index)]))
+        (jloop_n69030 = fn jloop_n69030, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :item, JR.call(this, :jm_get, [l_index]))
             if JR.instance_of(JR.lget(f, :item), GameConfigurationGauge) do
                 JR.call(GameConfigurationUtil.jm_getInstance(), :jm_update, [JR.lget(f, :item)])
             else
@@ -178,23 +176,29 @@ defmodule GameOptionsForm do
                 GameConfigurationTextInput.jm_update(JR.lget(f, :item))
             end
             end
-        end)
+            jloop_n69030.(jloop_n69030, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69030.(jloop_n69030, 0))
         JR.call(GameConfigurationUtil.jm_getInstance(), :jm_updateCompetitionValue, [])
-        JR.lset(f, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
-        JR.lset(f, :SCALE, JR.get(GameConfigurationCentral.jm_getInstance(), :SCALE))
-        JR.call(JR.lget(f, :hashtable), :jm_put, [JR.call(JR.lget(f, :SCALE), :jm_getName, []), JR.str(JR.call(JR.call(JR.lget(f, :SCALE), :jm_getValue, []), :jm_intValue, []))])
-        JR.lset(f, :keyValuePersistance, GameConfigurationPersistanceSingleton.jm_getInstance())
-        JR.call(JR.lget(f, :keyValuePersistance), :jm_clear, [])
-        JR.call(JR.lget(f, :keyValuePersistance), :jm_loadAll, [JR.lget(f, :abeClientInformation)])
-        JR.lset(f, :list, JR.call(JR.lget(f, :keyValuePersistance), :jm_getIds, []))
-        JR.call(JR.lget(f, :keyValuePersistance), :jm_save, [JR.lget(f, :abeClientInformation), JR.lget(f, :hashtable)])
-        JR.lset(f, :size2, JR.call(JR.lget(f, :list), :jm_size, []))
+        l_hashtable = JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])
+        l_SCALE = JR.get(GameConfigurationCentral.jm_getInstance(), :SCALE)
+        JR.call(l_hashtable, :jm_put, [JR.call(l_SCALE, :jm_getName, []), JR.str(JR.call(JR.call(l_SCALE, :jm_getValue, []), :jm_intValue, []))])
+        l_keyValuePersistance = GameConfigurationPersistanceSingleton.jm_getInstance()
+        JR.call(l_keyValuePersistance, :jm_clear, [])
+        JR.call(l_keyValuePersistance, :jm_loadAll, [p_abeClientInformation])
+        l_list = JR.call(l_keyValuePersistance, :jm_getIds, [])
+        JR.call(l_keyValuePersistance, :jm_save, [p_abeClientInformation, l_hashtable])
+        l_size2 = JR.call(l_list, :jm_size, [])
         JR.lset(f, :integer, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :integer, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :keyValuePersistance), :jm_delete, [JR.lget(f, :abeClientInformation), JR.call(JR.lget(f, :integer), :jm_intValue, [])])
-        end)
+        (jloop_n69807 = fn jloop_n69807, l_index ->
+          if (l_index < l_size2) do
+            JR.lset(f, :integer, JR.aget(JR.get(l_list, :objectArray), l_index))
+            JR.call(l_keyValuePersistance, :jm_delete, [p_abeClientInformation, JR.call(JR.lget(f, :integer), :jm_intValue, [])])
+            jloop_n69807.(jloop_n69807, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69807.(jloop_n69807, 0))
     end)
   end
 end

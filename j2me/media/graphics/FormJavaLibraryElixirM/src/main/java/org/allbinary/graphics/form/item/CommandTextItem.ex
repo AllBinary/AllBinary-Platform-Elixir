@@ -17,6 +17,8 @@ defmodule CommandTextItem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ABTextItem
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,35 +47,22 @@ defmodule CommandTextItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :command, p_command)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ABTextItem.jinit(this, JR.call(JR.lget(f, :command), :jm_getLabel, []), JR.lget(f, :layout), JR.lget(f, :altText), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ABTextItem.jinit(this, JR.call(p_command, :jm_getLabel, []), p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
         CommandTextItem.jinitfields(this)
-        JR.put(this, :command, JR.lget(f, :command))
+        JR.put(this, :command, p_command)
     end)
   end
 
 
   def jm_isFocusable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_getCommand(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :command)})
-    end)
+    _ = this
+    JR.get(this, :command)
   end
 end
 

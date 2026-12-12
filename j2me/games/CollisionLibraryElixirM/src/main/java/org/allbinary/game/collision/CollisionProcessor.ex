@@ -5,6 +5,8 @@ defmodule CollisionProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -33,14 +35,8 @@ defmodule CollisionProcessor do
 
 
   def jm_isCollision(this, p_myLayer, p_myLayer2) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :myLayer, p_myLayer)
-      JR.lset(f, :myLayer2, p_myLayer2)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

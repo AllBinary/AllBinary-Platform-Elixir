@@ -18,6 +18,9 @@ defmodule CustomTextAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(:jm_createDXY, 5), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -55,17 +58,11 @@ defmodule CustomTextAnimationFactory do
 
   def jm_createDXY(p_text, p_fontSize, p_dx, p_dy, p_animationBehaviorFactory) when (is_binary(p_text) or is_nil(p_text)) and is_integer(p_fontSize) and is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :fontSize, p_fontSize)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.lset(f, :customTextAnimationFactory, CustomTextAnimationFactory.jnew(JR.lget(f, :text), JR.lget(f, :fontSize), JR.lget(f, :animationBehaviorFactory)))
-        JR.put(JR.lget(f, :customTextAnimationFactory), :dx, JR.lget(f, :dx))
-        JR.put(JR.lget(f, :customTextAnimationFactory), :dy, JR.lget(f, :dy))
-        throw({:jreturn, JR.lget(f, :customTextAnimationFactory)})
+      _ = nil
+        l_customTextAnimationFactory = CustomTextAnimationFactory.jnew(p_text, p_fontSize, p_animationBehaviorFactory)
+        JR.put(l_customTextAnimationFactory, :dx, p_dx)
+        JR.put(l_customTextAnimationFactory, :dy, p_dy)
+        throw({:jreturn, l_customTextAnimationFactory})
     end)
   end
 
@@ -80,16 +77,13 @@ defmodule CustomTextAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :fontSize, p_fontSize)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :scaleProperties, ScaleProperties.jnew())
-        JR.put(this, :text, JR.lget(f, :text))
-        JR.put(JR.get(this, :scaleProperties), :scaleHeight, JR.int32(JR.lget(f, :fontSize) - (div(JR.lget(f, :fontSize), 4))))
+        JR.put(this, :text, p_text)
+        JR.put(JR.get(this, :scaleProperties), :scaleHeight, JR.int32(p_fontSize - (div(p_fontSize, 4))))
         JR.put(this, :initScaleHeight, JR.get(JR.get(this, :scaleProperties), :scaleHeight))
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
         JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.get(this, :initScaleHeight)))
     end)
   end
@@ -100,7 +94,6 @@ defmodule CustomTextAnimationFactory do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :instanceId, p_instanceId)
         JR.lset(f, :customTextAnimation, nil)
         if ((JR.get(this, :dx) != 0) || (JR.get(this, :dy) != 0)) do
             JR.lset(f, :customTextAnimation, AdjustCustomTextAnimation.jnew(JR.get(this, :text), JR.get(JR.get(this, :scaleProperties), :scaleHeight), JR.get(this, :dx), JR.get(this, :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, [])))
@@ -116,31 +109,21 @@ defmodule CustomTextAnimationFactory do
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :font), :jm_stringWidth, [JR.get(this, :text)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :font), :jm_stringWidth, [JR.get(this, :text)])
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :font), :jm_getHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :font), :jm_getHeight, [])
   end
 end
 

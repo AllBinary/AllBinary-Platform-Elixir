@@ -18,6 +18,8 @@ defmodule AllBinaryLayerFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,21 +48,16 @@ defmodule AllBinaryLayerFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rectangle, p_rectangle)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :rectangle, JR.lget(f, :rectangle))
+        JR.put(this, :rectangle, p_rectangle)
     end)
   end
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AllBinaryLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(this, :rectangle), ViewPosition.jm_getInstanceD())})
-    end)
+    _ = this
+    AllBinaryLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(this, :rectangle), ViewPosition.jm_getInstanceD())
   end
 end
 

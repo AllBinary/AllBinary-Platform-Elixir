@@ -18,6 +18,8 @@ defmodule Scoreable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ScoreableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [3]) end)
@@ -48,10 +50,9 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :points, p_points)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :points, JR.lget(f, :points))
+        JR.put(this, :points, p_points)
     end)
   end
 
@@ -59,10 +60,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.put(this, :points, JR.int32(JR.get(this, :points) + JR.lget(f, :points)))
+      _ = nil
+        JR.put(this, :points, JR.int32(JR.get(this, :points) + p_points))
     end)
   end
 
@@ -70,10 +69,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.put(this, :points, JR.int32(JR.get(this, :points) - JR.lget(f, :points)))
+      _ = nil
+        JR.put(this, :points, JR.int32(JR.get(this, :points) - p_points))
     end)
   end
 
@@ -81,21 +78,15 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
   def jm_setPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.put(this, :points, JR.lget(f, :points))
+      _ = nil
+        JR.put(this, :points, p_points)
     end)
   end
 
 
   def jm_getPoints(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :points)})
-    end)
+    _ = this
+    JR.get(this, :points)
   end
 end
 

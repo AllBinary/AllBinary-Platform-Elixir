@@ -17,6 +17,9 @@ defmodule WebCommandProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WebCommandProcessor.jnew() end)
@@ -53,11 +56,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WebComman
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, WebCommandProcessor.jstatic_instance()})
-    end)
+    WebCommandProcessor.jstatic_instance()
   end
 
 
@@ -66,9 +65,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WebComman
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :midletCommandListener, p_midletCommandListener)
-      JR.lset(f, :command, p_command)
-      JR.lset(f, :canvas, p_canvas)
         try do
             if (Desktop.jm_isDesktopSupported() && JR.call(Desktop.jm_getDesktop(), :jm_isSupported, [JR.get(Desktop.jstatic_Action(), :BROWSE)])) do
                 JR.call(Desktop.jm_getDesktop(), :jm_browse, [URI.jnew(JR.call(JR.get(this, :list), :jm_removeAt, [0]))])
@@ -76,8 +72,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WebComman
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :PROCESS), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :PROCESS), JR.lget(f, :e)])
         end
     end)
   end

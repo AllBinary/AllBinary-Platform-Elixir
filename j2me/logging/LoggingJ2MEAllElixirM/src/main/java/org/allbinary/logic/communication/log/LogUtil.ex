@@ -18,6 +18,9 @@ defmodule LogUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_putL), do: Log
   def jparam_type(_), do: nil
 
@@ -42,11 +45,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LogUtil.jstatic_instance()})
-    end)
+    LogUtil.jstatic_instance()
   end
 
 
@@ -70,14 +69,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
   def jm_putL(this, p_log) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :log, p_log)
-        JR.lset(f, :specialMessage, JR.call(JR.lget(f, :log), :jm_getSpecialMessage, []))
-        JR.lset(f, :anyType, JR.call(JR.lget(f, :log), :jm_getObject, []))
-        JR.lset(f, :functionName, JR.call(JR.lget(f, :log), :jm_getFunctionName, []))
-        JR.lset(f, :exception, JR.call(JR.lget(f, :log), :jm_getThrowable, []))
-        JR.call(this, :jm_put, [JR.lget(f, :specialMessage), JR.lget(f, :anyType), JR.lget(f, :functionName), JR.lget(f, :exception)])
+      _ = nil
+        l_specialMessage = JR.call(p_log, :jm_getSpecialMessage, [])
+        l_anyType = JR.call(p_log, :jm_getObject, [])
+        l_functionName = JR.call(p_log, :jm_getFunctionName, [])
+        l_exception = JR.call(p_log, :jm_getThrowable, [])
+        JR.call(this, :jm_put, [l_specialMessage, l_anyType, l_functionName, l_exception])
     end)
   end
 
@@ -87,16 +84,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
         JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
-        if (JR.class_name(JR.lget(f, :anyType)) != nil) do
-            JR.lset(f, :className, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.class_name(JR.lget(f, :anyType))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [JR.lget(f, :anyType)]))]), :jm_toString, []))
+        if (JR.class_name(p_anyType) != nil) do
+            JR.lset(f, :className, JR.new_string(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.class_name(p_anyType)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [p_anyType]))]), :jm_toString, [])))
         end
-        JR.lset(f, :message, JR.call(JR.get(this, :logFormatUtil), :jm_getS, [JR.lget(f, :className), JR.lget(f, :functionName), JR.lget(f, :specialMessage)]))
+        l_message = JR.call(JR.get(this, :logFormatUtil), :jm_getS, [JR.lget(f, :className), p_functionName, p_specialMessage])
         IO.puts(JR.str(JR.get(this, :LOG_SUCCESS)))
-        IO.puts(JR.str(JR.lget(f, :message)))
+        IO.puts(JR.str(l_message))
     end)
   end
 
@@ -104,14 +98,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
   def jm_putFS(this, p_specialMessage, p_className, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-        JR.lset(f, :message, JR.call(JR.get(this, :logFormatUtil), :jm_getS, [JR.lget(f, :className), JR.lget(f, :functionName), JR.lget(f, :specialMessage)]))
+      _ = nil
+        l_message = JR.call(JR.get(this, :logFormatUtil), :jm_getS, [p_className, p_functionName, p_specialMessage])
         IO.puts(JR.str(JR.get(this, :LOG_SUCCESS)))
-        IO.puts(JR.str(JR.lget(f, :message)))
+        IO.puts(JR.str(l_message))
     end)
   end
 
@@ -121,19 +111,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :exception, p_exception)
         JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
-        if (JR.class_name(JR.lget(f, :anyType)) != nil) do
-            JR.lset(f, :hashCodeValue, JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [JR.lget(f, :anyType)]))
-            JR.lset(f, :hexString, J.Integer.jm_toHexString(JR.lget(f, :hashCodeValue)))
-            JR.lset(f, :className, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.class_name(JR.lget(f, :anyType))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [JR.lget(f, :hexString)]), :jm_toString, []))
+        if (JR.class_name(p_anyType) != nil) do
+            l_hashCodeValue = JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [p_anyType])
+            l_hexString = J.Integer.jm_toHexString(l_hashCodeValue)
+            JR.lset(f, :className, JR.new_string(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.class_name(p_anyType)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [l_hexString]), :jm_toString, [])))
         end
-        JR.lset(f, :message, JR.call(JR.get(this, :logFormatUtil), :jm_get, [JR.lget(f, :className), JR.lget(f, :functionName), JR.lget(f, :specialMessage), JR.lget(f, :exception)]))
+        l_message = JR.call(JR.get(this, :logFormatUtil), :jm_get, [JR.lget(f, :className), p_functionName, p_specialMessage, p_exception])
         IO.puts(JR.str(JR.get(this, :LOG_SUCCESS)))
-        IO.puts(JR.str(JR.lget(f, :message)))
+        IO.puts(JR.str(l_message))
     end)
   end
 end

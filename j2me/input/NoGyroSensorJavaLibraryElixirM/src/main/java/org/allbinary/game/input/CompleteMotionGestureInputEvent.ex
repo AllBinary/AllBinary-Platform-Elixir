@@ -18,6 +18,8 @@ defmodule CompleteMotionGestureInputEvent do
 
   def jsuper(), do: AllBinaryEventObject
   def jinterfaces(), do: [CompleteMotionGestureInputInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setName), do: String
   def jparam_type(:jm_setMotionGestureInput), do: MotionGestureInput
   def jparam_type(_), do: nil
@@ -52,18 +54,16 @@ defmodule CompleteMotionGestureInputEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :motionGestureInput, p_motionGestureInput)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :motionGestureInput))
+        AllBinaryEventObject.jinit(this, p_motionGestureInput)
         CompleteMotionGestureInputEvent.jinitfields(this)
-        JR.call(this, :jm_setName, [JR.lget(f, :name)])
+        JR.call(this, :jm_setName, [p_name])
         try do
-            JR.call(this, :jm_setMotionGestureInput, [JR.lget(f, :motionGestureInput)])
+            JR.call(this, :jm_setMotionGestureInput, [p_motionGestureInput])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "InputToGameKeyEventAction", JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "InputToGameKeyEventAction", JR.lget(f, :e)])
         end
     end)
   end
@@ -72,10 +72,8 @@ defmodule CompleteMotionGestureInputEvent do
   def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.put(this, :name, JR.lget(f, :name))
+      _ = nil
+        JR.put(this, :name, p_name)
     end)
   end
 
@@ -83,33 +81,23 @@ defmodule CompleteMotionGestureInputEvent do
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_setMotionGestureInput(this, p_motionGestureInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureInput, p_motionGestureInput)
-        JR.put(this, :motionGestureInput, JR.lget(f, :motionGestureInput))
+      _ = nil
+        JR.put(this, :motionGestureInput, p_motionGestureInput)
     end)
   end
 
 
   def jm_getMotionGestureInput(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :motionGestureInput)})
-    end)
+    _ = this
+    JR.get(this, :motionGestureInput)
   end
 end
 

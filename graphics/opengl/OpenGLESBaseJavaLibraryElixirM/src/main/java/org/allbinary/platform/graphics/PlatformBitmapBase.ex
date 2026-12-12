@@ -17,6 +17,8 @@ defmodule PlatformBitmapBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_PLATFORM_BITMAP_BASE(), do: JR.static_get(__MODULE__, :NULL_PLATFORM_BITMAP_BASE, fn -> PlatformBitmapBase.jnew() end)
@@ -51,32 +53,20 @@ def jstatic_NULL_PLATFORM_BITMAP_BASE(), do: JR.static_get(__MODULE__, :NULL_PLA
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getImage(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullImage.jstatic_NULL_IMAGE()})
-    end)
+    _ = this
+    NullImage.jstatic_NULL_IMAGE()
   end
 end
 

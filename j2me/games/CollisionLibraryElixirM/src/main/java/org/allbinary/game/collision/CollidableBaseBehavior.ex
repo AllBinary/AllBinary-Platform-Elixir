@@ -18,6 +18,8 @@ defmodule CollidableBaseBehavior do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CollidableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isCollidable), do: CollidableCompositeLayer
   def jparam_type(:jm_getCollisionTypeWith), do: AllBinaryLayer
   def jparam_type(_), do: nil
@@ -54,10 +56,9 @@ defmodule CollidableBaseBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidable, p_collidable)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :collidable, JR.lget(f, :collidable))
+        JR.put(this, :collidable, p_collidable)
     end)
   end
 
@@ -65,88 +66,58 @@ defmodule CollidableBaseBehavior do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 
 
   def jm_setCollidable(this, p_collidable) when is_boolean(p_collidable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidable, p_collidable)
-        JR.put(this, :collidable, JR.lget(f, :collidable))
+      _ = nil
+        JR.put(this, :collidable, p_collidable)
     end)
   end
 
 
   def jm_isCollidable(this, p_ownerLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-        throw({:jreturn, JR.get(this, :collidable)})
-    end)
+    _ = this
+    JR.get(this, :collidable)
   end
 
 
   def jm_collide(this, p_ownerLayer, p_allbinaryCollidableLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :allbinaryCollidableLayer, p_allbinaryCollidableLayer)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED)]), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)]), :jm_append, [JR.class_name(this)]), :jm_toString, []))})
     end)
   end
 
 
   def jm_isCollision(this, p_ownerLayer, p_collisionLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collisionLayer, p_collisionLayer)
-        throw({:jreturn, JR.call(JR.get(this, :layerCollisionUtil), :jm_isCollision, [JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :layerCollisionUtil), :jm_isCollision, [p_ownerLayer, p_collisionLayer])
   end
 
 
   def jm_isCollisionInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        throw({:jreturn, JR.call(JR.get(this, :layerCollisionUtil), :jm_isCollision, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :layerCollisionUtil), :jm_isCollision, [p_ownerLayer, p_collidableInterfaceCompositeInterface])
   end
 
 
   def jm_collideInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -155,23 +126,15 @@ defmodule CollidableBaseBehavior do
   def jm_paint(this, p_ownerLayer, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getCollisionTypeWith(this, p_layerInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        throw({:jreturn, JR.get(CollisionTypeFactory.jm_getInstance(), :NONE)})
-    end)
+    _ = this
+    JR.get(CollisionTypeFactory.jm_getInstance(), :NONE)
   end
 end
 

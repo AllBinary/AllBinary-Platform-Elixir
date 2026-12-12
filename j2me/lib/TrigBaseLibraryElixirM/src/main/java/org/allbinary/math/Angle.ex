@@ -17,6 +17,8 @@ defmodule Angle do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,21 +47,16 @@ defmodule Angle do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :angle, p_angle)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :value, JR.lget(f, :angle))
+        JR.put(this, :value, p_angle)
     end)
   end
 
 
   def jm_getValue(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 end
 

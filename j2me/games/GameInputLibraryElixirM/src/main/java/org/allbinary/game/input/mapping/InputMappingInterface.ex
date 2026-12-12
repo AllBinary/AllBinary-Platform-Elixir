@@ -17,6 +17,8 @@ defmodule InputMappingInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,8 +28,6 @@ defmodule InputMappingInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-      JR.lset(f, :input, p_input)
       throw({:jexception, JR.exception("AbstractMethodError", "processInputMapping")})
     end)
   end

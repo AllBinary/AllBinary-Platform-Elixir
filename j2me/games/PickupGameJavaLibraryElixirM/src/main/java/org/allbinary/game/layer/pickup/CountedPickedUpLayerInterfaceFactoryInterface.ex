@@ -18,6 +18,8 @@ defmodule CountedPickedUpLayerInterfaceFactoryInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PickedUpLayerInterfaceFactoryInterface, LayerInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

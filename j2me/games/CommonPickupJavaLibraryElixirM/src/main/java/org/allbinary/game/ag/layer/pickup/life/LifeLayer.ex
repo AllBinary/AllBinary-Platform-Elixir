@@ -18,6 +18,8 @@ defmodule LifeLayer do
 
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [LifeVisitorInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_visit), do: Life
   def jparam_type(_), do: nil
@@ -55,9 +57,7 @@ defmodule LifeLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -66,10 +66,8 @@ defmodule LifeLayer do
   def jm_visit(this, p_lifeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lifeInterface, p_lifeInterface)
-        JR.call(JR.lget(f, :lifeInterface), :jm_add, [JR.int16(1)])
+      _ = nil
+        JR.call(p_lifeInterface, :jm_add, [JR.int16(1)])
     end)
   end
 end

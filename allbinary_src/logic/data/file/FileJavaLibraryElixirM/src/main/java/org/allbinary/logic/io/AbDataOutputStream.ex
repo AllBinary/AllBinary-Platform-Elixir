@@ -17,6 +17,8 @@ defmodule AbDataOutputStream do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: DataOutputStream
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule AbDataOutputStream do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :out, p_out)
-        DataOutputStream.jinit(this, JR.lget(f, :out))
+        DataOutputStream.jinit(this, p_out)
         AbDataOutputStream.jinitfields(this)
     end)
   end

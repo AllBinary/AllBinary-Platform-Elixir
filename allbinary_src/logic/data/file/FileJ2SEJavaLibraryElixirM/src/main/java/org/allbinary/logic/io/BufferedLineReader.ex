@@ -17,6 +17,8 @@ defmodule BufferedLineReader do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule BufferedLineReader do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :file, p_file)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :tmpIn, BufferedReader.jnew(FileReader.jnew(AbFileNativeUtil.jm_get(JR.lget(f, :file)))))
+        JR.put(this, :tmpIn, BufferedReader.jnew(FileReader.jnew(AbFileNativeUtil.jm_get(p_file))))
     end)
   end
 
@@ -56,51 +57,33 @@ defmodule BufferedLineReader do
   def jm_readUpToLines(this, p_readAheadIndex) when is_integer(p_readAheadIndex) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :readAheadIndex, p_readAheadIndex)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_readLine(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :tmpIn), :jm_readLine, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tmpIn), :jm_readLine, [])
   end
 
 
   def jm_ready(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :tmpIn), :jm_ready, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tmpIn), :jm_ready, [])
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getCurrent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

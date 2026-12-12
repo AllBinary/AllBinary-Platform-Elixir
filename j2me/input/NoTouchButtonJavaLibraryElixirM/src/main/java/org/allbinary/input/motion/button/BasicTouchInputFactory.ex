@@ -17,6 +17,9 @@ defmodule BasicTouchInputFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_init), do: InputToGameKeyMapping
   def jparam_type(:jm_updateAll), do: InputToGameKeyMapping
   def jparam_type(_), do: nil
@@ -78,8 +81,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (BasicTouchInputFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             BasicTouchInputFactory.jstatic_set_instance(BasicTouchInputFactory.jnew())
         end
@@ -91,9 +93,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_init(this, p_inputToGameKeyMapping) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
+      _ = nil
         if !JR.get(this, :initialized) do
             JR.put(this, :initialized, true)
             JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :UP)])
@@ -106,7 +106,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_ONE)])
             JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_FIVE)])
             JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_SIX)])
-            JR.call(this, :jm_updateAllList, [JR.get(this, :list), JR.lget(f, :inputToGameKeyMapping)])
+            JR.call(this, :jm_updateAllList, [JR.get(this, :list), p_inputToGameKeyMapping])
         end
     end)
   end
@@ -115,10 +115,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_updateAll(this, p_inputToGameKeyMapping) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
-        JR.call(this, :jm_updateAllList, [JR.call(this, :jm_getList, []), JR.lget(f, :inputToGameKeyMapping)])
+      _ = nil
+        JR.call(this, :jm_updateAllList, [JR.call(this, :jm_getList, []), p_inputToGameKeyMapping])
     end)
   end
 
@@ -126,27 +124,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_updateAllList(this, p_list, p_inputToGameKeyMapping) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)]), :jm_appendint, [JR.call(JR.lget(f, :list), :jm_size, [])]), :jm_toString, []), this, "updateAll"])
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :touchButtonInput, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :touchButtonInput), :jm_update, [JR.lget(f, :inputToGameKeyMapping)])
-        end)
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)]), :jm_appendint, [JR.call(p_list, :jm_size, [])]), :jm_toString, []), this, "updateAll"])
+        (jloop_n67805 = fn jloop_n67805, l_index ->
+          if (l_index >= 0) do
+            l_touchButtonInput = JR.call(p_list, :jm_get, [l_index])
+            JR.call(l_touchButtonInput, :jm_update, [p_inputToGameKeyMapping])
+            jloop_n67805.(jloop_n67805, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67805.(jloop_n67805, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 end
 

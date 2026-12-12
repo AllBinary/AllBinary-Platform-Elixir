@@ -18,6 +18,8 @@ defmodule PickedUpLayerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

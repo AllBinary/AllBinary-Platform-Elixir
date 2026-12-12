@@ -18,6 +18,8 @@ defmodule PointsLayerFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,21 +48,16 @@ defmodule PointsLayerFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :points, p_points)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :points, JR.lget(f, :points))
+        JR.put(this, :points, p_points)
     end)
   end
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PointsLayer.jnew(JR.get(this, :points))})
-    end)
+    _ = this
+    PointsLayer.jnew(JR.get(this, :points))
   end
 end
 

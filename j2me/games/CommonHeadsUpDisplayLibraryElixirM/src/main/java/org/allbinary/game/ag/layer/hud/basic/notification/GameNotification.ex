@@ -17,6 +17,8 @@ defmodule GameNotification do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_GAME_NOTIFICATION_EVENT(), do: JR.static_get(__MODULE__, :NULL_GAME_NOTIFICATION_EVENT, fn -> GameNotificationEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), 0, JR.get(BasicColorFactory.jm_getInstance(), :RED), JR.get(BooleanFactory.jm_getInstance(), :FALSE)) end)
@@ -55,15 +57,11 @@ def jstatic_NULL_GAME_NOTIFICATION_EVENT(), do: JR.static_get(__MODULE__, :NULL_
   def jm_add(this, p_string, p_seconds, p_basicColor) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :seconds, p_seconds)
-      JR.lset(f, :basicColor, p_basicColor)
-        if !JR.call(JR.get(this, :stringList), :jm_contains, [JR.lget(f, :string)]) do
-            JR.call(JR.get(this, :stringList), :jm_add, [JR.lget(f, :string)])
-            JR.call(JR.get(this, :timeList), :jm_add, [JR.lget(f, :seconds)])
-            JR.call(JR.get(this, :colorList), :jm_add, [JR.lget(f, :basicColor)])
+      _ = nil
+        if !JR.call(JR.get(this, :stringList), :jm_contains, [p_string]) do
+            JR.call(JR.get(this, :stringList), :jm_add, [p_string])
+            JR.call(JR.get(this, :timeList), :jm_add, [p_seconds])
+            JR.call(JR.get(this, :colorList), :jm_add, [p_basicColor])
         end
     end)
   end
@@ -72,8 +70,7 @@ def jstatic_NULL_GAME_NOTIFICATION_EVENT(), do: JR.static_get(__MODULE__, :NULL_
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :stringList), :jm_clear, [])
         JR.call(JR.get(this, :timeList), :jm_clear, [])
         JR.call(JR.get(this, :colorList), :jm_clear, [])
@@ -82,12 +79,8 @@ def jstatic_NULL_GAME_NOTIFICATION_EVENT(), do: JR.static_get(__MODULE__, :NULL_
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :stringList), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :stringList), :jm_size, [])
   end
 end
 

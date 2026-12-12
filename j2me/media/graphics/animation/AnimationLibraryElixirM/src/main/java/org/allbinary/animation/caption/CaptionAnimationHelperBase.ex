@@ -17,6 +17,8 @@ defmodule CaptionAnimationHelperBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Animation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAnimationHelperBase.jnew() end)
@@ -47,20 +49,15 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAn
 
 
   def jm_isShowing(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_tick(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -69,10 +66,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAn
   def jm_update(this, p_message, p_basicColor) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :message, p_message)
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         nil
     end)
   end
@@ -83,11 +77,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> CaptionAn
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         nil
     end)
   end

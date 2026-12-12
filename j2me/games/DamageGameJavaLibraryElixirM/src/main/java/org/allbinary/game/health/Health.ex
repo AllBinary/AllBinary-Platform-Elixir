@@ -18,6 +18,8 @@ defmodule Health do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HealthInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addListener), do: HealthListenerInterface
   def jparam_type(_), do: nil
 
@@ -59,11 +61,10 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxHealth, p_maxHealth)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setMaxHealth, [JR.lget(f, :maxHealth)])
-        JR.call(this, :jm_setHealth, [JR.lget(f, :maxHealth)])
+        JR.call(this, :jm_setMaxHealth, [p_maxHealth])
+        JR.call(this, :jm_setHealth, [p_maxHealth])
     end)
   end
 
@@ -71,14 +72,12 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_heal(this, p_ahealth) when is_integer(p_ahealth) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ahealth, p_ahealth)
-        JR.lset(f, :newHealth, JR.int32(JR.call(this, :jm_getHealth, []) + JR.lget(f, :ahealth)))
-        if (JR.lget(f, :newHealth) > JR.call(this, :jm_getMaxHealth, [])) do
+      _ = nil
+        l_newHealth = JR.int32(JR.call(this, :jm_getHealth, []) + p_ahealth)
+        if (l_newHealth > JR.call(this, :jm_getMaxHealth, [])) do
             JR.call(this, :jm_setHealth, [JR.call(this, :jm_getMaxHealth, [])])
         else
-            JR.call(this, :jm_setHealth, [JR.lget(f, :newHealth)])
+            JR.call(this, :jm_setHealth, [l_newHealth])
         end
     end)
   end
@@ -87,8 +86,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_healMax(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setHealth, [JR.call(this, :jm_getMaxHealth, [])])
     end)
   end
@@ -97,8 +95,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_isDamaged(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getHealth, []) != JR.call(this, :jm_getMaxHealth, [])) do
             throw({:jreturn, true})
         else
@@ -111,20 +108,18 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_damage(this, p_ahealth) when is_integer(p_ahealth) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ahealth, p_ahealth)
-        if (JR.lget(f, :ahealth) < 0) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["******* Trying to heal when damaging. Damage: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :ahealth)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_toString, [])])
-            ForcedLogUtil.jm_log(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this)
+      _ = nil
+        if (p_ahealth < 0) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["******* Trying to heal when damaging. Damage: "])
+            JR.call(l_stringBuffer, :jm_appendint, [p_ahealth])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_toString, [])])
+            ForcedLogUtil.jm_log(JR.call(l_stringBuffer, :jm_toString, []), this)
             throw({:jreturn, nil})
         end
-        JR.lset(f, :health, JR.int32(JR.call(this, :jm_getHealth, []) - JR.lget(f, :ahealth)))
-        JR.call(this, :jm_setHealth, [JR.lget(f, :health)])
+        l_health = JR.int32(JR.call(this, :jm_getHealth, []) - p_ahealth)
+        JR.call(this, :jm_setHealth, [l_health])
     end)
   end
 
@@ -132,8 +127,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_isAlive(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getHealth, []) <= 0) do
             throw({:jreturn, false})
         else
@@ -144,22 +138,16 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
 
 
   def jm_getMaxHealth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxHealth)})
-    end)
+    _ = this
+    JR.get(this, :maxHealth)
   end
 
 
   def jm_setMaxHealth(this, p_maxHealth) when is_integer(p_maxHealth) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxHealth, p_maxHealth)
-        JR.put(this, :maxHealth, JR.lget(f, :maxHealth))
+      _ = nil
+        JR.put(this, :maxHealth, p_maxHealth)
     end)
   end
 
@@ -167,16 +155,14 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_setHealth(this, p_health) when is_integer(p_health) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :health, p_health)
-        if (JR.lget(f, :health) > JR.call(this, :jm_getMaxHealth, [])) do
+      _ = nil
+        if (p_health > JR.call(this, :jm_getMaxHealth, [])) do
             JR.put(this, :health, JR.call(this, :jm_getMaxHealth, []))
         else
-            if (JR.lget(f, :health) < 0) do
+            if (p_health < 0) do
             JR.put(this, :health, 0)
         else
-            JR.put(this, :health, JR.lget(f, :health))
+            JR.put(this, :health, p_health)
         end
         end
         if (JR.get(this, :healthListenerInterface) != nil) do
@@ -187,22 +173,16 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
 
 
   def jm_getHealth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :health)})
-    end)
+    _ = this
+    JR.get(this, :health)
   end
 
 
   def jm_addListener(this, p_healthGraphic) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :healthGraphic, p_healthGraphic)
-        JR.put(this, :healthListenerInterface, JR.lget(f, :healthGraphic))
+      _ = nil
+        JR.put(this, :healthListenerInterface, p_healthGraphic)
     end)
   end
 
@@ -210,14 +190,13 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [Health.jstatic_HEALTH_LABEL()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :health)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [Health.jstatic_MAX_HEALTH_LABEL()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :maxHealth)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [Health.jstatic_HEALTH_LABEL()])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :health)])
+        JR.call(l_stringBuffer, :jm_append, [Health.jstatic_MAX_HEALTH_LABEL()])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :maxHealth)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

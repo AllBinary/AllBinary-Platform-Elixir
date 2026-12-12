@@ -18,6 +18,8 @@ defmodule BaseChangedGameFeatureListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameFeatureListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onGameFeatureChange), do: GameFeatureEvent
   def jparam_type(:jm_add), do: Feature
@@ -61,9 +63,7 @@ defmodule BaseChangedGameFeatureListener do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED), this)
     end)
   end
@@ -72,11 +72,9 @@ defmodule BaseChangedGameFeatureListener do
   def jm_onGameFeatureChange(this, p_gameFeatureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeatureEvent, p_gameFeatureEvent)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameFeatureUtil), :GAME_FEATURE_CHANGED)]), :jm_append, [JR.call(JR.lget(f, :gameFeatureEvent), :jm_getWhatChanged, [])]), :jm_toString, []), this, JR.get(JR.get(this, :gameFeatureUtil), :ON_GAME_FEATURE_CHANGE)])
-        JR.call(JR.get(this, :list), :jm_add, [JR.call(JR.lget(f, :gameFeatureEvent), :jm_getGameOption, [])])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameFeatureUtil), :GAME_FEATURE_CHANGED)]), :jm_append, [JR.call(p_gameFeatureEvent, :jm_getWhatChanged, [])]), :jm_toString, []), this, JR.get(JR.get(this, :gameFeatureUtil), :ON_GAME_FEATURE_CHANGE)])
+        JR.call(JR.get(this, :list), :jm_add, [JR.call(p_gameFeatureEvent, :jm_getGameOption, [])])
         JR.call(this, :jm_setChanged, [true])
     end)
   end
@@ -85,10 +83,8 @@ defmodule BaseChangedGameFeatureListener do
   def jm_add(this, p_gameFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeature, p_gameFeature)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :gameFeature)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_gameFeature])
     end)
   end
 
@@ -96,10 +92,8 @@ defmodule BaseChangedGameFeatureListener do
   def jm_remove(this, p_gameFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeature, p_gameFeature)
-        JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :gameFeature)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_remove, [p_gameFeature])
     end)
   end
 
@@ -107,10 +101,8 @@ defmodule BaseChangedGameFeatureListener do
   def jm_setChanged(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :changed, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :changed, p_initialized)
         if !JR.call(this, :jm_isChanged, []) do
             JR.call(JR.get(this, :list), :jm_clear, [])
         end
@@ -121,30 +113,24 @@ defmodule BaseChangedGameFeatureListener do
   def jm_isChangedFeature(this, p_gameFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeature, p_gameFeature)
-        JR.lset(f, :isChanged, JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :gameFeature)]))
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["GameFeature: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :gameFeature)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" isFeature: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.lget(f, :gameFeature)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" isChanged: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.lget(f, :isChanged)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "isChanged"])
-        throw({:jreturn, JR.lget(f, :isChanged)})
+      _ = nil
+        l_isChanged = JR.call(JR.get(this, :list), :jm_contains, [p_gameFeature])
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["GameFeature: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_gameFeature])])
+        JR.call(l_stringBuffer, :jm_append, [" isFeature: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(Features.jm_getInstance(), :jm_isFeature, [p_gameFeature])])
+        JR.call(l_stringBuffer, :jm_append, [" isChanged: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [l_isChanged])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "isChanged"])
+        throw({:jreturn, l_isChanged})
     end)
   end
 
 
   def jm_isChanged(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :changed)})
-    end)
+    _ = this
+    JR.get(this, :changed)
   end
 end
 

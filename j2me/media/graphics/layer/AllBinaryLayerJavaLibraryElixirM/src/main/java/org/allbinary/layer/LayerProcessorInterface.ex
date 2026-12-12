@@ -18,6 +18,8 @@ defmodule LayerProcessorInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicLayerProcessorInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -38,9 +40,6 @@ defmodule LayerProcessorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :index, p_index)
       throw({:jexception, JR.exception("AbstractMethodError", "processAt")})
     end)
   end
@@ -51,7 +50,6 @@ defmodule LayerProcessorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "isProcessorLayer")})
     end)
   end

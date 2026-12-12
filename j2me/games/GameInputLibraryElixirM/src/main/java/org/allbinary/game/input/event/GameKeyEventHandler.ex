@@ -17,6 +17,9 @@ defmodule GameKeyEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addListener), do: EventListenerInterface
   def jparam_type(:jm_removeListener), do: EventListenerInterface
   def jparam_type(_), do: nil
@@ -59,19 +62,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyEv
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameKeyEventHandler.jstatic_instance()})
-    end)
+    GameKeyEventHandler.jstatic_instance()
   end
 
 
   def jm_removeAllListeners(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_removeAllListeners, [])
         JR.call(JR.get(this, :upGameKeyEventHandler), :jm_removeAllListeners, [])
         JR.call(JR.get(this, :downGameKeyEventHandler), :jm_removeAllListeners, [])
@@ -82,14 +80,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyEv
   def jm_addListenerForPlayer(this, p_eventListenerInterface, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-      JR.lset(f, :playerInputId, p_playerInputId)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :eventListenerInterface), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD_LISTENER)])
-        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_addListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
-        JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForPlayer, [JR.lget(f, :playerInputId)]), :jm_addListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
-        JR.call(JR.call(JR.get(this, :downGameKeyEventHandler), :jm_getInstanceForPlayer, [JR.lget(f, :playerInputId)]), :jm_addListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(p_eventListenerInterface, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD_LISTENER)])
+        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_addListenerSingleThreaded, [p_eventListenerInterface])
+        JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForPlayer, [p_playerInputId]), :jm_addListenerSingleThreaded, [p_eventListenerInterface])
+        JR.call(JR.call(JR.get(this, :downGameKeyEventHandler), :jm_getInstanceForPlayer, [p_playerInputId]), :jm_addListenerSingleThreaded, [p_eventListenerInterface])
     end)
   end
 
@@ -97,13 +92,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyEv
   def jm_addListener(this, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :eventListenerInterface), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD_LISTENER)])
-        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_addListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
-        JR.call(JR.get(this, :upGameKeyEventHandler), :jm_addListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
-        JR.call(JR.get(this, :downGameKeyEventHandler), :jm_addListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(p_eventListenerInterface, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD_LISTENER)])
+        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_addListenerSingleThreaded, [p_eventListenerInterface])
+        JR.call(JR.get(this, :upGameKeyEventHandler), :jm_addListenerSingleThreaded, [p_eventListenerInterface])
+        JR.call(JR.get(this, :downGameKeyEventHandler), :jm_addListenerSingleThreaded, [p_eventListenerInterface])
     end)
   end
 
@@ -111,13 +104,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameKeyEv
   def jm_removeListener(this, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :eventListenerInterface), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :REMOVE_LISTENER)])
-        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_removeListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
-        JR.call(JR.get(this, :upGameKeyEventHandler), :jm_removeListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
-        JR.call(JR.get(this, :downGameKeyEventHandler), :jm_removeListenerSingleThreaded, [JR.lget(f, :eventListenerInterface)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(p_eventListenerInterface, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :REMOVE_LISTENER)])
+        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_removeListenerSingleThreaded, [p_eventListenerInterface])
+        JR.call(JR.get(this, :upGameKeyEventHandler), :jm_removeListenerSingleThreaded, [p_eventListenerInterface])
+        JR.call(JR.get(this, :downGameKeyEventHandler), :jm_removeListenerSingleThreaded, [p_eventListenerInterface])
     end)
   end
 end

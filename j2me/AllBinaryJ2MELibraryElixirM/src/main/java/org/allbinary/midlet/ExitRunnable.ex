@@ -18,6 +18,8 @@ defmodule ExitRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -54,14 +56,11 @@ defmodule ExitRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :midlet, p_midlet)
-      JR.lset(f, :processor, p_processor)
-      JR.lset(f, :isProgress, p_isProgress)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :midlet, JR.lget(f, :midlet))
-        JR.put(this, :isProgress, JR.lget(f, :isProgress))
-        JR.put(this, :processor, JR.lget(f, :processor))
+        JR.put(this, :midlet, p_midlet)
+        JR.put(this, :isProgress, p_isProgress)
+        JR.put(this, :processor, p_processor)
     end)
   end
 

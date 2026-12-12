@@ -18,6 +18,8 @@ defmodule ColorFillBasePaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [ColorCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -50,10 +52,9 @@ defmodule ColorFillBasePaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
     end)
   end
 
@@ -61,42 +62,30 @@ defmodule ColorFillBasePaintable do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
         JR.call(this, :jm_setColor, [JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, [])])
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 
 
   def jm_getColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :colorP)})
-    end)
+    _ = this
+    JR.get(this, :colorP)
   end
 
 
   def jm_setColor(this, p_color) when is_integer(p_color) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :color, p_color)
-        JR.put(this, :colorP, JR.lget(f, :color))
+      _ = nil
+        JR.put(this, :colorP, p_color)
     end)
   end
 
@@ -106,9 +95,7 @@ defmodule ColorFillBasePaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

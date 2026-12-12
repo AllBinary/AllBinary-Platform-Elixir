@@ -17,6 +17,9 @@ defmodule NoScoreable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Scoreable
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScoreable.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoScoreable.jstatic_SINGLETON()})
-    end)
+    NoScoreable.jstatic_SINGLETON()
   end
 
 
@@ -63,9 +62,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
   def jm_addPoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
+      _ = nil
         nil
     end)
   end
@@ -76,9 +73,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NoScore
   def jm_removePoints(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
+      _ = nil
         nil
     end)
   end

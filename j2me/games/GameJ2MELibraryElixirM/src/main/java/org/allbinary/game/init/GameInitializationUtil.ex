@@ -17,6 +17,9 @@ defmodule GameInitializationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInitializationUtil.jnew() end)
@@ -51,22 +54,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameIniti
   def jm_initDemo(this, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :canvas, p_canvas)
-      JR.lset(f, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
-        JR.lset(f, :mainFeatureFactory, MainFeatureFactory.jm_getInstance())
-        if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :STATIC)]) do
-            JR.lset(f, :gameInitializationInterface, JR.call(JR.lget(f, :gameInitializationInterfaceFactoryInterface), :jm_getInstance, []))
-            JR.lset(f, :features, Features.jm_getInstance())
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :LOAD_ALL)]) do
-                JR.call(this, :jm_initGame, [JR.lget(f, :abeClientInformation), JR.lget(f, :canvas), JR.lget(f, :gameInitializationInterfaceFactoryInterface)])
+      _ = nil
+        l_mainFeatureFactory = MainFeatureFactory.jm_getInstance()
+        if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(l_mainFeatureFactory, :STATIC)]) do
+            l_gameInitializationInterface = JR.call(p_gameInitializationInterfaceFactoryInterface, :jm_getInstance, [])
+            l_features = Features.jm_getInstance()
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_mainFeatureFactory, :LOAD_ALL)]) do
+                JR.call(this, :jm_initGame, [p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface])
             else
-                if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :LOAD_ONDEMAND)]) do
-                JR.lset(f, :resourceLoadingLevelFactory, ResourceLoadingLevelFactory.jm_getInstance())
-                JR.call(JR.lget(f, :gameInitializationInterface), :jm_init, [JR.lget(f, :abeClientInformation), JR.call(JR.lget(f, :canvas), :jm_getCustomCommandListener, []), JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_EARLY), :jm_getLevel, [])])
-                JR.call(JR.get(this, :EVENT), :jm_setResourceLoadingLevel, [JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_EARLY)])
+                if JR.call(l_features, :jm_isFeature, [JR.get(l_mainFeatureFactory, :LOAD_ONDEMAND)]) do
+                l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+                JR.call(l_gameInitializationInterface, :jm_init, [p_abeClientInformation, JR.call(p_canvas, :jm_getCustomCommandListener, []), JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_EARLY), :jm_getLevel, [])])
+                JR.call(JR.get(this, :EVENT), :jm_setResourceLoadingLevel, [JR.get(l_resourceLoadingLevelFactory, :LOAD_EARLY)])
             else
                 throw({:jexception, JR.exception("Exception", "No Loading Feature Available")})
             end
@@ -80,16 +79,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameIniti
   def jm_initGame(this, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :canvas, p_canvas)
-      JR.lset(f, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
+      _ = nil
         if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(MainFeatureFactory.jm_getInstance(), :STATIC)]) do
-            JR.lset(f, :gameInitializationInterface, JR.call(JR.lget(f, :gameInitializationInterfaceFactoryInterface), :jm_getInstance, []))
-            JR.lset(f, :resourceLoadingLevelFactory, ResourceLoadingLevelFactory.jm_getInstance())
-            JR.call(JR.lget(f, :gameInitializationInterface), :jm_init, [JR.lget(f, :abeClientInformation), JR.call(JR.lget(f, :canvas), :jm_getCustomCommandListener, []), JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_ALL), :jm_getLevel, [])])
-            JR.call(JR.get(this, :EVENT), :jm_setResourceLoadingLevel, [JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_ALL)])
+            l_gameInitializationInterface = JR.call(p_gameInitializationInterfaceFactoryInterface, :jm_getInstance, [])
+            l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+            JR.call(l_gameInitializationInterface, :jm_init, [p_abeClientInformation, JR.call(p_canvas, :jm_getCustomCommandListener, []), JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL), :jm_getLevel, [])])
+            JR.call(JR.get(this, :EVENT), :jm_setResourceLoadingLevel, [JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL)])
             JR.call(GameInitializedEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :EVENT)])
             JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_remove, [JR.get(MainFeatureFactory.jm_getInstance(), :STATIC)])
         end
@@ -98,11 +93,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameIniti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameInitializationUtil.jstatic_instance()})
-    end)
+    GameInitializationUtil.jstatic_instance()
   end
 end
 

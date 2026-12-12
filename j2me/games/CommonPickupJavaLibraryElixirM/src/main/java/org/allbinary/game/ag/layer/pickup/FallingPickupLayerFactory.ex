@@ -18,6 +18,8 @@ defmodule FallingPickupLayerFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryLayerFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,12 +48,8 @@ defmodule FallingPickupLayerFactory do
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FallingPickupLayer.jnew(RemoteInfo.jstatic_REMOTE_INFO())})
-    end)
+    _ = this
+    FallingPickupLayer.jnew(RemoteInfo.jstatic_REMOTE_INFO())
   end
 end
 

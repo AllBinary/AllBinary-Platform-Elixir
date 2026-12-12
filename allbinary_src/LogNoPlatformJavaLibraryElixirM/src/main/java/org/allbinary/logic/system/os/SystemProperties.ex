@@ -18,6 +18,9 @@ defmodule SystemProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemProperties.jnew() end)
@@ -37,11 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemPro
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SystemProperties.jstatic_instance()})
-    end)
+    SystemProperties.jstatic_instance()
   end
 
 
@@ -65,8 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemPro
   def jm_getName(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -75,8 +73,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemPro
   def jm_getArch(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -85,8 +82,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemPro
   def jm_getVersion(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -95,8 +91,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemPro
   def jm_getUserHomePath(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

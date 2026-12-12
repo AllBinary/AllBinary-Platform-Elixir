@@ -18,6 +18,8 @@ defmodule ReleaseControlledMotionGestureListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [MotionGestureEventListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onUpMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_onDownMotionGestureEvent), do: MotionGestureEvent
@@ -69,11 +71,10 @@ defmodule ReleaseControlledMotionGestureListener do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :signed, p_signed)
       JObject.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :signed, JR.lget(f, :signed))
+        JR.put(this, :signed, p_signed)
     end)
   end
 
@@ -81,9 +82,7 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this)
     end)
   end
@@ -92,10 +91,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onUpMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -103,10 +100,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onDownMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -114,10 +109,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onLeftMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -125,10 +118,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onRightMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -136,10 +127,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onDiagonalDownRightMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -147,10 +136,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onDiagonalDownLeftMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -158,10 +145,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onDiagonalUpRightMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -169,10 +154,8 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onDiagonalUpLeftMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -180,12 +163,10 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onPressedMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
+      _ = nil
         JR.put(this, :isMouseGestureOccurring, true)
         JR.put(this, :currentMotionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -193,9 +174,7 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onScrolledMotionGestureEvent(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
+      _ = nil
         nil
     end)
   end
@@ -206,7 +185,6 @@ defmodule ReleaseControlledMotionGestureListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
         try do
             if (JR.get(this, :isMouseGestureOccurring) == false) do
                 throw({:jreturn, nil})
@@ -217,7 +195,7 @@ defmodule ReleaseControlledMotionGestureListener do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(JR.lget(f, :ev), :jm_getMotionGesture, [])])]), :jm_toString, []), this, "release", JR.lget(f, :e)])
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(p_ev, :jm_getMotionGesture, [])])]), :jm_toString, []), this, "release", JR.lget(f, :e)])
         end
     end)
   end
@@ -226,22 +204,20 @@ defmodule ReleaseControlledMotionGestureListener do
   def jm_onMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
+      _ = nil
         if (JR.get(this, :isMouseGestureOccurring) == false) do
             throw({:jreturn, nil})
         end
-        JR.lset(f, :motionGestureInput, JR.call(JR.lget(f, :ev), :jm_getMotionGesture, []))
-        if (JR.lget(f, :motionGestureInput) == JR.get(TouchMotionGestureFactory.jm_getInstance(), :PRESSED)) do
-            JR.call(this, :jm_onPressedMotionGestureEvent, [JR.lget(f, :ev)])
+        l_motionGestureInput = JR.call(p_ev, :jm_getMotionGesture, [])
+        if (l_motionGestureInput == JR.get(TouchMotionGestureFactory.jm_getInstance(), :PRESSED)) do
+            JR.call(this, :jm_onPressedMotionGestureEvent, [p_ev])
         else
-            if (JR.lget(f, :motionGestureInput) == JR.get(TouchMotionGestureFactory.jm_getInstance(), :RELEASED)) do
-            JR.call(this, :jm_released, [JR.lget(f, :ev)])
+            if (l_motionGestureInput == JR.get(TouchMotionGestureFactory.jm_getInstance(), :RELEASED)) do
+            JR.call(this, :jm_released, [p_ev])
         else
-            if (JR.get(this, :currentMotionGesture) != JR.lget(f, :motionGestureInput)) do
-                JR.put(this, :currentMotionGesture, JR.lget(f, :motionGestureInput))
-                JR.call(JR.get(this, :motionGestureCollection), :jm_add, [JR.call(JR.lget(f, :ev), :jm_getMotionGesture, [])])
+            if (JR.get(this, :currentMotionGesture) != l_motionGestureInput) do
+                JR.put(this, :currentMotionGesture, l_motionGestureInput)
+                JR.call(JR.get(this, :motionGestureCollection), :jm_add, [JR.call(p_ev, :jm_getMotionGesture, [])])
             end
         end
         end

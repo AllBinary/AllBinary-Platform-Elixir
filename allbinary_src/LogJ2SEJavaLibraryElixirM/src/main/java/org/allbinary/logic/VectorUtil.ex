@@ -17,7 +17,10 @@ defmodule VectorUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_getSize), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getSize), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorUtil.jnew() end)
@@ -48,22 +51,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, VectorUtil.jstatic_instance()})
-    end)
+    VectorUtil.jstatic_instance()
   end
 
 
   def jm_getSize(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :vector, JR.lget(f, :anyType))
-        throw({:jreturn, JR.call(JR.lget(f, :vector), :jm_size, [])})
+      _ = nil
+        l_vector = p_anyType
+        throw({:jreturn, JR.call(l_vector, :jm_size, [])})
     end)
   end
 
@@ -71,12 +68,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorUti
   def jm_elementAt(this, p_anyType, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :vector, JR.lget(f, :anyType))
-        throw({:jreturn, JR.call(JR.lget(f, :vector), :jm_elementAt, [JR.lget(f, :index)])})
+      _ = nil
+        l_vector = p_anyType
+        throw({:jreturn, JR.call(l_vector, :jm_elementAt, [p_index])})
     end)
   end
 end

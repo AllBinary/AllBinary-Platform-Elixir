@@ -6,6 +6,9 @@ defmodule GameAdStateFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameAdStateFactoryInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceForApp), do: SoftwareInformation
   def jparam_type(_), do: nil
 
@@ -41,30 +44,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdSta
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameAdStateFactory.jstatic_instance()})
-    end)
+    GameAdStateFactory.jstatic_instance()
   end
 
 
   def jm_getCurrentInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameAdState)})
-    end)
+    _ = this
+    JR.get(this, :gameAdState)
   end
 
 
   def jm_getInstanceForApp(this, p_softwareInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :softwareInformation, p_softwareInformation)
+      _ = nil
         JR.put(this, :gameAdState, JR.aget(JR.get(this, :gameAdStateArray), 0))
         throw({:jreturn, JR.aget(JR.get(this, :gameAdStateArray), 0)})
     end)
@@ -72,12 +65,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdSta
 
 
   def jm_isEnabled(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

@@ -18,6 +18,8 @@ defmodule TickableInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processTick), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule TickableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
       throw({:jexception, JR.exception("AbstractMethodError", "processTick")})
     end)
   end

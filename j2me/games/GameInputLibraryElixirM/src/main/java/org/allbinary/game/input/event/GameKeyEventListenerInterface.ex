@@ -18,6 +18,8 @@ defmodule GameKeyEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [DownGameKeyEventListenerInterface, UpGameKeyEventListenerInterface, PressGameKeyEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 end

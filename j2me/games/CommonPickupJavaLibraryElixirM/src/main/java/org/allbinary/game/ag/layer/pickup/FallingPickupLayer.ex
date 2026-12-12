@@ -18,6 +18,8 @@ defmodule FallingPickupLayer do
 
   def jsuper(), do: PickupLayer
   def jinterfaces(), do: [TickableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processTick), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -47,8 +49,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "FallingPickupLay
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-        PickupLayer.jinit(this, FallingPickupLayer.jstatic_NAME(), JR.lget(f, :remoteInfo), 0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
+        PickupLayer.jinit(this, FallingPickupLayer.jstatic_NAME(), p_remoteInfo, 0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), ViewPosition.jm_getInstanceD())
         FallingPickupLayer.jinitfields(this)
     end)
   end
@@ -57,21 +58,15 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "FallingPickupLay
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         JR.call(this, :jm_setPosition, [JR.get(this, :x), JR.add(JR.get(this, :y), 1), JR.get(this, :z)])
     end)
   end
 
 
   def jm_implmentsTickableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 end
 

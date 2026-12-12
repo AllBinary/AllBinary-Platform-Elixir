@@ -18,6 +18,8 @@ defmodule LineAnimation do
 
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface, PositionInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(_), do: nil
 
@@ -51,10 +53,9 @@ defmodule LineAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
       Animation.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
     end)
   end
 
@@ -62,14 +63,11 @@ defmodule LineAnimation do
   def jm_init(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.aset(JR.aget(JR.get(this, :newLine), 0), 0, JR.lget(f, :x))
-        JR.aset(JR.aget(JR.get(this, :newLine), 0), 1, JR.lget(f, :y))
-        JR.aset(JR.aget(JR.get(this, :newLine), 1), 0, JR.lget(f, :x))
-        JR.aset(JR.aget(JR.get(this, :newLine), 1), 1, JR.lget(f, :y))
+      _ = nil
+        JR.aset(JR.aget(JR.get(this, :newLine), 0), 0, p_x)
+        JR.aset(JR.aget(JR.get(this, :newLine), 0), 1, p_y)
+        JR.aset(JR.aget(JR.get(this, :newLine), 1), 0, p_x)
+        JR.aset(JR.aget(JR.get(this, :newLine), 1), 1, p_y)
         JR.put(this, :tempLine, JR.get(this, :line))
         JR.put(this, :line, JR.get(this, :newLine))
         JR.put(this, :newLine, JR.get(this, :tempLine))
@@ -82,15 +80,11 @@ defmodule LineAnimation do
   def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
+      _ = nil
         JR.aset(JR.aget(JR.get(this, :newLine), 0), 0, JR.aget(JR.aget(JR.get(this, :line), 1), 0))
         JR.aset(JR.aget(JR.get(this, :newLine), 0), 1, JR.aget(JR.aget(JR.get(this, :line), 1), 1))
-        JR.aset(JR.aget(JR.get(this, :newLine), 1), 0, JR.lget(f, :x))
-        JR.aset(JR.aget(JR.get(this, :newLine), 1), 1, JR.lget(f, :y))
+        JR.aset(JR.aget(JR.get(this, :newLine), 1), 0, p_x)
+        JR.aset(JR.aget(JR.get(this, :newLine), 1), 1, p_y)
         JR.put(this, :tempLine, JR.get(this, :line))
         JR.put(this, :line, JR.get(this, :newLine))
         JR.put(this, :newLine, JR.get(this, :tempLine))
@@ -103,14 +97,10 @@ defmodule LineAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.lset(f, :currentLine, JR.get(this, :line))
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
-        JR.call(JR.lget(f, :graphics), :jm_drawLine, [JR.aget(JR.aget(JR.lget(f, :currentLine), 0), 0), JR.aget(JR.aget(JR.lget(f, :currentLine), 0), 1), JR.aget(JR.aget(JR.lget(f, :currentLine), 1), 0), JR.aget(JR.aget(JR.lget(f, :currentLine), 1), 1)])
+      _ = nil
+        l_currentLine = JR.get(this, :line)
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+        JR.call(p_graphics, :jm_drawLine, [JR.aget(JR.aget(l_currentLine, 0), 0), JR.aget(JR.aget(l_currentLine, 0), 1), JR.aget(JR.aget(l_currentLine, 1), 0), JR.aget(JR.aget(l_currentLine, 1), 1)])
     end)
   end
 
@@ -120,30 +110,23 @@ defmodule LineAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Animation, :jm_getBasicColorP, [this])})
-    end)
+    _ = this
+    JR.scall(Animation, :jm_getBasicColorP, [this])
   end
 
 
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.scall(Animation, :jm_setBasicColorP, [this, JR.lget(f, :basicColor)])
+      _ = nil
+        JR.scall(Animation, :jm_setBasicColorP, [this, p_basicColor])
     end)
   end
 end

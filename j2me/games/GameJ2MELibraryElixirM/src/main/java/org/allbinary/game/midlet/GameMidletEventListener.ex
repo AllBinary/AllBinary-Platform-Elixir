@@ -18,6 +18,8 @@ defmodule GameMidletEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onGameEnd), do: AllBinaryEventObject
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule GameMidletEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventObject, p_eventObject)
       throw({:jexception, JR.exception("AbstractMethodError", "onGameEnd")})
     end)
   end

@@ -52,18 +52,13 @@ def jstatic_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :IMAGE_CACHE, fn -> Ope
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLImageCacheFactory.jstatic_IMAGE_CACHE()})
-    end)
+    OpenGLImageCacheFactory.jstatic_IMAGE_CACHE()
   end
 
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

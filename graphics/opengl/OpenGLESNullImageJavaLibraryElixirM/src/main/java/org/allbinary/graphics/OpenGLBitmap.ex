@@ -5,6 +5,8 @@ defmodule OpenGLBitmap do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PlatformBitmapBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -33,10 +35,9 @@ defmodule OpenGLBitmap do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :bitmap, p_bitmap)
       PlatformBitmapBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :bitmap, JR.lget(f, :bitmap))
+        JR.put(this, :bitmap, p_bitmap)
     end)
   end
 
@@ -44,15 +45,7 @@ defmodule OpenGLBitmap do
   def jm_getPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) when is_integer(p_offset) and is_integer(p_stride) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pixels, p_pixels)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
+      _ = nil
         nil
     end)
   end
@@ -63,15 +56,7 @@ defmodule OpenGLBitmap do
   def jm_setPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) when is_integer(p_offset) and is_integer(p_stride) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pixels, p_pixels)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
+      _ = nil
         nil
     end)
   end
@@ -82,8 +67,7 @@ defmodule OpenGLBitmap do
   def jm_recycle(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

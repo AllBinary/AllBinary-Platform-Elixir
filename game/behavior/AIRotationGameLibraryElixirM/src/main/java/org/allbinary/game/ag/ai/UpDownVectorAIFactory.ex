@@ -18,6 +18,8 @@ defmodule UpDownVectorAIFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,15 +48,8 @@ defmodule UpDownVectorAIFactory do
 
 
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        throw({:jreturn, UpDownVectorAI.jnew(JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
-    end)
+    _ = this
+    UpDownVectorAI.jnew(p_ownerLayerInterface, p_gameInput)
   end
 end
 

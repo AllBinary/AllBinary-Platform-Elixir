@@ -18,6 +18,8 @@ defmodule AllBinaryVisualDebugVibration do
 
   def jsuper(), do: AllBinaryVibrationME
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -62,11 +64,9 @@ defmodule AllBinaryVisualDebugVibration do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :width, JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :VIBRATING)]))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :width, JR.call(l_font, :jm_stringWidth, [JR.get(this, :VIBRATING)]))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -75,12 +75,8 @@ defmodule AllBinaryVisualDebugVibration do
   def jm_vibrate(this, p_duration, p_type, p_volume) when is_integer(p_duration) and is_integer(p_type) and is_integer(p_volume) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :duration, p_duration)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :volume, p_volume)
-        JR.put(JR.get(this, :timeDelayHelper), :delay, JR.lget(f, :duration))
+      _ = nil
+        JR.put(JR.get(this, :timeDelayHelper), :delay, p_duration)
     end)
   end
 
@@ -90,13 +86,11 @@ defmodule AllBinaryVisualDebugVibration do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTimeTNT, []) do
             JR.put(JR.get(this, :timeDelayHelper), :delay, J.Integer.jstatic_MAX_VALUE())
-            JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :VIBRATING), (JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []) - (Bitwise.bsr(JR.get(this, :width), 1))), 0, JR.get(this, :anchor)])
+            JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+            JR.call(p_graphics, :jm_drawString, [JR.get(this, :VIBRATING), (JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []) - (Bitwise.bsr(JR.get(this, :width), 1))), 0, JR.get(this, :anchor)])
         end
     end)
   end

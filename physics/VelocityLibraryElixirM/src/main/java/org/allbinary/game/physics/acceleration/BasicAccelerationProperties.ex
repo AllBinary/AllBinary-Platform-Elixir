@@ -17,6 +17,8 @@ defmodule BasicAccelerationProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,12 +49,10 @@ defmodule BasicAccelerationProperties do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :forward, p_forward)
-      JR.lset(f, :reverse, p_reverse)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setForward, [JR.lget(f, :forward)])
-        JR.call(this, :jm_setReverse, [JR.lget(f, :reverse)])
+        JR.call(this, :jm_setForward, [p_forward])
+        JR.call(this, :jm_setReverse, [p_reverse])
     end)
   end
 
@@ -60,42 +60,30 @@ defmodule BasicAccelerationProperties do
   def jm_setReverse(this, p_reverse) when is_integer(p_reverse) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :reverse, p_reverse)
-        JR.put(this, :reverse, JR.lget(f, :reverse))
+      _ = nil
+        JR.put(this, :reverse, p_reverse)
     end)
   end
 
 
   def jm_getReverse(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :reverse)})
-    end)
+    _ = this
+    JR.get(this, :reverse)
   end
 
 
   def jm_setForward(this, p_forward) when is_integer(p_forward) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :forward, p_forward)
-        JR.put(this, :forward, JR.lget(f, :forward))
+      _ = nil
+        JR.put(this, :forward, p_forward)
     end)
   end
 
 
   def jm_getForward(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :forward)})
-    end)
+    _ = this
+    JR.get(this, :forward)
   end
 end
 

@@ -18,6 +18,9 @@ defmodule RotationAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
+  def jstatic_method?(:jm_createFactory, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceAnimation), do: Animation
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
@@ -42,10 +45,9 @@ defmodule RotationAnimationFactory do
 
   def jm_createFactory() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :totalAngle, JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE))
-        throw({:jreturn, RotationAnimationFactory.jnew(JR.lget(f, :totalAngle), JR.int16((JR.divide(JR.lget(f, :totalAngle), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))))})
+      _ = nil
+        l_totalAngle = JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)
+        throw({:jreturn, RotationAnimationFactory.jnew(l_totalAngle, JR.int16((JR.divide(l_totalAngle, JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))))})
     end)
   end
 
@@ -60,44 +62,30 @@ defmodule RotationAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :totalAngle, p_totalAngle)
-      JR.lset(f, :angleIncrement, p_angleIncrement)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :totalAngle, JR.lget(f, :totalAngle))
-        JR.put(this, :angleIncrement, JR.lget(f, :angleIncrement))
+        JR.put(this, :totalAngle, p_totalAngle)
+        JR.put(this, :angleIncrement, p_angleIncrement)
     end)
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, NullRotationAnimation.jm_createTotalAngle(AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(this, :totalAngle), AnimationBehavior.jm_getInstance())})
-    end)
+    _ = this
+    NullRotationAnimation.jm_createTotalAngle(AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(this, :totalAngle), AnimationBehavior.jm_getInstance())
   end
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        throw({:jreturn, NullRotationAnimation.jm_createTotalAngle(AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(this, :totalAngle), AnimationBehavior.jm_getInstance())})
-    end)
+    _ = this
+    NullRotationAnimation.jm_createTotalAngle(AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(this, :totalAngle), AnimationBehavior.jm_getInstance())
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

@@ -17,6 +17,8 @@ defmodule LockablePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ItemPaintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,10 +49,9 @@ defmodule LockablePaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :lockedIndex, p_lockedIndex)
       ItemPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :lockedIndex, JR.lget(f, :lockedIndex))
+        JR.put(this, :lockedIndex, p_lockedIndex)
     end)
   end
 
@@ -58,14 +59,9 @@ defmodule LockablePaintable do
   def jm_paint(this, p_graphics, p_currentIndex, p_x, p_y) when is_integer(p_currentIndex) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :currentIndex, p_currentIndex)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        if (JR.call(LockedUtil.jm_getInstance(), :jm_isLocked, []) && (JR.lget(f, :currentIndex) >= JR.call(this, :jm_getLockedIndex, []))) do
-            JR.call(JR.call(this, :jm_getAnimation, []), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        if (JR.call(LockedUtil.jm_getInstance(), :jm_isLocked, []) && (p_currentIndex >= JR.call(this, :jm_getLockedIndex, []))) do
+            JR.call(JR.call(this, :jm_getAnimation, []), :jm_paintXY, [p_graphics, p_x, p_y])
         end
     end)
   end
@@ -74,22 +70,14 @@ defmodule LockablePaintable do
 
 
   def jm_getLockedIndex(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lockedIndex)})
-    end)
+    _ = this
+    JR.get(this, :lockedIndex)
   end
 
 
   def jm_getAnimation(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animation)})
-    end)
+    _ = this
+    JR.get(this, :animation)
   end
 end
 

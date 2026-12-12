@@ -17,6 +17,8 @@ defmodule Advertisements do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addPage), do: AdvertisementProcessorInterface
   def jparam_type(:jm_addBanner), do: AdvertisementProcessorInterface
   def jparam_type(_), do: nil
@@ -55,11 +57,9 @@ defmodule Advertisements do
   def jm_addPage(this, p_advertisementProcessorInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :advertisementProcessorInterface, p_advertisementProcessorInterface)
-        if !JR.call(JR.get(this, :pageList), :jm_contains, [JR.lget(f, :advertisementProcessorInterface)]) do
-            JR.call(JR.get(this, :pageList), :jm_add, [JR.lget(f, :advertisementProcessorInterface)])
+      _ = nil
+        if !JR.call(JR.get(this, :pageList), :jm_contains, [p_advertisementProcessorInterface]) do
+            JR.call(JR.get(this, :pageList), :jm_add, [p_advertisementProcessorInterface])
         end
     end)
   end
@@ -68,13 +68,12 @@ defmodule Advertisements do
   def jm_startRandomPage(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :size, JR.call(JR.get(this, :pageList), :jm_size, []))
-        if (JR.lget(f, :size) > 0) do
-            JR.lset(f, :random, JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.lget(f, :size)]))
-            JR.lset(f, :advertisementProcessorInterface, JR.aget(JR.get(JR.get(this, :pageList), :objectArray), JR.lget(f, :random)))
-            JR.call(JR.lget(f, :advertisementProcessorInterface), :jm_start, [])
+      _ = nil
+        l_size = JR.call(JR.get(this, :pageList), :jm_size, [])
+        if (l_size > 0) do
+            l_random = JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [l_size])
+            l_advertisementProcessorInterface = JR.aget(JR.get(JR.get(this, :pageList), :objectArray), l_random)
+            JR.call(l_advertisementProcessorInterface, :jm_start, [])
         end
     end)
   end
@@ -83,14 +82,13 @@ defmodule Advertisements do
   def jm_processRandomPage(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(LockedUtil.jm_getInstance(), :jm_isLocked, []) do
-            JR.lset(f, :size, JR.call(JR.get(this, :pageList), :jm_size, []))
-            if (JR.lget(f, :size) > 0) do
-                JR.lset(f, :random, JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [JR.lget(f, :size)]))
-                JR.lset(f, :advertisementProcessorInterface, JR.aget(JR.get(JR.get(this, :pageList), :objectArray), JR.lget(f, :random)))
-                JR.call(JR.lget(f, :advertisementProcessorInterface), :jm_process, [])
+            l_size = JR.call(JR.get(this, :pageList), :jm_size, [])
+            if (l_size > 0) do
+                l_random = JR.call(JR.get(this, :myRandomFactory), :jm_getAbsoluteNextInt, [l_size])
+                l_advertisementProcessorInterface = JR.aget(JR.get(JR.get(this, :pageList), :objectArray), l_random)
+                JR.call(l_advertisementProcessorInterface, :jm_process, [])
             end
         end
     end)
@@ -104,8 +102,8 @@ defmodule Advertisements do
       _ = f
         JR.lset(f, :index, JR.call(JR.get(this, :pageList), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :advertisementProcessorInterface, JR.aget(JR.get(JR.get(this, :pageList), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :advertisementProcessorInterface), :jm_stop, [])
+            l_advertisementProcessorInterface = JR.aget(JR.get(JR.get(this, :pageList), :objectArray), JR.lget(f, :index))
+            JR.call(l_advertisementProcessorInterface, :jm_stop, [])
         end)
     end)
   end
@@ -114,11 +112,9 @@ defmodule Advertisements do
   def jm_addBanner(this, p_advertisementProcessorInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :advertisementProcessorInterface, p_advertisementProcessorInterface)
-        if !JR.call(JR.get(this, :bannerList), :jm_contains, [JR.lget(f, :advertisementProcessorInterface)]) do
-            JR.call(JR.get(this, :bannerList), :jm_add, [JR.lget(f, :advertisementProcessorInterface)])
+      _ = nil
+        if !JR.call(JR.get(this, :bannerList), :jm_contains, [p_advertisementProcessorInterface]) do
+            JR.call(JR.get(this, :bannerList), :jm_add, [p_advertisementProcessorInterface])
         end
     end)
   end
@@ -131,8 +127,8 @@ defmodule Advertisements do
       _ = f
         JR.lset(f, :index, JR.call(JR.get(this, :bannerList), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :advertisementProcessorInterface, JR.aget(JR.get(JR.get(this, :bannerList), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :advertisementProcessorInterface), :jm_start, [])
+            l_advertisementProcessorInterface = JR.aget(JR.get(JR.get(this, :bannerList), :objectArray), JR.lget(f, :index))
+            JR.call(l_advertisementProcessorInterface, :jm_start, [])
         end)
     end)
   end
@@ -145,8 +141,8 @@ defmodule Advertisements do
       _ = f
         JR.lset(f, :index, JR.call(JR.get(this, :bannerList), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :advertisementProcessorInterface, JR.aget(JR.get(JR.get(this, :bannerList), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :advertisementProcessorInterface), :jm_stop, [])
+            l_advertisementProcessorInterface = JR.aget(JR.get(JR.get(this, :bannerList), :objectArray), JR.lget(f, :index))
+            JR.call(l_advertisementProcessorInterface, :jm_stop, [])
         end)
     end)
   end
@@ -155,11 +151,9 @@ defmodule Advertisements do
   def jm_getBanner(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :advertisementProcessorInterface, JR.aget(JR.get(JR.get(this, :bannerList), :objectArray), JR.lget(f, :index)))
-        throw({:jreturn, JR.lget(f, :advertisementProcessorInterface)})
+      _ = nil
+        l_advertisementProcessorInterface = JR.aget(JR.get(JR.get(this, :bannerList), :objectArray), p_index)
+        throw({:jreturn, l_advertisementProcessorInterface})
     end)
   end
 
@@ -167,8 +161,7 @@ defmodule Advertisements do
   def jm_stopAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_stopAllBanner, [])
         JR.call(this, :jm_stopAllPage, [])
     end)

@@ -5,6 +5,9 @@ defmodule OpenGLUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addImage), do: MidpImage
   def jparam_type(:jm_addRunnable), do: J.Runnable
   def jparam_type(_), do: nil
@@ -37,30 +40,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLUtil.jstatic_instance()})
-    end)
+    OpenGLUtil.jstatic_instance()
   end
 
 
   def jm_addImage(this, p_image) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, JR.lget(f, :image)})
-    end)
+    _ = this
+    p_image
   end
 
 
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -69,9 +62,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
   def jm_addRunnable(this, p_runnable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :runnable, p_runnable)
+      _ = nil
         nil
     end)
   end

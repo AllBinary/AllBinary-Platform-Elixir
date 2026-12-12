@@ -17,6 +17,8 @@ defmodule PickupBehaviorInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_doPickup), do: PickupProcessorInterface
   def jparam_type(:jm_doPickupLayer), do: PickedUpLayerInterface
   def jparam_type(_), do: nil
@@ -28,7 +30,6 @@ defmodule PickupBehaviorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pickupProcessorInterface, p_pickupProcessorInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "doPickup")})
     end)
   end
@@ -39,7 +40,6 @@ defmodule PickupBehaviorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pickupLayerInterface, p_pickupLayerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "doPickupLayer")})
     end)
   end

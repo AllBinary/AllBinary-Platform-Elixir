@@ -17,6 +17,9 @@ defmodule AbFileNativeUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_get, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,12 +48,7 @@ defmodule AbFileNativeUtil do
 
 
   def jm_get(p_file) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-        throw({:jreturn, JR.call(JR.lget(f, :file), :jm_getFile, [])})
-    end)
+    JR.call(p_file, :jm_getFile, [])
   end
 end
 

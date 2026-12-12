@@ -17,6 +17,9 @@ defmodule J2SEMath do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.jnew() end)
@@ -47,44 +50,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, J2SEMath.jstatic_instance()})
-    end)
+    J2SEMath.jstatic_instance()
   end
 
 
   def jm_round(this, p_value) when is_number(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, round(JR.lget(f, :value))})
-    end)
+    _ = this
+    round(p_value)
   end
 
 
   def jm_abs(this, p_value) when is_number(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, (if ((JR.lget(f, :value) < 0.0)), do: -JR.lget(f, :value), else: JR.lget(f, :value))})
-    end)
+    _ = this
+    (if ((p_value < 0.0)), do: -p_value, else: p_value)
   end
 
 
   def jm_absdouble(this, p_value) when is_number(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, (if ((JR.lget(f, :value) < 0.0)), do: -JR.lget(f, :value), else: JR.lget(f, :value))})
-    end)
+    _ = this
+    (if ((p_value < 0.0)), do: -p_value, else: p_value)
   end
 end
 

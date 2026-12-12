@@ -17,6 +17,8 @@ defmodule MovementInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -27,9 +29,6 @@ defmodule MovementInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "init")})
     end)
   end
@@ -40,7 +39,6 @@ defmodule MovementInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layer, p_layer)
       throw({:jexception, JR.exception("AbstractMethodError", "process")})
     end)
   end

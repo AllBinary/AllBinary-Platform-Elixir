@@ -17,7 +17,9 @@ defmodule TextItemVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Visitor
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -54,11 +56,9 @@ defmodule TextItemVisitor do
   def jm_visit(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :value, JR.lget(f, :anyType))
-        if (byte_size(JR.lget(f, :value)) < 2) do
+      _ = nil
+        l_value = p_anyType
+        if (JR.string_length(l_value) < 2) do
             throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
         else
             throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :FALSE)})

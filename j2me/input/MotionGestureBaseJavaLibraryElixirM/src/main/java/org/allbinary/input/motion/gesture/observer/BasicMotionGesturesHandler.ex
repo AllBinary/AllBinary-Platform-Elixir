@@ -17,6 +17,9 @@ defmodule BasicMotionGesturesHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> BasicMotionGesturesHandler.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> BasicMo
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicMotionGesturesHandler.jstatic_SINGLETON()})
-    end)
+    BasicMotionGesturesHandler.jstatic_SINGLETON()
   end
 
 
@@ -64,12 +63,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> BasicMo
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :baseMotionGestureEventListener, JR.lget(f, :eventListenerInterface))
-        JR.call(JR.lget(f, :baseMotionGestureEventListener), :jm_onMotionGestureEvent, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_baseMotionGestureEventListener = p_eventListenerInterface
+        JR.call(l_baseMotionGestureEventListener, :jm_onMotionGestureEvent, [p_eventObject])
     end)
   end
 end

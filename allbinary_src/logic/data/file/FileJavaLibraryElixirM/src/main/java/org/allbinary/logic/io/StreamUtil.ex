@@ -17,6 +17,9 @@ defmodule StreamUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_close), do: Closeable
   def jparam_type(_), do: nil
 
@@ -39,11 +42,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StreamUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, StreamUtil.jstatic_instance()})
-    end)
+    StreamUtil.jstatic_instance()
   end
 
 
@@ -69,20 +68,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StreamUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :inputStream, p_inputStream)
-      JR.lset(f, :outputStream, p_outputStream)
-      JR.lset(f, :buffer, p_buffer)
         JR.lset(f, :len, 0)
         JR.jwhile(fn -> true end, fn ->
-            JR.lset(f, :len, JR.call(JR.lget(f, :inputStream), :jm_read, [JR.lget(f, :buffer), 0, JR.alength(JR.lget(f, :buffer))]))
+            JR.lset(f, :len, JR.call(p_inputStream, :jm_read, [p_buffer, 0, JR.alength(p_buffer)]))
             if (JR.lget(f, :len) != -1) do
                 nil
             else
                 throw(:jbreak)
             end
-            JR.call(JR.lget(f, :outputStream), :jm_write, [JR.lget(f, :buffer), 0, JR.lget(f, :len)])
+            JR.call(p_outputStream, :jm_write, [p_buffer, 0, JR.lget(f, :len)])
         end)
-        throw({:jreturn, JR.lget(f, :outputStream)})
+        throw({:jreturn, p_outputStream})
     end)
   end
 
@@ -92,19 +88,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StreamUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :inputStream, p_inputStream)
-      JR.lset(f, :outputStream2, p_outputStream2)
-      JR.lset(f, :byteArray, p_byteArray)
-        JR.lset(f, :outputStream, JR.lget(f, :outputStream2))
+        l_outputStream = p_outputStream2
         try do
-            JR.call(this, :jm_get, [JR.lget(f, :inputStream), JR.lget(f, :outputStream), JR.lget(f, :byteArray)])
-            throw({:jreturn, JR.call(JR.lget(f, :outputStream), :jm_toByteArray, [])})
+            JR.call(this, :jm_get, [p_inputStream, l_outputStream, p_byteArray])
+            throw({:jreturn, JR.call(l_outputStream, :jm_toByteArray, [])})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
         after
-            JR.call(this, :jm_close, [JR.lget(f, :outputStream)])
+            JR.call(this, :jm_close, [l_outputStream])
         end
     end)
   end
@@ -115,17 +108,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StreamUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :closeable, p_closeable)
         try do
-            if (JR.lget(f, :closeable) != nil) do
-                JR.call(JR.lget(f, :closeable), :jm_close, [])
+            if (p_closeable != nil) do
+                JR.call(p_closeable, :jm_close, [])
             end
             throw({:jreturn, true})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CLOSE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CLOSE), JR.lget(f, :e)])
             throw({:jreturn, false})
         end
     end)

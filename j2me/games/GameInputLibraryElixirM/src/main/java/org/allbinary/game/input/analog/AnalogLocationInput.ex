@@ -5,6 +5,8 @@ defmodule AnalogLocationInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_ANALOG_LOCATION_INPUT, fn -> AnalogLocationInput.jnew(-1) end)
@@ -43,94 +45,67 @@ def jstatic_NULL_ANALOG_LOCATION_INPUT(), do: JR.static_get(__MODULE__, :NULL_AN
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :playerId, p_playerId)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :playerId, JR.lget(f, :playerId))
+        JR.put(this, :playerId, p_playerId)
         JR.put(this, :customGPoint, CustomGPoint.jnew(0, 0, 0))
     end)
   end
 
 
   def jm_getPlayerId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :playerId)})
-    end)
+    _ = this
+    JR.get(this, :playerId)
   end
 
 
   def jm_getCustomGPoint(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :customGPoint)})
-    end)
+    _ = this
+    JR.get(this, :customGPoint)
   end
 
 
   def jm_getRz(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rz)})
-    end)
+    _ = this
+    JR.get(this, :rz)
   end
 
 
   def jm_setRz(this, p_rz) when is_integer(p_rz) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rz, p_rz)
-        JR.put(this, :rz, JR.lget(f, :rz))
+      _ = nil
+        JR.put(this, :rz, p_rz)
     end)
   end
 
 
   def jm_getRightTrigger(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rightTrigger)})
-    end)
+    _ = this
+    JR.get(this, :rightTrigger)
   end
 
 
   def jm_setRightTrigger(this, p_rightTrigger) when is_integer(p_rightTrigger) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rightTrigger, p_rightTrigger)
-        JR.put(this, :rightTrigger, JR.lget(f, :rightTrigger))
+      _ = nil
+        JR.put(this, :rightTrigger, p_rightTrigger)
     end)
   end
 
 
   def jm_getLeftTrigger(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :leftTrigger)})
-    end)
+    _ = this
+    JR.get(this, :leftTrigger)
   end
 
 
   def jm_setLeftTrigger(this, p_leftTrigger) when is_integer(p_leftTrigger) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :leftTrigger, p_leftTrigger)
-        JR.put(this, :leftTrigger, JR.lget(f, :leftTrigger))
+      _ = nil
+        JR.put(this, :leftTrigger, p_leftTrigger)
     end)
   end
 end

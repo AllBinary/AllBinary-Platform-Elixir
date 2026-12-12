@@ -17,6 +17,8 @@ defmodule BasicEventHandlerInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addListenerInterface), do: EventListenerInterface
   def jparam_type(:jm_addListeners), do: BasicArrayList
   def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
@@ -30,7 +32,6 @@ defmodule BasicEventHandlerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "addListenerInterface")})
     end)
   end
@@ -41,7 +42,6 @@ defmodule BasicEventHandlerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicArrayList, p_basicArrayList)
       throw({:jexception, JR.exception("AbstractMethodError", "addListeners")})
     end)
   end
@@ -52,7 +52,6 @@ defmodule BasicEventHandlerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventObject, p_eventObject)
       throw({:jexception, JR.exception("AbstractMethodError", "fireEvent")})
     end)
   end
@@ -73,7 +72,6 @@ defmodule BasicEventHandlerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "removeListener")})
     end)
   end

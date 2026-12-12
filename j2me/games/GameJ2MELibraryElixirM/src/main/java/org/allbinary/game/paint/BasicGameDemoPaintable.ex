@@ -17,6 +17,8 @@ defmodule BasicGameDemoPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: StatePaintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_setCurrentStatePaintable), do: Paintable
   def jparam_type(_), do: nil
@@ -53,15 +55,12 @@ defmodule BasicGameDemoPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :mainDemoStatePaintable, p_mainDemoStatePaintable)
-      JR.lset(f, :ownershipPaintable, p_ownershipPaintable)
-      JR.lset(f, :helpPaintableInterface, p_helpPaintableInterface)
       StatePaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :mainDemoStatePaintable, JR.lget(f, :mainDemoStatePaintable))
+        JR.put(this, :mainDemoStatePaintable, p_mainDemoStatePaintable)
         JR.call(this, :jm_setCurrentStatePaintable, [NullPaintable.jm_getInstance()])
-        JR.put(this, :ownershipPaintable, JR.lget(f, :ownershipPaintable))
-        JR.put(this, :helpPaintableInterface, JR.lget(f, :helpPaintableInterface))
+        JR.put(this, :ownershipPaintable, p_ownershipPaintable)
+        JR.put(this, :helpPaintableInterface, p_helpPaintableInterface)
     end)
   end
 
@@ -69,13 +68,11 @@ defmodule BasicGameDemoPaintable do
   def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :state, p_state)
-        if (JR.lget(f, :state) == 0) do
+      _ = nil
+        if (p_state == 0) do
             JR.call(this, :jm_setCurrentStatePaintable, [JR.call(this, :jm_getMainDemoStatePaintable, [])])
         else
-            if (JR.lget(f, :state) == 1) do
+            if (p_state == 1) do
             JR.call(this, :jm_setCurrentStatePaintable, [JR.get(this, :helpPaintableInterface)])
         else
             JR.call(this, :jm_setCurrentStatePaintable, [JR.get(this, :ownershipPaintable)])
@@ -90,52 +87,36 @@ defmodule BasicGameDemoPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.call(this, :jm_getCurrentStatePaintable, []), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.call(this, :jm_getCurrentStatePaintable, []), :jm_paint, [p_graphics])
     end)
   end
 
 
   def jm_getHelpPaintableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :helpPaintableInterface)})
-    end)
+    _ = this
+    JR.get(this, :helpPaintableInterface)
   end
 
 
   def jm_setCurrentStatePaintable(this, p_currentStatePaintable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentStatePaintable, p_currentStatePaintable)
-        JR.put(this, :currentStatePaintable, JR.lget(f, :currentStatePaintable))
+      _ = nil
+        JR.put(this, :currentStatePaintable, p_currentStatePaintable)
     end)
   end
 
 
   def jm_getCurrentStatePaintable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :currentStatePaintable)})
-    end)
+    _ = this
+    JR.get(this, :currentStatePaintable)
   end
 
 
   def jm_getMainDemoStatePaintable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :mainDemoStatePaintable)})
-    end)
+    _ = this
+    JR.get(this, :mainDemoStatePaintable)
   end
 end
 

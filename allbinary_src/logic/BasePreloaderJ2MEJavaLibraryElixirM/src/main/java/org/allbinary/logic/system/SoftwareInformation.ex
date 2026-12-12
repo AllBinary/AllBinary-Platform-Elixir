@@ -17,6 +17,8 @@ defmodule SoftwareInformation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,62 +51,46 @@ defmodule SoftwareInformation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :version, p_version)
-      JR.lset(f, :shortName, p_shortName)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :version, JR.lget(f, :version))
-        JR.put(this, :shortName, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :shortName)]), :jm_append, [KotlinUtil.jm_getShortName()]), :jm_toString, []))
+        JR.put(this, :name, p_name)
+        JR.put(this, :version, p_version)
+        JR.put(this, :shortName, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_shortName]), :jm_append, [KotlinUtil.jm_getShortName()]), :jm_toString, []))
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_getVersion(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :version)})
-    end)
+    _ = this
+    JR.get(this, :version)
   end
 
 
   def jm_toShortString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :shortName)})
-    end)
+    _ = this
+    JR.get(this, :shortName)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :NAME, "Name: ")
-        JR.lset(f, :VERSION, "Version: ")
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :NAME)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :VERSION)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getVersion, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_NAME = "Name: "
+        l_VERSION = "Version: "
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [l_NAME])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [l_VERSION])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getVersion, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

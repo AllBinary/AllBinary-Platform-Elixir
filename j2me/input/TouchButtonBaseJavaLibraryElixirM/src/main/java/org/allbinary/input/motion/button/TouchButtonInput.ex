@@ -18,6 +18,8 @@ defmodule TouchButtonInput do
 
   def jsuper(), do: JavaInput
   def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_update), do: InputToGameKeyMapping
   def jparam_type(_), do: nil
 
@@ -53,12 +55,10 @@ defmodule TouchButtonInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :name, p_name)
-        JavaInput.jinit(this, JR.lget(f, :id), JR.lget(f, :name))
+        JavaInput.jinit(this, p_id, p_name)
         TouchButtonInput.jinitfields(this)
-        JR.lset(f, :inputFactory, InputFactory.jm_getInstance())
-        JR.call(JR.lget(f, :inputFactory), :jm_add, [JR.call(this, :jm_getId, []), this])
+        l_inputFactory = InputFactory.jm_getInstance()
+        JR.call(l_inputFactory, :jm_add, [JR.call(this, :jm_getId, []), this])
     end)
   end
 
@@ -68,37 +68,28 @@ defmodule TouchButtonInput do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
         try do
-            JR.lset(f, :gameKey, JR.call(JR.lget(f, :inputToGameKeyMapping), :jm_getInstance, [JR.call(this, :jm_getId, [])]))
-            JR.put(this, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, JR.lget(f, :gameKey)]))
+            l_gameKey = JR.call(p_inputToGameKeyMapping, :jm_getInstance, [JR.call(this, :jm_getId, [])])
+            JR.put(this, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, l_gameKey]))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :UPDATE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :UPDATE), JR.lget(f, :e)])
         end
     end)
   end
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :TOUCH_BUTTON_SOURCE_ID)})
-    end)
+    _ = this
+    JR.get(this, :TOUCH_BUTTON_SOURCE_ID)
   end
 
 
   def jm_getGameKeyEvent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameKeyEvent)})
-    end)
+    _ = this
+    JR.get(this, :gameKeyEvent)
   end
 end
 

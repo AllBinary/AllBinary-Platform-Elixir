@@ -17,6 +17,8 @@ defmodule RunnableCanvasRefreshHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule RunnableCanvasRefreshHelper do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :runnableCanvas, p_runnableCanvas)
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :runnableCanvas, JR.lget(f, :runnableCanvas))
+        JR.put(this, :runnableCanvas, p_runnableCanvas)
     end)
   end
 
@@ -56,8 +57,7 @@ defmodule RunnableCanvasRefreshHelper do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :runnableCanvas), :jm_repaint, [])
     end)
   end

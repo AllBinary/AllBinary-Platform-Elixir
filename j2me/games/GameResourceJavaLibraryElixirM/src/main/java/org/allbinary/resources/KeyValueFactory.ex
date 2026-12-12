@@ -17,6 +17,9 @@ defmodule KeyValueFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_get), do: String
   def jparam_type(_), do: nil
 
@@ -50,24 +53,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeyValueF
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, KeyValueFactory.jstatic_instance()})
-    end)
+    KeyValueFactory.jstatic_instance()
   end
 
 
   def jm_get(this, p_key) when (is_binary(p_key) or is_nil(p_key)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        if !JR.call(JR.get(this, :MAP), :jm_containsKey, [JR.lget(f, :key)]) do
-            throw({:jreturn, JR.lget(f, :key)})
+      _ = nil
+        if !JR.call(JR.get(this, :MAP), :jm_containsKey, [p_key]) do
+            throw({:jreturn, p_key})
         end
-        throw({:jreturn, JR.call(JR.get(this, :MAP), :jm_get, [JR.lget(f, :key)])})
+        throw({:jreturn, JR.call(JR.get(this, :MAP), :jm_get, [p_key])})
     end)
   end
 end

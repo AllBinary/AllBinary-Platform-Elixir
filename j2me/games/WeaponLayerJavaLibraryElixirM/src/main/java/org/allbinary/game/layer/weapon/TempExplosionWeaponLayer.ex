@@ -5,6 +5,8 @@ defmodule TempExplosionWeaponLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SimpleWeaponLayer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processTick), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -36,15 +38,9 @@ defmodule TempExplosionWeaponLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :movement, p_movement)
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :viewPosition, p_viewPosition)
-      JR.lset(f, :timeDelay, p_timeDelay)
-        SimpleWeaponLayer.jinit(this, JR.lget(f, :name), RemoteInfo.jstatic_REMOTE_INFO(), -1, JR.lget(f, :movement), JR.lget(f, :animationInterface), SimpleWeaponLayer.jm_createDestroyed(), JR.lget(f, :rectangle), JR.lget(f, :viewPosition))
+        SimpleWeaponLayer.jinit(this, p_name, RemoteInfo.jstatic_REMOTE_INFO(), -1, p_movement, p_animationInterface, SimpleWeaponLayer.jm_createDestroyed(), p_rectangle, p_viewPosition)
         TempExplosionWeaponLayer.jinitfields(this)
-        JR.put(JR.get(this, :timeDelayHelper), :delay, JR.lget(f, :timeDelay))
+        JR.put(JR.get(this, :timeDelayHelper), :delay, p_timeDelay)
     end)
   end
 
@@ -52,14 +48,12 @@ defmodule TempExplosionWeaponLayer do
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
             JR.call(JR.call(this, :jm_getCollidableInferface, []), :jm_collide, [this, this])
             JR.put(this, :totalDamage, JR.add(JR.call(this, :jm_getInitDamage, []), 1))
         end
-        JR.scall(SimpleWeaponLayer, :jm_processTick, [this, JR.lget(f, :allBinaryLayerManager)])
+        JR.scall(SimpleWeaponLayer, :jm_processTick, [this, p_allBinaryLayerManager])
     end)
   end
 end

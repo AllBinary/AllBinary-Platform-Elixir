@@ -18,6 +18,8 @@ defmodule LayerManagerEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerManagerEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onCreateLayerManagerEvent), do: LayerManagerEvent
   def jparam_type(:jm_onDeleteLayerManagerEvent), do: LayerManagerEvent
@@ -51,9 +53,7 @@ defmodule LayerManagerEventListener do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         nil
     end)
   end
@@ -62,9 +62,7 @@ defmodule LayerManagerEventListener do
   def jm_onCreateLayerManagerEvent(this, p_layerManagerEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
+      _ = nil
         nil
     end)
   end
@@ -73,9 +71,7 @@ defmodule LayerManagerEventListener do
   def jm_onDeleteLayerManagerEvent(this, p_layerManagerEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
+      _ = nil
         nil
     end)
   end

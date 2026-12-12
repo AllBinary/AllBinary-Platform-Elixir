@@ -18,6 +18,8 @@ defmodule AllBinaryLayer do
 
   def jsuper(), do: Layer
   def jinterfaces(), do: [LayerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_onChangeEvent), do: ViewPositionEvent
   def jparam_type(:jm_paintThreed), do: Graphics
@@ -63,19 +65,16 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        Layer.jinit(this, JR.call(JR.lget(f, :rectangle), :jm_getWidth, []), JR.call(JR.lget(f, :rectangle), :jm_getHeight, []))
+        Layer.jinit(this, JR.call(p_rectangle, :jm_getWidth, []), JR.call(p_rectangle, :jm_getHeight, []))
         AllBinaryLayer.jinitfields(this)
         JR.lset(f, :localName, nil)
-        JR.lset(f, :localName, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :name)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_toString, []))
+        JR.lset(f, :localName, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_name]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_toString, []))
         JR.put(this, :name, JR.lget(f, :localName))
-        JR.lset(f, :point, JR.call(JR.lget(f, :rectangle), :jm_getPoint, []))
-        JR.call(this, :jm_setPosition, [JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(JR.lget(f, :point), :jm_getZ, [])])
+        l_point = JR.call(p_rectangle, :jm_getPoint, [])
+        JR.call(this, :jm_setPosition, [JR.call(l_point, :jm_getX, []), JR.call(l_point, :jm_getY, []), JR.call(l_point, :jm_getZ, [])])
         JR.call(this, :jm_setHalfWidth, [(Bitwise.bsr(JR.call(this, :jm_getWidth, []), 1))])
         JR.call(this, :jm_setHalfHeight, [(Bitwise.bsr(JR.call(this, :jm_getHeight, []), 1))])
-        JR.put(this, :viewPosition, JR.lget(f, :viewPosition))
+        JR.put(this, :viewPosition, p_viewPosition)
         JR.call(JR.get(this, :viewPosition), :jm_setAllbinaryLayer, [this])
     end)
   end
@@ -84,12 +83,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   def jm_setPosition(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.scall(Layer, :jm_setPosition, [this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
+      _ = nil
+        JR.scall(Layer, :jm_setPosition, [this, p_x, p_y, p_z])
     end)
   end
 
@@ -99,12 +94,8 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   def jm_moveDXYZ(this, p_dx, p_dy, p_dz) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_dz) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :dz, p_dz)
-        JR.scall(Layer, :jm_moveDXYZ, [this, JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :dz)])
+      _ = nil
+        JR.scall(Layer, :jm_moveDXYZ, [this, p_dx, p_dy, p_dz])
     end)
   end
 
@@ -112,62 +103,40 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
 
 
   def jm_getXP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Layer, :jm_getXP, [this])})
-    end)
+    _ = this
+    JR.scall(Layer, :jm_getXP, [this])
   end
 
 
   def jm_getYP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Layer, :jm_getYP, [this])})
-    end)
+    _ = this
+    JR.scall(Layer, :jm_getYP, [this])
   end
 
 
   def jm_getZP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Layer, :jm_getZP, [this])})
-    end)
+    _ = this
+    JR.scall(Layer, :jm_getZP, [this])
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Layer, :jm_getWidth, [this])})
-    end)
+    _ = this
+    JR.scall(Layer, :jm_getWidth, [this])
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Layer, :jm_getHeight, [this])})
-    end)
+    _ = this
+    JR.scall(Layer, :jm_getHeight, [this])
   end
 
 
   def jm_setVisible(this, p_visible) when is_boolean(p_visible) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :visible, p_visible)
-        JR.scall(Layer, :jm_setVisible, [this, JR.lget(f, :visible)])
+      _ = nil
+        JR.scall(Layer, :jm_setVisible, [this, p_visible])
     end)
   end
 
@@ -175,22 +144,16 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
 
 
   def jm_isVisible(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(Layer, :jm_isVisible, [this])})
-    end)
+    _ = this
+    JR.scall(Layer, :jm_isVisible, [this])
   end
 
 
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(Layer, :jm_paint, [this, JR.lget(f, :graphics)])
+      _ = nil
+        JR.scall(Layer, :jm_paint, [this, p_graphics])
     end)
   end
 
@@ -198,9 +161,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   def jm_onChangeEvent(this, p_layerManagerEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
+      _ = nil
         nil
     end)
   end
@@ -209,61 +170,41 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getX2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.int32(JR.call(this, :jm_getXP, []) + JR.call(this, :jm_getWidth, []))})
-    end)
+    _ = this
+    JR.int32(JR.call(this, :jm_getXP, []) + JR.call(this, :jm_getWidth, []))
   end
 
 
   def jm_getY2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.int32(JR.call(this, :jm_getYP, []) + JR.call(this, :jm_getHeight, []))})
-    end)
+    _ = this
+    JR.int32(JR.call(this, :jm_getYP, []) + JR.call(this, :jm_getHeight, []))
   end
 
 
   def jm_getZ2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.int32((JR.add(JR.call(this, :jm_getZP, []), JR.call(this, :jm_getDepth, []))))})
-    end)
+    _ = this
+    JR.int32((JR.add(JR.call(this, :jm_getZP, []), JR.call(this, :jm_getDepth, []))))
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_setHalfWidth(this, p_halfWidth) when is_integer(p_halfWidth) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :halfWidth, p_halfWidth)
-        JR.put(this, :halfWidth, JR.lget(f, :halfWidth))
+      _ = nil
+        JR.put(this, :halfWidth, p_halfWidth)
     end)
   end
 
@@ -271,22 +212,16 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
 
 
   def jm_getHalfWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :halfWidth)})
-    end)
+    _ = this
+    JR.get(this, :halfWidth)
   end
 
 
   def jm_setHalfHeight(this, p_halfHeight) when is_integer(p_halfHeight) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :halfHeight, p_halfHeight)
-        JR.put(this, :halfHeight, JR.lget(f, :halfHeight))
+      _ = nil
+        JR.put(this, :halfHeight, p_halfHeight)
     end)
   end
 
@@ -294,154 +229,106 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
 
 
   def jm_getHalfHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :halfHeight)})
-    end)
+    _ = this
+    JR.get(this, :halfHeight)
   end
 
 
   def jm_getHalfDepth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, div(JR.int32(JR.call(this, :jm_getDepth, [])), 2)})
-    end)
+    _ = this
+    div(JR.int32(JR.call(this, :jm_getDepth, [])), 2)
   end
 
 
   def jm_getViewPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :viewPosition)})
-    end)
+    _ = this
+    JR.get(this, :viewPosition)
   end
 
 
   def jm_setViewPosition(this, p_viewPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :viewPosition, p_viewPosition)
-        JR.put(this, :viewPosition, JR.lget(f, :viewPosition))
+      _ = nil
+        JR.put(this, :viewPosition, p_viewPosition)
     end)
   end
 
 
   def jm_getGroupInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY)})
-    end)
+    _ = this
+    JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY)
   end
 
 
   def jm_implmentsTickableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_implmentsGameInputInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_implmentsArtificialIntelligenceCompositeInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_implmentsCollidableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_implementsThreedInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, [])})
-    end)
+    _ = this
+    JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, [])
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_getMultiPlayerType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_toStringAppend(this, p_stringBuffer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stringBuffer, p_stringBuffer)
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :positionStrings, PositionStrings.jm_getInstance())
-        JR.lset(f, :commonLabels, CommonLabels.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COLON)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [AllBinaryLayer.jstatic_TYPE()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getType, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :X_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getXP, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Y_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getYP, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Z_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getZP, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :WIDTH_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getWidth, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :HEIGHT_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getHeight, [])])
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_positionStrings = PositionStrings.jm_getInstance()
+        l_commonLabels = CommonLabels.jm_getInstance()
+        JR.call(p_stringBuffer, :jm_append, [JR.call(this, :jm_getName, [])])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :COLON)])
+        JR.call(p_stringBuffer, :jm_append, [AllBinaryLayer.jstatic_TYPE()])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.call(this, :jm_getType, [])])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_positionStrings, :X_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.call(this, :jm_getXP, [])])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Y_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.call(this, :jm_getYP, [])])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Z_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.call(this, :jm_getZP, [])])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonLabels, :WIDTH_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.call(this, :jm_getWidth, [])])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonLabels, :HEIGHT_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.call(this, :jm_getHeight, [])])
     end)
   end
 
@@ -449,11 +336,10 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(this, :jm_toStringAppend, [JR.lget(f, :stringBuffer)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(this, :jm_toStringAppend, [l_stringBuffer])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

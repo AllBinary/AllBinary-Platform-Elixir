@@ -17,6 +17,8 @@ defmodule Log do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -53,57 +55,37 @@ defmodule Log do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :exception, p_exception)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :specialMessage, JR.lget(f, :specialMessage))
-        JR.put(this, :anyType, JR.lget(f, :anyType))
-        JR.put(this, :functionName, JR.lget(f, :functionName))
-        JR.put(this, :exception, JR.lget(f, :exception))
+        JR.put(this, :specialMessage, p_specialMessage)
+        JR.put(this, :anyType, p_anyType)
+        JR.put(this, :functionName, p_functionName)
+        JR.put(this, :exception, p_exception)
     end)
   end
 
 
   def jm_getSpecialMessage(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :specialMessage)})
-    end)
+    _ = this
+    JR.get(this, :specialMessage)
   end
 
 
   def jm_getObject(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :anyType)})
-    end)
+    _ = this
+    JR.get(this, :anyType)
   end
 
 
   def jm_getFunctionName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :functionName)})
-    end)
+    _ = this
+    JR.get(this, :functionName)
   end
 
 
   def jm_getThrowable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :exception)})
-    end)
+    _ = this
+    JR.get(this, :exception)
   end
 
 
@@ -113,9 +95,9 @@ defmodule Log do
       f = JR.frame()
       _ = f
         JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
-        JR.lset(f, :clazz, JR.class_name(JR.get(this, :anyType)))
-        if (JR.call(JR.lget(f, :clazz), :jm_getName, []) != nil) do
-            JR.lset(f, :className, JR.call(JR.lget(f, :clazz), :jm_getName, []))
+        l_clazz = JR.class_name(JR.get(this, :anyType))
+        if (JR.call(l_clazz, :jm_getName, []) != nil) do
+            JR.lset(f, :className, JR.call(l_clazz, :jm_getName, []))
         end
         throw({:jreturn, JR.call(JR.get(this, :logFormatUtil), :jm_get, [JR.lget(f, :className), JR.get(this, :functionName), JR.get(this, :specialMessage), JR.get(this, :exception)])})
     end)

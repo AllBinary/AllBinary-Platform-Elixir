@@ -17,6 +17,8 @@ defmodule FormInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: InputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -59,10 +61,9 @@ defmodule FormInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
       InputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :allBinaryGameCanvas, JR.lget(f, :allBinaryGameCanvas))
+        JR.put(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
     end)
   end
 
@@ -72,13 +73,11 @@ defmodule FormInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
         try do
-            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :inputFactory), :KEY_CODE_LABEL)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(JR.get(this, :inputFactory), :DEVICE_ID_LABEL)]), :jm_appendint, [JR.lget(f, :deviceId)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED))
-            JR.lset(f, :input, JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [JR.lget(f, :keyCode)]))
-            JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.get(this, :allBinaryGameCanvas), JR.lget(f, :input)]))
-            JR.call(JR.get(this, :downKeyEventHandler), :jm_fireEventForGameKeyEvent, [JR.lget(f, :gameKeyEvent)])
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :inputFactory), :KEY_CODE_LABEL)]), :jm_appendint, [p_keyCode]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(JR.get(this, :inputFactory), :DEVICE_ID_LABEL)]), :jm_appendint, [p_deviceId]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED))
+            l_input = JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [p_keyCode])
+            l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.get(this, :allBinaryGameCanvas), l_input])
+            JR.call(JR.get(this, :downKeyEventHandler), :jm_fireEventForGameKeyEvent, [l_gameKeyEvent])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -95,18 +94,15 @@ defmodule FormInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :canvas, p_canvas)
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
         try do
-            JR.lset(f, :input, JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [JR.lget(f, :keyCode)]))
-            if JR.call(JR.get(this, :platformKeyFactory), :jm_isEnter, [JR.lget(f, :input)]) do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :inputFactory), :KEY_CODE_LABEL)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(JR.get(this, :inputFactory), :DEVICE_ID_LABEL)]), :jm_appendint, [JR.lget(f, :deviceId)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_RELEASED))
-                JR.lset(f, :gameKey, JR.get(GameKeyFactory.jm_getInstance(), :KEY_NUM0))
-                JR.lset(f, :gameKeyEventSourceInterface, JR.lget(f, :canvas))
-                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.lget(f, :gameKeyEventSourceInterface), JR.lget(f, :gameKey)]))
-                JR.call(JR.get(this, :upGameKeyEventHandler), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
-                JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForDevice, [JR.lget(f, :deviceId)]), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+            l_input = JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [p_keyCode])
+            if JR.call(JR.get(this, :platformKeyFactory), :jm_isEnter, [l_input]) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :inputFactory), :KEY_CODE_LABEL)]), :jm_appendint, [p_keyCode]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(JR.get(this, :inputFactory), :DEVICE_ID_LABEL)]), :jm_appendint, [p_deviceId]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_RELEASED))
+                l_gameKey = JR.get(GameKeyFactory.jm_getInstance(), :KEY_NUM0)
+                l_gameKeyEventSourceInterface = p_canvas
+                l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [l_gameKeyEventSourceInterface, l_gameKey])
+                JR.call(JR.get(this, :upGameKeyEventHandler), :jm_fireEvent, [l_gameKeyEvent])
+                JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEvent, [l_gameKeyEvent])
             end
         catch
             {:jexception, jexception} ->

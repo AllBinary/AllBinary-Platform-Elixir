@@ -17,6 +17,9 @@ defmodule MirrorMotionGestureEventUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMotionGestureEventUtil.jnew() end)
@@ -57,19 +60,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMot
   def jm_mirrorVerticle(this, p_motionGestureEvent, p_halfWidth) when is_integer(p_halfWidth) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
-      JR.lset(f, :halfWidth, p_halfWidth)
-        JR.lset(f, :event, JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.call(JR.lget(f, :motionGestureEvent), :jm_getMotionGesture, [])]))
-        JR.lset(f, :previousNewX, JR.call(this, :jm_getNewX, [JR.call(JR.call(JR.lget(f, :motionGestureEvent), :jm_getPreviousPoint, []), :jm_getX, []), JR.lget(f, :halfWidth)]))
-        JR.lset(f, :currentNewX, JR.call(this, :jm_getNewX, [JR.call(JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []), :jm_getX, []), JR.lget(f, :halfWidth)]))
-        JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
-        JR.lset(f, :mirroredPreviousPoint, JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.lget(f, :previousNewX), JR.call(JR.call(JR.lget(f, :motionGestureEvent), :jm_getPreviousPoint, []), :jm_getY, [])]))
-        JR.lset(f, :mirroredCurrentPoint, JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.lget(f, :currentNewX), JR.call(JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []), :jm_getY, [])]))
-        JR.call(JR.lget(f, :event), :jm_setPreviousPoint, [JR.lget(f, :mirroredPreviousPoint)])
-        JR.call(JR.lget(f, :event), :jm_setCurrentPoint, [JR.lget(f, :mirroredCurrentPoint)])
-        throw({:jreturn, JR.lget(f, :event)})
+      _ = nil
+        l_event = JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.call(p_motionGestureEvent, :jm_getMotionGesture, [])])
+        l_previousNewX = JR.call(this, :jm_getNewX, [JR.call(JR.call(p_motionGestureEvent, :jm_getPreviousPoint, []), :jm_getX, []), p_halfWidth])
+        l_currentNewX = JR.call(this, :jm_getNewX, [JR.call(JR.call(p_motionGestureEvent, :jm_getCurrentPoint, []), :jm_getX, []), p_halfWidth])
+        l_pointFactory = PointFactory.jm_getInstance()
+        l_mirroredPreviousPoint = JR.call(l_pointFactory, :jm_createXY, [l_previousNewX, JR.call(JR.call(p_motionGestureEvent, :jm_getPreviousPoint, []), :jm_getY, [])])
+        l_mirroredCurrentPoint = JR.call(l_pointFactory, :jm_createXY, [l_currentNewX, JR.call(JR.call(p_motionGestureEvent, :jm_getCurrentPoint, []), :jm_getY, [])])
+        JR.call(l_event, :jm_setPreviousPoint, [l_mirroredPreviousPoint])
+        JR.call(l_event, :jm_setCurrentPoint, [l_mirroredCurrentPoint])
+        throw({:jreturn, l_event})
     end)
   end
 
@@ -79,13 +79,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMot
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :halfWidth, p_halfWidth)
         JR.lset(f, :newX, 0)
-        if (JR.lget(f, :x) > JR.lget(f, :halfWidth)) do
-            JR.lset(f, :newX, JR.int32(JR.lget(f, :halfWidth) - (JR.int32(JR.lget(f, :x) - JR.lget(f, :halfWidth)))))
+        if (p_x > p_halfWidth) do
+            JR.lset(f, :newX, JR.int32(p_halfWidth - (JR.int32(p_x - p_halfWidth))))
         else
-            JR.lset(f, :newX, JR.int32(JR.lget(f, :halfWidth) + (JR.int32(JR.lget(f, :halfWidth) - JR.lget(f, :x)))))
+            JR.lset(f, :newX, JR.int32(p_halfWidth + (JR.int32(p_halfWidth - p_x))))
         end
         throw({:jreturn, JR.lget(f, :newX)})
     end)
@@ -93,11 +91,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MirrorMot
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MirrorMotionGestureEventUtil.jstatic_instance()})
-    end)
+    MirrorMotionGestureEventUtil.jstatic_instance()
   end
 end
 

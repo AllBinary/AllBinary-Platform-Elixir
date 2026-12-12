@@ -18,6 +18,8 @@ defmodule IndexedAnimation do
 
   def jsuper(), do: Animation
   def jinterfaces(), do: [IndexedAnimationInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setState), do: IndexedAnimation
   def jparam_type(_), do: nil
 
@@ -51,29 +53,23 @@ defmodule IndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationBehavior, p_animationBehavior)
       Animation.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationBehaviorP, JR.lget(f, :animationBehavior))
+        JR.put(this, :animationBehaviorP, p_animationBehavior)
     end)
   end
 
 
   def jm_getAnimationBehavior(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationBehaviorP)})
-    end)
+    _ = this
+    JR.get(this, :animationBehaviorP)
   end
 
 
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :animationBehaviorP), :jm_reset, [])
         JR.call(this, :jm_setFrame, [0])
     end)
@@ -83,9 +79,7 @@ defmodule IndexedAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end
@@ -94,40 +88,30 @@ defmodule IndexedAnimation do
 
 
   def jm_getFrame(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getAnimationSize(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_previousFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -136,8 +120,7 @@ defmodule IndexedAnimation do
   def jm_isLastFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getFrame, []) == JR.int32(JR.call(this, :jm_getSize, []) - 1)) do
             throw({:jreturn, true})
         else
@@ -150,54 +133,38 @@ defmodule IndexedAnimation do
   def jm_setSequence(this, p_sequence) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sequence, p_sequence)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSequence(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveIntUtil.jm_getArrayInstance()})
-    end)
+    _ = this
+    PrimitiveIntUtil.jm_getArrayInstance()
   end
 
 
   def jm_setState(this, p_indexedAnimation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :indexedAnimation, p_indexedAnimation)
-        JR.call(this, :jm_setFrame, [JR.call(JR.lget(f, :indexedAnimation), :jm_getFrame, [])])
-        JR.call(this, :jm_setDx, [JR.call(JR.lget(f, :indexedAnimation), :jm_getDx, [])])
-        JR.call(this, :jm_setDy, [JR.call(JR.lget(f, :indexedAnimation), :jm_getDy, [])])
+      _ = nil
+        JR.call(this, :jm_setFrame, [JR.call(p_indexedAnimation, :jm_getFrame, [])])
+        JR.call(this, :jm_setDx, [JR.call(p_indexedAnimation, :jm_getDx, [])])
+        JR.call(this, :jm_setDy, [JR.call(p_indexedAnimation, :jm_getDy, [])])
     end)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

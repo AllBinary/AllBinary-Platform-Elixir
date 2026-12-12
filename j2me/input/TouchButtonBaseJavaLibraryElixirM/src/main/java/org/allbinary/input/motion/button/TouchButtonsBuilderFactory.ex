@@ -17,6 +17,8 @@ defmodule TouchButtonsBuilderFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY(), do: JR.static_get(__MODULE__, :NO_TOUCH_BUTTON_BUILDER_FACTORY, fn -> TouchButtonsBuilderFactory.jnew() end)
@@ -47,12 +49,8 @@ def jstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY(), do: JR.static_get(__MODULE__, :NO
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoButtonsTouchInputFactory.jm_getInstance()})
-    end)
+    _ = this
+    NoButtonsTouchInputFactory.jm_getInstance()
   end
 end
 

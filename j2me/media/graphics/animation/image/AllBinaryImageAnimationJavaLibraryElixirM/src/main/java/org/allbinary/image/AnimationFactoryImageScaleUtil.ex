@@ -17,6 +17,9 @@ defmodule AnimationFactoryImageScaleUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAdjust), do: BaseImageAnimationFactory
   def jparam_type(_), do: nil
 
@@ -50,11 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnimationFactoryImageScaleUtil.jstatic_instance()})
-    end)
+    AnimationFactoryImageScaleUtil.jstatic_instance()
   end
 
 
@@ -63,24 +62,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :scaleWidth, p_scaleWidth)
-      JR.lset(f, :scaleHeight, p_scaleHeight)
         JR.lset(f, :scaledImage, nil)
-        if ((JR.lget(f, :scaleWidth) != 0) && (JR.lget(f, :scaleHeight) != 0)) do
-            JR.lset(f, :scaleX, (((JR.lget(f, :scaleWidth) * 1.0)) / ((JR.lget(f, :width) * 1.0))))
-            JR.lset(f, :scaleY, (((JR.lget(f, :scaleHeight) * 1.0)) / ((JR.lget(f, :height) * 1.0))))
-            if ((((JR.lget(f, :scaleX) == 1.0) && (JR.lget(f, :scaleY) == 1.0))) || (((JR.lget(f, :scaleX) == 0.0) || (JR.lget(f, :scaleY) == 0.0)))) do
-                JR.lset(f, :scaledImage, JR.lget(f, :image))
+        if ((p_scaleWidth != 0) && (p_scaleHeight != 0)) do
+            l_scaleX = (((p_scaleWidth * 1.0)) / ((p_width * 1.0)))
+            l_scaleY = (((p_scaleHeight * 1.0)) / ((p_height * 1.0)))
+            if ((((l_scaleX == 1.0) && (l_scaleY == 1.0))) || (((l_scaleX == 0.0) || (l_scaleY == 0.0)))) do
+                JR.lset(f, :scaledImage, p_image)
             else
-                JR.lset(f, :scaledWidth, JR.int32(JR.d2i(((JR.lget(f, :scaleX) * (JR.lget(f, :width) * 1.0))))))
-                JR.lset(f, :scaledHeight, JR.int32(JR.d2i(((JR.lget(f, :scaleY) * (JR.lget(f, :height) * 1.0))))))
-                JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageScaleUtil), :jm_scale, [JR.lget(f, :image), JR.lget(f, :scaledWidth), JR.lget(f, :scaledHeight)]))
+                l_scaledWidth = JR.int32(JR.d2i(((l_scaleX * (p_width * 1.0)))))
+                l_scaledHeight = JR.int32(JR.d2i(((l_scaleY * (p_height * 1.0)))))
+                JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageScaleUtil), :jm_scale, [p_image, l_scaledWidth, l_scaledHeight]))
             end
         else
-            JR.lset(f, :scaledImage, JR.lget(f, :image))
+            JR.lset(f, :scaledImage, p_image)
         end
         throw({:jreturn, JR.lget(f, :scaledImage)})
     end)
@@ -90,19 +84,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
   def jm_processAdjust(this, p_baseImageAnimationFactory) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :baseImageAnimationFactory, p_baseImageAnimationFactory)
-        JR.lset(f, :scaleProperties, JR.call(JR.lget(f, :baseImageAnimationFactory), :jm_getScalePropertiesP, []))
-        if ((JR.get(JR.lget(f, :scaleProperties), :scaleWidth) != 0) && (JR.get(JR.lget(f, :scaleProperties), :scaleHeight) != 0)) do
-            JR.lset(f, :animationFactoryInitializationVisitor, JR.call(JR.lget(f, :baseImageAnimationFactory), :jm_getAnimationFactoryInitializationVisitorP, []))
-            JR.lset(f, :scaleX, (((JR.get(JR.lget(f, :scaleProperties), :scaleWidth) * 1.0)) / ((JR.get(JR.lget(f, :animationFactoryInitializationVisitor), :width) * 1.0))))
-            JR.lset(f, :scaleY, (((JR.get(JR.lget(f, :scaleProperties), :scaleHeight) * 1.0)) / ((JR.get(JR.lget(f, :animationFactoryInitializationVisitor), :height) * 1.0))))
-            if ((((JR.lget(f, :scaleX) == 1.0) && (JR.lget(f, :scaleY) == 1.0))) || (((JR.lget(f, :scaleX) == 0.0) || (JR.lget(f, :scaleY) == 0.0)))) do
+      _ = nil
+        l_scaleProperties = JR.call(p_baseImageAnimationFactory, :jm_getScalePropertiesP, [])
+        if ((JR.get(l_scaleProperties, :scaleWidth) != 0) && (JR.get(l_scaleProperties, :scaleHeight) != 0)) do
+            l_animationFactoryInitializationVisitor = JR.call(p_baseImageAnimationFactory, :jm_getAnimationFactoryInitializationVisitorP, [])
+            l_scaleX = (((JR.get(l_scaleProperties, :scaleWidth) * 1.0)) / ((JR.get(l_animationFactoryInitializationVisitor, :width) * 1.0)))
+            l_scaleY = (((JR.get(l_scaleProperties, :scaleHeight) * 1.0)) / ((JR.get(l_animationFactoryInitializationVisitor, :height) * 1.0)))
+            if ((((l_scaleX == 1.0) && (l_scaleY == 1.0))) || (((l_scaleX == 0.0) || (l_scaleY == 0.0)))) do
                 nil
             else
-                JR.put(JR.lget(f, :animationFactoryInitializationVisitor), :dx, JR.int32(((JR.get(JR.lget(f, :animationFactoryInitializationVisitor), :originalDx) * JR.lget(f, :scaleX)))))
-                JR.put(JR.lget(f, :animationFactoryInitializationVisitor), :dy, JR.int32(((JR.get(JR.lget(f, :animationFactoryInitializationVisitor), :originalDy) * JR.lget(f, :scaleY)))))
+                JR.put(l_animationFactoryInitializationVisitor, :dx, JR.int32(((JR.get(l_animationFactoryInitializationVisitor, :originalDx) * l_scaleX))))
+                JR.put(l_animationFactoryInitializationVisitor, :dy, JR.int32(((JR.get(l_animationFactoryInitializationVisitor, :originalDy) * l_scaleY))))
             end
         else
             nil

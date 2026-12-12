@@ -17,6 +17,8 @@ defmodule ShakeAnimationListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onShakeEvent), do: ShakeEvent
   def jparam_type(_), do: nil
 
@@ -48,8 +50,7 @@ defmodule ShakeAnimationListener do
   def jm_onSmallShakeEvent(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -58,8 +59,7 @@ defmodule ShakeAnimationListener do
   def jm_onMediumShakeEvent(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -68,8 +68,7 @@ defmodule ShakeAnimationListener do
   def jm_onLargeShakeEvent(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -78,21 +77,15 @@ defmodule ShakeAnimationListener do
   def jm_onShakeEvent(this, p_shakeEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :shakeEvent, p_shakeEvent)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

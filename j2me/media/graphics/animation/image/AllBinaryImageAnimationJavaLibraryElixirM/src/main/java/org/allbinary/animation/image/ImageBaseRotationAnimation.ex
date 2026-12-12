@@ -17,6 +17,8 @@ defmodule ImageBaseRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RotationAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,57 +49,39 @@ defmodule ImageBaseRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :totalAngle, p_totalAngle)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(JR.lget(f, :totalAngle), JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(p_totalAngle, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
         ImageBaseRotationAnimation.jinitfields(this)
-        JR.put(this, :image, JR.lget(f, :image))
+        JR.put(this, :image, p_image)
     end)
   end
 
 
   def jm_getAnimationSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getSize, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getSize, [])
   end
 
 
   def jm_setSequence(this, p_sequence) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sequence, p_sequence)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSequence(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveIntUtil.jm_getArrayInstance()})
-    end)
+    _ = this
+    PrimitiveIntUtil.jm_getArrayInstance()
   end
 
 
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.get(this, :image), JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :anchor)])
+      _ = nil
+        JR.call(p_graphics, :jm_drawImage, [JR.get(this, :image), p_x, p_y, JR.get(this, :anchor)])
     end)
   end
 
@@ -105,40 +89,27 @@ defmodule ImageBaseRotationAnimation do
 
 
   def jm_getImage(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :image)})
-    end)
+    _ = this
+    JR.get(this, :image)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :image), :jm_getWidth, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :image), :jm_getWidth, [])
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :image), :jm_getHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :image), :jm_getHeight, [])
   end
 
 
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(DisposalUtil.jm_getInstance(), :jm_disposeImage, [JR.get(this, :image)])
     end)
   end
@@ -147,8 +118,7 @@ defmodule ImageBaseRotationAnimation do
   def jm_finalize(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(DisposalUtil.jm_getInstance(), :jm_disposeImage, [JR.get(this, :image)])
     end)
   end

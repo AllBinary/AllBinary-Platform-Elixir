@@ -17,6 +17,9 @@ defmodule VectorRotationGenerator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: VectorInfo
   def jparam_type(_), do: nil
 
@@ -43,11 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, VectorRotationGenerator.jstatic_instance()})
-    end)
+    VectorRotationGenerator.jstatic_instance()
   end
 
 
@@ -69,13 +68,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
 
 
   def jm_getInstance(this, p_vectorRotationInfo) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :vectorRotationInfo, p_vectorRotationInfo)
-        throw({:jreturn, JR.call(this, :jm_getInstanceFrames, [JR.call(JR.lget(f, :vectorRotationInfo), :jm_getWidth, []), JR.call(JR.lget(f, :vectorRotationInfo), :jm_getHeight, []), JR.call(JR.lget(f, :vectorRotationInfo), :jm_getPoints, []), JR.call(JR.lget(f, :vectorRotationInfo), :jm_getTotalFrames, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_getInstanceFrames, [JR.call(p_vectorRotationInfo, :jm_getWidth, []), JR.call(p_vectorRotationInfo, :jm_getHeight, []), JR.call(p_vectorRotationInfo, :jm_getPoints, []), JR.call(p_vectorRotationInfo, :jm_getTotalFrames, [])])
   end
 
 
@@ -84,33 +78,32 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :frames, p_frames)
         try do
-            JR.lset(f, :totalAngle, JR.get(JR.get(this, :angleFactory), :TOTAL_ANGLE))
-            JR.lset(f, :angleIncrement, div(JR.int32(JR.lget(f, :totalAngle)), JR.lget(f, :frames)))
-            JR.lset(f, :pointsBasicArrayList, BasicArrayListS.jnew(div(JR.int32(JR.lget(f, :totalAngle)), JR.lget(f, :angleIncrement))))
-            JR.lset(f, :pointBasicArrayList, BasicArrayListS.jnew(JR.alength(JR.lget(f, :points))))
-            JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
-            JR.lset(f, :size, JR.alength(JR.lget(f, :points)))
+            l_totalAngle = JR.get(JR.get(this, :angleFactory), :TOTAL_ANGLE)
+            l_angleIncrement = div(JR.int32(l_totalAngle), p_frames)
+            l_pointsBasicArrayList = BasicArrayListS.jnew(div(JR.int32(l_totalAngle), l_angleIncrement))
+            l_pointBasicArrayList = BasicArrayListS.jnew(JR.alength(p_points))
+            l_pointFactory = PointFactory.jm_getInstance()
+            l_size = JR.alength(p_points)
+            (jloop_n66598 = fn jloop_n66598, l_index ->
+              if (l_index < l_size) do
+                JR.call(l_pointBasicArrayList, :jm_add, [JR.call(l_pointFactory, :jm_createXY, [JR.aget(JR.aget(p_points, l_index), 0), JR.aget(JR.aget(p_points, l_index), 1)])])
+                jloop_n66598.(jloop_n66598, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66598.(jloop_n66598, 0))
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.call(JR.lget(f, :pointBasicArrayList), :jm_add, [JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), 0), JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), 1)])])
+            JR.jwhile(fn -> (JR.lget(f, :index) < JR.int32(l_totalAngle)) end, fn ->
+                JR.call(l_pointsBasicArrayList, :jm_add, [JR.call(this, :jm_getListAtAngle, [p_width, p_height, l_pointBasicArrayList, JR.call(JR.get(this, :angleFactory), :jm_getAt, [JR.lget(f, :index)])])])
+                JR.lset(f, :index, JR.int32(JR.lget(f, :index) + l_angleIncrement))
             end)
-            JR.lset(f, :index, 0)
-            JR.jwhile(fn -> (JR.lget(f, :index) < JR.int32(JR.lget(f, :totalAngle))) end, fn ->
-                JR.call(JR.lget(f, :pointsBasicArrayList), :jm_add, [JR.call(this, :jm_getListAtAngle, [JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :pointBasicArrayList), JR.call(JR.get(this, :angleFactory), :jm_getAt, [JR.lget(f, :index)])])])
-                JR.lset(f, :index, JR.int32(JR.lget(f, :index) + JR.lget(f, :angleIncrement)))
-            end)
-            JR.lset(f, :newPoints, JR.call(JR.get(this, :vectorAnimationUtil), :jm_toAnimationArrayFromListOfPointListWithPointsPerFrame, [JR.lget(f, :pointsBasicArrayList), JR.call(JR.lget(f, :pointBasicArrayList), :jm_size, [])]))
-            throw({:jreturn, JR.lget(f, :newPoints)})
+            l_newPoints = JR.call(JR.get(this, :vectorAnimationUtil), :jm_toAnimationArrayFromListOfPointListWithPointsPerFrame, [l_pointsBasicArrayList, JR.call(l_pointBasicArrayList, :jm_size, [])])
+            throw({:jreturn, l_newPoints})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
             throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY)})
         end
     end)
@@ -120,18 +113,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorRot
   def jm_getListAtAngle(this, p_width, p_height, p_pointBasicArrayList, p_angle) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :pointBasicArrayList, p_pointBasicArrayList)
-      JR.lset(f, :angle, p_angle)
-        JR.lset(f, :graphicsPipe, BasicGraphicsPipeline.jnew(JR.lget(f, :pointBasicArrayList)))
-        JR.call(JR.lget(f, :graphicsPipe), :jm_createMatrix, [])
-        JR.call(JR.lget(f, :graphicsPipe), :jm_translate, [-(Bitwise.bsr(JR.lget(f, :width), 1)), -(Bitwise.bsr(JR.lget(f, :height), 1))])
-        JR.call(JR.lget(f, :graphicsPipe), :jm_rotateToAngle, [JR.lget(f, :angle)])
-        JR.call(JR.lget(f, :graphicsPipe), :jm_translate, [(Bitwise.bsr(JR.lget(f, :width), 1)), (Bitwise.bsr(JR.lget(f, :height), 1))])
-        throw({:jreturn, JR.call(JR.lget(f, :graphicsPipe), :jm_getMatrix, [])})
+      _ = nil
+        l_graphicsPipe = BasicGraphicsPipeline.jnew(p_pointBasicArrayList)
+        JR.call(l_graphicsPipe, :jm_createMatrix, [])
+        JR.call(l_graphicsPipe, :jm_translate, [-(Bitwise.bsr(p_width, 1)), -(Bitwise.bsr(p_height, 1))])
+        JR.call(l_graphicsPipe, :jm_rotateToAngle, [p_angle])
+        JR.call(l_graphicsPipe, :jm_translate, [(Bitwise.bsr(p_width, 1)), (Bitwise.bsr(p_height, 1))])
+        throw({:jreturn, JR.call(l_graphicsPipe, :jm_getMatrix, [])})
     end)
   end
 end

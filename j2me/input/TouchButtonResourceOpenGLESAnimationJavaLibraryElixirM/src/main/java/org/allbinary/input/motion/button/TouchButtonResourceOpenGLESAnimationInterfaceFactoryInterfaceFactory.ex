@@ -17,6 +17,8 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,10 +54,8 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
   def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.scall(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, :jm_initImageCache, [this, OpenGLImageCacheFactory.jm_getInstance(), JR.lget(f, :level)])
+      _ = nil
+        JR.scall(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, :jm_initImageCache, [this, OpenGLImageCacheFactory.jm_getInstance(), p_level])
     end)
   end
 
@@ -65,8 +65,7 @@ defmodule TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory d
   def jm_isFeature(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(Features.jm_getInstance(), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
             throw({:jreturn, true})
         else

@@ -18,6 +18,8 @@ defmodule HighScoresHelperBaseInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresResultsListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setSelectedHighScores), do: HighScores
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule HighScoresHelperBaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :selectedHighScores, p_selectedHighScores)
       throw({:jexception, JR.exception("AbstractMethodError", "setSelectedHighScores")})
     end)
   end

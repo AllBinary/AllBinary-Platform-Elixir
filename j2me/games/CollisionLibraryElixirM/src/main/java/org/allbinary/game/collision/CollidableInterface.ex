@@ -18,6 +18,8 @@ defmodule CollidableInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isCollidable), do: CollidableCompositeLayer
   def jparam_type(:jm_getCollisionTypeWith), do: AllBinaryLayer
   def jparam_type(_), do: nil
@@ -29,7 +31,6 @@ defmodule CollidableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
       throw({:jexception, JR.exception("AbstractMethodError", "isCollidable")})
     end)
   end
@@ -40,8 +41,6 @@ defmodule CollidableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "isCollision")})
     end)
   end
@@ -52,8 +51,6 @@ defmodule CollidableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "collide")})
     end)
   end
@@ -64,7 +61,6 @@ defmodule CollidableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "getCollisionTypeWith")})
     end)
   end

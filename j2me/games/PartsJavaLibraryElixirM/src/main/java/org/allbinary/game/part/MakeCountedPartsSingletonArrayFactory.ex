@@ -17,6 +17,9 @@ defmodule MakeCountedPartsSingletonArrayFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MakeCountedPartsSingletonArrayFactory.jnew() end)
@@ -51,11 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MakeCount
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MakeCountedPartsSingletonArrayFactory.jstatic_instance()})
-    end)
+    MakeCountedPartsSingletonArrayFactory.jstatic_instance()
   end
 
 
@@ -64,34 +63,42 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MakeCount
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :partInterfaceArray, p_partInterfaceArray)
         JR.put(this, :list, BasicArrayListD.jnew())
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :partInterfaceArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.get(this, :list), :jm_add, [JR.aget(JR.lget(f, :partInterfaceArray), JR.lget(f, :index))])
-        end)
-        JR.lset(f, :countedBasicArrayList, JR.call(CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance(), :jm_getList, []))
+        (jloop_n66116 = fn jloop_n66116, l_index ->
+          if (l_index < JR.alength(p_partInterfaceArray)) do
+            JR.call(JR.get(this, :list), :jm_add, [JR.aget(p_partInterfaceArray, l_index)])
+            jloop_n66116.(jloop_n66116, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66116.(jloop_n66116, 0))
+        l_countedBasicArrayList = JR.call(CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance(), :jm_getList, [])
         JR.lset(f, :layerInterfaceFactoryInterface, nil)
-        JR.lset(f, :size, JR.call(JR.lget(f, :countedBasicArrayList), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :layerInterfaceFactoryInterface, JR.aget(JR.get(JR.lget(f, :countedBasicArrayList), :objectArray), JR.lget(f, :index)))
+        l_size = JR.call(l_countedBasicArrayList, :jm_size, [])
+        (jloop_n66368 = fn jloop_n66368, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :layerInterfaceFactoryInterface, JR.aget(JR.get(l_countedBasicArrayList, :objectArray), l_index))
             JR.call(JR.get(this, :list), :jm_add, [CountedLayerInterfaceFactoryPart.jnew(0, JR.lget(f, :layerInterfaceFactoryInterface))])
-        end)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Total Parts: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Counted: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.lget(f, :countedBasicArrayList), :jm_size, [])])
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE)])
-        JR.lset(f, :newPartInterfaceArray, JR.anew(JR.call(JR.get(this, :list), :jm_size, []), nil))
-        JR.lset(f, :newSize, JR.alength(JR.lget(f, :newPartInterfaceArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :newSize)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :newPartInterfaceArray), JR.lget(f, :index), JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
-        end)
-        throw({:jreturn, JR.lget(f, :newPartInterfaceArray)})
+            jloop_n66368.(jloop_n66368, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66368.(jloop_n66368, 0))
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Total Parts: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Counted: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(l_countedBasicArrayList, :jm_size, [])])
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(l_commonStrings, :GET_INSTANCE)])
+        l_newPartInterfaceArray = JR.anew(JR.call(JR.get(this, :list), :jm_size, []), nil)
+        l_newSize = JR.alength(l_newPartInterfaceArray)
+        (jloop_n66971 = fn jloop_n66971, l_index ->
+          if (l_index < l_newSize) do
+            JR.aset(l_newPartInterfaceArray, l_index, JR.call(JR.get(this, :list), :jm_get, [l_index]))
+            jloop_n66971.(jloop_n66971, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66971.(jloop_n66971, 0))
+        throw({:jreturn, l_newPartInterfaceArray})
     end)
   end
 end

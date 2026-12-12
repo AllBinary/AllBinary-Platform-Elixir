@@ -18,6 +18,8 @@ defmodule DemoGameMidletEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onDemoGameMidletEvent), do: DemoGameMidletEvent
   def jparam_type(_), do: nil
 
@@ -48,7 +50,6 @@ defmodule DemoGameMidletEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :demoGameMidletEvent, p_demoGameMidletEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onDemoGameMidletEvent")})
     end)
   end

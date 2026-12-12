@@ -17,9 +17,11 @@ defmodule SensorGameUpdateProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInputSensor), do: AllBinarySensor
-  def jparam_type(:jm_process), do: Any
-  def jparam_type(:jm_sendNotifications), do: Any
+  def jparam_type(:jm_process), do: JObject
+  def jparam_type(:jm_sendNotifications), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -52,30 +54,22 @@ defmodule SensorGameUpdateProcessor do
   def jm_setInputSensor(this, p_inputSensor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputSensor, p_inputSensor)
-        JR.put(this, :inputSensor, JR.lget(f, :inputSensor))
+      _ = nil
+        JR.put(this, :inputSensor, p_inputSensor)
     end)
   end
 
 
   def jm_getInputSensor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :inputSensor)})
-    end)
+    _ = this
+    JR.get(this, :inputSensor)
   end
 
 
   def jm_process(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         nil
     end)
   end
@@ -84,9 +78,7 @@ defmodule SensorGameUpdateProcessor do
   def jm_sendNotifications(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         nil
     end)
   end
@@ -95,8 +87,7 @@ defmodule SensorGameUpdateProcessor do
   def jm_isAnySensor(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :inputSensor) == NoAllBinarySensor.jm_getInstance()) do
             throw({:jreturn, false})
         else
@@ -109,8 +100,7 @@ defmodule SensorGameUpdateProcessor do
   def jm_setNoSensors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setInputSensor, [NoAllBinarySensor.jm_getInstance()])
     end)
   end

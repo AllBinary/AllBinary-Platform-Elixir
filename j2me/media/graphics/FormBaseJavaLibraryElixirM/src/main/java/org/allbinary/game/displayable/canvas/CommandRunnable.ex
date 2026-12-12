@@ -18,6 +18,8 @@ defmodule CommandRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,12 +54,10 @@ defmodule CommandRunnable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandFormInputProcessor, p_commandFormInputProcessor)
-      JR.lset(f, :command, p_command)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :commandFormInputProcessor, JR.lget(f, :commandFormInputProcessor))
-        JR.put(this, :command, JR.lget(f, :command))
+        JR.put(this, :commandFormInputProcessor, p_commandFormInputProcessor)
+        JR.put(this, :command, p_command)
     end)
   end
 
@@ -69,9 +69,9 @@ defmodule CommandRunnable do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
-            JR.lset(f, :canvas, JR.call(JR.get(this, :commandFormInputProcessor), :jm_getCanvas, []))
-            JR.lset(f, :commandListener, JR.call(JR.lget(f, :canvas), :jm_getCustomCommandListener, []))
-            JR.call(JR.lget(f, :commandListener), :jm_commandAction, [JR.get(this, :command), JR.lget(f, :canvas)])
+            l_canvas = JR.call(JR.get(this, :commandFormInputProcessor), :jm_getCanvas, [])
+            l_commandListener = JR.call(l_canvas, :jm_getCustomCommandListener, [])
+            JR.call(l_commandListener, :jm_commandAction, [JR.get(this, :command), l_canvas])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
         catch
             {:jexception, jexception} ->

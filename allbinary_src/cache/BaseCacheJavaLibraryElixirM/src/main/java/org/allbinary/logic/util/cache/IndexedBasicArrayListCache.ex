@@ -18,7 +18,10 @@ defmodule IndexedBasicArrayListCache do
 
   def jsuper(), do: BaseBasicArrayListCache
   def jinterfaces(), do: [CacheInterface]
-  def jparam_type(:jm_addObject), do: Any
+  def jstatic_method?(:jm_createCache, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addObject), do: JObject
   def jparam_type(:jm_add), do: CacheableInterface
   def jparam_type(_), do: nil
 
@@ -44,12 +47,10 @@ defmodule IndexedBasicArrayListCache do
 
   def jm_createCache(p_size) when is_integer(p_size) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :size, p_size)
-        JR.lset(f, :indexedBasicArrayListCache, IndexedBasicArrayListCache.jnew())
-        JR.call(JR.lget(f, :indexedBasicArrayListCache), :jm_init, [JR.lget(f, :size)])
-        throw({:jreturn, JR.lget(f, :indexedBasicArrayListCache)})
+      _ = nil
+        l_indexedBasicArrayListCache = IndexedBasicArrayListCache.jnew()
+        JR.call(l_indexedBasicArrayListCache, :jm_init, [p_size])
+        throw({:jreturn, l_indexedBasicArrayListCache})
     end)
   end
 
@@ -76,16 +77,17 @@ defmodule IndexedBasicArrayListCache do
   def jm_init(this, p_size) when is_integer(p_size) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :size, p_size)
-        if (JR.get(this, :size) < JR.lget(f, :size)) do
-            JR.call(JR.get(this, :list), :jm_ensureCapacity, [JR.lget(f, :size)])
-            JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-            JR.jfor(fn -> (JR.lget(f, :index) >= JR.get(this, :size)) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+      _ = nil
+        if (JR.get(this, :size) < p_size) do
+            JR.call(JR.get(this, :list), :jm_ensureCapacity, [p_size])
+            (jloop_n66205 = fn jloop_n66205, l_index ->
+              if (l_index >= JR.get(this, :size)) do
                 JR.call(this, :jm_addDefault, [])
-            end)
-            JR.put(this, :size, JR.lget(f, :size))
+                jloop_n66205.(jloop_n66205, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n66205.(jloop_n66205, JR.int32(p_size - 1)))
+            JR.put(this, :size, p_size)
         end
     end)
   end
@@ -94,13 +96,8 @@ defmodule IndexedBasicArrayListCache do
 
 
   def jm_getAt(this, p_index) when is_integer(p_index) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        throw({:jreturn, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))})
-    end)
+    _ = this
+    JR.aget(JR.get(JR.get(this, :list), :objectArray), p_index)
   end
 
   def jm_getAt(this, a1), do: JR.scall(BaseBasicArrayListCache, :jm_getAt, [this, a1])
@@ -109,8 +106,7 @@ defmodule IndexedBasicArrayListCache do
   def jm_addDefault(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -119,10 +115,8 @@ defmodule IndexedBasicArrayListCache do
   def jm_addObject(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :anyType)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_anyType])
     end)
   end
 
@@ -130,10 +124,8 @@ defmodule IndexedBasicArrayListCache do
   def jm_add(this, p_cacheableInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cacheableInterface, p_cacheableInterface)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :cacheableInterface)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_cacheableInterface])
     end)
   end
 
@@ -141,9 +133,7 @@ defmodule IndexedBasicArrayListCache do
   def jm_addArray(this, p_cacheableInterfaces) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cacheableInterfaces, p_cacheableInterfaces)
+      _ = nil
         throw({:jexception, JR.exception("Exception", "No Imple")})
     end)
   end
@@ -152,8 +142,7 @@ defmodule IndexedBasicArrayListCache do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :index, 0)
     end)
   end

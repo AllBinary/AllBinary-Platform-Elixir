@@ -18,6 +18,8 @@ defmodule GameInputMappingCanvas do
 
   def jsuper(), do: GameCommandCanvas
   def jinterfaces(), do: [InputMappingInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_setSelectedAction), do: GameKey
   def jparam_type(:jm_paint), do: Graphics
@@ -71,21 +73,17 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-      JR.lset(f, :helpPaintable, p_helpPaintable)
-        GameCommandCanvas.jinit(this, JR.lget(f, :commandListener), GameInputMappingCanvas.jstatic_NAME(), JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getForegroundBasicColor, []))
+        GameCommandCanvas.jinit(this, p_commandListener, GameInputMappingCanvas.jstatic_NAME(), JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), JR.call(p_allBinaryGameLayerManager, :jm_getForegroundBasicColor, []))
         GameInputMappingCanvas.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        if (JR.lget(f, :helpPaintable) == nil) do
+        if (p_helpPaintable == nil) do
             throw({:jexception, JR.exception("Exception", "Help Paintable Exception")})
         end
-        JR.put(this, :abeClientInformation, JR.lget(f, :abeClientInformation))
-        JR.put(this, :helpPaintable, JR.lget(f, :helpPaintable))
+        JR.put(this, :abeClientInformation, p_abeClientInformation)
+        JR.put(this, :helpPaintable, p_helpPaintable)
         JR.put(this, :inputMapping, JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []))
         JR.put(this, :paintable, ProcessPaintable.jnew())
-        JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(JR.lget(f, :allBinaryGameLayerManager), :jm_getBackgroundBasicColor, []), false]))
+        JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), false]))
     end)
   end
 
@@ -93,9 +91,8 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        GameCommandCanvas.jm_close(this)
+      _ = nil
+        JR.scall(GameCommandCanvas, :jm_close, [this])
         JR.call(JR.get(this, :paintable), :jm_process, [])
         JR.put(this, :selectedGameKey, JR.get(this, :NONE))
         JR.put(this, :selectedInput, JR.get(this, :NONE))
@@ -107,14 +104,12 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         JR.call(this, :jm_removeAllCommands, [])
         JR.call(this, :jm_addCommand, [JR.get(GameCommandsFactory.jm_getInstance(), :CLOSE_AND_SHOW_GAME_CANVAS)])
         JR.call(this, :jm_addCommand, [GameInputMappingCanvas.jstatic_DEFAULT()])
         JR.call(this, :jm_addCommand, [GameInputMappingInstructionsCanvas.jstatic_DISPLAY()])
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -122,10 +117,8 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyPressedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyPressedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -135,10 +128,8 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyReleasedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyReleasedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -148,10 +139,8 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyRepeatedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyRepeatedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -161,12 +150,9 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-        JR.call(this, :jm_addGameKey, [JR.lget(f, :keyCode), false])
-        GameCommandCanvas.jm_keyPressedByDevice(this, JR.lget(f, :keyCode), 0)
+      _ = nil
+        JR.call(this, :jm_addGameKey, [p_keyCode, false])
+        JR.scall(GameCommandCanvas, :jm_keyPressedByDevice, [this, p_keyCode, 0])
     end)
   end
 
@@ -178,13 +164,11 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :repeated, p_repeated)
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Raw Device Key Code: "]), :jm_append, [J.Integer.jm_toHexString(JR.lget(f, :keyCode))]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
-            JR.lset(f, :gameKey, JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [this, JR.lget(f, :keyCode)]))
-            JR.lset(f, :input, JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [JR.lget(f, :keyCode)]))
-            JR.call(this, :jm_processInputMapping, [JR.lget(f, :gameKey), JR.lget(f, :input)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Raw Device Key Code: "]), :jm_append, [J.Integer.jm_toHexString(p_keyCode)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
+            l_gameKey = JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [this, p_keyCode])
+            l_input = JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [p_keyCode])
+            JR.call(this, :jm_processInputMapping, [l_gameKey, l_input])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -199,20 +183,17 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_processInputMapping(this, p_gameKey, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-      JR.lset(f, :input, p_input)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Start Passed GameKey: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :gameKey)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Input: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :input)])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Start Passed GameKey: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_gameKey])])
+        JR.call(l_stringBuffer, :jm_append, [" Input: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_input])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
         if (JR.get(this, :selectedGameKey) != JR.get(this, :NONE)) do
-            JR.call(this, :jm_gameActionCrud, [JR.lget(f, :gameKey), JR.lget(f, :input)])
+            JR.call(this, :jm_gameActionCrud, [p_gameKey, p_input])
         else
-            JR.call(this, :jm_setSelectedAction, [JR.lget(f, :gameKey)])
+            JR.call(this, :jm_setSelectedAction, [p_gameKey])
         end
     end)
   end
@@ -221,11 +202,9 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_setSelectedAction(this, p_gameKey) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Selected GameKey: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :gameKey)])]), :jm_toString, []), this, "setSelectedAction"])
-        JR.put(this, :selectedGameKey, JR.lget(f, :gameKey))
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Selected GameKey: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_gameKey])]), :jm_toString, []), this, "setSelectedAction"])
+        JR.put(this, :selectedGameKey, p_gameKey)
         JR.put(this, :selectedInput, JR.get(this, :NONE))
         JR.call(JR.get(this, :helpPaintable), :jm_update, [JR.get(this, :selectedGameKey), JR.get(this, :selectedInput)])
         JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
@@ -236,32 +215,29 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_gameActionCrud(this, p_gameKey, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-      JR.lset(f, :input, p_input)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Start GameKey: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedGameKey)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Input: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedInput)])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "gameActionCrud"])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Start GameKey: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedGameKey)])])
+        JR.call(l_stringBuffer, :jm_append, [" Input: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedInput)])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "gameActionCrud"])
         if (JR.get(this, :selectedInput) == JR.get(this, :NONE)) do
-            JR.lset(f, :list, JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_getMappedInput, [JR.get(this, :selectedGameKey)]))
-            JR.lset(f, :isInputAlreadyMappedToSelectedAction, JR.call(JR.lget(f, :list), :jm_contains, [JR.lget(f, :input)]))
-            if JR.lget(f, :isInputAlreadyMappedToSelectedAction) do
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Already Mapped Input: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.lget(f, :input)])]), :jm_toString, []), this, "gameActionCrud"])
-                JR.put(this, :selectedInput, JR.lget(f, :input))
+            l_list = JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_getMappedInput, [JR.get(this, :selectedGameKey)])
+            l_isInputAlreadyMappedToSelectedAction = JR.call(l_list, :jm_contains, [p_input])
+            if l_isInputAlreadyMappedToSelectedAction do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Already Mapped Input: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_input])]), :jm_toString, []), this, "gameActionCrud"])
+                JR.put(this, :selectedInput, p_input)
                 JR.call(JR.get(this, :helpPaintable), :jm_update, [JR.get(this, :selectedGameKey), JR.get(this, :selectedInput)])
                 JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
             else
-                JR.call(this, :jm_addNewMapping, [JR.lget(f, :gameKey), JR.lget(f, :input)])
+                JR.call(this, :jm_addNewMapping, [p_gameKey, p_input])
             end
         else
-            if JR.call(JR.get(this, :inputMapping), :jm_isDelete, [JR.lget(f, :input)]) do
+            if JR.call(JR.get(this, :inputMapping), :jm_isDelete, [p_input]) do
             JR.call(this, :jm_deleteCurrentMapping, [])
         else
-            JR.call(this, :jm_setSelectedAction, [JR.lget(f, :gameKey)])
+            JR.call(this, :jm_setSelectedAction, [p_gameKey])
         end
         end
     end)
@@ -271,26 +247,23 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_addNewMapping(this, p_gameKey, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-      JR.lset(f, :input, p_input)
-        JR.lset(f, :METHOD_NAME, "addNewMapping")
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.lget(f, :METHOD_NAME)])
-        JR.lset(f, :isInputAlreadyMapped, JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_isMapped, [JR.lget(f, :input)]))
-        if (!JR.lget(f, :isInputAlreadyMapped) && !JR.call(JR.get(this, :inputMapping), :jm_isSystemInput, [JR.lget(f, :input)])) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Add Key Mapping : GameKey: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedGameKey)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Input: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedInput)])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-            JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_add, [JR.get(this, :selectedGameKey), JR.lget(f, :input)])
-            JR.put(this, :selectedInput, JR.lget(f, :input))
+      _ = nil
+        l_METHOD_NAME = "addNewMapping"
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, l_METHOD_NAME])
+        l_isInputAlreadyMapped = JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_isMapped, [p_input])
+        if (!l_isInputAlreadyMapped && !JR.call(JR.get(this, :inputMapping), :jm_isSystemInput, [p_input])) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Add Key Mapping : GameKey: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedGameKey)])])
+            JR.call(l_stringBuffer, :jm_append, [" Input: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedInput)])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+            JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_add, [JR.get(this, :selectedGameKey), p_input])
+            JR.put(this, :selectedInput, p_input)
             JR.call(this, :jm_update, [])
         else
-            JR.call(JR.get(this, :logUtil), :jm_putF, ["Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to", this, JR.lget(f, :METHOD_NAME)])
-            JR.call(this, :jm_setSelectedAction, [JR.lget(f, :gameKey)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to", this, l_METHOD_NAME])
+            JR.call(this, :jm_setSelectedAction, [p_gameKey])
         end
     end)
   end
@@ -299,23 +272,22 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_deleteCurrentMapping(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :METHOD_NAME, "deleteCurrentMapping")
-        JR.lset(f, :list, JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_getMappedInput, [JR.get(this, :selectedGameKey)]))
-        if (JR.call(JR.lget(f, :list), :jm_size, []) > 1) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Start GameKey: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Remove Key Mapping: GameKey: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedGameKey)])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Input: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedInput)])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
+      _ = nil
+        l_METHOD_NAME = "deleteCurrentMapping"
+        l_list = JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_getMappedInput, [JR.get(this, :selectedGameKey)])
+        if (JR.call(l_list, :jm_size, []) > 1) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Start GameKey: "])
+            JR.call(l_stringBuffer, :jm_append, ["Remove Key Mapping: GameKey: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedGameKey)])])
+            JR.call(l_stringBuffer, :jm_append, [" Input: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :selectedInput)])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
             JR.call(JR.call(JR.get(this, :inputMapping), :jm_getInputMapping, []), :jm_remove, [JR.get(this, :selectedGameKey), JR.get(this, :selectedInput)])
             JR.put(this, :selectedInput, JR.get(this, :NONE))
             JR.call(this, :jm_update, [])
         else
-            JR.call(JR.get(this, :logUtil), :jm_putF, ["Can't Remove Last Key Mapping", this, JR.lget(f, :METHOD_NAME)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Can't Remove Last Key Mapping", this, l_METHOD_NAME])
         end
     end)
   end
@@ -324,8 +296,7 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_setDefault(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :inputMapping), :jm_setDefault, [JR.get(this, :abeClientInformation)])
         JR.call(JR.get(this, :helpPaintable), :jm_update, [JR.get(this, :NONE), JR.get(this, :NONE)])
         JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
@@ -336,8 +307,7 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :inputMapping), :jm_update, [JR.get(this, :abeClientInformation)])
         JR.call(JR.get(this, :helpPaintable), :jm_update, [JR.get(this, :selectedGameKey), JR.get(this, :selectedInput)])
         JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
@@ -348,13 +318,11 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :colorFillPaintable), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :helpPaintable), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :paintable), :jm_paint, [JR.lget(f, :graphics)])
-        GameCommandCanvas.jm_paint(this, JR.lget(f, :graphics))
+      _ = nil
+        JR.call(JR.get(this, :colorFillPaintable), :jm_paint, [p_graphics])
+        JR.call(JR.get(this, :helpPaintable), :jm_paint, [p_graphics])
+        JR.call(JR.get(this, :paintable), :jm_paint, [p_graphics])
+        JR.scall(GameCommandCanvas, :jm_paint, [this, p_graphics])
     end)
   end
 end

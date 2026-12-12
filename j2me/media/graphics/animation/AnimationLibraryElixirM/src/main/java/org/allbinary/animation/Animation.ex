@@ -18,6 +18,8 @@ defmodule Animation do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterface, OpenGLSurfaceChangedInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(:jm_setBackgroundBasicColorP), do: BasicColor
   def jparam_type(:jm_changeBasicColor), do: BasicColor
@@ -70,10 +72,8 @@ defmodule Animation do
   def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :alpha, p_alpha)
-        JR.put(this, :alphaP, JR.lget(f, :alpha))
+      _ = nil
+        JR.put(this, :alphaP, p_alpha)
     end)
   end
 
@@ -81,8 +81,7 @@ defmodule Animation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -91,12 +90,8 @@ defmodule Animation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+      _ = nil
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
     end)
   end
 
@@ -104,44 +99,29 @@ defmodule Animation do
   def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isThreed(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 
 
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
         JR.put(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
     end)
   end
@@ -150,63 +130,44 @@ defmodule Animation do
   def jm_setBackgroundBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getChangeBasicColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :changeBasicColorP)})
-    end)
+    _ = this
+    JR.get(this, :changeBasicColorP)
   end
 
 
   def jm_changeBasicColor(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :changeBasicColorP, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :changeBasicColorP, p_basicColor)
         JR.put(this, :changeColorP, JR.call(JR.get(this, :changeBasicColorP), :jm_intValue, []))
     end)
   end
 
 
   def jm_getChangeColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :changeColorP)})
-    end)
+    _ = this
+    JR.get(this, :changeColorP)
   end
 
 
   def jm_getColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :colorP)})
-    end)
+    _ = this
+    JR.get(this, :colorP)
   end
 
 
   def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleX, p_scaleX)
-      JR.lset(f, :scaleY, p_scaleY)
+      _ = nil
         nil
     end)
   end
@@ -215,10 +176,7 @@ defmodule Animation do
   def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxScaleX, p_maxScaleX)
-      JR.lset(f, :maxScaleY, p_maxScaleY)
+      _ = nil
         nil
     end)
   end
@@ -227,9 +185,7 @@ defmodule Animation do
   def jm_set(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end
@@ -238,42 +194,30 @@ defmodule Animation do
   def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getDx(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dy, p_dy)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getDy(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

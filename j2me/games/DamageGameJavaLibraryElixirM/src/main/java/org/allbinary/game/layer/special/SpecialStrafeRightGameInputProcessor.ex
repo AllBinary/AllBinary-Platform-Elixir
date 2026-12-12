@@ -17,6 +17,8 @@ defmodule SpecialStrafeRightGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SpecialGameInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule SpecialStrafeRightGameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-        SpecialGameInputProcessor.jinit(this, JR.lget(f, :collidableDestroyableDamageableLayer))
+        SpecialGameInputProcessor.jinit(this, p_collidableDestroyableDamageableLayer)
         SpecialStrafeRightGameInputProcessor.jinitfields(this)
     end)
   end
@@ -53,10 +54,7 @@ defmodule SpecialStrafeRightGameInputProcessor do
   def jm_processEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         JR.call(JR.get(this, :collidableDestroyableDamageableLayer), :jm_strafeRight, [])
     end)
   end

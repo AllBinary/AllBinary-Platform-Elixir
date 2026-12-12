@@ -18,6 +18,9 @@ defmodule NullIndexedAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
+  def jstatic_method?(:jm_getFactoryInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceAnimation), do: Animation
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
@@ -60,42 +63,26 @@ def jstatic_NULL_INDEXED_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NUL
 
 
   def jm_getFactoryInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullIndexedAnimationFactory.jstatic_NULL_INDEXED_ANIMATION_FACTORY()})
-    end)
+    NullIndexedAnimationFactory.jstatic_NULL_INDEXED_ANIMATION_FACTORY()
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, JR.get(this, :NULL_ANIMATION)})
-    end)
+    _ = this
+    JR.get(this, :NULL_ANIMATION)
   end
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        throw({:jreturn, JR.get(this, :NULL_ANIMATION)})
-    end)
+    _ = this
+    JR.get(this, :NULL_ANIMATION)
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

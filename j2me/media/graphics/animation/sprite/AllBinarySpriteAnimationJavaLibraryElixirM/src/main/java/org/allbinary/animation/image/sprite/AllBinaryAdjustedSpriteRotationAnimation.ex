@@ -17,6 +17,8 @@ defmodule AllBinaryAdjustedSpriteRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinarySpriteRotationAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,15 +49,10 @@ defmodule AllBinaryAdjustedSpriteRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :sprite, p_sprite)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        AllBinarySpriteRotationAnimation.jinit(this, JR.lget(f, :sprite), JR.lget(f, :image), JR.lget(f, :animationBehavior))
+        AllBinarySpriteRotationAnimation.jinit(this, p_sprite, p_image, p_animationBehavior)
         AllBinaryAdjustedSpriteRotationAnimation.jinitfields(this)
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -63,13 +60,9 @@ defmodule AllBinaryAdjustedSpriteRotationAnimation do
   def jm_paintXY(this, p_g, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :g, p_g)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
-        JR.call(this, :jm_paint, [JR.lget(f, :g)])
+      _ = nil
+        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(p_x + JR.get(this, :dx)), JR.int32(p_y + JR.get(this, :dy))])
+        JR.call(this, :jm_paint, [p_g])
     end)
   end
 

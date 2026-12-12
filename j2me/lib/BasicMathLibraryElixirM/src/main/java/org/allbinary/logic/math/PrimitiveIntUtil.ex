@@ -17,6 +17,10 @@ defmodule PrimitiveIntUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getArrayInstance, 0), do: true
+  def jstatic_method?(:jm_getTwoDimensionalArrayInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,20 +55,12 @@ defmodule PrimitiveIntUtil do
 
 
   def jm_getArrayInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY)})
-    end)
+    JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY)
   end
 
 
   def jm_getTwoDimensionalArrayInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY)})
-    end)
+    JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY)
   end
 end
 

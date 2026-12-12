@@ -17,6 +17,10 @@ defmodule CellPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: V
+  def jstatic_method?(:jm_toStringCellPosition, 1), do: true
+  def jstatic_method?(:jm_toStringColRow, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,73 +53,49 @@ defmodule CellPosition do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :column, p_column)
-      JR.lset(f, :row, p_row)
-      JR.lset(f, :columns, p_columns)
-      JR.lset(f, :rows, p_rows)
       V.jinit(this)
       jinitfields(this)
-        JR.put(this, :column, JR.lget(f, :column))
-        JR.put(this, :row, JR.lget(f, :row))
-        JR.put(this, :id, JR.int32((JR.int32(JR.lget(f, :row) * JR.lget(f, :columns))) + JR.lget(f, :column)))
+        JR.put(this, :column, p_column)
+        JR.put(this, :row, p_row)
+        JR.put(this, :id, JR.int32((JR.int32(p_row * p_columns)) + p_column))
     end)
   end
 
 
   def jm_getColumn(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :column)})
-    end)
+    _ = this
+    JR.get(this, :column)
   end
 
 
   def jm_getRow(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :row)})
-    end)
+    _ = this
+    JR.get(this, :row)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CellPosition.jm_toStringColRow(JR.call(this, :jm_getColumn, []), JR.call(this, :jm_getRow, []))})
-    end)
+    _ = this
+    CellPosition.jm_toStringColRow(JR.call(this, :jm_getColumn, []), JR.call(this, :jm_getRow, []))
   end
 
 
   def jm_toStringCellPosition(p_basicGeographicMapCellPosition) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicGeographicMapCellPosition, p_basicGeographicMapCellPosition)
-        throw({:jreturn, CellPosition.jm_toStringColRow(JR.call(JR.lget(f, :basicGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :basicGeographicMapCellPosition), :jm_getRow, []))})
-    end)
+    CellPosition.jm_toStringColRow(JR.call(p_basicGeographicMapCellPosition, :jm_getColumn, []), JR.call(p_basicGeographicMapCellPosition, :jm_getRow, []))
   end
 
 
   def jm_toStringColRow(p_i_column, p_i_row) when is_integer(p_i_column) and is_integer(p_i_row) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :i_column, p_i_column)
-      JR.lset(f, :i_row, p_i_row)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :PARENTHESIS_OPEN)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :i_column)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COMMA)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :i_row)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :PARENTHESIS_CLOSE)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :PARENTHESIS_OPEN)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_i_column])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :COMMA)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_i_row])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :PARENTHESIS_CLOSE)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
@@ -123,12 +103,8 @@ defmodule CellPosition do
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 end
 

@@ -18,6 +18,8 @@ defmodule StoreAppClientInformation do
 
   def jsuper(), do: AbeClientInformation
   def jinterfaces(), do: [LongArrayIdentifierInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,25 +48,16 @@ defmodule StoreAppClientInformation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :version, p_version)
-      JR.lset(f, :specialName, p_specialName)
-      JR.lset(f, :shortName, p_shortName)
-      JR.lset(f, :longArrayIdentifier, p_longArrayIdentifier)
-        AbeClientInformation.jinit(this, JR.lget(f, :name), JR.lget(f, :version), JR.lget(f, :specialName), JR.lget(f, :shortName))
+        AbeClientInformation.jinit(this, p_name, p_version, p_specialName, p_shortName)
         StoreAppClientInformation.jinitfields(this)
-        JR.put(this, :longArrayIdentifier, JR.lget(f, :longArrayIdentifier))
+        JR.put(this, :longArrayIdentifier, p_longArrayIdentifier)
     end)
   end
 
 
   def jm_getLongArrayIdentifier(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :longArrayIdentifier)})
-    end)
+    _ = this
+    JR.get(this, :longArrayIdentifier)
   end
 end
 

@@ -17,6 +17,9 @@ defmodule GameOptionsFormFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameOptionsFormFactory.jnew() end)
@@ -55,11 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameOptio
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameOptionsFormFactory.jstatic_instance()})
-    end)
+    GameOptionsFormFactory.jstatic_instance()
   end
 
 
@@ -68,17 +67,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameOptio
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
         try do
-            throw({:jreturn, GameOptionsForm.jnew(JR.lget(f, :commandListener), JR.lget(f, :title), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor))})
+            throw({:jreturn, GameOptionsForm.jnew(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :INIT), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e)])
             throw({:jreturn, CommandForm.jm_getNullCommandForm()})
         end
     end)

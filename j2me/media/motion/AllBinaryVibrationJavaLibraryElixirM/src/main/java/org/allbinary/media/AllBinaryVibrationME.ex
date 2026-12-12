@@ -17,6 +17,8 @@ defmodule AllBinaryVibrationME do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,11 +49,7 @@ defmodule AllBinaryVibrationME do
   def jm_vibrate(this, p_duration, p_type, p_volume) when is_integer(p_duration) and is_integer(p_type) and is_integer(p_volume) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :duration, p_duration)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :volume, p_volume)
+      _ = nil
         nil
     end)
   end

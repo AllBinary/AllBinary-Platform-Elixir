@@ -17,6 +17,8 @@ defmodule DisplayableInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addCommand), do: Command
   def jparam_type(:jm_removeCommand), do: Command
   def jparam_type(:jm_setCommandListener), do: CommandListener
@@ -29,7 +31,6 @@ defmodule DisplayableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmd, p_cmd)
       throw({:jexception, JR.exception("AbstractMethodError", "addCommand")})
     end)
   end
@@ -60,7 +61,6 @@ defmodule DisplayableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmd, p_cmd)
       throw({:jexception, JR.exception("AbstractMethodError", "removeCommand")})
     end)
   end
@@ -71,7 +71,6 @@ defmodule DisplayableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :l, p_l)
       throw({:jexception, JR.exception("AbstractMethodError", "setCommandListener")})
     end)
   end

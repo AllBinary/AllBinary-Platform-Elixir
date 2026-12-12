@@ -17,6 +17,8 @@ defmodule AdjustedSpriteIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SpriteIndexedAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -48,16 +50,10 @@ defmodule AdjustedSpriteIndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :sprite, p_sprite)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :basicColorArray, p_basicColorArray)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        SpriteIndexedAnimation.jinit(this, JR.lget(f, :sprite), JR.lget(f, :image), JR.lget(f, :basicColorArray), JR.lget(f, :animationBehavior))
+        SpriteIndexedAnimation.jinit(this, p_sprite, p_image, p_basicColorArray, p_animationBehavior)
         AdjustedSpriteIndexedAnimation.jinitfields(this)
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -65,15 +61,10 @@ defmodule AdjustedSpriteIndexedAnimation do
   def jm_paintFrame(this, p_graphics, p_frame, p_x, p_y) when is_integer(p_frame) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :frame, p_frame)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(this, :jm_setFrame, [JR.lget(f, :frame)])
-        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
-        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(this, :jm_setFrame, [p_frame])
+        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(p_x + JR.get(this, :dx)), JR.int32(p_y + JR.get(this, :dy))])
+        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, p_graphics])
     end)
   end
 
@@ -83,13 +74,9 @@ defmodule AdjustedSpriteIndexedAnimation do
   def jm_paintXY(this, p_g, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :g, p_g)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
-        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, JR.lget(f, :g)])
+      _ = nil
+        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.int32(p_x + JR.get(this, :dx)), JR.int32(p_y + JR.get(this, :dy))])
+        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, p_g])
     end)
   end
 
@@ -99,11 +86,9 @@ defmodule AdjustedSpriteIndexedAnimation do
   def jm_paint(this, p_g) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :g, p_g)
+      _ = nil
         JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.get(this, :dx), JR.get(this, :dy)])
-        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, JR.lget(f, :g)])
+        JR.scall(SpriteIndexedAnimation, :jm_paint, [this, p_g])
     end)
   end
 end

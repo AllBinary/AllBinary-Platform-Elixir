@@ -18,6 +18,9 @@ defmodule ValidatorBase do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ValidatorBaseInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ValidatorBase.jnew() end)
@@ -37,11 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Validator
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ValidatorBase.jstatic_instance()})
-    end)
+    ValidatorBase.jstatic_instance()
   end
 
 
@@ -63,42 +62,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Validator
 
 
   def jm_isValid(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
-    end)
+    _ = this
+    JR.get(BooleanFactory.jm_getInstance(), :TRUE)
   end
 
 
   def jm_validationInfo(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_toHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)})
-    end)
+    _ = this
+    JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)
   end
 
 
   def jm_toList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])})
-    end)
+    _ = this
+    JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])
   end
 end
 

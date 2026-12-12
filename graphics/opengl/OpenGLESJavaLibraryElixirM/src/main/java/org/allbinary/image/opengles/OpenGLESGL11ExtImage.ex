@@ -54,10 +54,7 @@ defmodule OpenGLESGL11ExtImage do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :bitmapFactory, p_bitmapFactory)
-      JR.lset(f, :textureFactory, p_textureFactory)
-        OpenGLESImage.jinit(this, JR.lget(f, :image), JR.lget(f, :bitmapFactory), JR.lget(f, :textureFactory))
+        OpenGLESImage.jinit(this, p_image, p_bitmapFactory, p_textureFactory)
         OpenGLESGL11ExtImage.jinitfields(this)
         JR.call(this, :jm_onDisplayChangeEvent, [JR.get(DisplayInfoSingleton.jm_getInstance(), :displayChangeEvent)])
         JR.put(this, :rectangle, JR.afrom([0, JR.call(this, :jm_getHeight, []), JR.call(this, :jm_getWidth, []), -JR.call(this, :jm_getHeight, [])]))
@@ -70,7 +67,6 @@ defmodule OpenGLESGL11ExtImage do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :displayChangeEvent, p_displayChangeEvent)
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "onResize"])
             JR.put(this, :a, (JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, []) - JR.call(this, :jm_getHeight, [])))
@@ -86,16 +82,14 @@ defmodule OpenGLESGL11ExtImage do
   def jm_set(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         JR.call(this, :jm_onDisplayChangeEvent, [JR.get(DisplayInfoSingleton.jm_getInstance(), :displayChangeEvent)])
-        JR.lset(f, :gl11, JR.lget(f, :gl))
-        if JR.scall(OpenGLESImage, :jm_initTexture, [this, JR.lget(f, :gl11)]) do
-            JR.call(JR.get(this, :textureFactory), :jm_load, [JR.lget(f, :gl11), GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
-            JR.call(JR.lget(f, :gl11), :jm_glTexParameteriv, [GL10.jstatic_GL_TEXTURE_2D(), GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES(), JR.get(this, :rectangle), 0])
-            JR.call(JR.lget(f, :gl11), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
-            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [JR.lget(f, :gl11), this])
+        l_gl11 = p_gl
+        if JR.scall(OpenGLESImage, :jm_initTexture, [this, l_gl11]) do
+            JR.call(JR.get(this, :textureFactory), :jm_load, [l_gl11, GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
+            JR.call(l_gl11, :jm_glTexParameteriv, [GL10.jstatic_GL_TEXTURE_2D(), GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES(), JR.get(this, :rectangle), 0])
+            JR.call(l_gl11, :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
+            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [l_gl11, this])
         end
     end)
   end
@@ -104,17 +98,12 @@ defmodule OpenGLESGL11ExtImage do
   def jm_draw(this, p_gl, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.call(JR.lget(f, :gl), :jm_glEnable, [GL10.jstatic_GL_TEXTURE_2D()])
-        JR.call(JR.lget(f, :gl), :jm_glBindTexture, [GL10.jstatic_GL_TEXTURE_2D(), JR.get(JR.get(this, :openGLESImageProperties), :textureID)])
-        JR.lset(f, :gl11Ext, JR.lget(f, :gl))
-        JR.call(JR.lget(f, :gl11Ext), :jm_glDrawTexfOES, [(JR.lget(f, :x) * 1.0), ((JR.int32(JR.get(this, :a) - JR.lget(f, :y))) * 1.0), (JR.lget(f, :z) * 1.0), (JR.call(this, :jm_getWidth, []) * 1.0), (JR.call(this, :jm_getHeight, []) * 1.0)])
-        JR.call(JR.lget(f, :gl), :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
+      _ = nil
+        JR.call(p_gl, :jm_glEnable, [GL10.jstatic_GL_TEXTURE_2D()])
+        JR.call(p_gl, :jm_glBindTexture, [GL10.jstatic_GL_TEXTURE_2D(), JR.get(JR.get(this, :openGLESImageProperties), :textureID)])
+        l_gl11Ext = p_gl
+        JR.call(l_gl11Ext, :jm_glDrawTexfOES, [(p_x * 1.0), ((JR.int32(JR.get(this, :a) - p_y)) * 1.0), (p_z * 1.0), (JR.call(this, :jm_getWidth, []) * 1.0), (JR.call(this, :jm_getHeight, []) * 1.0)])
+        JR.call(p_gl, :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
     end)
   end
 

@@ -38,21 +38,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLGLU
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLGLUUtils.jstatic_instance()})
-    end)
+    OpenGLGLUUtils.jstatic_instance()
   end
 
 
   def jm_makeByteBuffer(this, p_bmp, p_flip) when is_boolean(p_flip) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bmp, p_bmp)
-      JR.lset(f, :flip, p_flip)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -70,16 +63,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLGLU
   def jm_texImage2D__LGL10_2LString_2IIZLOpenGLESImage_2IZ(this, p_gl, p_glVersion, p_target, p_level, p_generateMipMap, p_openGLESImage, p_border, p_flip) when (is_binary(p_glVersion) or is_nil(p_glVersion)) and is_integer(p_target) and is_integer(p_level) and is_boolean(p_generateMipMap) and is_integer(p_border) and is_boolean(p_flip) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :glVersion, p_glVersion)
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :level, p_level)
-      JR.lset(f, :generateMipMap, p_generateMipMap)
-      JR.lset(f, :openGLESImage, p_openGLESImage)
-      JR.lset(f, :border, p_border)
-      JR.lset(f, :flip, p_flip)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -87,16 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLGLU
   def jm_texImage2D__LGL10_2LString_2IIZLOpenGLBitmap_2IZ(this, p_gl, p_glVersion, p_target, p_level, p_generateMipMap, p_bitmap, p_border, p_flip) when (is_binary(p_glVersion) or is_nil(p_glVersion)) and is_integer(p_target) and is_integer(p_level) and is_boolean(p_generateMipMap) and is_integer(p_border) and is_boolean(p_flip) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :glVersion, p_glVersion)
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :level, p_level)
-      JR.lset(f, :generateMipMap, p_generateMipMap)
-      JR.lset(f, :bitmap, p_bitmap)
-      JR.lset(f, :border, p_border)
-      JR.lset(f, :flip, p_flip)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

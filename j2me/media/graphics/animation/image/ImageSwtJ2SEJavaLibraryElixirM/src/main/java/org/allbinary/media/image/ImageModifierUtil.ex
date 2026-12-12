@@ -57,20 +57,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
 
 
   def jm_getInstanceOrCreate() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageModifierUtil.jstatic_instance()})
-    end)
+    ImageModifierUtil.jstatic_instance()
   end
 
 
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         nil
     end)
   end
@@ -81,44 +75,46 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :unusedOriginalImage, p_unusedOriginalImage)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :imageIndex, p_imageIndex)
-      JR.lset(f, :basicColor, p_basicColor)
         JR.lset(f, :newBufferedImage, nil)
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :swtImage, JR.lget(f, :image))
+        if JR.call(p_image, :jm_isMutable, []) do
+            JR.lset(f, :swtImage, p_image)
             JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         else
-            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :swtImage, p_image)
             JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         end
-        JR.lset(f, :r, JR.get(JR.lget(f, :basicColor), :red))
-        JR.lset(f, :g, JR.get(JR.lget(f, :basicColor), :green))
-        JR.lset(f, :b, JR.get(JR.lget(f, :basicColor), :blue))
-        JR.lset(f, :width, JR.call(JR.lget(f, :image), :jm_getWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :image), :jm_getHeight, []))
-        JR.lset(f, :imageData, JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []))
-        if (JR.get(JR.lget(f, :imageData), :depth) == 24) do
+        l_r = JR.get(p_basicColor, :red)
+        l_g = JR.get(p_basicColor, :green)
+        l_b = JR.get(p_basicColor, :blue)
+        l_width = JR.call(p_image, :jm_getWidth, [])
+        l_height = JR.call(p_image, :jm_getHeight, [])
+        l_imageData = JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, [])
+        if (JR.get(l_imageData, :depth) == 24) do
             JR.lset(f, :rx, 0)
             JR.lset(f, :gx, 0)
             JR.lset(f, :bx, 0)
             JR.lset(f, :index3, 0)
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :index2, 0)
-                JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                    JR.lset(f, :index3, JR.add(((JR.lget(f, :index2) * JR.get(JR.lget(f, :imageData), :bytesPerLine))), (JR.int32(JR.lget(f, :index) * 4))))
-                    JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3)), JR.int32(0xFF))), 16)))
-                    JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1)), JR.int32(0xFF))), 8)))
-                    JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 2)), JR.int32(0xFF))))
+            (jloop_n67089 = fn jloop_n67089, l_index ->
+              if (l_index < l_width) do
+                (jloop_n67097 = fn jloop_n67097, l_index2 ->
+                  if (l_index2 < l_height) do
+                    JR.lset(f, :index3, JR.add(((l_index2 * JR.get(l_imageData, :bytesPerLine))), (JR.int32(l_index * 4))))
+                    JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.lget(f, :index3)), JR.int32(0xFF))), 16)))
+                    JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 1)), JR.int32(0xFF))), 8)))
+                    JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 2)), JR.int32(0xFF))))
                     if (((JR.lget(f, :rx) != 0) || (JR.lget(f, :gx) != 0)) || (JR.lget(f, :bx) != 0)) do
-                        JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index3), JR.int8(JR.lget(f, :r)))
-                        JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 1), JR.int8(JR.lget(f, :g)))
-                        JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index3) + 2), JR.int8(JR.lget(f, :b)))
+                        JR.aset(JR.get(l_imageData, :data), JR.lget(f, :index3), JR.int8(l_r))
+                        JR.aset(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 1), JR.int8(l_g))
+                        JR.aset(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 2), JR.int8(l_b))
                     end
-                end)
-            end)
+                    jloop_n67097.(jloop_n67097, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n67097.(jloop_n67097, 0))
+                jloop_n67089.(jloop_n67089, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n67089.(jloop_n67089, 0))
         end
     end)
   end
@@ -129,49 +125,45 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :unusedOriginalImage, p_unusedOriginalImage)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :imageIndex, p_imageIndex)
-      JR.lset(f, :basicColor, p_basicColor)
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
-            if (JR.call(JR.lget(f, :image), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
-                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :image)))
-                JR.put(JR.lget(f, :openGLESImage), :imageProcessor, ModifierOpenGLESImageProcessor.jm_getInstance())
-                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :redf, JR.call(JR.lget(f, :basicColor), :jm_getRedComponent, []))
-                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :greenf, JR.call(JR.lget(f, :basicColor), :jm_getGreenComponent, []))
-                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :bluef, JR.call(JR.lget(f, :basicColor), :jm_getBlueComponent, []))
+            if (JR.call(p_image, :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                l_openGLESImage = SwtOpenGLESImageBridge.jm_getOpenGLESImage(p_image)
+                JR.put(l_openGLESImage, :imageProcessor, ModifierOpenGLESImageProcessor.jm_getInstance())
+                JR.put(JR.get(l_openGLESImage, :openGLESImageProperties), :redf, JR.call(p_basicColor, :jm_getRedComponent, []))
+                JR.put(JR.get(l_openGLESImage, :openGLESImageProperties), :greenf, JR.call(p_basicColor, :jm_getGreenComponent, []))
+                JR.put(JR.get(l_openGLESImage, :openGLESImageProperties), :bluef, JR.call(p_basicColor, :jm_getBlueComponent, []))
                 throw({:jreturn, nil})
             end
         end
         JR.lset(f, :newBufferedImage, nil)
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :swtImage, JR.lget(f, :image))
+        if JR.call(p_image, :jm_isMutable, []) do
+            JR.lset(f, :swtImage, p_image)
             JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         else
-            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :swtImage, p_image)
             JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         end
-        JR.lset(f, :MAX, 255.0)
-        JR.lset(f, :r, (((JR.get(JR.lget(f, :basicColor), :red) * 1.0)) / JR.lget(f, :MAX)))
-        JR.lset(f, :g, (((JR.get(JR.lget(f, :basicColor), :green) * 1.0)) / JR.lget(f, :MAX)))
-        JR.lset(f, :b, (((JR.get(JR.lget(f, :basicColor), :blue) * 1.0)) / JR.lget(f, :MAX)))
+        l_MAX = 255.0
+        l_r = (((JR.get(p_basicColor, :red) * 1.0)) / l_MAX)
+        l_g = (((JR.get(p_basicColor, :green) * 1.0)) / l_MAX)
+        l_b = (((JR.get(p_basicColor, :blue) * 1.0)) / l_MAX)
         JR.lset(f, :rx, 0)
         JR.lset(f, :gx, 0)
         JR.lset(f, :bx, 0)
-        JR.lset(f, :imageData, JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []))
-        if (JR.get(JR.lget(f, :imageData), :depth) == 24) do
-            JR.lset(f, :size, JR.alength(JR.get(JR.lget(f, :imageData), :data)))
+        l_imageData = JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, [])
+        if (JR.get(l_imageData, :depth) == 24) do
+            l_size = JR.alength(JR.get(l_imageData, :data))
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lset(f, :index, JR.int32(JR.lget(f, :index) + 4)) end, fn ->
-                JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index)), JR.int32(0xFF))), 16)))
-                JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 1)), JR.int32(0xFF))), 8)))
-                JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 2)), JR.int32(0xFF))))
-                JR.lset(f, :rx, JR.int32(JR.d2i((JR.lget(f, :rx) * JR.lget(f, :r)))))
-                JR.lset(f, :gx, JR.int32(JR.d2i((JR.lget(f, :gx) * JR.lget(f, :g)))))
-                JR.lset(f, :bx, JR.int32(JR.d2i((JR.lget(f, :bx) * JR.lget(f, :b)))))
-                JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.lget(f, :index), JR.int8(JR.lget(f, :rx)))
-                JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 1), JR.int8(JR.lget(f, :gx)))
-                JR.aset(JR.get(JR.lget(f, :imageData), :data), JR.int32(JR.lget(f, :index) + 2), JR.int8(JR.lget(f, :bx)))
+            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lset(f, :index, JR.int32(JR.lget(f, :index) + 4)) end, fn ->
+                JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.lget(f, :index)), JR.int32(0xFF))), 16)))
+                JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index) + 1)), JR.int32(0xFF))), 8)))
+                JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index) + 2)), JR.int32(0xFF))))
+                JR.lset(f, :rx, JR.int32(JR.d2i((JR.lget(f, :rx) * l_r))))
+                JR.lset(f, :gx, JR.int32(JR.d2i((JR.lget(f, :gx) * l_g))))
+                JR.lset(f, :bx, JR.int32(JR.d2i((JR.lget(f, :bx) * l_b))))
+                JR.aset(JR.get(l_imageData, :data), JR.lget(f, :index), JR.int8(JR.lget(f, :rx)))
+                JR.aset(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index) + 1), JR.int8(JR.lget(f, :gx)))
+                JR.aset(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index) + 2), JR.int8(JR.lget(f, :bx)))
             end)
         end
     end)
@@ -181,21 +173,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   def jm_setAlpha(this, p_unusedOriginalImage, p_image, p_imageIndex, p_alphaInt) when is_integer(p_imageIndex) and is_integer(p_alphaInt) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :unusedOriginalImage, p_unusedOriginalImage)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :imageIndex, p_imageIndex)
-      JR.lset(f, :alphaInt, p_alphaInt)
+      _ = nil
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
-            if (JR.call(JR.lget(f, :image), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
-                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :image)))
-                JR.put(JR.lget(f, :openGLESImage), :imageProcessor, ModifierOpenGLESImageProcessor.jm_getInstance())
-                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :alphaf, (((JR.lget(f, :alphaInt) * 1.0)) / 255.0))
+            if (JR.call(p_image, :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                l_openGLESImage = SwtOpenGLESImageBridge.jm_getOpenGLESImage(p_image)
+                JR.put(l_openGLESImage, :imageProcessor, ModifierOpenGLESImageProcessor.jm_getInstance())
+                JR.put(JR.get(l_openGLESImage, :openGLESImageProperties), :alphaf, (((p_alphaInt * 1.0)) / 255.0))
                 throw({:jreturn, nil})
             end
         end
-        JR.call(this, :jm_setAlphaSWT, [JR.lget(f, :image), JR.lget(f, :alphaInt)])
+        JR.call(this, :jm_setAlphaSWT, [p_image, p_alphaInt])
     end)
   end
 
@@ -205,18 +192,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :alphaInt, p_alphaInt)
-        JR.lset(f, :alpha, JR.int8(JR.lget(f, :alphaInt)))
+        l_alpha = JR.int8(p_alphaInt)
         JR.lset(f, :newBufferedImage, nil)
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :swtImage, JR.lget(f, :image))
+        if JR.call(p_image, :jm_isMutable, []) do
+            JR.lset(f, :swtImage, p_image)
             JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         else
-            JR.lset(f, :swtImage, JR.lget(f, :image))
+            JR.lset(f, :swtImage, p_image)
             JR.lset(f, :newBufferedImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
         end
-        JR.put(JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []), :alpha, JR.lget(f, :alpha))
+        JR.put(JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, []), :alpha, l_alpha)
     end)
   end
 
@@ -226,24 +211,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImageArray, p_originalImageArray)
         try do
-            JR.lset(f, :newImageArray, JR.anew(JR.alength(JR.lget(f, :originalImageArray)), nil))
-            JR.lset(f, :size, JR.alength(JR.lget(f, :newImageArray)))
+            l_newImageArray = JR.anew(JR.alength(p_originalImageArray), nil)
+            l_size = JR.alength(l_newImageArray)
             JR.lset(f, :originalImage, nil)
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :originalImage, JR.aget(JR.lget(f, :originalImageArray), JR.lget(f, :index)))
-                JR.lset(f, :image, JR.call(JR.get(this, :imageCopyUtil), :jm_createImage, [JR.lget(f, :originalImage)]))
-                JR.aset(JR.lget(f, :newImageArray), JR.lget(f, :index), JR.lget(f, :image))
-            end)
-            throw({:jreturn, JR.lget(f, :newImageArray)})
+            (jloop_n70857 = fn jloop_n70857, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :originalImage, JR.aget(p_originalImageArray, l_index))
+                l_image = JR.call(JR.get(this, :imageCopyUtil), :jm_createImage, [JR.lget(f, :originalImage)])
+                JR.aset(l_newImageArray, l_index, l_image)
+                jloop_n70857.(jloop_n70857, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n70857.(jloop_n70857, 0))
+            throw({:jreturn, l_newImageArray})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "getImageArray", JR.lget(f, :e))
-            throw({:jreturn, JR.lget(f, :originalImageArray)})
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, "getImageArray", JR.lget(f, :e))
+            throw({:jreturn, p_originalImageArray})
         end
     end)
   end
@@ -252,11 +239,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   def jm_handleImage(this, p_imageArray, p_index, p_image) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageArray, p_imageArray)
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :image, p_image)
+      _ = nil
         nil
     end)
   end
@@ -265,8 +248,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageModi
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

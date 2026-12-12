@@ -17,8 +17,10 @@ defmodule ImageCacheBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_getImage), do: Any
-  def jparam_type(:jm_getWithKey), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getImage), do: JObject
+  def jparam_type(:jm_getWithKey), do: JObject
   def jparam_type(:jm_init), do: MidpImage
   def jparam_type(_), do: nil
 
@@ -68,14 +70,20 @@ defmodule ImageCacheBase do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :listOfList)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :listOfList), JR.lget(f, :index), BasicArrayListD.jnew())
-        end)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :availableListOfList)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :availableListOfList), JR.lget(f, :index), BasicArrayListD.jnew())
-        end)
+        (jloop_n66427 = fn jloop_n66427, l_index ->
+          if (l_index >= 0) do
+            JR.aset(JR.get(this, :listOfList), l_index, BasicArrayListD.jnew())
+            jloop_n66427.(jloop_n66427, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66427.(jloop_n66427, JR.int32(JR.alength(JR.get(this, :listOfList)) - 1)))
+        (jloop_n66569 = fn jloop_n66569, l_index ->
+          if (l_index >= 0) do
+            JR.aset(JR.get(this, :availableListOfList), l_index, BasicArrayListD.jnew())
+            jloop_n66569.(jloop_n66569, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66569.(jloop_n66569, JR.int32(JR.alength(JR.get(this, :availableListOfList)) - 1)))
     end)
   end
 
@@ -83,14 +91,12 @@ defmodule ImageCacheBase do
   def jm_getImage(this, p_resourceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resourceId, p_resourceId)
-        JR.lset(f, :imageCanBeNull, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :resourceId)]))
-        if (JR.lget(f, :imageCanBeNull) == nil) do
+      _ = nil
+        l_imageCanBeNull = JR.call(JR.get(this, :hashtable), :jm_get, [p_resourceId])
+        if (l_imageCanBeNull == nil) do
             throw({:jreturn, NullImage.jstatic_NULL_IMAGE()})
         end
-        throw({:jreturn, JR.lget(f, :imageCanBeNull)})
+        throw({:jreturn, l_imageCanBeNull})
     end)
   end
 
@@ -98,13 +104,15 @@ defmodule ImageCacheBase do
   def jm_releaseAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :listOfList)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :availableListOfList), JR.lget(f, :index)), :jm_clear, [])
-            JR.call(JR.aget(JR.get(this, :availableListOfList), JR.lget(f, :index)), :jm_addAllList, [JR.aget(JR.get(this, :listOfList), JR.lget(f, :index))])
-        end)
+      _ = nil
+        (jloop_n66927 = fn jloop_n66927, l_index ->
+          if (l_index >= 0) do
+            JR.call(JR.aget(JR.get(this, :availableListOfList), l_index), :jm_clear, [])
+            JR.call(JR.aget(JR.get(this, :availableListOfList), l_index), :jm_addAllList, [JR.aget(JR.get(this, :listOfList), l_index)])
+            jloop_n66927.(jloop_n66927, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66927.(jloop_n66927, JR.int32(JR.alength(JR.get(this, :listOfList)) - 1)))
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["ImageCache: "]), :jm_append, [JR.call(this, :jm_toString, [])]), :jm_toString, []), this, "releaseAll"])
     end)
   end
@@ -115,17 +123,18 @@ defmodule ImageCacheBase do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
         JR.lset(f, :foundIndex, -1)
-        JR.lset(f, :size, JR.alength(JR.get(this, :widths)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if ((JR.aget(JR.get(this, :widths), JR.lget(f, :index)) == JR.lget(f, :width)) && (JR.aget(JR.get(this, :heights), JR.lget(f, :index)) == JR.lget(f, :height))) do
-                JR.lset(f, :foundIndex, JR.lget(f, :index))
+        l_size = JR.alength(JR.get(this, :widths))
+        (jloop_n67306 = fn jloop_n67306, l_index ->
+          if (l_index < l_size) do
+            if ((JR.aget(JR.get(this, :widths), l_index) == p_width) && (JR.aget(JR.get(this, :heights), l_index) == p_height)) do
+                JR.lset(f, :foundIndex, l_index)
                 throw({:jreturn, JR.lget(f, :foundIndex)})
             end
-        end)
+            jloop_n67306.(jloop_n67306, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67306.(jloop_n67306, 0))
         throw({:jreturn, JR.lget(f, :foundIndex)})
     end)
   end
@@ -134,15 +143,11 @@ defmodule ImageCacheBase do
   def jm_getFromAvailable(this, p_foundIndex, p_width, p_height) when is_integer(p_foundIndex) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :foundIndex, p_foundIndex)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-        if (JR.lget(f, :foundIndex) != -1) do
-            if (JR.call(JR.aget(JR.get(this, :availableListOfList), JR.lget(f, :foundIndex)), :jm_size, []) > 0) do
-                JR.lset(f, :list, JR.aget(JR.get(this, :availableListOfList), JR.lget(f, :foundIndex)))
-                throw({:jreturn, JR.call(JR.lget(f, :list), :jm_removeAt, [JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1)])})
+      _ = nil
+        if (p_foundIndex != -1) do
+            if (JR.call(JR.aget(JR.get(this, :availableListOfList), p_foundIndex), :jm_size, []) > 0) do
+                l_list = JR.aget(JR.get(this, :availableListOfList), p_foundIndex)
+                throw({:jreturn, JR.call(l_list, :jm_removeAt, [JR.int32(JR.call(l_list, :jm_size, []) - 1)])})
             end
         end
         throw({:jreturn, NullImage.jstatic_NULL_IMAGE()})
@@ -153,11 +158,7 @@ defmodule ImageCacheBase do
   def jm_get(this, p_caller, p_width, p_height) when (is_binary(p_caller) or is_nil(p_caller)) and is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :caller, p_caller)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -166,82 +167,63 @@ defmodule ImageCacheBase do
   def jm_getWithKey(this, p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_createImage(this, p_caller, p_width, p_height) when (is_binary(p_caller) or is_nil(p_caller)) and is_integer(p_width) and is_integer(p_height) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :caller, p_caller)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-        throw({:jreturn, JR.call(JR.get(this, :imageFactory), :jm_createImage, [JR.lget(f, :caller), JR.lget(f, :width), JR.lget(f, :height)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :imageFactory), :jm_createImage, [p_caller, p_width, p_height])
   end
 
 
   def jm_createImageFromInputStream(this, p_key, p_inputStream) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-      JR.lset(f, :inputStream, p_inputStream)
-        throw({:jreturn, JR.call(JR.get(this, :imageFactory), :jm_createImageFromInputStream, [JR.lget(f, :key), JR.lget(f, :inputStream)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :imageFactory), :jm_createImageFromInputStream, [p_key, p_inputStream])
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :index, JR.int32(JR.get(this, :nextIndex) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :width, JR.aget(JR.get(this, :widths), JR.lget(f, :index)))
-            JR.lset(f, :height, JR.aget(JR.get(this, :heights), JR.lget(f, :index)))
-            JR.lset(f, :total, JR.call(JR.aget(JR.get(this, :listOfList), JR.lget(f, :index)), :jm_size, []))
-            JR.lset(f, :totalAvailable, JR.call(JR.aget(JR.get(this, :availableListOfList), JR.lget(f, :index)), :jm_size, []))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" w: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :width)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" h: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :height)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :TOTAL_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" available: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :totalAvailable)])
-        end)
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        (jloop_n68453 = fn jloop_n68453, l_index ->
+          if (l_index >= 0) do
+            l_width = JR.aget(JR.get(this, :widths), l_index)
+            l_height = JR.aget(JR.get(this, :heights), l_index)
+            l_total = JR.call(JR.aget(JR.get(this, :listOfList), l_index), :jm_size, [])
+            l_totalAvailable = JR.call(JR.aget(JR.get(this, :availableListOfList), l_index), :jm_size, [])
+            JR.call(l_stringBuffer, :jm_append, [" w: "])
+            JR.call(l_stringBuffer, :jm_appendint, [l_width])
+            JR.call(l_stringBuffer, :jm_append, [" h: "])
+            JR.call(l_stringBuffer, :jm_appendint, [l_height])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :TOTAL_LABEL)])
+            JR.call(l_stringBuffer, :jm_appendint, [l_total])
+            JR.call(l_stringBuffer, :jm_append, [" available: "])
+            JR.call(l_stringBuffer, :jm_appendint, [l_totalAvailable])
+            jloop_n68453.(jloop_n68453, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n68453.(jloop_n68453, JR.int32(JR.get(this, :nextIndex) - 1)))
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getHashtableP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hashtable)})
-    end)
+    _ = this
+    JR.get(this, :hashtable)
   end
 
 
   def jm_init(this, p_image) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
+      _ = nil
         nil
     end)
   end
@@ -250,8 +232,7 @@ defmodule ImageCacheBase do
   def jm_initProgress(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

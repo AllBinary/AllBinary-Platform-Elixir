@@ -17,6 +17,9 @@ defmodule BasicColorCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: BasicColor
   def jparam_type(:jm_getAndOrCreate), do: J.Integer
   def jparam_type(_), do: nil
@@ -40,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicColorCacheFactory.jstatic_instance()})
-    end)
+    BasicColorCacheFactory.jstatic_instance()
   end
 
 
@@ -68,10 +67,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
   def jm_add(this, p_basicDefaultColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicDefaultColor, p_basicDefaultColor)
-        JR.call(JR.get(this, :hashtable), :jm_put, [JR.call(JR.lget(f, :basicDefaultColor), :jm_intValue, []), JR.lget(f, :basicDefaultColor)])
+      _ = nil
+        JR.call(JR.get(this, :hashtable), :jm_put, [JR.call(p_basicDefaultColor, :jm_intValue, []), p_basicDefaultColor])
     end)
   end
 
@@ -81,11 +78,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :integer, p_integer)
-        JR.lset(f, :basicColor, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :integer)]))
+        JR.lset(f, :basicColor, JR.call(JR.get(this, :hashtable), :jm_get, [p_integer]))
         if (JR.lget(f, :basicColor) == nil) do
-            JR.lset(f, :basicColor, JR.call(BasicColorFactory.jm_getInstance(), :jm_createInstance, [JR.call(JR.lget(f, :integer), :jm_intValue, [])]))
-            JR.call(JR.get(this, :hashtable), :jm_put, [JR.lget(f, :integer), JR.lget(f, :basicColor)])
+            JR.lset(f, :basicColor, JR.call(BasicColorFactory.jm_getInstance(), :jm_createInstance, [JR.call(p_integer, :jm_intValue, [])]))
+            JR.call(JR.get(this, :hashtable), :jm_put, [p_integer, JR.lget(f, :basicColor)])
         end
         throw({:jreturn, JR.lget(f, :basicColor)})
     end)

@@ -17,6 +17,9 @@ defmodule PCKeyFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isSubmission), do: JavaInput
   def jparam_type(:jm_isDelete), do: JavaInput
   def jparam_type(:jm_isBackSpace), do: JavaInput
@@ -215,21 +218,15 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PCKeyFactory.jstatic_SINGLETON()})
-    end)
+    PCKeyFactory.jstatic_SINGLETON()
   end
 
 
   def jm_isSubmission(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(this, :ENTER)) do
+      _ = nil
+        if (p_input == JR.get(this, :ENTER)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -240,10 +237,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isDelete(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(this, :DEL)) do
+      _ = nil
+        if (p_input == JR.get(this, :DEL)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -254,10 +249,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isBackSpace(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(this, :BACK_SPACE)) do
+      _ = nil
+        if (p_input == JR.get(this, :BACK_SPACE)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -268,10 +261,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isUp(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if ((JR.lget(f, :input) == JR.get(this, :DPAD_UP)) || (JR.lget(f, :input) == JR.get(this, :DPAD_UP2))) do
+      _ = nil
+        if ((p_input == JR.get(this, :DPAD_UP)) || (p_input == JR.get(this, :DPAD_UP2))) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -282,10 +273,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isDown(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if ((JR.lget(f, :input) == JR.get(this, :DPAD_DOWN)) || (JR.lget(f, :input) == JR.get(this, :DPAD_DOWN2))) do
+      _ = nil
+        if ((p_input == JR.get(this, :DPAD_DOWN)) || (p_input == JR.get(this, :DPAD_DOWN2))) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -296,10 +285,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isLeft(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if ((JR.lget(f, :input) == JR.get(this, :DPAD_LEFT)) || (JR.lget(f, :input) == JR.get(this, :DPAD_LEFT2))) do
+      _ = nil
+        if ((p_input == JR.get(this, :DPAD_LEFT)) || (p_input == JR.get(this, :DPAD_LEFT2))) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -310,10 +297,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isRight(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if ((JR.lget(f, :input) == JR.get(this, :DPAD_RIGHT)) || (JR.lget(f, :input) == JR.get(this, :DPAD_RIGHT2))) do
+      _ = nil
+        if ((p_input == JR.get(this, :DPAD_RIGHT)) || (p_input == JR.get(this, :DPAD_RIGHT2))) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -324,10 +309,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PCKeyFa
   def jm_isEnter(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
-        if (JR.lget(f, :input) == JR.get(this, :ENTER)) do
+      _ = nil
+        if (p_input == JR.get(this, :ENTER)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

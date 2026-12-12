@@ -18,6 +18,8 @@ defmodule CommandFormInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicMenuInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processMotionInput), do: MotionGestureEvent
   def jparam_type(_), do: nil
 
@@ -65,13 +67,9 @@ defmodule CommandFormInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKeyEventList, p_gameKeyEventList)
-      JR.lset(f, :playerInputId, p_playerInputId)
-      JR.lset(f, :gameCanvas, p_gameCanvas)
-      JR.lset(f, :form, p_form)
-        BasicMenuInputProcessor.jinit(this, JR.lget(f, :gameKeyEventList), JR.lget(f, :playerInputId), JR.lget(f, :gameCanvas))
+        BasicMenuInputProcessor.jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas)
         CommandFormInputProcessor.jinitfields(this)
-        JR.put(this, :form, JR.lget(f, :form))
+        JR.put(this, :form, p_form)
     end)
   end
 
@@ -79,15 +77,13 @@ defmodule CommandFormInputProcessor do
   def jm_processInput(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        if ((((JR.lget(f, :key) == MidpCanvas.jstatic_LEFT()) || (JR.lget(f, :key) == MidpCanvas.jstatic_RIGHT())) || (JR.lget(f, :key) == MidpCanvas.jstatic_UP())) || (JR.lget(f, :key) == MidpCanvas.jstatic_DOWN())) do
+      _ = nil
+        if ((((p_key == MidpCanvas.jstatic_LEFT()) || (p_key == MidpCanvas.jstatic_RIGHT())) || (p_key == MidpCanvas.jstatic_UP())) || (p_key == MidpCanvas.jstatic_DOWN())) do
             JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
-            JR.call(JR.get(this, :form), :jm_processInputKey, [JR.lget(f, :key)])
+            JR.call(JR.get(this, :form), :jm_processInputKey, [p_key])
             throw({:jreturn, 1})
         else
-            if (JR.lget(f, :key) == MidpCanvas.jstatic_FIRE()) do
+            if (p_key == MidpCanvas.jstatic_FIRE()) do
             JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
             throw({:jreturn, JR.call(this, :jm_processCommand, [])})
         end
@@ -102,19 +98,18 @@ defmodule CommandFormInputProcessor do
   def jm_processCommand(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :commandCurrentSelectionForm, JR.get(this, :form))
-        JR.lset(f, :command, JR.call(JR.lget(f, :commandCurrentSelectionForm), :jm_getSelectedCommand, []))
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :command), :jm_toString, []), this, JR.get(this, :PROCESS_COMMAND)])
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-        if ((SWTUtil.jstatic_isSWT() && JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL)])) && (JR.lget(f, :command) != JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND))) do
-            JR.call(CommandRunnable.jnew(this, JR.lget(f, :command)), :jm_run, [])
+      _ = nil
+        l_commandCurrentSelectionForm = JR.get(this, :form)
+        l_command = JR.call(l_commandCurrentSelectionForm, :jm_getSelectedCommand, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_command, :jm_toString, []), this, JR.get(this, :PROCESS_COMMAND)])
+        l_features = Features.jm_getInstance()
+        l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+        if ((SWTUtil.jstatic_isSWT() && JR.call(l_features, :jm_isFeature, [JR.get(l_openGLFeatureFactory, :OPENGL)])) && (l_command != JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND))) do
+            JR.call(CommandRunnable.jnew(this, l_command), :jm_run, [])
         else
-            JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [CommandRunnable.jnew(this, JR.lget(f, :command))])
+            JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [CommandRunnable.jnew(this, l_command)])
         end
-        if (JR.lget(f, :command) == JR.get(GameCommandsFactory.jm_getInstance(), :QUIT_COMMAND)) do
+        if (l_command == JR.get(GameCommandsFactory.jm_getInstance(), :QUIT_COMMAND)) do
             throw({:jreturn, -1})
         else
             throw({:jreturn, 1})
@@ -129,14 +124,14 @@ defmodule CommandFormInputProcessor do
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :motionInputsIndex, JR.call(this, :jm_processMotionInputs, []))
-            JR.lset(f, :list, JR.call(this, :jm_getGameKeyEventList, []))
-            JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+            l_motionInputsIndex = JR.call(this, :jm_processMotionInputs, [])
+            l_list = JR.call(this, :jm_getGameKeyEventList, [])
+            l_size = JR.call(l_list, :jm_size, [])
             JR.lset(f, :key, 0)
             JR.lset(f, :gameKeyEvent, nil)
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :gameKeyEvent, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
+            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
                 JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
                 if (JR.call(JR.lget(f, :gameKeyEvent), :jm_getSourceId, []) != JR.get(this, :MOTION_GESTURE_SOURCE_ID)) do
                     if (JR.call(this, :jm_processInput, [JR.lget(f, :key)]) == 1) do
@@ -145,7 +140,7 @@ defmodule CommandFormInputProcessor do
                 end
             end)
             JR.call(this, :jm_clear, [])
-            if ((JR.lget(f, :size) > 0) || (JR.lget(f, :motionInputsIndex) >= 0)) do
+            if ((l_size > 0) || (l_motionInputsIndex >= 0)) do
                 throw({:jreturn, 1})
             else
                 throw({:jreturn, -1})
@@ -163,15 +158,14 @@ defmodule CommandFormInputProcessor do
   def jm_processMotionInputs(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :lastIndex, JR.int32(JR.call(JR.get(this, :motionGestureEventList), :jm_size, []) - 1))
-        if (JR.lget(f, :lastIndex) >= 0) do
-            JR.lset(f, :motionGestureEvent, JR.aget(JR.get(JR.get(this, :motionGestureEventList), :objectArray), JR.lget(f, :lastIndex)))
-            JR.call(this, :jm_processMotionInput, [JR.lget(f, :motionGestureEvent)])
+      _ = nil
+        l_lastIndex = JR.int32(JR.call(JR.get(this, :motionGestureEventList), :jm_size, []) - 1)
+        if (l_lastIndex >= 0) do
+            l_motionGestureEvent = JR.aget(JR.get(JR.get(this, :motionGestureEventList), :objectArray), l_lastIndex)
+            JR.call(this, :jm_processMotionInput, [l_motionGestureEvent])
         end
         JR.call(JR.get(this, :motionGestureEventList), :jm_clear, [])
-        throw({:jreturn, JR.lget(f, :lastIndex)})
+        throw({:jreturn, l_lastIndex})
     end)
   end
 
@@ -179,23 +173,21 @@ defmodule CommandFormInputProcessor do
   def jm_processMotionInput(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
-        JR.lset(f, :touchMotionGestureFactory, TouchMotionGestureFactory.jm_getInstance())
-        JR.lset(f, :motionGestureInput, JR.call(JR.lget(f, :motionGestureEvent), :jm_getMotionGesture, []))
-        if (JR.lget(f, :motionGestureInput) == JR.get(JR.lget(f, :touchMotionGestureFactory), :RELEASED)) do
-            JR.lset(f, :point, JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []))
-            if JR.call(JR.get(this, :form), :jm_isInForm, [JR.lget(f, :point)]) do
-                JR.lset(f, :index, JR.call(JR.get(this, :form), :jm_getSelectedIndexForPoint, [JR.lget(f, :point)]))
-                if (JR.lget(f, :index) != -1) do
+      _ = nil
+        l_touchMotionGestureFactory = TouchMotionGestureFactory.jm_getInstance()
+        l_motionGestureInput = JR.call(p_motionGestureEvent, :jm_getMotionGesture, [])
+        if (l_motionGestureInput == JR.get(l_touchMotionGestureFactory, :RELEASED)) do
+            l_point = JR.call(p_motionGestureEvent, :jm_getCurrentPoint, [])
+            if JR.call(JR.get(this, :form), :jm_isInForm, [l_point]) do
+                l_index = JR.call(JR.get(this, :form), :jm_getSelectedIndexForPoint, [l_point])
+                if (l_index != -1) do
                     JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
-                    if (JR.lget(f, :index) == JR.call(JR.get(this, :form), :jm_getSelectedIndex, [])) do
+                    if (l_index == JR.call(JR.get(this, :form), :jm_getSelectedIndex, [])) do
                         if JR.call(JR.get(this, :clickTimeHelper), :jm_isTimeTNT, []) do
                             JR.call(this, :jm_processCommand, [])
                         end
                     else
-                        JR.call(JR.get(this, :form), :jm_setSelectedIndex, [JR.lget(f, :index)])
+                        JR.call(JR.get(this, :form), :jm_setSelectedIndex, [l_index])
                     end
                 else
                     nil
@@ -211,7 +203,7 @@ defmodule CommandFormInputProcessor do
             end
             JR.put(this, :hasPressed, false)
         else
-            if (JR.lget(f, :motionGestureInput) == JR.get(JR.lget(f, :touchMotionGestureFactory), :PRESSED)) do
+            if (l_motionGestureInput == JR.get(l_touchMotionGestureFactory, :PRESSED)) do
             JR.put(JR.get(this, :doubleClickTimeHelper), :delay, 0)
             JR.put(this, :hasPressed, true)
         end
@@ -221,12 +213,8 @@ defmodule CommandFormInputProcessor do
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BasicMenuInputProcessor, :jm_toString, [this])]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.call(JR.get(this, :form), :jm_toString, [])]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BasicMenuInputProcessor, :jm_toString, [this])]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.call(JR.get(this, :form), :jm_toString, [])]), :jm_toString, [])
   end
 end
 

@@ -6,6 +6,8 @@ defmodule GL11 do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL10]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_GL_ACTIVE_TEXTURE(), do: JR.static_get(__MODULE__, :GL_ACTIVE_TEXTURE, fn -> 34016 end)
@@ -259,8 +261,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :buffer, p_buffer)
       throw({:jexception, JR.exception("AbstractMethodError", "glBindBuffer")})
     end)
   end
@@ -271,10 +271,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :data, p_data)
-      JR.lset(f, :usage, p_usage)
       throw({:jexception, JR.exception("AbstractMethodError", "glBufferData")})
     end)
   end
@@ -285,10 +281,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :data, p_data)
       throw({:jexception, JR.exception("AbstractMethodError", "glBufferSubData")})
     end)
   end
@@ -299,9 +291,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :plane, p_plane)
-      JR.lset(f, :equation, p_equation)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glClipPlanef")})
     end)
   end
@@ -312,8 +301,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :plane, p_plane)
-      JR.lset(f, :equation, p_equation)
       throw({:jexception, JR.exception("AbstractMethodError", "glClipPlanef")})
     end)
   end
@@ -324,10 +311,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :red, p_red)
-      JR.lset(f, :green, p_green)
-      JR.lset(f, :blue, p_blue)
-      JR.lset(f, :alpha, p_alpha)
       throw({:jexception, JR.exception("AbstractMethodError", "glColor4ub")})
     end)
   end
@@ -338,10 +321,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glColorPointer")})
     end)
   end
@@ -352,9 +331,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :n, p_n)
-      JR.lset(f, :buffers, p_buffers)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glDeleteBuffers")})
     end)
   end
@@ -365,8 +341,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :n, p_n)
-      JR.lset(f, :buffers, p_buffers)
       throw({:jexception, JR.exception("AbstractMethodError", "glDeleteBuffers")})
     end)
   end
@@ -377,10 +351,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :mode, p_mode)
-      JR.lset(f, :count, p_count)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawElements")})
     end)
   end
@@ -391,9 +361,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :n, p_n)
-      JR.lset(f, :buffers, p_buffers)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGenBuffers")})
     end)
   end
@@ -404,8 +371,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :n, p_n)
-      JR.lset(f, :buffers, p_buffers)
       throw({:jexception, JR.exception("AbstractMethodError", "glGenBuffers")})
     end)
   end
@@ -416,10 +381,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetBufferParameteriv")})
     end)
   end
@@ -430,9 +391,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetBufferParameteriv")})
     end)
   end
@@ -443,9 +401,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :eqn, p_eqn)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetClipPlanef")})
     end)
   end
@@ -456,8 +411,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :eqn, p_eqn)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetClipPlanef")})
     end)
   end
@@ -468,9 +421,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetFloatv")})
     end)
   end
@@ -481,8 +431,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetFloatv")})
     end)
   end
@@ -493,10 +441,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :light, p_light)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetLightfv")})
     end)
   end
@@ -507,9 +451,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :light, p_light)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetLightfv")})
     end)
   end
@@ -520,10 +461,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :face, p_face)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetMaterialfv")})
     end)
   end
@@ -534,9 +471,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :face, p_face)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetMaterialfv")})
     end)
   end
@@ -547,10 +481,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :env, p_env)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetTexEnviv")})
     end)
   end
@@ -561,9 +491,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :env, p_env)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetTexEnviv")})
     end)
   end
@@ -574,10 +501,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameterfv")})
     end)
   end
@@ -588,9 +511,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameterfv")})
     end)
   end
@@ -601,10 +521,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameteriv")})
     end)
   end
@@ -615,9 +531,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameteriv")})
     end)
   end
@@ -628,7 +541,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :buffer, p_buffer)
       throw({:jexception, JR.exception("AbstractMethodError", "glIsBuffer")})
     end)
   end
@@ -639,7 +551,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cap, p_cap)
       throw({:jexception, JR.exception("AbstractMethodError", "glIsEnabled")})
     end)
   end
@@ -650,7 +561,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :texture, p_texture)
       throw({:jexception, JR.exception("AbstractMethodError", "glIsTexture")})
     end)
   end
@@ -661,9 +571,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glNormalPointer")})
     end)
   end
@@ -674,8 +581,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :param, p_param)
       throw({:jexception, JR.exception("AbstractMethodError", "glPointParameterf")})
     end)
   end
@@ -686,9 +591,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glPointParameterfv")})
     end)
   end
@@ -699,8 +601,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glPointParameterfv")})
     end)
   end
@@ -711,10 +611,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexCoordPointer")})
     end)
   end
@@ -725,9 +621,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :param, p_param)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexEnvi")})
     end)
   end
@@ -738,10 +631,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexEnviv")})
     end)
   end
@@ -752,9 +641,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexEnviv")})
     end)
   end
@@ -765,10 +651,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexParameterfv")})
     end)
   end
@@ -779,9 +661,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexParameterfv")})
     end)
   end
@@ -792,10 +671,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexParameteriv")})
     end)
   end
@@ -806,9 +681,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :params, p_params)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexParameteriv")})
     end)
   end
@@ -819,10 +691,6 @@ def jstatic_GL_WRITE_ONLY(), do: JR.static_get(__MODULE__, :GL_WRITE_ONLY, fn ->
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glVertexPointer")})
     end)
   end

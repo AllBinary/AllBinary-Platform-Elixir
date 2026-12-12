@@ -17,7 +17,9 @@ defmodule ViewPositionBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GPoint
-  def jparam_type(:jm_setAllbinaryLayer), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllbinaryLayer), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_NULL_VIEW_POSITION(), do: JR.static_get(__MODULE__, :NULL_VIEW_POSITION, fn -> ViewPositionBase.jnew(0, 0, 0) end)
@@ -46,51 +48,34 @@ def jstatic_NULL_VIEW_POSITION(), do: JR.static_get(__MODULE__, :NULL_VIEW_POSIT
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        GPoint.jinit(this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z))
+        GPoint.jinit(this, p_x, p_y, p_z)
         ViewPositionBase.jinitfields(this)
     end)
   end
 
 
   def jm_getX2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getX, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getX, [])
   end
 
 
   def jm_getY2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getY, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getY, [])
   end
 
 
   def jm_getZ2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getZ, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getZ, [])
   end
 
 
   def jm_setAllbinaryLayer(this, p_allbinaryLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
+      _ = nil
         nil
     end)
   end

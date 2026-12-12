@@ -17,6 +17,8 @@ defmodule ColorLessVectorAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: VectorAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,9 +45,7 @@ defmodule ColorLessVectorAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :currentPoints, p_currentPoints)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        VectorAnimation.jinit(this, JR.lget(f, :currentPoints), JR.get(BasicColorFactory.jm_getInstance(), :WHITE), JR.lget(f, :animationBehavior))
+        VectorAnimation.jinit(this, p_currentPoints, JR.get(BasicColorFactory.jm_getInstance(), :WHITE), p_animationBehavior)
         ColorLessVectorAnimation.jinitfields(this)
     end)
   end
@@ -54,12 +54,8 @@ defmodule ColorLessVectorAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(this, :jm_paintVectors, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(this, :jm_paintVectors, [p_graphics, p_x, p_y])
     end)
   end
 

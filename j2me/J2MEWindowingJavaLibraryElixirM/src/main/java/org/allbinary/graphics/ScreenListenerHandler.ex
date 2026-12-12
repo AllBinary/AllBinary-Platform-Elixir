@@ -17,6 +17,9 @@ defmodule ScreenListenerHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setListener), do: ScreenListenerInterface
   def jparam_type(_), do: nil
 
@@ -50,21 +53,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenLis
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ScreenListenerHandler.jstatic_instance()})
-    end)
+    ScreenListenerHandler.jstatic_instance()
   end
 
 
   def jm_setListener(this, p_screenListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :screenListenerInterface, p_screenListenerInterface)
-        JR.put(this, :screenListenerInterface, JR.lget(f, :screenListenerInterface))
+      _ = nil
+        JR.put(this, :screenListenerInterface, p_screenListenerInterface)
     end)
   end
 
@@ -72,10 +69,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenLis
   def jm_fireWithState(this, p_isFullScreen) when is_boolean(p_isFullScreen) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isFullScreen, p_isFullScreen)
-        JR.call(JR.get(this, :screenListenerInterface), :jm_onFullScreen, [JR.lget(f, :isFullScreen)])
+      _ = nil
+        JR.call(JR.get(this, :screenListenerInterface), :jm_onFullScreen, [p_isFullScreen])
     end)
   end
 
@@ -83,8 +78,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScreenLis
   def jm_fire(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :screenListenerInterface), :jm_onFullScreenDisplay, [])
     end)
   end

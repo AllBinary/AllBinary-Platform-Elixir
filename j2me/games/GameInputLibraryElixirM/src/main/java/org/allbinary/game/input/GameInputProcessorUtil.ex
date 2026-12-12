@@ -17,6 +17,9 @@ defmodule GameInputProcessorUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_init, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,18 +49,19 @@ defmodule GameInputProcessorUtil do
 
   def jm_init(p_inputProcessorArray) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputProcessorArray, p_inputProcessorArray)
-        JR.lset(f, :noInputProcessor, GameInputProcessor.jm_getInstance())
-        JR.lset(f, :total, JR.get(InputFactory.jm_getInstance(), :MAX))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :total)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :inputProcessorCanBeNull, JR.aget(JR.lget(f, :inputProcessorArray), JR.lget(f, :index)))
-            if (JR.lget(f, :inputProcessorCanBeNull) == nil) do
-                JR.aset(JR.lget(f, :inputProcessorArray), JR.lget(f, :index), JR.lget(f, :noInputProcessor))
+      _ = nil
+        l_noInputProcessor = GameInputProcessor.jm_getInstance()
+        l_total = JR.get(InputFactory.jm_getInstance(), :MAX)
+        (jloop_n65743 = fn jloop_n65743, l_index ->
+          if (l_index < l_total) do
+            l_inputProcessorCanBeNull = JR.aget(p_inputProcessorArray, l_index)
+            if (l_inputProcessorCanBeNull == nil) do
+                JR.aset(p_inputProcessorArray, l_index, l_noInputProcessor)
             end
-        end)
+            jloop_n65743.(jloop_n65743, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65743.(jloop_n65743, 0))
     end)
   end
 end

@@ -17,6 +17,9 @@ defmodule PartnerIdentifierFileUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PartnerIdentifierFileUtil.jnew() end)
@@ -51,11 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PartnerId
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PartnerIdentifierFileUtil.jstatic_instance()})
-    end)
+    PartnerIdentifierFileUtil.jstatic_instance()
   end
 
 
@@ -65,22 +64,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PartnerId
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :resourceUtil, ResourceUtil.jm_getInstance())
-            JR.lset(f, :inputStream, JR.call(JR.lget(f, :resourceUtil), :jm_getResourceAsStream, [JR.get(this, :FILE_NAME)]))
-            JR.lset(f, :inputStreamReader, InputStreamReader.jnew(JR.lget(f, :inputStream)))
-            JR.lset(f, :chars, JR.anew(30, 0, "C"))
-            JR.lset(f, :size, JR.call(JR.lget(f, :inputStreamReader), :jm_read, [JR.lget(f, :chars)]))
+            l_resourceUtil = ResourceUtil.jm_getInstance()
+            l_inputStream = JR.call(l_resourceUtil, :jm_getResourceAsStream, [JR.get(this, :FILE_NAME)])
+            l_inputStreamReader = InputStreamReader.jnew(l_inputStream)
+            l_chars = JR.anew(30, 0, "C")
+            l_size = JR.call(l_inputStreamReader, :jm_read, [l_chars])
             JR.lset(f, :partnerString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-            if (JR.lget(f, :size) > 0) do
-                JR.lset(f, :partnerString, JR.from_chars(JR.lget(f, :chars), 0, JR.lget(f, :size)))
+            if (l_size > 0) do
+                JR.lset(f, :partnerString, JR.from_chars(l_chars, 0, l_size))
             end
-            JR.call(JR.lget(f, :inputStreamReader), :jm_close, [])
+            JR.call(l_inputStreamReader, :jm_close, [])
             throw({:jreturn, JR.lget(f, :partnerString)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET), JR.lget(f, :e)])
             throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :NULL_STRING)})
         end
     end)

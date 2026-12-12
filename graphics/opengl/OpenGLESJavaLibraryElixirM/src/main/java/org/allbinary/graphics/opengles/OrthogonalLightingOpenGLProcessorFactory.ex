@@ -54,11 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Orthogona
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OrthogonalLightingOpenGLProcessorFactory.jstatic_instance()})
-    end)
+    OrthogonalLightingOpenGLProcessorFactory.jstatic_instance()
   end
 end
 

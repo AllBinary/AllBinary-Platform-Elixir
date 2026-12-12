@@ -17,6 +17,8 @@ defmodule SingleAnalogControllerVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AnalogControllerVisitor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule SingleAnalogControllerVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
       AnalogControllerVisitor.jinit(this)
       jinitfields(this)
-        JR.put(this, :playerInputId, JR.lget(f, :playerInputId))
+        JR.put(this, :playerInputId, p_playerInputId)
     end)
   end
 
@@ -56,12 +57,9 @@ defmodule SingleAnalogControllerVisitor do
   def jm_process(this, p_allbinaryLayerManager, p_analogLocationInputProcessor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :analogLocationInputProcessor, p_analogLocationInputProcessor)
-        JR.lset(f, :analogLocationInput, JR.call(AnalogLocationInputFactory.jm_getInstance(), :jm_getInstanceForPlayer, [JR.get(this, :playerInputId)]))
-        JR.call(JR.lget(f, :analogLocationInputProcessor), :jm_process, [JR.lget(f, :allbinaryLayerManager), JR.lget(f, :analogLocationInput)])
+      _ = nil
+        l_analogLocationInput = JR.call(AnalogLocationInputFactory.jm_getInstance(), :jm_getInstanceForPlayer, [JR.get(this, :playerInputId)])
+        JR.call(p_analogLocationInputProcessor, :jm_process, [p_allbinaryLayerManager, l_analogLocationInput])
     end)
   end
 end

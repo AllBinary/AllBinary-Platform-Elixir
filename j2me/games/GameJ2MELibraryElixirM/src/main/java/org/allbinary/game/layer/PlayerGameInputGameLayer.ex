@@ -18,6 +18,8 @@ defmodule PlayerGameInputGameLayer do
 
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [PlayerGameInputCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processInput), do: AllBinaryLayerManager
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -48,31 +50,25 @@ defmodule PlayerGameInputGameLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
         AllBinaryGameLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), StaticViewPosition.jnew(0, 0, 0))
         PlayerGameInputGameLayer.jinitfields(this)
-        JR.put(this, :playerGameInput, PlayerGameInput.jnew(JR.call(this, :jm_getGameKeyEventList, []), BasicArrayListD.jnew(), JR.lget(f, :playerInputId)))
-        JR.lset(f, :canvasStrings, CanvasStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, ["Danger Danger Danger: Should Not Be Called Except For Testing Input", this, JR.get(JR.lget(f, :canvasStrings), :PAINT)])
+        JR.put(this, :playerGameInput, PlayerGameInput.jnew(JR.call(this, :jm_getGameKeyEventList, []), BasicArrayListD.jnew(), p_playerInputId))
+        l_canvasStrings = CanvasStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Danger Danger Danger: Should Not Be Called Except For Testing Input", this, JR.get(l_canvasStrings, :PAINT)])
     end)
   end
 
 
   def jm_getPlayerGameInput(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :playerGameInput)})
-    end)
+    _ = this
+    JR.get(this, :playerGameInput)
   end
 
 
   def jm_initInputProcessors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -81,9 +77,7 @@ defmodule PlayerGameInputGameLayer do
   def jm_processInput(this, p_myManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :myManager, p_myManager)
+      _ = nil
         nil
     end)
   end
@@ -92,9 +86,7 @@ defmodule PlayerGameInputGameLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

@@ -17,6 +17,8 @@ defmodule RelativeLayerRelationship do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RelativeRelationship
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,43 +47,28 @@ defmodule RelativeLayerRelationship do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :point, p_point)
-      JR.lset(f, :typesAllowedList, p_typesAllowedList)
-        RelativeRelationship.jinit(this, JR.lget(f, :point), JR.lget(f, :typesAllowedList))
+        RelativeRelationship.jinit(this, p_point, p_typesAllowedList)
         RelativeLayerRelationship.jinitfields(this)
-        JR.put(this, :layer, JR.lget(f, :layer))
+        JR.put(this, :layer, p_layer)
     end)
   end
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.add(JR.call(JR.get(this, :layer), :jm_getXP, []), JR.scall(RelativeRelationship, :jm_getX, [this]))})
-    end)
+    _ = this
+    JR.add(JR.call(JR.get(this, :layer), :jm_getXP, []), JR.scall(RelativeRelationship, :jm_getX, [this]))
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.add(JR.call(JR.get(this, :layer), :jm_getYP, []), JR.scall(RelativeRelationship, :jm_getY, [this]))})
-    end)
+    _ = this
+    JR.add(JR.call(JR.get(this, :layer), :jm_getYP, []), JR.scall(RelativeRelationship, :jm_getY, [this]))
   end
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.add(JR.call(JR.get(this, :layer), :jm_getZP, []), JR.scall(RelativeRelationship, :jm_getZ, [this]))})
-    end)
+    _ = this
+    JR.add(JR.call(JR.get(this, :layer), :jm_getZP, []), JR.scall(RelativeRelationship, :jm_getZ, [this]))
   end
 end
 

@@ -18,6 +18,8 @@ defmodule NullInputMappingEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [InputMappingEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onInputMappingEvent), do: InputMappingEvent
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(_), do: nil
@@ -52,9 +54,7 @@ def jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER(), do: JR.static_get(__MODULE__, :
   def jm_onInputMappingEvent(this, p_inputMappingEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputMappingEvent, p_inputMappingEvent)
+      _ = nil
         nil
     end)
   end
@@ -63,9 +63,7 @@ def jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER(), do: JR.static_get(__MODULE__, :
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         nil
     end)
   end

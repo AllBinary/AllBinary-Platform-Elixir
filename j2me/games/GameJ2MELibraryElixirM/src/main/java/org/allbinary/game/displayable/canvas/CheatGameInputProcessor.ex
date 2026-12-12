@@ -17,6 +17,8 @@ defmodule CheatGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PlayerGameInput
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn -> SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT() end)
@@ -51,10 +53,9 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameCanvas, p_gameCanvas)
         PlayerGameInput.jinit(this, BasicArrayListD.jnew(), BasicArrayListD.jnew(), -1)
         CheatGameInputProcessor.jinitfields(this)
-        JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
+        JR.put(this, :gameCanvas, p_gameCanvas)
     end)
   end
 
@@ -65,44 +66,44 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :gameLayerManager, JR.call(JR.get(this, :gameCanvas), :jm_getLayerManager, []))
-            JR.lset(f, :list, JR.call(this, :jm_getGameKeyEventList, []))
-            JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+            l_gameLayerManager = JR.call(JR.get(this, :gameCanvas), :jm_getLayerManager, [])
+            l_list = JR.call(this, :jm_getGameKeyEventList, [])
+            l_size = JR.call(l_list, :jm_size, [])
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :anyType, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-                JR.lset(f, :key, GameKeyEventUtil.jm_getKey(JR.lget(f, :anyType)))
-                if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEVEL_DOWN), :jm_getId, [])) do
+            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                l_anyType = JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index))
+                l_key = GameKeyEventUtil.jm_getKey(l_anyType)
+                if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEVEL_DOWN), :jm_getId, [])) do
                     JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_strafeLeft, [])
                     throw(:jbreak)
                 else
-                    if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEVEL_UP), :jm_getId, [])) do
+                    if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEVEL_UP), :jm_getId, [])) do
                     JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_strafeRight, [])
                     throw(:jbreak)
                 end
                 end
-                if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEFT), :jm_getId, [])) do
+                if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEFT), :jm_getId, [])) do
                     JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_left, [])
                     throw(:jbreak)
                 else
-                    if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :RIGHT), :jm_getId, [])) do
+                    if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :RIGHT), :jm_getId, [])) do
                     JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_right, [])
                     throw(:jbreak)
                 else
-                    if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :UP), :jm_getId, [])) do
+                    if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :UP), :jm_getId, [])) do
                     JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_up, [])
                     throw(:jbreak)
                 else
-                    if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :DOWN), :jm_getId, [])) do
+                    if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :DOWN), :jm_getId, [])) do
                     JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_down, [])
                     throw(:jbreak)
                 else
-                    if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM1), :jm_getId, [])) do
-                    JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_special1, [JR.lget(f, :gameLayerManager), GameKeyEvent.jstatic_NONE()])
+                    if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM1), :jm_getId, [])) do
+                    JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_special1, [l_gameLayerManager, GameKeyEvent.jstatic_NONE()])
                     throw(:jbreak)
                 else
-                    if (JR.lget(f, :key) == JR.call(JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM3), :jm_getId, [])) do
-                    JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_special2, [JR.lget(f, :gameLayerManager), GameKeyEvent.jstatic_NONE()])
+                    if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :KEY_NUM3), :jm_getId, [])) do
+                    JR.call(CheatGameInputProcessor.jstatic_inputProcessor(), :jm_special2, [l_gameLayerManager, GameKeyEvent.jstatic_NONE()])
                     throw(:jbreak)
                 end
                 end
@@ -111,7 +112,7 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
                 end
                 end
             end)
-            JR.call(JR.lget(f, :list), :jm_clear, [])
+            JR.call(l_list, :jm_clear, [])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

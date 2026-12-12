@@ -18,6 +18,8 @@ defmodule NullAllBinaryGameCanvas do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryGameCanvasInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addCommand), do: Command
   def jparam_type(:jm_removeCommand), do: Command
   def jparam_type(:jm_setCommandListener), do: CommandListener
@@ -53,8 +55,7 @@ def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_AL
   def jm_getLayerManager(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -63,9 +64,7 @@ def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_AL
   def jm_addCommand(this, p_cmd) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmd, p_cmd)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -74,8 +73,7 @@ def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_AL
   def jm_getHeight(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -84,8 +82,7 @@ def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_AL
   def jm_getWidth(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -94,9 +91,7 @@ def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_AL
   def jm_removeCommand(this, p_cmd) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmd, p_cmd)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -105,9 +100,7 @@ def jstatic_NULL_ALLBINARY_GAME_CANVAS(), do: JR.static_get(__MODULE__, :NULL_AL
   def jm_setCommandListener(this, p_l) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :l, p_l)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

@@ -17,6 +17,9 @@ defmodule BasicColorUtilFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,11 +48,7 @@ defmodule BasicColorUtilFactory do
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicColorUtil.jm_getInstance()})
-    end)
+    BasicColorUtil.jm_getInstance()
   end
 end
 

@@ -18,6 +18,9 @@ defmodule ExceptionUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getStackTrace), do: Throwable
   def jparam_type(_), do: nil
 
@@ -42,11 +45,7 @@ def jstatic_PRETEND_EXCEPTION(), do: JR.static_get(__MODULE__, :PRETEND_EXCEPTIO
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ExceptionUtil.jstatic_instance()})
-    end)
+    ExceptionUtil.jstatic_instance()
   end
 
 
@@ -70,15 +69,13 @@ def jstatic_PRETEND_EXCEPTION(), do: JR.static_get(__MODULE__, :PRETEND_EXCEPTIO
   def jm_getStackTrace(this, p_e) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :e, p_e)
-        if (JR.lget(f, :e) != nil) do
-            JR.lset(f, :byteArrayOutputStream, J.ByteArrayOutputStream.jnew())
-            JR.lset(f, :printStream, J.PrintStream.jnew(JR.lget(f, :byteArrayOutputStream)))
-            JR.call(JR.lget(f, :e), :jm_printStackTrace, [JR.lget(f, :printStream)])
-            JR.lset(f, :output, JR.call(JR.lget(f, :byteArrayOutputStream), :jm_toString, []))
-            throw({:jreturn, JR.lget(f, :output)})
+      _ = nil
+        if (p_e != nil) do
+            l_byteArrayOutputStream = J.ByteArrayOutputStream.jnew()
+            l_printStream = J.PrintStream.jnew(l_byteArrayOutputStream)
+            JR.call(p_e, :jm_printStackTrace, [l_printStream])
+            l_output = JR.call(l_byteArrayOutputStream, :jm_toString, [])
+            throw({:jreturn, JR.new_string(l_output)})
         end
         throw({:jreturn, JR.get(this, :NONE)})
     end)

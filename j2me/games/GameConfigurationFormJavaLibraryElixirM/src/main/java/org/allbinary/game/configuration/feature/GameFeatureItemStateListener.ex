@@ -18,6 +18,9 @@ defmodule GameFeatureItemStateListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemStateListener]
+  def jstatic_method?(:jm_add, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_itemStateChanged), do: MidpItem
   def jparam_type(_), do: nil
 
@@ -51,30 +54,27 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameOptionsForm, p_gameOptionsForm)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameOptionsForm, JR.lget(f, :gameOptionsForm))
-        JR.lset(f, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :ARTIFICIAL_INTELLEGENCE_PROCESSOR))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :COLLIDABLE_INTERFACE_LAYER_PROCESSOR))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :DAMAGE_FLOATERS))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :DROPPED_ITEMS))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :GAME_INPUT_LAYER_PROCESSOR))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :HEALTH_BARS))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :SOUND))
-        GameFeatureItemStateListener.jm_add(JR.get(JR.lget(f, :gameFeatureFactory), :TICKABLE_LAYER_PROCESSOR))
+        JR.put(this, :gameOptionsForm, p_gameOptionsForm)
+        l_gameFeatureFactory = GameFeatureFactory.jm_getInstance()
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :ARTIFICIAL_INTELLEGENCE_PROCESSOR))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :COLLIDABLE_INTERFACE_LAYER_PROCESSOR))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :DAMAGE_FLOATERS))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :DROPPED_ITEMS))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :GAME_INPUT_LAYER_PROCESSOR))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :HEALTH_BARS))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :SOUND))
+        GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :TICKABLE_LAYER_PROCESSOR))
     end)
   end
 
 
   def jm_add(p_gameFeature) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeature, p_gameFeature)
-        if !JR.call(GameFeatureItemStateListener.jstatic_toggleList(), :jm_contains, [JR.lget(f, :gameFeature)]) do
-            JR.call(GameFeatureItemStateListener.jstatic_toggleList(), :jm_add, [JR.lget(f, :gameFeature)])
+      _ = nil
+        if !JR.call(GameFeatureItemStateListener.jstatic_toggleList(), :jm_contains, [p_gameFeature]) do
+            JR.call(GameFeatureItemStateListener.jstatic_toggleList(), :jm_add, [p_gameFeature])
         end
     end)
   end
@@ -85,27 +85,26 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :item, p_item)
         try do
-            JR.lset(f, :itemLabel, JR.call(JR.lget(f, :item), :jm_getLabel, []))
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :ITEM_LABEL)]), :jm_append, [JR.lget(f, :itemLabel)]), :jm_toString, []), this, "itemStateChanged"])
-            if JR.instance_of(JR.lget(f, :item), GameConfigurationGauge) do
-                JR.call(GameConfigurationUtil.jm_getInstance(), :jm_change, [JR.get(this, :gameOptionsForm), JR.lget(f, :item)])
+            l_itemLabel = JR.call(p_item, :jm_getLabel, [])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :ITEM_LABEL)]), :jm_append, [l_itemLabel]), :jm_toString, []), this, "itemStateChanged"])
+            if JR.instance_of(p_item, GameConfigurationGauge) do
+                JR.call(GameConfigurationUtil.jm_getInstance(), :jm_change, [JR.get(this, :gameOptionsForm), p_item])
             else
-                if JR.instance_of(JR.lget(f, :item), ChoiceGroup) do
-                JR.lset(f, :gameFeatureUtil, GameFeatureUtil.jm_getInstance())
-                if JR.call(JR.lget(f, :gameFeatureUtil), :jm_isExclusive, [JR.lget(f, :itemLabel)]) do
-                    JR.call(JR.lget(f, :gameFeatureUtil), :jm_updateExclusiveForChoiceGroup, [JR.lget(f, :item)])
+                if JR.instance_of(p_item, ChoiceGroup) do
+                l_gameFeatureUtil = GameFeatureUtil.jm_getInstance()
+                if JR.call(l_gameFeatureUtil, :jm_isExclusive, [l_itemLabel]) do
+                    JR.call(l_gameFeatureUtil, :jm_updateExclusiveForChoiceGroup, [p_item])
                 else
-                    JR.call(JR.lget(f, :gameFeatureUtil), :jm_updateMultiple, [JR.lget(f, :item)])
+                    JR.call(l_gameFeatureUtil, :jm_updateMultiple, [p_item])
                 end
             end
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "itemStateChanged", JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "itemStateChanged", JR.lget(f, :e)])
         end
     end)
   end

@@ -6,14 +6,16 @@ defmodule BasicArrayList do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_add), do: Any
-  def jparam_type(:jm_remove), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: JObject
+  def jparam_type(:jm_remove), do: JObject
   def jparam_type(:jm_removeAll2), do: BasicArrayList
   def jparam_type(:jm_addAll2), do: BasicArrayList
   def jparam_type(:jm_addAllList), do: BasicArrayList
-  def jparam_type(:jm_indexOf), do: Any
-  def jparam_type(:jm_lastIndexOf), do: Any
-  def jparam_type(:jm_contains), do: Any
+  def jparam_type(:jm_indexOf), do: JObject
+  def jparam_type(:jm_lastIndexOf), do: JObject
+  def jparam_type(:jm_contains), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
@@ -48,10 +50,9 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :objectArray, p_objectArray)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :objectArray, JR.lget(f, :objectArray))
+        JR.put(this, :objectArray, p_objectArray)
     end)
   end
 
@@ -59,21 +60,18 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_addAt(this, p_index, p_element) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :element, p_element)
-        if ((JR.lget(f, :index) > JR.get(this, :currentIndex)) || (JR.lget(f, :index) < 0)) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [BasicArrayList.jstatic_SIZE()])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :currentIndex)])
-            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
+      _ = nil
+        if ((p_index > JR.get(this, :currentIndex)) || (p_index < 0)) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
+            JR.call(l_stringBuffer, :jm_appendint, [p_index])
+            JR.call(l_stringBuffer, :jm_append, [BasicArrayList.jstatic_SIZE()])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :currentIndex)])
+            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(l_stringBuffer, :jm_toString, []))})
         end
         JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentIndex) + 1)])
-        JR.arraycopy(JR.get(this, :objectArray), JR.lget(f, :index), JR.get(this, :objectArray), JR.int32(JR.lget(f, :index) + 1), JR.int32(JR.get(this, :currentIndex) - JR.lget(f, :index)))
-        JR.aset(JR.get(this, :objectArray), JR.lget(f, :index), JR.lget(f, :element))
+        JR.arraycopy(JR.get(this, :objectArray), p_index, JR.get(this, :objectArray), JR.int32(p_index + 1), JR.int32(JR.get(this, :currentIndex) - p_index))
+        JR.aset(JR.get(this, :objectArray), p_index, p_element)
         JR.postinc(this, :currentIndex, 1)
     end)
   end
@@ -82,11 +80,9 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_add(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentIndex) + 1)])
-        JR.aset(JR.get(this, :objectArray), JR.postinc(this, :currentIndex, 1), JR.lget(f, :anyType))
+        JR.aset(JR.get(this, :objectArray), JR.postinc(this, :currentIndex, 1), p_anyType)
         throw({:jreturn, true})
     end)
   end
@@ -95,24 +91,22 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_removeAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        if (JR.lget(f, :index) >= JR.get(this, :currentIndex)) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [BasicArrayList.jstatic_SIZE()])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :currentIndex)])
-            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
+      _ = nil
+        if (p_index >= JR.get(this, :currentIndex)) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
+            JR.call(l_stringBuffer, :jm_appendint, [p_index])
+            JR.call(l_stringBuffer, :jm_append, [BasicArrayList.jstatic_SIZE()])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :currentIndex)])
+            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(l_stringBuffer, :jm_toString, []))})
         end
-        JR.lset(f, :oldValue, JR.aget(JR.get(this, :objectArray), JR.lget(f, :index)))
-        JR.lset(f, :numMoved, JR.int32(JR.int32(JR.get(this, :currentIndex) - JR.lget(f, :index)) - 1))
-        if (JR.lget(f, :numMoved) > 0) do
-            JR.arraycopy(JR.get(this, :objectArray), JR.int32(JR.lget(f, :index) + 1), JR.get(this, :objectArray), JR.lget(f, :index), JR.lget(f, :numMoved))
+        l_oldValue = JR.aget(JR.get(this, :objectArray), p_index)
+        l_numMoved = JR.int32(JR.int32(JR.get(this, :currentIndex) - p_index) - 1)
+        if (l_numMoved > 0) do
+            JR.arraycopy(JR.get(this, :objectArray), JR.int32(p_index + 1), JR.get(this, :objectArray), p_index, l_numMoved)
         end
         JR.aset(JR.get(this, :objectArray), JR.preinc(this, :currentIndex, -1), nil)
-        throw({:jreturn, JR.lget(f, :oldValue)})
+        throw({:jreturn, l_oldValue})
     end)
   end
 
@@ -122,31 +116,36 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        if (JR.lget(f, :anyType) == nil) do
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :currentIndex)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                if (JR.aget(JR.get(this, :objectArray), JR.lget(f, :index)) == nil) do
-                    JR.lset(f, :numMoved, JR.int32(JR.int32(JR.get(this, :currentIndex) - JR.lget(f, :index)) - 1))
+        if (p_anyType == nil) do
+            (jloop_n67808 = fn jloop_n67808, l_index ->
+              if (l_index < JR.get(this, :currentIndex)) do
+                if (JR.aget(JR.get(this, :objectArray), l_index) == nil) do
+                    JR.lset(f, :numMoved, JR.int32(JR.int32(JR.get(this, :currentIndex) - l_index) - 1))
                     if (JR.lget(f, :numMoved) > 0) do
-                        JR.arraycopy(JR.get(this, :objectArray), JR.int32(JR.lget(f, :index) + 1), JR.get(this, :objectArray), JR.lget(f, :index), JR.lget(f, :numMoved))
+                        JR.arraycopy(JR.get(this, :objectArray), JR.int32(l_index + 1), JR.get(this, :objectArray), l_index, JR.lget(f, :numMoved))
                     end
                     JR.aset(JR.get(this, :objectArray), JR.preinc(this, :currentIndex, -1), nil)
                     throw({:jreturn, true})
                 end
-            end)
+                jloop_n67808.(jloop_n67808, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n67808.(jloop_n67808, 0))
         else
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :currentIndex)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                if ((JR.lget(f, :anyType) == JR.aget(JR.get(this, :objectArray), JR.lget(f, :index))) || JR.call(JR.lget(f, :anyType), :jm_equals, [JR.aget(JR.get(this, :objectArray), JR.lget(f, :index))])) do
-                    JR.lset(f, :numMoved, JR.int32(JR.int32(JR.get(this, :currentIndex) - JR.lget(f, :index)) - 1))
+            (jloop_n67406 = fn jloop_n67406, l_index ->
+              if (l_index < JR.get(this, :currentIndex)) do
+                if ((p_anyType == JR.aget(JR.get(this, :objectArray), l_index)) || JR.call(p_anyType, :jm_equals, [JR.aget(JR.get(this, :objectArray), l_index)])) do
+                    JR.lset(f, :numMoved, JR.int32(JR.int32(JR.get(this, :currentIndex) - l_index) - 1))
                     if (JR.lget(f, :numMoved) > 0) do
-                        JR.arraycopy(JR.get(this, :objectArray), JR.int32(JR.lget(f, :index) + 1), JR.get(this, :objectArray), JR.lget(f, :index), JR.lget(f, :numMoved))
+                        JR.arraycopy(JR.get(this, :objectArray), JR.int32(l_index + 1), JR.get(this, :objectArray), l_index, JR.lget(f, :numMoved))
                     end
                     JR.aset(JR.get(this, :objectArray), JR.preinc(this, :currentIndex, -1), nil)
                     throw({:jreturn, true})
                 end
-            end)
+                jloop_n67406.(jloop_n67406, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n67406.(jloop_n67406, 0))
         end
         throw({:jreturn, false})
     end)
@@ -158,17 +157,19 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :list, p_list)
         JR.lset(f, :result, true)
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if JR.call(this, :jm_remove, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)])]) do
+        l_size = JR.call(p_list, :jm_size, [])
+        (jloop_n68295 = fn jloop_n68295, l_index ->
+          if (l_index < l_size) do
+            if JR.call(this, :jm_remove, [JR.call(p_list, :jm_get, [l_index])]) do
                 nil
             else
                 JR.lset(f, :result, false)
             end
-        end)
+            jloop_n68295.(jloop_n68295, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68295.(jloop_n68295, 0))
         throw({:jreturn, JR.lget(f, :result)})
     end)
   end
@@ -177,15 +178,16 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_addAll2(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.call(this, :jm_ensureCapacity, [JR.add(JR.get(this, :currentIndex), JR.get(JR.lget(f, :list), :currentIndex))])
-        JR.lset(f, :listSize, JR.get(JR.lget(f, :list), :currentIndex))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :listSize)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :objectArray), JR.postinc(this, :currentIndex, 1), JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-        end)
+      _ = nil
+        JR.call(this, :jm_ensureCapacity, [JR.add(JR.get(this, :currentIndex), JR.get(p_list, :currentIndex))])
+        l_listSize = JR.get(p_list, :currentIndex)
+        (jloop_n68610 = fn jloop_n68610, l_index ->
+          if (l_index < l_listSize) do
+            JR.aset(JR.get(this, :objectArray), JR.postinc(this, :currentIndex, 1), JR.aget(JR.get(p_list, :objectArray), l_index))
+            jloop_n68610.(jloop_n68610, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68610.(jloop_n68610, 0))
         throw({:jreturn, true})
     end)
   end
@@ -194,11 +196,9 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_addAllList(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :newObjectArray, JR.call(JR.lget(f, :list), :jm_toArray, []))
-        throw({:jreturn, JR.call(this, :jm_addAll, [JR.lget(f, :newObjectArray)])})
+      _ = nil
+        l_newObjectArray = JR.call(p_list, :jm_toArray, [])
+        throw({:jreturn, JR.call(this, :jm_addAll, [l_newObjectArray])})
     end)
   end
 
@@ -206,14 +206,12 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_addAll(this, p_newObjectArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newObjectArray, p_newObjectArray)
-        JR.lset(f, :numSize, JR.alength(JR.lget(f, :newObjectArray)))
-        JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentIndex) + JR.lget(f, :numSize))])
-        JR.arraycopy(JR.lget(f, :newObjectArray), 0, JR.get(this, :objectArray), JR.get(this, :currentIndex), JR.lget(f, :numSize))
-        JR.put(this, :currentIndex, JR.int32(JR.get(this, :currentIndex) + JR.lget(f, :numSize)))
-        throw({:jreturn, (JR.lget(f, :numSize) != 0)})
+      _ = nil
+        l_numSize = JR.alength(p_newObjectArray)
+        JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentIndex) + l_numSize)])
+        JR.arraycopy(p_newObjectArray, 0, JR.get(this, :objectArray), JR.get(this, :currentIndex), l_numSize)
+        JR.put(this, :currentIndex, JR.int32(JR.get(this, :currentIndex) + l_numSize))
+        throw({:jreturn, (l_numSize != 0)})
     end)
   end
 
@@ -223,12 +221,11 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :minSize, p_minSize)
-        JR.lset(f, :oldCapacity, JR.alength(JR.get(this, :objectArray)))
-        if (JR.lget(f, :minSize) > JR.lget(f, :oldCapacity)) do
-            JR.lset(f, :newCapacity, JR.int32((Bitwise.bsr((JR.int32(JR.lget(f, :oldCapacity) * 3)), 1)) + 1))
-            if (JR.lget(f, :newCapacity) < JR.lget(f, :minSize)) do
-                JR.lset(f, :newCapacity, JR.lget(f, :minSize))
+        l_oldCapacity = JR.alength(JR.get(this, :objectArray))
+        if (p_minSize > l_oldCapacity) do
+            JR.lset(f, :newCapacity, JR.int32((Bitwise.bsr((JR.int32(l_oldCapacity * 3)), 1)) + 1))
+            if (JR.lget(f, :newCapacity) < p_minSize) do
+                JR.lset(f, :newCapacity, p_minSize)
             end
             JR.put(this, :objectArray, JR.call(JR.get(this, :arrayUtil), :jm_copyOf, [JR.get(this, :objectArray), JR.lget(f, :newCapacity)]))
         end
@@ -239,10 +236,9 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_trimToSize(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :oldCapacity, JR.alength(JR.get(this, :objectArray)))
-        if (JR.get(this, :currentIndex) < JR.lget(f, :oldCapacity)) do
+      _ = nil
+        l_oldCapacity = JR.alength(JR.get(this, :objectArray))
+        if (JR.get(this, :currentIndex) < l_oldCapacity) do
             JR.put(this, :objectArray, JR.call(JR.get(this, :arrayUtil), :jm_copyOf, [JR.get(this, :objectArray), JR.get(this, :currentIndex)]))
         end
     end)
@@ -252,23 +248,27 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_indexOf(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        if (JR.lget(f, :anyType) == nil) do
-            JR.lset(f, :i, 0)
-            JR.jfor(fn -> (JR.lget(f, :i) < JR.get(this, :currentIndex)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-                if (JR.aget(JR.get(this, :objectArray), JR.lget(f, :i)) == nil) do
-                    throw({:jreturn, JR.lget(f, :i)})
+      _ = nil
+        if (p_anyType == nil) do
+            (jloop_n69921 = fn jloop_n69921, l_i ->
+              if (l_i < JR.get(this, :currentIndex)) do
+                if (JR.aget(JR.get(this, :objectArray), l_i) == nil) do
+                    throw({:jreturn, l_i})
                 end
-            end)
+                jloop_n69921.(jloop_n69921, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n69921.(jloop_n69921, 0))
         else
-            JR.lset(f, :i, 0)
-            JR.jfor(fn -> (JR.lget(f, :i) < JR.get(this, :currentIndex)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-                if JR.call(JR.lget(f, :anyType), :jm_equals, [JR.aget(JR.get(this, :objectArray), JR.lget(f, :i))]) do
-                    throw({:jreturn, JR.lget(f, :i)})
+            (jloop_n69772 = fn jloop_n69772, l_i ->
+              if (l_i < JR.get(this, :currentIndex)) do
+                if JR.call(p_anyType, :jm_equals, [JR.aget(JR.get(this, :objectArray), l_i)]) do
+                    throw({:jreturn, l_i})
                 end
-            end)
+                jloop_n69772.(jloop_n69772, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n69772.(jloop_n69772, 0))
         end
         throw({:jreturn, -1})
     end)
@@ -278,23 +278,27 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_lastIndexOf(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        if (JR.lget(f, :anyType) == nil) do
-            JR.lset(f, :i, JR.int32(JR.get(this, :currentIndex) - 1))
-            JR.jfor(fn -> (JR.lget(f, :i) >= 0) end, fn -> JR.lpostinc(f, :i, -1) end, fn ->
-                if (JR.aget(JR.get(this, :objectArray), JR.lget(f, :i)) == nil) do
-                    throw({:jreturn, JR.lget(f, :i)})
+      _ = nil
+        if (p_anyType == nil) do
+            (jloop_n70314 = fn jloop_n70314, l_i ->
+              if (l_i >= 0) do
+                if (JR.aget(JR.get(this, :objectArray), l_i) == nil) do
+                    throw({:jreturn, l_i})
                 end
-            end)
+                jloop_n70314.(jloop_n70314, JR.int32(l_i - 1))
+              end
+            end
+            jloop_n70314.(jloop_n70314, JR.int32(JR.get(this, :currentIndex) - 1)))
         else
-            JR.lset(f, :i, JR.int32(JR.get(this, :currentIndex) - 1))
-            JR.jfor(fn -> (JR.lget(f, :i) >= 0) end, fn -> JR.lpostinc(f, :i, -1) end, fn ->
-                if JR.call(JR.lget(f, :anyType), :jm_equals, [JR.aget(JR.get(this, :objectArray), JR.lget(f, :i))]) do
-                    throw({:jreturn, JR.lget(f, :i)})
+            (jloop_n70156 = fn jloop_n70156, l_i ->
+              if (l_i >= 0) do
+                if JR.call(p_anyType, :jm_equals, [JR.aget(JR.get(this, :objectArray), l_i)]) do
+                    throw({:jreturn, l_i})
                 end
-            end)
+                jloop_n70156.(jloop_n70156, JR.int32(l_i - 1))
+              end
+            end
+            jloop_n70156.(jloop_n70156, JR.int32(JR.get(this, :currentIndex) - 1)))
         end
         throw({:jreturn, -1})
     end)
@@ -304,18 +308,16 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_get(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        if (JR.lget(f, :index) >= JR.get(this, :currentIndex)) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [BasicArrayList.jstatic_SIZE()])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :currentIndex)])
-            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
+      _ = nil
+        if (p_index >= JR.get(this, :currentIndex)) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
+            JR.call(l_stringBuffer, :jm_appendint, [p_index])
+            JR.call(l_stringBuffer, :jm_append, [BasicArrayList.jstatic_SIZE()])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :currentIndex)])
+            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(l_stringBuffer, :jm_toString, []))})
         end
-        throw({:jreturn, JR.aget(JR.get(this, :objectArray), JR.lget(f, :index))})
+        throw({:jreturn, JR.aget(JR.get(this, :objectArray), p_index)})
     end)
   end
 
@@ -323,21 +325,18 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_set(this, p_index, p_element) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :element, p_element)
-        if (JR.lget(f, :index) >= JR.get(this, :currentIndex)) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [BasicArrayList.jstatic_SIZE()])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :currentIndex)])
-            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
+      _ = nil
+        if (p_index >= JR.get(this, :currentIndex)) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)])
+            JR.call(l_stringBuffer, :jm_appendint, [p_index])
+            JR.call(l_stringBuffer, :jm_append, [BasicArrayList.jstatic_SIZE()])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :currentIndex)])
+            throw({:jexception, JR.exception("IndexOutOfBoundsException", JR.call(l_stringBuffer, :jm_toString, []))})
         end
-        JR.lset(f, :oldValue, JR.aget(JR.get(this, :objectArray), JR.lget(f, :index)))
-        JR.aset(JR.get(this, :objectArray), JR.lget(f, :index), JR.lget(f, :element))
-        throw({:jreturn, JR.lget(f, :oldValue)})
+        l_oldValue = JR.aget(JR.get(this, :objectArray), p_index)
+        JR.aset(JR.get(this, :objectArray), p_index, p_element)
+        throw({:jreturn, l_oldValue})
     end)
   end
 
@@ -345,72 +344,55 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :i, 0)
-        JR.jfor(fn -> (JR.lget(f, :i) < JR.get(this, :currentIndex)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-            JR.aset(JR.get(this, :objectArray), JR.lget(f, :i), nil)
-        end)
+      _ = nil
+        (jloop_n71356 = fn jloop_n71356, l_i ->
+          if (l_i < JR.get(this, :currentIndex)) do
+            JR.aset(JR.get(this, :objectArray), l_i, nil)
+            jloop_n71356.(jloop_n71356, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n71356.(jloop_n71356, 0))
         JR.put(this, :currentIndex, 0)
     end)
   end
 
 
   def jm_size(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :currentIndex)})
-    end)
+    _ = this
+    JR.get(this, :currentIndex)
   end
 
 
   def jm_isEmpty(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (JR.get(this, :currentIndex) == 0)})
-    end)
+    _ = this
+    (JR.get(this, :currentIndex) == 0)
   end
 
 
   def jm_contains(this, p_anyType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, (JR.call(this, :jm_indexOf, [JR.lget(f, :anyType)]) >= 0)})
-    end)
+    _ = this
+    (JR.call(this, :jm_indexOf, [p_anyType]) >= 0)
   end
 
 
   def jm_toArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :arrayUtil), :jm_copyOf, [JR.get(this, :objectArray), JR.get(this, :currentIndex)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :arrayUtil), :jm_copyOf, [JR.get(this, :objectArray), JR.get(this, :currentIndex)])
   end
 
 
   def jm_toArrayType(this, p_objectArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :objectArray, p_objectArray)
-        if (JR.alength(JR.lget(f, :objectArray)) < JR.get(this, :currentIndex)) do
-            throw({:jreturn, JR.call(JR.get(this, :arrayUtil), :jm_copyOfType, [JR.get(this, :objectArray), JR.get(this, :currentIndex), JR.class_name(JR.lget(f, :objectArray))])})
+      _ = nil
+        if (JR.alength(p_objectArray) < JR.get(this, :currentIndex)) do
+            throw({:jreturn, JR.call(JR.get(this, :arrayUtil), :jm_copyOfType, [JR.get(this, :objectArray), JR.get(this, :currentIndex), JR.class_name(p_objectArray)])})
         end
-        JR.arraycopy(JR.get(this, :objectArray), 0, JR.lget(f, :objectArray), 0, JR.get(this, :currentIndex))
-        if (JR.alength(JR.lget(f, :objectArray)) > JR.get(this, :currentIndex)) do
-            JR.aset(JR.lget(f, :objectArray), JR.get(this, :currentIndex), nil)
+        JR.arraycopy(JR.get(this, :objectArray), 0, p_objectArray, 0, JR.get(this, :currentIndex))
+        if (JR.alength(p_objectArray) > JR.get(this, :currentIndex)) do
+            JR.aset(p_objectArray, JR.get(this, :currentIndex), nil)
         end
-        throw({:jreturn, JR.lget(f, :objectArray)})
+        throw({:jreturn, p_objectArray})
     end)
   end
 
@@ -420,15 +402,18 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :size, JR.call(this, :jm_size, []))
-        JR.lset(f, :list, BasicArrayListS.jnew(JR.lget(f, :size)))
+        l_size = JR.call(this, :jm_size, [])
+        l_list = BasicArrayListS.jnew(l_size)
         JR.lset(f, :anyType, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :anyType, JR.aget(JR.get(this, :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :anyType)])
-        end)
-        throw({:jreturn, JR.lget(f, :list)})
+        (jloop_n72295 = fn jloop_n72295, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :anyType, JR.aget(JR.get(this, :objectArray), l_index))
+            JR.call(l_list, :jm_add, [JR.lget(f, :anyType)])
+            jloop_n72295.(jloop_n72295, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72295.(jloop_n72295, 0))
+        throw({:jreturn, l_list})
     end)
   end
 
@@ -436,16 +421,18 @@ def jstatic_SIZE(), do: JR.static_get(__MODULE__, :SIZE, fn -> ", Size: " end)
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :COMMA_SEP, JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP))
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :currentIndex)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.aget(JR.get(this, :objectArray), JR.lget(f, :index)), :jm_toString, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :COMMA_SEP)])
-        end)
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_COMMA_SEP = JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)
+        l_stringBuffer = StringMaker.jnew()
+        (jloop_n72597 = fn jloop_n72597, l_index ->
+          if (l_index < JR.get(this, :currentIndex)) do
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.aget(JR.get(this, :objectArray), l_index), :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [l_COMMA_SEP])
+            jloop_n72597.(jloop_n72597, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72597.(jloop_n72597, 0))
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

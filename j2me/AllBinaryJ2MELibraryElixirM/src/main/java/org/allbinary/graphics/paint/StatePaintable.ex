@@ -18,6 +18,8 @@ defmodule StatePaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [StateControlledInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -54,9 +56,7 @@ defmodule StatePaintable do
   def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :state, p_state)
+      _ = nil
         nil
     end)
   end

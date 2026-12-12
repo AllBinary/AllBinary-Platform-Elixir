@@ -17,6 +17,8 @@ defmodule CombatBaseBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_COMBAT_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COMBAT_BEHAVIOR, fn -> CombatBaseBehavior.jnew(DamageableBaseBehavior.jm_getInstance(), DestroyableBaseBehavior.jm_getInstance()) end)
@@ -51,53 +53,37 @@ def jstatic_NULL_COMBAT_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_COMBAT_B
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :damageableBaseBehavior, p_damageableBaseBehavior)
-      JR.lset(f, :destroyableBaseBehavior, p_destroyableBaseBehavior)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :damageableBaseBehavior, JR.lget(f, :damageableBaseBehavior))
-        JR.put(this, :destroyableBaseBehavior, JR.lget(f, :destroyableBaseBehavior))
+        JR.put(this, :damageableBaseBehavior, p_damageableBaseBehavior)
+        JR.put(this, :destroyableBaseBehavior, p_destroyableBaseBehavior)
     end)
   end
 
 
   def jm_getDamageableBaseBehavior(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :damageableBaseBehavior)})
-    end)
+    _ = this
+    JR.get(this, :damageableBaseBehavior)
   end
 
 
   def jm_getDestroyableBaseBehavior(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :destroyableBaseBehavior)})
-    end)
+    _ = this
+    JR.get(this, :destroyableBaseBehavior)
   end
 
 
   def jm_isReadyForExplosion(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :readyForExplosion)})
-    end)
+    _ = this
+    JR.get(this, :readyForExplosion)
   end
 
 
   def jm_setReadyForExplosion(this, p_readyForExplosion) when is_boolean(p_readyForExplosion) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :readyForExplosion, p_readyForExplosion)
-        JR.put(this, :readyForExplosion, JR.lget(f, :readyForExplosion))
+      _ = nil
+        JR.put(this, :readyForExplosion, p_readyForExplosion)
     end)
   end
 end

@@ -17,6 +17,8 @@ defmodule OpenGLImageFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_OPENGL_IMAGE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_OPENGL_IMAGE_FACTORY, fn -> OpenGLImageFactory.jnew() end)
@@ -49,11 +51,7 @@ def jstatic_NULL_OPENGL_IMAGE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_OPE
   def jm_getInstance(this, p_image, p_bitmapFactory, p_textureFactory) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :bitmapFactory, p_bitmapFactory)
-      JR.lset(f, :textureFactory, p_textureFactory)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

@@ -18,6 +18,9 @@ defmodule SpecialAnimation do
 
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [SpecialAnimationInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIAL_ANIMATION, fn -> SpecialAnimation.jnew(IndexedAnimationBehavior.jnew(1, 250)) end)
@@ -37,11 +40,7 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SpecialAnimation.jstatic_NULL_SPECIAL_ANIMATION()})
-    end)
+    SpecialAnimation.jstatic_NULL_SPECIAL_ANIMATION()
   end
 
 
@@ -55,8 +54,7 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
+        IndexedAnimation.jinit(this, p_animationBehavior)
         SpecialAnimation.jinitfields(this)
     end)
   end
@@ -65,10 +63,9 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :indexedAnimationBehavior, (JR.get(this, :animationBehaviorP)))
-        JR.postinc(JR.lget(f, :indexedAnimationBehavior), :loopIndex, 1)
+      _ = nil
+        l_indexedAnimationBehavior = (JR.get(this, :animationBehaviorP))
+        JR.postinc(l_indexedAnimationBehavior, :loopIndex, 1)
     end)
   end
 
@@ -76,28 +73,22 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
   def jm_setLastFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isComplete(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -106,8 +97,7 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -116,8 +106,7 @@ def jstatic_NULL_SPECIAL_ANIMATION(), do: JR.static_get(__MODULE__, :NULL_SPECIA
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

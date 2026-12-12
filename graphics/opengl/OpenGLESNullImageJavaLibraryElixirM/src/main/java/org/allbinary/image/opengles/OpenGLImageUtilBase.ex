@@ -17,6 +17,8 @@ defmodule OpenGLImageUtilBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_createImage), do: String
   def jparam_type(:jm_createImageFromInputStream), do: J.InputStream
   def jparam_type(_), do: nil
@@ -49,11 +51,7 @@ defmodule OpenGLImageUtilBase do
   def jm_paint(this, p_alphaBitmap, p_originalBitmap, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :alphaBitmap, p_alphaBitmap)
-      JR.lset(f, :originalBitmap, p_originalBitmap)
-      JR.lset(f, :index, p_index)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -62,12 +60,7 @@ defmodule OpenGLImageUtilBase do
   def jm_paint(this, p_colorBitmap, p_originalBitmap, p_alpha, p_basicColor) when is_integer(p_alpha) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :colorBitmap, p_colorBitmap)
-      JR.lset(f, :originalBitmap, p_originalBitmap)
-      JR.lset(f, :alpha, p_alpha)
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -76,9 +69,7 @@ defmodule OpenGLImageUtilBase do
   def jm_createImage(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -87,9 +78,7 @@ defmodule OpenGLImageUtilBase do
   def jm_createImageFromInputStream(this, p_inputStream) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputStream, p_inputStream)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

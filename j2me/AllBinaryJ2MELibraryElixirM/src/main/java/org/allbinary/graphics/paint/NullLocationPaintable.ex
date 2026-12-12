@@ -17,6 +17,9 @@ defmodule NullLocationPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LocationPaintable
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> NullLocationPaintable.jnew() end)
@@ -47,11 +50,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> NullLoc
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullLocationPaintable.jstatic_instanceC()})
-    end)
+    NullLocationPaintable.jstatic_instanceC()
   end
 end
 

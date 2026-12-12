@@ -18,6 +18,9 @@ defmodule NullAIFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_AI(), do: JR.static_get(__MODULE__, :NULL_AI, fn -> NullAI.jnew() end)
@@ -48,24 +51,13 @@ def jstatic_NULL_AI(), do: JR.static_get(__MODULE__, :NULL_AI, fn -> NullAI.jnew
 
 
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        throw({:jreturn, NullAIFactory.jstatic_NULL_AI()})
-    end)
+    _ = this
+    NullAIFactory.jstatic_NULL_AI()
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullAIFactory.jstatic_NULL_AI()})
-    end)
+    NullAIFactory.jstatic_NULL_AI()
   end
 end
 

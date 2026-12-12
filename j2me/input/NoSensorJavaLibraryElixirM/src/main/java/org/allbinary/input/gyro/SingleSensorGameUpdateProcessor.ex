@@ -17,8 +17,10 @@ defmodule SingleSensorGameUpdateProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SensorGameUpdateProcessor
-  def jparam_type(:jm_process), do: Any
-  def jparam_type(:jm_sendNotifications), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_process), do: JObject
+  def jparam_type(:jm_sendNotifications), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -49,9 +51,7 @@ defmodule SingleSensorGameUpdateProcessor do
   def jm_process(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         nil
     end)
   end
@@ -60,9 +60,7 @@ defmodule SingleSensorGameUpdateProcessor do
   def jm_sendNotifications(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         nil
     end)
   end

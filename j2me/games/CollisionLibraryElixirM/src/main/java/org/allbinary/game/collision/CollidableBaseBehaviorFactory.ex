@@ -18,6 +18,8 @@ defmodule CollidableBaseBehaviorFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CollidableBaseBehaviorFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,8 +50,7 @@ defmodule CollidableBaseBehaviorFactory do
   def jm_createBehavior(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

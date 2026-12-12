@@ -17,6 +17,9 @@ defmodule NoDecimalTrigTable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimalTrigTable.jnew() end)
@@ -46,11 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoDecimalTrigTable.jstatic_instance()})
-    end)
+    NoDecimalTrigTable.jstatic_instance()
   end
 
 
@@ -66,11 +65,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :TOTAL_ANGLE, JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)))
-        JR.lset(f, :MAX_VALUE, (J.Integer.jstatic_MAX_VALUE()))
-        JR.put(this, :noDecimalSin, JR.anew(JR.lget(f, :TOTAL_ANGLE), 0, "J"))
-        JR.put(this, :noDecimalCos, JR.anew(JR.lget(f, :TOTAL_ANGLE), 0, "J"))
-        JR.put(this, :noDecimalTan, JR.anew(JR.int32(JR.lget(f, :TOTAL_ANGLE) + 1), 0, "J"))
+        l_TOTAL_ANGLE = JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE))
+        l_MAX_VALUE = (J.Integer.jstatic_MAX_VALUE())
+        JR.put(this, :noDecimalSin, JR.anew(l_TOTAL_ANGLE, 0, "J"))
+        JR.put(this, :noDecimalCos, JR.anew(l_TOTAL_ANGLE, 0, "J"))
+        JR.put(this, :noDecimalTan, JR.anew(JR.int32(l_TOTAL_ANGLE + 1), 0, "J"))
         JR.aset(JR.get(this, :noDecimalSin), 0, 0)
         JR.aset(JR.get(this, :noDecimalSin), 1, 174)
         JR.aset(JR.get(this, :noDecimalSin), 2, 348)
@@ -881,7 +880,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
         JR.aset(JR.get(this, :noDecimalTan), 87, 190811)
         JR.aset(JR.get(this, :noDecimalTan), 88, 286362)
         JR.aset(JR.get(this, :noDecimalTan), 89, 572899)
-        JR.aset(JR.get(this, :noDecimalTan), 90, JR.lget(f, :MAX_VALUE))
+        JR.aset(JR.get(this, :noDecimalTan), 90, l_MAX_VALUE)
         JR.aset(JR.get(this, :noDecimalTan), 91, -572899)
         JR.aset(JR.get(this, :noDecimalTan), 92, -286362)
         JR.aset(JR.get(this, :noDecimalTan), 93, -190811)
@@ -1061,7 +1060,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
         JR.aset(JR.get(this, :noDecimalTan), 267, 190811)
         JR.aset(JR.get(this, :noDecimalTan), 268, 286362)
         JR.aset(JR.get(this, :noDecimalTan), 269, 572899)
-        JR.aset(JR.get(this, :noDecimalTan), 270, JR.lget(f, :MAX_VALUE))
+        JR.aset(JR.get(this, :noDecimalTan), 270, l_MAX_VALUE)
         JR.aset(JR.get(this, :noDecimalTan), 271, -572899)
         JR.aset(JR.get(this, :noDecimalTan), 272, -286362)
         JR.aset(JR.get(this, :noDecimalTan), 273, -190811)
@@ -1157,35 +1156,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
 
 
   def jm_sin(this, p_angle) when is_integer(p_angle) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        throw({:jreturn, JR.aget(JR.get(this, :noDecimalSin), JR.lget(f, :angle))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :noDecimalSin), p_angle)
   end
 
 
   def jm_cos(this, p_angle) when is_integer(p_angle) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        throw({:jreturn, JR.aget(JR.get(this, :noDecimalCos), JR.lget(f, :angle))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :noDecimalCos), p_angle)
   end
 
 
   def jm_tan(this, p_angle) when is_integer(p_angle) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        throw({:jreturn, JR.aget(JR.get(this, :noDecimalTan), JR.lget(f, :angle))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :noDecimalTan), p_angle)
   end
 
 
@@ -1194,75 +1178,85 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.lset(f, :MAX_VALUE, (J.Integer.jstatic_MAX_VALUE()))
-        JR.lset(f, :MIN_VALUE, (J.Integer.jstatic_MIN_VALUE()))
-        JR.lset(f, :ratio, (JR.int64(JR.lget(f, :MAX_VALUE) - 1)))
-        if (JR.lget(f, :dy) != 0) do
-            JR.lset(f, :dxl, (JR.lget(f, :dx)))
-            JR.lset(f, :ratio, div(JR.int64(JR.get(this, :SCALE) * JR.lget(f, :dxl)), JR.lget(f, :dy)))
-            if ((JR.lget(f, :dx) <= 0) && (JR.lget(f, :dy) < 0)) do
+        l_MAX_VALUE = (J.Integer.jstatic_MAX_VALUE())
+        l_MIN_VALUE = (J.Integer.jstatic_MIN_VALUE())
+        JR.lset(f, :ratio, (JR.int64(l_MAX_VALUE - 1)))
+        if (p_dy != 0) do
+            l_dxl = (p_dx)
+            JR.lset(f, :ratio, div(JR.int64(JR.get(this, :SCALE) * l_dxl), p_dy))
+            if ((p_dx <= 0) && (p_dy < 0)) do
                 JR.lset(f, :ratio, JR.call(JR.get(this, :mathUtil), :jm_abslong, [JR.lget(f, :ratio)]))
             end
         end
-        if (((JR.lget(f, :dx) >= 0) && (JR.lget(f, :dy) < 0))) do
-            JR.lset(f, :index, 180)
-            JR.jfor(fn -> (JR.lget(f, :index) > 90) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                if (JR.lget(f, :ratio) <= JR.aget(JR.get(this, :noDecimalTan), JR.lget(f, :index))) do
-                    if (JR.lget(f, :ratio) > JR.aget(JR.get(this, :noDecimalTan), JR.int32(JR.lget(f, :index) - 1))) do
-                        throw({:jreturn, (JR.int16(JR.lget(f, :index)))})
+        if (((p_dx >= 0) && (p_dy < 0))) do
+            (jloop_n105338 = fn jloop_n105338, l_index ->
+              if (l_index > 90) do
+                if (JR.lget(f, :ratio) <= JR.aget(JR.get(this, :noDecimalTan), l_index)) do
+                    if (JR.lget(f, :ratio) > JR.aget(JR.get(this, :noDecimalTan), JR.int32(l_index - 1))) do
+                        throw({:jreturn, (JR.int16(l_index))})
                     else
-                        if ((JR.aget(JR.get(this, :noDecimalTan), JR.int32(JR.lget(f, :index) - 1)) == JR.lget(f, :MAX_VALUE)) && (JR.lget(f, :ratio) > JR.lget(f, :MIN_VALUE))) do
-                        throw({:jreturn, (JR.int16(JR.lget(f, :index)))})
+                        if ((JR.aget(JR.get(this, :noDecimalTan), JR.int32(l_index - 1)) == l_MAX_VALUE) && (JR.lget(f, :ratio) > l_MIN_VALUE)) do
+                        throw({:jreturn, (JR.int16(l_index))})
                     end
                     end
                 end
-            end)
+                jloop_n105338.(jloop_n105338, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n105338.(jloop_n105338, 180))
         else
-            if (((JR.lget(f, :dx) < 0) && (JR.lget(f, :dy) <= 0))) do
-            JR.lset(f, :index, 270)
-            JR.jfor(fn -> (JR.lget(f, :index) > 180) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                if ((JR.lget(f, :ratio) < JR.aget(JR.get(this, :noDecimalTan), JR.lget(f, :index))) && (JR.lget(f, :ratio) >= JR.aget(JR.get(this, :noDecimalTan), JR.int32(JR.lget(f, :index) - 1)))) do
-                    throw({:jreturn, (JR.int16(JR.lget(f, :index)))})
+            if (((p_dx < 0) && (p_dy <= 0))) do
+            (jloop_n105135 = fn jloop_n105135, l_index ->
+              if (l_index > 180) do
+                if ((JR.lget(f, :ratio) < JR.aget(JR.get(this, :noDecimalTan), l_index)) && (JR.lget(f, :ratio) >= JR.aget(JR.get(this, :noDecimalTan), JR.int32(l_index - 1)))) do
+                    throw({:jreturn, (JR.int16(l_index))})
                 end
-            end)
+                jloop_n105135.(jloop_n105135, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n105135.(jloop_n105135, 270))
         else
-            if (((JR.lget(f, :dx) < 0) && (JR.lget(f, :dy) > 0))) do
-            JR.lset(f, :index, (JR.int32(JR.alength(JR.get(this, :noDecimalTan)) - 1)))
-            JR.jfor(fn -> (JR.lget(f, :index) > 270) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                if (JR.lget(f, :ratio) < JR.aget(JR.get(this, :noDecimalTan), JR.lget(f, :index))) do
-                    if (JR.lget(f, :ratio) >= JR.aget(JR.get(this, :noDecimalTan), JR.int32(JR.lget(f, :index) - 1))) do
-                        throw({:jreturn, (JR.int16(JR.lget(f, :index)))})
+            if (((p_dx < 0) && (p_dy > 0))) do
+            (jloop_n104792 = fn jloop_n104792, l_index ->
+              if (l_index > 270) do
+                if (JR.lget(f, :ratio) < JR.aget(JR.get(this, :noDecimalTan), l_index)) do
+                    if (JR.lget(f, :ratio) >= JR.aget(JR.get(this, :noDecimalTan), JR.int32(l_index - 1))) do
+                        throw({:jreturn, (JR.int16(l_index))})
                     else
-                        if ((JR.aget(JR.get(this, :noDecimalTan), JR.int32(JR.lget(f, :index) - 1)) == JR.lget(f, :MAX_VALUE)) && (JR.lget(f, :ratio) >= JR.lget(f, :MIN_VALUE))) do
-                        throw({:jreturn, (JR.int16(JR.lget(f, :index)))})
+                        if ((JR.aget(JR.get(this, :noDecimalTan), JR.int32(l_index - 1)) == l_MAX_VALUE) && (JR.lget(f, :ratio) >= l_MIN_VALUE)) do
+                        throw({:jreturn, (JR.int16(l_index))})
                     end
                     end
                 end
-            end)
+                jloop_n104792.(jloop_n104792, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n104792.(jloop_n104792, (JR.int32(JR.alength(JR.get(this, :noDecimalTan)) - 1))))
         else
-            if (((JR.lget(f, :dx) >= 0) && (JR.lget(f, :dy) >= 0))) do
-            JR.lset(f, :index, 90)
-            JR.jfor(fn -> (JR.lget(f, :index) > 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                if ((JR.lget(f, :ratio) < JR.aget(JR.get(this, :noDecimalTan), JR.lget(f, :index))) && (JR.lget(f, :ratio) >= JR.aget(JR.get(this, :noDecimalTan), JR.int32(JR.lget(f, :index) - 1)))) do
-                    throw({:jreturn, (JR.int16(JR.lget(f, :index)))})
+            if (((p_dx >= 0) && (p_dy >= 0))) do
+            (jloop_n104589 = fn jloop_n104589, l_index ->
+              if (l_index > 0) do
+                if ((JR.lget(f, :ratio) < JR.aget(JR.get(this, :noDecimalTan), l_index)) && (JR.lget(f, :ratio) >= JR.aget(JR.get(this, :noDecimalTan), JR.int32(l_index - 1)))) do
+                    throw({:jreturn, (JR.int16(l_index))})
                 end
-            end)
+                jloop_n104589.(jloop_n104589, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n104589.(jloop_n104589, 90))
         end
         end
         end
         end
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Invalid Ratio: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.lget(f, :ratio)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :dx)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :dy)])
-        throw({:jexception, JR.exception("Exception", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Invalid Ratio: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.lget(f, :ratio)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_dx])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_dy])
+        throw({:jexception, JR.exception("Exception", JR.call(l_stringBuffer, :jm_toString, []))})
     end)
   end
 
@@ -1272,42 +1266,44 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoDecimal
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :screenX, p_screenX)
-      JR.lset(f, :screenY, p_screenY)
-      JR.lset(f, :targetX, p_targetX)
-      JR.lset(f, :targetY, p_targetY)
-        JR.lset(f, :METHOD_NAME, "antiTanDebug")
-        JR.lset(f, :TARGET_ANGLE, " Targeting angle: ")
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, ["screenX: "]), :jm_appendint, [JR.lget(f, :screenX)]), :jm_append, [" screenY: "]), :jm_appendint, [JR.lget(f, :screenY)]), :jm_append, [" targetX: "]), :jm_appendint, [JR.lget(f, :targetX)]), :jm_append, [" targetY: "]), :jm_appendint, [JR.lget(f, :targetY)]), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
-        JR.lset(f, :targetX2, -JR.lget(f, :targetX))
-        JR.lset(f, :targetY2, -JR.lget(f, :targetY))
-        JR.lset(f, :screenX2, -JR.lget(f, :screenX))
-        JR.lset(f, :screenY2, -JR.lget(f, :screenY))
-        JR.lset(f, :dx, JR.anew(4, 0, "I"))
-        JR.aset(JR.lget(f, :dx), 0, (JR.int32(JR.lget(f, :screenX) - JR.lget(f, :targetX))))
-        JR.aset(JR.lget(f, :dx), 1, (JR.int32(JR.lget(f, :screenX) - JR.lget(f, :targetX2))))
-        JR.aset(JR.lget(f, :dx), 2, (JR.int32(JR.lget(f, :screenX2) - JR.lget(f, :targetX))))
-        JR.aset(JR.lget(f, :dx), 3, (JR.int32(JR.lget(f, :screenX2) - JR.lget(f, :targetX2))))
-        JR.lset(f, :dy, JR.anew(4, 0, "I"))
-        JR.aset(JR.lget(f, :dy), 0, (JR.int32(JR.lget(f, :screenY) - JR.lget(f, :targetY))))
-        JR.aset(JR.lget(f, :dy), 1, (JR.int32(JR.lget(f, :screenY) - JR.lget(f, :targetY2))))
-        JR.aset(JR.lget(f, :dy), 2, (JR.int32(JR.lget(f, :screenY2) - JR.lget(f, :targetY))))
-        JR.aset(JR.lget(f, :dy), 3, (JR.int32(JR.lget(f, :screenY2) - JR.lget(f, :targetY2))))
+        l_METHOD_NAME = "antiTanDebug"
+        l_TARGET_ANGLE = " Targeting angle: "
+        l_stringMaker = StringMaker.jnew()
+        PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, ["screenX: "]), :jm_appendint, [p_screenX]), :jm_append, [" screenY: "]), :jm_appendint, [p_screenY]), :jm_append, [" targetX: "]), :jm_appendint, [p_targetX]), :jm_append, [" targetY: "]), :jm_appendint, [p_targetY]), :jm_toString, []), this, l_METHOD_NAME)
+        l_targetX2 = -p_targetX
+        l_targetY2 = -p_targetY
+        l_screenX2 = -p_screenX
+        l_screenY2 = -p_screenY
+        l_dx = JR.anew(4, 0, "I")
+        JR.aset(l_dx, 0, (JR.int32(p_screenX - p_targetX)))
+        JR.aset(l_dx, 1, (JR.int32(p_screenX - l_targetX2)))
+        JR.aset(l_dx, 2, (JR.int32(l_screenX2 - p_targetX)))
+        JR.aset(l_dx, 3, (JR.int32(l_screenX2 - l_targetX2)))
+        l_dy = JR.anew(4, 0, "I")
+        JR.aset(l_dy, 0, (JR.int32(p_screenY - p_targetY)))
+        JR.aset(l_dy, 1, (JR.int32(p_screenY - l_targetY2)))
+        JR.aset(l_dy, 2, (JR.int32(l_screenY2 - p_targetY)))
+        JR.aset(l_dy, 3, (JR.int32(l_screenY2 - l_targetY2)))
         JR.lset(f, :angleOfTarget, 0)
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
+        l_angleFactory = AngleFactory.jm_getInstance()
         JR.lset(f, :angle, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :dx))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :index2, 0)
-            JR.jfor(fn -> (JR.lget(f, :index2) < JR.alength(JR.lget(f, :dy))) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                JR.lset(f, :angleOfTarget, JR.call(this, :jm_antiTan, [JR.aget(JR.lget(f, :dx), JR.lget(f, :index)), JR.aget(JR.lget(f, :dy), JR.lget(f, :index2))]))
-                JR.lset(f, :angle, JR.call(JR.lget(f, :angleFactory), :jm_getAt, [JR.int32(JR.lget(f, :angleOfTarget))]))
-                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)]), :jm_appendint, [JR.lget(f, :index)]), :jm_append, [" index2: "]), :jm_appendint, [JR.lget(f, :index2)]), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)]), :jm_appendint, [JR.aget(JR.lget(f, :dx), JR.lget(f, :index))]), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DY_LABEL)]), :jm_appendint, [JR.aget(JR.lget(f, :dy), JR.lget(f, :index2))]), :jm_append, [JR.lget(f, :TARGET_ANGLE)]), :jm_appendshort, [JR.lget(f, :angleOfTarget)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :EQUALS)]), :jm_appendshort, [JR.int16(JR.call(JR.lget(f, :angle), :jm_getValue, []))]), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
-            end)
-        end)
-        JR.lset(f, :angleOfTarget, JR.call(this, :jm_antiTan, [JR.aget(JR.lget(f, :dx), 0), JR.aget(JR.lget(f, :dy), 0)]))
+        (jloop_n107196 = fn jloop_n107196, l_index ->
+          if (l_index < JR.alength(l_dx)) do
+            (jloop_n107204 = fn jloop_n107204, l_index2 ->
+              if (l_index2 < JR.alength(l_dy)) do
+                JR.lset(f, :angleOfTarget, JR.call(this, :jm_antiTan, [JR.aget(l_dx, l_index), JR.aget(l_dy, l_index2)]))
+                JR.lset(f, :angle, JR.call(l_angleFactory, :jm_getAt, [JR.int32(JR.lget(f, :angleOfTarget))]))
+                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)]), :jm_appendint, [l_index]), :jm_append, [" index2: "]), :jm_appendint, [l_index2]), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)]), :jm_appendint, [JR.aget(l_dx, l_index)]), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DY_LABEL)]), :jm_appendint, [JR.aget(l_dy, l_index2)]), :jm_append, [l_TARGET_ANGLE]), :jm_appendshort, [JR.lget(f, :angleOfTarget)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :EQUALS)]), :jm_appendshort, [JR.int16(JR.call(JR.lget(f, :angle), :jm_getValue, []))]), :jm_toString, []), this, l_METHOD_NAME)
+                jloop_n107204.(jloop_n107204, JR.int32(l_index2 + 1))
+              end
+            end
+            jloop_n107204.(jloop_n107204, 0))
+            jloop_n107196.(jloop_n107196, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n107196.(jloop_n107196, 0))
+        JR.lset(f, :angleOfTarget, JR.call(this, :jm_antiTan, [JR.aget(l_dx, 0), JR.aget(l_dy, 0)]))
         throw({:jreturn, JR.lget(f, :angleOfTarget)})
     end)
   end

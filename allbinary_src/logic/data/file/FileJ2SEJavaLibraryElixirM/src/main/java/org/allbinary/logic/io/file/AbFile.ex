@@ -18,12 +18,19 @@ defmodule AbFile do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AbFileInterface]
+  def jstatic_method?(:jm_createAbFileWithChild, 2), do: true
+  def jstatic_method?(:jm_createAbFile, 1), do: true
+  def jstatic_method?(:jm_createAbFilePathAndName, 2), do: true
+  def jstatic_method?(:jm_createAbFileFromAbPath, 1), do: true
+  def jstatic_method?(:jm_createAbFileFromRawPath, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_listWithFilter), do: FilenameFilter
   def jparam_type(:jm_listFilesFileNameFilter), do: FilenameFilter
   def jparam_type(:jm_listFilesFileFilter), do: FileFilter
   def jparam_type(:jm_renameTo), do: AbFile
   def jparam_type(:jm_compareTo), do: J.File
-  def jparam_type(:jm_equals), do: Any
+  def jparam_type(:jm_equals), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.jm_createAbFileFromRawPath(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) end)
@@ -45,54 +52,27 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
 
 
   def jm_createAbFileWithChild(p_file, p_childPathName) when (is_binary(p_childPathName) or is_nil(p_childPathName)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-      JR.lset(f, :childPathName, p_childPathName)
-        throw({:jreturn, AbFile.jnew(J.File.jnew(JR.call(JR.lget(f, :file), :jm_getFile, []), JR.lget(f, :childPathName)))})
-    end)
+    AbFile.jnew(J.File.jnew(JR.call(p_file, :jm_getFile, []), p_childPathName))
   end
 
 
   def jm_createAbFile(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filePath, p_filePath)
-        throw({:jreturn, AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(JR.lget(f, :filePath), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, [])))})
-    end)
+    AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(p_filePath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, [])))
   end
 
 
   def jm_createAbFilePathAndName(p_filePath, p_fileName) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filePath, p_filePath)
-      JR.lset(f, :fileName, p_fileName)
-        throw({:jreturn, AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(JR.lget(f, :filePath), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, []), JR.lget(f, :fileName)))})
-    end)
+    AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(p_filePath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, []), p_fileName))
   end
 
 
   def jm_createAbFileFromAbPath(p_abPath) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abPath, p_abPath)
-        throw({:jreturn, AbFile.jnew(J.File.jnew(JR.call(JR.lget(f, :abPath), :jm_toFileSystemString, [])))})
-    end)
+    AbFile.jnew(J.File.jnew(JR.call(p_abPath, :jm_toFileSystemString, [])))
   end
 
 
   def jm_createAbFileFromRawPath(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filePath, p_filePath)
-        throw({:jreturn, AbFile.jnew(J.File.jnew(JR.lget(f, :filePath)))})
-    end)
+    AbFile.jnew(J.File.jnew(p_filePath))
   end
 
 
@@ -106,487 +86,289 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :file, p_file)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :file, JR.lget(f, :file))
+        JR.put(this, :file, p_file)
     end)
   end
 
 
   def jm_getFile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :file)})
-    end)
+    _ = this
+    JR.get(this, :file)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getName, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getName, [])
   end
 
 
   def jm_getParent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getParent, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getParent, [])
   end
 
 
   def jm_getParentFile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getParentFile, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getParentFile, [])
   end
 
 
   def jm_getPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getPath, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getPath, [])
   end
 
 
   def jm_isAbsolute(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_isAbsolute, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isAbsolute, [])
   end
 
 
   def jm_getAbsolutePath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getAbsolutePath, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getAbsolutePath, [])
   end
 
 
   def jm_getAbsoluteFile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getAbsoluteFile, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getAbsoluteFile, [])
   end
 
 
   def jm_getCanonicalPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getCanonicalPath, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getCanonicalPath, [])
   end
 
 
   def jm_getCanonicalFile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getCanonicalFile, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getCanonicalFile, [])
   end
 
 
   def jm_toURI(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_toURI, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_toURI, [])
   end
 
 
   def jm_canRead(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_canRead, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_canRead, [])
   end
 
 
   def jm_canWrite(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_canWrite, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_canWrite, [])
   end
 
 
   def jm_exists(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_exists, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_exists, [])
   end
 
 
   def jm_isDirectory(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_isDirectory, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isDirectory, [])
   end
 
 
   def jm_isFile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_isFile, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isFile, [])
   end
 
 
   def jm_isHidden(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_isHidden, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isHidden, [])
   end
 
 
   def jm_lastModified(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_lastModified, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_lastModified, [])
   end
 
 
   def jm_length(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_length, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_length, [])
   end
 
 
   def jm_createNewFile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_createNewFile, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_createNewFile, [])
   end
 
 
   def jm_delete(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_delete, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_delete, [])
   end
 
 
   def jm_deleteOnExit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :file), :jm_deleteOnExit, [])
     end)
   end
 
 
   def jm_list(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_list, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_list, [])
   end
 
 
   def jm_listWithFilter(this, p_filter) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filter, p_filter)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_list, [JR.lget(f, :filter)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_list, [p_filter])
   end
 
 
   def jm_listFiles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_listFiles, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_listFiles, [])
   end
 
 
   def jm_listFilesFileNameFilter(this, p_filter) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filter, p_filter)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_listFiles, [JR.lget(f, :filter)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_listFiles, [p_filter])
   end
 
 
   def jm_listFilesFileFilter(this, p_filter) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :filter, p_filter)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_listFiles, [JR.lget(f, :filter)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_listFiles, [p_filter])
   end
 
 
   def jm_mkdir(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_mkdir, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_mkdir, [])
   end
 
 
   def jm_mkdirs(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_mkdirs, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_mkdirs, [])
   end
 
 
   def jm_renameTo(this, p_dest) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dest, p_dest)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_renameTo, [JR.call(JR.lget(f, :dest), :jm_getFile, [])])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_renameTo, [JR.call(p_dest, :jm_getFile, [])])
   end
 
 
   def jm_setLastModified(this, p_time) when is_integer(p_time) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :time, p_time)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setLastModified, [JR.lget(f, :time)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setLastModified, [p_time])
   end
 
 
   def jm_setReadOnly(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setReadOnly, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setReadOnly, [])
   end
 
 
   def jm_setWritable(this, p_writable, p_ownerOnly) when is_boolean(p_writable) and is_boolean(p_ownerOnly) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :writable, p_writable)
-      JR.lset(f, :ownerOnly, p_ownerOnly)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setExecutable, [JR.lget(f, :writable), JR.lget(f, :ownerOnly)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setExecutable, [p_writable, p_ownerOnly])
   end
 
 
   def jm_setWritable(this, p_writable) when is_boolean(p_writable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :writable, p_writable)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setWritable, [JR.lget(f, :writable)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setWritable, [p_writable])
   end
 
 
   def jm_setReadable(this, p_readable, p_ownerOnly) when is_boolean(p_readable) and is_boolean(p_ownerOnly) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :readable, p_readable)
-      JR.lset(f, :ownerOnly, p_ownerOnly)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setReadable, [JR.lget(f, :readable), JR.lget(f, :ownerOnly)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setReadable, [p_readable, p_ownerOnly])
   end
 
 
   def jm_setReadable(this, p_readable) when is_boolean(p_readable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :readable, p_readable)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setReadable, [JR.lget(f, :readable)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setReadable, [p_readable])
   end
 
 
   def jm_setExecutable(this, p_executable, p_ownerOnly) when is_boolean(p_executable) and is_boolean(p_ownerOnly) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :executable, p_executable)
-      JR.lset(f, :ownerOnly, p_ownerOnly)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setExecutable, [JR.lget(f, :executable), JR.lget(f, :ownerOnly)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setExecutable, [p_executable, p_ownerOnly])
   end
 
 
   def jm_setExecutable(this, p_executable) when is_boolean(p_executable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :executable, p_executable)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_setExecutable, [JR.lget(f, :executable)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setExecutable, [p_executable])
   end
 
 
   def jm_canExecute(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_canExecute, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_canExecute, [])
   end
 
 
   def jm_getTotalSpace(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getTotalSpace, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getTotalSpace, [])
   end
 
 
   def jm_getFreeSpace(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getFreeSpace, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getFreeSpace, [])
   end
 
 
   def jm_getUsableSpace(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_getUsableSpace, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getUsableSpace, [])
   end
 
 
   def jm_compareTo(this, p_pathname) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathname, p_pathname)
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_compareTo, [JR.lget(f, :pathname)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_compareTo, [p_pathname])
   end
 
 
   def jm_equals(this, p_obj) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :obj, p_obj)
-        throw({:jreturn, JR.call(TsUtil.jm_getInstance(), :jm_equalsNotstring, [JR.get(this, :file), JR.lget(f, :obj)])})
-    end)
+    _ = this
+    JR.call(TsUtil.jm_getInstance(), :jm_equalsNotstring, [JR.get(this, :file), p_obj])
   end
 
 
   def jm_hashCode(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_hashCode, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_hashCode, [])
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :file), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :file), :jm_toString, [])
   end
 end
 

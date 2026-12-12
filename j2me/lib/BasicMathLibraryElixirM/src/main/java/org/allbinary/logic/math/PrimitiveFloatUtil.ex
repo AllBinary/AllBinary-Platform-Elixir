@@ -17,6 +17,9 @@ defmodule PrimitiveFloatUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getArrayInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,8 +55,7 @@ defmodule PrimitiveFloatUtil do
 
   def jm_getArrayInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, JR.anew(0, 0.0, "F")})
     end)
   end

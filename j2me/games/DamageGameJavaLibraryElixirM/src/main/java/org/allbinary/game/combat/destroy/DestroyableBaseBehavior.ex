@@ -18,6 +18,9 @@ defmodule DestroyableBaseBehavior do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [DestroyableInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DestroyableBaseBehavior.jnew() end)
@@ -48,29 +51,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Destroyab
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DestroyableBaseBehavior.jstatic_instance()})
-    end)
+    DestroyableBaseBehavior.jstatic_instance()
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 
 
   def jm_isDestroyed(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
     end)
   end
@@ -79,9 +73,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Destroyab
   def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyed, p_destroyed)
+      _ = nil
         nil
     end)
   end

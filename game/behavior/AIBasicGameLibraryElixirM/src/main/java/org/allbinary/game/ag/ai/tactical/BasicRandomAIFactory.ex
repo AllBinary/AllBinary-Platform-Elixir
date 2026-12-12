@@ -18,6 +18,8 @@ defmodule BasicRandomAIFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,17 +50,13 @@ defmodule BasicRandomAIFactory do
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :visitor, JR.call(JR.lget(f, :hashtable), :jm_get, [BasicAI.jstatic_AI_VISITOR()]))
-        if (JR.lget(f, :visitor) == nil) do
+      _ = nil
+        l_visitor = JR.call(p_hashtable, :jm_get, [BasicAI.jstatic_AI_VISITOR()])
+        if (l_visitor == nil) do
             throw({:jexception, JR.exception("Exception", "No Visitor Provided")})
         end
-        JR.lset(f, :inputProbability, JR.call(JR.lget(f, :hashtable), :jm_get, [InputProbability.jstatic_INPUT_PROBABILITY()]))
-        throw({:jreturn, BasicRandomAI.jnew(JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput), JR.lget(f, :inputProbability), JR.lget(f, :visitor))})
+        l_inputProbability = JR.call(p_hashtable, :jm_get, [InputProbability.jstatic_INPUT_PROBABILITY()])
+        throw({:jreturn, BasicRandomAI.jnew(p_ownerLayerInterface, p_gameInput, l_inputProbability, l_visitor)})
     end)
   end
 end

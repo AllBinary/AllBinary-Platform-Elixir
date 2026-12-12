@@ -17,6 +17,9 @@ defmodule LayerCollisionUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerCollisionUtil.jnew() end)
@@ -38,11 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerColl
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LayerCollisionUtil.jstatic_instance()})
-    end)
+    LayerCollisionUtil.jstatic_instance()
   end
 
 
@@ -58,9 +57,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerColl
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
-        if (JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) && !JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :gameFeatureFactory), :COLLISIONS_FORCED_TWO_DIMENSIONAL)])) do
+        l_features = Features.jm_getInstance()
+        l_gameFeatureFactory = GameFeatureFactory.jm_getInstance()
+        if (JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) && !JR.call(l_features, :jm_isFeature, [JR.get(l_gameFeatureFactory, :COLLISIONS_FORCED_TWO_DIMENSIONAL)])) do
             JR.put(this, :collisionProcessor, CollisionThreedProcessor.jnew())
         else
             JR.put(this, :collisionProcessor, Collision2DProcessor.jnew())
@@ -70,14 +69,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerColl
 
 
   def jm_isCollision(this, p_myLayer, p_myLayer2) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :myLayer, p_myLayer)
-      JR.lset(f, :myLayer2, p_myLayer2)
-        throw({:jreturn, JR.call(JR.get(this, :collisionProcessor), :jm_isCollision, [JR.lget(f, :myLayer), JR.lget(f, :myLayer2)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :collisionProcessor), :jm_isCollision, [p_myLayer, p_myLayer2])
   end
 end
 

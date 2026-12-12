@@ -17,6 +17,8 @@ defmodule JavaInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setName), do: String
   def jparam_type(_), do: nil
 
@@ -48,54 +50,40 @@ defmodule JavaInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setId, [JR.lget(f, :id)])
-        JR.call(this, :jm_setName, [JR.lget(f, :name)])
+        JR.call(this, :jm_setId, [p_id])
+        JR.call(this, :jm_setName, [p_name])
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 
 
   def jm_setId(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        JR.put(this, :id, JR.lget(f, :key))
+      _ = nil
+        JR.put(this, :id, p_key)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_setName(this, p_keyName) when (is_binary(p_keyName) or is_nil(p_keyName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyName, p_keyName)
-        JR.put(this, :name, JR.lget(f, :keyName))
+      _ = nil
+        JR.put(this, :name, p_keyName)
     end)
   end
 
@@ -103,14 +91,13 @@ defmodule JavaInput do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Name: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Id: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getId, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Name: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Id: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getId, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

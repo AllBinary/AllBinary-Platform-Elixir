@@ -17,6 +17,9 @@ defmodule FeatureResourceInitializationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FeatureResourceInitializationUtil.jnew() end)
@@ -49,25 +52,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FeatureRe
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FeatureResourceInitializationUtil.jstatic_instance()})
-    end)
+    FeatureResourceInitializationUtil.jstatic_instance()
   end
 
 
   def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
-        JR.lset(f, :featuredResourceFactory, FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance())
-        JR.call(JR.lget(f, :featuredResourceFactory), :jm_init, [JR.lget(f, :level)])
-        JR.call(FeaturedResourceRelativeRelationshipFactory.jm_getInstance(), :jm_init, [JR.lget(f, :level)])
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, JR.get(l_commonStrings, :INIT)])
+        l_featuredResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance()
+        JR.call(l_featuredResourceFactory, :jm_init, [p_level])
+        JR.call(FeaturedResourceRelativeRelationshipFactory.jm_getInstance(), :jm_init, [p_level])
     end)
   end
 end

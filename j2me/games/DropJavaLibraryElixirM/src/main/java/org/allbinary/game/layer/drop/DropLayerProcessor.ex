@@ -17,6 +17,9 @@ defmodule DropLayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicLayerProcessor
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -54,11 +57,7 @@ def jstatic_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :LAYER_PROCESSOR, f
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DropLayerProcessor.jstatic_LAYER_PROCESSOR()})
-    end)
+    DropLayerProcessor.jstatic_LAYER_PROCESSOR()
   end
 
 
@@ -67,19 +66,21 @@ def jstatic_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :LAYER_PROCESSOR, f
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :list, JR.call(this, :jm_getList, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        l_list = JR.call(this, :jm_getList, [])
+        l_size = JR.call(l_list, :jm_size, [])
         JR.lset(f, :layerInterface, nil)
         JR.lset(f, :dropLayerInterface, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :layerInterface, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
+        (jloop_n66004 = fn jloop_n66004, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :layerInterface, JR.aget(JR.get(l_list, :objectArray), l_index))
             JR.lset(f, :dropLayerInterface, JR.lget(f, :layerInterface))
             JR.lset(f, :layerInterface, JR.call(JR.lget(f, :dropLayerInterface), :jm_getDroppedLayer, []))
-            JR.call(JR.lget(f, :allBinaryLayerManager), :jm_append, [JR.lget(f, :layerInterface)])
-        end)
-        JR.call(JR.lget(f, :list), :jm_clear, [])
+            JR.call(p_allBinaryLayerManager, :jm_append, [JR.lget(f, :layerInterface)])
+            jloop_n66004.(jloop_n66004, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66004.(jloop_n66004, 0))
+        JR.call(l_list, :jm_clear, [])
     end)
   end
 end

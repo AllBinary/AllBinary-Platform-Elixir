@@ -18,6 +18,8 @@ defmodule CanvasDrawLineString do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(_), do: nil
 
@@ -57,12 +59,10 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :x, JR.lget(f, :x))
-        JR.put(this, :y, JR.lget(f, :y))
+        JR.put(this, :x, p_x)
+        JR.put(this, :y, p_y)
     end)
   end
 
@@ -70,11 +70,9 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -83,13 +81,9 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
   def jm_paint(this, p_graphics, p_string, p_line) when (is_binary(p_string) or is_nil(p_string)) and is_integer(p_line) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :line, p_line)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :drawStringUtil), :jm_drawCenterString, [JR.lget(f, :graphics), JR.lget(f, :string), 0, byte_size(JR.lget(f, :string)), JR.get(this, :x), JR.int32(JR.get(this, :y) + (JR.int32(JR.lget(f, :line) * JR.get(this, :fontHeight))))])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.call(JR.get(this, :drawStringUtil), :jm_drawCenterString, [p_graphics, p_string, 0, JR.string_length(p_string), JR.get(this, :x), JR.int32(JR.get(this, :y) + (JR.int32(p_line * JR.get(this, :fontHeight))))])
     end)
   end
 end

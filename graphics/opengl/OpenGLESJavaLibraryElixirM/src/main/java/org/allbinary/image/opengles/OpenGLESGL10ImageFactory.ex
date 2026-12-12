@@ -47,15 +47,8 @@ defmodule OpenGLESGL10ImageFactory do
 
 
   def jm_getInstance(this, p_image, p_bitmapFactory, p_textureFactory) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :bitmapFactory, p_bitmapFactory)
-      JR.lset(f, :textureFactory, p_textureFactory)
-        throw({:jreturn, OpenGLESGL10Image.jnew(JR.lget(f, :image), JR.lget(f, :bitmapFactory), JR.lget(f, :textureFactory))})
-    end)
+    _ = this
+    OpenGLESGL10Image.jnew(p_image, p_bitmapFactory, p_textureFactory)
   end
 end
 

@@ -17,6 +17,8 @@ defmodule FormPlayerGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule FormPlayerGameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :playerGameInputCompositeInterface, p_playerGameInputCompositeInterface)
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :playerGameInputCompositeInterface, JR.lget(f, :playerGameInputCompositeInterface))
+        JR.put(this, :playerGameInputCompositeInterface, p_playerGameInputCompositeInterface)
     end)
   end
 
@@ -56,8 +57,7 @@ defmodule FormPlayerGameInputProcessor do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.call(JR.get(this, :playerGameInputCompositeInterface), :jm_getPlayerGameInput, []), :jm_update, [])
     end)
   end

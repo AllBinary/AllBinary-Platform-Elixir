@@ -17,6 +17,9 @@ defmodule FontDebugFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FontDebugFactory.jnew() end)
@@ -47,22 +50,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FontDebug
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FontDebugFactory.jstatic_instance()})
-    end)
+    FontDebugFactory.jstatic_instance()
   end
 
 
   def jm_setFont(this, p_font, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :font, p_font)
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_setFont, [JR.lget(f, :font)])
+      _ = nil
+        JR.call(p_graphics, :jm_setFont, [p_font])
     end)
   end
 end

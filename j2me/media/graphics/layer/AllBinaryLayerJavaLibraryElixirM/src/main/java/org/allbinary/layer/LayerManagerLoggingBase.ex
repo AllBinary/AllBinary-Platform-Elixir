@@ -17,6 +17,8 @@ defmodule LayerManagerLoggingBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_append), do: AllBinaryLayer
   def jparam_type(:jm_remove), do: AllBinaryLayer
   def jparam_type(_), do: nil
@@ -49,9 +51,7 @@ defmodule LayerManagerLoggingBase do
   def jm_append(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
+      _ = nil
         nil
     end)
   end
@@ -60,10 +60,7 @@ defmodule LayerManagerLoggingBase do
   def jm_appendAt(this, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end
@@ -72,9 +69,7 @@ defmodule LayerManagerLoggingBase do
   def jm_remove(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
+      _ = nil
         nil
     end)
   end
@@ -83,11 +78,7 @@ defmodule LayerManagerLoggingBase do
   def jm_removeResult(this, p_layerManager, p_layerInterface, p_result) when is_boolean(p_result) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :result, p_result)
+      _ = nil
         nil
     end)
   end
@@ -96,8 +87,7 @@ defmodule LayerManagerLoggingBase do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

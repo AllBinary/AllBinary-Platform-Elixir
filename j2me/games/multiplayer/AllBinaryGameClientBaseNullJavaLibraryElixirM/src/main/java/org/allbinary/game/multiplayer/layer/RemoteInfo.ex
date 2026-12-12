@@ -9,6 +9,8 @@ defmodule RemoteInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NEW_PLAYER_ID(), do: JR.static_get(__MODULE__, :NEW_PLAYER_ID, fn -> 0 end)
@@ -39,10 +41,6 @@ def jstatic_REMOTE_INFO(), do: JR.static_get(__MODULE__, :REMOTE_INFO, fn -> Rem
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :username, p_username)
-      JR.lset(f, :actorSessionId, p_actorSessionId)
-      JR.lset(f, :playerInputId, p_playerInputId)
-      JR.lset(f, :id, p_id)
       JObject.jinit(this)
       jinitfields(this)
         nil

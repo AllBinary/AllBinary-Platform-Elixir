@@ -17,6 +17,8 @@ defmodule HighScoreTextBox do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CustomTextBox
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -55,22 +57,13 @@ defmodule HighScoreTextBox do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :highScoresFactoryInterface, p_highScoresFactoryInterface)
-      JR.lset(f, :highScoresHelper, p_highScoresHelper)
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :cmdListener, p_cmdListener)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :highScore, p_highScore)
-      JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        CustomTextBox.jinit(this, JR.lget(f, :cmdListener), "New High Score Enter Name:", JR.lget(f, :name), 12, TextField.jstatic_ANY(), MidpFont.jm_getDefaultFont(), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor))
+        CustomTextBox.jinit(this, p_cmdListener, "New High Score Enter Name:", p_name, 12, TextField.jstatic_ANY(), MidpFont.jm_getDefaultFont(), p_backgrounBasicColor, p_foregroundBasicColor)
         HighScoreTextBox.jinitfields(this)
-        JR.put(this, :highScoreUtil, HighScoreUtil.jnew(JR.lget(f, :highScoresFactoryInterface), JR.lget(f, :highScoresHelper), JR.lget(f, :abeClientInformation), JR.lget(f, :gameInfo), JR.lget(f, :cmdListener), JR.lget(f, :name), JR.lget(f, :highScore)))
-        JR.lset(f, :operatingSystemInterface, JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []))
-        if JR.call(JR.lget(f, :operatingSystemInterface), :jm_isOverScan, []) do
-            JR.lset(f, :username, JR.call(InApplicationPurchaseFactory.jm_getInstance(), :jm_getUserName, []))
-            JR.call(JR.call(this, :jm_getTextFieldItem, []), :jm_setString, [JR.lget(f, :username)])
+        JR.put(this, :highScoreUtil, HighScoreUtil.jnew(p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore))
+        l_operatingSystemInterface = JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, [])
+        if JR.call(l_operatingSystemInterface, :jm_isOverScan, []) do
+            l_username = JR.call(InApplicationPurchaseFactory.jm_getInstance(), :jm_getUserName, [])
+            JR.call(JR.call(this, :jm_getTextFieldItem, []), :jm_setString, [l_username])
         end
     end)
   end
@@ -79,13 +72,11 @@ defmodule HighScoreTextBox do
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         JR.call(this, :jm_removeAllCommands, [])
         JR.call(PostGameCommandFactory.jm_getInstance(), :jm_addCommands, [this])
         JR.call(this, :jm_addCommand, [HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND()])
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -93,11 +84,10 @@ defmodule HighScoreTextBox do
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :virtualKeyboardEventHandler), :jm_open, [])
         JR.put(this, :paintable, NullPaintable.jm_getInstance())
-        CustomTextBox.jm_open(this)
+        JR.scall(CustomTextBox, :jm_open, [this])
     end)
   end
 
@@ -105,12 +95,11 @@ defmodule HighScoreTextBox do
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :virtualKeyboardEventHandler), :jm_close, [])
         JR.put(this, :paintable, JR.get(this, :pleaseWait))
         JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
-        CustomTextBox.jm_close(this)
+        JR.scall(CustomTextBox, :jm_close, [this])
         JR.call(this, :jm_removeCommand, [HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND()])
         JR.call(this, :jm_update, [])
         if JR.get(this, :submitted) do
@@ -127,11 +116,10 @@ defmodule HighScoreTextBox do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :name, JR.call(JR.call(this, :jm_getTextFieldItem, []), :jm_getString, []))
-        JR.call(JR.get(this, :highScoreUtil), :jm_update, [JR.lget(f, :name)])
-        CustomTextBox.jm_update(this)
+      _ = nil
+        l_name = JR.call(JR.call(this, :jm_getTextFieldItem, []), :jm_getString, [])
+        JR.call(JR.get(this, :highScoreUtil), :jm_update, [l_name])
+        JR.scall(CustomTextBox, :jm_update, [this])
     end)
   end
 
@@ -139,11 +127,9 @@ defmodule HighScoreTextBox do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        CustomTextBox.jm_paint(this, JR.lget(f, :graphics))
-        JR.call(JR.get(this, :paintable), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.scall(CustomTextBox, :jm_paint, [this, p_graphics])
+        JR.call(JR.get(this, :paintable), :jm_paint, [p_graphics])
     end)
   end
 
@@ -151,8 +137,7 @@ defmodule HighScoreTextBox do
   def jm_saveHighScore(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :highScoreUtil), :jm_saveHighScore, [])
     end)
   end
@@ -161,8 +146,7 @@ defmodule HighScoreTextBox do
   def jm_submit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :highScoreUtil), :jm_submit, [this])
     end)
   end

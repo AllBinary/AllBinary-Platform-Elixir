@@ -17,6 +17,9 @@ defmodule AlwaysRepaintBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RepaintBehavior
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_repaint), do: MidpCanvas
   def jparam_type(:jm_onChangeRepaint), do: MidpCanvas
   def jparam_type(_), do: nil
@@ -51,27 +54,21 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> AlwaysR
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AlwaysRepaintBehavior.jstatic_instanceC()})
-    end)
+    AlwaysRepaintBehavior.jstatic_instanceC()
   end
 
 
   def jm_repaint(this, p_canvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :canvas, p_canvas)
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-        if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL)]) do
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+        if JR.call(l_features, :jm_isFeature, [JR.get(l_openGLFeatureFactory, :OPENGL)]) do
             JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_process, [])
         else
-            JR.lset(f, :thread, J.Thread.jnew(RepaintRunnable.jnew(JR.lget(f, :canvas)), JR.get(this, :NAME)))
-            JR.call(JR.lget(f, :thread), :jm_start, [])
+            l_thread = J.Thread.jnew(RepaintRunnable.jnew(p_canvas), JR.get(this, :NAME))
+            JR.call(l_thread, :jm_start, [])
         end
     end)
   end
@@ -80,9 +77,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> AlwaysR
   def jm_onChangeRepaint(this, p_canvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :canvas, p_canvas)
+      _ = nil
         nil
     end)
   end

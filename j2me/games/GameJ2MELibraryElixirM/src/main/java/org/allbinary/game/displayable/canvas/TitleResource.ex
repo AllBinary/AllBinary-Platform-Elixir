@@ -17,6 +17,8 @@ defmodule TitleResource do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_RESOURCE_TITLE(), do: JR.static_get(__MODULE__, :RESOURCE_TITLE, fn -> "/title_sprite_100_by_100.png" end)

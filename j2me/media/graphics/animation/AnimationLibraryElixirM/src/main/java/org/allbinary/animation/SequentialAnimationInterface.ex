@@ -18,6 +18,8 @@ defmodule SequentialAnimationInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterface, SequenceInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

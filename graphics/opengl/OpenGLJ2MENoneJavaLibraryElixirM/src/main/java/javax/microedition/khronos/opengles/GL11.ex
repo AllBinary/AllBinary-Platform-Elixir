@@ -6,6 +6,8 @@ defmodule GL11 do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL10]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 end

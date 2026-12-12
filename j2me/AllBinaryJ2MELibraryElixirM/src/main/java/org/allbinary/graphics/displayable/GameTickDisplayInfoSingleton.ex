@@ -17,6 +17,9 @@ defmodule GameTickDisplayInfoSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameTickDisplayInfoSingleton.jnew() end)
@@ -57,19 +60,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameTickD
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameTickDisplayInfoSingleton.jstatic_instance()})
-    end)
+    GameTickDisplayInfoSingleton.jstatic_instance()
   end
 
 
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :lastWidth, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []))
         JR.put(this, :lastHeight, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHeight, []))
         JR.put(this, :lastHalfWidth, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []))
@@ -79,42 +77,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameTickD
 
 
   def jm_getLastWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lastWidth)})
-    end)
+    _ = this
+    JR.get(this, :lastWidth)
   end
 
 
   def jm_getLastHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lastHeight)})
-    end)
+    _ = this
+    JR.get(this, :lastHeight)
   end
 
 
   def jm_getLastHalfWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lastHalfWidth)})
-    end)
+    _ = this
+    JR.get(this, :lastHalfWidth)
   end
 
 
   def jm_getLastHalfHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :lastHalfHeight)})
-    end)
+    _ = this
+    JR.get(this, :lastHalfHeight)
   end
 end
 

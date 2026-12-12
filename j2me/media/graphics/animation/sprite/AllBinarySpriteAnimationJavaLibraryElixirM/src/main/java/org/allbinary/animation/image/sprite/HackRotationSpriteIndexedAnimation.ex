@@ -17,6 +17,8 @@ defmodule HackRotationSpriteIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RotationAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -48,39 +50,26 @@ defmodule HackRotationSpriteIndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :sprite, p_sprite)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
         HackRotationSpriteIndexedAnimation.jinitfields(this)
-        JR.put(this, :sprite, JR.lget(f, :sprite))
-        JR.put(this, :image, JR.lget(f, :image))
+        JR.put(this, :sprite, p_sprite)
+        JR.put(this, :image, p_image)
     end)
   end
 
 
   def jm_getAnimationSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getSize, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getSize, [])
   end
 
 
   def jm_paintFrame(this, p_g, p_frame, p_x, p_y) when is_integer(p_frame) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :g, p_g)
-      JR.lset(f, :frame, p_frame)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(this, :jm_setFrame, [JR.lget(f, :frame)])
-        JR.call(this, :jm_paintXY, [JR.lget(f, :g), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(this, :jm_setFrame, [p_frame])
+        JR.call(this, :jm_paintXY, [p_g, p_x, p_y])
     end)
   end
 
@@ -90,13 +79,9 @@ defmodule HackRotationSpriteIndexedAnimation do
   def jm_paintXY(this, p_g, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :g, p_g)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :sprite), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y)])
-        JR.call(this, :jm_paint, [JR.lget(f, :g)])
+      _ = nil
+        JR.call(JR.get(this, :sprite), :jm_setPosition, [p_x, p_y])
+        JR.call(this, :jm_paint, [p_g])
     end)
   end
 
@@ -106,10 +91,8 @@ defmodule HackRotationSpriteIndexedAnimation do
   def jm_paint(this, p_g) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :g, p_g)
-        JR.call(JR.get(this, :sprite), :jm_paint, [JR.lget(f, :g)])
+      _ = nil
+        JR.call(JR.get(this, :sprite), :jm_paint, [p_g])
     end)
   end
 
@@ -117,8 +100,7 @@ defmodule HackRotationSpriteIndexedAnimation do
   def jm_nextRotation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :sprite), :jm_nextFrame, [])
     end)
   end
@@ -127,30 +109,23 @@ defmodule HackRotationSpriteIndexedAnimation do
   def jm_previousRotation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :sprite), :jm_prevFrame, [])
     end)
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :sprite), :jm_getRawFrameCount, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :sprite), :jm_getRawFrameCount, [])
   end
 
 
   def jm_setFrame(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :frame, p_frame)
-        JR.call(JR.get(this, :sprite), :jm_setFrame, [JR.lget(f, :frame)])
+      _ = nil
+        JR.call(JR.get(this, :sprite), :jm_setFrame, [p_frame])
     end)
   end
 
@@ -158,33 +133,23 @@ defmodule HackRotationSpriteIndexedAnimation do
 
 
   def jm_getFrame(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :sprite), :jm_getFrame, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :sprite), :jm_getFrame, [])
   end
 
 
   def jm_setSequence(this, p_sequence) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sequence, p_sequence)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSequence(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveIntUtil.jm_getArrayInstance()})
-    end)
+    _ = this
+    PrimitiveIntUtil.jm_getArrayInstance()
   end
 end
 

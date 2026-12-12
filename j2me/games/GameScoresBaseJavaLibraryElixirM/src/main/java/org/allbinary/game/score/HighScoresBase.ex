@@ -18,6 +18,8 @@ defmodule HighScoresBase do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -56,10 +58,7 @@ defmodule HighScoresBase do
   def jm_fetchHighScores(this, p_gameInfo, p_highScoresResultsListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -68,11 +67,7 @@ defmodule HighScoresBase do
   def jm_fetchHighScoresPreload(this, p_gameInfo, p_highScoresResultsListener, p_preload) when is_boolean(p_preload) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
-      JR.lset(f, :preload, p_preload)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -81,8 +76,7 @@ defmodule HighScoresBase do
   def jm_createHighScoresHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule ScreenRepaintProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule ScreenRepaintProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :displayable, p_displayable)
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :displayable, JR.lget(f, :displayable))
+        JR.put(this, :displayable, p_displayable)
     end)
   end
 
@@ -56,8 +57,7 @@ defmodule ScreenRepaintProcessor do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         ScreenRepaintUtil.jm_repaint(JR.get(this, :displayable))
     end)
   end

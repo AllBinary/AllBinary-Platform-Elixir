@@ -17,6 +17,9 @@ defmodule PickupLayerCircularStaticPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryLayerCircularPool
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PickupLayerCircularStaticPool.jnew() end)
@@ -53,27 +56,18 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PickupL
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PickupLayerCircularStaticPool.jstatic_SINGLETON()})
-    end)
+    PickupLayerCircularStaticPool.jstatic_SINGLETON()
   end
 
 
   def jm_getInstanceXYZ(this, p_pickedUpLayerInterfaceFactoryInterface, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.lset(f, :pickupLayer, JR.call(this, :jm_getNextInstance, []))
-        JR.call(JR.lget(f, :pickupLayer), :jm_initXYZ, [JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)])
-        JR.call(JR.lget(f, :pickupLayer), :jm_init, [JR.lget(f, :pickedUpLayerInterfaceFactoryInterface), JR.call(JR.lget(f, :pickedUpLayerInterfaceFactoryInterface), :jm_getAnimationInterface, [])])
-        throw({:jreturn, JR.lget(f, :pickupLayer)})
+      _ = nil
+        l_pickupLayer = JR.call(this, :jm_getNextInstance, [])
+        JR.call(l_pickupLayer, :jm_initXYZ, [p_x, p_y, p_z])
+        JR.call(l_pickupLayer, :jm_init, [p_pickedUpLayerInterfaceFactoryInterface, JR.call(p_pickedUpLayerInterfaceFactoryInterface, :jm_getAnimationInterface, [])])
+        throw({:jreturn, l_pickupLayer})
     end)
   end
 

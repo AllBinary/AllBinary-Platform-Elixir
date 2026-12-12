@@ -17,6 +17,8 @@ defmodule GameInputProcessorComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PlayerGameInput
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,12 +51,10 @@ defmodule GameInputProcessorComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :gameInputProcessorInterface, p_gameInputProcessorInterface)
         PlayerGameInput.jinit(this, BasicArrayListD.jnew(), BasicArrayListD.jnew(), -1)
         GameInputProcessorComposite.jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :gameInputProcessorInterface, JR.lget(f, :gameInputProcessorInterface))
+        JR.put(this, :name, p_name)
+        JR.put(this, :gameInputProcessorInterface, p_gameInputProcessorInterface)
     end)
   end
 
@@ -65,8 +65,8 @@ defmodule GameInputProcessorComposite do
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :list, JR.call(this, :jm_getGameKeyEventList, []))
-            JR.call(JR.get(this, :gameInputProcessorInterface), :jm_onInput, [JR.lget(f, :list)])
+            l_list = JR.call(this, :jm_getGameKeyEventList, [])
+            JR.call(JR.get(this, :gameInputProcessorInterface), :jm_onInput, [l_list])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -77,12 +77,8 @@ defmodule GameInputProcessorComposite do
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(PlayerGameInput, :jm_toString, [this])]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.get(this, :name)]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(PlayerGameInput, :jm_toString, [this])]), :jm_append, [JR.get(this, :NAME_LABEL)]), :jm_append, [JR.get(this, :name)]), :jm_toString, [])
   end
 end
 

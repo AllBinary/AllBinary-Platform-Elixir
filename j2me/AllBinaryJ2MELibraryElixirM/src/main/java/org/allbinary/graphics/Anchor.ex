@@ -17,6 +17,8 @@ defmodule Anchor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_TOP_LEFT(), do: JR.static_get(__MODULE__, :TOP_LEFT, fn -> JR.bit_and(Graphics.jstatic_TOP(), Graphics.jstatic_LEFT()) end)

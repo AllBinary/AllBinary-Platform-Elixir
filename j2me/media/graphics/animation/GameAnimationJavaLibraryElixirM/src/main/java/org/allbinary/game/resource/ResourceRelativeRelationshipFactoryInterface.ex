@@ -18,6 +18,8 @@ defmodule ResourceRelativeRelationshipFactoryInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameFeatureControlledInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getResourceRelativeRelationshipList), do: String
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule ResourceRelativeRelationshipFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
       throw({:jexception, JR.exception("AbstractMethodError", "getResourceRelativeRelationshipList")})
     end)
   end
@@ -39,8 +40,6 @@ defmodule ResourceRelativeRelationshipFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :relativeRelationship, p_relativeRelationship)
       throw({:jexception, JR.exception("AbstractMethodError", "addResourceRelativeRelationship")})
     end)
   end

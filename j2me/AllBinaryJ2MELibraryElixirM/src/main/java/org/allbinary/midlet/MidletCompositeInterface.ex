@@ -17,6 +17,8 @@ defmodule MidletCompositeInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setMidlet), do: MIDlet
   def jparam_type(_), do: nil
 
@@ -27,7 +29,6 @@ defmodule MidletCompositeInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :midlet, p_midlet)
       throw({:jexception, JR.exception("AbstractMethodError", "setMidlet")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule TweenedImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: IndexedAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -55,37 +57,27 @@ defmodule TweenedImageAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :totalFrames, p_totalFrames)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
+        IndexedAnimation.jinit(this, p_animationBehavior)
         TweenedImageAnimation.jinitfields(this)
-        JR.put(this, :image, JR.lget(f, :image))
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
-        JR.put(this, :totalFrames, JR.lget(f, :totalFrames))
+        JR.put(this, :image, p_image)
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
+        JR.put(this, :totalFrames, p_totalFrames)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
     end)
   end
 
 
   def jm_getAnimationSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getSize, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getSize, [])
   end
 
 
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
   end
@@ -94,8 +86,7 @@ defmodule TweenedImageAnimation do
   def jm_previousFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_previous, [])
     end)
   end
@@ -104,10 +95,8 @@ defmodule TweenedImageAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [JR.lget(f, :index)])
+      _ = nil
+        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [p_index])
     end)
   end
 
@@ -115,58 +104,40 @@ defmodule TweenedImageAnimation do
 
 
   def jm_getFrame(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :totalFrames)})
-    end)
+    _ = this
+    JR.get(this, :totalFrames)
   end
 
 
   def jm_setSequence(this, p_sequence) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sequence, p_sequence)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSequence(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveIntUtil.jm_getArrayInstance()})
-    end)
+    _ = this
+    PrimitiveIntUtil.jm_getArrayInstance()
   end
 
 
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.lset(f, :frame, JR.call(this, :jm_getFrame, []))
-        JR.lset(f, :currentX, JR.int32(JR.get(this, :dx) * JR.lget(f, :frame)))
-        JR.lset(f, :currentY, JR.int32(JR.get(this, :dy) * JR.lget(f, :frame)))
-        JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.get(this, :image), JR.int32(JR.lget(f, :x) + JR.lget(f, :currentX)), JR.int32(JR.lget(f, :y) + JR.lget(f, :currentY)), JR.get(this, :anchor)])
+      _ = nil
+        l_frame = JR.call(this, :jm_getFrame, [])
+        l_currentX = JR.int32(JR.get(this, :dx) * l_frame)
+        l_currentY = JR.int32(JR.get(this, :dy) * l_frame)
+        JR.call(p_graphics, :jm_drawImage, [JR.get(this, :image), JR.int32(p_x + l_currentX), JR.int32(p_y + l_currentY), JR.get(this, :anchor)])
     end)
   end
 
@@ -176,8 +147,7 @@ defmodule TweenedImageAnimation do
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(DisposalUtil.jm_getInstance(), :jm_disposeImage, [JR.get(this, :image)])
     end)
   end
@@ -186,8 +156,7 @@ defmodule TweenedImageAnimation do
   def jm_finalize(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(DisposalUtil.jm_getInstance(), :jm_disposeImage, [JR.get(this, :image)])
     end)
   end

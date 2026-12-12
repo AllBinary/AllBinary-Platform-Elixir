@@ -17,6 +17,8 @@ defmodule VectorInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,7 +28,6 @@ defmodule VectorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :frame, p_frame)
       throw({:jexception, JR.exception("AbstractMethodError", "getPoints")})
     end)
   end
@@ -37,7 +38,6 @@ defmodule VectorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :currentPoints, p_currentPoints)
       throw({:jexception, JR.exception("AbstractMethodError", "setPoints")})
     end)
   end

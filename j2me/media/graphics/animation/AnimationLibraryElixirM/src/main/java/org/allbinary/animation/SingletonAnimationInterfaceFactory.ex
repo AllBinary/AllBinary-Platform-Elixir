@@ -18,6 +18,8 @@ defmodule SingletonAnimationInterfaceFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceAnimation), do: Animation
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
@@ -48,42 +50,29 @@ defmodule SingletonAnimationInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+        JR.put(this, :animationInterface, p_animationInterface)
     end)
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, JR.get(this, :animationInterface)})
-    end)
+    _ = this
+    JR.get(this, :animationInterface)
   end
 
 
   def jm_getInstanceAnimation(this, p_animationInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        throw({:jreturn, JR.get(this, :animationInterface)})
-    end)
+    _ = this
+    JR.get(this, :animationInterface)
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

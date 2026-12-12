@@ -17,6 +17,8 @@ defmodule BaseSecretComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_SECRET_COMPOSITE(), do: JR.static_get(__MODULE__, :NULL_SECRET_COMPOSITE, fn -> BaseSecretComposite.jnew() end)
@@ -47,24 +49,14 @@ def jstatic_NULL_SECRET_COMPOSITE(), do: JR.static_get(__MODULE__, :NULL_SECRET_
 
 
   def jm_encrypt(this, p_array) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :array, p_array)
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)})
-    end)
+    _ = this
+    JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)
   end
 
 
   def jm_decrypt(this, p_array) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :array, p_array)
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)})
-    end)
+    _ = this
+    JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)
   end
 end
 

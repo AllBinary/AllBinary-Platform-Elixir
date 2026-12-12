@@ -18,6 +18,9 @@ defmodule FilePathUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_adjust, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -56,13 +59,13 @@ defmodule FilePathUtil do
       f = JR.frame()
       _ = f
       JR.lset(f, :path, p_path)
-        JR.lset(f, :abPathData, AbPathData.jm_getInstance())
-        JR.lset(f, :stringValidationUtil, StringValidationUtil.jm_getInstance())
-        JR.lset(f, :filePathData, FilePathData.jm_getInstance())
-        if JR.call(JR.lget(f, :stringValidationUtil), :jm_isEmpty, [JR.lget(f, :path)]) do
-            throw({:jreturn, JR.get(JR.lget(f, :filePathData), :PATH_START)})
+        l_abPathData = AbPathData.jm_getInstance()
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        l_filePathData = FilePathData.jm_getInstance()
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.lget(f, :path)]) do
+            throw({:jreturn, JR.get(l_filePathData, :PATH_START)})
         end
-        JR.lset(f, :path, JR.call(JR.lget(f, :path), :jm_replace, [JR.get(JR.lget(f, :abPathData), :SEPARATORCHAR), JR.get(JR.lget(f, :filePathData), :SEPARATORCHAR)]))
+        JR.lset(f, :path, JR.call(JR.lget(f, :path), :jm_replace, [JR.get(l_abPathData, :SEPARATORCHAR), JR.get(l_filePathData, :SEPARATORCHAR)]))
         throw({:jreturn, JR.lget(f, :path)})
     end)
   end

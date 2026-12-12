@@ -17,6 +17,9 @@ defmodule CommandCurrentSelectionFormFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 8), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,20 +49,11 @@ defmodule CommandCurrentSelectionFormFactory do
 
   def jm_getInstance(p_title, p_items, p_rectangle, p_formType, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_boolean(p_moveForSmallScreen) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :items, p_items)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :formType, p_formType)
-      JR.lset(f, :border, p_border)
-      JR.lset(f, :moveForSmallScreen, p_moveForSmallScreen)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
+      _ = nil
         if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :TOUCH_ENABLED)]) do
-            JR.lset(f, :scrollSelectionForm, CommandCurrentSelectionForm.jnew(JR.lget(f, :title), JR.lget(f, :items), JR.lget(f, :border), JR.lget(f, :moveForSmallScreen), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor)))
-            JR.call(JR.lget(f, :scrollSelectionForm), :jm_init, [JR.lget(f, :rectangle), JR.lget(f, :formType)])
-            throw({:jreturn, JR.lget(f, :scrollSelectionForm)})
+            l_scrollSelectionForm = CommandCurrentSelectionForm.jnew(p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
+            JR.call(l_scrollSelectionForm, :jm_init, [p_rectangle, p_formType])
+            throw({:jreturn, l_scrollSelectionForm})
         else
             throw({:jreturn, ScrollSelectionFormNoneFactory.jm_getInstance()})
         end

@@ -17,6 +17,11 @@ defmodule GameFeatureImageCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_init, 0), do: true
+  def jstatic_method?(:jm_releaseAll, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,18 +50,13 @@ defmodule GameFeatureImageCacheFactory do
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCacheFactory.jm_getInstance()})
-    end)
+    ImageCacheFactory.jm_getInstance()
   end
 
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         ImageCacheFactory.jm_init()
     end)
   end
@@ -64,8 +64,7 @@ defmodule GameFeatureImageCacheFactory do
 
   def jm_releaseAll() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(ImageCacheFactory.jm_getInstance(), :jm_releaseAll, [])
     end)
   end

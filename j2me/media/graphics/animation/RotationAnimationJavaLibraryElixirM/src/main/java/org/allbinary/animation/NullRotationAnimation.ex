@@ -5,6 +5,10 @@ defmodule NullRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RotationAnimation
+  def jstatic_method?(:jm_createTotalAngle, 3), do: true
+  def jstatic_method?(:jm_createQuarter, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -22,26 +26,14 @@ defmodule NullRotationAnimation do
 
 
   def jm_createTotalAngle(p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :totalAngle, p_totalAngle)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        throw({:jreturn, NullRotationAnimation.jnew(JR.lget(f, :angleInfo), CircularIndexUtil.jm_createInstance(JR.divide(JR.lget(f, :totalAngle), JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), JR.lget(f, :animationBehavior))})
-    end)
+    NullRotationAnimation.jnew(p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(p_totalAngle, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
   end
 
   def jm_createTotalAngle(a1, a2, a3), do: JR.scall(RotationAnimation, :jm_createTotalAngle, [a1, a2, a3])
 
 
   def jm_createQuarter(p_animationBehavior) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        throw({:jreturn, NullRotationAnimation.jnew(AngleInfo.jm_getInstance(JR.get(AngleFactory.jm_getInstance(), :QUARTER_TOTAL_ANGLE)), CircularIndexUtil.jm_createInstance(4), JR.lget(f, :animationBehavior))})
-    end)
+    NullRotationAnimation.jnew(AngleInfo.jm_getInstance(JR.get(AngleFactory.jm_getInstance(), :QUARTER_TOTAL_ANGLE)), CircularIndexUtil.jm_createInstance(4), p_animationBehavior)
   end
 
 
@@ -55,22 +47,15 @@ defmodule NullRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :circularIndexUtil, p_circularIndexUtil)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        RotationAnimation.jinit(this, JR.lget(f, :angleInfo), JR.lget(f, :circularIndexUtil), JR.lget(f, :animationBehavior))
+        RotationAnimation.jinit(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
         NullRotationAnimation.jinitfields(this)
     end)
   end
 
 
   def jm_getAnimationSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

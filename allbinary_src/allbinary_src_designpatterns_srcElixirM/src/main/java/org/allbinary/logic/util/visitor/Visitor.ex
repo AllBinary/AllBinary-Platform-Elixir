@@ -18,7 +18,10 @@ defmodule Visitor do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [VisitorInterface]
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Visitor.jnew() end)
@@ -51,22 +54,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Visitor.j
 
 
   def jm_visit(this, p_anyType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)})
-    end)
+    _ = this
+    JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, Visitor.jstatic_instance()})
-    end)
+    Visitor.jstatic_instance()
   end
 end
 

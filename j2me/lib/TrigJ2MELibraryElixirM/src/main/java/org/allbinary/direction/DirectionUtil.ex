@@ -17,6 +17,9 @@ defmodule DirectionUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getAngle), do: Direction
   def jparam_type(:jm_getFrameAngle), do: Direction
   def jparam_type(_), do: nil
@@ -42,11 +45,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DirectionUtil.jstatic_instance()})
-    end)
+    DirectionUtil.jstatic_instance()
   end
 
 
@@ -62,39 +61,29 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
-        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
-        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(JR.lget(f, :directionFactory), :LEFT), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :LEFT))
-        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(JR.lget(f, :directionFactory), :RIGHT), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :RIGHT))
-        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(JR.lget(f, :directionFactory), :UP), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :UP))
-        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(JR.lget(f, :directionFactory), :DOWN), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :DOWN))
-        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(JR.lget(f, :directionFactory), :LEFT), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :LEFT))
-        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(JR.lget(f, :directionFactory), :RIGHT), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :RIGHT))
-        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(JR.lget(f, :directionFactory), :UP), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :UP))
-        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(JR.lget(f, :directionFactory), :DOWN), :jm_getValue, []), JR.get(JR.lget(f, :angleFactory), :DOWN))
+        l_angleFactory = AngleFactory.jm_getInstance()
+        l_directionFactory = DirectionFactory.jm_getInstance()
+        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(l_directionFactory, :LEFT), :jm_getValue, []), JR.get(l_angleFactory, :LEFT))
+        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(l_directionFactory, :RIGHT), :jm_getValue, []), JR.get(l_angleFactory, :RIGHT))
+        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(l_directionFactory, :UP), :jm_getValue, []), JR.get(l_angleFactory, :UP))
+        JR.aset(JR.get(this, :directionArray), JR.call(JR.get(l_directionFactory, :DOWN), :jm_getValue, []), JR.get(l_angleFactory, :DOWN))
+        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(l_directionFactory, :LEFT), :jm_getValue, []), JR.get(l_angleFactory, :LEFT))
+        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(l_directionFactory, :RIGHT), :jm_getValue, []), JR.get(l_angleFactory, :RIGHT))
+        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(l_directionFactory, :UP), :jm_getValue, []), JR.get(l_angleFactory, :UP))
+        JR.aset(JR.get(this, :directionArray2), JR.call(JR.get(l_directionFactory, :DOWN), :jm_getValue, []), JR.get(l_angleFactory, :DOWN))
     end)
   end
 
 
   def jm_getAngle(this, p_direction) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :direction, p_direction)
-        throw({:jreturn, JR.aget(JR.get(this, :directionArray2), JR.call(JR.lget(f, :direction), :jm_getValue, []))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :directionArray2), JR.call(p_direction, :jm_getValue, []))
   end
 
 
   def jm_getFrameAngle(this, p_direction) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :direction, p_direction)
-        throw({:jreturn, JR.aget(JR.get(this, :directionArray), JR.call(JR.lget(f, :direction), :jm_getValue, []))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :directionArray), JR.call(p_direction, :jm_getValue, []))
   end
 end
 

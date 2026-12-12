@@ -17,6 +17,9 @@ defmodule FormTypeFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormTypeFactory.jnew() end)
@@ -57,11 +60,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormTypeF
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FormTypeFactory.jstatic_instance()})
-    end)
+    FormTypeFactory.jstatic_instance()
   end
 
 
@@ -70,9 +69,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormTypeF
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         JR.lset(f, :formType, nil)
-        if JR.call(JR.lget(f, :displayInfo), :jm_isPortrait, []) do
+        if JR.call(l_displayInfo, :jm_isPortrait, []) do
             JR.lset(f, :formType, JR.get(this, :VERTICAL_CENTER_FORM))
         else
             JR.lset(f, :formType, JR.get(this, :HORIZONTAL_FORM))

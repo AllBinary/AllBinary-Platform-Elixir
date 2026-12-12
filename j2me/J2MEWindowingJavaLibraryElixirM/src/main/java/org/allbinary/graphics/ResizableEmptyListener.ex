@@ -18,6 +18,8 @@ defmodule ResizableEmptyListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ResizableListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,9 +50,7 @@ defmodule ResizableEmptyListener do
   def jm_onResizable(this, p_isResizable) when is_boolean(p_isResizable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isResizable, p_isResizable)
+      _ = nil
         nil
     end)
   end

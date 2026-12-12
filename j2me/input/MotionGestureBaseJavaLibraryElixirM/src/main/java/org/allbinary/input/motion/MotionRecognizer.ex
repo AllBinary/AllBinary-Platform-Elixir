@@ -17,6 +17,8 @@ defmodule MotionRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,12 +49,7 @@ defmodule MotionRecognizer do
   def jm_processStartMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
@@ -61,12 +58,7 @@ defmodule MotionRecognizer do
   def jm_processEndMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end
@@ -75,12 +67,7 @@ defmodule MotionRecognizer do
   def jm_processDraggedMotionEvent(this, p_x, p_y, p_deviceId, p_modifiers) when is_integer(p_x) and is_integer(p_y) and is_integer(p_deviceId) and is_integer(p_modifiers) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :modifiers, p_modifiers)
+      _ = nil
         nil
     end)
   end

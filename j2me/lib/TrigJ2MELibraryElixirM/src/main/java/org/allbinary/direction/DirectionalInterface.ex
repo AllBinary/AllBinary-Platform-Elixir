@@ -17,6 +17,8 @@ defmodule DirectionalInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setFrameByDirection), do: Direction
   def jparam_type(:jm_setFrameToAngle), do: Angle
   def jparam_type(:jm_adjustFrameToAngle), do: Angle
@@ -29,7 +31,6 @@ defmodule DirectionalInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :direction, p_direction)
       throw({:jexception, JR.exception("AbstractMethodError", "setFrameByDirection")})
     end)
   end
@@ -40,7 +41,6 @@ defmodule DirectionalInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :angle, p_angle)
       throw({:jexception, JR.exception("AbstractMethodError", "setFrameToAngle")})
     end)
   end
@@ -51,7 +51,6 @@ defmodule DirectionalInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :newAngle, p_newAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "adjustFrameToAngle")})
     end)
   end
@@ -62,7 +61,6 @@ defmodule DirectionalInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :angle, p_angle)
       throw({:jexception, JR.exception("AbstractMethodError", "adjustFrame")})
     end)
   end

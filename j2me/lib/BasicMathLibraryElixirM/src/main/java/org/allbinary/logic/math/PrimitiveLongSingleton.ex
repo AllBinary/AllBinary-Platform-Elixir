@@ -17,6 +17,9 @@ defmodule PrimitiveLongSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PrimitiveLongSingleton.jnew() end)
@@ -57,28 +60,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Primitive
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveLongSingleton.jstatic_instance()})
-    end)
+    PrimitiveLongSingleton.jstatic_instance()
   end
 
 
   def jm_getNumberFromChar(this, p_numberAsChar) when is_integer(p_numberAsChar) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :numberAsChar, p_numberAsChar)
-        JR.lset(f, :size, JR.alength(JR.get(this, :NUMBER_CHAR_ARRAY)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if (JR.aget(JR.get(this, :NUMBER_CHAR_ARRAY), JR.lget(f, :index)) == JR.lget(f, :numberAsChar)) do
-                throw({:jreturn, JR.aget(JR.get(this, :NUMBER_ARRAY), JR.lget(f, :index))})
+      _ = nil
+        l_size = JR.alength(JR.get(this, :NUMBER_CHAR_ARRAY))
+        (jloop_n66228 = fn jloop_n66228, l_index ->
+          if (l_index < l_size) do
+            if (JR.aget(JR.get(this, :NUMBER_CHAR_ARRAY), l_index) == p_numberAsChar) do
+                throw({:jreturn, JR.aget(JR.get(this, :NUMBER_ARRAY), l_index)})
             end
-        end)
-        throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["numberAsChar was not in array: "]), :jm_appendchar, [JR.lget(f, :numberAsChar)]), :jm_toString, []))})
+            jloop_n66228.(jloop_n66228, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66228.(jloop_n66228, 0))
+        throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["numberAsChar was not in array: "]), :jm_appendchar, [p_numberAsChar]), :jm_toString, []))})
     end)
   end
 end

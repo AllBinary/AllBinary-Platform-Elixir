@@ -17,6 +17,8 @@ defmodule InputMappingEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInputToGameKeyMapping), do: InputToGameKeyMapping
   def jparam_type(_), do: nil
 
@@ -46,8 +48,7 @@ defmodule InputMappingEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         InputMappingEvent.jinitfields(this)
     end)
   end
@@ -56,21 +57,15 @@ defmodule InputMappingEvent do
   def jm_setInputToGameKeyMapping(this, p_inputToGameKeyMapping) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
-        JR.put(this, :inputToGameKeyMapping, JR.lget(f, :inputToGameKeyMapping))
+      _ = nil
+        JR.put(this, :inputToGameKeyMapping, p_inputToGameKeyMapping)
     end)
   end
 
 
   def jm_getInputToGameKeyMapping(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :inputToGameKeyMapping)})
-    end)
+    _ = this
+    JR.get(this, :inputToGameKeyMapping)
   end
 end
 

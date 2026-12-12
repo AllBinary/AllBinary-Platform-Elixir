@@ -17,6 +17,8 @@ defmodule MineLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SimpleWeaponLayer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
@@ -47,8 +49,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :viewPosition, p_viewPosition)
-        SimpleWeaponLayer.jinit(this, MineLayer.jstatic_NAME(), RemoteInfo.jstatic_REMOTE_INFO(), -1, JR.call(NoMovementFactory.jm_getInstance(), :jm_getMovmentInstance, []), JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(MineWeaponResources.jm_getInstance(), :RESOURCE)]), :jm_getInstance, [0]), SimpleWeaponLayer.jm_createDestroyed(), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 10, 10), JR.lget(f, :viewPosition))
+        SimpleWeaponLayer.jinit(this, MineLayer.jstatic_NAME(), RemoteInfo.jstatic_REMOTE_INFO(), -1, JR.call(NoMovementFactory.jm_getInstance(), :jm_getMovmentInstance, []), JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(MineWeaponResources.jm_getInstance(), :RESOURCE)]), :jm_getInstance, [0]), SimpleWeaponLayer.jm_createDestroyed(), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 10, 10), p_viewPosition)
         MineLayer.jinitfields(this)
     end)
   end
@@ -57,12 +58,8 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
   def jm_initXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.call(this, :jm_setPosition, [JR.int32(JR.lget(f, :x) + 5), JR.int32(JR.lget(f, :y) + 5), JR.lget(f, :z)])
+      _ = nil
+        JR.call(this, :jm_setPosition, [JR.int32(p_x + 5), JR.int32(p_y + 5), p_z])
         JR.call(JR.get(this, :viewPositionEventHandler), :jm_addListener, [this])
         JR.call(SecondaryPlayerQueueFactory.jm_getInstance(), :jm_add, [DropWeaponSound.jm_getInstance()])
     end)
@@ -74,10 +71,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
   def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         JR.put(this, :totalDamage, JR.add(JR.call(this, :jm_getInitDamage, []), 1))
     end)
   end
@@ -88,10 +82,8 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
   def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damageType, p_damageType)
-        JR.scall(SimpleWeaponLayer, :jm_getDamage, [this, JR.lget(f, :damageType)])
+      _ = nil
+        JR.scall(SimpleWeaponLayer, :jm_getDamage, [this, p_damageType])
         throw({:jreturn, JR.call(this, :jm_getInitDamage, [])})
     end)
   end
@@ -102,10 +94,8 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
   def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyed, p_destroyed)
-        JR.scall(SimpleWeaponLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
+      _ = nil
+        JR.scall(SimpleWeaponLayer, :jm_setDestroyed, [this, p_destroyed])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(JR.get(this, :viewPositionEventHandler), :jm_removeListener, [this])
         end

@@ -17,6 +17,8 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LayerProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isProcessorLayer), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -55,25 +57,25 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :startIndex, p_startIndex)
-        JR.lset(f, :collidableInterfaceCompositeInterface, JR.lget(f, :layerInterface))
-        JR.lset(f, :collidableBase, JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []))
-        if JR.call(JR.lget(f, :collidableBase), :jm_isCollidable, [JR.lget(f, :collidableInterfaceCompositeInterface)]) do
-            JR.lset(f, :layerManager, JR.call(this, :jm_getLayerManager, []))
-            JR.lset(f, :size, JR.call(JR.lget(f, :layerManager), :jm_getSize, []))
+        l_collidableInterfaceCompositeInterface = p_layerInterface
+        l_collidableBase = JR.call(l_collidableInterfaceCompositeInterface, :jm_getCollidableInferface, [])
+        if JR.call(l_collidableBase, :jm_isCollidable, [l_collidableInterfaceCompositeInterface]) do
+            l_layerManager = JR.call(this, :jm_getLayerManager, [])
+            l_size = JR.call(l_layerManager, :jm_getSize, [])
             JR.lset(f, :collidableInterfaceCompositeInterface2, nil)
             JR.lset(f, :collidableBase2, nil)
-            JR.lset(f, :index, JR.int32(JR.lget(f, :startIndex) + 1))
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :collidableInterfaceCompositeInterface2, JR.call(JR.lget(f, :layerManager), :jm_getLayerAt, [JR.lget(f, :index)]))
+            (jloop_n66077 = fn jloop_n66077, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :collidableInterfaceCompositeInterface2, JR.call(l_layerManager, :jm_getLayerAt, [l_index]))
                 JR.lset(f, :collidableBase2, JR.call(JR.lget(f, :collidableInterfaceCompositeInterface2), :jm_getCollidableInferface, []))
-                if (JR.call(JR.lget(f, :collidableBase2), :jm_isCollidable, [JR.lget(f, :collidableInterfaceCompositeInterface)]) && JR.call(JR.lget(f, :collidableBase), :jm_isCollision, [JR.lget(f, :collidableInterfaceCompositeInterface), JR.lget(f, :collidableInterfaceCompositeInterface2)])) do
-                    JR.call(JR.lget(f, :collidableBase), :jm_collide, [JR.lget(f, :collidableInterfaceCompositeInterface), JR.lget(f, :collidableInterfaceCompositeInterface2)])
-                    JR.call(JR.lget(f, :collidableBase2), :jm_collide, [JR.lget(f, :collidableInterfaceCompositeInterface2), JR.lget(f, :collidableInterfaceCompositeInterface)])
+                if (JR.call(JR.lget(f, :collidableBase2), :jm_isCollidable, [l_collidableInterfaceCompositeInterface]) && JR.call(l_collidableBase, :jm_isCollision, [l_collidableInterfaceCompositeInterface, JR.lget(f, :collidableInterfaceCompositeInterface2)])) do
+                    JR.call(l_collidableBase, :jm_collide, [l_collidableInterfaceCompositeInterface, JR.lget(f, :collidableInterfaceCompositeInterface2)])
+                    JR.call(JR.lget(f, :collidableBase2), :jm_collide, [JR.lget(f, :collidableInterfaceCompositeInterface2), l_collidableInterfaceCompositeInterface])
                 end
-            end)
+                jloop_n66077.(jloop_n66077, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66077.(jloop_n66077, JR.int32(p_startIndex + 1)))
         end
     end)
   end
@@ -84,10 +86,8 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
   def jm_isProcessorLayer(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if JR.call(JR.lget(f, :layerInterface), :jm_implmentsCollidableInterface, []) do
+      _ = nil
+        if JR.call(p_layerInterface, :jm_implmentsCollidableInterface, []) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

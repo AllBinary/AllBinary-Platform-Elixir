@@ -17,6 +17,9 @@ defmodule DistanceUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DistanceUtil.jnew() end)
@@ -49,26 +52,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DistanceU
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DistanceUtil.jstatic_instance()})
-    end)
+    DistanceUtil.jstatic_instance()
   end
 
 
   def jm_getDistance(this, p_x1, p_y1, p_x2, p_y2) when is_integer(p_x1) and is_integer(p_y1) and is_integer(p_x2) and is_integer(p_y2) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x1, p_x1)
-      JR.lset(f, :y1, p_y1)
-      JR.lset(f, :x2, p_x2)
-      JR.lset(f, :y2, p_y2)
-        JR.lset(f, :dx, JR.int32(JR.lget(f, :x1) - JR.lget(f, :x2)))
-        JR.lset(f, :dy, JR.int32(JR.lget(f, :y1) - JR.lget(f, :y2)))
-        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32((JR.int32(JR.lget(f, :dx) * JR.lget(f, :dx))) + (JR.int32(JR.lget(f, :dy) * JR.lget(f, :dy))))]))})
+      _ = nil
+        l_dx = JR.int32(p_x1 - p_x2)
+        l_dy = JR.int32(p_y1 - p_y2)
+        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32((JR.int32(l_dx * l_dx)) + (JR.int32(l_dy * l_dy)))]))})
     end)
   end
 end

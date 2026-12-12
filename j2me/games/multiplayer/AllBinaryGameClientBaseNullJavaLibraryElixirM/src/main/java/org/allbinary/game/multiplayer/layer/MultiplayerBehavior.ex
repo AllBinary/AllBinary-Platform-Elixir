@@ -17,6 +17,8 @@ defmodule MultiplayerBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_MULTIPLAYER_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_MULTIPLAYER_BEHAVIOR, fn -> MultiplayerBehavior.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) end)
@@ -45,7 +47,6 @@ def jstatic_NULL_MULTIPLAYER_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_MUL
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :username, p_username)
       JObject.jinit(this)
       jinitfields(this)
         nil
@@ -56,8 +57,7 @@ def jstatic_NULL_MULTIPLAYER_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_MUL
   def jm_startTick(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -66,20 +66,15 @@ def jstatic_NULL_MULTIPLAYER_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_MUL
   def jm_endTick(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getApproximateElapsed(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

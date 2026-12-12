@@ -17,6 +17,8 @@ defmodule DelayedConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicConstantVelocityMovement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -46,9 +48,7 @@ defmodule DelayedConstantVelocityMovement do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicDecimal, p_basicDecimal)
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-        BasicConstantVelocityMovement.jinit(this, JR.lget(f, :basicDecimal), JR.lget(f, :velocityProperties))
+        BasicConstantVelocityMovement.jinit(this, p_basicDecimal, p_velocityProperties)
         DelayedConstantVelocityMovement.jinitfields(this)
     end)
   end
@@ -57,11 +57,7 @@ defmodule DelayedConstantVelocityMovement do
   def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
+      _ = nil
         nil
     end)
   end
@@ -72,11 +68,9 @@ defmodule DelayedConstantVelocityMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
+      _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
-            JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
+            JR.scall(BasicConstantVelocityMovement, :jm_process, [this, p_layer])
         end
     end)
   end

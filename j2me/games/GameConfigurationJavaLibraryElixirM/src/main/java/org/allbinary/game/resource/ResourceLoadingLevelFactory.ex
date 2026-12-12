@@ -17,6 +17,9 @@ defmodule ResourceLoadingLevelFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceLoadingLevelFactory.jnew() end)
@@ -61,27 +64,24 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceL
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ResourceLoadingLevelFactory.jstatic_instance()})
-    end)
+    ResourceLoadingLevelFactory.jstatic_instance()
   end
 
 
   def jm_getLevelString(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :RESOURCE_LOADING_LEVEL_ARRAY))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if (JR.lget(f, :level) == JR.call(JR.aget(JR.get(this, :RESOURCE_LOADING_LEVEL_ARRAY), JR.lget(f, :index)), :jm_getLevel, [])) do
-                throw({:jreturn, JR.call(JR.aget(JR.get(this, :RESOURCE_LOADING_LEVEL_ARRAY), JR.lget(f, :index)), :jm_getName, [])})
+      _ = nil
+        (jloop_n66277 = fn jloop_n66277, l_index ->
+          if (l_index < JR.alength(JR.get(this, :RESOURCE_LOADING_LEVEL_ARRAY))) do
+            if (p_level == JR.call(JR.aget(JR.get(this, :RESOURCE_LOADING_LEVEL_ARRAY), l_index), :jm_getLevel, [])) do
+                throw({:jreturn, JR.call(JR.aget(JR.get(this, :RESOURCE_LOADING_LEVEL_ARRAY), l_index), :jm_getName, [])})
             end
-        end)
-        throw({:jreturn, JR.str(JR.lget(f, :level))})
+            jloop_n66277.(jloop_n66277, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66277.(jloop_n66277, 0))
+        throw({:jreturn, JR.str(p_level)})
     end)
   end
 end

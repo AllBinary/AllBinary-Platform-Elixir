@@ -17,6 +17,9 @@ defmodule LayerDistanceUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerDistanceUtil.jnew() end)
@@ -49,24 +52,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerDist
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LayerDistanceUtil.jstatic_instance()})
-    end)
+    LayerDistanceUtil.jstatic_instance()
   end
 
 
   def jm_getDistance(this, p_layerInterface, p_layerInterface2) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :layerInterface2, p_layerInterface2)
-        JR.lset(f, :dx, ((JR.add(JR.call(JR.lget(f, :layerInterface), :jm_getXP, []), JR.call(JR.lget(f, :layerInterface), :jm_getHalfWidth, []))) - (JR.add(JR.call(JR.lget(f, :layerInterface2), :jm_getXP, []), JR.call(JR.lget(f, :layerInterface2), :jm_getHalfWidth, [])))))
-        JR.lset(f, :dy, ((JR.add(JR.call(JR.lget(f, :layerInterface), :jm_getYP, []), JR.call(JR.lget(f, :layerInterface), :jm_getHalfHeight, []))) - (JR.add(JR.call(JR.lget(f, :layerInterface2), :jm_getYP, []), JR.call(JR.lget(f, :layerInterface2), :jm_getHalfHeight, [])))))
-        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32((JR.int32(JR.lget(f, :dx) * JR.lget(f, :dx))) + (JR.int32(JR.lget(f, :dy) * JR.lget(f, :dy))))]))})
+      _ = nil
+        l_dx = ((JR.add(JR.call(p_layerInterface, :jm_getXP, []), JR.call(p_layerInterface, :jm_getHalfWidth, []))) - (JR.add(JR.call(p_layerInterface2, :jm_getXP, []), JR.call(p_layerInterface2, :jm_getHalfWidth, []))))
+        l_dy = ((JR.add(JR.call(p_layerInterface, :jm_getYP, []), JR.call(p_layerInterface, :jm_getHalfHeight, []))) - (JR.add(JR.call(p_layerInterface2, :jm_getYP, []), JR.call(p_layerInterface2, :jm_getHalfHeight, []))))
+        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32((JR.int32(l_dx * l_dx)) + (JR.int32(l_dy * l_dy)))]))})
     end)
   end
 
@@ -74,14 +70,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerDist
   def jm_getDistance3D(this, p_layerInterface, p_layerInterface2) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :layerInterface2, p_layerInterface2)
-        JR.lset(f, :dx, ((JR.add(JR.call(JR.lget(f, :layerInterface), :jm_getXP, []), JR.call(JR.lget(f, :layerInterface), :jm_getHalfWidth, []))) - (JR.add(JR.call(JR.lget(f, :layerInterface2), :jm_getXP, []), JR.call(JR.lget(f, :layerInterface2), :jm_getHalfWidth, [])))))
-        JR.lset(f, :dy, ((JR.add(JR.call(JR.lget(f, :layerInterface), :jm_getYP, []), JR.call(JR.lget(f, :layerInterface), :jm_getHalfHeight, []))) - (JR.add(JR.call(JR.lget(f, :layerInterface2), :jm_getYP, []), JR.call(JR.lget(f, :layerInterface2), :jm_getHalfHeight, [])))))
-        JR.lset(f, :dz, ((JR.add(JR.call(JR.lget(f, :layerInterface), :jm_getZP, []), JR.call(JR.lget(f, :layerInterface), :jm_getHalfDepth, []))) - (JR.add(JR.call(JR.lget(f, :layerInterface2), :jm_getZP, []), JR.call(JR.lget(f, :layerInterface2), :jm_getHalfDepth, [])))))
-        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32(JR.int32((JR.int32(JR.lget(f, :dx) * JR.lget(f, :dx))) + (JR.int32(JR.lget(f, :dy) * JR.lget(f, :dy)))) + (JR.int32(JR.lget(f, :dz) * JR.lget(f, :dz))))]))})
+      _ = nil
+        l_dx = ((JR.add(JR.call(p_layerInterface, :jm_getXP, []), JR.call(p_layerInterface, :jm_getHalfWidth, []))) - (JR.add(JR.call(p_layerInterface2, :jm_getXP, []), JR.call(p_layerInterface2, :jm_getHalfWidth, []))))
+        l_dy = ((JR.add(JR.call(p_layerInterface, :jm_getYP, []), JR.call(p_layerInterface, :jm_getHalfHeight, []))) - (JR.add(JR.call(p_layerInterface2, :jm_getYP, []), JR.call(p_layerInterface2, :jm_getHalfHeight, []))))
+        l_dz = ((JR.add(JR.call(p_layerInterface, :jm_getZP, []), JR.call(p_layerInterface, :jm_getHalfDepth, []))) - (JR.add(JR.call(p_layerInterface2, :jm_getZP, []), JR.call(p_layerInterface2, :jm_getHalfDepth, []))))
+        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32(JR.int32((JR.int32(l_dx * l_dx)) + (JR.int32(l_dy * l_dy))) + (JR.int32(l_dz * l_dz)))]))})
     end)
   end
 
@@ -89,13 +82,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerDist
   def jm_getDistanceAt(this, p_layerInterface, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :point, p_point)
-        JR.lset(f, :dx, (JR.call(JR.lget(f, :layerInterface), :jm_getXP, []) - JR.call(JR.lget(f, :point), :jm_getX, [])))
-        JR.lset(f, :dy, (JR.call(JR.lget(f, :layerInterface), :jm_getYP, []) - JR.call(JR.lget(f, :point), :jm_getY, [])))
-        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32((JR.int32(JR.lget(f, :dx) * JR.lget(f, :dx))) + (JR.int32(JR.lget(f, :dy) * JR.lget(f, :dy))))]))})
+      _ = nil
+        l_dx = (JR.call(p_layerInterface, :jm_getXP, []) - JR.call(p_point, :jm_getX, []))
+        l_dy = (JR.call(p_layerInterface, :jm_getYP, []) - JR.call(p_point, :jm_getY, []))
+        throw({:jreturn, JR.int32(JR.call(JR.get(this, :mathUtil), :jm_sqrt, [JR.int32((JR.int32(l_dx * l_dx)) + (JR.int32(l_dy * l_dy)))]))})
     end)
   end
 end

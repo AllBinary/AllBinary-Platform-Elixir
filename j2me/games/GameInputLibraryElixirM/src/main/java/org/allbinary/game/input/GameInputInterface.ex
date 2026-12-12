@@ -18,6 +18,8 @@ defmodule GameInputInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processInput), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule GameInputInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
       throw({:jexception, JR.exception("AbstractMethodError", "processInput")})
     end)
   end

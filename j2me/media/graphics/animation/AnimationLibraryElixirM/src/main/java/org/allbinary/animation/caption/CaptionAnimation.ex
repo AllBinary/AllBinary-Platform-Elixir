@@ -17,6 +17,8 @@ defmodule CaptionAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Animation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -55,20 +57,14 @@ defmodule CaptionAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :overlayAnimationInterface, p_overlayAnimationInterface)
-      JR.lset(f, :captionDx, p_captionDx)
-      JR.lset(f, :captionDy, p_captionDy)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
       Animation.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
-        JR.put(this, :overlayAnimationInterface, JR.lget(f, :overlayAnimationInterface))
-        JR.put(this, :captionDx, JR.lget(f, :captionDx))
-        JR.put(this, :captionDy, JR.lget(f, :captionDy))
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+        JR.put(this, :animationInterface, p_animationInterface)
+        JR.put(this, :overlayAnimationInterface, p_overlayAnimationInterface)
+        JR.put(this, :captionDx, p_captionDx)
+        JR.put(this, :captionDy, p_captionDy)
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -76,8 +72,7 @@ defmodule CaptionAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -86,13 +81,9 @@ defmodule CaptionAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)), JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy))])
-        JR.call(JR.get(this, :overlayAnimationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.int32(JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)) + JR.get(this, :dy))])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.int32(p_x + JR.get(this, :captionDx)), JR.int32(p_y + JR.get(this, :captionDy))])
+        JR.call(JR.get(this, :overlayAnimationInterface), :jm_paintXY, [p_graphics, JR.int32(JR.int32(p_x + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(p_y + JR.get(this, :captionDy)) + JR.get(this, :dy))])
     end)
   end
 
@@ -102,14 +93,9 @@ defmodule CaptionAnimation do
   def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)), JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)), JR.lget(f, :z)])
-        JR.call(JR.get(this, :overlayAnimationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.int32(JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)) + JR.get(this, :dy)), JR.lget(f, :z)])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, JR.int32(p_x + JR.get(this, :captionDx)), JR.int32(p_y + JR.get(this, :captionDy)), p_z])
+        JR.call(JR.get(this, :overlayAnimationInterface), :jm_paintThreedXYZ, [p_graphics, JR.int32(JR.int32(p_x + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(p_y + JR.get(this, :captionDy)) + JR.get(this, :dy)), p_z])
     end)
   end
 

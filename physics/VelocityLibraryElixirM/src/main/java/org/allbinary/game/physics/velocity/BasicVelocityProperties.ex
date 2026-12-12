@@ -18,6 +18,8 @@ defmodule BasicVelocityProperties do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicVelocityInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -68,8 +70,7 @@ defmodule BasicVelocityProperties do
   def jm_zero(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :velocityXBasicDecimal), :jm_setint, [0])
         JR.call(JR.get(this, :velocityYBasicDecimal), :jm_setint, [0])
         JR.call(JR.get(this, :velocityZBasicDecimal), :jm_setint, [0])
@@ -78,46 +79,30 @@ defmodule BasicVelocityProperties do
 
 
   def jm_getVelocityXBasicDecimalP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :velocityXBasicDecimal)})
-    end)
+    _ = this
+    JR.get(this, :velocityXBasicDecimal)
   end
 
 
   def jm_getVelocityYBasicDecimalP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :velocityYBasicDecimal)})
-    end)
+    _ = this
+    JR.get(this, :velocityYBasicDecimal)
   end
 
 
   def jm_getVelocityZBasicDecimalP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :velocityZBasicDecimal)})
-    end)
+    _ = this
+    JR.get(this, :velocityZBasicDecimal)
   end
 
 
   def jm_setVelocityWithBigDecimalAndDirection(this, p_magnitudeBasicDecimal, p_direction, p_otherDirection) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :direction)]))
-        JR.lset(f, :otherAngle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :otherDirection)]))
-        JR.call(this, :jm_setVelocityWithBigDecimal, [JR.lget(f, :magnitudeBasicDecimal), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_direction])
+        l_otherAngle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_otherDirection])
+        JR.call(this, :jm_setVelocityWithBigDecimal, [p_magnitudeBasicDecimal, l_angle, l_otherAngle])
     end)
   end
 
@@ -125,14 +110,10 @@ defmodule BasicVelocityProperties do
   def jm_setVelocityWithDirection(this, p_magnitude, p_direction, p_otherDirection) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :direction)]))
-        JR.lset(f, :otherAngle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :otherDirection)]))
-        JR.call(this, :jm_setVelocity, [JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_direction])
+        l_otherAngle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_otherDirection])
+        JR.call(this, :jm_setVelocity, [p_magnitude, l_angle, l_otherAngle])
     end)
   end
 
@@ -140,14 +121,10 @@ defmodule BasicVelocityProperties do
   def jm_addVelocityWithBigDecimalAndDirection(this, p_magnitudeBasicDecimal, p_direction, p_otherDirection) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :direction)]))
-        JR.lset(f, :otherAngle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :otherDirection)]))
-        JR.call(this, :jm_addVelocityWithBigDecimal, [JR.lget(f, :magnitudeBasicDecimal), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_direction])
+        l_otherAngle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_otherDirection])
+        JR.call(this, :jm_addVelocityWithBigDecimal, [p_magnitudeBasicDecimal, l_angle, l_otherAngle])
     end)
   end
 
@@ -155,14 +132,10 @@ defmodule BasicVelocityProperties do
   def jm_addVelocityWithDirection(this, p_magnitude, p_direction, p_otherDirection) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :otherDirection, p_otherDirection)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :direction)]))
-        JR.lset(f, :otherAngle, JR.call(JR.get(this, :directionUtil), :jm_getAngle, [JR.lget(f, :otherDirection)]))
-        JR.call(this, :jm_addVelocity, [JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_direction])
+        l_otherAngle = JR.call(JR.get(this, :directionUtil), :jm_getAngle, [p_otherDirection])
+        JR.call(this, :jm_addVelocity, [p_magnitude, l_angle, l_otherAngle])
     end)
   end
 
@@ -170,13 +143,9 @@ defmodule BasicVelocityProperties do
   def jm_setVelocityWithBigDecimal(this, p_magnitudeBasicDecimal, p_angle, p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.lset(f, :magnitude, JR.call(JR.lget(f, :magnitudeBasicDecimal), :jm_getUnscaled, []))
-        JR.call(this, :jm_setVelocity, [JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
+      _ = nil
+        l_magnitude = JR.call(p_magnitudeBasicDecimal, :jm_getUnscaled, [])
+        JR.call(this, :jm_setVelocity, [l_magnitude, p_angle, p_otherAngle])
     end)
   end
 
@@ -184,13 +153,9 @@ defmodule BasicVelocityProperties do
   def jm_addVelocityWithBigDecimal(this, p_magnitudeBasicDecimal, p_angle, p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitudeBasicDecimal, p_magnitudeBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.lset(f, :magnitude, JR.call(JR.lget(f, :magnitudeBasicDecimal), :jm_getUnscaled, []))
-        JR.call(this, :jm_addVelocity, [JR.lget(f, :magnitude), JR.lget(f, :angle), JR.lget(f, :otherAngle)])
+      _ = nil
+        l_magnitude = JR.call(p_magnitudeBasicDecimal, :jm_getUnscaled, [])
+        JR.call(this, :jm_addVelocity, [l_magnitude, p_angle, p_otherAngle])
     end)
   end
 
@@ -198,12 +163,8 @@ defmodule BasicVelocityProperties do
   def jm_setVelocity(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.call(this, :jm_setVelocityi, [JR.lget(f, :magnitude), JR.int32(JR.call(JR.lget(f, :angle), :jm_getValue, [])), JR.int32(JR.call(JR.lget(f, :otherAngle), :jm_getValue, []))])
+      _ = nil
+        JR.call(this, :jm_setVelocityi, [p_magnitude, JR.int32(JR.call(p_angle, :jm_getValue, [])), JR.int32(JR.call(p_otherAngle, :jm_getValue, []))])
     end)
   end
 
@@ -211,12 +172,8 @@ defmodule BasicVelocityProperties do
   def jm_addVelocity(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.call(this, :jm_addVelocityi, [JR.lget(f, :magnitude), JR.int32(JR.call(JR.lget(f, :angle), :jm_getValue, [])), JR.int32(JR.call(JR.lget(f, :otherAngle), :jm_getValue, []))])
+      _ = nil
+        JR.call(this, :jm_addVelocityi, [p_magnitude, JR.int32(JR.call(p_angle, :jm_getValue, [])), JR.int32(JR.call(p_otherAngle, :jm_getValue, []))])
     end)
   end
 
@@ -224,17 +181,13 @@ defmodule BasicVelocityProperties do
   def jm_setVelocityi(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.lset(f, :xVector, (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :magnitude), JR.lget(f, :angle)]), JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getScaledFactorValue, []))))
-        JR.lset(f, :yVector, (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :magnitude), JR.lget(f, :angle)]), JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getScaledFactorValue, []))))
-        JR.lset(f, :zVector, (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [JR.lget(f, :magnitude), JR.lget(f, :otherAngle)]), JR.call(JR.get(this, :velocityZBasicDecimal), :jm_getScaledFactorValue, []))))
-        JR.call(JR.get(this, :velocityXBasicDecimal), :jm_setlong, [JR.lget(f, :xVector)])
-        JR.call(JR.get(this, :velocityYBasicDecimal), :jm_setlong, [JR.lget(f, :yVector)])
-        JR.call(JR.get(this, :velocityZBasicDecimal), :jm_setlong, [JR.lget(f, :zVector)])
+      _ = nil
+        l_xVector = (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_magnitude, p_angle]), JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getScaledFactorValue, [])))
+        l_yVector = (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_magnitude, p_angle]), JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getScaledFactorValue, [])))
+        l_zVector = (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_magnitude, p_otherAngle]), JR.call(JR.get(this, :velocityZBasicDecimal), :jm_getScaledFactorValue, [])))
+        JR.call(JR.get(this, :velocityXBasicDecimal), :jm_setlong, [l_xVector])
+        JR.call(JR.get(this, :velocityYBasicDecimal), :jm_setlong, [l_yVector])
+        JR.call(JR.get(this, :velocityZBasicDecimal), :jm_setlong, [l_zVector])
     end)
   end
 
@@ -242,17 +195,13 @@ defmodule BasicVelocityProperties do
   def jm_addVelocityi(this, p_magnitude, p_angle, p_otherAngle) when is_integer(p_magnitude) and is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :magnitude, p_magnitude)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-        JR.lset(f, :xVector, (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [JR.lget(f, :magnitude), JR.lget(f, :angle)]), JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getScaledFactorValue, []))))
-        JR.lset(f, :yVector, (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [JR.lget(f, :magnitude), JR.lget(f, :angle)]), JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getScaledFactorValue, []))))
-        JR.lset(f, :zVector, (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [JR.lget(f, :magnitude), JR.lget(f, :otherAngle)]), JR.call(JR.get(this, :velocityZBasicDecimal), :jm_getScaledFactorValue, []))))
-        JR.call(JR.get(this, :velocityXBasicDecimal), :jm_addlong, [JR.lget(f, :xVector)])
-        JR.call(JR.get(this, :velocityYBasicDecimal), :jm_addlong, [JR.lget(f, :yVector)])
-        JR.call(JR.get(this, :velocityZBasicDecimal), :jm_addlong, [JR.lget(f, :zVector)])
+      _ = nil
+        l_xVector = (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_magnitude, p_angle]), JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getScaledFactorValue, [])))
+        l_yVector = (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_magnitude, p_angle]), JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getScaledFactorValue, [])))
+        l_zVector = (JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_magnitude, p_otherAngle]), JR.call(JR.get(this, :velocityZBasicDecimal), :jm_getScaledFactorValue, [])))
+        JR.call(JR.get(this, :velocityXBasicDecimal), :jm_addlong, [l_xVector])
+        JR.call(JR.get(this, :velocityYBasicDecimal), :jm_addlong, [l_yVector])
+        JR.call(JR.get(this, :velocityZBasicDecimal), :jm_addlong, [l_zVector])
     end)
   end
 
@@ -260,22 +209,21 @@ defmodule BasicVelocityProperties do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :positionStrings, PositionStrings.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Velocity "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :X_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(this, :velocityXBasicDecimal)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Y_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(this, :velocityYBasicDecimal)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Z_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(this, :velocityZBasicDecimal)])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_positionStrings = PositionStrings.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, ["Velocity "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :X_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :velocityXBasicDecimal)])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Y_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :velocityYBasicDecimal)])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Z_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :velocityZBasicDecimal)])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

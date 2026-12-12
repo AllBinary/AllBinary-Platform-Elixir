@@ -18,6 +18,8 @@ defmodule NullEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(_), do: nil
 
@@ -51,9 +53,7 @@ def jstatic_NULL_EVENT_LISTENER(), do: JR.static_get(__MODULE__, :NULL_EVENT_LIS
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         nil
     end)
   end

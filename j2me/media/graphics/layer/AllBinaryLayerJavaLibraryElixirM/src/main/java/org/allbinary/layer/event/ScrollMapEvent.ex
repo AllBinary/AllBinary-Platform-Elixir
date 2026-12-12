@@ -17,6 +17,8 @@ defmodule ScrollMapEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,8 +49,7 @@ defmodule ScrollMapEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         ScrollMapEvent.jinitfields(this)
     end)
   end
@@ -57,10 +58,8 @@ defmodule ScrollMapEvent do
   def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-        JR.put(this, :dx, JR.lget(f, :dx))
+      _ = nil
+        JR.put(this, :dx, p_dx)
     end)
   end
 
@@ -68,22 +67,16 @@ defmodule ScrollMapEvent do
 
 
   def jm_getDx(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :dx)})
-    end)
+    _ = this
+    JR.get(this, :dx)
   end
 
 
   def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dy, p_dy)
-        JR.put(this, :dy, JR.lget(f, :dy))
+      _ = nil
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -91,24 +84,17 @@ defmodule ScrollMapEvent do
 
 
   def jm_getDy(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :dy)})
-    end)
+    _ = this
+    JR.get(this, :dy)
   end
 
 
   def jm_setDxDy(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+      _ = nil
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 

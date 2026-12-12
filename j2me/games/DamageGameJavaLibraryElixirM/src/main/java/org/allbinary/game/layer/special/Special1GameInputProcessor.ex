@@ -17,6 +17,8 @@ defmodule Special1GameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SpecialGameInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule Special1GameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-        SpecialGameInputProcessor.jinit(this, JR.lget(f, :collidableDestroyableDamageableLayer))
+        SpecialGameInputProcessor.jinit(this, p_collidableDestroyableDamageableLayer)
         Special1GameInputProcessor.jinitfields(this)
     end)
   end
@@ -53,11 +54,8 @@ defmodule Special1GameInputProcessor do
   def jm_processEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        JR.call(JR.get(this, :collidableDestroyableDamageableLayer), :jm_special1, [JR.lget(f, :allbinaryLayerManager), JR.lget(f, :gameKeyEvent)])
+      _ = nil
+        JR.call(JR.get(this, :collidableDestroyableDamageableLayer), :jm_special1, [p_allbinaryLayerManager, p_gameKeyEvent])
     end)
   end
 end

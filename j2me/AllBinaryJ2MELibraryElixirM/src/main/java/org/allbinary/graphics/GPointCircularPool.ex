@@ -17,6 +17,8 @@ defmodule GPointCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseCircularPool
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,15 +45,17 @@ defmodule GPointCircularPool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
       BaseCircularPool.jinit(this)
       jinitfields(this)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.lget(f, :size)))
-        JR.put(this, :OBJECT_ARRAY, JR.anew(JR.lget(f, :size), nil))
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :OBJECT_ARRAY), JR.lget(f, :index), CustomGPoint.jm_getInstance3(0, 0))
-        end)
+        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(p_size))
+        JR.put(this, :OBJECT_ARRAY, JR.anew(p_size, nil))
+        (jloop_n65771 = fn jloop_n65771, l_index ->
+          if (l_index >= 0) do
+            JR.aset(JR.get(this, :OBJECT_ARRAY), l_index, CustomGPoint.jm_getInstance3(0, 0))
+            jloop_n65771.(jloop_n65771, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n65771.(jloop_n65771, JR.int32(p_size - 1)))
     end)
   end
 end

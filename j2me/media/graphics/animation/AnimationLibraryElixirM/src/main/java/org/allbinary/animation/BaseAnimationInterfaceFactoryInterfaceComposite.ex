@@ -18,6 +18,8 @@ defmodule BaseAnimationInterfaceFactoryInterfaceComposite do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -47,42 +49,30 @@ defmodule BaseAnimationInterfaceFactoryInterfaceComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArray, JR.lget(f, :basicAnimationInterfaceFactoryInterfaceArray))
+        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
     end)
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])})
-    end)
+    _ = this
+    JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])
   end
 
 
   def jm_getBasicAnimationInterfaceFactoryInterfaceArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicAnimationInterfaceFactoryInterfaceArray)})
-    end)
+    _ = this
+    JR.get(this, :basicAnimationInterfaceFactoryInterfaceArray)
   end
 
 
   def jm_setBasicAnimationInterfaceFactoryInterfaceArray(this, p_basicAnimationInterfaceFactoryInterfaceArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
-        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArray, JR.lget(f, :basicAnimationInterfaceFactoryInterfaceArray))
+      _ = nil
+        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
     end)
   end
 
@@ -90,9 +80,7 @@ defmodule BaseAnimationInterfaceFactoryInterfaceComposite do
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

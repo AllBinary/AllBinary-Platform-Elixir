@@ -17,6 +17,8 @@ defmodule LoadGameForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CommandForm
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(_), do: nil
 
@@ -48,15 +50,11 @@ defmodule LoadGameForm do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        CommandForm.jinit(this, JR.lget(f, :commandListener), JR.lget(f, :title), JR.lget(f, :backgrounBasicColor), JR.lget(f, :foregroundBasicColor))
+        CommandForm.jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
         LoadGameForm.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.call(this, :jm_update, [])
-        JR.call(this, :jm_initCommands, [JR.lget(f, :commandListener)])
+        JR.call(this, :jm_initCommands, [p_commandListener])
     end)
   end
 
@@ -64,15 +62,13 @@ defmodule LoadGameForm do
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
-        JR.lset(f, :gameCommandsFactory, GameCommandsFactory.jm_getInstance())
+      _ = nil
+        l_gameCommandsFactory = GameCommandsFactory.jm_getInstance()
         JR.call(this, :jm_removeAllCommands, [])
-        JR.call(this, :jm_addCommand, [JR.get(JR.lget(f, :gameCommandsFactory), :LOAD_FILE)])
-        JR.call(this, :jm_addCommand, [JR.get(JR.lget(f, :gameCommandsFactory), :DELETE_FILE)])
-        JR.call(this, :jm_addCommand, [JR.get(JR.lget(f, :gameCommandsFactory), :CLOSE_AND_SHOW_GAME_CANVAS)])
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_addCommand, [JR.get(l_gameCommandsFactory, :LOAD_FILE)])
+        JR.call(this, :jm_addCommand, [JR.get(l_gameCommandsFactory, :DELETE_FILE)])
+        JR.call(this, :jm_addCommand, [JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -80,12 +76,11 @@ defmodule LoadGameForm do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :list, JR.call(GamePersistanceSingleton.jm_getInstance(), :jm_getIds, []))
+      _ = nil
+        l_list = JR.call(GamePersistanceSingleton.jm_getInstance(), :jm_getIds, [])
         JR.call(this, :jm_deleteAll, [])
-        if (JR.call(JR.lget(f, :list), :jm_size, []) > 0) do
-            JR.call(this, :jm_add, [JR.lget(f, :list), "Select A Saved Game", Choice.jstatic_EXCLUSIVE()])
+        if (JR.call(l_list, :jm_size, []) > 0) do
+            JR.call(this, :jm_add, [l_list, "Select A Saved Game", Choice.jstatic_EXCLUSIVE()])
             JR.put(this, :areChoices, true)
         else
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, StringItem.jnew("No Saved Games", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), MidpItem.jstatic_PLAIN())])
@@ -99,16 +94,12 @@ defmodule LoadGameForm do
   def jm_add(this, p_list, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :option, p_option)
-        JR.lset(f, :choiceGroup, JR.call(this, :jm_getChoiceGroup, [JR.lget(f, :list), JR.lget(f, :name), JR.lget(f, :option)]))
-        if (JR.call(JR.lget(f, :list), :jm_size, []) > 0) do
-            JR.call(JR.lget(f, :choiceGroup), :jm_setSelectedIndex, [0, true])
+      _ = nil
+        l_choiceGroup = JR.call(this, :jm_getChoiceGroup, [p_list, p_name, p_option])
+        if (JR.call(p_list, :jm_size, []) > 0) do
+            JR.call(l_choiceGroup, :jm_setSelectedIndex, [0, true])
         end
-        JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, JR.lget(f, :choiceGroup)])
+        JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, l_choiceGroup])
     end)
   end
 
@@ -118,22 +109,21 @@ defmodule LoadGameForm do
   def jm_getChoiceGroup(this, p_list, p_name, p_option) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_option) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :option, p_option)
-        JR.lset(f, :METHOD_NAME, "getChoiceGroup")
-        JR.lset(f, :ADDING_CHOICE, "Adding Choice: ")
-        JR.lset(f, :choiceGroup, ChoiceGroup.jnew(JR.lget(f, :name), JR.lget(f, :option), JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), NullImage.jstatic_NULL_IMAGE_ARRAY()))
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :anyType, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :ADDING_CHOICE)]), :jm_append, [JR.call(JR.lget(f, :anyType), :jm_toString, [])]), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-            JR.call(JR.lget(f, :choiceGroup), :jm_append, [JR.call(JR.lget(f, :anyType), :jm_toString, []), NullImage.jstatic_NULL_IMAGE()])
-        end)
-        throw({:jreturn, JR.lget(f, :choiceGroup)})
+      _ = nil
+        l_METHOD_NAME = "getChoiceGroup"
+        l_ADDING_CHOICE = "Adding Choice: "
+        l_choiceGroup = ChoiceGroup.jnew(p_name, p_option, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), NullImage.jstatic_NULL_IMAGE_ARRAY())
+        l_size = JR.call(p_list, :jm_size, [])
+        (jloop_n67453 = fn jloop_n67453, l_index ->
+          if (l_index < l_size) do
+            l_anyType = JR.aget(JR.get(p_list, :objectArray), l_index)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_ADDING_CHOICE]), :jm_append, [JR.call(l_anyType, :jm_toString, [])]), :jm_toString, []), this, l_METHOD_NAME])
+            JR.call(l_choiceGroup, :jm_append, [JR.call(l_anyType, :jm_toString, []), NullImage.jstatic_NULL_IMAGE()])
+            jloop_n67453.(jloop_n67453, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67453.(jloop_n67453, 0))
+        throw({:jreturn, l_choiceGroup})
     end)
   end
 
@@ -143,11 +133,10 @@ defmodule LoadGameForm do
   def jm_getSelectedId(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.get(this, :areChoices) do
-            JR.lset(f, :choiceGroup, JR.call(this, :jm_get, [0]))
-            throw({:jreturn, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedIndex, [])})
+            l_choiceGroup = JR.call(this, :jm_get, [0])
+            throw({:jreturn, JR.call(l_choiceGroup, :jm_getSelectedIndex, [])})
         else
             throw({:jreturn, -1})
         end
@@ -158,12 +147,11 @@ defmodule LoadGameForm do
   def jm_getSelectedText(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.get(this, :areChoices) do
-            JR.lset(f, :choiceGroup, JR.call(this, :jm_get, [0]))
-            JR.lset(f, :value, JR.call(JR.str(JR.call(JR.lget(f, :choiceGroup), :jm_getString, [JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedIndex, [])])), :jm_intValue, []))
-            throw({:jreturn, JR.lget(f, :value)})
+            l_choiceGroup = JR.call(this, :jm_get, [0])
+            l_value = JR.call(JR.str(JR.call(l_choiceGroup, :jm_getString, [JR.call(l_choiceGroup, :jm_getSelectedIndex, [])])), :jm_intValue, [])
+            throw({:jreturn, l_value})
         else
             throw({:jreturn, -1})
         end

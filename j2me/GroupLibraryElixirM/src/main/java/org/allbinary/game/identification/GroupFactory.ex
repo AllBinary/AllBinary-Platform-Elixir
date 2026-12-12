@@ -17,6 +17,9 @@ defmodule GroupFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getNextGroupByName), do: String
   def jparam_type(_), do: nil
 
@@ -56,22 +59,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GroupFactory.jstatic_instance()})
-    end)
+    GroupFactory.jstatic_instance()
   end
 
 
   def jm_getNextGroup(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :group, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.get(this, :index)))
+      _ = nil
+        l_group = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.get(this, :index))
         JR.postinc(this, :index, 1)
-        throw({:jreturn, JR.lget(f, :group)})
+        throw({:jreturn, l_group})
     end)
   end
 
@@ -79,12 +77,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
   def jm_getNextGroupByName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.lset(f, :group, JR.call(this, :jm_getNextGroup, []))
-        JR.call(JR.lget(f, :group), :jm_setName, [JR.lget(f, :name)])
-        throw({:jreturn, JR.lget(f, :group)})
+      _ = nil
+        l_group = JR.call(this, :jm_getNextGroup, [])
+        JR.call(l_group, :jm_setName, [p_name])
+        throw({:jreturn, l_group})
     end)
   end
 
@@ -94,22 +90,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :groups, p_groups)
-      JR.lset(f, :nameArray, p_nameArray)
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.lset(f, :TEAM, "Team ")
+        l_stringMaker = StringMaker.jnew()
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_TEAM = "Team "
         JR.call(JR.get(this, :list), :jm_clear, [])
         JR.put(this, :index, 0)
         JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
         JR.lset(f, :name, nil)
-        JR.jwhile(fn -> (JR.lget(f, :size) < JR.int32(JR.lget(f, :groups))) end, fn ->
-            JR.lset(f, :name, JR.get(JR.lget(f, :stringUtil), :EMPTY_STRING))
-            if (JR.lget(f, :size) < JR.alength(JR.lget(f, :nameArray))) do
-                JR.lset(f, :name, JR.aget(JR.lget(f, :nameArray), JR.lget(f, :size)))
+        JR.jwhile(fn -> (JR.lget(f, :size) < JR.int32(p_groups)) end, fn ->
+            JR.lset(f, :name, JR.get(l_stringUtil, :EMPTY_STRING))
+            if (JR.lget(f, :size) < JR.alength(p_nameArray)) do
+                JR.lset(f, :name, JR.aget(p_nameArray, JR.lget(f, :size)))
             else
-                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                JR.lset(f, :name, JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :TEAM)]), :jm_appendint, [JR.lget(f, :size)]), :jm_toString, []))
+                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                JR.lset(f, :name, JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_TEAM]), :jm_appendint, [JR.lget(f, :size)]), :jm_toString, []))
             end
             JR.call(JR.get(this, :list), :jm_add, [GameGroup.jnew(JR.lget(f, :name), JR.int16((JR.int32(JR.lget(f, :size) + 3))))])
             JR.lpostinc(f, :size, 1)

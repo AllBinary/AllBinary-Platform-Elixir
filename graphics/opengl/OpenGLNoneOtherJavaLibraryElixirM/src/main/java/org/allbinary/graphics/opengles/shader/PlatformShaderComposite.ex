@@ -17,6 +17,8 @@ defmodule PlatformShaderComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ShaderComposite
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,14 +45,7 @@ defmodule PlatformShaderComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :requiresOpenGLVersion, p_requiresOpenGLVersion)
-      JR.lset(f, :shaderArray, p_shaderArray)
-      JR.lset(f, :compositeShaderUpdater, p_compositeShaderUpdater)
-      JR.lset(f, :shaderInitializer, p_shaderInitializer)
-      JR.lset(f, :modelViewProjection, p_modelViewProjection)
-      JR.lset(f, :colorOpenGLProcessor, p_colorOpenGLProcessor)
-      JR.lset(f, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
-        ShaderComposite.jinit(this, JR.lget(f, :requiresOpenGLVersion), JR.lget(f, :shaderArray), JR.lget(f, :compositeShaderUpdater), JR.lget(f, :shaderInitializer), JR.lget(f, :modelViewProjection), JR.lget(f, :colorOpenGLProcessor), JR.lget(f, :vertexOpenGLProcessor), NullOpenGLProcessorFactory.jm_getInstance())
+        ShaderComposite.jinit(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
         PlatformShaderComposite.jinitfields(this)
     end)
   end

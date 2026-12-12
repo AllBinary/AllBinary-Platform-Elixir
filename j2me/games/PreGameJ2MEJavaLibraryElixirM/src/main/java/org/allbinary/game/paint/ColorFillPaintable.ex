@@ -17,6 +17,8 @@ defmodule ColorFillPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ColorFillBasePaintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -46,8 +48,7 @@ defmodule ColorFillPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        ColorFillBasePaintable.jinit(this, JR.lget(f, :basicColor))
+        ColorFillBasePaintable.jinit(this, p_basicColor)
         ColorFillPaintable.jinitfields(this)
     end)
   end
@@ -56,11 +57,9 @@ defmodule ColorFillPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :colorP)])
-        JR.call(JR.lget(f, :graphics), :jm_fillRect, [0, 0, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHeight, [])])
+      _ = nil
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :colorP)])
+        JR.call(p_graphics, :jm_fillRect, [0, 0, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHeight, [])])
     end)
   end
 end

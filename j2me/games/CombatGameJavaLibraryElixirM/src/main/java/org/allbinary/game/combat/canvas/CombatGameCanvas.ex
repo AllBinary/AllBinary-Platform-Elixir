@@ -17,6 +17,8 @@ defmodule CombatGameCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryGameCanvas
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initApp), do: AbeClientInformationInterface
   def jparam_type(_), do: nil
 
@@ -46,12 +48,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
-      JR.lset(f, :gameLayerManager, p_gameLayerManager)
-      JR.lset(f, :highScoresFactoryInterface, p_highScoresFactoryInterface)
-      JR.lset(f, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
-      JR.lset(f, :buffered, p_buffered)
-        AllBinaryGameCanvas.jinit(this, JR.lget(f, :cmdListener), JR.lget(f, :gameLayerManager), JR.lget(f, :highScoresFactoryInterface), JR.lget(f, :gameInitializationInterfaceFactoryInterface), JR.lget(f, :buffered))
+        AllBinaryGameCanvas.jinit(this, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
         CombatGameCanvas.jinitfields(this)
     end)
   end
@@ -60,8 +57,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
   def jm_CombatGameCanvas_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(DestroyEventCircularStaticPool.jm_getInstance(), :jm_init, [this])
         JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_addNormalPortion, [50, "Destroy Events"])
     end)
@@ -71,11 +67,9 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
   def jm_initApp(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
+      _ = nil
         JR.call(this, :jm_CombatGameCanvas_init, [])
-        JR.scall(AllBinaryGameCanvas, :jm_initApp, [this, JR.lget(f, :abeClientInformation)])
+        JR.scall(AllBinaryGameCanvas, :jm_initApp, [this, p_abeClientInformation])
     end)
   end
 
@@ -83,14 +77,12 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
   def jm_initConfigurablePortion(this, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :portion, p_portion)
+      _ = nil
         DestroyedLayerProcessor.jm_init()
-        JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_addNormalPortion, [JR.lget(f, :portion), "Basic Processors"])
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
-        if (JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :gameFeatureFactory), :DROPPED_ITEMS)]) && JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :gameFeatureFactory), :DROPPED_ITEMS_FROM_DEATH)])) do
+        JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_addNormalPortion, [p_portion, "Basic Processors"])
+        l_features = Features.jm_getInstance()
+        l_gameFeatureFactory = GameFeatureFactory.jm_getInstance()
+        if (JR.call(l_features, :jm_isFeature, [JR.get(l_gameFeatureFactory, :DROPPED_ITEMS)]) && JR.call(l_features, :jm_isFeature, [JR.get(l_gameFeatureFactory, :DROPPED_ITEMS_FROM_DEATH)])) do
             CombatGameCanvas.jstatic_set_basicLayerProcessor(JR.anew(2, nil))
             JR.aset(CombatGameCanvas.jstatic_basicLayerProcessor(), 0, DestroyedLayerProcessor.jm_getInstance())
             JR.aset(CombatGameCanvas.jstatic_basicLayerProcessor(), 1, DropLayerProcessor.jm_getInstance())
@@ -139,8 +131,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
   def jm_cleanupManager(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :gameLayerManager), :jm_cleanup, [])
     end)
   end

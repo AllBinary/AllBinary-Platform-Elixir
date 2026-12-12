@@ -17,6 +17,8 @@ defmodule KeyPressesAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -48,18 +50,18 @@ defmodule KeyPressesAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         KeyPressesAI.jinitfields(this)
-        JR.put(this, :keys, JR.anew(JR.call(JR.lget(f, :hashtable), :jm_size, []), nil))
-        JR.lset(f, :objectArray, JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [JR.lget(f, :hashtable)]))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :objectArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :keys), JR.lget(f, :index), JR.call(JR.lget(f, :hashtable), :jm_get, [JR.aget(JR.lget(f, :objectArray), JR.lget(f, :index))]))
-        end)
+        JR.put(this, :keys, JR.anew(JR.call(p_hashtable, :jm_size, []), nil))
+        l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [p_hashtable])
+        l_size = JR.alength(l_objectArray)
+        (jloop_n66017 = fn jloop_n66017, l_index ->
+          if (l_index < l_size) do
+            JR.aset(JR.get(this, :keys), l_index, JR.call(p_hashtable, :jm_get, [JR.aget(l_objectArray, l_index)]))
+            jloop_n66017.(jloop_n66017, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66017.(jloop_n66017, 0))
     end)
   end
 
@@ -67,14 +69,15 @@ defmodule KeyPressesAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         if JR.get(this, :on) do
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :keys))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.scall(BasicAI, :jm_processKeyAI, [this, JR.call(JR.aget(JR.get(this, :keys), JR.lget(f, :index)), :jm_intValue, [])])
-            end)
+            (jloop_n66300 = fn jloop_n66300, l_index ->
+              if (l_index < JR.alength(JR.get(this, :keys))) do
+                JR.scall(BasicAI, :jm_processKeyAI, [this, JR.call(JR.aget(JR.get(this, :keys), l_index), :jm_intValue, [])])
+                jloop_n66300.(jloop_n66300, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66300.(jloop_n66300, 0))
         end
     end)
   end
@@ -83,8 +86,7 @@ defmodule KeyPressesAI do
   def jm_toggle(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(this, :jm_isOn, []) do
             JR.call(this, :jm_setOn, [false])
         else
@@ -97,8 +99,7 @@ defmodule KeyPressesAI do
   def jm_disable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setOn, [false])
     end)
   end
@@ -107,8 +108,7 @@ defmodule KeyPressesAI do
   def jm_enable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setOn, [true])
     end)
   end
@@ -117,10 +117,8 @@ defmodule KeyPressesAI do
   def jm_setOn(this, p_on) when is_boolean(p_on) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :on, p_on)
-        JR.put(this, :on, JR.lget(f, :on))
+      _ = nil
+        JR.put(this, :on, p_on)
     end)
   end
 
@@ -128,12 +126,8 @@ defmodule KeyPressesAI do
 
 
   def jm_isOn(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :on)})
-    end)
+    _ = this
+    JR.get(this, :on)
   end
 end
 

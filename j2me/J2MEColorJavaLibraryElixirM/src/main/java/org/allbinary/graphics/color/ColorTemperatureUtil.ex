@@ -17,6 +17,9 @@ defmodule ColorTemperatureUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ColorTemperatureUtil.jnew() end)
@@ -49,11 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ColorTemp
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ColorTemperatureUtil.jstatic_instance()})
-    end)
+    ColorTemperatureUtil.jstatic_instance()
   end
 
 
@@ -62,27 +61,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ColorTemp
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :thirdTemp, p_thirdTemp)
         JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :RED))
-        if (JR.lget(f, :thirdTemp) > 3700) do
+        if (p_thirdTemp > 3700) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :PURPLE))
         else
-            if (JR.lget(f, :thirdTemp) > 3200) do
+            if (p_thirdTemp > 3200) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :BLUE))
         else
-            if (JR.lget(f, :thirdTemp) > 2700) do
+            if (p_thirdTemp > 2700) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :PUCE))
         else
-            if (JR.lget(f, :thirdTemp) > 2200) do
+            if (p_thirdTemp > 2200) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :WHITE))
         else
-            if (JR.lget(f, :thirdTemp) > 1700) do
+            if (p_thirdTemp > 1700) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :GREEN))
         else
-            if (JR.lget(f, :thirdTemp) > 1200) do
+            if (p_thirdTemp > 1200) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :YELLOW))
         else
-            if (JR.lget(f, :thirdTemp) > 700) do
+            if (p_thirdTemp > 700) do
             JR.lset(f, :basicColor, JR.get(JR.get(this, :basicColorFactory), :ORANGE))
         end
         end

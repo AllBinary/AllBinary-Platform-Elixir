@@ -18,6 +18,8 @@ defmodule NullRecordFilter do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [RecordFilter]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_RECORD_FILTER(), do: JR.static_get(__MODULE__, :NULL_RECORD_FILTER, fn -> NullRecordFilter.jnew() end)
@@ -48,13 +50,8 @@ def jstatic_NULL_RECORD_FILTER(), do: JR.static_get(__MODULE__, :NULL_RECORD_FIL
 
 
   def jm_matches(this, p_candidate) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :candidate, p_candidate)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 end
 

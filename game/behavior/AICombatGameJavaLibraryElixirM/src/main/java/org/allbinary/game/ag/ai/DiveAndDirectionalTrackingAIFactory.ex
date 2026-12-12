@@ -18,6 +18,8 @@ defmodule DiveAndDirectionalTrackingAIFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -50,17 +52,14 @@ defmodule DiveAndDirectionalTrackingAIFactory do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :visitorCanBeNull, JR.call(JR.lget(f, :hashtable), :jm_get, [BasicAI.jstatic_AI_VISITOR()]))
+        JR.lset(f, :visitorCanBeNull, JR.call(p_hashtable, :jm_get, [BasicAI.jstatic_AI_VISITOR()]))
         if (JR.lget(f, :visitorCanBeNull) == nil) do
             JR.lset(f, :visitorCanBeNull, ThrustAIVisitorFactory.jm_getInstance())
         end
-        JR.lset(f, :hashtable2, JR.call(BasicProbabilityAIDataFactory.jnew(), :jm_getInstance, []))
-        JR.call(JR.lget(f, :hashtable2), :jm_put, [BasicAI.jstatic_AI_VISITOR(), LastKeyAIVisitorFactory.jm_getInstance()])
-        JR.lset(f, :artificialIntelligenceInterface, JR.call(BasicRandomAIFactory.jnew(), :jm_getInstance, [JR.lget(f, :hashtable2), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput)]))
-        throw({:jreturn, DiveAndDirectionalTrackingAI.jnew(JR.lget(f, :ownerLayerInterface), JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :gameInput), JR.lget(f, :visitorCanBeNull))})
+        l_hashtable2 = JR.call(BasicProbabilityAIDataFactory.jnew(), :jm_getInstance, [])
+        JR.call(l_hashtable2, :jm_put, [BasicAI.jstatic_AI_VISITOR(), LastKeyAIVisitorFactory.jm_getInstance()])
+        l_artificialIntelligenceInterface = JR.call(BasicRandomAIFactory.jnew(), :jm_getInstance, [l_hashtable2, p_ownerLayerInterface, p_gameInput])
+        throw({:jreturn, DiveAndDirectionalTrackingAI.jnew(p_ownerLayerInterface, l_artificialIntelligenceInterface, p_gameInput, JR.lget(f, :visitorCanBeNull))})
     end)
   end
 end

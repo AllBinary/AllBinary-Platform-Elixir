@@ -18,6 +18,8 @@ defmodule CompleteMotionGestureInputEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onCompleteMotionGestureInputEvent), do: CompleteMotionGestureInputEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule CompleteMotionGestureInputEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :completeMotionGestureInputEvent, p_completeMotionGestureInputEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onCompleteMotionGestureInputEvent")})
     end)
   end

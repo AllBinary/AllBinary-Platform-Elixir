@@ -17,6 +17,9 @@ defmodule GameDifficultyFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameDifficultyFactory.jnew() end)
@@ -49,32 +52,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameDiffi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameDifficultyFactory.jstatic_instance()})
-    end)
+    GameDifficultyFactory.jstatic_instance()
   end
 
 
   def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.put(this, :level, JR.lget(f, :level))
+      _ = nil
+        JR.put(this, :level, p_level)
     end)
   end
 
 
   def jm_getLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :level)})
-    end)
+    _ = this
+    JR.get(this, :level)
   end
 end
 

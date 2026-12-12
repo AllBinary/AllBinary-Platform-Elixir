@@ -17,6 +17,9 @@ defmodule GameKeyCompleteMotionGestureInputEventFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: GameKeyCompleteMotionGestureInputEvent
   def jparam_type(_), do: nil
 
@@ -52,21 +55,15 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameKey
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameKeyCompleteMotionGestureInputEventFactory.jstatic_SINGLETON()})
-    end)
+    GameKeyCompleteMotionGestureInputEventFactory.jstatic_SINGLETON()
   end
 
 
   def jm_add(this, p_gameKeyCompleteMotionGestureInputEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyCompleteMotionGestureInputEvent, p_gameKeyCompleteMotionGestureInputEvent)
-        JR.call(JR.get(this, :eventList), :jm_add, [JR.lget(f, :gameKeyCompleteMotionGestureInputEvent)])
+      _ = nil
+        JR.call(JR.get(this, :eventList), :jm_add, [p_gameKeyCompleteMotionGestureInputEvent])
     end)
   end
 
@@ -74,14 +71,16 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GameKey
   def jm_updateAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_appendint, [JR.call(JR.get(this, :eventList), :jm_size, [])]), :jm_toString, []), this, "updateAll"])
-        JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :eventList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :gameKeyCompleteMotionGestureInputEvent, JR.aget(JR.get(JR.get(this, :eventList), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :gameKeyCompleteMotionGestureInputEvent), :jm_update, [])
-        end)
+        (jloop_n66173 = fn jloop_n66173, l_index ->
+          if (l_index >= 0) do
+            l_gameKeyCompleteMotionGestureInputEvent = JR.aget(JR.get(JR.get(this, :eventList), :objectArray), l_index)
+            JR.call(l_gameKeyCompleteMotionGestureInputEvent, :jm_update, [])
+            jloop_n66173.(jloop_n66173, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66173.(jloop_n66173, JR.int32(JR.call(JR.get(this, :eventList), :jm_size, []) - 1)))
     end)
   end
 end

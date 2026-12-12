@@ -17,6 +17,8 @@ defmodule SpecialGameInputInterfaceProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GameInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule SpecialGameInputInterfaceProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
       GameInputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :specialGameInputInterface, JR.lget(f, :collidableDestroyableDamageableLayer))
+        JR.put(this, :specialGameInputInterface, p_collidableDestroyableDamageableLayer)
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule CustomTextBoxIndexedAnimation do
 
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [RawKeyEventListener, UpdateMyFontInterface, TextInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(:jm_setBackgroundBasicColorP), do: BasicColor
   def jparam_type(:jm_updateMeasurement), do: Graphics
@@ -56,10 +58,9 @@ defmodule CustomTextBoxIndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :customTextBox, p_customTextBox)
         IndexedAnimation.jinit(this, AnimationBehavior.jm_getInstance())
         CustomTextBoxIndexedAnimation.jinitfields(this)
-        JR.put(this, :customTextBox, JR.lget(f, :customTextBox))
+        JR.put(this, :customTextBox, p_customTextBox)
     end)
   end
 
@@ -67,10 +68,8 @@ defmodule CustomTextBoxIndexedAnimation do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setForegroundBasicColorP, [JR.lget(f, :basicColor)])
+      _ = nil
+        JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setForegroundBasicColorP, [p_basicColor])
     end)
   end
 
@@ -78,10 +77,8 @@ defmodule CustomTextBoxIndexedAnimation do
   def jm_setBackgroundBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setBackgroundBasicColorP, [JR.lget(f, :basicColor)])
+      _ = nil
+        JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setBackgroundBasicColorP, [p_basicColor])
     end)
   end
 
@@ -89,12 +86,9 @@ defmodule CustomTextBoxIndexedAnimation do
   def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :textChangeListener, p_textChangeListener)
-        JR.call(this, :jm_setText, [JR.lget(f, :text)])
-        JR.put(this, :textChangeListener, JR.lget(f, :textChangeListener))
+      _ = nil
+        JR.call(this, :jm_setText, [p_text])
+        JR.put(this, :textChangeListener, p_textChangeListener)
     end)
   end
 
@@ -104,10 +98,8 @@ defmodule CustomTextBoxIndexedAnimation do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.call(JR.get(this, :textChangeListener), :jm_onMeasure, [])
         JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
     end)
@@ -117,13 +109,11 @@ defmodule CustomTextBoxIndexedAnimation do
   def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-        if (JR.get(this, :lastText) != JR.lget(f, :text)) do
+      _ = nil
+        if (JR.get(this, :lastText) != p_text) do
             JR.put(this, :hasChanged, true)
-            JR.put(this, :lastText, JR.lget(f, :text))
-            JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setString, [JR.lget(f, :text)])
+            JR.put(this, :lastText, p_text)
+            JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setString, [p_text])
         end
     end)
   end
@@ -132,24 +122,16 @@ defmodule CustomTextBoxIndexedAnimation do
 
 
   def jm_getText(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_getString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_getString, [])
   end
 
 
   def jm_onEventRaw(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :repeated, p_repeated)
-        JR.call(JR.get(this, :customTextBox), :jm_onEventRaw, [JR.lget(f, :keyCode), JR.lget(f, :deviceId), JR.lget(f, :repeated)])
+      _ = nil
+        JR.call(JR.get(this, :customTextBox), :jm_onEventRaw, [p_keyCode, p_deviceId, p_repeated])
     end)
   end
 
@@ -157,24 +139,16 @@ defmodule CustomTextBoxIndexedAnimation do
 
 
   def jm_getFontHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_getFontHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_getFontHeight, [])
   end
 
 
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :customTextBox), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.get(this, :customTextBox), :jm_paintXY, [p_graphics, p_x, p_y])
     end)
   end
 
@@ -184,12 +158,7 @@ defmodule CustomTextBoxIndexedAnimation do
   def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
+      _ = nil
         nil
     end)
   end
@@ -198,12 +167,8 @@ defmodule CustomTextBoxIndexedAnimation do
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, IndexedAnimation.jm_getWidth(this)})
-    end)
+    _ = this
+    JR.scall(IndexedAnimation, :jm_getWidth, [this])
   end
 end
 

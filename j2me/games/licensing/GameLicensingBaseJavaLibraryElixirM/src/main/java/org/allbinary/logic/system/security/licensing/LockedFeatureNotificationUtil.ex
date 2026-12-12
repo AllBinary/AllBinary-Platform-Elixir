@@ -17,6 +17,9 @@ defmodule LockedFeatureNotificationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_fireWithColor), do: BasicColor
   def jparam_type(_), do: nil
 
@@ -50,19 +53,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LockedFea
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LockedFeatureNotificationUtil.jstatic_instance()})
-    end)
+    LockedFeatureNotificationUtil.jstatic_instance()
   end
 
 
   def jm_fire(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [ErrorSound.jm_getInstance()])
         JR.call(GameNotificationEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :gameNotificationEvent)])
     end)
@@ -72,11 +70,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LockedFea
   def jm_fireWithColor(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [ErrorSound.jm_getInstance()])
-        JR.call(JR.get(this, :gameNotificationEvent), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
+        JR.call(JR.get(this, :gameNotificationEvent), :jm_setBasicColorP, [p_basicColor])
         JR.call(GameNotificationEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :gameNotificationEvent)])
     end)
   end

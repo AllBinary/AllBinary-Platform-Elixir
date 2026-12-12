@@ -18,6 +18,8 @@ defmodule NoGyroSensor do
 
   def jsuper(), do: AllBinaryOrientationSensor
   def jinterfaces(), do: [AllBinarySensorListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,20 +54,15 @@ defmodule NoGyroSensor do
 
 
   def jm_getOrientation(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, Orientation.jstatic_NONE()})
-    end)
+    _ = this
+    Orientation.jstatic_NONE()
   end
 
 
   def jm_onSensorChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

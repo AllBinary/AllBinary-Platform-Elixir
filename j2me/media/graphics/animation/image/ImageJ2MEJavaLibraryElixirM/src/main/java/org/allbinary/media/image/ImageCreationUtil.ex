@@ -17,6 +17,9 @@ defmodule ImageCreationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCreationUtil.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCrea
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCreationUtil.jstatic_instance()})
-    end)
+    ImageCreationUtil.jstatic_instance()
   end
 
 
@@ -64,12 +63,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCrea
   def jm_createImageWH(this, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-        JR.lset(f, :image, JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(this), JR.lget(f, :width), JR.lget(f, :height)]))
-        throw({:jreturn, JR.lget(f, :image)})
+      _ = nil
+        l_image = JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(this), p_width, p_height])
+        throw({:jreturn, l_image})
     end)
   end
 
@@ -77,14 +73,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCrea
   def jm_createImage(this, p_width, p_height, p_maxScaleX, p_maxScaleY) when is_integer(p_width) and is_integer(p_height) and is_number(p_maxScaleX) and is_number(p_maxScaleY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :maxScaleX, p_maxScaleX)
-      JR.lset(f, :maxScaleY, p_maxScaleY)
-        JR.lset(f, :image, JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(this), JR.int32(JR.int32(JR.d2i((((JR.lget(f, :width) * 1.0) * JR.lget(f, :maxScaleX))))) + 1), JR.int32(JR.int32(JR.d2i((((JR.lget(f, :height) * 1.0) * JR.lget(f, :maxScaleY))))) + 1)]))
-        throw({:jreturn, JR.lget(f, :image)})
+      _ = nil
+        l_image = JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(this), JR.int32(JR.int32(JR.d2i((((p_width * 1.0) * p_maxScaleX)))) + 1), JR.int32(JR.int32(JR.d2i((((p_height * 1.0) * p_maxScaleY)))) + 1)])
+        throw({:jreturn, l_image})
     end)
   end
 end

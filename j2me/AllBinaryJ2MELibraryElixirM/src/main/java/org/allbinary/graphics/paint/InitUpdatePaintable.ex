@@ -18,6 +18,8 @@ defmodule InitUpdatePaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [InitUpdatePaintableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -54,8 +56,7 @@ defmodule InitUpdatePaintable do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -64,8 +65,7 @@ defmodule InitUpdatePaintable do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

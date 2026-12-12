@@ -17,6 +17,8 @@ defmodule FormPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Paintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -46,10 +48,9 @@ defmodule FormPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :form, p_form)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :form, JR.lget(f, :form))
+        JR.put(this, :form, p_form)
     end)
   end
 
@@ -57,21 +58,15 @@ defmodule FormPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :form), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :form), :jm_paint, [p_graphics])
     end)
   end
 
 
   def jm_getForm(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :form)})
-    end)
+    _ = this
+    JR.get(this, :form)
   end
 end
 

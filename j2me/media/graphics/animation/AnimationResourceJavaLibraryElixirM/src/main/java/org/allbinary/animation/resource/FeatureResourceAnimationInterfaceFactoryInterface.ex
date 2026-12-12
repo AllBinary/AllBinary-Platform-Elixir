@@ -18,6 +18,8 @@ defmodule FeatureResourceAnimationInterfaceFactoryInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ResourceAnimationInterfaceFactoryInterface, RectangleResourceFactoryInterface, GameFeatureControlledInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 

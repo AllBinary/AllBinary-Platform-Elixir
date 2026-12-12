@@ -17,6 +17,8 @@ defmodule BaseCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_init), do: AllBinaryObjectFactoryInterface
   def jparam_type(_), do: nil
 
@@ -52,11 +54,10 @@ defmodule BaseCircularPool do
   def jm_getNextInstance(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :anyType, JR.aget(JR.get(this, :OBJECT_ARRAY), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
+      _ = nil
+        l_anyType = JR.aget(JR.get(this, :OBJECT_ARRAY), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
-        throw({:jreturn, JR.lget(f, :anyType)})
+        throw({:jreturn, l_anyType})
     end)
   end
 
@@ -64,27 +65,23 @@ defmodule BaseCircularPool do
   def jm_init(this, p_allBinaryObjectFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryObjectFactoryInterface, p_allBinaryObjectFactoryInterface)
+      _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [0])
-        JR.lset(f, :size, JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :OBJECT_ARRAY), JR.lget(f, :index), JR.call(JR.lget(f, :allBinaryObjectFactoryInterface), :jm_getInstance, []))
-        end)
+        l_size = JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, [])
+        (jloop_n66087 = fn jloop_n66087, l_index ->
+          if (l_index < l_size) do
+            JR.aset(JR.get(this, :OBJECT_ARRAY), l_index, JR.call(p_allBinaryObjectFactoryInterface, :jm_getInstance, []))
+            jloop_n66087.(jloop_n66087, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66087.(jloop_n66087, 0))
     end)
   end
 
 
   def jm_getInstance(this, p_index) when is_integer(p_index) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        throw({:jreturn, JR.aget(JR.get(this, :OBJECT_ARRAY), JR.lget(f, :index))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :OBJECT_ARRAY), p_index)
   end
 end
 

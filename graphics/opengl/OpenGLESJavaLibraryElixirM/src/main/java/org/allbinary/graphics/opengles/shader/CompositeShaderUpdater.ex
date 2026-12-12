@@ -56,11 +56,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CompositeShaderUpdater.jstatic_instanceC()})
-    end)
+    CompositeShaderUpdater.jstatic_instanceC()
   end
 
 
@@ -74,18 +70,14 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :uniformBlockArray, p_uniformBlockArray)
-      JR.lset(f, :uniformArray, p_uniformArray)
-      JR.lset(f, :attributeArray, p_attributeArray)
-      JR.lset(f, :attributeHandleArray, p_attributeHandleArray)
       ShaderUpdater.jinit(this)
       jinitfields(this)
-        JR.put(this, :uniformBlockArray, JR.lget(f, :uniformBlockArray))
+        JR.put(this, :uniformBlockArray, p_uniformBlockArray)
         JR.put(this, :uniformBlockHandleArray, JR.anew(JR.alength(JR.get(this, :uniformBlockArray)), 0, "I"))
-        JR.put(this, :uniformArray, JR.lget(f, :uniformArray))
+        JR.put(this, :uniformArray, p_uniformArray)
         JR.put(this, :uniformHandleArray, JR.anew(JR.alength(JR.get(this, :uniformArray)), 0, "I"))
-        JR.put(this, :attributeArray, JR.lget(f, :attributeArray))
-        JR.put(this, :attributeHandleArray, JR.lget(f, :attributeHandleArray))
+        JR.put(this, :attributeArray, p_attributeArray)
+        JR.put(this, :attributeHandleArray, p_attributeHandleArray)
     end)
   end
 
@@ -93,11 +85,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
   def jm_onSurfaceCreated(this, p_gl, p_eglConfig, p_programHandle) when is_integer(p_programHandle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :eglConfig, p_eglConfig)
-      JR.lset(f, :programHandle, p_programHandle)
+      _ = nil
         nil
     end)
   end
@@ -108,9 +96,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Composi
   def jm_onSurfaceDestroyed(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end

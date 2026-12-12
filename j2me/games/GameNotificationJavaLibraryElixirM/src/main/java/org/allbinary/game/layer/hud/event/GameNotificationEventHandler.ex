@@ -17,6 +17,9 @@ defmodule GameNotificationEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameNotificationEventHandler.jnew() end)
@@ -60,9 +63,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameNotif
       f = JR.frame()
       _ = f
         JR.lset(f, :eventListenerInterface, NullEventListener.jstatic_NULL_EVENT_LISTENER())
-        JR.lset(f, :list, JR.get(this, :eventListenerInterfaceList))
-        if (JR.call(JR.lget(f, :list), :jm_size, []) > 0) do
-            JR.lset(f, :eventListenerInterface, JR.aget(JR.get(JR.lget(f, :list), :objectArray), 0))
+        l_list = JR.get(this, :eventListenerInterfaceList)
+        if (JR.call(l_list, :jm_size, []) > 0) do
+            JR.lset(f, :eventListenerInterface, JR.aget(JR.get(l_list, :objectArray), 0))
         end
         JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
         if (JR.lget(f, :eventListenerInterface) != NullEventListener.jstatic_NULL_EVENT_LISTENER()) do
@@ -73,26 +76,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameNotif
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameNotificationEventHandler.jstatic_instance()})
-    end)
+    GameNotificationEventHandler.jstatic_instance()
   end
 
 
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
+      _ = nil
         if !JR.get(this, :enabled) do
             throw({:jreturn, nil})
         end
-        JR.lset(f, :gameNotificationListenerInterface, JR.lget(f, :eventListenerInterface))
-        JR.call(JR.lget(f, :gameNotificationListenerInterface), :jm_onGameNotificationEvent, [JR.lget(f, :eventObject)])
+        l_gameNotificationListenerInterface = p_eventListenerInterface
+        JR.call(l_gameNotificationListenerInterface, :jm_onGameNotificationEvent, [p_eventObject])
     end)
   end
 end

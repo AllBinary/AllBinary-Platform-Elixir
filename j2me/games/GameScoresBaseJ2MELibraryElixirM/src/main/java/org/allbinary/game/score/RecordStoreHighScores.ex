@@ -17,6 +17,9 @@ defmodule RecordStoreHighScores do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: HighScores
+  def jstatic_method?(:jm_getInstance, 6), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getRecordId), do: AbeClientInformationInterface
   def jparam_type(:jm_addHighScore), do: HighScore
   def jparam_type(:jm_isBestScore), do: HighScore
@@ -66,17 +69,11 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :heading, p_heading)
-      JR.lset(f, :columnTwoHeading, p_columnTwoHeading)
-      JR.lset(f, :recordComparatorInterface, p_recordComparatorInterface)
-        HighScores.jinit(this, JR.lget(f, :name), JR.lget(f, :heading), JR.lget(f, :columnTwoHeading))
+        HighScores.jinit(this, p_name, p_heading, p_columnTwoHeading)
         RecordStoreHighScores.jinitfields(this)
-        JR.put(this, :abeClientInformation, JR.lget(f, :abeClientInformation))
-        JR.put(this, :gameInfo, JR.lget(f, :gameInfo))
-        JR.put(this, :recordComparatorInterface, JR.lget(f, :recordComparatorInterface))
+        JR.put(this, :abeClientInformation, p_abeClientInformation)
+        JR.put(this, :gameInfo, p_gameInfo)
+        JR.put(this, :recordComparatorInterface, p_recordComparatorInterface)
         JR.call(this, :jm_load, [])
     end)
   end
@@ -84,21 +81,14 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
 
   def jm_getInstance(p_abeClientInformation, p_gameInfo, p_highScoreName, p_heading, p_columnTwoHeading, p_recordComparatorInterface) when (is_binary(p_highScoreName) or is_nil(p_highScoreName)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoreName, p_highScoreName)
-      JR.lset(f, :heading, p_heading)
-      JR.lset(f, :columnTwoHeading, p_columnTwoHeading)
-      JR.lset(f, :recordComparatorInterface, p_recordComparatorInterface)
-        JR.lset(f, :highScoresCanBeNull, JR.call(RecordStoreHighScores.jstatic_hashTable(), :jm_get, [JR.lget(f, :highScoreName)]))
-        if (JR.lget(f, :highScoresCanBeNull) == nil) do
-            JR.lset(f, :highScores, RecordStoreHighScores.jnew(JR.lget(f, :abeClientInformation), JR.lget(f, :gameInfo), JR.lget(f, :highScoreName), JR.lget(f, :heading), JR.lget(f, :columnTwoHeading), JR.lget(f, :recordComparatorInterface)))
-            JR.call(RecordStoreHighScores.jstatic_hashTable(), :jm_put, [JR.call(JR.lget(f, :highScores), :jm_getName, []), JR.lget(f, :highScores)])
-            throw({:jreturn, JR.lget(f, :highScores)})
+      _ = nil
+        l_highScoresCanBeNull = JR.call(RecordStoreHighScores.jstatic_hashTable(), :jm_get, [p_highScoreName])
+        if (l_highScoresCanBeNull == nil) do
+            l_highScores = RecordStoreHighScores.jnew(p_abeClientInformation, p_gameInfo, p_highScoreName, p_heading, p_columnTwoHeading, p_recordComparatorInterface)
+            JR.call(RecordStoreHighScores.jstatic_hashTable(), :jm_put, [JR.call(l_highScores, :jm_getName, []), l_highScores])
+            throw({:jreturn, l_highScores})
         end
-        throw({:jreturn, JR.lget(f, :highScoresCanBeNull)})
+        throw({:jreturn, l_highScoresCanBeNull})
     end)
   end
 
@@ -106,13 +96,8 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
 
 
   def jm_getRecordId(this, p_abeClientInformation) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        throw({:jreturn, JR.call(JR.get(this, :platformRecordIdUtil), :jm_getRecordId, [JR.lget(f, :abeClientInformation), JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [JR.call(this, :jm_getName, [])]), :jm_append, [JR.get(this, :RECORD_ID)]), :jm_toString, [])])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :platformRecordIdUtil), :jm_getRecordId, [p_abeClientInformation, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [JR.call(this, :jm_getName, [])]), :jm_append, [JR.get(this, :RECORD_ID)]), :jm_toString, [])])
   end
 
 
@@ -121,17 +106,16 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :newHighScore, p_newHighScore)
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Adding HighScore: "]), :jm_appendlong, [JR.call(JR.lget(f, :newHighScore), :jm_getScore, [])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Adding HighScore: "]), :jm_appendlong, [JR.call(p_newHighScore, :jm_getScore, [])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD)])
             if JR.call(this, :jm_isTooManyHighScores, []) do
                 JR.call(JR.get(this, :logUtil), :jm_putF, ["Removing Lowest Score", this, JR.get(JR.get(this, :commonStrings), :ADD)])
                 JR.call(this, :jm_removeLowestHighScore, [])
             end
             JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.get(this, :abeClientInformation)]), true))
-            JR.lset(f, :highScoreBytes, JR.call(JR.lget(f, :newHighScore), :jm_getAsBytes, []))
-            JR.lset(f, :recordId, JR.call(JR.lget(f, :recordStore), :jm_addRecord, [JR.lget(f, :highScoreBytes), 0, JR.alength(JR.lget(f, :highScoreBytes))]))
+            l_highScoreBytes = JR.call(p_newHighScore, :jm_getAsBytes, [])
+            l_recordId = JR.call(JR.lget(f, :recordStore), :jm_addRecord, [l_highScoreBytes, 0, JR.alength(l_highScoreBytes)])
             JR.call(this, :jm_load, [])
         catch
             {:jexception, jexception} ->
@@ -161,23 +145,23 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
             JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.get(this, :abeClientInformation)]), true))
-            JR.lset(f, :recordEnum, JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true]))
-            JR.lset(f, :scoreComparator, (JR.get(this, :recordComparatorInterface)))
-            JR.lset(f, :bestHighScore, HighScore.jnew(-1, "none", GameInfo.jstatic_NONE(), JR.call(JR.lget(f, :scoreComparator), :jm_getBestScore, [])))
+            l_recordEnum = JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
+            l_scoreComparator = (JR.get(this, :recordComparatorInterface))
+            JR.lset(f, :bestHighScore, HighScore.jnew(-1, "none", GameInfo.jstatic_NONE(), JR.call(l_scoreComparator, :jm_getBestScore, [])))
             JR.lset(f, :recordAsBytes, nil)
             JR.lset(f, :byteArrayInputStream, nil)
             JR.lset(f, :inputStream, nil)
-            JR.jwhile(fn -> JR.call(JR.lget(f, :recordEnum), :jm_hasNextElement, []) end, fn ->
-                JR.lset(f, :id, JR.call(JR.lget(f, :recordEnum), :jm_nextRecordId, []))
-                JR.lset(f, :recordAsBytes, JR.call(JR.get(this, :tsUtil), :jm_getRecord, [JR.lget(f, :recordStore), JR.lget(f, :id)]))
+            JR.jwhile(fn -> JR.call(l_recordEnum, :jm_hasNextElement, []) end, fn ->
+                l_id = JR.call(l_recordEnum, :jm_nextRecordId, [])
+                JR.lset(f, :recordAsBytes, JR.call(JR.get(this, :tsUtil), :jm_getRecord, [JR.lget(f, :recordStore), l_id]))
                 if (JR.lget(f, :recordAsBytes) != nil) do
                     JR.lset(f, :byteArrayInputStream, ByteArrayInputStream.jnew(JR.lget(f, :recordAsBytes)))
                     JR.lset(f, :inputStream, DataInputStream.jnew(JR.lget(f, :byteArrayInputStream)))
-                    JR.lset(f, :name, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
-                    JR.lset(f, :nextScore, JR.call(JR.lget(f, :inputStream), :jm_readLong, []))
-                    JR.lset(f, :nextCurrentHighScore, HighScore.jnew(JR.lget(f, :id), JR.lget(f, :name), GameInfo.jstatic_NONE(), JR.lget(f, :nextScore)))
-                    if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(JR.lget(f, :nextCurrentHighScore), :jm_getAsBytes, []), JR.call(JR.lget(f, :bestHighScore), :jm_getAsBytes, [])]) == RecordComparator.jstatic_FOLLOWS()) do
-                        JR.lset(f, :bestHighScore, JR.lget(f, :nextCurrentHighScore))
+                    l_name = JR.call(JR.lget(f, :inputStream), :jm_readUTF, [])
+                    l_nextScore = JR.call(JR.lget(f, :inputStream), :jm_readLong, [])
+                    l_nextCurrentHighScore = HighScore.jnew(l_id, l_name, GameInfo.jstatic_NONE(), l_nextScore)
+                    if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(l_nextCurrentHighScore, :jm_getAsBytes, []), JR.call(JR.lget(f, :bestHighScore), :jm_getAsBytes, [])]) == RecordComparator.jstatic_FOLLOWS()) do
+                        JR.lset(f, :bestHighScore, l_nextCurrentHighScore)
                     end
                 end
             end)
@@ -214,32 +198,32 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
         try do
             JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.get(this, :abeClientInformation)]), true))
             JR.call(this, :jm_setList, [BasicArrayListD.jnew()])
-            JR.lset(f, :recordEnum, JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true]))
+            l_recordEnum = JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
             JR.lset(f, :recordAsBytes, nil)
             JR.lset(f, :byteArrayInputStream, nil)
             JR.lset(f, :inputStream, nil)
-            JR.jwhile(fn -> JR.call(JR.lget(f, :recordEnum), :jm_hasNextElement, []) end, fn ->
-                JR.lset(f, :id, JR.call(JR.lget(f, :recordEnum), :jm_nextRecordId, []))
-                JR.lset(f, :recordAsBytes, JR.call(JR.get(this, :tsUtil), :jm_getRecord, [JR.lget(f, :recordStore), JR.lget(f, :id)]))
+            JR.jwhile(fn -> JR.call(l_recordEnum, :jm_hasNextElement, []) end, fn ->
+                l_id = JR.call(l_recordEnum, :jm_nextRecordId, [])
+                JR.lset(f, :recordAsBytes, JR.call(JR.get(this, :tsUtil), :jm_getRecord, [JR.lget(f, :recordStore), l_id]))
                 if (JR.lget(f, :recordAsBytes) != nil) do
                     JR.lset(f, :byteArrayInputStream, ByteArrayInputStream.jnew(JR.lget(f, :recordAsBytes)))
                     JR.lset(f, :inputStream, DataInputStream.jnew(JR.lget(f, :byteArrayInputStream)))
                     try do
-                        JR.lset(f, :name, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
-                        JR.lset(f, :score, JR.call(JR.lget(f, :inputStream), :jm_readLong, []))
-                        JR.lset(f, :newHighScore, HighScore.jnew(JR.lget(f, :id), JR.lget(f, :name), GameInfo.jstatic_NONE(), JR.lget(f, :score)))
-                        JR.lset(f, :list, JR.call(this, :jm_getList, []))
-                        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-                        JR.lset(f, :lastIndex, JR.lget(f, :size))
+                        l_name = JR.call(JR.lget(f, :inputStream), :jm_readUTF, [])
+                        l_score = JR.call(JR.lget(f, :inputStream), :jm_readLong, [])
+                        l_newHighScore = HighScore.jnew(l_id, l_name, GameInfo.jstatic_NONE(), l_score)
+                        l_list = JR.call(this, :jm_getList, [])
+                        l_size = JR.call(l_list, :jm_size, [])
+                        JR.lset(f, :lastIndex, l_size)
                         JR.lset(f, :index, 0)
-                        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                            JR.lset(f, :highScore, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-                            if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(JR.lget(f, :newHighScore), :jm_getAsBytes, []), JR.call(JR.lget(f, :highScore), :jm_getAsBytes, [])]) == RecordComparator.jstatic_PRECEDES()) do
+                        JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                            l_highScore = JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index))
+                            if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(l_newHighScore, :jm_getAsBytes, []), JR.call(l_highScore, :jm_getAsBytes, [])]) == RecordComparator.jstatic_PRECEDES()) do
                                 JR.lset(f, :lastIndex, JR.lget(f, :index))
                                 throw(:jbreak)
                             end
                         end)
-                        JR.call(JR.lget(f, :list), :jm_addAt, [JR.lget(f, :lastIndex), JR.lget(f, :newHighScore)])
+                        JR.call(l_list, :jm_addAt, [JR.lget(f, :lastIndex), l_newHighScore])
                     catch
                         {:jexception, jexception} ->
                             JR.lset(f, :e, jexception)
@@ -271,8 +255,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
   def jm_isTooManyHighScores(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if ((JR.call(this, :jm_getList, []) != nil) && (JR.call(JR.call(this, :jm_getList, []), :jm_size, []) < JR.get(this, :MAXHIGHSCORES))) do
             throw({:jreturn, false})
         else
@@ -288,22 +271,24 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :newHighScore, p_newHighScore)
         try do
             if !JR.call(this, :jm_isTooManyHighScores, []) do
                 JR.call(JR.get(this, :logUtil), :jm_putF, ["Slot Available for a High Score", this, "isBestScore"])
                 throw({:jreturn, true})
             else
-                JR.lset(f, :list, JR.call(this, :jm_getList, []))
-                JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-                JR.lset(f, :index, 0)
-                JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                    JR.lset(f, :highScore, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-                    if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(JR.lget(f, :newHighScore), :jm_getAsBytes, []), JR.call(JR.lget(f, :highScore), :jm_getAsBytes, [])]) == RecordComparator.jstatic_FOLLOWS()) do
+                l_list = JR.call(this, :jm_getList, [])
+                l_size = JR.call(l_list, :jm_size, [])
+                (jloop_n72731 = fn jloop_n72731, l_index ->
+                  if (l_index < l_size) do
+                    l_highScore = JR.aget(JR.get(l_list, :objectArray), l_index)
+                    if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(p_newHighScore, :jm_getAsBytes, []), JR.call(l_highScore, :jm_getAsBytes, [])]) == RecordComparator.jstatic_FOLLOWS()) do
                         JR.call(JR.get(this, :logUtil), :jm_putF, ["Obtained a High Score", this, "isBestScore"])
                         throw({:jreturn, true})
                     end
-                end)
+                    jloop_n72731.(jloop_n72731, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n72731.(jloop_n72731, 0))
             end
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Not a High Score", this, "isBestScore"])
             throw({:jreturn, false})
@@ -320,19 +305,21 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(HighScores, :jm_toString, [this])])
-        JR.lset(f, :list, JR.call(this, :jm_getList, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :highScore, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :highScore), :jm_getScoreString, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)])
-        end)
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.scall(HighScores, :jm_toString, [this])])
+        l_list = JR.call(this, :jm_getList, [])
+        l_size = JR.call(l_list, :jm_size, [])
+        (jloop_n73482 = fn jloop_n73482, l_index ->
+          if (l_index < l_size) do
+            l_highScore = JR.aget(JR.get(l_list, :objectArray), l_index)
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_highScore, :jm_getScoreString, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)])
+            jloop_n73482.(jloop_n73482, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73482.(jloop_n73482, 0))
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

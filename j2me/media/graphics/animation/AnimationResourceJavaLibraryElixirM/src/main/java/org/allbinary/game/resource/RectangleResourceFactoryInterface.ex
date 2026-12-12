@@ -17,6 +17,8 @@ defmodule RectangleResourceFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getRectangle), do: String
   def jparam_type(:jm_getRectangleArrayOfArrays), do: String
   def jparam_type(_), do: nil
@@ -28,7 +30,6 @@ defmodule RectangleResourceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
       throw({:jexception, JR.exception("AbstractMethodError", "getRectangle")})
     end)
   end
@@ -39,7 +40,6 @@ defmodule RectangleResourceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
       throw({:jexception, JR.exception("AbstractMethodError", "getRectangleArrayOfArrays")})
     end)
   end

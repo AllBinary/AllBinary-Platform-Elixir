@@ -17,6 +17,8 @@ defmodule ComboSequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SequenceAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -44,10 +46,7 @@ defmodule ComboSequenceAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        SequenceAI.jinit(this, JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        SequenceAI.jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
         ComboSequenceAI.jinitfields(this)
     end)
   end
@@ -56,16 +55,17 @@ defmodule ComboSequenceAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :artificialIntelligenceInterfaceArray, JR.call(this, :jm_getArtificialIntelligenceInterface, []))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :artificialIntelligenceInterfaceArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(this, :jm_setIndex, [JR.lget(f, :index)])
-            JR.scall(SequenceAI, :jm_processAI, [this, JR.lget(f, :allBinaryLayerManager)])
-        end)
+      _ = nil
+        l_artificialIntelligenceInterfaceArray = JR.call(this, :jm_getArtificialIntelligenceInterface, [])
+        l_size = JR.alength(l_artificialIntelligenceInterfaceArray)
+        (jloop_n65961 = fn jloop_n65961, l_index ->
+          if (l_index < l_size) do
+            JR.call(this, :jm_setIndex, [l_index])
+            JR.scall(SequenceAI, :jm_processAI, [this, p_allBinaryLayerManager])
+            jloop_n65961.(jloop_n65961, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65961.(jloop_n65961, 0))
     end)
   end
 end

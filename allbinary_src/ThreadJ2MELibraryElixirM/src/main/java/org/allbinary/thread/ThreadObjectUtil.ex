@@ -5,8 +5,11 @@ defmodule ThreadObjectUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_notifyObject), do: Any
-  def jparam_type(:jm_waitObject), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_notifyObject), do: JObject
+  def jparam_type(:jm_waitObject), do: JObject
   def jparam_type(:jm_processThread), do: J.Runnable
   def jparam_type(_), do: nil
 
@@ -40,21 +43,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadObj
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ThreadObjectUtil.jstatic_instance()})
-    end)
+    ThreadObjectUtil.jstatic_instance()
   end
 
 
   def jm_notifyObject(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.call(JR.lget(f, :anyType), :jm_notify, [])
+      _ = nil
+        JR.call(p_anyType, :jm_notify, [])
     end)
   end
 
@@ -62,10 +59,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadObj
   def jm_waitObject(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.call(JR.lget(f, :anyType), :jm_wait, [])
+      _ = nil
+        JR.call(p_anyType, :jm_wait, [])
     end)
   end
 
@@ -73,11 +68,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadObj
   def jm_waitObjectFor(this, p_anyType, p_delay) when is_integer(p_delay) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :delay, p_delay)
-        JR.call(TsUtil.jm_getInstance(), :jm_waitFor, [JR.lget(f, :anyType), JR.lget(f, :delay)])
+      _ = nil
+        JR.call(TsUtil.jm_getInstance(), :jm_waitFor, [p_anyType, p_delay])
     end)
   end
 
@@ -85,11 +77,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadObj
   def jm_processThread(this, p_runnable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :runnable, p_runnable)
-        JR.lset(f, :thread, J.Thread.jnew(JR.lget(f, :runnable)))
-        JR.call(JR.lget(f, :thread), :jm_start, [])
+      _ = nil
+        l_thread = J.Thread.jnew(p_runnable)
+        JR.call(l_thread, :jm_start, [])
     end)
   end
 end

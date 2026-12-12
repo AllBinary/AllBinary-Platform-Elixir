@@ -18,6 +18,8 @@ defmodule MyCanvas do
 
   def jsuper(), do: MidpCanvas
   def jinterfaces(), do: [DisplayableInterface, MyCommandInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isCommand), do: Command
   def jparam_type(:jm_addCommand), do: Command
   def jparam_type(:jm_removeCommand), do: Command
@@ -73,46 +75,34 @@ defmodule MyCanvas do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :childNameList, p_childNameList)
       MidpCanvas.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.call(JR.get(this, :displayInfo), :jm_update, [this, JR.get(JR.get(this, :canvasStrings), :CONSTRUCTOR)])
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :childNameList, JR.lget(f, :childNameList))
+        JR.put(this, :name, p_name)
+        JR.put(this, :childNameList, p_childNameList)
         JR.put(this, :commandStack, JR.call(StdUtil.jm_getInstance(), :jm_createStack, []))
     end)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(MidpCanvas, :jm_getWidth, [this])})
-    end)
+    _ = this
+    JR.scall(MidpCanvas, :jm_getWidth, [this])
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(MidpCanvas, :jm_getHeight, [this])})
-    end)
+    _ = this
+    JR.scall(MidpCanvas, :jm_getHeight, [this])
   end
 
 
   def jm_setFullScreenMode(this, p_mode) when is_boolean(p_mode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :mode, p_mode)
-        JR.scall(MidpCanvas, :jm_setFullScreenMode, [this, JR.lget(f, :mode)])
+      _ = nil
+        JR.scall(MidpCanvas, :jm_setFullScreenMode, [this, p_mode])
         JR.call(JR.get(this, :displayInfo), :jm_update, [this, JR.get(JR.get(this, :canvasStrings), :SET_FULL_SCREEN_MODE)])
     end)
   end
@@ -123,10 +113,7 @@ defmodule MyCanvas do
   def jm_sizeChanged(this, p_w, p_h) when is_integer(p_w) and is_integer(p_h) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :w, p_w)
-      JR.lset(f, :h, p_h)
+      _ = nil
         JR.call(JR.get(this, :displayInfo), :jm_update, [this, JR.get(JR.get(this, :canvasStrings), :SIZE_CHANGED)])
     end)
   end
@@ -135,35 +122,24 @@ defmodule MyCanvas do
 
 
   def jm_getCommandStack(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :commandStack)})
-    end)
+    _ = this
+    JR.get(this, :commandStack)
   end
 
 
   def jm_isCommand(this, p_command) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
-        throw({:jreturn, JR.call(JR.get(this, :commandStack), :jm_contains, [JR.lget(f, :command)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :commandStack), :jm_contains, [p_command])
   end
 
 
   def jm_addCommand(this, p_command) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
-        if !JR.call(JR.get(this, :commandStack), :jm_contains, [JR.lget(f, :command)]) do
-            JR.call(JR.get(this, :commandStack), :jm_push, [JR.lget(f, :command)])
-            JR.scall(MidpCanvas, :jm_addCommand, [this, JR.lget(f, :command)])
+      _ = nil
+        if !JR.call(JR.get(this, :commandStack), :jm_contains, [p_command]) do
+            JR.call(JR.get(this, :commandStack), :jm_push, [p_command])
+            JR.scall(MidpCanvas, :jm_addCommand, [this, p_command])
         end
     end)
   end
@@ -172,11 +148,9 @@ defmodule MyCanvas do
   def jm_removeCommand(this, p_command) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
-        JR.call(JR.get(this, :commandStack), :jm_removeElement, [JR.lget(f, :command)])
-        JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.lget(f, :command)])
+      _ = nil
+        JR.call(JR.get(this, :commandStack), :jm_removeElement, [p_command])
+        JR.scall(MidpCanvas, :jm_removeCommand, [this, p_command])
     end)
   end
 
@@ -184,13 +158,15 @@ defmodule MyCanvas do
   def jm_removeAllCommands(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :size, JR.call(JR.get(this, :commandStack), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+      _ = nil
+        l_size = JR.call(JR.get(this, :commandStack), :jm_size, [])
+        (jloop_n67679 = fn jloop_n67679, l_index ->
+          if (l_index < l_size) do
             JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
-        end)
+            jloop_n67679.(jloop_n67679, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67679.(jloop_n67679, 0))
     end)
   end
 
@@ -198,40 +174,29 @@ defmodule MyCanvas do
   def jm_setCommandListener(this, p_l) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :l, p_l)
-        JR.scall(MidpCanvas, :jm_setCommandListener, [this, JR.lget(f, :l)])
-        JR.put(this, :commandListener, JR.lget(f, :l))
+      _ = nil
+        JR.scall(MidpCanvas, :jm_setCommandListener, [this, p_l])
+        JR.put(this, :commandListener, p_l)
     end)
   end
 
 
   def jm_getCustomCommandListener(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :commandListener)})
-    end)
+    _ = this
+    JR.get(this, :commandListener)
   end
 
 
   def jm_isPaused(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :paused)})
-    end)
+    _ = this
+    JR.get(this, :paused)
   end
 
 
   def jm_removePauseCommand(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_removeCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :PAUSE_COMMAND)])
     end)
   end
@@ -240,8 +205,7 @@ defmodule MyCanvas do
   def jm_pause(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :PAUSE)])
         JR.call(this, :jm_removePauseCommand, [])
         JR.call(this, :jm_addCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :RESUME_COMMAND)])
@@ -253,8 +217,7 @@ defmodule MyCanvas do
   def jm_unPause(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :UN_PAUSE)])
         JR.call(this, :jm_removeCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :RESUME_COMMAND)])
         JR.call(this, :jm_addCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :PAUSE_COMMAND)])
@@ -266,8 +229,7 @@ defmodule MyCanvas do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :displayInfo), :jm_process, [])
     end)
   end
@@ -276,9 +238,7 @@ defmodule MyCanvas do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -287,30 +247,22 @@ defmodule MyCanvas do
   def jm_draw(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_hasChild(this, p_displayable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :displayable, p_displayable)
-        throw({:jreturn, JR.call(JR.get(this, :childNameList), :jm_contains, [JR.get(JR.lget(f, :displayable), :name)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :childNameList), :jm_contains, [JR.get(p_displayable, :name)])
   end
 
 
   def jm_destroy(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Destroyed MyCanvas", this, "destroy"])
     end)
   end
@@ -319,10 +271,8 @@ defmodule MyCanvas do
   def jm_setPaused(this, p_isPaused) when is_boolean(p_isPaused) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isPaused, p_isPaused)
-        JR.put(this, :paused, JR.lget(f, :isPaused))
+      _ = nil
+        JR.put(this, :paused, p_isPaused)
     end)
   end
 
@@ -332,10 +282,7 @@ defmodule MyCanvas do
   def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
+      _ = nil
         nil
     end)
   end
@@ -346,10 +293,7 @@ defmodule MyCanvas do
   def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
+      _ = nil
         nil
     end)
   end
@@ -360,10 +304,7 @@ defmodule MyCanvas do
   def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
+      _ = nil
         nil
     end)
   end
@@ -374,11 +315,8 @@ defmodule MyCanvas do
   def jm_pointerDragged(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :touchME), :jm_pointerDragged, [JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.get(this, :touchME), :jm_pointerDragged, [p_x, p_y])
     end)
   end
 
@@ -388,11 +326,8 @@ defmodule MyCanvas do
   def jm_pointerPressed(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :touchME), :jm_pointerPressed, [JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.get(this, :touchME), :jm_pointerPressed, [p_x, p_y])
     end)
   end
 
@@ -402,11 +337,8 @@ defmodule MyCanvas do
   def jm_pointerReleased(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :touchME), :jm_pointerReleased, [JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.get(this, :touchME), :jm_pointerReleased, [p_x, p_y])
     end)
   end
 
@@ -416,11 +348,7 @@ defmodule MyCanvas do
   def jm_nextSong(this, p_nextSongSound, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :nextSongSound, p_nextSongSound)
-      JR.lset(f, :leftVolume, p_leftVolume)
-      JR.lset(f, :rightVolume, p_rightVolume)
+      _ = nil
         nil
     end)
   end

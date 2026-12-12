@@ -17,6 +17,9 @@ defmodule StoreRoleFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StoreRoleFactory.jnew() end)
@@ -42,11 +45,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StoreRole
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, StoreRoleFactory.jstatic_instance()})
-    end)
+    StoreRoleFactory.jstatic_instance()
   end
 
 
@@ -62,43 +61,31 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StoreRole
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :basicUserRoleFactory, BasicUserRoleFactory.jm_getInstance())
-        JR.call(JR.get(this, :roles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :CUSTOMER)])
-        JR.call(JR.get(this, :roles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :SUBSCRIBERCUSTOMER)])
-        JR.call(JR.get(this, :roles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WHOLESALECUSTOMER)])
-        JR.call(JR.get(this, :subscriberRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :SUBSCRIBERCUSTOMER)])
-        JR.call(JR.get(this, :wholesaleRoles), :jm_add, [JR.get(JR.lget(f, :basicUserRoleFactory), :WHOLESALECUSTOMER)])
+        l_basicUserRoleFactory = BasicUserRoleFactory.jm_getInstance()
+        JR.call(JR.get(this, :roles), :jm_add, [JR.get(l_basicUserRoleFactory, :CUSTOMER)])
+        JR.call(JR.get(this, :roles), :jm_add, [JR.get(l_basicUserRoleFactory, :SUBSCRIBERCUSTOMER)])
+        JR.call(JR.get(this, :roles), :jm_add, [JR.get(l_basicUserRoleFactory, :WHOLESALECUSTOMER)])
+        JR.call(JR.get(this, :subscriberRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :SUBSCRIBERCUSTOMER)])
+        JR.call(JR.get(this, :wholesaleRoles), :jm_add, [JR.get(l_basicUserRoleFactory, :WHOLESALECUSTOMER)])
     end)
   end
 
 
   def jm_getRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :roles)})
-    end)
+    _ = this
+    JR.get(this, :roles)
   end
 
 
   def jm_getSubscriberRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :subscriberRoles)})
-    end)
+    _ = this
+    JR.get(this, :subscriberRoles)
   end
 
 
   def jm_getWholesaleRoles(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :wholesaleRoles)})
-    end)
+    _ = this
+    JR.get(this, :wholesaleRoles)
   end
 end
 

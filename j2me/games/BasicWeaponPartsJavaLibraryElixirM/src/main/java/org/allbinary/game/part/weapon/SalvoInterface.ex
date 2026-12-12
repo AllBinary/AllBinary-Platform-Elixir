@@ -17,6 +17,8 @@ defmodule SalvoInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,9 +28,6 @@ defmodule SalvoInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
       throw({:jexception, JR.exception("AbstractMethodError", "process")})
     end)
   end
@@ -39,11 +38,6 @@ defmodule SalvoInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-      JR.lset(f, :weaponProperties, p_weaponProperties)
-      JR.lset(f, :scoreableInterface, p_scoreableInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "processScore")})
     end)
   end

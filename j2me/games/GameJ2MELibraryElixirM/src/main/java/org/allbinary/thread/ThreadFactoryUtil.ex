@@ -17,6 +17,9 @@ defmodule ThreadFactoryUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstanceGameCanvasRunnable), do: GameCanvasRunnableInterface
   def jparam_type(:jm_getInstanceForRunnable), do: ABRunnable
   def jparam_type(:jm_start), do: J.Thread
@@ -52,33 +55,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadFac
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ThreadFactoryUtil.jstatic_instance()})
-    end)
+    ThreadFactoryUtil.jstatic_instance()
   end
 
 
   def jm_getInstanceGameCanvasRunnable(this, p_runnable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :runnable, p_runnable)
-        throw({:jreturn, JR.call(this, :jm_getInstanceType, [JR.lget(f, :runnable), JR.call(JR.lget(f, :runnable), :jm_getType, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_getInstanceType, [p_runnable, JR.call(p_runnable, :jm_getType, [])])
   end
 
 
   def jm_getInstanceForRunnable(this, p_runnable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :runnable, p_runnable)
-        throw({:jreturn, JR.call(this, :jm_getInstanceType, [JR.lget(f, :runnable), JR.call(JR.lget(f, :runnable), :jm_getType, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_getInstanceType, [p_runnable, JR.call(p_runnable, :jm_getType, [])])
   end
 
 
@@ -87,24 +76,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadFac
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :runnable, p_runnable)
-      JR.lset(f, :type, p_type)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        l_commonStrings = CommonStrings.jm_getInstance()
         if J2MEUtil.jm_isHTML() do
-            if ((JR.lget(f, :type) == DemoCanvas.jstatic_TYPE()) || (JR.lget(f, :type) == AllBinaryGameCanvas.jstatic_TYPE())) do
-                JR.lset(f, :demoGameSingleThreadStartRunnable, RunnableCanvasSingleThreadStartRunnable.jnew(JR.lget(f, :runnable)))
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :runnable)])]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR))
+            if ((p_type == DemoCanvas.jstatic_TYPE()) || (p_type == AllBinaryGameCanvas.jstatic_TYPE())) do
+                l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable.jnew(p_runnable)
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(l_commonStrings, :CONSTRUCTOR))
                 JR.lset(f, :primaryThreadPool, PrimaryThreadPool.jm_getInstance())
-                JR.call(JR.lget(f, :primaryThreadPool), :jm_runTask, [JR.lget(f, :demoGameSingleThreadStartRunnable)])
+                JR.call(JR.lget(f, :primaryThreadPool), :jm_runTask, [l_demoGameSingleThreadStartRunnable])
             else
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Using Pseudo Thread for Runnable under PlayN/HTML5: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :runnable)])]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR))
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Using Pseudo Thread for Runnable under PlayN/HTML5: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(l_commonStrings, :CONSTRUCTOR))
                 JR.lset(f, :primaryThreadPool, PrimaryThreadPool.jm_getInstance())
-                JR.call(JR.lget(f, :primaryThreadPool), :jm_runTask, [JR.lget(f, :runnable)])
+                JR.call(JR.lget(f, :primaryThreadPool), :jm_runTask, [p_runnable])
             end
         end
-        JR.lset(f, :thread, J.Thread.jnew(JR.lget(f, :runnable), JR.call(JR.lget(f, :runnable), :jm_toString, [])))
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :thread), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
-        throw({:jreturn, JR.lget(f, :thread)})
+        l_thread = J.Thread.jnew(p_runnable, JR.call(p_runnable, :jm_toString, []))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_thread, :jm_toString, []), this, JR.get(l_commonStrings, :CONSTRUCTOR)])
+        throw({:jreturn, l_thread})
     end)
   end
 
@@ -112,10 +99,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadFac
   def jm_start(this, p_thread) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :thread, p_thread)
-        JR.call(JR.lget(f, :thread), :jm_start, [])
+      _ = nil
+        JR.call(p_thread, :jm_start, [])
     end)
   end
 end

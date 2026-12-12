@@ -50,11 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LoadedShaderManager.jstatic_instance()})
-    end)
+    LoadedShaderManager.jstatic_instance()
   end
 end
 

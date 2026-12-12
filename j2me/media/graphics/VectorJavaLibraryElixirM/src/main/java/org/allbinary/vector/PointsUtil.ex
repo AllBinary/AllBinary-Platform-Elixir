@@ -17,6 +17,9 @@ defmodule PointsUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUtil.jnew() end)
@@ -47,76 +50,67 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PointsUtil.jstatic_instance()})
-    end)
+    PointsUtil.jstatic_instance()
   end
 
 
   def jm_adjustXY(this, p_points, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.lset(f, :size, JR.alength(JR.lget(f, :points)))
-        JR.lset(f, :newPoints, JR.anew_of(JR.lget(f, :size), fn -> JR.anew_of(0, fn -> JR.anew(0, 0) end) end))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :points), JR.lget(f, :index))))
-            JR.aset(JR.lget(f, :newPoints), JR.lget(f, :index), JR.anew_of(JR.lget(f, :size2), fn -> JR.anew(2, 0) end))
-            JR.lset(f, :index2, 0)
-            JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                if (JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 0) != 1000) do
-                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 0, JR.add(JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 0), JR.lget(f, :x)))
-                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 1, JR.add(JR.aget(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index)), JR.lget(f, :index2)), 1), JR.lget(f, :y)))
+      _ = nil
+        l_size = JR.alength(p_points)
+        l_newPoints = JR.anew_of(l_size, fn -> JR.anew_of(0, fn -> JR.anew(0, 0) end) end)
+        (jloop_n65825 = fn jloop_n65825, l_index ->
+          if (l_index < l_size) do
+            l_size2 = JR.alength(JR.aget(p_points, l_index))
+            JR.aset(l_newPoints, l_index, JR.anew_of(l_size2, fn -> JR.anew(2, 0) end))
+            (jloop_n65951 = fn jloop_n65951, l_index2 ->
+              if (l_index2 < l_size2) do
+                if (JR.aget(JR.aget(JR.aget(p_points, l_index), l_index2), 0) != 1000) do
+                    JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 0, JR.add(JR.aget(JR.aget(JR.aget(p_points, l_index), l_index2), 0), p_x))
+                    JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 1, JR.add(JR.aget(JR.aget(JR.aget(p_points, l_index), l_index2), 1), p_y))
                 else
-                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 0, 1000)
-                    JR.aset(JR.aget(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index)), JR.lget(f, :index2)), 1, 1000)
+                    JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 0, 1000)
+                    JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 1, 1000)
                 end
-            end)
-        end)
-        throw({:jreturn, JR.lget(f, :newPoints)})
+                jloop_n65951.(jloop_n65951, JR.int32(l_index2 + 1))
+              end
+            end
+            jloop_n65951.(jloop_n65951, 0))
+            jloop_n65825.(jloop_n65825, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65825.(jloop_n65825, 0))
+        throw({:jreturn, l_newPoints})
     end)
   end
 
 
   def jm_adjust(this, p_points, p_both) when is_integer(p_both) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :both, p_both)
-        throw({:jreturn, JR.call(this, :jm_adjust, [JR.lget(f, :points), JR.lget(f, :both), JR.lget(f, :both)])})
-    end)
+    _ = this
+    JR.call(this, :jm_adjust, [p_points, p_both, p_both])
   end
 
 
   def jm_adjust(this, p_points, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.lset(f, :newPoints, JR.anew_of(JR.alength(JR.lget(f, :points)), fn -> JR.anew(2, 0) end))
-        JR.lset(f, :index2, 0)
-        JR.jfor(fn -> (JR.lget(f, :index2) < JR.alength(JR.lget(f, :points))) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-            if (JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 0) != 1000) do
-                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 0, JR.add(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 0), JR.lget(f, :x)))
-                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 1, JR.add(JR.aget(JR.aget(JR.lget(f, :points), JR.lget(f, :index2)), 1), JR.lget(f, :y)))
+      _ = nil
+        l_newPoints = JR.anew_of(JR.alength(p_points), fn -> JR.anew(2, 0) end)
+        (jloop_n66800 = fn jloop_n66800, l_index2 ->
+          if (l_index2 < JR.alength(p_points)) do
+            if (JR.aget(JR.aget(p_points, l_index2), 0) != 1000) do
+                JR.aset(JR.aget(l_newPoints, l_index2), 0, JR.add(JR.aget(JR.aget(p_points, l_index2), 0), p_x))
+                JR.aset(JR.aget(l_newPoints, l_index2), 1, JR.add(JR.aget(JR.aget(p_points, l_index2), 1), p_y))
             else
-                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 0, 1000)
-                JR.aset(JR.aget(JR.lget(f, :newPoints), JR.lget(f, :index2)), 1, 1000)
+                JR.aset(JR.aget(l_newPoints, l_index2), 0, 1000)
+                JR.aset(JR.aget(l_newPoints, l_index2), 1, 1000)
             end
-        end)
-        throw({:jreturn, JR.lget(f, :newPoints)})
+            jloop_n66800.(jloop_n66800, JR.int32(l_index2 + 1))
+          end
+        end
+        jloop_n66800.(jloop_n66800, 0))
+        throw({:jreturn, l_newPoints})
     end)
   end
 end

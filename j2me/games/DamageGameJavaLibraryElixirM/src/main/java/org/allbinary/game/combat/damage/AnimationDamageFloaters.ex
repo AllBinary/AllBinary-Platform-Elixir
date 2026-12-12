@@ -17,6 +17,8 @@ defmodule AnimationDamageFloaters do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: DamageFloaters
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -56,21 +58,20 @@ defmodule AnimationDamageFloaters do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :animationInterfaceArray, p_animationInterfaceArray)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
       DamageFloaters.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationInterfaceArray, JR.lget(f, :animationInterfaceArray))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :animationInterfaceArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_setFrame, [(JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_getSize, []) - 1)])
-        end)
-        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
+        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        (jloop_n66110 = fn jloop_n66110, l_index ->
+          if (l_index >= 0) do
+            JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_setFrame, [(JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_getSize, []) - 1)])
+            jloop_n66110.(jloop_n66110, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66110.(jloop_n66110, JR.int32(JR.alength(JR.get(this, :animationInterfaceArray)) - 1)))
+        JR.put(this, :layerInterface, p_layerInterface)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :animationInterfaceArray))))
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -78,11 +79,9 @@ defmodule AnimationDamageFloaters do
   def jm_add(this, p_damage) when is_integer(p_damage) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-        JR.lset(f, :i, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
-        JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :i)), :jm_setFrame, [0])
+      _ = nil
+        l_i = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
+        JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_i), :jm_setFrame, [0])
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
   end
@@ -95,26 +94,28 @@ defmodule AnimationDamageFloaters do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
         try do
-            JR.lset(f, :viewPosition, JR.call(JR.get(this, :layerInterface), :jm_getViewPosition, []))
-            JR.lset(f, :x, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
-            JR.lset(f, :y, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :animationInterfaceArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :animationInterface, JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)))
-                if (JR.call(JR.lget(f, :animationInterface), :jm_getFrame, []) < (JR.call(JR.lget(f, :animationInterface), :jm_getAnimationSize, []) - 1)) do
-                    JR.lset(f, :delta, (JR.call(JR.lget(f, :animationInterface), :jm_getFrame, []) * 20))
-                    JR.call(JR.lget(f, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) - JR.lget(f, :delta)) + JR.get(this, :dy))])
-                    JR.call(JR.lget(f, :animationInterface), :jm_nextFrame, [])
+            l_viewPosition = JR.call(JR.get(this, :layerInterface), :jm_getViewPosition, [])
+            l_x = JR.call(l_viewPosition, :jm_getX, [])
+            l_y = JR.call(l_viewPosition, :jm_getY, [])
+            (jloop_n66838 = fn jloop_n66838, l_index ->
+              if (l_index < JR.alength(JR.get(this, :animationInterfaceArray))) do
+                l_animationInterface = JR.aget(JR.get(this, :animationInterfaceArray), l_index)
+                if (JR.call(l_animationInterface, :jm_getFrame, []) < (JR.call(l_animationInterface, :jm_getAnimationSize, []) - 1)) do
+                    l_delta = (JR.call(l_animationInterface, :jm_getFrame, []) * 20)
+                    JR.call(l_animationInterface, :jm_paintXY, [p_graphics, JR.int32(l_x + JR.get(this, :dx)), JR.int32(JR.int32(l_y - l_delta) + JR.get(this, :dy))])
+                    JR.call(l_animationInterface, :jm_nextFrame, [])
                 end
-            end)
+                jloop_n66838.(jloop_n66838, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66838.(jloop_n66838, 0))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.lset(f, :canvasStrings, CanvasStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :canvasStrings), :PAINT), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            l_canvasStrings = CanvasStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_canvasStrings, :PAINT), JR.lget(f, :e)])
         end
     end)
   end

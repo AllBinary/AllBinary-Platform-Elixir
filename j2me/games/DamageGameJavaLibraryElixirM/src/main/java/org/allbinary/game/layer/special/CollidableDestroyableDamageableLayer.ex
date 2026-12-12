@@ -18,6 +18,9 @@ defmodule CollidableDestroyableDamageableLayer do
 
   def jsuper(), do: CollidableCompositeLayer
   def jinterfaces(), do: [DestroyableInterface, DamageableInterface, PickupCompositeInterface, SpecialGameInputInterface]
+  def jstatic_method?(:jm_getNullInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_setAllBinaryGameLayerManager), do: AllBinaryGameLayerManager
   def jparam_type(:jm_onDestroyed), do: DestroyedEvent
@@ -72,8 +75,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
 
   def jm_getNullInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (CollidableDestroyableDamageableLayer.jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             CollidableDestroyableDamageableLayer.jstatic_set_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer.jnew(JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION()))
         end
@@ -92,15 +94,11 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :layerInfo, p_layerInfo)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        CollidableCompositeLayer.jinit(this, JR.lget(f, :name), JR.lget(f, :layerInfo), JR.lget(f, :viewPosition), CollidableNeverCollideBehaviorFactory.jm_getInstance())
+        CollidableCompositeLayer.jinit(this, p_name, p_layerInfo, p_viewPosition, CollidableNeverCollideBehaviorFactory.jm_getInstance())
         CollidableDestroyableDamageableLayer.jinitfields(this)
-        JR.put(this, :initWidth, JR.call(JR.lget(f, :layerInfo), :jm_getWidth, []))
-        JR.put(this, :initHeight, JR.call(JR.lget(f, :layerInfo), :jm_getHeight, []))
-        JR.put(this, :groupInterface, JR.lget(f, :groupInterface))
+        JR.put(this, :initWidth, JR.call(p_layerInfo, :jm_getWidth, []))
+        JR.put(this, :initHeight, JR.call(p_layerInfo, :jm_getHeight, []))
+        JR.put(this, :groupInterface, p_groupInterface)
         JR.put(this, :pickupBehavior, PickupBehavior.jm_getNullInstance())
     end)
   end
@@ -109,8 +107,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_initPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setPosition, [JR.get(this, :initX), JR.get(this, :initY), JR.get(this, :initZ)])
     end)
   end
@@ -119,14 +116,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_initPositionXYZ(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.put(this, :initX, JR.lget(f, :x))
-        JR.put(this, :initY, JR.lget(f, :y))
-        JR.put(this, :initZ, JR.lget(f, :z))
+      _ = nil
+        JR.put(this, :initX, p_x)
+        JR.put(this, :initY, p_y)
+        JR.put(this, :initZ, p_z)
     end)
   end
 
@@ -136,10 +129,8 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(CollidableCompositeLayer, :jm_paint, [this, JR.lget(f, :graphics)])
+      _ = nil
+        JR.scall(CollidableCompositeLayer, :jm_paint, [this, p_graphics])
     end)
   end
 
@@ -147,10 +138,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -161,9 +149,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -174,30 +160,23 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_isDestroyed(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
 
 
   def jm_getGroupInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :groupInterface)})
-    end)
+    _ = this
+    JR.get(this, :groupInterface)
   end
 
 
   def jm_setGroupInterface(this, p_teamInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :teamInterface, p_teamInterface)
-        JR.put(this, :groupInterface, JR.lget(f, :teamInterface))
+      _ = nil
+        JR.put(this, :groupInterface, p_teamInterface)
     end)
   end
 
@@ -205,10 +184,8 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        JR.put(this, :allBinaryGameLayerManagerP, JR.lget(f, :allBinaryGameLayerManager))
+      _ = nil
+        JR.put(this, :allBinaryGameLayerManagerP, p_allBinaryGameLayerManager)
         if (JR.get(this, :allBinaryGameLayerManagerP) == nil) do
             throw({:jexception, JR.exception("RuntimeException", "")})
         end
@@ -217,22 +194,16 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
 
 
   def jm_isReadyForExplosion(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :readyForExplosion)})
-    end)
+    _ = this
+    JR.get(this, :readyForExplosion)
   end
 
 
   def jm_setReadyForExplosion(this, p_isReadyForExplosion) when is_boolean(p_isReadyForExplosion) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isReadyForExplosion, p_isReadyForExplosion)
-        JR.put(this, :readyForExplosion, JR.lget(f, :isReadyForExplosion))
+      _ = nil
+        JR.put(this, :readyForExplosion, p_isReadyForExplosion)
     end)
   end
 
@@ -240,50 +211,33 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
 
 
   def jm_getInitWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initWidth)})
-    end)
+    _ = this
+    JR.get(this, :initWidth)
   end
 
 
   def jm_getInitHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initHeight)})
-    end)
+    _ = this
+    JR.get(this, :initHeight)
   end
 
 
   def jm_getInitX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initX)})
-    end)
+    _ = this
+    JR.get(this, :initX)
   end
 
 
   def jm_getInitY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initY)})
-    end)
+    _ = this
+    JR.get(this, :initY)
   end
 
 
   def jm_up(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -292,8 +246,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_down(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -302,8 +255,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_right(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -312,8 +264,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_left(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -322,8 +273,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_strafeLeft(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -332,8 +282,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_strafeRight(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -342,10 +291,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_fire(this, p_layerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -354,10 +300,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_special1(this, p_layerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -366,10 +309,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_special2(this, p_layerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -378,10 +318,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_special3(this, p_layerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -390,10 +327,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_special4(this, p_layerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -402,10 +336,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_special5(this, p_layerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -414,9 +345,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_upAnalog(this, p_yAnalogValue) when is_integer(p_yAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :yAnalogValue, p_yAnalogValue)
+      _ = nil
         nil
     end)
   end
@@ -427,9 +356,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_downAnalog(this, p_yAnalogValue) when is_integer(p_yAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :yAnalogValue, p_yAnalogValue)
+      _ = nil
         nil
     end)
   end
@@ -440,9 +367,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_rightAnalog(this, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
+      _ = nil
         nil
     end)
   end
@@ -453,9 +378,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_leftAnalog(this, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
+      _ = nil
         nil
     end)
   end
@@ -466,11 +389,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_rightTrigger(this, p_layerManager, p_gameKeyEvent, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
+      _ = nil
         nil
     end)
   end
@@ -481,11 +400,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_leftTrigger(this, p_layerManager, p_gameKeyEvent, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
+      _ = nil
         nil
     end)
   end
@@ -496,31 +411,23 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_onDestroyed(this, p_destroyedEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyedEvent, p_destroyedEvent)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getPickupBehavior(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :pickupBehavior)})
-    end)
+    _ = this
+    JR.get(this, :pickupBehavior)
   end
 
 
   def jm_setPickupBehavior(this, p_pickupBehavior) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pickupBehavior, p_pickupBehavior)
-        JR.put(this, :pickupBehavior, JR.lget(f, :pickupBehavior))
+      _ = nil
+        JR.put(this, :pickupBehavior, p_pickupBehavior)
     end)
   end
 
@@ -528,9 +435,7 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_addPart(this, p_pickedUpLayerInterfaceFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
+      _ = nil
         nil
     end)
   end
@@ -539,58 +444,53 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_setPartInterfaceArray(this, p_partInterfaceArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :partInterfaceArray, p_partInterfaceArray)
-        JR.put(this, :partInterfaceArrayP, JR.lget(f, :partInterfaceArray))
+      _ = nil
+        JR.put(this, :partInterfaceArrayP, p_partInterfaceArray)
     end)
   end
 
 
   def jm_getPartInterfaceArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :partInterfaceArrayP)})
-    end)
+    _ = this
+    JR.get(this, :partInterfaceArrayP)
   end
 
 
   def jm_toStringAppend(this, p_stringBuffer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stringBuffer, p_stringBuffer)
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :positionStrings, PositionStrings.jm_getInstance())
-        JR.scall(CollidableCompositeLayer, :jm_toStringAppend, [this, JR.lget(f, :stringBuffer)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.lset(f, :groupInterfaceArray, JR.call(this, :jm_getGroupInterface, []))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :groupInterfaceArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.aget(JR.lget(f, :groupInterfaceArray), JR.lget(f, :index)), :jm_toString, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COMMA)])
-        end)
-        JR.lset(f, :pickupBehavior, JR.call(this, :jm_getPickupBehavior, []))
-        if (JR.lget(f, :pickupBehavior) != nil) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :pickupBehavior), :jm_toString, [])])
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_positionStrings = PositionStrings.jm_getInstance()
+        JR.scall(CollidableCompositeLayer, :jm_toStringAppend, [this, p_stringBuffer])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        l_groupInterfaceArray = JR.call(this, :jm_getGroupInterface, [])
+        l_size = JR.alength(l_groupInterfaceArray)
+        (jloop_n70614 = fn jloop_n70614, l_index ->
+          if (l_index < l_size) do
+            JR.call(p_stringBuffer, :jm_append, [JR.call(JR.aget(l_groupInterfaceArray, l_index), :jm_toString, [])])
+            JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :COMMA)])
+            jloop_n70614.(jloop_n70614, JR.int32(l_index + 1))
+          end
         end
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [CollidableDestroyableDamageableLayer.jstatic_READYFOREXPLOSION()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.get(this, :readyForExplosion)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonStrings), :INIT)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :X_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :initX)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Y_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :initX)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Z_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :initZ)])
+        jloop_n70614.(jloop_n70614, 0))
+        l_pickupBehavior = JR.call(this, :jm_getPickupBehavior, [])
+        if (l_pickupBehavior != nil) do
+            JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+            JR.call(p_stringBuffer, :jm_append, [JR.call(l_pickupBehavior, :jm_toString, [])])
+        end
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(p_stringBuffer, :jm_append, [CollidableDestroyableDamageableLayer.jstatic_READYFOREXPLOSION()])
+        JR.call(p_stringBuffer, :jm_appendboolean, [JR.get(this, :readyForExplosion)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonStrings), :INIT)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_positionStrings, :X_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.get(this, :initX)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Y_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.get(this, :initX)])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Z_LABEL)])
+        JR.call(p_stringBuffer, :jm_appendint, [JR.get(this, :initZ)])
     end)
   end
 
@@ -598,11 +498,10 @@ def jstatic_READYFOREXPLOSION(), do: JR.static_get(__MODULE__, :READYFOREXPLOSIO
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(this, :jm_toStringAppend, [JR.lget(f, :stringBuffer)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(this, :jm_toStringAppend, [l_stringBuffer])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

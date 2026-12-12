@@ -17,6 +17,8 @@ defmodule NullOutputStream do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: OutputStream
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STREAM, fn -> NullOutputStream.jnew() end)
@@ -49,9 +51,7 @@ def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STR
   def jm_write(this, p_b) when is_integer(p_b) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :b, p_b)
+      _ = nil
         nil
     end)
   end
@@ -62,11 +62,7 @@ def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STR
   def jm_write(this, p_b, p_off, p_len) when is_integer(p_off) and is_integer(p_len) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :b, p_b)
-      JR.lset(f, :off, p_off)
-      JR.lset(f, :len, p_len)
+      _ = nil
         nil
     end)
   end
@@ -77,8 +73,7 @@ def jstatic_NULL_OUTPUT_STREAM(), do: JR.static_get(__MODULE__, :NULL_OUTPUT_STR
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

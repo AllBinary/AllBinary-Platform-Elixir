@@ -17,6 +17,8 @@ defmodule SourceCollisionHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CollisionHelper
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isCollidable), do: CollidableCompositeLayer
   def jparam_type(_), do: nil
 
@@ -44,8 +46,7 @@ defmodule SourceCollisionHelper do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        CollisionHelper.jinit(this, JR.lget(f, :layerInterface))
+        CollisionHelper.jinit(this, p_layerInterface)
         SourceCollisionHelper.jinitfields(this)
     end)
   end
@@ -54,10 +55,8 @@ defmodule SourceCollisionHelper do
   def jm_isCollidable(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if (JR.get(this, :sourceLayerInterface) != JR.lget(f, :layerInterface)) do
+      _ = nil
+        if (JR.get(this, :sourceLayerInterface) != p_layerInterface) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

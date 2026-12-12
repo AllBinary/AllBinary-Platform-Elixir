@@ -101,11 +101,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLCapabilities.jstatic_instance()})
-    end)
+    OpenGLCapabilities.jstatic_instance()
   end
 
 
@@ -127,20 +123,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initialized)})
-    end)
+    _ = this
+    JR.get(this, :initialized)
   end
 
 
   def jm_requireInitialization(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -151,24 +142,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
-        JR.lset(f, :METHOD_NAME, "initGLCapabilities")
+        l_METHOD_NAME = "initGLCapabilities"
         try do
-            JR.lset(f, :features, Features.jm_getInstance())
-            JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-            JR.lset(f, :openGLImageSpecificFactory, OpenGLImageSpecificFactory.jm_getInstance())
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.put(this, :glVersionString, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_VERSION()]))
-            JR.lset(f, :GL_SHADING_LANGUAGE_VERSION, JR.int32(0x8b8c))
-            JR.put(this, :glShaderVersionString, JR.call(JR.lget(f, :gl), :jm_glGetString, [JR.lget(f, :GL_SHADING_LANGUAGE_VERSION)]))
+            l_features = Features.jm_getInstance()
+            l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+            l_openGLImageSpecificFactory = OpenGLImageSpecificFactory.jm_getInstance()
+            l_stringBuffer = StringMaker.jnew()
+            JR.put(this, :glVersionString, JR.call(p_gl, :jm_glGetString, [GL10.jstatic_GL_VERSION()]))
+            l_GL_SHADING_LANGUAGE_VERSION = JR.int32(0x8b8c)
+            JR.put(this, :glShaderVersionString, JR.call(p_gl, :jm_glGetString, [l_GL_SHADING_LANGUAGE_VERSION]))
             if (JR.get(this, :glShaderVersionString) == nil) do
                 JR.put(this, :glShaderVersionString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
             end
             try do
                 if ((JR.get(this, :glShaderVersionString) != nil) && (JR.index_of(JR.get(this, :glShaderVersionString), ?.) >= 0)) do
-                    JR.lset(f, :startIndex, JR.call(JR.get(this, :glShaderVersionString), :jm_lastIndexOf, [?\s]))
-                    if (JR.lget(f, :startIndex) >= 0) do
-                        JR.put(this, :glShaderVersionString, JR.substring(JR.get(this, :glShaderVersionString), JR.int32(JR.lget(f, :startIndex) + 1)))
+                    l_startIndex = JR.call(JR.get(this, :glShaderVersionString), :jm_lastIndexOf, [?\s])
+                    if (l_startIndex >= 0) do
+                        JR.put(this, :glShaderVersionString, JR.substring(JR.get(this, :glShaderVersionString), JR.int32(l_startIndex + 1)))
                     end
                     JR.put(this, :shaderVersion, JR.parse_integer(JR.call(JR.get(this, :glShaderVersionString), :jm_replace, [JR.get(CommonSeps.jm_getInstance(), :PERIOD), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]), 10, 32))
                 end
@@ -176,11 +166,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
                 JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.lget(f, :METHOD_NAME), JR.lget(f, :e)])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, l_METHOD_NAME, JR.lget(f, :e)])
             end
-            JR.put(this, :glRenderer, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_RENDERER()]))
-            JR.put(this, :glVendor, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_VENDOR()]))
-            JR.put(this, :glExtensions, JR.call(JR.lget(f, :gl), :jm_glGetString, [GL10.jstatic_GL_EXTENSIONS()]))
+            JR.put(this, :glRenderer, JR.call(p_gl, :jm_glGetString, [GL10.jstatic_GL_RENDERER()]))
+            JR.put(this, :glVendor, JR.call(p_gl, :jm_glGetString, [GL10.jstatic_GL_VENDOR()]))
+            JR.put(this, :glExtensions, JR.call(p_gl, :jm_glGetString, [GL10.jstatic_GL_EXTENSIONS()]))
             if (JR.index_of(JR.get(this, :glExtensions), JR.get(this, :GL_EXT_GPU_SHADER_100)) >= 0) do
                 JR.put(this, :glExtensionGPUShader100, true)
             else
@@ -216,10 +206,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
             end
             end
             end
-            if JR.instance_of(JR.lget(f, :gl), GL11) do
+            if JR.instance_of(p_gl, GL11) do
                 JR.put(this, :glInstanceVersion, JR.get(this, :VERSION_1_1))
             else
-                if JR.instance_of(JR.lget(f, :gl), GL10) do
+                if JR.instance_of(p_gl, GL10) do
                 JR.put(this, :glInstanceVersion, JR.get(this, :VERSION_1_0))
             end
             end
@@ -230,41 +220,41 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
                 JR.put(this, :glExtensions, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
             end
             if JR.get(this, :possiblyAccelerated) do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["VBO:?"]), :jm_appendboolean, [((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)))]), :jm_append, ["||"]), :jm_appendboolean, [JR.call(this, :jm_isExtension, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_VERTEX_BUFFER_OBJECT)])]), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
-                if (((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)) || JR.call(this, :jm_isExtension, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_VERTEX_BUFFER_OBJECT)]))) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["VBO:?"]), :jm_appendboolean, [((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)))]), :jm_append, ["||"]), :jm_appendboolean, [JR.call(this, :jm_isExtension, [JR.get(l_openGLFeatureFactory, :OPENGL_VERTEX_BUFFER_OBJECT)])]), :jm_toString, []), this, l_METHOD_NAME)
+                if (((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)) || JR.call(this, :jm_isExtension, [JR.get(l_openGLFeatureFactory, :OPENGL_VERTEX_BUFFER_OBJECT)]))) do
                     if AndroidUtil.jm_isAndroid() do
-                        PreLogUtil.jm_put("VBO implementation was detected, but disabled by default for Android", this, JR.lget(f, :METHOD_NAME))
+                        PreLogUtil.jm_put("VBO implementation was detected, but disabled by default for Android", this, l_METHOD_NAME)
                     else
-                        PreLogUtil.jm_put("VBO implementation was detected, but disabled for now", this, JR.lget(f, :METHOD_NAME))
+                        PreLogUtil.jm_put("VBO implementation was detected, but disabled for now", this, l_METHOD_NAME)
                     end
                 end
             end
-            JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-            if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_AUTO_SELECT)]) do
+            l_stringUtil = StringUtil.jm_getInstance()
+            if JR.call(l_features, :jm_isDefault, [JR.get(l_openGLFeatureFactory, :OPENGL_AUTO_SELECT)]) do
                 if JR.get(this, :vertexBufferObjectSupport) do
-                    JR.call(JR.lget(f, :openGLImageSpecificFactory), :jm_setImageFactory, [OpenGLESGL11VBOImageFactory.jnew()])
+                    JR.call(l_openGLImageSpecificFactory, :jm_setImageFactory, [OpenGLESGL11VBOImageFactory.jnew()])
                 else
-                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["OpenGL is on but "])
-                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_DRAW_TEXTURE)])])
-                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" was not available"])
-                    PreLogUtil.jm_put(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
-                    JR.call(JR.lget(f, :openGLImageSpecificFactory), :jm_setImageFactory, [OpenGLESGL10ImageFactory.jnew()])
+                    JR.call(l_stringBuffer, :jm_append, ["OpenGL is on but "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(l_openGLFeatureFactory, :OPENGL_DRAW_TEXTURE)])])
+                    JR.call(l_stringBuffer, :jm_append, [" was not available"])
+                    PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME)
+                    JR.call(l_openGLImageSpecificFactory, :jm_setImageFactory, [OpenGLESGL10ImageFactory.jnew()])
                 end
             else
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_AUTO_SELECT)])])
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" is not on"])
-                PreLogUtil.jm_put(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME))
-                JR.call(JR.lget(f, :openGLImageSpecificFactory), :jm_setImageFactory, [OpenGLESGL10ImageFactory.jnew()])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(l_openGLFeatureFactory, :OPENGL_AUTO_SELECT)])])
+                JR.call(l_stringBuffer, :jm_append, [" is not on"])
+                PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME)
+                JR.call(l_openGLImageSpecificFactory, :jm_setImageFactory, [OpenGLESGL10ImageFactory.jnew()])
             end
-            JR.lset(f, :maxTextureSizeArray, JR.anew(1, 0, "I"))
-            JR.call(JR.lget(f, :gl), :jm_glGetIntegerv, [GL10.jstatic_GL_MAX_TEXTURE_SIZE(), JR.lget(f, :maxTextureSizeArray), 0])
-            JR.put(this, :maxTextureSize, JR.aget(JR.lget(f, :maxTextureSizeArray), 0))
+            l_maxTextureSizeArray = JR.anew(1, 0, "I")
+            JR.call(p_gl, :jm_glGetIntegerv, [GL10.jstatic_GL_MAX_TEXTURE_SIZE(), l_maxTextureSizeArray, 0])
+            JR.put(this, :maxTextureSize, JR.aget(l_maxTextureSizeArray, 0))
             JR.put(this, :initialized, true)
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
             JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.lget(f, :METHOD_NAME), JR.lget(f, :e)])
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, l_METHOD_NAME, JR.lget(f, :e)])
         end
     end)
   end
@@ -273,11 +263,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_isExtension(this, p_gameFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeature, p_gameFeature)
-        JR.lset(f, :index, JR.index_of(JR.get(this, :glExtensions), JR.call(JR.lget(f, :gameFeature), :jm_getName, [])))
-        if (JR.lget(f, :index) >= 0) do
+      _ = nil
+        l_index = JR.index_of(JR.get(this, :glExtensions), JR.call(p_gameFeature, :jm_getName, []))
+        if (l_index >= 0) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -289,8 +277,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_isGlExtensionDrawTexture(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glExtensionDrawTexture)})
     end)
@@ -298,20 +285,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
 
 
   def jm_isGlExtensionGPUShader100(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :glExtensionGPUShader100)})
-    end)
+    _ = this
+    JR.get(this, :glExtensionGPUShader100)
   end
 
 
   def jm_isGlExtensionGPUShader4(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glExtensionGPUShader4)})
     end)
@@ -321,8 +303,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_getGlVersion(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glVersion)})
     end)
@@ -332,8 +313,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_getGlVersionString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glVersionString)})
     end)
@@ -343,8 +323,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_getGlShaderVersion(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glShaderVersionString)})
     end)
@@ -354,8 +333,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_isGlThreedDrawTexture(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glThreedDrawTexture)})
     end)
@@ -365,8 +343,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_getGlRenderer(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :glRenderer)})
     end)
@@ -376,8 +353,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_isVertexBufferObjectSupport(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
         throw({:jreturn, JR.get(this, :vertexBufferObjectSupport)})
     end)
@@ -387,11 +363,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
   def jm_isTextureSizeValid(this, p_widthAndHeight) when is_integer(p_widthAndHeight) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :widthAndHeight, p_widthAndHeight)
+      _ = nil
         JR.call(this, :jm_requireInitialization, [])
-        if (JR.get(this, :maxTextureSize) >= JR.lget(f, :widthAndHeight)) do
+        if (JR.get(this, :maxTextureSize) >= p_widthAndHeight) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -404,43 +378,46 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["GL_VERSION: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glVersionString)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_SHADING_LANGUAGE_VERSION: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glShaderVersionString)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_RENDERER: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glRenderer)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_VENDOR: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :glVendor)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Is Accelerated: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :acceleratedString)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" VBO Support: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(this, :jm_isVertexBufferObjectSupport, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Max Texture Size: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :maxTextureSize)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" GL_EXTENSIONS: "])
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["GL_VERSION: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :glVersionString)])
+        JR.call(l_stringBuffer, :jm_append, [" GL_SHADING_LANGUAGE_VERSION: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :glShaderVersionString)])
+        JR.call(l_stringBuffer, :jm_append, [" GL_RENDERER: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :glRenderer)])
+        JR.call(l_stringBuffer, :jm_append, [" GL_VENDOR: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :glVendor)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, [" Is Accelerated: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :acceleratedString)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, [" VBO Support: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isVertexBufferObjectSupport, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, [" Max Texture Size: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :maxTextureSize)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, [" GL_EXTENSIONS: "])
         try do
-            JR.lset(f, :tokenizer, Tokenizer.jnew(JR.get(JR.lget(f, :commonSeps), :SPACE)))
-            JR.lset(f, :list, JR.call(JR.lget(f, :tokenizer), :jm_getTokensFromString, [JR.get(this, :glExtensions), BasicArrayListD.jnew()]))
-            JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index))])])
-            end)
+            l_tokenizer = Tokenizer.jnew(JR.get(l_commonSeps, :SPACE))
+            l_list = JR.call(l_tokenizer, :jm_getTokensFromString, [JR.get(this, :glExtensions), BasicArrayListD.jnew()])
+            l_size = JR.call(l_list, :jm_size, [])
+            (jloop_n72481 = fn jloop_n72481, l_index ->
+              if (l_index < l_size) do
+                JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.aget(JR.get(l_list, :objectArray), l_index)])])
+                jloop_n72481.(jloop_n72481, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n72481.(jloop_n72481, 0))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :TOSTRING), JR.lget(f, :e))
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :TOSTRING), JR.lget(f, :e))
         end
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

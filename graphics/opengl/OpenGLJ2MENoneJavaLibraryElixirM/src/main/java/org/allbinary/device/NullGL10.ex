@@ -18,6 +18,8 @@ defmodule NullGL10 do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL10]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL10.jnew() end)

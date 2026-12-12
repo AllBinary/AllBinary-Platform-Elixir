@@ -18,6 +18,8 @@ defmodule StartCanvas do
 
   def jsuper(), do: RunnableCanvas
   def jinterfaces(), do: [GameCanvasRunnableInterface, GameMenuListener, DisplayChangeEventListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onDisplayChangeEvent), do: DisplayChangeEvent
   def jparam_type(:jm_initCommands), do: CommandListener
@@ -130,24 +132,17 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :highScoresFactoryInterface, p_highScoresFactoryInterface)
-      JR.lset(f, :paintable, p_paintable)
-      JR.lset(f, :overlayPaintable, p_overlayPaintable)
-      JR.lset(f, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
-      JR.lset(f, :isContinue, p_isContinue)
-        RunnableCanvas.jinit(this, JR.lget(f, :commandListener), JR.get(CurrentDisplayableFactory.jm_getInstance(), :DEFAULT_CHILD_NAME_LIST), true)
+        RunnableCanvas.jinit(this, p_commandListener, JR.get(CurrentDisplayableFactory.jm_getInstance(), :DEFAULT_CHILD_NAME_LIST), true)
         StartCanvas.jinitfields(this)
         JR.call(this, :jm_setWait, [JR.get(NullWaitGameRunnable.jm_getInstance(), :WAIT)])
-        JR.put(this, :gameInitializationInterfaceFactoryInterface, JR.lget(f, :gameInitializationInterfaceFactoryInterface))
-        JR.call(GameInitializationUtil.jm_getInstance(), :jm_initDemo, [JR.lget(f, :abeClientInformation), this, JR.lget(f, :gameInitializationInterfaceFactoryInterface)])
+        JR.put(this, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
+        JR.call(GameInitializationUtil.jm_getInstance(), :jm_initDemo, [p_abeClientInformation, this, p_gameInitializationInterfaceFactoryInterface])
         JR.call(ResizableListenerHandler.jm_getInstance(), :jm_fireEvent, [false])
-        JR.put(this, :overlayPaintable, JR.lget(f, :overlayPaintable))
-        JR.put(this, :highScoresFactoryInterface, JR.lget(f, :highScoresFactoryInterface))
-        JR.call(this, :jm_setDefaultPaintableInterface, [JR.lget(f, :paintable)])
+        JR.put(this, :overlayPaintable, p_overlayPaintable)
+        JR.put(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
+        JR.call(this, :jm_setDefaultPaintableInterface, [p_paintable])
         JR.call(this, :jm_setPaintableInterface, [JR.call(this, :jm_getDefaultPaintableInterface, [])])
-        if JR.lget(f, :isContinue) do
+        if p_isContinue do
             JR.call(this, :jm_addCommand, [JR.get(GameCommandsFactory.jm_getInstance(), :CONTINUE_COMMAND)])
         end
         if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :SOUND)]) do
@@ -161,9 +156,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -174,13 +167,12 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :displayChangeEvent, p_displayChangeEvent)
         try do
-            JR.lset(f, :scrollSelectionForm, JR.call(this, :jm_getMenuForm, []))
-            if (JR.lget(f, :scrollSelectionForm) != nil) do
-                JR.lset(f, :formType, JR.call(FormTypeFactory.jm_getInstance(), :jm_getFormType, []))
-                JR.lset(f, :rectangle, JR.call(JR.get(this, :formUtil), :jm_createFormRectangle, []))
-                JR.call(JR.lget(f, :scrollSelectionForm), :jm_init, [JR.lget(f, :rectangle), JR.lget(f, :formType)])
+            l_scrollSelectionForm = JR.call(this, :jm_getMenuForm, [])
+            if (l_scrollSelectionForm != nil) do
+                l_formType = JR.call(FormTypeFactory.jm_getInstance(), :jm_getFormType, [])
+                l_rectangle = JR.call(JR.get(this, :formUtil), :jm_createFormRectangle, [])
+                JR.call(l_scrollSelectionForm, :jm_init, [l_rectangle, l_formType])
             end
             JR.call(JR.get(this, :overlayPaintable), :jm_init, [])
         catch
@@ -197,30 +189,30 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :gameCommandsFactory, GameCommandsFactory.jm_getInstance())
+        l_gameCommandsFactory = GameCommandsFactory.jm_getInstance()
         if J2MEUtil.jm_isHTML() do
-            JR.lset(f, :commandArray, JR.afrom([JR.get(JR.lget(f, :gameCommandsFactory), :START_COMMAND), JR.get(HighScoreCommands.jm_getInstance(), :DISPLAY), GameInputMappingCanvas.jstatic_DISPLAY(), JR.get(JR.lget(f, :gameCommandsFactory), :DISPLAY_ABOUT)]))
+            JR.lset(f, :commandArray, JR.afrom([JR.get(l_gameCommandsFactory, :START_COMMAND), JR.get(HighScoreCommands.jm_getInstance(), :DISPLAY), GameInputMappingCanvas.jstatic_DISPLAY(), JR.get(l_gameCommandsFactory, :DISPLAY_ABOUT)]))
             throw({:jreturn, JR.lget(f, :commandArray)})
         else
-            JR.lset(f, :commandList, BasicArrayListD.jnew())
-            JR.call(JR.lget(f, :commandList), :jm_add, [JR.get(JR.lget(f, :gameCommandsFactory), :START_COMMAND)])
-            JR.lset(f, :inApplicationPurchaseFactory, InApplicationPurchaseFactory.jm_getInstance())
-            if JR.call(JR.lget(f, :inApplicationPurchaseFactory), :jm_isEnabled, []) do
-                JR.lset(f, :list, JR.call(LockableFeatureFactory.jm_getInstance(), :jm_getList, []))
-                if ((JR.call(JR.lget(f, :list), :jm_size, []) > 0) && !JR.call(JR.lget(f, :inApplicationPurchaseFactory), :jm_isPurchased, [JR.call(JR.lget(f, :list), :jm_get, [0])])) do
-                    JR.call(JR.lget(f, :commandList), :jm_add, [JR.get(JR.lget(f, :gameCommandsFactory), :BUY_COMMAND)])
+            l_commandList = BasicArrayListD.jnew()
+            JR.call(l_commandList, :jm_add, [JR.get(l_gameCommandsFactory, :START_COMMAND)])
+            l_inApplicationPurchaseFactory = InApplicationPurchaseFactory.jm_getInstance()
+            if JR.call(l_inApplicationPurchaseFactory, :jm_isEnabled, []) do
+                l_list = JR.call(LockableFeatureFactory.jm_getInstance(), :jm_getList, [])
+                if ((JR.call(l_list, :jm_size, []) > 0) && !JR.call(l_inApplicationPurchaseFactory, :jm_isPurchased, [JR.call(l_list, :jm_get, [0])])) do
+                    JR.call(l_commandList, :jm_add, [JR.get(l_gameCommandsFactory, :BUY_COMMAND)])
                 end
             end
-            JR.call(JR.lget(f, :commandList), :jm_add, [JR.get(HighScoreCommands.jm_getInstance(), :DISPLAY)])
+            JR.call(l_commandList, :jm_add, [JR.get(HighScoreCommands.jm_getInstance(), :DISPLAY)])
             try do
-                JR.lset(f, :isOverScan, JR.call(JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []), :jm_isOverScan, []))
+                l_isOverScan = JR.call(JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []), :jm_isOverScan, [])
                 if SWTUtil.jstatic_isSWT() do
-                    JR.call(JR.lget(f, :commandList), :jm_add, [GameInputMappingCanvas.jstatic_DISPLAY()])
+                    JR.call(l_commandList, :jm_add, [GameInputMappingCanvas.jstatic_DISPLAY()])
                 else
-                    if !JR.lget(f, :isOverScan) do
-                    JR.call(JR.lget(f, :commandList), :jm_add, [JR.get(JR.lget(f, :gameCommandsFactory), :DISPLAY_OPTIONS)])
-                    JR.call(JR.lget(f, :commandList), :jm_add, [JR.get(JR.lget(f, :gameCommandsFactory), :DISPLAY_LOAD_FORM)])
-                    JR.call(JR.lget(f, :commandList), :jm_add, [GameInputMappingCanvas.jstatic_DISPLAY()])
+                    if !l_isOverScan do
+                    JR.call(l_commandList, :jm_add, [JR.get(l_gameCommandsFactory, :DISPLAY_OPTIONS)])
+                    JR.call(l_commandList, :jm_add, [JR.get(l_gameCommandsFactory, :DISPLAY_LOAD_FORM)])
+                    JR.call(l_commandList, :jm_add, [GameInputMappingCanvas.jstatic_DISPLAY()])
                 end
                 end
             catch
@@ -228,8 +220,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
                     JR.lset(f, :e, jexception)
                 nil
             end
-            JR.call(JR.lget(f, :commandList), :jm_add, [JR.get(JR.lget(f, :gameCommandsFactory), :DISPLAY_ABOUT)])
-            JR.lset(f, :commandArray, JR.call(JR.lget(f, :commandList), :jm_toArray, []))
+            JR.call(l_commandList, :jm_add, [JR.get(l_gameCommandsFactory, :DISPLAY_ABOUT)])
+            JR.lset(f, :commandArray, JR.call(l_commandList, :jm_toArray, []))
             throw({:jreturn, JR.lget(f, :commandArray)})
         end
     end)
@@ -239,18 +231,19 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         JR.call(this, :jm_removeAllCommands, [])
-        JR.lset(f, :commandArray, JR.call(this, :jm_getCustomCommands, []))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :commandArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(this, :jm_addCommand, [JR.aget(JR.lget(f, :commandArray), JR.lget(f, :index))])
-        end)
+        l_commandArray = JR.call(this, :jm_getCustomCommands, [])
+        l_size = JR.alength(l_commandArray)
+        (jloop_n72058 = fn jloop_n72058, l_index ->
+          if (l_index < l_size) do
+            JR.call(this, :jm_addCommand, [JR.aget(l_commandArray, l_index)])
+            jloop_n72058.(jloop_n72058, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72058.(jloop_n72058, 0))
         CustomGameMenuUtil.jm_add(this)
-        JR.call(this, :jm_setCommandListener, [JR.lget(f, :cmdListener)])
+        JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
   end
 
@@ -258,8 +251,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_initPostPaint(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -268,8 +260,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_mediaInit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         AllBinaryMediaManager.jm_init(EarlySoundsFactory.jm_getInstance())
     end)
   end
@@ -278,9 +269,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_itemStateChanged(this, p_item) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :item, p_item)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this)
     end)
   end
@@ -289,8 +278,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_initMenu(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_close, [])
         JR.call(this, :jm_open, [])
     end)
@@ -300,8 +288,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_addListenerInterface, [JR.call(this, :jm_getMenuInputProcessor, [])])
         JR.call(GameKeyEventHandler.jm_getInstance(), :jm_addListener, [JR.call(this, :jm_getMenuInputProcessor, [])])
     end)
@@ -311,8 +298,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_removeListener, [JR.call(this, :jm_getMenuInputProcessor, [])])
         JR.call(GameKeyEventHandler.jm_getInstance(), :jm_removeListener, [JR.call(this, :jm_getMenuInputProcessor, [])])
     end)
@@ -320,22 +306,16 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, StartCanvas.jstatic_id()})
-    end)
+    _ = this
+    StartCanvas.jstatic_id()
   end
 
 
   def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyPressedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyPressedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -345,10 +325,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyReleasedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyReleasedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -358,10 +336,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyRepeatedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyRepeatedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -371,11 +347,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_keyPressedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-        JR.call(this, :jm_addGameKeyEvent, [JR.lget(f, :keyCode), false])
+      _ = nil
+        JR.call(this, :jm_addGameKeyEvent, [p_keyCode, false])
     end)
   end
 
@@ -385,11 +358,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-        JR.call(this, :jm_removeGameKeyEvent, [JR.lget(f, :keyCode), false])
+      _ = nil
+        JR.call(this, :jm_removeGameKeyEvent, [p_keyCode, false])
     end)
   end
 
@@ -399,12 +369,9 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_keyRepeatedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
+      _ = nil
         if JR.get(this, :isSingleKeyRepeatableProcessing) do
-            JR.call(this, :jm_addGameKeyEvent, [JR.lget(f, :keyCode), true])
+            JR.call(this, :jm_addGameKeyEvent, [p_keyCode, true])
         end
     end)
   end
@@ -417,15 +384,13 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :repeated, p_repeated)
         try do
-            JR.lset(f, :gameKey, JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [this, JR.lget(f, :keyCode)]))
-            if (JR.lget(f, :gameKey) != JR.get(this, :NONE)) do
-                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, JR.lget(f, :gameKey)]))
-                JR.call(DownGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+            l_gameKey = JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [this, p_keyCode])
+            if (l_gameKey != JR.get(this, :NONE)) do
+                l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, l_gameKey])
+                JR.call(DownGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [l_gameKeyEvent])
             else
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
             end
         catch
             {:jexception, jexception} ->
@@ -443,15 +408,13 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :repeated, p_repeated)
         try do
-            JR.lset(f, :gameKey, JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [this, JR.lget(f, :keyCode)]))
-            if (JR.lget(f, :gameKey) != JR.get(this, :NONE)) do
-                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, JR.lget(f, :gameKey)]))
-                JR.call(UpGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+            l_gameKey = JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [this, p_keyCode])
+            if (l_gameKey != JR.get(this, :NONE)) do
+                l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, l_gameKey])
+                JR.call(UpGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [l_gameKeyEvent])
             else
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
             end
         catch
             {:jexception, jexception} ->
@@ -467,8 +430,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_pause(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_close, [])
         JR.call(this, :jm_setPaused, [true])
     end)
@@ -478,8 +440,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_unPause(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_open, [])
         JR.call(this, :jm_setPaused, [false])
     end)
@@ -489,8 +450,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_isPausable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(CurrentDisplayableFactory.jm_getInstance(), :jm_getUsedRunnable, []) == NullWaitGameRunnable.jm_getInstance()) do
             throw({:jreturn, true})
         else
@@ -503,8 +463,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_isGameOver(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED)]), :jm_append, [" since not a game"]), :jm_toString, []), this, "isGameOver"])
         throw({:jreturn, false})
     end)
@@ -514,9 +473,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_setLoadStateHashtable(this, p_hashtable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Trying to continue a demo lol - only continue a game canvas not the demo", this, "setLoadStateHashtable"])
     end)
   end
@@ -525,8 +482,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_getLoadStateHashtable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Trying to continue a demo lol - only continue a game canvas not the demo", this, "getLoadStateHashtable"])
         throw({:jreturn, JR.get(JR.get(this, :stdUtil), :NULL_TABLE)})
     end)
@@ -536,8 +492,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_getCurrentStateHashtable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Trying to save the AI lol", this, "getCurrentStateHashtable"])
         throw({:jreturn, JR.get(JR.get(this, :stdUtil), :NULL_TABLE)})
     end)
@@ -547,9 +502,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_setHighScoreSubmitted(this, p_isNotUsed) when is_boolean(p_isNotUsed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isNotUsed, p_isNotUsed)
+      _ = nil
         nil
     end)
   end
@@ -560,15 +513,13 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :paintableInterface), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :paintedSpecialAnimationInterface), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
-        JR.call(JR.get(this, :highScoresPaintable), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.call(this, :jm_getBasicGameDemoPaintable, []), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :overlayPaintable), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :progressPaintable), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :paintableInterface), :jm_paint, [p_graphics])
+        JR.call(JR.get(this, :paintedSpecialAnimationInterface), :jm_paintXY, [p_graphics, 0, 0])
+        JR.call(JR.get(this, :highScoresPaintable), :jm_paint, [p_graphics])
+        JR.call(JR.call(this, :jm_getBasicGameDemoPaintable, []), :jm_paint, [p_graphics])
+        JR.call(JR.get(this, :overlayPaintable), :jm_paint, [p_graphics])
+        JR.call(JR.get(this, :progressPaintable), :jm_paint, [p_graphics])
     end)
   end
 
@@ -576,11 +527,9 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :paintableInterface), :jm_paintThreed, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :paintedSpecialAnimationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), 0, 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :paintableInterface), :jm_paintThreed, [p_graphics])
+        JR.call(JR.get(this, :paintedSpecialAnimationInterface), :jm_paintThreedXYZ, [p_graphics, 0, 0, 0])
     end)
   end
 
@@ -588,8 +537,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_processGameOver(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Not Implemented since not a game", this, "setGameOver"])
     end)
   end
@@ -608,11 +556,11 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
             if !JR.call(JR.get(this, :highScoresHelper), :jm_isAnyHighScores, []) do
                 JR.lset(f, :newState, 0)
             else
-                JR.lset(f, :highScores, JR.call(JR.get(this, :highScoresHelper), :jm_getNextHighScores, []))
-                if (JR.lget(f, :highScores) == NullHighScoresSingletonFactory.jm_getInstance()) do
+                l_highScores = JR.call(JR.get(this, :highScoresHelper), :jm_getNextHighScores, [])
+                if (l_highScores == NullHighScoresSingletonFactory.jm_getInstance()) do
                     JR.lset(f, :newState, 0)
                 else
-                    JR.call(JR.call(this, :jm_getRealHighScoresPaintable, []), :jm_setHighScores, [JR.lget(f, :highScores)])
+                    JR.call(JR.call(this, :jm_getRealHighScoresPaintable, []), :jm_setHighScores, [l_highScores])
                 end
             end
         end
@@ -626,8 +574,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_updateDemoState(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         PreLogUtil.jm_put(JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_createInstance, [JR.get(this, :state)]), :jm_toString, []), this, JR.get(this, :SET_STATE))
         JR.call(JR.call(this, :jm_getBasicGameDemoPaintable, []), :jm_setState, [JR.get(this, :state)])
         if (JR.get(this, :state) == 0) do
@@ -643,8 +590,8 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         end
         end
         end
-        JR.lset(f, :gameAdState, JR.call(JR.get(this, :gameAdStateFactory), :jm_getCurrentInstance, []))
-        JR.call(JR.lget(f, :gameAdState), :jm_processPageAdState, [])
+        l_gameAdState = JR.call(JR.get(this, :gameAdStateFactory), :jm_getCurrentInstance, [])
+        JR.call(l_gameAdState, :jm_processPageAdState, [])
     end)
   end
 
@@ -652,8 +599,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_getNextRandom(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -662,9 +608,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_createGameLayerManager(this, p_randomValue) when is_integer(p_randomValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :randomValue, p_randomValue)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -675,9 +619,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_createRunnable(this, p_randomLevel) when is_integer(p_randomLevel) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :randomLevel, p_randomLevel)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -688,10 +630,9 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_createCanvas(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :highScoresPaintable, NullPaintable.jm_getInstance())
-        JR.lset(f, :randomLevel, JR.call(this, :jm_getNextRandom, []))
+        l_randomLevel = JR.call(this, :jm_getNextRandom, [])
     end)
   end
 
@@ -699,8 +640,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_start(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -709,8 +649,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_preDemoProcess(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :overlayPaintable), :jm_update, [])
     end)
   end
@@ -719,16 +658,15 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.call(this, :jm_getMenuInputProcessor, []), :jm_processInputList, [])
         JR.call(this, :jm_preDemoProcess, [])
         if (JR.get(this, :state) == 0) do
-            JR.lset(f, :indexedAnimationBehavior, JR.call(JR.call(this, :jm_getSpecialAnimationInterface, []), :jm_getAnimationBehavior, []))
-            if (JR.get(JR.lget(f, :indexedAnimationBehavior), :loopIndex) < 1) do
+            l_indexedAnimationBehavior = JR.call(JR.call(this, :jm_getSpecialAnimationInterface, []), :jm_getAnimationBehavior, [])
+            if (JR.get(l_indexedAnimationBehavior, :loopIndex) < 1) do
                 JR.call(JR.get(this, :timeDelayHelper), :jm_setStartTimeTNT, [])
             end
-            JR.lset(f, :demoGameMidlet, JR.call(this, :jm_getCustomCommandListener, []))
+            l_demoGameMidlet = JR.call(this, :jm_getCustomCommandListener, [])
         end
     end)
   end
@@ -737,8 +675,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_startDemoGame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -747,8 +684,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_processGame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :gameRunnable), :jm_run, [])
         JR.call(JR.get(this, :specialAnimationInterface), :jm_nextFrame, [])
         JR.call(this, :jm_process, [])
@@ -763,14 +699,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = f
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
         try do
-            JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-            JR.call(JR.lget(f, :progressCanvas), :jm_addNormalPortion, [50, "Demo Thread"])
+            l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+            JR.call(l_progressCanvas, :jm_addNormalPortion, [50, "Demo Thread"])
             JR.call(this, :jm_setCurrentThread, [])
             JR.call(this, :jm_setRunning, [true])
             if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(MainFeatureFactory.jm_getInstance(), :LOAD_ONDEMAND)]) do
-                JR.call(JR.lget(f, :progressCanvas), :jm_end, [])
+                JR.call(l_progressCanvas, :jm_end, [])
             else
-                JR.call(JR.lget(f, :progressCanvas), :jm_addNormalPortion, [50, "Demo Thread Running"])
+                JR.call(l_progressCanvas, :jm_addNormalPortion, [50, "Demo Thread Running"])
             end
             JR.call(JR.get(this, :fullScreenUtil), :jm_initOnRun, [this, JR.call(this, :jm_getCustomCommandListener, [])])
             JR.call(this, :jm_initMenu, [])
@@ -804,12 +740,11 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :running, p_running)
-        RunnableCanvas.jm_setRunning(this, JR.lget(f, :running))
+        JR.scall(RunnableCanvas, :jm_setRunning, [this, p_running])
         try do
-            if (((JR.call(JR.get(this, :features), :jm_isDefault, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) || J2MEUtil.jm_isHTML())) && !JR.lget(f, :running)) do
-                JR.lset(f, :currentDisplayableFactory, CurrentDisplayableFactory.jm_getInstance())
-                JR.call(JR.lget(f, :currentDisplayableFactory), :jm_clearRunnable, [])
+            if (((JR.call(JR.get(this, :features), :jm_isDefault, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) || J2MEUtil.jm_isHTML())) && !p_running) do
+                l_currentDisplayableFactory = CurrentDisplayableFactory.jm_getInstance()
+                JR.call(l_currentDisplayableFactory, :jm_clearRunnable, [])
                 JR.call(this, :jm_end, [])
             end
         catch
@@ -826,13 +761,12 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_end(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
+      _ = nil
+        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
         JR.call(JR.get(this, :baseGameStatistics), :jm_add, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [StartCanvas.jstatic_BOT_GAME_STATS()]), :jm_append, [JR.call(JR.get(this, :baseGameStatistics), :jm_toString, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)]), :jm_toString, [])])
         JR.call(JR.get(this, :baseGameStatistics), :jm_init, [])
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(MainFeatureFactory.jm_getInstance(), :LOAD_ONDEMAND)]) do
-            JR.call(JR.lget(f, :progressCanvas), :jm_start, [])
+            JR.call(l_progressCanvas, :jm_start, [])
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Demo End", this, JR.get(JR.get(this, :commonStrings), :RUN)])
         JR.call(this, :jm_close, [])
@@ -844,41 +778,29 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_setGameState(this, p_gameState) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameState, p_gameState)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getGameState(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)})
-    end)
+    _ = this
+    JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)
   end
 
 
   def jm_getState(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :state)})
-    end)
+    _ = this
+    JR.get(this, :state)
   end
 
 
   def jm_setState(this, p_state) when is_integer(p_state) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :state, p_state)
-        JR.put(this, :state, JR.lget(f, :state))
+      _ = nil
+        JR.put(this, :state, p_state)
     end)
   end
 
@@ -888,8 +810,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
   def jm_isHighScoreSubmitted(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Wow the AI got a high score!", this, "isHighScoreSubmitted"])
         throw({:jreturn, false})
     end)
@@ -897,179 +818,125 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
 
 
   def jm_getRealHighScoresPaintable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :realHighScoresPaintable)})
-    end)
+    _ = this
+    JR.get(this, :realHighScoresPaintable)
   end
 
 
   def jm_setSpecialAnimationInterface(this, p_specialAnimationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialAnimationInterface, p_specialAnimationInterface)
-        JR.call(JR.lget(f, :specialAnimationInterface), :jm_setFrame, [0])
-        JR.put(this, :specialAnimationInterface, JR.lget(f, :specialAnimationInterface))
+      _ = nil
+        JR.call(p_specialAnimationInterface, :jm_setFrame, [0])
+        JR.put(this, :specialAnimationInterface, p_specialAnimationInterface)
     end)
   end
 
 
   def jm_getSpecialAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :specialAnimationInterface)})
-    end)
+    _ = this
+    JR.get(this, :specialAnimationInterface)
   end
 
 
   def jm_setPaintableInterface(this, p_paintableInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :paintableInterface, p_paintableInterface)
-        JR.put(this, :paintableInterface, JR.lget(f, :paintableInterface))
+      _ = nil
+        JR.put(this, :paintableInterface, p_paintableInterface)
     end)
   end
 
 
   def jm_getPaintableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :paintableInterface)})
-    end)
+    _ = this
+    JR.get(this, :paintableInterface)
   end
 
 
   def jm_setDefaultPaintableInterface(this, p_defaultPaintableInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :defaultPaintableInterface, p_defaultPaintableInterface)
-        JR.put(this, :defaultPaintableInterface, JR.lget(f, :defaultPaintableInterface))
+      _ = nil
+        JR.put(this, :defaultPaintableInterface, p_defaultPaintableInterface)
     end)
   end
 
 
   def jm_getDefaultPaintableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :defaultPaintableInterface)})
-    end)
+    _ = this
+    JR.get(this, :defaultPaintableInterface)
   end
 
 
   def jm_getHighScoresFactoryInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :highScoresFactoryInterface)})
-    end)
+    _ = this
+    JR.get(this, :highScoresFactoryInterface)
   end
 
 
   def jm_setMenuInputProcessor(this, p_menuInputProcessor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :menuInputProcessor, p_menuInputProcessor)
-        JR.put(this, :menuInputProcessor, JR.lget(f, :menuInputProcessor))
+      _ = nil
+        JR.put(this, :menuInputProcessor, p_menuInputProcessor)
     end)
   end
 
 
   def jm_getMenuInputProcessor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :menuInputProcessor)})
-    end)
+    _ = this
+    JR.get(this, :menuInputProcessor)
   end
 
 
   def jm_getMenuForm(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :menuForm)})
-    end)
+    _ = this
+    JR.get(this, :menuForm)
   end
 
 
   def jm_setMenuForm(this, p_menuForm) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :menuForm, p_menuForm)
-        JR.put(this, :menuForm, JR.lget(f, :menuForm))
+      _ = nil
+        JR.put(this, :menuForm, p_menuForm)
     end)
   end
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initialized)})
-    end)
+    _ = this
+    JR.get(this, :initialized)
   end
 
 
   def jm_getOverlayPaintable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :overlayPaintable)})
-    end)
+    _ = this
+    JR.get(this, :overlayPaintable)
   end
 
 
   def jm_setBasicGameDemoPaintable(this, p_basicGameDemoPaintable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicGameDemoPaintable, p_basicGameDemoPaintable)
-        JR.put(this, :basicGameDemoPaintable, JR.lget(f, :basicGameDemoPaintable))
+      _ = nil
+        JR.put(this, :basicGameDemoPaintable, p_basicGameDemoPaintable)
     end)
   end
 
 
   def jm_getBasicGameDemoPaintable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicGameDemoPaintable)})
-    end)
+    _ = this
+    JR.get(this, :basicGameDemoPaintable)
   end
 
 
   def jm_setTempWait(this, p_tempWait) when is_integer(p_tempWait) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :tempWait, p_tempWait)
-        JR.put(this, :tempWait, JR.lget(f, :tempWait))
+      _ = nil
+        JR.put(this, :tempWait, p_tempWait)
     end)
   end
 
@@ -1077,33 +944,24 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
 
 
   def jm_getTempWait(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :tempWait)})
-    end)
+    _ = this
+    JR.get(this, :tempWait)
   end
 
 
   def jm_isSingleThread(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) || SWTUtil.jstatic_isSWT())})
-    end)
+    _ = this
+    (JR.call(OpenGLFeatureUtil.jm_getInstance(), :jm_isAnyThreed, []) || SWTUtil.jstatic_isSWT())
   end
 
 
   def jm_isRunningInAnotherThread(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-        if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_AS_GAME_THREAD)]) do
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+        if JR.call(l_features, :jm_isDefault, [JR.get(l_openGLFeatureFactory, :OPENGL_AS_GAME_THREAD)]) do
             throw({:jreturn, true})
         else
             throw({:jreturn, JR.call(this, :jm_isRunning, [])})
@@ -1113,42 +971,26 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
 
 
   def jm_getGameInitializationInterfaceFactoryInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameInitializationInterfaceFactoryInterface)})
-    end)
+    _ = this
+    JR.get(this, :gameInitializationInterfaceFactoryInterface)
   end
 
 
   def jm_getTitle(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RunnableCanvas.jm_getTitle(this)})
-    end)
+    _ = this
+    JR.scall(RunnableCanvas, :jm_getTitle, [this])
   end
 
 
   def jm_isPaused(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RunnableCanvas.jm_isPaused(this)})
-    end)
+    _ = this
+    JR.scall(RunnableCanvas, :jm_isPaused, [this])
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RunnableCanvas.jm_getType(this)})
-    end)
+    _ = this
+    JR.scall(RunnableCanvas, :jm_getType, [this])
   end
 end
 

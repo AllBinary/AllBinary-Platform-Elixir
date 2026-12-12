@@ -17,6 +17,8 @@ defmodule StartIntermissionProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,10 +53,9 @@ defmodule StartIntermissionProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameCanvas, p_gameCanvas)
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
+        JR.put(this, :gameCanvas, p_gameCanvas)
     end)
   end
 
@@ -62,8 +63,7 @@ defmodule StartIntermissionProcessor do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.call(JR.call(JR.get(this, :gameCanvas), :jm_getStartIntermissionInterface, []), :jm_getTimeDelayHelper, []), :jm_isElapsedTNT, [JR.get(this, :WAIT)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Intermission End", this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
             JR.call(JR.call(JR.get(this, :gameCanvas), :jm_getStartIntermissionInterface, []), :jm_setEnabled, [false])

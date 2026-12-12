@@ -17,6 +17,9 @@ defmodule CommonButtons do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonButtons.jnew() end)
@@ -42,11 +45,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonBut
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CommonButtons.jstatic_instance()})
-    end)
+    CommonButtons.jstatic_instance()
   end
 
 
@@ -62,14 +61,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonBut
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         JR.lset(f, :commonButtonSize, 128)
         JR.jwhile(fn -> (JR.lget(f, :commonButtonSize) > 64) end, fn ->
-            JR.lset(f, :totalColumns, JR.divide(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []), JR.lget(f, :commonButtonSize)))
-            JR.lset(f, :totalRows, JR.divide(JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []), JR.lget(f, :commonButtonSize)))
-            JR.lset(f, :max, JR.lget(f, :totalColumns))
-            if (JR.lget(f, :totalRows) > JR.lget(f, :max)) do
-                JR.lset(f, :max, JR.lget(f, :totalRows))
+            l_totalColumns = JR.divide(JR.call(l_displayInfo, :jm_getLastWidth, []), JR.lget(f, :commonButtonSize))
+            l_totalRows = JR.divide(JR.call(l_displayInfo, :jm_getLastHeight, []), JR.lget(f, :commonButtonSize))
+            JR.lset(f, :max, l_totalColumns)
+            if (l_totalRows > JR.lget(f, :max)) do
+                JR.lset(f, :max, l_totalRows)
             end
             if (JR.lget(f, :max) > 9) do
                 throw(:jbreak)

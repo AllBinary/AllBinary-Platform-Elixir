@@ -18,6 +18,8 @@ defmodule ProgressCanvas do
 
   def jsuper(), do: RunnableCanvas
   def jinterfaces(), do: [PaintableInterface, UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_init), do: AllBinaryMidlet
   def jparam_type(:jm_update), do: Graphics
@@ -94,13 +96,10 @@ defmodule ProgressCanvas do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
         RunnableCanvas.jinit(this, NullCommandListener.jstatic_NULL_COMMAND_LISTENER(), JR.get(CanvasStrings.jm_getInstance(), :EMPTY_CHILD_NAME_LIST), false)
         ProgressCanvas.jinitfields(this)
-        JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
-        JR.put(this, :gauge, ABCustomGaugeItem.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.int32(JR.d2i(JR.get(this, :maxValue))), 0, JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor)))
+        JR.put(this, :backgroundBasicColor, p_backgroundBasicColor)
+        JR.put(this, :gauge, ABCustomGaugeItem.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.int32(JR.d2i(JR.get(this, :maxValue))), 0, p_backgroundBasicColor, p_foregroundBasicColor))
     end)
   end
 
@@ -108,11 +107,9 @@ defmodule ProgressCanvas do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.call(JR.get(this, :gauge), :jm_setHeight, [JR.add(JR.call(JR.lget(f, :font), :jm_getHeight, []), 2)])
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.call(JR.get(this, :gauge), :jm_setHeight, [JR.add(JR.call(l_font, :jm_getHeight, []), 2)])
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -121,10 +118,8 @@ defmodule ProgressCanvas do
   def jm_init(this, p_gameMidlet) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameMidlet, p_gameMidlet)
-        JR.put(this, :allbinaryMidlet, JR.lget(f, :gameMidlet))
+      _ = nil
+        JR.put(this, :allbinaryMidlet, p_gameMidlet)
     end)
   end
 
@@ -132,9 +127,7 @@ defmodule ProgressCanvas do
   def jm_update(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -143,29 +136,22 @@ defmodule ProgressCanvas do
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getMaxValue(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxValue)})
-    end)
+    _ = this
+    JR.get(this, :maxValue)
   end
 
 
   def jm_start(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :START_METHOD_NAME)])
         JR.call(this, :jm_setBackground, [true])
         JR.call(JR.get(this, :gauge), :jm_setHeight, [30])
@@ -182,11 +168,9 @@ defmodule ProgressCanvas do
   def jm_startBackground(this, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :background, p_background)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(this, :START_BACKGROUND)])
-        JR.call(this, :jm_setBackground, [JR.lget(f, :background)])
+        JR.call(this, :jm_setBackground, [p_background])
         JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         JR.call(JR.get(this, :gauge), :jm_setLabel, [JR.get(this, :backgroundLabel)])
         JR.call(this, :jm_setText, [JR.get(this, :TEXT)])
@@ -202,8 +186,7 @@ defmodule ProgressCanvas do
   def jm_endActual(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :allbinaryMidlet), :jm_commandAction, [JR.get(GameCommandsFactory.jm_getInstance(), :SHOW_GAME_CANVAS), NullCanvas.jstatic_NULL_CANVAS()])
         JR.put(this, :inProgress, false)
         JR.call(this, :jm_inGame, [])
@@ -214,8 +197,7 @@ defmodule ProgressCanvas do
   def jm_inGame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :progressEndListener), :jm_onEndEvent, [])
         JR.put(this, :inGameProcessor, JR.get(this, :IN_GAME_PROCESSOR))
     end)
@@ -225,8 +207,7 @@ defmodule ProgressCanvas do
   def jm_end(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :END_METHOD_NAME)])
         JR.call(JR.get(this, :gauge), :jm_setValue, [JR.call(this, :jm_getMaxValue, [])])
         JR.call(this, :jm_endActual, [])
@@ -238,8 +219,7 @@ defmodule ProgressCanvas do
   def jm_endFromInitialLazyLoadingComplete(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :progressEndListener), :jm_onEndEvent, [])
         JR.call(JR.get(this, :gauge), :jm_setValue, [JR.call(this, :jm_getMaxValue, [])])
         JR.put(this, :inGameProcessor, JR.get(this, :IN_GAME_PROCESSOR))
@@ -250,8 +230,7 @@ defmodule ProgressCanvas do
   def jm_isInGame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :inGameProcessor) == JR.get(this, :IN_GAME_PROCESSOR)) do
             throw({:jreturn, true})
         end
@@ -263,8 +242,7 @@ defmodule ProgressCanvas do
   def jm_endIfPaintedSinceStart(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -273,13 +251,9 @@ defmodule ProgressCanvas do
   def jm_addEarlyPortion(this, p_value, p_text, p_index) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :index, p_index)
-        JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :text)]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :index)]), :jm_toString, [])]), :jm_toString, [])])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
+      _ = nil
+        JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_text]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [p_index]), :jm_toString, [])]), :jm_toString, [])])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (p_value * 1.0)))])
     end)
   end
 
@@ -289,14 +263,10 @@ defmodule ProgressCanvas do
   def jm_addPortion(this, p_value, p_text, p_index) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :index, p_index)
-        JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :text)]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :index)]), :jm_toString, [])]), :jm_toString, [])])
+      _ = nil
+        JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_text]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [p_index]), :jm_toString, [])]), :jm_toString, [])])
         PreLogUtil.jm_put(JR.get(this, :text), this, JR.get(this, :ADD_PORTION))
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (p_value * 1.0)))])
     end)
   end
 
@@ -306,15 +276,12 @@ defmodule ProgressCanvas do
   def jm_addNormalPortion(this, p_value, p_text) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :text, p_text)
-        if (JR.get(this, :text) != JR.lget(f, :text)) do
-            PreLogUtil.jm_put(JR.lget(f, :text), this, JR.get(this, :ADD_PORTION))
+      _ = nil
+        if (JR.get(this, :text) != p_text) do
+            PreLogUtil.jm_put(p_text, this, JR.get(this, :ADD_PORTION))
         end
-        JR.call(this, :jm_setText, [JR.lget(f, :text)])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (JR.lget(f, :value) * 1.0)))])
+        JR.call(this, :jm_setText, [p_text])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (p_value * 1.0)))])
     end)
   end
 
@@ -324,11 +291,9 @@ defmodule ProgressCanvas do
   def jm_setValue(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :value, (JR.lget(f, :value) * 1.0))
-        JR.call(JR.get(this, :gauge), :jm_setValue, [(JR.lget(f, :value) * 1.0)])
+      _ = nil
+        JR.put(this, :value, (p_value * 1.0))
+        JR.call(JR.get(this, :gauge), :jm_setValue, [(p_value * 1.0)])
     end)
   end
 
@@ -338,10 +303,8 @@ defmodule ProgressCanvas do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :paintable), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :paintable), :jm_paint, [p_graphics])
     end)
   end
 
@@ -349,13 +312,11 @@ defmodule ProgressCanvas do
   def jm_paint2(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.get(this, :backgroundBasicColor), :jm_intValue, [])])
-        JR.call(JR.lget(f, :graphics), :jm_fillRect, [0, 0, JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, [])])
-        JR.call(JR.get(this, :gauge), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.call(p_graphics, :jm_setColor, [JR.call(JR.get(this, :backgroundBasicColor), :jm_intValue, [])])
+        JR.call(p_graphics, :jm_fillRect, [0, 0, JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, [])])
+        JR.call(JR.get(this, :gauge), :jm_paintXY, [p_graphics, 0, 0])
         JR.put(this, :hasPainted, true)
     end)
   end
@@ -364,31 +325,23 @@ defmodule ProgressCanvas do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getValue(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-        JR.put(this, :text, JR.lget(f, :text))
+      _ = nil
+        JR.put(this, :text, p_text)
     end)
   end
 
@@ -396,22 +349,16 @@ defmodule ProgressCanvas do
 
 
   def jm_getText(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :text)})
-    end)
+    _ = this
+    JR.get(this, :text)
   end
 
 
   def jm_setBackground(this, p_background) when is_boolean(p_background) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :background, p_background)
-        JR.put(this, :background, JR.lget(f, :background))
+      _ = nil
+        JR.put(this, :background, p_background)
     end)
   end
 
@@ -419,12 +366,8 @@ defmodule ProgressCanvas do
 
 
   def jm_isBackground(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :background)})
-    end)
+    _ = this
+    JR.get(this, :background)
   end
 end
 

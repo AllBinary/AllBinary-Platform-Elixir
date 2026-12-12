@@ -18,6 +18,8 @@ defmodule BaseGameInitialization do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameInitializationInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL_BASE_GAME_INITIALIZATION, fn -> BaseGameInitialization.jnew(JR.anew(0, nil), 0) end)
@@ -64,12 +66,10 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :resourceInitializationArray, p_resourceInitializationArray)
-      JR.lset(f, :portion, p_portion)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :resourceInitializationArray, JR.lget(f, :resourceInitializationArray))
-        JR.put(this, :portion, JR.lget(f, :portion))
+        JR.put(this, :resourceInitializationArray, p_resourceInitializationArray)
+        JR.put(this, :portion, p_portion)
     end)
   end
 
@@ -77,9 +77,7 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   def jm_initKey(this, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :portion, p_portion)
+      _ = nil
         nil
     end)
   end
@@ -88,12 +86,9 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   def jm_initKeyMapping(this, p_abeClientInformation, p_portion) when is_integer(p_portion) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :portion, p_portion)
+      _ = nil
         if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :INPUT_MAPPING)]) do
-            JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_init, [JR.lget(f, :abeClientInformation)])
+            JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_init, [p_abeClientInformation])
             JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_addNormalPortion, [50, "Game Keys"])
             JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_remove, [JR.get(InputFeatureFactory.jm_getInstance(), :INPUT_MAPPING)])
         end
@@ -106,28 +101,25 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :resourceLoadingLevelFactory, ResourceLoadingLevelFactory.jm_getInstance())
-        if (!JR.call(this, :jm_isInitialized, []) && (((JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_ALL), :jm_getLevel, [])) || (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_EARLY), :jm_getLevel, []))))) do
+        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+        if (!JR.call(this, :jm_isInitialized, []) && (((p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL), :jm_getLevel, [])) || (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_EARLY), :jm_getLevel, []))))) do
             JR.lset(f, :localPortion, 40)
-            if (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_EARLY), :jm_getLevel, [])) do
+            if (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_EARLY), :jm_getLevel, [])) do
                 JR.lset(f, :localPortion, 8)
             end
             JR.call(this, :jm_setInitialized, [true])
             JR.call(this, :jm_initKey, [JR.call(this, :jm_getPortion, [])])
-            JR.call(this, :jm_initKeyMapping, [JR.lget(f, :abeClientInformation), JR.call(this, :jm_getPortion, [])])
+            JR.call(this, :jm_initKeyMapping, [p_abeClientInformation, JR.call(this, :jm_getPortion, [])])
             JR.call(GameKeyEventFactory.jm_getInstance(), :jm_init, [])
-            JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-            JR.call(JR.lget(f, :progressCanvas), :jm_addNormalPortion, [JR.lget(f, :localPortion), "Game Key Events"])
+            l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+            JR.call(l_progressCanvas, :jm_addNormalPortion, [JR.lget(f, :localPortion), "Game Key Events"])
             JR.call(BasicTouchInputFactory.jm_getInstance(), :jm_init, [JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, [])])
             CancelTouchButtonInputFactory.jm_getInstance()
-            JR.call(JR.lget(f, :progressCanvas), :jm_addNormalPortion, [JR.lget(f, :localPortion), "Touch Input"])
+            JR.call(l_progressCanvas, :jm_addNormalPortion, [JR.lget(f, :localPortion), "Touch Input"])
             JR.call(CompleteMotionGestureInputToGameMotionGestureInput.jm_getInstance(), :jm_init, [])
-            JR.call(JR.lget(f, :progressCanvas), :jm_addNormalPortion, [JR.lget(f, :localPortion), "Motion Input"])
+            JR.call(l_progressCanvas, :jm_addNormalPortion, [JR.lget(f, :localPortion), "Motion Input"])
             GameFeatureImageCacheFactory.jm_init()
-            JR.call(JR.lget(f, :progressCanvas), :jm_addNormalPortion, [JR.lget(f, :localPortion), "Image Cache"])
+            JR.call(l_progressCanvas, :jm_addNormalPortion, [JR.lget(f, :localPortion), "Image Cache"])
             JR.call(JR.aget(JR.get(this, :resourceInitializationArray), JR.get(this, :EARLY_RESOURCES)), :jm_init, [])
         end
     end)
@@ -137,15 +129,13 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   def jm_resourceInitialization(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :resourceLoadingLevelFactory, ResourceLoadingLevelFactory.jm_getInstance())
-        if (JR.call(this, :jm_resourceAnimationChange, []) && (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_EARLY), :jm_getLevel, []))) do
+      _ = nil
+        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+        if (JR.call(this, :jm_resourceAnimationChange, []) && (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_EARLY), :jm_getLevel, []))) do
             JR.call(this, :jm_clearResources, [])
             JR.call(JR.aget(JR.get(this, :resourceInitializationArray), JR.get(this, :EARLY_CHANGABLE_RESOURCES)), :jm_init, [])
         end
-        if (JR.call(this, :jm_resourceAnimationChange, []) && (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_ALL), :jm_getLevel, []))) do
+        if (JR.call(this, :jm_resourceAnimationChange, []) && (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL), :jm_getLevel, []))) do
             if JR.get(this, :allLoaded) do
                 JR.call(this, :jm_clearResources, [])
             end
@@ -162,11 +152,10 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   def jm_resourceAnimationChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :changedGameFeatureListener, ChangedGameFeatureListener.jm_getInstance())
-        JR.lset(f, :gameConfigurationCentral, GameConfigurationCentral.jm_getInstance())
-        if JR.call(JR.lget(f, :changedGameFeatureListener), :jm_isChangedGameConfiguration, [JR.get(JR.lget(f, :gameConfigurationCentral), :SCALE)]) do
+      _ = nil
+        l_changedGameFeatureListener = ChangedGameFeatureListener.jm_getInstance()
+        l_gameConfigurationCentral = GameConfigurationCentral.jm_getInstance()
+        if JR.call(l_changedGameFeatureListener, :jm_isChangedGameConfiguration, [JR.get(l_gameConfigurationCentral, :SCALE)]) do
             throw({:jreturn, true})
         end
         if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(MainFeatureFactory.jm_getInstance(), :STATIC)]) do
@@ -180,12 +169,11 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   def jm_clearResources(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :allLoaded, false)
         GameFeatureImageCacheFactory.jm_releaseAll()
-        JR.lset(f, :featuredAnimationInterfaceFactoryInterfaceFactory, FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance())
-        JR.call(JR.lget(f, :featuredAnimationInterfaceFactoryInterfaceFactory), :jm_clear, [])
+        l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance()
+        JR.call(l_featuredAnimationInterfaceFactoryInterfaceFactory, :jm_clear, [])
         JR.call(FeaturedResourceRelativeRelationshipFactory.jm_getInstance(), :jm_clear, [])
     end)
   end
@@ -194,52 +182,36 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
   def jm_setGameInitialized(this, p_gameInitialized) when is_boolean(p_gameInitialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInitialized, p_gameInitialized)
-        JR.put(this, :gameInitialized, JR.lget(f, :gameInitialized))
+      _ = nil
+        JR.put(this, :gameInitialized, p_gameInitialized)
     end)
   end
 
 
   def jm_isGameInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameInitialized)})
-    end)
+    _ = this
+    JR.get(this, :gameInitialized)
   end
 
 
   def jm_getPortion(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :portion)})
-    end)
+    _ = this
+    JR.get(this, :portion)
   end
 
 
   def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :initialized, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :initialized, p_initialized)
     end)
   end
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initialized)})
-    end)
+    _ = this
+    JR.get(this, :initialized)
   end
 end
 

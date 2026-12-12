@@ -17,6 +17,8 @@ defmodule HealthInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addListener), do: HealthListenerInterface
   def jparam_type(_), do: nil
 
@@ -37,7 +39,6 @@ defmodule HealthInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ahealth, p_ahealth)
       throw({:jexception, JR.exception("AbstractMethodError", "damage")})
     end)
   end
@@ -48,7 +49,6 @@ defmodule HealthInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ahealth, p_ahealth)
       throw({:jexception, JR.exception("AbstractMethodError", "heal")})
     end)
   end
@@ -79,7 +79,6 @@ defmodule HealthInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxHealth, p_maxHealth)
       throw({:jexception, JR.exception("AbstractMethodError", "setMaxHealth")})
     end)
   end
@@ -100,7 +99,6 @@ defmodule HealthInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :healthListenerInterface, p_healthListenerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "addListener")})
     end)
   end

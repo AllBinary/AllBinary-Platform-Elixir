@@ -17,6 +17,8 @@ defmodule BasicLayerPlacement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setLayerType), do: LayerPlacementType
   def jparam_type(_), do: nil
 
@@ -50,55 +52,38 @@ defmodule BasicLayerPlacement do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerType, p_layerType)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :layerType, JR.lget(f, :layerType))
-        JR.put(this, :width, JR.lget(f, :width))
-        JR.put(this, :height, JR.lget(f, :height))
+        JR.put(this, :layerType, p_layerType)
+        JR.put(this, :width, p_width)
+        JR.put(this, :height, p_height)
     end)
   end
 
 
   def jm_getWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :width)})
-    end)
+    _ = this
+    JR.get(this, :width)
   end
 
 
   def jm_getHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :height)})
-    end)
+    _ = this
+    JR.get(this, :height)
   end
 
 
   def jm_getLayerType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :layerType)})
-    end)
+    _ = this
+    JR.get(this, :layerType)
   end
 
 
   def jm_setLayerType(this, p_layerType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerType, p_layerType)
-        JR.put(this, :layerType, JR.lget(f, :layerType))
+      _ = nil
+        JR.put(this, :layerType, p_layerType)
     end)
   end
 end

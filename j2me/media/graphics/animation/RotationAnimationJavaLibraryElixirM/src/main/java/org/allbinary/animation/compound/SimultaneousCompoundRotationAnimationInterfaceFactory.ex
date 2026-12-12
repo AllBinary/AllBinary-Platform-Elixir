@@ -17,6 +17,8 @@ defmodule SimultaneousCompoundRotationAnimationInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CompoundAnimationInterfaceFactory
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,11 +45,9 @@ defmodule SimultaneousCompoundRotationAnimationInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        CompoundAnimationInterfaceFactory.jinit(this, JR.lget(f, :basicAnimationInterfaceFactoryInterfaceArray), JR.lget(f, :animationBehaviorFactory))
+        CompoundAnimationInterfaceFactory.jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
         SimultaneousCompoundRotationAnimationInterfaceFactory.jinitfields(this)
-        if (JR.lget(f, :animationBehaviorFactory) == AnimationBehaviorFactory.jm_getInstance()) do
+        if (p_animationBehaviorFactory == AnimationBehaviorFactory.jm_getInstance()) do
             ForcedLogUtil.jm_log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
         end
     end)
@@ -55,26 +55,16 @@ defmodule SimultaneousCompoundRotationAnimationInterfaceFactory do
 
 
   def jm_createArray(this, p_size) when is_integer(p_size) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :size, p_size)
-        throw({:jreturn, JR.anew(JR.lget(f, :size), nil)})
-    end)
+    _ = this
+    JR.anew(p_size, nil)
   end
 
   def jm_createArray(this, a1), do: JR.scall(CompoundAnimationInterfaceFactory, :jm_createArray, [this, a1])
 
 
   def jm_createAnimation(this, p_animationInterfaceArray) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterfaceArray, p_animationInterfaceArray)
-        throw({:jreturn, SimultaneousCompoundRotationAnimation.jnew(JR.lget(f, :animationInterfaceArray), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
-    end)
+    _ = this
+    SimultaneousCompoundRotationAnimation.jnew(p_animationInterfaceArray, JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
   end
 end
 

@@ -18,6 +18,8 @@ defmodule BasicUserRole do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Serializable]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_equals), do: BasicUserRole
   def jparam_type(_), do: nil
 
@@ -55,11 +57,7 @@ defmodule BasicUserRole do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :aRole, p_aRole)
-      JR.lset(f, :a_int_RoleId, p_a_int_RoleId)
-      JR.lset(f, :aSessionTimeout, p_aSessionTimeout)
-      JR.lset(f, :aSessionInactivityTimeout, p_aSessionInactivityTimeout)
-        BasicUserRole.jinit(this, JR.lget(f, :aRole), JR.lget(f, :aRole), JR.lget(f, :a_int_RoleId), JR.lget(f, :aSessionTimeout), JR.lget(f, :aSessionInactivityTimeout))
+        BasicUserRole.jinit(this, p_aRole, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
     end)
   end
 
@@ -74,70 +72,47 @@ defmodule BasicUserRole do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :aRole, p_aRole)
-      JR.lset(f, :aDisplayValue, p_aDisplayValue)
-      JR.lset(f, :a_int_RoleId, p_a_int_RoleId)
-      JR.lset(f, :aSessionTimeout, p_aSessionTimeout)
-      JR.lset(f, :aSessionInactivityTimeout, p_aSessionInactivityTimeout)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :m_int_RoleId, JR.lget(f, :a_int_RoleId))
-        JR.put(this, :role, JR.lget(f, :aRole))
-        JR.put(this, :displayValue, JR.lget(f, :aDisplayValue))
-        JR.put(this, :sessionTimeout, JR.lget(f, :aSessionTimeout))
-        JR.put(this, :sessionInactivityTimeout, JR.lget(f, :aSessionInactivityTimeout))
+        JR.put(this, :m_int_RoleId, p_a_int_RoleId)
+        JR.put(this, :role, p_aRole)
+        JR.put(this, :displayValue, p_aDisplayValue)
+        JR.put(this, :sessionTimeout, p_aSessionTimeout)
+        JR.put(this, :sessionInactivityTimeout, p_aSessionInactivityTimeout)
         JR.call(JR.get(BasicUserRoles.jm_getInstance(), :roleVector), :jm_add, [this])
     end)
   end
 
 
   def jm_getRoleId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :m_int_RoleId)})
-    end)
+    _ = this
+    JR.get(this, :m_int_RoleId)
   end
 
 
   def jm_getRole(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :role)})
-    end)
+    _ = this
+    JR.get(this, :role)
   end
 
 
   def jm_getSessionTimeout(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :sessionTimeout)})
-    end)
+    _ = this
+    JR.get(this, :sessionTimeout)
   end
 
 
   def jm_getSessionInactivityTimeout(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :sessionInactivityTimeout)})
-    end)
+    _ = this
+    JR.get(this, :sessionInactivityTimeout)
   end
 
 
   def jm_equals(this, p_basicUserRole) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicUserRole, p_basicUserRole)
-        if (JR.call(this, :jm_getRoleId, []) == JR.call(JR.lget(f, :basicUserRole), :jm_getRoleId, [])) do
+      _ = nil
+        if (JR.call(this, :jm_getRoleId, []) == JR.call(p_basicUserRole, :jm_getRoleId, [])) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -146,12 +121,8 @@ defmodule BasicUserRole do
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getRole, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getRole, [])
   end
 end
 

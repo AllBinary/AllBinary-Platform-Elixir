@@ -17,6 +17,8 @@ defmodule AllBinaryLayerCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseCircularPool
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -53,16 +55,16 @@ defmodule AllBinaryLayerCircularPool do
   def jm_initAllBinaryLayerCircularPool(this, p_allbinaryLayerFactoryInterface, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerFactoryInterface, p_allbinaryLayerFactoryInterface)
-      JR.lset(f, :total, p_total)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.lget(f, :total)))
-        JR.put(this, :OBJECT_ARRAY, JR.anew(JR.lget(f, :total), nil))
-        JR.lset(f, :localIndex, 0)
-        JR.jfor(fn -> (JR.lget(f, :localIndex) < JR.lget(f, :total)) end, fn -> JR.lpostinc(f, :localIndex, 1) end, fn ->
-            JR.aset(JR.get(this, :OBJECT_ARRAY), JR.lget(f, :localIndex), JR.call(JR.lget(f, :allbinaryLayerFactoryInterface), :jm_getInstance, []))
-        end)
+      _ = nil
+        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(p_total))
+        JR.put(this, :OBJECT_ARRAY, JR.anew(p_total, nil))
+        (jloop_n65789 = fn jloop_n65789, l_localIndex ->
+          if (l_localIndex < p_total) do
+            JR.aset(JR.get(this, :OBJECT_ARRAY), l_localIndex, JR.call(p_allbinaryLayerFactoryInterface, :jm_getInstance, []))
+            jloop_n65789.(jloop_n65789, JR.int32(l_localIndex + 1))
+          end
+        end
+        jloop_n65789.(jloop_n65789, 0))
     end)
   end
 

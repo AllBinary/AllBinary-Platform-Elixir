@@ -17,6 +17,8 @@ defmodule TouchButtonVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,10 +49,7 @@ defmodule TouchButtonVisitor do
   def jm_process(this, p_touchButtonInput, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touchButtonInput, p_touchButtonInput)
-      JR.lset(f, :string, p_string)
+      _ = nil
         nil
     end)
   end

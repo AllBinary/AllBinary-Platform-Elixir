@@ -18,6 +18,8 @@ defmodule GameInitializedListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onGameInitialized), do: GameInitializedEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule GameInitializedListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameInitializedEvent, p_gameInitializedEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onGameInitialized")})
     end)
   end

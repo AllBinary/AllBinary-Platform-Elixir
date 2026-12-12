@@ -18,6 +18,8 @@ defmodule ScreenEmptyListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ScreenListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,9 +50,7 @@ defmodule ScreenEmptyListener do
   def jm_onFullScreen(this, p_isFullScreen) when is_boolean(p_isFullScreen) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :isFullScreen, p_isFullScreen)
+      _ = nil
         nil
     end)
   end
@@ -59,8 +59,7 @@ defmodule ScreenEmptyListener do
   def jm_onFullScreenDisplay(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

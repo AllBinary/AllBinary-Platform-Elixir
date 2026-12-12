@@ -17,7 +17,10 @@ defmodule InApplicationPurchaseFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_onSaveState), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onSaveState), do: JObject
   def jparam_type(:jm_purchase), do: LockableFeature
   def jparam_type(:jm_isPurchased), do: LockableFeature
   def jparam_type(:jm_add), do: LockableFeature
@@ -40,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, InApplicationPurchaseFactory.jstatic_instance()})
-    end)
+    InApplicationPurchaseFactory.jstatic_instance()
   end
 
 
@@ -68,10 +67,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_init(this, p_anyType, p_stateObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :stateObject, p_stateObject)
+      _ = nil
         nil
     end)
   end
@@ -80,10 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_onCreate(this, p_anyType, p_stateObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :stateObject, p_stateObject)
+      _ = nil
         nil
     end)
   end
@@ -92,8 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_onStart(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -102,11 +94,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_onResult(this, p_requestCode, p_resultCode, p_data) when is_integer(p_requestCode) and is_integer(p_resultCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :requestCode, p_requestCode)
-      JR.lset(f, :resultCode, p_resultCode)
-      JR.lset(f, :data, p_data)
+      _ = nil
         nil
     end)
   end
@@ -115,9 +103,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_onSaveState(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         nil
     end)
   end
@@ -126,8 +112,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_onStop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -136,8 +121,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_onDestroy(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -146,53 +130,36 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InApplica
   def jm_purchase(this, p_lockableFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lockableFeature, p_lockableFeature)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isPurchased(this, p_lockableFeature) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lockableFeature, p_lockableFeature)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_add(this, p_lockableFeature) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lockableFeature, p_lockableFeature)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getUserName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_isEnabled(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

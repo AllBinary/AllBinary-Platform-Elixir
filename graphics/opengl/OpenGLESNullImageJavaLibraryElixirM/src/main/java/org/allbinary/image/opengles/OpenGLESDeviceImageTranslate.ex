@@ -17,6 +17,8 @@ defmodule OpenGLESDeviceImageTranslate do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: OpenGLESImageTranslate
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -55,13 +57,8 @@ defmodule OpenGLESDeviceImageTranslate do
   def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) when is_number(p_x) and is_number(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :openGLESImage, p_openGLESImage)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(JR.lget(f, :openGLESImage), :imageProcessor), :jm_translate, [JR.lget(f, :gl), JR.add(JR.get(this, :translateX), ((JR.get(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :scaleX) * JR.lget(f, :x)))), JR.add(JR.get(this, :translateY), ((JR.get(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :scaleY) * JR.lget(f, :y))))])
+      _ = nil
+        JR.call(JR.get(p_openGLESImage, :imageProcessor), :jm_translate, [p_gl, JR.add(JR.get(this, :translateX), ((JR.get(JR.get(p_openGLESImage, :openGLESImageProperties), :scaleX) * p_x))), JR.add(JR.get(this, :translateY), ((JR.get(JR.get(p_openGLESImage, :openGLESImageProperties), :scaleY) * p_y)))])
     end)
   end
 
@@ -71,11 +68,8 @@ defmodule OpenGLESDeviceImageTranslate do
   def jm_translate2(this, p_gl, p_openGLESImage) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :openGLESImage, p_openGLESImage)
-        JR.call(JR.get(JR.lget(f, :openGLESImage), :imageProcessor), :jm_translate, [JR.lget(f, :gl), JR.get(this, :translateX2), JR.get(this, :translateY2)])
+      _ = nil
+        JR.call(JR.get(p_openGLESImage, :imageProcessor), :jm_translate, [p_gl, JR.get(this, :translateX2), JR.get(this, :translateY2)])
     end)
   end
 end

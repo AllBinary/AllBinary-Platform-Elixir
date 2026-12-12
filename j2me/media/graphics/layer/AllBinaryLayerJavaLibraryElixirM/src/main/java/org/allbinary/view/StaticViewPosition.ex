@@ -17,6 +17,8 @@ defmodule StaticViewPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ViewPosition
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,42 +45,27 @@ defmodule StaticViewPosition do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        ViewPosition.jinit(this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z))
+        ViewPosition.jinit(this, p_x, p_y, p_z)
         StaticViewPosition.jinitfields(this)
     end)
   end
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getRawX, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getRawX, [])
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getRawY, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getRawY, [])
   end
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getRawZ, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getRawZ, [])
   end
 end
 

@@ -18,6 +18,8 @@ defmodule MotionEventFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
@@ -50,12 +52,10 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :source, p_source)
-      JR.lset(f, :id, p_id)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :source, JR.lget(f, :source))
-        JR.put(this, :id, JR.lget(f, :id))
+        JR.put(this, :source, p_source)
+        JR.put(this, :id, p_id)
         MotionEventFactory.jstatic_set_index(JR.call(JR.get(TouchMotionGestureFactory.jm_getInstance(), :LAST_MOTION), :jm_getId, []))
     end)
   end
@@ -64,14 +64,13 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jm_getInstance(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :inputFactory, InputFactory.jm_getInstance())
-        JR.lset(f, :input, JR.call(JR.lget(f, :inputFactory), :jm_getInstanceById, [JR.postinc(MotionEventFactory, :index, 1)]))
-        if (JR.lget(f, :input) == JR.get(JR.lget(f, :inputFactory), :NO_INPUT)) do
+      _ = nil
+        l_inputFactory = InputFactory.jm_getInstance()
+        l_input = JR.call(l_inputFactory, :jm_getInstanceById, [JR.postinc(MotionEventFactory, :index, 1)])
+        if (l_input == JR.get(l_inputFactory, :NO_INPUT)) do
             throw({:jreturn, MotionGestureEvent.jnew(JR.get(this, :source), JR.get(this, :id), JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))})
         else
-            throw({:jreturn, MotionGestureEvent.jnew(JR.get(this, :source), JR.get(this, :id), JR.lget(f, :input))})
+            throw({:jreturn, MotionGestureEvent.jnew(JR.get(this, :source), JR.get(this, :id), l_input)})
         end
     end)
   end

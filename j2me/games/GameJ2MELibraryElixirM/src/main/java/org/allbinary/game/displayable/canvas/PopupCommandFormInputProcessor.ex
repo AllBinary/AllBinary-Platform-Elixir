@@ -17,6 +17,8 @@ defmodule PopupCommandFormInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CommandFormInputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processMotionInput), do: MotionGestureEvent
   def jparam_type(_), do: nil
 
@@ -44,25 +46,15 @@ defmodule PopupCommandFormInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKeyEventList, p_gameKeyEventList)
-      JR.lset(f, :playerInputId, p_playerInputId)
-      JR.lset(f, :gameCanvas, p_gameCanvas)
-      JR.lset(f, :form, p_form)
-      JR.lset(f, :popupMenuInputProcessor, p_popupMenuInputProcessor)
-        CommandFormInputProcessor.jinit(this, JR.lget(f, :gameKeyEventList), JR.lget(f, :playerInputId), JR.lget(f, :gameCanvas), JR.lget(f, :form))
+        CommandFormInputProcessor.jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form)
         PopupCommandFormInputProcessor.jinitfields(this)
     end)
   end
 
 
   def jm_processInput(this, p_key) when is_integer(p_key) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        throw({:jreturn, CommandFormInputProcessor.jm_processInput(this, JR.lget(f, :key))})
-    end)
+    _ = this
+    JR.scall(CommandFormInputProcessor, :jm_processInput, [this, p_key])
   end
 
   def jm_processInput(this, a1), do: JR.scall(CommandFormInputProcessor, :jm_processInput, [this, a1])
@@ -71,10 +63,8 @@ defmodule PopupCommandFormInputProcessor do
   def jm_processMotionInput(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
-        CommandFormInputProcessor.jm_processMotionInput(this, JR.lget(f, :motionGestureEvent))
+      _ = nil
+        JR.scall(CommandFormInputProcessor, :jm_processMotionInput, [this, p_motionGestureEvent])
     end)
   end
 end

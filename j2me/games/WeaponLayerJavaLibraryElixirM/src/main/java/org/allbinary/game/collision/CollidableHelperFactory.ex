@@ -17,6 +17,9 @@ defmodule CollidableHelperFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,8 +49,7 @@ defmodule CollidableHelperFactory do
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :COLLISIONS_WITH_SOURCE)]) do
             throw({:jreturn, CollisionHelper.jnew(AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())})
         else

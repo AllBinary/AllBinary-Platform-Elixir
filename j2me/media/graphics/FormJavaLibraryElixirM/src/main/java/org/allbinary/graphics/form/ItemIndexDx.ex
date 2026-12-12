@@ -17,6 +17,9 @@ defmodule ItemIndexDx do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ItemIndexDx.jnew() end)
@@ -47,25 +50,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ItemIndex
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ItemIndexDx.jstatic_instance()})
-    end)
+    ItemIndexDx.jstatic_instance()
   end
 
 
   def jm_getDx(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

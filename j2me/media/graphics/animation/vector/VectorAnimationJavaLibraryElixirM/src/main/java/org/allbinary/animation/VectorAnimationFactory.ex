@@ -18,6 +18,8 @@ defmodule VectorAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [VectorAnimationFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,14 +48,8 @@ defmodule VectorAnimationFactory do
 
 
   def jm_getInstance(this, p_points, p_basicColor) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :basicColor, p_basicColor)
-        throw({:jreturn, VectorAnimation.jnew(JR.lget(f, :points), JR.lget(f, :basicColor), AnimationBehavior.jm_getInstance())})
-    end)
+    _ = this
+    VectorAnimation.jnew(p_points, p_basicColor, AnimationBehavior.jm_getInstance())
   end
 end
 

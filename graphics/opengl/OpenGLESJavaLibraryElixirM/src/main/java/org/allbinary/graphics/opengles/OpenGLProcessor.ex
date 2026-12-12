@@ -42,9 +42,7 @@ defmodule OpenGLProcessor do
   def jm_process(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         nil
     end)
   end

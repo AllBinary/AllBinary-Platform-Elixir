@@ -17,6 +17,8 @@ defmodule Vertex do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -59,19 +61,18 @@ defmodule Vertex do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :positionStrings, PositionStrings.jm_getInstance())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :X_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :x), :jm_toString, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Y_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :y), :jm_toString, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :positionStrings), :Z_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :z), :jm_toString, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_positionStrings = PositionStrings.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :X_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :x), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Y_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :y), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_positionStrings, :Z_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :z), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

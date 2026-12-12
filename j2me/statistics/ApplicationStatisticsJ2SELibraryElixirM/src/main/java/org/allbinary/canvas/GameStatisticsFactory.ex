@@ -18,6 +18,9 @@ defmodule GameStatisticsFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseGameStatistics
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: String
   def jparam_type(_), do: nil
 
@@ -51,25 +54,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameStati
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameStatisticsFactory.jstatic_instance()})
-    end)
+    GameStatisticsFactory.jstatic_instance()
   end
 
 
   def jm_add(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
+      _ = nil
         if (JR.call(JR.get(this, :stringBuffer), :jm_length, []) > 12000) do
             JR.call(JR.get(this, :stringBuffer), :jm_delete, [0, JR.call(JR.get(this, :stringBuffer), :jm_length, [])])
             JR.call(JR.get(this, :stringBuffer), :jm_append, ["Old Stats Cleared"])
         end
-        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.lget(f, :string)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [p_string])
     end)
   end
 
@@ -77,12 +74,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameStati
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BaseGameStatistics, :jm_toString, [this])]), :jm_append, [JR.call(JR.get(this, :stringBuffer), :jm_toString, [])]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BaseGameStatistics, :jm_toString, [this])]), :jm_append, [JR.call(JR.get(this, :stringBuffer), :jm_toString, [])]), :jm_toString, [])
   end
 end
 

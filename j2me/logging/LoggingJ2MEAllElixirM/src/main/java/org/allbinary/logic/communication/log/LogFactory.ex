@@ -18,6 +18,12 @@ defmodule LogFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstanceD, 0), do: true
+  def jstatic_method?(:jm_getInstanceNoF, 3), do: true
+  def jstatic_method?(:jm_getInstance, 4), do: true
+  def jstatic_method?(:jm_getInstanceF, 3), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,49 +53,29 @@ defmodule LogFactory do
 
   def jm_getInstanceD() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.lset(f, :nullUtil, NullUtil.jm_getInstance())
-        throw({:jreturn, Log.jnew(JR.get(JR.lget(f, :stringUtil), :EMPTY_STRING), JR.get(JR.lget(f, :nullUtil), :NULL_OBJECT), JR.get(JR.lget(f, :stringUtil), :EMPTY_STRING), JR.get(JR.lget(f, :nullUtil), :NULL_OBJECT))})
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_nullUtil = NullUtil.jm_getInstance()
+        throw({:jreturn, Log.jnew(JR.get(l_stringUtil, :EMPTY_STRING), JR.get(l_nullUtil, :NULL_OBJECT), JR.get(l_stringUtil, :EMPTY_STRING), JR.get(l_nullUtil, :NULL_OBJECT))})
     end)
   end
 
 
   def jm_getInstanceNoF(p_specialMessage, p_anyType, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :exception, p_exception)
-        throw({:jreturn, Log.jnew(JR.lget(f, :specialMessage), JR.lget(f, :anyType), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.lget(f, :exception))})
-    end)
+    Log.jnew(p_specialMessage, p_anyType, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), p_exception)
   end
 
 
   def jm_getInstance(p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :exception, p_exception)
-        throw({:jreturn, Log.jnew(JR.lget(f, :specialMessage), JR.lget(f, :anyType), JR.lget(f, :functionName), JR.lget(f, :exception))})
-    end)
+    Log.jnew(p_specialMessage, p_anyType, p_functionName, p_exception)
   end
 
 
   def jm_getInstanceF(p_specialMessage, p_anyType, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :functionName, p_functionName)
-        JR.lset(f, :nullUtil, NullUtil.jm_getInstance())
-        throw({:jreturn, Log.jnew(JR.lget(f, :specialMessage), JR.lget(f, :anyType), JR.lget(f, :functionName), JR.get(JR.lget(f, :nullUtil), :NULL_OBJECT))})
+      _ = nil
+        l_nullUtil = NullUtil.jm_getInstance()
+        throw({:jreturn, Log.jnew(p_specialMessage, p_anyType, p_functionName, JR.get(l_nullUtil, :NULL_OBJECT))})
     end)
   end
 end

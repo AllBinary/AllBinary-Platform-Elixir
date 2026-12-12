@@ -17,6 +17,9 @@ defmodule AppletUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_isAppletLoader, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,12 +54,7 @@ defmodule AppletUtil do
 
 
   def jm_isAppletLoader(p_anyType) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, false})
-    end)
+    false
   end
 end
 

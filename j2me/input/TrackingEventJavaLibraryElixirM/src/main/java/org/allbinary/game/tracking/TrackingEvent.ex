@@ -50,11 +50,10 @@ defmodule TrackingEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerInterface, p_allBinaryLayerInterface)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :allBinaryLayerInterface))
+        AllBinaryEventObject.jinit(this, p_allBinaryLayerInterface)
         TrackingEvent.jinitfields(this)
-        if (JR.lget(f, :allBinaryLayerInterface) != TrackingEventHandler.jm_getInstance()) do
-            JR.call(this, :jm_setLayerInterface, [JR.lget(f, :allBinaryLayerInterface)])
+        if (p_allBinaryLayerInterface != TrackingEventHandler.jm_getInstance()) do
+            JR.call(this, :jm_setLayerInterface, [p_allBinaryLayerInterface])
         end
     end)
   end
@@ -63,31 +62,23 @@ defmodule TrackingEvent do
   def jm_init(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.call(this, :jm_setSource, [JR.lget(f, :anyType)])
+      _ = nil
+        JR.call(this, :jm_setSource, [p_anyType])
     end)
   end
 
 
   def jm_getLayerInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :layerInterface)})
-    end)
+    _ = this
+    JR.get(this, :layerInterface)
   end
 
 
   def jm_setLayerInterface(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
+      _ = nil
+        JR.put(this, :layerInterface, p_layerInterface)
     end)
   end
 
@@ -95,10 +86,8 @@ defmodule TrackingEvent do
   def jm_setLayerInterfaceForCircularStaticPool(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
+      _ = nil
+        JR.put(this, :layerInterface, p_layerInterface)
     end)
   end
 
@@ -106,13 +95,12 @@ defmodule TrackingEvent do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["TrackingEvent: \n"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["LayerInterface: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :layerInterface), :jm_toString, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["TrackingEvent: \n"])
+        JR.call(l_stringBuffer, :jm_append, ["LayerInterface: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :layerInterface), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

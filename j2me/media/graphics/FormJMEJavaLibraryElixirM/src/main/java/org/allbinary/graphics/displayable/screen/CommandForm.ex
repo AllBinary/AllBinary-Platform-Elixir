@@ -18,6 +18,9 @@ defmodule CommandForm do
 
   def jsuper(), do: Form
   def jinterfaces(), do: [MyCommandInterface, GameMenuListener]
+  def jstatic_method?(:jm_getNullCommandForm, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(:jm_addCommand), do: Command
   def jparam_type(_), do: nil
@@ -48,8 +51,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
 
   def jm_getNullCommandForm() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (CommandForm.jstatic_NULL_COMMAND_FORM() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             CommandForm.jstatic_set_NULL_COMMAND_FORM(CommandForm.jnew(NullCommandListener.jstatic_NULL_COMMAND_LISTENER(), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
         end
@@ -68,11 +70,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :formTitle, p_formTitle)
-      JR.lset(f, :backgrounBasicColor, p_backgrounBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        Form.jinit(this, JR.lget(f, :formTitle))
+        Form.jinit(this, p_formTitle)
         CommandForm.jinitfields(this)
         JR.put(this, :commandStack, JR.call(StdUtil.jm_getInstance(), :jm_createStack, []))
         try do
@@ -89,9 +87,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
   def jm_initCommands(this, p_cmdListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
+      _ = nil
         nil
     end)
   end
@@ -100,8 +96,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "open"])
     end)
   end
@@ -110,8 +105,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CLOSE)])
     end)
   end
@@ -120,31 +114,24 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :repaintProcessor), :jm_process, [])
     end)
   end
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_addCommand(this, p_command) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
-        JR.call(JR.get(this, :commandStack), :jm_push, [JR.lget(f, :command)])
-        JR.scall(Form, :jm_addCommand, [this, JR.lget(f, :command)])
+      _ = nil
+        JR.call(JR.get(this, :commandStack), :jm_push, [p_command])
+        JR.scall(Form, :jm_addCommand, [this, p_command])
     end)
   end
 
@@ -152,13 +139,15 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
   def jm_removeAllCommands(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :size, JR.call(JR.get(this, :commandStack), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+      _ = nil
+        l_size = JR.call(JR.get(this, :commandStack), :jm_size, [])
+        (jloop_n67373 = fn jloop_n67373, l_index ->
+          if (l_index < l_size) do
             JR.scall(Form, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
-        end)
+            jloop_n67373.(jloop_n67373, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67373.(jloop_n67373, 0))
     end)
   end
 end

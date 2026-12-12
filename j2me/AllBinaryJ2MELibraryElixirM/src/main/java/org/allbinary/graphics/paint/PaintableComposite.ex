@@ -17,6 +17,8 @@ defmodule PaintableComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Paintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -47,10 +49,9 @@ defmodule PaintableComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :paintableArray, p_paintableArray)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :paintableArray, JR.lget(f, :paintableArray))
+        JR.put(this, :paintableArray, p_paintableArray)
     end)
   end
 
@@ -58,13 +59,14 @@ defmodule PaintableComposite do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :paintableArray), JR.lget(f, :index)), :jm_paint, [JR.lget(f, :graphics)])
-        end)
+      _ = nil
+        (jloop_n65798 = fn jloop_n65798, l_index ->
+          if (l_index >= 0) do
+            JR.call(JR.aget(JR.get(this, :paintableArray), l_index), :jm_paint, [p_graphics])
+            jloop_n65798.(jloop_n65798, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n65798.(jloop_n65798, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
     end)
   end
 
@@ -72,13 +74,14 @@ defmodule PaintableComposite do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :paintableArray), JR.lget(f, :index)), :jm_paintThreed, [JR.lget(f, :graphics)])
-        end)
+      _ = nil
+        (jloop_n66001 = fn jloop_n66001, l_index ->
+          if (l_index >= 0) do
+            JR.call(JR.aget(JR.get(this, :paintableArray), l_index), :jm_paintThreed, [p_graphics])
+            jloop_n66001.(jloop_n66001, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66001.(jloop_n66001, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
     end)
   end
 end

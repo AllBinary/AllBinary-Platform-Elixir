@@ -17,6 +17,8 @@ defmodule InitGameProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule InitGameProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameCanvas, p_gameCanvas)
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
+        JR.put(this, :gameCanvas, p_gameCanvas)
     end)
   end
 
@@ -56,8 +57,7 @@ defmodule InitGameProcessor do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_isInGame, []) do
             JR.call(JR.get(this, :gameCanvas), :jm_setProcessGameProcessorInit, [])
         end

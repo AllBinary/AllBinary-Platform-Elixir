@@ -17,6 +17,8 @@ defmodule BasicColorCompositeSetterInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(_), do: nil
 
@@ -27,7 +29,6 @@ defmodule BasicColorCompositeSetterInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColor, p_basicColor)
       throw({:jexception, JR.exception("AbstractMethodError", "setBasicColorP")})
     end)
   end

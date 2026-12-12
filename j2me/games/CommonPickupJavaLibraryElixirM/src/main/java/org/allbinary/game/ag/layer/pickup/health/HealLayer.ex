@@ -18,6 +18,8 @@ defmodule HealLayer do
 
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [HealthVisitorInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_visit), do: HealthInterface
   def jparam_type(_), do: nil
@@ -55,9 +57,7 @@ defmodule HealLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -66,11 +66,9 @@ defmodule HealLayer do
   def jm_visit(this, p_healthInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :healthInterface, p_healthInterface)
-        if JR.call(JR.lget(f, :healthInterface), :jm_isAlive, []) do
-            JR.call(JR.lget(f, :healthInterface), :jm_healMax, [])
+      _ = nil
+        if JR.call(p_healthInterface, :jm_isAlive, []) do
+            JR.call(p_healthInterface, :jm_healMax, [])
         else
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Heal attempt on dead: Does not currently occur", this, "visit"])
         end

@@ -53,24 +53,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SpriteFac
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SpriteFactory.jstatic_instance()})
-    end)
+    SpriteFactory.jstatic_instance()
   end
 
 
   def jm_createSprite(this, p_image, p_frameWidth, p_frameHeight) when is_integer(p_frameWidth) and is_integer(p_frameHeight) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :frameWidth, p_frameWidth)
-      JR.lset(f, :frameHeight, p_frameHeight)
-        throw({:jreturn, Sprite.jnew(JR.lget(f, :image), JR.lget(f, :frameWidth), JR.lget(f, :frameHeight))})
-    end)
+    _ = this
+    Sprite.jnew(p_image, p_frameWidth, p_frameHeight)
   end
 end
 

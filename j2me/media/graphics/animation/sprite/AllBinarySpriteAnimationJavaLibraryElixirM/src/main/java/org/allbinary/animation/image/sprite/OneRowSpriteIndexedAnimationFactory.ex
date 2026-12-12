@@ -17,6 +17,12 @@ defmodule OneRowSpriteIndexedAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseImageAnimationFactory
+  def jstatic_method?(:jm_createFactoryDX, 3), do: true
+  def jstatic_method?(:jm_createFactoryDXY, 4), do: true
+  def jstatic_method?(:jm_createFactoryWH, 4), do: true
+  def jstatic_method?(:jm_createFactory, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -37,14 +43,10 @@ defmodule OneRowSpriteIndexedAnimationFactory do
 
   def jm_createFactoryDX(p_image, p_dx, p_animationBehaviorFactory) when is_integer(p_dx) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.lset(f, :oneRowSpriteIndexedAnimationFactory, OneRowSpriteIndexedAnimationFactory.jnew(JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.call(JR.lget(f, :image), :jm_getHeight, []), JR.call(JR.lget(f, :image), :jm_getHeight, []), 0, 0, JR.lget(f, :animationBehaviorFactory)))
-        JR.call(JR.lget(f, :oneRowSpriteIndexedAnimationFactory), :jm_initW, [JR.lget(f, :dx)])
-        throw({:jreturn, JR.lget(f, :oneRowSpriteIndexedAnimationFactory)})
+      _ = nil
+        l_oneRowSpriteIndexedAnimationFactory = OneRowSpriteIndexedAnimationFactory.jnew(p_image, PrimitiveIntUtil.jm_getArrayInstance(), JR.call(p_image, :jm_getHeight, []), JR.call(p_image, :jm_getHeight, []), 0, 0, p_animationBehaviorFactory)
+        JR.call(l_oneRowSpriteIndexedAnimationFactory, :jm_initW, [p_dx])
+        throw({:jreturn, l_oneRowSpriteIndexedAnimationFactory})
     end)
   end
 
@@ -53,15 +55,10 @@ defmodule OneRowSpriteIndexedAnimationFactory do
 
   def jm_createFactoryDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.lset(f, :oneRowSpriteIndexedAnimationFactory, OneRowSpriteIndexedAnimationFactory.jnew(JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.call(JR.lget(f, :image), :jm_getHeight, []), JR.call(JR.lget(f, :image), :jm_getHeight, []), 0, 0, JR.lget(f, :animationBehaviorFactory)))
-        JR.call(JR.lget(f, :oneRowSpriteIndexedAnimationFactory), :jm_init, [JR.lget(f, :dx), JR.lget(f, :dy)])
-        throw({:jreturn, JR.lget(f, :oneRowSpriteIndexedAnimationFactory)})
+      _ = nil
+        l_oneRowSpriteIndexedAnimationFactory = OneRowSpriteIndexedAnimationFactory.jnew(p_image, PrimitiveIntUtil.jm_getArrayInstance(), JR.call(p_image, :jm_getHeight, []), JR.call(p_image, :jm_getHeight, []), 0, 0, p_animationBehaviorFactory)
+        JR.call(l_oneRowSpriteIndexedAnimationFactory, :jm_init, [p_dx, p_dy])
+        throw({:jreturn, l_oneRowSpriteIndexedAnimationFactory})
     end)
   end
 
@@ -69,28 +66,14 @@ defmodule OneRowSpriteIndexedAnimationFactory do
 
 
   def jm_createFactoryWH(p_image, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        throw({:jreturn, OneRowSpriteIndexedAnimationFactory.jnew(JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.lget(f, :width), JR.lget(f, :height), 0, 0, JR.lget(f, :animationBehaviorFactory))})
-    end)
+    OneRowSpriteIndexedAnimationFactory.jnew(p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_width, p_height, 0, 0, p_animationBehaviorFactory)
   end
 
   def jm_createFactoryWH(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryWH, [a1, a2, a3, a4])
 
 
   def jm_createFactory(p_image, p_animationBehaviorFactory) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        throw({:jreturn, OneRowSpriteIndexedAnimationFactory.jnew(JR.lget(f, :image), PrimitiveIntUtil.jm_getArrayInstance(), JR.call(JR.lget(f, :image), :jm_getHeight, []), JR.call(JR.lget(f, :image), :jm_getHeight, []), 0, 0, JR.lget(f, :animationBehaviorFactory))})
-    end)
+    OneRowSpriteIndexedAnimationFactory.jnew(p_image, PrimitiveIntUtil.jm_getArrayInstance(), JR.call(p_image, :jm_getHeight, []), JR.call(p_image, :jm_getHeight, []), 0, 0, p_animationBehaviorFactory)
   end
 
 
@@ -104,14 +87,7 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :sequenceArray, p_sequenceArray)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        BaseImageAnimationFactory.jinit(this, JR.lget(f, :image), JR.lget(f, :sequenceArray), JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :animationBehaviorFactory))
+        BaseImageAnimationFactory.jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
         OneRowSpriteIndexedAnimationFactory.jinitfields(this)
     end)
   end
@@ -120,12 +96,9 @@ defmodule OneRowSpriteIndexedAnimationFactory do
   def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.lget(f, :dx))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, JR.lget(f, :dy))
+      _ = nil
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, p_dx)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, p_dy)
     end)
   end
 
@@ -135,10 +108,8 @@ defmodule OneRowSpriteIndexedAnimationFactory do
   def jm_initW(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-        JR.call(this, :jm_init, [JR.lget(f, :dx), 0])
+      _ = nil
+        JR.call(this, :jm_init, [p_dx, 0])
         JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2))))
     end)
   end
@@ -149,14 +120,12 @@ defmodule OneRowSpriteIndexedAnimationFactory do
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        JR.lset(f, :sprite, JR.call(JR.get(this, :animationFactorySpriteScaleUtil), :jm_createImage, [JR.call(this, :jm_getImage, []), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)]))
+      _ = nil
+        l_sprite = JR.call(JR.get(this, :animationFactorySpriteScaleUtil), :jm_createImage, [JR.call(this, :jm_getImage, []), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)])
         if ((JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) != 0) || (JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy) != 0)) do
-            throw({:jreturn, AdjustedSpriteIndexedAnimation.jnew(JR.lget(f, :sprite), JR.call(this, :jm_getImage, []), JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+            throw({:jreturn, AdjustedSpriteIndexedAnimation.jnew(l_sprite, JR.call(this, :jm_getImage, []), JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
         else
-            throw({:jreturn, SpriteIndexedAnimation.jnew(JR.lget(f, :sprite), JR.call(this, :jm_getImage, []), JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+            throw({:jreturn, SpriteIndexedAnimation.jnew(l_sprite, JR.call(this, :jm_getImage, []), JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
         end
     end)
   end

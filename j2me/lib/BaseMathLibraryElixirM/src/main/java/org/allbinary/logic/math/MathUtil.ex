@@ -5,6 +5,9 @@ defmodule MathUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.jnew() end)
@@ -37,11 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MathUtil.jstatic_instance()})
-    end)
+    MathUtil.jstatic_instance()
   end
 
 
@@ -66,15 +65,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :value, p_value)
-        if (JR.lget(f, :value) <= 1) do
-            throw({:jreturn, JR.lget(f, :value)})
+        if (p_value <= 1) do
+            throw({:jreturn, p_value})
         end
-        JR.lset(f, :accumulated, Bitwise.bsr(JR.lget(f, :value), 1))
-        JR.lset(f, :result, Bitwise.bsr((JR.int32(JR.lget(f, :accumulated) + (div(JR.lget(f, :value), JR.lget(f, :accumulated))))), 1))
+        JR.lset(f, :accumulated, Bitwise.bsr(p_value, 1))
+        JR.lset(f, :result, Bitwise.bsr((JR.int32(JR.lget(f, :accumulated) + (div(p_value, JR.lget(f, :accumulated))))), 1))
         JR.jdo(fn ->
             JR.lset(f, :accumulated, JR.lget(f, :result))
-            JR.lset(f, :result, Bitwise.bsr((JR.int32(JR.lget(f, :accumulated) + (div(JR.lget(f, :value), JR.lget(f, :accumulated))))), 1))
+            JR.lset(f, :result, Bitwise.bsr((JR.int32(JR.lget(f, :accumulated) + (div(p_value, JR.lget(f, :accumulated))))), 1))
         end, fn -> (JR.lget(f, :accumulated) > JR.lget(f, :result)) end)
         throw({:jreturn, JR.lget(f, :accumulated)})
     end)
@@ -86,66 +84,46 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MathUtil.
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-        if (JR.lget(f, :x) == 0) do
+        if (p_x == 0) do
             throw({:jreturn, (0.0 * 1.0)})
         end
-        if (JR.lget(f, :x) < 0) do
+        if (p_x < 0) do
             throw({:jreturn, (-1.0 * 1.0)})
         end
-        JR.lset(f, :result, (JR.lget(f, :x) * 1.0))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :ACCURACY)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :result, ((JR.add(JR.lget(f, :result), (((JR.lget(f, :x) * 1.0) / JR.lget(f, :result))))) / 2.0))
-        end)
+        JR.lset(f, :result, (p_x * 1.0))
+        (jloop_n66385 = fn jloop_n66385, l_index ->
+          if (l_index < JR.get(this, :ACCURACY)) do
+            JR.lset(f, :result, ((JR.add(JR.lget(f, :result), (((p_x * 1.0) / JR.lget(f, :result))))) / 2.0))
+            jloop_n66385.(jloop_n66385, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66385.(jloop_n66385, 0))
         throw({:jreturn, JR.lget(f, :result)})
     end)
   end
 
 
   def jm_abs(this, p_value) when is_integer(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, (if ((JR.lget(f, :value) < 0)), do: -JR.lget(f, :value), else: JR.lget(f, :value))})
-    end)
+    _ = this
+    (if ((p_value < 0)), do: -p_value, else: p_value)
   end
 
 
   def jm_abslong(this, p_value) when is_integer(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, (if ((JR.lget(f, :value) < 0)), do: -JR.lget(f, :value), else: JR.lget(f, :value))})
-    end)
+    _ = this
+    (if ((p_value < 0)), do: -p_value, else: p_value)
   end
 
 
   def jm_min(this, p_value, p_value2) when is_integer(p_value) and is_integer(p_value2) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :value2, p_value2)
-        throw({:jreturn, (if ((JR.lget(f, :value) <= JR.lget(f, :value2))), do: JR.lget(f, :value), else: JR.lget(f, :value2))})
-    end)
+    _ = this
+    (if ((p_value <= p_value2)), do: p_value, else: p_value2)
   end
 
 
   def jm_max(this, p_value, p_value2) when is_integer(p_value) and is_integer(p_value2) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :value2, p_value2)
-        throw({:jreturn, (if ((JR.lget(f, :value) >= JR.lget(f, :value2))), do: JR.lget(f, :value), else: JR.lget(f, :value2))})
-    end)
+    _ = this
+    (if ((p_value >= p_value2)), do: p_value, else: p_value2)
   end
 end
 

@@ -18,6 +18,9 @@ defmodule AllBinaryGameLayer do
 
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [ViewPositionEventListenerInterface, OpenGLSurfaceChangedInterface]
+  def jstatic_method?(:jm_createPaintable, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_set), do: GL
   def jparam_type(:jm_processInput), do: AllBinaryLayerManager
   def jparam_type(:jm_processTick), do: AllBinaryLayerManager
@@ -53,8 +56,7 @@ defmodule AllBinaryGameLayer do
 
   def jm_createPaintable() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if SWTUtil.jstatic_isSWT() do
             throw({:jreturn, SWTBlackPaintable.jnew()})
         end
@@ -73,10 +75,7 @@ defmodule AllBinaryGameLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :layerInfo, p_layerInfo)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        AllBinaryLayer.jinit(this, JR.lget(f, :name), JR.lget(f, :layerInfo), JR.lget(f, :viewPosition))
+        AllBinaryLayer.jinit(this, p_name, p_layerInfo, p_viewPosition)
         AllBinaryGameLayer.jinitfields(this)
     end)
   end
@@ -85,9 +84,7 @@ defmodule AllBinaryGameLayer do
   def jm_set(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -96,29 +93,22 @@ defmodule AllBinaryGameLayer do
   def jm_move(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getGameKeyEventList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameKeyEventList)})
-    end)
+    _ = this
+    JR.get(this, :gameKeyEventList)
   end
 
 
   def jm_processInput(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -127,9 +117,7 @@ defmodule AllBinaryGameLayer do
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -138,9 +126,7 @@ defmodule AllBinaryGameLayer do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -149,8 +135,7 @@ defmodule AllBinaryGameLayer do
   def jm_onViewPositionChangeEvent(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_onChangeEvent, [JR.get(this, :viewPositionEvent)])
     end)
   end
@@ -159,9 +144,7 @@ defmodule AllBinaryGameLayer do
   def jm_onChangeEvent(this, p_layerManagerEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
+      _ = nil
         if GameLayerUtil.jm_isOnScreen(this) do
             JR.call(this, :jm_setVisible, [true])
         else
@@ -174,10 +157,8 @@ defmodule AllBinaryGameLayer do
   def jm_paintFirst(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :paintable), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :paintable), :jm_paint, [p_graphics])
     end)
   end
 
@@ -185,14 +166,12 @@ defmodule AllBinaryGameLayer do
   def jm_paintDebug(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
-        JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
-        JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [JR.lget(f, :graphics), JR.get(this, :RED)])
-        JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.lget(f, :viewX), JR.lget(f, :viewY), JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
+      _ = nil
+        l_viewPosition = JR.call(this, :jm_getViewPosition, [])
+        l_viewX = JR.call(l_viewPosition, :jm_getX, [])
+        l_viewY = JR.call(l_viewPosition, :jm_getY, [])
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [p_graphics, JR.get(this, :RED)])
+        JR.call(p_graphics, :jm_drawRect, [l_viewX, l_viewY, JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
     end)
   end
 
@@ -200,11 +179,9 @@ defmodule AllBinaryGameLayer do
   def jm_setWidth(this, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-        AllBinaryLayer.jm_setLayerWidth(this, JR.lget(f, :width))
-        JR.call(this, :jm_setHalfWidth, [Bitwise.bsr(JR.lget(f, :width), 1)])
+      _ = nil
+        JR.scall(AllBinaryLayer, :jm_setLayerWidth, [this, p_width])
+        JR.call(this, :jm_setHalfWidth, [Bitwise.bsr(p_width, 1)])
     end)
   end
 
@@ -214,11 +191,9 @@ defmodule AllBinaryGameLayer do
   def jm_setHeight(this, p_height) when is_integer(p_height) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :height, p_height)
-        AllBinaryLayer.jm_setLayerHeight(this, JR.lget(f, :height))
-        JR.call(this, :jm_setHalfHeight, [Bitwise.bsr(JR.lget(f, :height), 1)])
+      _ = nil
+        JR.scall(AllBinaryLayer, :jm_setLayerHeight, [this, p_height])
+        JR.call(this, :jm_setHalfHeight, [Bitwise.bsr(p_height, 1)])
     end)
   end
 

@@ -17,6 +17,10 @@ defmodule DestroyedLayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicLayerProcessor
+  def jstatic_method?(:jm_init, 0), do: true
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -55,19 +59,14 @@ def jstatic_DESTROYED_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :DESTROYE
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         DestroyedLayerProcessor.jstatic_set_DESTROYED_LAYER_PROCESSOR(DestroyedLayerProcessor.jnew())
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DestroyedLayerProcessor.jstatic_DESTROYED_LAYER_PROCESSOR()})
-    end)
+    DestroyedLayerProcessor.jstatic_DESTROYED_LAYER_PROCESSOR()
   end
 
 
@@ -76,26 +75,28 @@ def jstatic_DESTROYED_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :DESTROYE
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :list, JR.call(this, :jm_getList, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :destroyedEventHandler, DestroyedEventHandler.jm_getInstance())
-        JR.lset(f, :destroyEventCircularStaticPool, DestroyEventCircularStaticPool.jm_getInstance())
+        l_list = JR.call(this, :jm_getList, [])
+        l_size = JR.call(l_list, :jm_size, [])
+        l_destroyedEventHandler = DestroyedEventHandler.jm_getInstance()
+        l_destroyEventCircularStaticPool = DestroyEventCircularStaticPool.jm_getInstance()
         JR.lset(f, :destroyedEvent, nil)
         JR.lset(f, :layerInterface, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :layerInterfaceCanBeNull, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-            if (JR.lget(f, :layerInterfaceCanBeNull) != nil) do
-                JR.lset(f, :layerInterface, JR.lget(f, :layerInterfaceCanBeNull))
-                JR.call(JR.lget(f, :allBinaryLayerManager), :jm_remove, [JR.lget(f, :layerInterface)])
-                JR.lset(f, :destroyedEvent, JR.call(JR.lget(f, :destroyEventCircularStaticPool), :jm_getInstanceForLayer, [JR.lget(f, :layerInterface)]))
-                JR.call(JR.lget(f, :destroyedEventHandler), :jm_fireEvent, [JR.lget(f, :destroyedEvent)])
+        (jloop_n66335 = fn jloop_n66335, l_index ->
+          if (l_index < l_size) do
+            l_layerInterfaceCanBeNull = JR.aget(JR.get(l_list, :objectArray), l_index)
+            if (l_layerInterfaceCanBeNull != nil) do
+                JR.lset(f, :layerInterface, l_layerInterfaceCanBeNull)
+                JR.call(p_allBinaryLayerManager, :jm_remove, [JR.lget(f, :layerInterface)])
+                JR.lset(f, :destroyedEvent, JR.call(l_destroyEventCircularStaticPool, :jm_getInstanceForLayer, [JR.lget(f, :layerInterface)]))
+                JR.call(l_destroyedEventHandler, :jm_fireEvent, [JR.lget(f, :destroyedEvent)])
             else
-                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+                l_commonStrings = CommonStrings.jm_getInstance()
             end
-        end)
-        JR.call(JR.lget(f, :list), :jm_clear, [])
+            jloop_n66335.(jloop_n66335, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66335.(jloop_n66335, 0))
+        JR.call(l_list, :jm_clear, [])
     end)
   end
 end

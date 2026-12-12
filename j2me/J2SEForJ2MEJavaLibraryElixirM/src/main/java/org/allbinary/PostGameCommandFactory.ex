@@ -17,6 +17,9 @@ defmodule PostGameCommandFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addCommands), do: MidpCanvas
   def jparam_type(_), do: nil
 
@@ -48,21 +51,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PostGameC
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PostGameCommandFactory.jstatic_instance()})
-    end)
+    PostGameCommandFactory.jstatic_instance()
   end
 
 
   def jm_addCommands(this, p_canvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :canvas, p_canvas)
-        JR.call(MultiPlayerGameFeatureFactory.jm_getInstance(), :jm_addCommands, [JR.lget(f, :canvas)])
+      _ = nil
+        JR.call(MultiPlayerGameFeatureFactory.jm_getInstance(), :jm_addCommands, [p_canvas])
     end)
   end
 end

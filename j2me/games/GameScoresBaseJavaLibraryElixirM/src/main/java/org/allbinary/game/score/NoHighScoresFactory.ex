@@ -17,6 +17,9 @@ defmodule NoHighScoresFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: HighScoresBase
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHighScoresFactory.jnew() end)
@@ -40,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHighSco
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoHighScoresFactory.jstatic_instance()})
-    end)
+    NoHighScoresFactory.jstatic_instance()
   end
 
 
@@ -68,23 +67,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHighSco
   def jm_fetchHighScores(this, p_gameInfo, p_highScoresResultsListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Getting No HighScores", this, "fetchHighScores"])
-        JR.call(JR.lget(f, :highScoresResultsListener), :jm_setHighScoresArray, [JR.get(this, :NO_HIGH_SCORES)])
+        JR.call(p_highScoresResultsListener, :jm_setHighScoresArray, [JR.get(this, :NO_HIGH_SCORES)])
     end)
   end
 
 
   def jm_createHighScoresHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HighScoresHelperBase.jnew()})
-    end)
+    _ = this
+    HighScoresHelperBase.jnew()
   end
 end
 

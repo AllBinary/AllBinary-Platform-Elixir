@@ -17,6 +17,9 @@ defmodule ScreenRepaintUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_repaint, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,9 +49,7 @@ defmodule ScreenRepaintUtil do
 
   def jm_repaint(p_displayable) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :displayable, p_displayable)
+      _ = nil
         nil
     end)
   end

@@ -17,6 +17,9 @@ defmodule BasicProjectileWeaponPart do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicWeaponPart
+  def jstatic_method?(:jm_createBasicProjectileWeaponPart, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -36,13 +39,7 @@ defmodule BasicProjectileWeaponPart do
 
 
   def jm_createBasicProjectileWeaponPart(p_animationInterface, p_weaponLayerCircularStaticPool) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
-        throw({:jreturn, BasicProjectileWeaponPart.jnew(JR.lget(f, :animationInterface), AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER(), JR.lget(f, :weaponLayerCircularStaticPool), WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES(), NoScoreable.jm_getInstance(), RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP())})
-    end)
+    BasicProjectileWeaponPart.jnew(p_animationInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER(), p_weaponLayerCircularStaticPool, WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES(), NoScoreable.jm_getInstance(), RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP())
   end
 
 
@@ -56,15 +53,9 @@ defmodule BasicProjectileWeaponPart do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-      JR.lset(f, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
-      JR.lset(f, :weaponProperties, p_weaponProperties)
-      JR.lset(f, :scoreableInterface, p_scoreableInterface)
-      JR.lset(f, :relativeRelationship, p_relativeRelationship)
-        BasicWeaponPart.jinit(this, JR.lget(f, :animationInterface), JR.lget(f, :sourceLayerInterface), JR.lget(f, :weaponProperties), JR.lget(f, :scoreableInterface), JR.lget(f, :relativeRelationship))
+        BasicWeaponPart.jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
         BasicProjectileWeaponPart.jinitfields(this)
-        JR.put(this, :weaponLayerCircularStaticPool, JR.lget(f, :weaponLayerCircularStaticPool))
+        JR.put(this, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
     end)
   end
 
@@ -72,15 +63,9 @@ defmodule BasicProjectileWeaponPart do
   def jm_processScore(this, p_allbinaryLayerManager, p_angle, p_otherAngle, p_weaponProperties, p_scoreableInterface) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
-      JR.lset(f, :weaponProperties, p_weaponProperties)
-      JR.lset(f, :scoreableInterface, p_scoreableInterface)
-        JR.lset(f, :weaponLayer, JR.call(JR.get(this, :weaponLayerCircularStaticPool), :jm_getInstanceWeaponLayer, [JR.call(this, :jm_getOwnerLayerInterface, []), JR.call(JR.get(this, :relativeRelationship), :jm_getX, []), JR.call(JR.get(this, :relativeRelationship), :jm_getY, []), JR.call(JR.get(this, :relativeRelationship), :jm_getZ, []), JR.int32(JR.lget(f, :angle)), JR.int32(JR.lget(f, :otherAngle)), JR.lget(f, :weaponProperties), JR.lget(f, :scoreableInterface)]))
-        JR.call(JR.lget(f, :allbinaryLayerManager), :jm_append, [JR.lget(f, :weaponLayer)])
+      _ = nil
+        l_weaponLayer = JR.call(JR.get(this, :weaponLayerCircularStaticPool), :jm_getInstanceWeaponLayer, [JR.call(this, :jm_getOwnerLayerInterface, []), JR.call(JR.get(this, :relativeRelationship), :jm_getX, []), JR.call(JR.get(this, :relativeRelationship), :jm_getY, []), JR.call(JR.get(this, :relativeRelationship), :jm_getZ, []), JR.int32(p_angle), JR.int32(p_otherAngle), p_weaponProperties, p_scoreableInterface])
+        JR.call(p_allbinaryLayerManager, :jm_append, [l_weaponLayer])
     end)
   end
 

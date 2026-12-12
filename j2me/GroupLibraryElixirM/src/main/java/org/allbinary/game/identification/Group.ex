@@ -18,6 +18,8 @@ defmodule GameGroup do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GroupInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setName), do: String
   def jparam_type(_), do: nil
 
@@ -51,61 +53,45 @@ defmodule GameGroup do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :teamName, p_teamName)
-      JR.lset(f, :teamId, p_teamId)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :teamId, JR.lget(f, :teamId))
-        JR.call(this, :jm_setName, [JR.lget(f, :teamName)])
+        JR.put(this, :teamId, p_teamId)
+        JR.call(this, :jm_setName, [p_teamName])
     end)
   end
 
 
   def jm_getGroupName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.lset(f, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :groupCommonFactory), :GROUP_NAME_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :name)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :groupCommonFactory), :ID_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.get(this, :teamId)])
-        JR.put(this, :string, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+      _ = nil
+        JR.put(this, :name, p_name)
+        l_groupCommonFactory = GroupCommonFactory.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_groupCommonFactory, :GROUP_NAME_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :name)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_groupCommonFactory, :ID_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :teamId)])
+        JR.put(this, :string, JR.call(l_stringBuffer, :jm_toString, []))
     end)
   end
 
 
   def jm_getGroupId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :teamId)})
-    end)
+    _ = this
+    JR.get(this, :teamId)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :string)})
-    end)
+    _ = this
+    JR.get(this, :string)
   end
 end
 

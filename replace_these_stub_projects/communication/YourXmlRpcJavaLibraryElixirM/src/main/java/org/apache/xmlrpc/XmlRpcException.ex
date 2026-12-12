@@ -5,6 +5,8 @@ defmodule XmlRpcException do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Exception
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -31,9 +33,7 @@ defmodule XmlRpcException do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :code, p_code)
-      JR.lset(f, :message, p_message)
-        Exception.jinit(this, JR.lget(f, :message))
+        Exception.jinit(this, p_message)
         XmlRpcException.jinitfields(this)
     end)
   end

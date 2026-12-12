@@ -17,6 +17,8 @@ defmodule AnalogControllerHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -55,10 +57,9 @@ defmodule AnalogControllerHelper do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :reduceTimeFactor, p_reduceTimeFactor)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :reduceTimeFactor, JR.lget(f, :reduceTimeFactor))
+        JR.put(this, :reduceTimeFactor, p_reduceTimeFactor)
     end)
   end
 
@@ -66,13 +67,10 @@ defmodule AnalogControllerHelper do
   def jm_right(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
-        JR.put(JR.get(this, :rightTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) - JR.lget(f, :xAnalogValue))), JR.get(this, :reduceTimeFactor))))
+      _ = nil
+        JR.put(JR.get(this, :rightTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) - p_xAnalogValue)), JR.get(this, :reduceTimeFactor))))
         if JR.call(JR.get(this, :rightTimeElapsedHelper), :jm_isTimeTNT, []) do
-            JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_right, [])
+            JR.call(p_collidableDestroyableDamageableLayer, :jm_right, [])
         end
     end)
   end
@@ -81,13 +79,10 @@ defmodule AnalogControllerHelper do
   def jm_left(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
-        JR.put(JR.get(this, :leftTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) + JR.lget(f, :xAnalogValue))), JR.get(this, :reduceTimeFactor))))
+      _ = nil
+        JR.put(JR.get(this, :leftTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) + p_xAnalogValue)), JR.get(this, :reduceTimeFactor))))
         if JR.call(JR.get(this, :leftTimeElapsedHelper), :jm_isTimeTNT, []) do
-            JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_left, [])
+            JR.call(p_collidableDestroyableDamageableLayer, :jm_left, [])
         end
     end)
   end
@@ -96,13 +91,10 @@ defmodule AnalogControllerHelper do
   def jm_up(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
-        JR.put(JR.get(this, :upTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) - JR.lget(f, :xAnalogValue))), JR.get(this, :reduceTimeFactor))))
+      _ = nil
+        JR.put(JR.get(this, :upTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) - p_xAnalogValue)), JR.get(this, :reduceTimeFactor))))
         if JR.call(JR.get(this, :upTimeElapsedHelper), :jm_isTimeTNT, []) do
-            JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_up, [])
+            JR.call(p_collidableDestroyableDamageableLayer, :jm_up, [])
         end
     end)
   end
@@ -111,13 +103,10 @@ defmodule AnalogControllerHelper do
   def jm_down(this, p_collidableDestroyableDamageableLayer, p_xAnalogValue) when is_integer(p_xAnalogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-      JR.lset(f, :xAnalogValue, p_xAnalogValue)
-        JR.put(JR.get(this, :downTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) + JR.lget(f, :xAnalogValue))), JR.get(this, :reduceTimeFactor))))
+      _ = nil
+        JR.put(JR.get(this, :downTimeElapsedHelper), :delay, (Bitwise.bsr((JR.int32(JR.get(this, :SCALE_VALUE) + p_xAnalogValue)), JR.get(this, :reduceTimeFactor))))
         if JR.call(JR.get(this, :downTimeElapsedHelper), :jm_isTimeTNT, []) do
-            JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_down, [])
+            JR.call(p_collidableDestroyableDamageableLayer, :jm_down, [])
         end
     end)
   end

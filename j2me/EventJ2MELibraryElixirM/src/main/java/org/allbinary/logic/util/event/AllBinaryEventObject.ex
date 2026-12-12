@@ -17,7 +17,9 @@ defmodule AllBinaryEventObject do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_setSource), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setSource), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_NULL_EVENT(), do: JR.static_get(__MODULE__, :NULL_EVENT, fn -> AllBinaryEventObject.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
@@ -48,31 +50,24 @@ def jstatic_NULL_EVENT(), do: JR.static_get(__MODULE__, :NULL_EVENT, fn -> AllBi
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :source, JR.lget(f, :anyType))
+        JR.put(this, :source, p_anyType)
     end)
   end
 
 
   def jm_getSource(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :source)})
-    end)
+    _ = this
+    JR.get(this, :source)
   end
 
 
   def jm_setSource(this, p_source) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :source, p_source)
-        JR.put(this, :source, JR.lget(f, :source))
+      _ = nil
+        JR.put(this, :source, p_source)
     end)
   end
 end

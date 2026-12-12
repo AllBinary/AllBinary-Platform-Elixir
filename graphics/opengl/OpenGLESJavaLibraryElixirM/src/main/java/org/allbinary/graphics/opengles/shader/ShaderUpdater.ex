@@ -54,21 +54,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderUpd
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ShaderUpdater.jstatic_instance()})
-    end)
+    ShaderUpdater.jstatic_instance()
   end
 
 
   def jm_onSurfaceCreated(this, p_gl, p_eglConfig) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :eglConfig, p_eglConfig)
+      _ = nil
         nil
     end)
   end

@@ -17,6 +17,8 @@ defmodule CompositeSound do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Sound
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule CompositeSound do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
-        Sound.jinit(this, JR.lget(f, :resource))
+        Sound.jinit(this, p_resource)
         CompositeSound.jinitfields(this)
     end)
   end
@@ -53,8 +54,7 @@ defmodule CompositeSound do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setPlayerP, [PlayerComposite.jnew(AllBinaryMediaManager.jm_createPlayer(JR.call(this, :jm_getResource, [])), 570)])
     end)
   end

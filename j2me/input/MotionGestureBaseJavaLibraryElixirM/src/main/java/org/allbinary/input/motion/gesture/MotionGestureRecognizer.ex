@@ -17,6 +17,8 @@ defmodule MotionGestureRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -63,10 +65,9 @@ defmodule MotionGestureRecognizer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :motionEventCircularPool, MotionEventCircularPool.jm_createPool(JR.lget(f, :id)))
+        JR.put(this, :motionEventCircularPool, MotionEventCircularPool.jm_createPool(p_id))
         JR.lset(f, :motionGesturesHandler, BasicEventHandler.jnew())
         JR.lset(f, :movedMotionGesturesHandler, JR.lget(f, :motionGesturesHandler))
         JR.lset(f, :scrolledMotionGesturesHandler, JR.lget(f, :motionGesturesHandler))
@@ -77,8 +78,8 @@ defmodule MotionGestureRecognizer do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CONSTRUCTOR), JR.lget(f, :e)])
         end
         JR.put(this, :motionGesturesHandler, JR.lget(f, :motionGesturesHandler))
         JR.put(this, :movedMotionGesturesHandler, JR.lget(f, :movedMotionGesturesHandler))
@@ -90,17 +91,13 @@ defmodule MotionGestureRecognizer do
   def jm_processPressedMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :current, p_current)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :button, p_button)
+      _ = nil
         JR.put(this, :intermediate, JR.get(this, :origin))
         JR.put(this, :previous, JR.get(this, :origin))
-        JR.lset(f, :event, JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.get(TouchMotionGestureFactory.jm_getInstance(), :PRESSED)]))
-        JR.call(JR.lget(f, :event), :jm_setPreviousPoint, [JR.get(this, :previous)])
-        JR.call(JR.lget(f, :event), :jm_setCurrentPoint, [JR.lget(f, :current)])
-        JR.call(JR.get(this, :motionGesturesHandler), :jm_fireEvent, [JR.lget(f, :event)])
+        l_event = JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.get(TouchMotionGestureFactory.jm_getInstance(), :PRESSED)])
+        JR.call(l_event, :jm_setPreviousPoint, [JR.get(this, :previous)])
+        JR.call(l_event, :jm_setCurrentPoint, [p_current])
+        JR.call(JR.get(this, :motionGesturesHandler), :jm_fireEvent, [l_event])
         throw({:jreturn, true})
     end)
   end
@@ -109,15 +106,11 @@ defmodule MotionGestureRecognizer do
   def jm_processReleasedMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :current, p_current)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :button, p_button)
-        JR.lset(f, :event, JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.get(TouchMotionGestureFactory.jm_getInstance(), :RELEASED)]))
-        JR.call(JR.lget(f, :event), :jm_setPreviousPoint, [JR.get(this, :previous)])
-        JR.call(JR.lget(f, :event), :jm_setCurrentPoint, [JR.lget(f, :current)])
-        JR.call(JR.get(this, :motionGesturesHandler), :jm_fireEvent, [JR.lget(f, :event)])
+      _ = nil
+        l_event = JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.get(TouchMotionGestureFactory.jm_getInstance(), :RELEASED)])
+        JR.call(l_event, :jm_setPreviousPoint, [JR.get(this, :previous)])
+        JR.call(l_event, :jm_setCurrentPoint, [p_current])
+        JR.call(JR.get(this, :motionGesturesHandler), :jm_fireEvent, [l_event])
         throw({:jreturn, true})
     end)
   end
@@ -128,67 +121,64 @@ defmodule MotionGestureRecognizer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :current, p_current)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :buttonMask, p_buttonMask)
         if ((JR.get(this, :previous) == JR.get(this, :origin)) || (JR.get(this, :intermediate) == JR.get(this, :origin))) do
-            JR.put(this, :previous, JR.lget(f, :current))
-            JR.put(this, :intermediate, JR.lget(f, :current))
+            JR.put(this, :previous, p_current)
+            JR.put(this, :intermediate, p_current)
             throw({:jreturn, nil})
         end
         JR.call(JR.get(this, :line), :jm_setP1, [JR.get(this, :previous)])
-        JR.call(JR.get(this, :line), :jm_setP2, [JR.lget(f, :current)])
-        JR.lset(f, :minimumMotionGesture, JR.call(MotionGestureConfigurationFactory.jm_getInstance(), :jm_getMinimumMotionGesture, []))
-        if ((JR.call(JR.get(this, :j2seMath), :jm_abs, [(JR.call(JR.get(this, :line), :jm_getDeltaX, []) * 1.0)]) < JR.lget(f, :minimumMotionGesture)) && (JR.call(JR.get(this, :j2seMath), :jm_abs, [(JR.call(JR.get(this, :line), :jm_getDeltaY, []) * 1.0)]) < JR.lget(f, :minimumMotionGesture))) do
-            JR.put(this, :intermediate, JR.lget(f, :current))
+        JR.call(JR.get(this, :line), :jm_setP2, [p_current])
+        l_minimumMotionGesture = JR.call(MotionGestureConfigurationFactory.jm_getInstance(), :jm_getMinimumMotionGesture, [])
+        if ((JR.call(JR.get(this, :j2seMath), :jm_abs, [(JR.call(JR.get(this, :line), :jm_getDeltaX, []) * 1.0)]) < l_minimumMotionGesture) && (JR.call(JR.get(this, :j2seMath), :jm_abs, [(JR.call(JR.get(this, :line), :jm_getDeltaY, []) * 1.0)]) < l_minimumMotionGesture)) do
+            JR.put(this, :intermediate, p_current)
             throw({:jreturn, nil})
         end
-        JR.lset(f, :gradient, JR.call(JR.get(this, :line), :jm_getGradient, []))
-        JR.lset(f, :absGradient, (JR.call(JR.get(this, :j2seMath), :jm_abs, [(JR.lget(f, :gradient) * 1.0)]) * 1.0))
-        JR.lset(f, :conf, MotionGestureConfigurationFactory.jm_getInstance())
-        JR.lset(f, :touchMotionGestureFactory, TouchMotionGestureFactory.jm_getInstance())
-        JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :NO_MOTION))
+        l_gradient = JR.call(JR.get(this, :line), :jm_getGradient, [])
+        l_absGradient = (JR.call(JR.get(this, :j2seMath), :jm_abs, [(l_gradient * 1.0)]) * 1.0)
+        l_conf = MotionGestureConfigurationFactory.jm_getInstance()
+        l_touchMotionGestureFactory = TouchMotionGestureFactory.jm_getInstance()
+        JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :NO_MOTION))
         JR.lset(f, :diagonalToleranceHigher, 12.0)
         JR.lset(f, :diagonalToleranceLower, 12.0)
-        if JR.call(JR.lget(f, :conf), :jm_isDiagonalMotionGestureAllowed, []) do
-            JR.lset(f, :diagonalToleranceHigher, (((90 - JR.call(JR.lget(f, :conf), :jm_getDiagonalTolerance, []))) * 1.0))
-            JR.lset(f, :diagonalToleranceLower, (JR.call(JR.lget(f, :conf), :jm_getDiagonalTolerance, []) * 1.0))
+        if JR.call(l_conf, :jm_isDiagonalMotionGestureAllowed, []) do
+            JR.lset(f, :diagonalToleranceHigher, (((90 - JR.call(l_conf, :jm_getDiagonalTolerance, []))) * 1.0))
+            JR.lset(f, :diagonalToleranceLower, (JR.call(l_conf, :jm_getDiagonalTolerance, []) * 1.0))
         end
-        if (JR.lget(f, :absGradient) > :math.tan(:math.toRadians(JR.lget(f, :diagonalToleranceHigher)))) do
+        if (l_absGradient > :math.tan(:math.toRadians(JR.lget(f, :diagonalToleranceHigher)))) do
             if (JR.call(JR.get(this, :line), :jm_getDeltaY, []) > 0) do
-                JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :UP))
+                JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :UP))
             else
-                JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :DOWN))
+                JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :DOWN))
             end
         else
-            if (JR.lget(f, :absGradient) < :math.tan(:math.toRadians(JR.lget(f, :diagonalToleranceLower)))) do
+            if (l_absGradient < :math.tan(:math.toRadians(JR.lget(f, :diagonalToleranceLower)))) do
                 if (JR.call(JR.get(this, :line), :jm_getDeltaX, []) > 0) do
-                    JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :LEFT))
+                    JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :LEFT))
                 else
-                    JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :RIGHT))
+                    JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :RIGHT))
                 end
             else
-                if (JR.lget(f, :gradient) > 0.0) do
+                if (l_gradient > 0.0) do
                     if (JR.call(JR.get(this, :line), :jm_getDeltaX, []) > 0) do
-                        JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :DIAGONAL_UP_LEFT))
+                        JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :DIAGONAL_UP_LEFT))
                     else
-                        JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :DIAGONAL_DOWN_RIGHT))
+                        JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :DIAGONAL_DOWN_RIGHT))
                     end
                 else
                     if (JR.call(JR.get(this, :line), :jm_getDeltaX, []) > 0) do
-                        JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :DIAGONAL_DOWN_LEFT))
+                        JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :DIAGONAL_DOWN_LEFT))
                     else
-                        JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :DIAGONAL_UP_RIGHT))
+                        JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :DIAGONAL_UP_RIGHT))
                     end
                 end
             end
         end
-        JR.put(this, :previous, JR.lget(f, :current))
-        JR.put(this, :intermediate, JR.lget(f, :current))
-        JR.lset(f, :event, JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.lget(f, :newMotionGesture)]))
-        JR.call(JR.lget(f, :event), :jm_setPreviousPoint, [JR.get(this, :previous)])
-        JR.call(JR.lget(f, :event), :jm_setCurrentPoint, [JR.lget(f, :current)])
-        JR.call(JR.get(this, :motionGesturesHandler), :jm_fireEvent, [JR.lget(f, :event)])
+        JR.put(this, :previous, p_current)
+        JR.put(this, :intermediate, p_current)
+        l_event = JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.lget(f, :newMotionGesture)])
+        JR.call(l_event, :jm_setPreviousPoint, [JR.get(this, :previous)])
+        JR.call(l_event, :jm_setCurrentPoint, [p_current])
+        JR.call(JR.get(this, :motionGesturesHandler), :jm_fireEvent, [l_event])
         throw({:jreturn, nil})
     end)
   end
@@ -197,15 +187,11 @@ defmodule MotionGestureRecognizer do
   def jm_processMovedMotionEvent(this, p_current, p_deviceId, p_button) when is_integer(p_deviceId) and is_integer(p_button) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :current, p_current)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :button, p_button)
-        JR.lset(f, :event, JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION)]))
-        JR.call(JR.lget(f, :event), :jm_setPreviousPoint, [JR.get(this, :previous)])
-        JR.call(JR.lget(f, :event), :jm_setCurrentPoint, [JR.lget(f, :current)])
-        JR.call(JR.get(this, :movedMotionGesturesHandler), :jm_fireEvent, [JR.lget(f, :event)])
+      _ = nil
+        l_event = JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION)])
+        JR.call(l_event, :jm_setPreviousPoint, [JR.get(this, :previous)])
+        JR.call(l_event, :jm_setCurrentPoint, [p_current])
+        JR.call(JR.get(this, :movedMotionGesturesHandler), :jm_fireEvent, [l_event])
         throw({:jreturn, true})
     end)
   end
@@ -216,34 +202,27 @@ defmodule MotionGestureRecognizer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :current, p_current)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :button, p_button)
-        JR.lset(f, :touchMotionGestureFactory, TouchMotionGestureFactory.jm_getInstance())
-        JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :NO_MOTION))
-        if (JR.lget(f, :button) > 0) do
-            JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :SCROLL_UP))
+        l_touchMotionGestureFactory = TouchMotionGestureFactory.jm_getInstance()
+        JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :NO_MOTION))
+        if (p_button > 0) do
+            JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :SCROLL_UP))
         else
-            if (JR.lget(f, :button) < 0) do
-            JR.lset(f, :newMotionGesture, JR.get(JR.lget(f, :touchMotionGestureFactory), :SCROLL_DOWN))
+            if (p_button < 0) do
+            JR.lset(f, :newMotionGesture, JR.get(l_touchMotionGestureFactory, :SCROLL_DOWN))
         end
         end
-        JR.lset(f, :event, JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.lget(f, :newMotionGesture)]))
-        JR.call(JR.lget(f, :event), :jm_setPreviousPoint, [JR.get(this, :previous)])
-        JR.call(JR.lget(f, :event), :jm_setCurrentPoint, [JR.lget(f, :current)])
-        JR.call(JR.get(this, :scrolledMotionGesturesHandler), :jm_fireEvent, [JR.lget(f, :event)])
+        l_event = JR.call(JR.get(this, :motionEventCircularPool), :jm_getInstance, [JR.lget(f, :newMotionGesture)])
+        JR.call(l_event, :jm_setPreviousPoint, [JR.get(this, :previous)])
+        JR.call(l_event, :jm_setCurrentPoint, [p_current])
+        JR.call(JR.get(this, :scrolledMotionGesturesHandler), :jm_fireEvent, [l_event])
         throw({:jreturn, true})
     end)
   end
 
 
   def jm_getMotionGesturesHandler(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :motionGesturesHandler)})
-    end)
+    _ = this
+    JR.get(this, :motionGesturesHandler)
   end
 end
 

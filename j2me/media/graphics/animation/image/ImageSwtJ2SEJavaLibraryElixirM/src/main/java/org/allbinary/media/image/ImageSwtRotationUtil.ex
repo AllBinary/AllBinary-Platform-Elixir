@@ -51,11 +51,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtR
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageSwtRotationUtil.jstatic_instance()})
-    end)
+    ImageSwtRotationUtil.jstatic_instance()
   end
 
 
@@ -79,15 +75,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtR
   def jm_getRotatedImage(this, p_bufferedImage, p_totalAngle) when is_integer(p_totalAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bufferedImage, p_bufferedImage)
-      JR.lset(f, :totalAngle, p_totalAngle)
+      _ = nil
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :bufferedImage)})
+            throw({:jreturn, p_bufferedImage})
         end
-        throw({:jreturn, JR.lget(f, :bufferedImage)})
+        throw({:jreturn, p_bufferedImage})
     end)
   end
 
@@ -95,46 +88,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtR
   def jm_getRotatedImage2(this, p_bufferedImage, p_newBufferedImage, p_gc, p_angle) when is_number(p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bufferedImage, p_bufferedImage)
-      JR.lset(f, :newBufferedImage, p_newBufferedImage)
-      JR.lset(f, :gc, p_gc)
-      JR.lset(f, :angle, p_angle)
+      _ = nil
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :bufferedImage)})
+            throw({:jreturn, p_bufferedImage})
         end
-        throw({:jreturn, JR.lget(f, :bufferedImage)})
+        throw({:jreturn, p_bufferedImage})
     end)
   end
 
 
   def jm_rotateImage(this, p_originalSwtImage, p_newSwtImage, p_gc, p_totalAngle) when is_integer(p_totalAngle) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalSwtImage, p_originalSwtImage)
-      JR.lset(f, :newSwtImage, p_newSwtImage)
-      JR.lset(f, :gc, p_gc)
-      JR.lset(f, :totalAngle, p_totalAngle)
-        throw({:jreturn, JR.call(this, :jm_getRotatedImage2, [JR.lget(f, :originalSwtImage), JR.lget(f, :newSwtImage), JR.lget(f, :gc), JR.lget(f, :totalAngle)])})
-    end)
+    _ = this
+    JR.call(this, :jm_getRotatedImage2, [p_originalSwtImage, p_newSwtImage, p_gc, p_totalAngle])
   end
 
 
   def jm_getRotatedImageSWT(this, p_bufferedImage, p_newSwtImage, p_gc, p_totalAngle) when is_integer(p_totalAngle) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bufferedImage, p_bufferedImage)
-      JR.lset(f, :newSwtImage, p_newSwtImage)
-      JR.lset(f, :gc, p_gc)
-      JR.lset(f, :totalAngle, p_totalAngle)
-        throw({:jreturn, JR.call(this, :jm_getRotatedImage2, [JR.lget(f, :bufferedImage), JR.lget(f, :newSwtImage), JR.lget(f, :gc), JR.lget(f, :totalAngle)])})
-    end)
+    _ = this
+    JR.call(this, :jm_getRotatedImage2, [p_bufferedImage, p_newSwtImage, p_gc, p_totalAngle])
   end
 
 
@@ -143,18 +115,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtR
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :bufferedImage, p_bufferedImage)
-      JR.lset(f, :numberOfFrames, p_numberOfFrames)
-      JR.lset(f, :totalAngle, p_totalAngle)
-        JR.lset(f, :bufferedImageArray, JR.anew(JR.lget(f, :numberOfFrames), nil))
+        l_bufferedImageArray = JR.anew(p_numberOfFrames, nil)
         JR.lset(f, :angle, 0)
-        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :angle, JR.int32((div(JR.lget(f, :totalAngle), JR.lget(f, :size))) * JR.lget(f, :index)))
-            JR.aset(JR.lget(f, :bufferedImageArray), JR.lget(f, :index), JR.call(this, :jm_getRotatedImage, [JR.lget(f, :bufferedImage), JR.lget(f, :angle)]))
-        end)
-        throw({:jreturn, JR.lget(f, :bufferedImageArray)})
+        l_size = JR.alength(l_bufferedImageArray)
+        (jloop_n67258 = fn jloop_n67258, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :angle, JR.int32((div(p_totalAngle, l_size)) * l_index))
+            JR.aset(l_bufferedImageArray, l_index, JR.call(this, :jm_getRotatedImage, [p_bufferedImage, JR.lget(f, :angle)]))
+            jloop_n67258.(jloop_n67258, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67258.(jloop_n67258, 0))
+        throw({:jreturn, l_bufferedImageArray})
     end)
   end
 
@@ -164,39 +136,41 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtR
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :bufferedImageArray, p_bufferedImageArray)
         JR.lset(f, :columns, 9)
         JR.lset(f, :rows, 0)
-        JR.lset(f, :size, JR.alength(JR.lget(f, :bufferedImageArray)))
-        if (JR.lget(f, :size) < JR.lget(f, :columns)) do
-            JR.lset(f, :columns, JR.lget(f, :size))
+        l_size = JR.alength(p_bufferedImageArray)
+        if (l_size < JR.lget(f, :columns)) do
+            JR.lset(f, :columns, l_size)
         end
-        JR.lset(f, :rows, (div(JR.lget(f, :size), JR.lget(f, :columns))))
-        if (rem(JR.lget(f, :size), JR.lget(f, :columns)) != 0) do
+        JR.lset(f, :rows, (div(l_size, JR.lget(f, :columns))))
+        if (rem(l_size, JR.lget(f, :columns)) != 0) do
             JR.lpostinc(f, :rows, 1)
         end
-        JR.lset(f, :firstBufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), 0))
-        JR.lset(f, :imageData, JR.call(JR.lget(f, :firstBufferedImage), :jm_getImageData, []))
-        JR.lset(f, :bufferedImage, JR.call(JR.get(this, :imageUtil), :jm_create, [(JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :columns)), (JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :rows))]))
-        JR.lset(f, :gc, GC.jnew(JR.lget(f, :bufferedImage)))
-        JR.call(JR.lget(f, :gc), :jm_setAntialias, [SWT.jstatic_ON()])
-        JR.call(JR.lget(f, :gc), :jm_setInterpolation, [SWT.jstatic_HIGH()])
+        l_firstBufferedImage = JR.aget(p_bufferedImageArray, 0)
+        JR.lset(f, :imageData, JR.call(l_firstBufferedImage, :jm_getImageData, []))
+        l_bufferedImage = JR.call(JR.get(this, :imageUtil), :jm_create, [(JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :columns)), (JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :rows))])
+        l_gc = GC.jnew(l_bufferedImage)
+        JR.call(l_gc, :jm_setAntialias, [SWT.jstatic_ON()])
+        JR.call(l_gc, :jm_setInterpolation, [SWT.jstatic_HIGH()])
         JR.lset(f, :columnIndex, 0)
         JR.lset(f, :rowIndex, 0)
         JR.lset(f, :nextBufferedImage, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if ((div(JR.lget(f, :index), 9) != 0) && (rem(JR.lget(f, :index), 9) == 0)) do
+        (jloop_n68248 = fn jloop_n68248, l_index ->
+          if (l_index < l_size) do
+            if ((div(l_index, 9) != 0) && (rem(l_index, 9) == 0)) do
                 JR.lpostinc(f, :rowIndex, 1)
                 JR.lset(f, :columnIndex, 0)
             end
-            JR.lset(f, :nextBufferedImage, JR.aget(JR.lget(f, :bufferedImageArray), JR.lget(f, :index)))
+            JR.lset(f, :nextBufferedImage, JR.aget(p_bufferedImageArray, l_index))
             JR.lset(f, :imageData, JR.call(JR.lget(f, :nextBufferedImage), :jm_getImageData, []))
-            JR.call(JR.lget(f, :gc), :jm_drawImage, [JR.lget(f, :bufferedImage), 0, 0, JR.get(JR.call(JR.lget(f, :bufferedImage), :jm_getBounds, []), :width), JR.get(JR.call(JR.lget(f, :bufferedImage), :jm_getBounds, []), :height), (JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :columnIndex)), (JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :rowIndex)), JR.get(JR.lget(f, :imageData), :width), JR.get(JR.lget(f, :imageData), :height)])
+            JR.call(l_gc, :jm_drawImage, [l_bufferedImage, 0, 0, JR.get(JR.call(l_bufferedImage, :jm_getBounds, []), :width), JR.get(JR.call(l_bufferedImage, :jm_getBounds, []), :height), (JR.get(JR.lget(f, :imageData), :width) * JR.lget(f, :columnIndex)), (JR.get(JR.lget(f, :imageData), :height) * JR.lget(f, :rowIndex)), JR.get(JR.lget(f, :imageData), :width), JR.get(JR.lget(f, :imageData), :height)])
             JR.lpostinc(f, :columnIndex, 1)
-        end)
-        JR.call(JR.lget(f, :gc), :jm_dispose, [])
-        throw({:jreturn, JR.lget(f, :bufferedImage)})
+            jloop_n68248.(jloop_n68248, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68248.(jloop_n68248, 0))
+        JR.call(l_gc, :jm_dispose, [])
+        throw({:jreturn, l_bufferedImage})
     end)
   end
 end

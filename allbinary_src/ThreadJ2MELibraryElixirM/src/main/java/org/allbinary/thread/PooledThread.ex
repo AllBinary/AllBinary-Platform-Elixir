@@ -17,6 +17,8 @@ defmodule PooledThread do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: J.Thread
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -53,11 +55,10 @@ defmodule PooledThread do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :threadPool, p_threadPool)
-        J.Thread.jinit(this, JR.call(JR.lget(f, :threadPool), :jm_createName, []))
+        J.Thread.jinit(this, JR.call(p_threadPool, :jm_createName, []))
         PooledThread.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :threadPool, JR.lget(f, :threadPool))
+        JR.put(this, :threadPool, p_threadPool)
     end)
   end
 

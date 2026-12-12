@@ -17,7 +17,9 @@ defmodule LastKeyAIVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Visitor
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -60,18 +62,17 @@ defmodule LastKeyAIVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
         try do
-            JR.lset(f, :basicAI, JR.lget(f, :anyType))
-            JR.lset(f, :key, JR.call(JR.lget(f, :basicAI), :jm_getLastKey, []))
-            if (JR.lget(f, :key) != -1) do
-                JR.call(JR.lget(f, :basicAI), :jm_processKeyAI, [JR.lget(f, :key)])
+            l_basicAI = p_anyType
+            l_key = JR.call(l_basicAI, :jm_getLastKey, [])
+            if (l_key != -1) do
+                JR.call(l_basicAI, :jm_processKeyAI, [l_key])
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :VISIT), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :VISIT), JR.lget(f, :e)])
         end
         throw({:jreturn, JR.get(this, :TRUE)})
     end)

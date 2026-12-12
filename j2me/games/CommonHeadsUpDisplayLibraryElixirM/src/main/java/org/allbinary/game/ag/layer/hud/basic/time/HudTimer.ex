@@ -17,6 +17,8 @@ defmodule HudTimer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -61,11 +63,10 @@ defmodule HudTimer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxTime, p_maxTime)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.lget(f, :maxTime)))
-        JR.put(this, :maxTime, JR.lget(f, :maxTime))
+        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(p_maxTime))
+        JR.put(this, :maxTime, p_maxTime)
     end)
   end
 
@@ -73,8 +74,7 @@ defmodule HudTimer do
   def jm_start(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :hundredthTime, 0)
         JR.put(this, :startTime, JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime))
     end)
@@ -82,12 +82,8 @@ defmodule HudTimer do
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hundredthTime)})
-    end)
+    _ = this
+    JR.get(this, :hundredthTime)
   end
 
 
@@ -96,7 +92,7 @@ defmodule HudTimer do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :lastLowerTime, JR.get(this, :hundredthTime))
+        l_lastLowerTime = JR.get(this, :hundredthTime)
         JR.lset(f, :currentTime, (((JR.add(JR.get(this, :modifier), JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime))) - JR.get(this, :startTime))))
         if (JR.lget(f, :currentTime) < 0) do
             JR.lset(f, :currentTime, 0)
@@ -107,7 +103,7 @@ defmodule HudTimer do
                 JR.put(this, :hundrethsString, JR.get(this, :MAX))
             end
         else
-            if (JR.lget(f, :lastLowerTime) != JR.get(this, :hundredthTime)) do
+            if (l_lastLowerTime != JR.get(this, :hundredthTime)) do
             JR.put(this, :hundrethsString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.int32(JR.get(this, :hundredthTime))]))
             JR.put(this, :totalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
         end
@@ -119,10 +115,8 @@ defmodule HudTimer do
   def jm_reduce(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :modifier, JR.int64(JR.get(this, :modifier) - JR.lget(f, :value)))
+      _ = nil
+        JR.put(this, :modifier, JR.int64(JR.get(this, :modifier) - p_value))
     end)
   end
 
@@ -130,31 +124,21 @@ defmodule HudTimer do
   def jm_add(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :modifier, JR.int64(JR.get(this, :modifier) + JR.lget(f, :value)))
+      _ = nil
+        JR.put(this, :modifier, JR.int64(JR.get(this, :modifier) + p_value))
     end)
   end
 
 
   def jm_getTimeChars(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hundrethsString)})
-    end)
+    _ = this
+    JR.get(this, :hundrethsString)
   end
 
 
   def jm_getCurrentTotalDigits(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :totalDigits)})
-    end)
+    _ = this
+    JR.get(this, :totalDigits)
   end
 end
 

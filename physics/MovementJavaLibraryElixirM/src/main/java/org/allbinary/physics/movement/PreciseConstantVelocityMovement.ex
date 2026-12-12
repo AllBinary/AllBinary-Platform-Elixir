@@ -5,6 +5,8 @@ defmodule PreciseConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicConstantVelocityMovement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -40,9 +42,7 @@ defmodule PreciseConstantVelocityMovement do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicDecimal, p_basicDecimal)
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-        BasicConstantVelocityMovement.jinit(this, JR.lget(f, :basicDecimal), JR.lget(f, :velocityProperties))
+        BasicConstantVelocityMovement.jinit(this, p_basicDecimal, p_velocityProperties)
         PreciseConstantVelocityMovement.jinitfields(this)
     end)
   end
@@ -51,11 +51,7 @@ defmodule PreciseConstantVelocityMovement do
   def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
+      _ = nil
         nil
     end)
   end
@@ -66,22 +62,20 @@ defmodule PreciseConstantVelocityMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-        JR.lset(f, :mathUtil, MathUtil.jm_getInstance())
-        JR.lset(f, :velocityProperties, JR.call(this, :jm_getVelocityProperties, []))
-        JR.put(this, :accumulatedX, JR.int32((JR.add(JR.get(this, :accumulatedX), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, [])))))
-        JR.put(this, :accumulatedY, JR.int32((JR.add(JR.get(this, :accumulatedY), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, [])))))
-        JR.put(this, :accumulatedZ, JR.int32((JR.add(JR.get(this, :accumulatedZ), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityZBasicDecimalP, []), :jm_getUnscaled, [])))))
-        JR.call(JR.lget(f, :layer), :jm_moveDXYZ, [div(JR.get(this, :accumulatedX), JR.get(this, :factorValue)), div(JR.get(this, :accumulatedY), JR.get(this, :factorValue)), div(JR.get(this, :accumulatedZ), JR.get(this, :factorValue))])
-        if (JR.call(JR.lget(f, :mathUtil), :jm_abs, [JR.get(this, :accumulatedX)]) > JR.get(this, :factorValue)) do
+      _ = nil
+        l_mathUtil = MathUtil.jm_getInstance()
+        l_velocityProperties = JR.call(this, :jm_getVelocityProperties, [])
+        JR.put(this, :accumulatedX, JR.int32((JR.add(JR.get(this, :accumulatedX), JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, [])))))
+        JR.put(this, :accumulatedY, JR.int32((JR.add(JR.get(this, :accumulatedY), JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, [])))))
+        JR.put(this, :accumulatedZ, JR.int32((JR.add(JR.get(this, :accumulatedZ), JR.call(JR.call(l_velocityProperties, :jm_getVelocityZBasicDecimalP, []), :jm_getUnscaled, [])))))
+        JR.call(p_layer, :jm_moveDXYZ, [div(JR.get(this, :accumulatedX), JR.get(this, :factorValue)), div(JR.get(this, :accumulatedY), JR.get(this, :factorValue)), div(JR.get(this, :accumulatedZ), JR.get(this, :factorValue))])
+        if (JR.call(l_mathUtil, :jm_abs, [JR.get(this, :accumulatedX)]) > JR.get(this, :factorValue)) do
             JR.put(this, :accumulatedX, 0)
         end
-        if (JR.call(JR.lget(f, :mathUtil), :jm_abs, [JR.get(this, :accumulatedY)]) > JR.get(this, :factorValue)) do
+        if (JR.call(l_mathUtil, :jm_abs, [JR.get(this, :accumulatedY)]) > JR.get(this, :factorValue)) do
             JR.put(this, :accumulatedY, 0)
         end
-        if (JR.call(JR.lget(f, :mathUtil), :jm_abs, [JR.get(this, :accumulatedZ)]) > JR.get(this, :factorValue)) do
+        if (JR.call(l_mathUtil, :jm_abs, [JR.get(this, :accumulatedZ)]) > JR.get(this, :factorValue)) do
             JR.put(this, :accumulatedZ, 0)
         end
     end)

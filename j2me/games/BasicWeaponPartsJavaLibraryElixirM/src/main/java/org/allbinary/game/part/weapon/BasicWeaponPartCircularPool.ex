@@ -17,6 +17,8 @@ defmodule BasicWeaponPartCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_init), do: BasicWeaponPartFactoryInterface
   def jparam_type(_), do: nil
 
@@ -52,10 +54,8 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
   def jm_init(this, p_basicWeaponPartFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicWeaponPartFactoryInterface, p_basicWeaponPartFactoryInterface)
-        JR.put(this, :basicWeaponPart, JR.call(JR.lget(f, :basicWeaponPartFactoryInterface), :jm_getInstance, []))
+      _ = nil
+        JR.put(this, :basicWeaponPart, JR.call(p_basicWeaponPartFactoryInterface, :jm_getInstance, []))
     end)
   end
 
@@ -63,13 +63,8 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
   def jm_getInstance(this, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-      JR.lset(f, :weaponProperties, p_weaponProperties)
-      JR.lset(f, :scoreableInterface, p_scoreableInterface)
-      JR.lset(f, :relativeRelationship, p_relativeRelationship)
-        JR.call(JR.get(this, :basicWeaponPart), :jm_init, [JR.lget(f, :sourceLayerInterface), JR.lget(f, :weaponProperties), JR.lget(f, :scoreableInterface), JR.lget(f, :relativeRelationship)])
+      _ = nil
+        JR.call(JR.get(this, :basicWeaponPart), :jm_init, [p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship])
         throw({:jreturn, JR.get(this, :basicWeaponPart)})
     end)
   end

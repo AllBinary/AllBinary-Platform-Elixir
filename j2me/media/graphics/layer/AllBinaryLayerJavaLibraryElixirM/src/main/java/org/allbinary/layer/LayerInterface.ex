@@ -18,6 +18,8 @@ defmodule LayerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface, PaintableInterface, GroupInterfaceCompositeInterface, PositionInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -137,9 +139,6 @@ defmodule LayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :dz, p_dz)
       throw({:jexception, JR.exception("AbstractMethodError", "moveDXYZ")})
     end)
   end
@@ -150,7 +149,6 @@ defmodule LayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :visible, p_visible)
       throw({:jexception, JR.exception("AbstractMethodError", "setVisible")})
     end)
   end

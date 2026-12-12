@@ -17,7 +17,9 @@ defmodule TextItemNumberVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Visitor
-  def jparam_type(:jm_visit), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -58,11 +60,10 @@ defmodule TextItemNumberVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :value, JR.lget(f, :anyType))
-        if (byte_size(JR.lget(f, :value)) < 2) do
-            JR.lset(f, :stringValidationUtil, StringValidationUtil.jm_getInstance())
-            if JR.call(JR.lget(f, :stringValidationUtil), :jm_isNumber, [JR.lget(f, :value)]) do
+        l_value = p_anyType
+        if (JR.string_length(l_value) < 2) do
+            l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+            if JR.call(l_stringValidationUtil, :jm_isNumber, [l_value]) do
                 throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
             else
                 try do
@@ -70,8 +71,8 @@ defmodule TextItemNumberVisitor do
                 catch
                     {:jexception, jexception} ->
                         JR.lset(f, :e, jexception)
-                    JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :VISIT), JR.lget(f, :e)])
+                    l_commonStrings = CommonStrings.jm_getInstance()
+                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :VISIT), JR.lget(f, :e)])
                 end
                 throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :FALSE)})
             end

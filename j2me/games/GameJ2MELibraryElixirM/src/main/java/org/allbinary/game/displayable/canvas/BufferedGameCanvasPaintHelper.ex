@@ -17,6 +17,8 @@ defmodule BufferedGameCanvasPaintHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ProcessPaintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -58,7 +60,6 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameCanvas, p_gameCanvas)
       ProcessPaintable.jinit(this)
       jinitfields(this)
         throw({:jexception, JR.exception("Exception", "No Longer Used")})
@@ -69,10 +70,9 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :myCanvas, (JR.get(this, :gameCanvas)))
-        JR.call(JR.lget(f, :myCanvas), :jm_draw, [JR.call(JR.aget(JR.get(this, :offScreenImage), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_getGraphics, [])])
+      _ = nil
+        l_myCanvas = (JR.get(this, :gameCanvas))
+        JR.call(l_myCanvas, :jm_draw, [JR.call(JR.aget(JR.get(this, :offScreenImage), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])), :jm_getGraphics, [])])
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
         JR.call(JR.get(this, :drawCircularIndexUtil), :jm_next, [])
     end)
@@ -82,11 +82,9 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         JR.put(this, :previousImage, JR.aget(JR.get(this, :offScreenImage), JR.call(JR.get(this, :drawCircularIndexUtil), :jm_getIndex, [])))
-        JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.get(this, :previousImage), 0, 0, JR.get(this, :anchor)])
+        JR.call(p_graphics, :jm_drawImage, [JR.get(this, :previousImage), 0, 0, JR.get(this, :anchor)])
     end)
   end
 end

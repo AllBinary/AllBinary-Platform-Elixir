@@ -17,6 +17,9 @@ defmodule RandomTranslation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,17 +49,14 @@ defmodule RandomTranslation do
 
   def jm_getInstance(p_vector, p_howMuch) when is_integer(p_howMuch) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :vector, p_vector)
-      JR.lset(f, :howMuch, p_howMuch)
-        JR.lset(f, :myRandomFactory, MyRandomFactory.jm_getInstance())
-        JR.lset(f, :x, -JR.call(JR.lget(f, :myRandomFactory), :jm_getNextInt, [JR.lget(f, :howMuch)]))
-        JR.lset(f, :y, JR.call(JR.lget(f, :myRandomFactory), :jm_getNextInt, [JR.lget(f, :howMuch)]))
-        JR.lset(f, :graphicsPipe, BasicGraphicsPipeline.jnew(JR.lget(f, :vector)))
-        JR.call(JR.lget(f, :graphicsPipe), :jm_createMatrix, [])
-        JR.call(JR.lget(f, :graphicsPipe), :jm_translate, [JR.lget(f, :x), JR.lget(f, :y)])
-        throw({:jreturn, JR.call(JR.lget(f, :graphicsPipe), :jm_getMatrix, [])})
+      _ = nil
+        l_myRandomFactory = MyRandomFactory.jm_getInstance()
+        l_x = -JR.call(l_myRandomFactory, :jm_getNextInt, [p_howMuch])
+        l_y = JR.call(l_myRandomFactory, :jm_getNextInt, [p_howMuch])
+        l_graphicsPipe = BasicGraphicsPipeline.jnew(p_vector)
+        JR.call(l_graphicsPipe, :jm_createMatrix, [])
+        JR.call(l_graphicsPipe, :jm_translate, [l_x, l_y])
+        throw({:jreturn, JR.call(l_graphicsPipe, :jm_getMatrix, [])})
     end)
   end
 end

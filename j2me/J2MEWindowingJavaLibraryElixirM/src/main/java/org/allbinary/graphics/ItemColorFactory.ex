@@ -17,6 +17,9 @@ defmodule ItemColorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ItemColorFactory.jnew() end)
@@ -34,9 +37,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ItemColor
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :INVERT_PAINT, 0xFF000000)
-        JR.put(this, :PAINT, 0xFFe07718)
-        JR.put(this, :TEXT_FIELD_NO_FOCUS, 0x7F7F7F)
+        JR.put(this, :INVERT_PAINT, JR.int32(0xFF000000))
+        JR.put(this, :PAINT, JR.int32(0xFFe07718))
+        JR.put(this, :TEXT_FIELD_NO_FOCUS, JR.int32(0x7F7F7F))
     nil
   end
 
@@ -53,11 +56,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ItemColor
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ItemColorFactory.jstatic_instance()})
-    end)
+    ItemColorFactory.jstatic_instance()
   end
 end
 

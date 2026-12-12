@@ -17,6 +17,9 @@ defmodule CommandUriAction do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: Command
   def jparam_type(_), do: nil
 
@@ -50,21 +53,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommandUr
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CommandUriAction.jstatic_instance()})
-    end)
+    CommandUriAction.jstatic_instance()
   end
 
 
   def jm_add(this, p_command, p_url) when (is_binary(p_url) or is_nil(p_url)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
-      JR.lset(f, :url, p_url)
+      _ = nil
         nil
     end)
   end
@@ -73,9 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommandUr
   def jm_process(this, p_command) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
+      _ = nil
         nil
     end)
   end

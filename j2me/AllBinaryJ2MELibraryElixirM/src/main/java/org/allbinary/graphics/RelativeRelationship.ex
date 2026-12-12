@@ -17,6 +17,8 @@ defmodule RelativeRelationship do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setTypesAllowedList), do: BasicArrayList
   def jparam_type(_), do: nil
 
@@ -54,65 +56,45 @@ def jstatic_NULL_RELATIVE_RELATIONSHIP(), do: JR.static_get(__MODULE__, :NULL_RE
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :point, p_point)
-      JR.lset(f, :typesAllowedList, p_typesAllowedList)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :x, JR.call(JR.lget(f, :point), :jm_getX, []))
-        JR.put(this, :y, JR.call(JR.lget(f, :point), :jm_getY, []))
-        JR.put(this, :z, JR.call(JR.lget(f, :point), :jm_getZ, []))
-        JR.put(this, :typesAllowedList, JR.lget(f, :typesAllowedList))
+        JR.put(this, :x, JR.call(p_point, :jm_getX, []))
+        JR.put(this, :y, JR.call(p_point, :jm_getY, []))
+        JR.put(this, :z, JR.call(p_point, :jm_getZ, []))
+        JR.put(this, :typesAllowedList, p_typesAllowedList)
     end)
   end
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :x)})
-    end)
+    _ = this
+    JR.get(this, :x)
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :y)})
-    end)
+    _ = this
+    JR.get(this, :y)
   end
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :z)})
-    end)
+    _ = this
+    JR.get(this, :z)
   end
 
 
   def jm_getTypesAllowedList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :typesAllowedList)})
-    end)
+    _ = this
+    JR.get(this, :typesAllowedList)
   end
 
 
   def jm_setTypesAllowedList(this, p_typesAllowedList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :typesAllowedList, p_typesAllowedList)
-        JR.put(this, :typesAllowedList, JR.lget(f, :typesAllowedList))
+      _ = nil
+        JR.put(this, :typesAllowedList, p_typesAllowedList)
     end)
   end
 end

@@ -17,6 +17,8 @@ defmodule GroupItemArrayFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: GameGroup
   def jparam_type(_), do: nil
 
@@ -27,7 +29,6 @@ defmodule GroupItemArrayFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
     end)
   end

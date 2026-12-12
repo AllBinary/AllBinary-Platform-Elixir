@@ -18,6 +18,8 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
 
   def jsuper(), do: CompleteMotionGestureInputEvent
   def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setGameKeyEvent), do: GameKeyEvent
   def jparam_type(:jm_setGameKey), do: GameKey
   def jparam_type(_), do: nil
@@ -56,12 +58,9 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :motionGestureInput, p_motionGestureInput)
-      JR.lset(f, :inputToGameKeyMapping, p_inputToGameKeyMapping)
-        CompleteMotionGestureInputEvent.jinit(this, JR.lget(f, :name), JR.lget(f, :motionGestureInput))
+        CompleteMotionGestureInputEvent.jinit(this, p_name, p_motionGestureInput)
         GameKeyCompleteMotionGestureInputEvent.jinitfields(this)
-        JR.put(this, :inputToGameKeyMapping, JR.lget(f, :inputToGameKeyMapping))
+        JR.put(this, :inputToGameKeyMapping, p_inputToGameKeyMapping)
         JR.call(GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance(), :jm_add, [this])
         JR.call(this, :jm_update, [])
     end)
@@ -69,12 +68,8 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :SOURCE_ID)})
-    end)
+    _ = this
+    JR.get(this, :SOURCE_ID)
   end
 
 
@@ -89,8 +84,8 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :UPDATE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :UPDATE), JR.lget(f, :e)])
         end
     end)
   end
@@ -99,42 +94,30 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
   def jm_setGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        JR.put(this, :gameKeyEvent, JR.lget(f, :gameKeyEvent))
+      _ = nil
+        JR.put(this, :gameKeyEvent, p_gameKeyEvent)
     end)
   end
 
 
   def jm_getGameKeyEvent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameKeyEvent)})
-    end)
+    _ = this
+    JR.get(this, :gameKeyEvent)
   end
 
 
   def jm_setGameKey(this, p_gameKey) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-        JR.put(this, :gameKey, JR.lget(f, :gameKey))
+      _ = nil
+        JR.put(this, :gameKey, p_gameKey)
     end)
   end
 
 
   def jm_getGameKey(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameKey)})
-    end)
+    _ = this
+    JR.get(this, :gameKey)
   end
 end
 

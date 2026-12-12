@@ -18,6 +18,8 @@ defmodule NullDemoPaintable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [DemoPaintableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_DEMO_PAINTABLE(), do: JR.static_get(__MODULE__, :NULL_DEMO_PAINTABLE, fn -> NullDemoPaintable.jnew() end)
@@ -50,8 +52,7 @@ def jstatic_NULL_DEMO_PAINTABLE(), do: JR.static_get(__MODULE__, :NULL_DEMO_PAIN
   def jm_showGamePaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

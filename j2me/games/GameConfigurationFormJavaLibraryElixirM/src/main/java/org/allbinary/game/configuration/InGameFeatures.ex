@@ -17,6 +17,8 @@ defmodule InGameFeatures do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Init
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,31 +49,30 @@ defmodule InGameFeatures do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :LABEL, "Screen Buttons")
-        JR.lset(f, :orientationData, OrientationData.jm_getInstance())
-        JR.lset(f, :exclusiveOrientationSensorVector, JR.call(JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), :jm_get, [JR.get(JR.lget(f, :orientationData), :ORIENTATION_SENSOR_INPUT)]))
-        JR.lset(f, :inGameFeatureChoiceGroups, InGameFeatureChoiceGroups.jm_getExclusiveInstance())
-        if (JR.lget(f, :exclusiveOrientationSensorVector) != nil) do
-            JR.lset(f, :inGameExclusiveOrientationSensorVectorCanBeNull, JR.call(JR.call(JR.lget(f, :inGameFeatureChoiceGroups), :jm_get, []), :jm_get, [JR.get(JR.lget(f, :orientationData), :ORIENTATION_SENSOR_INPUT)]))
-            if (JR.lget(f, :inGameExclusiveOrientationSensorVectorCanBeNull) == nil) do
+      _ = nil
+        l_LABEL = "Screen Buttons"
+        l_orientationData = OrientationData.jm_getInstance()
+        l_exclusiveOrientationSensorVector = JR.call(JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), :jm_get, [JR.get(l_orientationData, :ORIENTATION_SENSOR_INPUT)])
+        l_inGameFeatureChoiceGroups = InGameFeatureChoiceGroups.jm_getExclusiveInstance()
+        if (l_exclusiveOrientationSensorVector != nil) do
+            l_inGameExclusiveOrientationSensorVectorCanBeNull = JR.call(JR.call(l_inGameFeatureChoiceGroups, :jm_get, []), :jm_get, [JR.get(l_orientationData, :ORIENTATION_SENSOR_INPUT)])
+            if (l_inGameExclusiveOrientationSensorVectorCanBeNull == nil) do
                 JR.call(this, :jm_addToInGameMenu, [])
             else
-                JR.lset(f, :inGameExclusiveOrientationSensorVector, JR.lget(f, :inGameExclusiveOrientationSensorVectorCanBeNull))
-                if (JR.call(JR.lget(f, :inGameExclusiveOrientationSensorVector), :jm_size, []) == 0) do
+                l_inGameExclusiveOrientationSensorVector = l_inGameExclusiveOrientationSensorVectorCanBeNull
+                if (JR.call(l_inGameExclusiveOrientationSensorVector, :jm_size, []) == 0) do
                     JR.call(this, :jm_addToInGameMenu, [])
                 end
             end
         end
-        JR.lset(f, :features, Features.jm_getInstance())
-        if ((JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :SHOW_SCREEN_BUTTONS)]) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :AUTO_HIDE_SHOW_SCREEN_BUTTONS)])) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :HIDE_SCREEN_BUTTONS)])) do
-            JR.lset(f, :exclusiveScreenButtonsVector, BasicArrayListD.jnew())
-            JR.lset(f, :touchFeatureFactory, TouchFeatureFactory.jm_getInstance())
-            JR.call(JR.lget(f, :exclusiveScreenButtonsVector), :jm_add, [JR.get(JR.lget(f, :touchFeatureFactory), :AUTO_HIDE_SHOW_SCREEN_BUTTONS)])
-            JR.call(JR.lget(f, :exclusiveScreenButtonsVector), :jm_add, [JR.get(JR.lget(f, :touchFeatureFactory), :SHOW_SCREEN_BUTTONS)])
-            JR.call(JR.lget(f, :exclusiveScreenButtonsVector), :jm_add, [JR.get(JR.lget(f, :touchFeatureFactory), :HIDE_SCREEN_BUTTONS)])
-            JR.call(JR.lget(f, :inGameFeatureChoiceGroups), :jm_add, [JR.lget(f, :LABEL), JR.lget(f, :exclusiveScreenButtonsVector)])
+        l_features = Features.jm_getInstance()
+        if ((JR.call(l_features, :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :SHOW_SCREEN_BUTTONS)]) || JR.call(l_features, :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :AUTO_HIDE_SHOW_SCREEN_BUTTONS)])) || JR.call(l_features, :jm_isFeature, [JR.get(TouchFeatureFactory.jm_getInstance(), :HIDE_SCREEN_BUTTONS)])) do
+            l_exclusiveScreenButtonsVector = BasicArrayListD.jnew()
+            l_touchFeatureFactory = TouchFeatureFactory.jm_getInstance()
+            JR.call(l_exclusiveScreenButtonsVector, :jm_add, [JR.get(l_touchFeatureFactory, :AUTO_HIDE_SHOW_SCREEN_BUTTONS)])
+            JR.call(l_exclusiveScreenButtonsVector, :jm_add, [JR.get(l_touchFeatureFactory, :SHOW_SCREEN_BUTTONS)])
+            JR.call(l_exclusiveScreenButtonsVector, :jm_add, [JR.get(l_touchFeatureFactory, :HIDE_SCREEN_BUTTONS)])
+            JR.call(l_inGameFeatureChoiceGroups, :jm_add, [l_LABEL, l_exclusiveScreenButtonsVector])
         end
     end)
   end
@@ -80,13 +81,12 @@ defmodule InGameFeatures do
   def jm_addToInGameMenu(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :orientationData, OrientationData.jm_getInstance())
-        JR.lset(f, :inGameExclusiveOrientationSensorVector, BasicArrayListD.jnew())
-        JR.call(JR.lget(f, :inGameExclusiveOrientationSensorVector), :jm_add, [JR.get(SensorFeatureFactory.jm_getInstance(), :ORIENTATION_SENSORS)])
-        JR.call(JR.lget(f, :inGameExclusiveOrientationSensorVector), :jm_add, [JR.get(SensorFeatureFactory.jm_getInstance(), :NO_ORIENTATION)])
-        JR.call(InGameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_add, [JR.get(JR.lget(f, :orientationData), :ORIENTATION_SENSOR_INPUT), JR.lget(f, :inGameExclusiveOrientationSensorVector)])
+      _ = nil
+        l_orientationData = OrientationData.jm_getInstance()
+        l_inGameExclusiveOrientationSensorVector = BasicArrayListD.jnew()
+        JR.call(l_inGameExclusiveOrientationSensorVector, :jm_add, [JR.get(SensorFeatureFactory.jm_getInstance(), :ORIENTATION_SENSORS)])
+        JR.call(l_inGameExclusiveOrientationSensorVector, :jm_add, [JR.get(SensorFeatureFactory.jm_getInstance(), :NO_ORIENTATION)])
+        JR.call(InGameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_add, [JR.get(l_orientationData, :ORIENTATION_SENSOR_INPUT), l_inGameExclusiveOrientationSensorVector])
     end)
   end
 
@@ -94,15 +94,14 @@ defmodule InGameFeatures do
   def jm_isAny(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :touchFeatureFactory, TouchFeatureFactory.jm_getInstance())
-        if ((JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :touchFeatureFactory), :SHOW_SCREEN_BUTTONS)]) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :touchFeatureFactory), :AUTO_HIDE_SHOW_SCREEN_BUTTONS)])) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :touchFeatureFactory), :HIDE_SCREEN_BUTTONS)])) do
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_touchFeatureFactory = TouchFeatureFactory.jm_getInstance()
+        if ((JR.call(l_features, :jm_isFeature, [JR.get(l_touchFeatureFactory, :SHOW_SCREEN_BUTTONS)]) || JR.call(l_features, :jm_isFeature, [JR.get(l_touchFeatureFactory, :AUTO_HIDE_SHOW_SCREEN_BUTTONS)])) || JR.call(l_features, :jm_isFeature, [JR.get(l_touchFeatureFactory, :HIDE_SCREEN_BUTTONS)])) do
             throw({:jreturn, true})
         end
-        JR.lset(f, :exclusiveOrientationSensorVector, JR.call(JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), :jm_get, [JR.get(OrientationData.jm_getInstance(), :ORIENTATION_SENSOR_INPUT)]))
-        if (JR.lget(f, :exclusiveOrientationSensorVector) != nil) do
+        l_exclusiveOrientationSensorVector = JR.call(JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), :jm_get, [JR.get(OrientationData.jm_getInstance(), :ORIENTATION_SENSOR_INPUT)])
+        if (l_exclusiveOrientationSensorVector != nil) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

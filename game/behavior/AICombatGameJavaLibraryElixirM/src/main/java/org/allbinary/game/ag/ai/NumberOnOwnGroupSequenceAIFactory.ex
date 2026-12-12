@@ -17,6 +17,8 @@ defmodule NumberOnOwnGroupSequenceAIFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,40 +53,39 @@ defmodule NumberOnOwnGroupSequenceAIFactory do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :integerArray, JR.get(NumberInSameGroupSequence.jm_getInstance(), :NUMBER_ON_SAME_TEAM_SEQUENCE))
-        JR.lset(f, :list, BasicArrayListD.jnew())
+        l_integerArray = JR.get(NumberInSameGroupSequence.jm_getInstance(), :NUMBER_ON_SAME_TEAM_SEQUENCE)
+        l_list = BasicArrayListD.jnew()
         JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :integerArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :integerCanBeNull, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.aget(JR.lget(f, :integerArray), JR.lget(f, :index))]))
-            if (JR.lget(f, :integerCanBeNull) == nil) do
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(l_integerArray)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            l_integerCanBeNull = JR.call(p_hashtable, :jm_get, [JR.aget(l_integerArray, JR.lget(f, :index))])
+            if (l_integerCanBeNull == nil) do
                 throw(:jbreak)
             end
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :integerCanBeNull)])
+            JR.call(l_list, :jm_add, [l_integerCanBeNull])
         end)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Total AI Properties: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.lget(f, :list), :jm_size, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" == Total AI: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.lget(f, :artificialIntelligenceInterface))])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" + 1"])
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE)])
-        if (JR.int32(JR.alength(JR.lget(f, :artificialIntelligenceInterface)) - 1) > JR.call(JR.lget(f, :list), :jm_size, [])) do
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Total AI Properties: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(l_list, :jm_size, [])])
+        JR.call(l_stringBuffer, :jm_append, [" == Total AI: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.alength(p_artificialIntelligenceInterface)])
+        JR.call(l_stringBuffer, :jm_append, [" + 1"])
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(l_commonStrings, :GET_INSTANCE)])
+        if (JR.int32(JR.alength(p_artificialIntelligenceInterface) - 1) > JR.call(l_list, :jm_size, [])) do
             throw({:jexception, JR.exception("Exception", "Not enough AI properties.")})
         end
-        if (JR.int32(JR.alength(JR.lget(f, :artificialIntelligenceInterface)) - 1) < JR.call(JR.lget(f, :list), :jm_size, [])) do
+        if (JR.int32(JR.alength(p_artificialIntelligenceInterface) - 1) < JR.call(l_list, :jm_size, [])) do
             throw({:jexception, JR.exception("Exception", "Too Many AI properties.")})
         end
-        JR.lset(f, :numberOnSameTeam, JR.anew(JR.call(JR.lget(f, :list), :jm_size, []), nil))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :numberOnSameTeam))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :numberOnSameTeam), JR.lget(f, :index), JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
-        end)
-        throw({:jreturn, NumberOnOwnGroupSequenceAI.jnew(JR.lget(f, :numberOnSameTeam), JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
+        l_numberOnSameTeam = JR.anew(JR.call(l_list, :jm_size, []), nil)
+        (jloop_n66824 = fn jloop_n66824, l_index ->
+          if (l_index < JR.alength(l_numberOnSameTeam)) do
+            JR.aset(l_numberOnSameTeam, l_index, JR.aget(JR.get(l_list, :objectArray), l_index))
+            jloop_n66824.(jloop_n66824, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66824.(jloop_n66824, 0))
+        throw({:jreturn, NumberOnOwnGroupSequenceAI.jnew(l_numberOnSameTeam, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)})
     end)
   end
 end

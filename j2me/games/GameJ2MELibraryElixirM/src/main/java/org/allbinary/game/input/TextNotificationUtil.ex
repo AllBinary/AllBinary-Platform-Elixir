@@ -17,6 +17,9 @@ defmodule TextNotificationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_fireError), do: String
   def jparam_type(:jm_fireNew), do: String
   def jparam_type(:jm_fireSuccess), do: String
@@ -57,22 +60,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TextNotificationUtil.jstatic_instance()})
-    end)
+    TextNotificationUtil.jstatic_instance()
   end
 
 
   def jm_fireError(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :message, p_message)
+      _ = nil
         JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [ErrorSound.jm_getInstance()])
-        JR.call(this, :jm_fire, [JR.lget(f, :message)])
+        JR.call(this, :jm_fire, [p_message])
     end)
   end
 
@@ -80,11 +77,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   def jm_fireNew(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :message, p_message)
+      _ = nil
         JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
-        JR.call(this, :jm_fire, [JR.lget(f, :message)])
+        JR.call(this, :jm_fire, [p_message])
     end)
   end
 
@@ -92,11 +87,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   def jm_fireSuccess(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :message, p_message)
+      _ = nil
         JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
-        JR.call(this, :jm_fire, [JR.lget(f, :message)])
+        JR.call(this, :jm_fire, [p_message])
     end)
   end
 
@@ -104,11 +97,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TextNotif
   def jm_fire(this, p_message) when (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :message, p_message)
-        JR.lset(f, :gameNotificationEvent, GameNotificationEvent.jnew(this, JR.lget(f, :message), JR.get(this, :TWO), JR.get(BasicColorFactory.jm_getInstance(), :RED), JR.get(this, :FALSE)))
-        JR.call(JR.get(this, :gameNotificationEventHandler), :jm_fireEvent, [JR.lget(f, :gameNotificationEvent)])
+      _ = nil
+        l_gameNotificationEvent = GameNotificationEvent.jnew(this, p_message, JR.get(this, :TWO), JR.get(BasicColorFactory.jm_getInstance(), :RED), JR.get(this, :FALSE))
+        JR.call(JR.get(this, :gameNotificationEventHandler), :jm_fireEvent, [l_gameNotificationEvent])
     end)
   end
 end

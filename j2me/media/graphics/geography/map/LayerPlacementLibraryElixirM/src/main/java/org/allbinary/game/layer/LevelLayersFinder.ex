@@ -17,6 +17,9 @@ defmodule LevelLayersFinder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_get), do: ABHashtable
   def jparam_type(_), do: nil
 
@@ -50,11 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LevelLaye
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LevelLayersFinder.jstatic_instance()})
-    end)
+    LevelLayersFinder.jstatic_instance()
   end
 
 
@@ -63,22 +62,21 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LevelLaye
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-        JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-        JR.lset(f, :list, BasicArrayListD.jnew())
-        JR.lset(f, :enumeration, JR.call(JR.lget(f, :hashtable), :jm_keys, []))
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
+        l_list = BasicArrayListD.jnew()
+        l_enumeration = JR.call(p_hashtable, :jm_keys, [])
         JR.lset(f, :layerHashtableCanBeNull, nil)
         JR.lset(f, :integerCanBeNull, nil)
         JR.lset(f, :cachedIntegerCanBeNull, nil)
-        JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [JR.lget(f, :enumeration)]) end, fn ->
-            JR.lset(f, :layerHashtableCanBeNull, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [JR.lget(f, :enumeration)])]))
+        JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [l_enumeration]) end, fn ->
+            JR.lset(f, :layerHashtableCanBeNull, JR.call(p_hashtable, :jm_get, [JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [l_enumeration])]))
             JR.lset(f, :integerCanBeNull, JR.call(JR.lget(f, :layerHashtableCanBeNull), :jm_get, [Layer.jstatic_ID()]))
-            JR.lset(f, :cachedIntegerCanBeNull, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.call(JR.lget(f, :integerCanBeNull), :jm_intValue, [])]))
-            if !JR.call(JR.lget(f, :list), :jm_contains, [JR.lget(f, :cachedIntegerCanBeNull)]) do
-                JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :cachedIntegerCanBeNull)])
+            JR.lset(f, :cachedIntegerCanBeNull, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.call(JR.lget(f, :integerCanBeNull), :jm_intValue, [])]))
+            if !JR.call(l_list, :jm_contains, [JR.lget(f, :cachedIntegerCanBeNull)]) do
+                JR.call(l_list, :jm_add, [JR.lget(f, :cachedIntegerCanBeNull)])
             end
         end)
-        throw({:jreturn, JR.lget(f, :list)})
+        throw({:jreturn, l_list})
     end)
   end
 end

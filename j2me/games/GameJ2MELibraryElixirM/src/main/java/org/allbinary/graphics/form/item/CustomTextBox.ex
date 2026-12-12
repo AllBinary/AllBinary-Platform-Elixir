@@ -18,6 +18,8 @@ defmodule CustomTextBox do
 
   def jsuper(), do: GameCommandCanvas
   def jinterfaces(), do: [RawKeyEventListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -49,21 +51,13 @@ defmodule CustomTextBox do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cmdListener, p_cmdListener)
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :maxSize, p_maxSize)
-      JR.lset(f, :constraints, p_constraints)
-      JR.lset(f, :font, p_font)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        GameCommandCanvas.jinit(this, JR.lget(f, :cmdListener), JR.lget(f, :label), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        GameCommandCanvas.jinit(this, p_cmdListener, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
         CustomTextBox.jinitfields(this)
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.lset(f, :textFieldItem, ABTextFieldItem.jnew(this, TextItemVisitor.jnew(), JR.get(JR.lget(f, :stringUtil), :EMPTY_STRING), JR.get(JR.lget(f, :stringUtil), :EMPTY_STRING), JR.lget(f, :maxSize), 0, JR.get(JR.lget(f, :stringUtil), :EMPTY_STRING), JR.lget(f, :font), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor)))
-        JR.call(JR.lget(f, :textFieldItem), :jm_setString, [JR.lget(f, :text)])
-        JR.put(this, :textFieldItem, JR.lget(f, :textFieldItem))
-        JR.call(this, :jm_setTitle, [JR.lget(f, :label)])
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_textFieldItem = ABTextFieldItem.jnew(this, TextItemVisitor.jnew(), JR.get(l_stringUtil, :EMPTY_STRING), JR.get(l_stringUtil, :EMPTY_STRING), p_maxSize, 0, JR.get(l_stringUtil, :EMPTY_STRING), p_font, p_backgroundBasicColor, p_foregroundBasicColor)
+        JR.call(l_textFieldItem, :jm_setString, [p_text])
+        JR.put(this, :textFieldItem, l_textFieldItem)
+        JR.call(this, :jm_setTitle, [p_label])
     end)
   end
 
@@ -71,8 +65,7 @@ defmodule CustomTextBox do
   def jm_submit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -81,13 +74,9 @@ defmodule CustomTextBox do
   def jm_onEventRaw(this, p_keyCode, p_deviceId, p_repeated) when is_integer(p_keyCode) and is_integer(p_deviceId) and is_boolean(p_repeated) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :repeated, p_repeated)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :START)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_toString, []), this, "onEvent"])
-        JR.call(this, :jm_keyPressedByDevice, [JR.lget(f, :keyCode), JR.lget(f, :deviceId)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :START)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, "onEvent"])
+        JR.call(this, :jm_keyPressedByDevice, [p_keyCode, p_deviceId])
     end)
   end
 
@@ -97,10 +86,8 @@ defmodule CustomTextBox do
   def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyPressedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyPressedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -110,10 +97,8 @@ defmodule CustomTextBox do
   def jm_keyReleased(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyReleasedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyReleasedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -123,10 +108,8 @@ defmodule CustomTextBox do
   def jm_keyRepeated(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.call(this, :jm_keyRepeatedByDevice, [JR.lget(f, :keyCode), 0])
+      _ = nil
+        JR.call(this, :jm_keyRepeatedByDevice, [p_keyCode, 0])
     end)
   end
 
@@ -138,16 +121,14 @@ defmodule CustomTextBox do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED)])
-            JR.lset(f, :platformKeyFactory, PlatformKeyFactory.jm_getInstance())
-            JR.lset(f, :input, JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [JR.lget(f, :keyCode)]))
-            if JR.call(JR.lget(f, :platformKeyFactory), :jm_isSubmission, [JR.lget(f, :input)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED)])
+            l_platformKeyFactory = PlatformKeyFactory.jm_getInstance()
+            l_input = JR.call(JR.get(this, :inputFactory), :jm_getInstanceById, [p_keyCode])
+            if JR.call(l_platformKeyFactory, :jm_isSubmission, [l_input]) do
                 JR.call(this, :jm_submit, [])
             else
-                JR.call(JR.get(this, :textFieldItem), :jm_keyPressed, [JR.lget(f, :keyCode)])
+                JR.call(JR.get(this, :textFieldItem), :jm_keyPressed, [p_keyCode])
             end
         catch
             {:jexception, jexception} ->
@@ -163,10 +144,7 @@ defmodule CustomTextBox do
   def jm_keyReleasedByDevice(this, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
+      _ = nil
         nil
     end)
   end
@@ -177,17 +155,15 @@ defmodule CustomTextBox do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :backgroundColor)])
-        JR.call(JR.lget(f, :graphics), :jm_fillRect, [0, 0, JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, [])])
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :foregroundColor)])
+      _ = nil
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :backgroundColor)])
+        JR.call(p_graphics, :jm_fillRect, [0, 0, JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, [])])
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :foregroundColor)])
         if !J2MEUtil.jm_isJ2ME() do
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getTitle, []), 8, 1, 0])
+            JR.call(p_graphics, :jm_drawString, [JR.call(this, :jm_getTitle, []), 8, 1, 0])
         end
-        JR.call(this, :jm_paintXY, [JR.lget(f, :graphics), 8, JR.add(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_getHeight, []), 2)])
-        GameCommandCanvas.jm_paint(this, JR.lget(f, :graphics))
+        JR.call(this, :jm_paintXY, [p_graphics, 8, JR.add(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_getHeight, []), 2)])
+        JR.scall(GameCommandCanvas, :jm_paint, [this, p_graphics])
     end)
   end
 
@@ -195,12 +171,8 @@ defmodule CustomTextBox do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :textFieldItem), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.get(this, :textFieldItem), :jm_paintXY, [p_graphics, p_x, p_y])
     end)
   end
 
@@ -208,12 +180,8 @@ defmodule CustomTextBox do
 
 
   def jm_getTextFieldItem(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :textFieldItem)})
-    end)
+    _ = this
+    JR.get(this, :textFieldItem)
   end
 end
 

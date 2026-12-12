@@ -17,6 +17,9 @@ defmodule MotionGestureConfigurationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_config(), do: JR.static_get(__MODULE__, :config, fn -> MotionGestureConfiguration.jnew() end)
@@ -53,11 +56,7 @@ def jstatic_config(), do: JR.static_get(__MODULE__, :config, fn -> MotionGesture
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MotionGestureConfigurationFactory.jstatic_config()})
-    end)
+    MotionGestureConfigurationFactory.jstatic_config()
   end
 end
 

@@ -17,6 +17,10 @@ defmodule AbFileInputStream do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: FileInputStream
+  def jstatic_method?(:jm_createFromAbFile, 1), do: true
+  def jstatic_method?(:jm_createFromFile, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,30 +47,19 @@ defmodule AbFileInputStream do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-        FileInputStream.jinit(this, JR.lget(f, :name))
+        FileInputStream.jinit(this, p_name)
         AbFileInputStream.jinitfields(this)
     end)
   end
 
 
   def jm_createFromAbFile(p_file) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-        throw({:jreturn, AbFileInputStream.jnew(JR.call(AbFileNativeUtil.jm_get(JR.lget(f, :file)), :jm_getPath, []))})
-    end)
+    AbFileInputStream.jnew(JR.call(AbFileNativeUtil.jm_get(p_file), :jm_getPath, []))
   end
 
 
   def jm_createFromFile(p_file) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :file, p_file)
-        throw({:jreturn, AbFileInputStream.jnew(JR.call(JR.lget(f, :file), :jm_getPath, []))})
-    end)
+    AbFileInputStream.jnew(JR.call(p_file, :jm_getPath, []))
   end
 end
 

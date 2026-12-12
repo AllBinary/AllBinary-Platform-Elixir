@@ -38,7 +38,6 @@ defmodule FullScreenInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :mode, p_mode)
       throw({:jexception, JR.exception("AbstractMethodError", "setFullScreenMode")})
     end)
   end
@@ -59,7 +58,6 @@ defmodule FullScreenInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :wait, p_wait)
       throw({:jexception, JR.exception("AbstractMethodError", "waitOnNotify")})
     end)
   end

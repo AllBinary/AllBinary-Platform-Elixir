@@ -17,6 +17,9 @@ defmodule PrimitiveArrayToString do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_toString, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,15 +49,16 @@ defmodule PrimitiveArrayToString do
 
   def jm_toString(p_floats) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :floats, p_floats)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :floats))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendfloat, [JR.aget(JR.lget(f, :floats), JR.lget(f, :index))])
-        end)
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        (jloop_n65667 = fn jloop_n65667, l_index ->
+          if (l_index < JR.alength(p_floats)) do
+            JR.call(l_stringBuffer, :jm_appendfloat, [JR.aget(p_floats, l_index)])
+            jloop_n65667.(jloop_n65667, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n65667.(jloop_n65667, 0))
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

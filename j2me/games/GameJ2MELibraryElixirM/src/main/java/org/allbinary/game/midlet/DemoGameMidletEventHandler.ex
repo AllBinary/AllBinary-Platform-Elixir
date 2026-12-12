@@ -17,6 +17,9 @@ defmodule DemoGameMidletEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_gameKeyEventHandler(), do: JR.static_get(__MODULE__, :gameKeyEventHandler, fn -> DemoGameMidletEventHandler.jnew() end)
@@ -53,23 +56,16 @@ def jstatic_gameKeyEventHandler(), do: JR.static_get(__MODULE__, :gameKeyEventHa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DemoGameMidletEventHandler.jstatic_gameKeyEventHandler()})
-    end)
+    DemoGameMidletEventHandler.jstatic_gameKeyEventHandler()
   end
 
 
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :demoGameMidletEventListener, JR.lget(f, :eventListenerInterface))
-        JR.call(JR.lget(f, :demoGameMidletEventListener), :jm_onDemoGameMidletEvent, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_demoGameMidletEventListener = p_eventListenerInterface
+        JR.call(l_demoGameMidletEventListener, :jm_onDemoGameMidletEvent, [p_eventObject])
     end)
   end
 end

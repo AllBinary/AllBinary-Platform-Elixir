@@ -17,6 +17,8 @@ defmodule ClientInformationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,13 +49,12 @@ defmodule ClientInformationFactory do
   def jm_getInstance(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :NOT_IMPLEMENTED), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE)])
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        throw({:jreturn, ClientInformation.jnew(JR.get(JR.lget(f, :stringUtil), :NULL_STRING), JR.get(JR.lget(f, :stringUtil), :NULL_STRING), JR.get(JR.lget(f, :stringUtil), :NULL_STRING), JR.get(JR.lget(f, :stringUtil), :NULL_STRING))})
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.get(l_commonStrings, :NOT_IMPLEMENTED), this, JR.get(l_commonStrings, :GET_INSTANCE)])
+        l_stringUtil = StringUtil.jm_getInstance()
+        throw({:jreturn, ClientInformation.jnew(JR.get(l_stringUtil, :NULL_STRING), JR.get(l_stringUtil, :NULL_STRING), JR.get(l_stringUtil, :NULL_STRING), JR.get(l_stringUtil, :NULL_STRING))})
     end)
   end
 end

@@ -17,6 +17,8 @@ defmodule NumberLayersSequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: SequenceAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -46,13 +48,9 @@ defmodule NumberLayersSequenceAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :numberOfEnemiesLeft, p_numberOfEnemiesLeft)
-      JR.lset(f, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        SequenceAI.jinit(this, JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        SequenceAI.jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
         NumberLayersSequenceAI.jinitfields(this)
-        JR.put(this, :numberOfLayersLeft, JR.lget(f, :numberOfEnemiesLeft))
+        JR.put(this, :numberOfLayersLeft, p_numberOfEnemiesLeft)
     end)
   end
 
@@ -60,15 +58,13 @@ defmodule NumberLayersSequenceAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         if (JR.call(this, :jm_getIndex, []) == 0) do
-            if (JR.call(JR.lget(f, :allBinaryLayerManager), :jm_getSize, []) < JR.get(this, :numberOfLayersLeft)) do
+            if (JR.call(p_allBinaryLayerManager, :jm_getSize, []) < JR.get(this, :numberOfLayersLeft)) do
                 JR.call(this, :jm_setIndex, [1])
             end
         end
-        JR.scall(SequenceAI, :jm_processAI, [this, JR.lget(f, :allBinaryLayerManager)])
+        JR.scall(SequenceAI, :jm_processAI, [this, p_allBinaryLayerManager])
     end)
   end
 end

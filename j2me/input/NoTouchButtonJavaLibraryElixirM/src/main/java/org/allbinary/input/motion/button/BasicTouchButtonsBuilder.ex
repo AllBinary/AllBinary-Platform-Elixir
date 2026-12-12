@@ -17,6 +17,9 @@ defmodule BasicTouchButtonsBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseTouchInput
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> BasicTouchButtonsBuilder.jnew() end)
@@ -49,11 +52,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> BasicTo
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicTouchButtonsBuilder.jstatic_SINGLETON()})
-    end)
+    BasicTouchButtonsBuilder.jstatic_SINGLETON()
   end
 
 
@@ -64,8 +63,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> BasicTo
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :GET_LIST)])
-            JR.lset(f, :list, BasicArrayListD.jnew())
-            throw({:jreturn, JR.lget(f, :list)})
+            l_list = BasicArrayListD.jnew()
+            throw({:jreturn, l_list})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

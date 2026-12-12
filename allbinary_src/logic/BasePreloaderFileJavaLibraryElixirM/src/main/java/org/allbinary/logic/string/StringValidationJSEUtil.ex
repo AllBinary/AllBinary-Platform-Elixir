@@ -17,6 +17,9 @@ defmodule StringValidationJSEUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_isBlank, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,17 +55,18 @@ defmodule StringValidationJSEUtil do
 
   def jm_isBlank(p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-        JR.lset(f, :len, byte_size(JR.lget(f, :string)))
-        JR.lset(f, :i, 0)
-        JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :len)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-            JR.lset(f, :c, JR.char_at(JR.lget(f, :string), JR.lget(f, :i)))
-            if (J.Character.jm_isWhitespace(JR.lget(f, :c)) == false) do
+      _ = nil
+        l_len = JR.string_length(p_string)
+        (jloop_n65645 = fn jloop_n65645, l_i ->
+          if (l_i < l_len) do
+            l_c = JR.char_at(p_string, l_i)
+            if (J.Character.jm_isWhitespace(l_c) == false) do
                 throw({:jreturn, false})
             end
-        end)
+            jloop_n65645.(jloop_n65645, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n65645.(jloop_n65645, 0))
         throw({:jreturn, true})
     end)
   end

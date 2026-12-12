@@ -17,6 +17,8 @@ defmodule OnDemandResources do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_ON_DEMAND_RESOURCES(), do: JR.static_get(__MODULE__, :NULL_ON_DEMAND_RESOURCES, fn -> OnDemandResources.jnew() end)
@@ -57,8 +59,7 @@ def jstatic_NULL_ON_DEMAND_RESOURCES(), do: JR.static_get(__MODULE__, :NULL_ON_D
   def jm_waitFor(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -67,25 +68,15 @@ def jstatic_NULL_ON_DEMAND_RESOURCES(), do: JR.static_get(__MODULE__, :NULL_ON_D
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_initAt(this, p_imageCache, p_resourceAnimationInterfaceFactoryInterfaceFactory, p_portion, p_loadingString, p_index) when is_integer(p_portion) and (is_binary(p_loadingString) or is_nil(p_loadingString)) and is_integer(p_index) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :resourceAnimationInterfaceFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory)
-      JR.lset(f, :portion, p_portion)
-      JR.lset(f, :loadingString, p_loadingString)
-      JR.lset(f, :index, p_index)
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

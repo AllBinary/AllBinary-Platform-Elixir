@@ -18,6 +18,9 @@ defmodule CollidableCompositeLayer do
 
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [CollidableInterfaceCompositeInterface]
+  def jstatic_method?(:jm_getNullInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setCollidableInferface), do: CollidableBaseBehavior
   def jparam_type(:jm_toStringAppend), do: StringMaker
   def jparam_type(_), do: nil
@@ -42,8 +45,7 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
 
   def jm_getNullInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             CollidableCompositeLayer.jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER(CollidableCompositeLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION(), CollidableNeverCollideBehaviorFactory.jm_getInstance()))
         end
@@ -62,14 +64,10 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :layerInfo, p_layerInfo)
-      JR.lset(f, :viewPosition, p_viewPosition)
-      JR.lset(f, :collidableBaseBehaviorFactory, p_collidableBaseBehaviorFactory)
-        AllBinaryGameLayer.jinit(this, JR.lget(f, :name), JR.lget(f, :layerInfo), JR.lget(f, :viewPosition))
+        AllBinaryGameLayer.jinit(this, p_name, p_layerInfo, p_viewPosition)
         CollidableCompositeLayer.jinitfields(this)
-        if (JR.lget(f, :collidableBaseBehaviorFactory) != CollidableNeverCollideBehaviorFactory.jm_getInstance()) do
-            JR.call(this, :jm_setCollidableInferface, [JR.call(JR.lget(f, :collidableBaseBehaviorFactory), :jm_createBehavior, [])])
+        if (p_collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.jm_getInstance()) do
+            JR.call(this, :jm_setCollidableInferface, [JR.call(p_collidableBaseBehaviorFactory, :jm_createBehavior, [])])
         end
     end)
   end
@@ -78,8 +76,7 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
   def jm_getArtificialIntelligenceInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this)
         throw({:jreturn, ArtificialIntelligence.jm_getInstance()})
     end)
@@ -87,46 +84,34 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
 
 
   def jm_getCollidableInferface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :collidableInferface)})
-    end)
+    _ = this
+    JR.get(this, :collidableInferface)
   end
 
 
   def jm_setCollidableInferface(this, p_collidableInferface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidableInferface, p_collidableInferface)
-        JR.put(this, :collidableInferface, JR.lget(f, :collidableInferface))
+      _ = nil
+        JR.put(this, :collidableInferface, p_collidableInferface)
     end)
   end
 
 
   def jm_implmentsCollidableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_toStringAppend(this, p_stringBuffer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stringBuffer, p_stringBuffer)
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.scall(AllBinaryGameLayer, :jm_toStringAppend, [this, JR.lget(f, :stringBuffer)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :NEW_LINE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(this, :jm_getCollidableInferface, []), :jm_toString, [])])
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.scall(AllBinaryGameLayer, :jm_toStringAppend, [this, p_stringBuffer])
+        JR.call(p_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(p_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getCollidableInferface, []), :jm_toString, [])])
     end)
   end
 
@@ -134,11 +119,10 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(this, :jm_toStringAppend, [JR.lget(f, :stringBuffer)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(this, :jm_toStringAppend, [l_stringBuffer])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

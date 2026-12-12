@@ -18,6 +18,8 @@ defmodule BasicBuildGameInitializerFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameInitializationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(), do: JR.static_get(__MODULE__, :NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY, fn -> BasicBuildGameInitializerFactory.jnew() end)
@@ -48,12 +50,8 @@ def jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(), do: JR.static_get(__MODU
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BaseGameInitialization.jstatic_NULL_BASE_GAME_INITIALIZATION()})
-    end)
+    _ = this
+    BaseGameInitialization.jstatic_NULL_BASE_GAME_INITIALIZATION()
   end
 end
 

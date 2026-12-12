@@ -17,6 +17,8 @@ defmodule MiddleRelativeLayerRelationship do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RelativeLayerRelationship
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule MiddleRelativeLayerRelationship do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layer, p_layer)
-        RelativeLayerRelationship.jinit(this, JR.lget(f, :layer), JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(JR.lget(f, :layer), :jm_getHalfWidth, []), JR.call(JR.lget(f, :layer), :jm_getHalfHeight, [])]), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
+        RelativeLayerRelationship.jinit(this, p_layer, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(p_layer, :jm_getHalfWidth, []), JR.call(p_layer, :jm_getHalfHeight, [])]), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         MiddleRelativeLayerRelationship.jinitfields(this)
     end)
   end

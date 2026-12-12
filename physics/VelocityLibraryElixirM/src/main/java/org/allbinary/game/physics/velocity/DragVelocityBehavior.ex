@@ -17,6 +17,8 @@ defmodule DragVelocityBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: VelocityBehaviorBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVelocityBehavior.jnew() end)
@@ -51,18 +53,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-      JR.lset(f, :denominator, p_denominator)
-        if (JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) != 0) do
-            JR.lset(f, :basicDecimal, JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []))
-            JR.call(JR.lget(f, :basicDecimal), :jm_multiplyint, [JR.lget(f, :nominator)])
-            JR.call(JR.lget(f, :basicDecimal), :jm_divideint, [JR.lget(f, :denominator)])
+        if (JR.call(JR.call(p_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) != 0) do
+            JR.lset(f, :basicDecimal, JR.call(p_velocityProperties, :jm_getVelocityXBasicDecimalP, []))
+            JR.call(JR.lget(f, :basicDecimal), :jm_multiplyint, [p_nominator])
+            JR.call(JR.lget(f, :basicDecimal), :jm_divideint, [p_denominator])
         end
-        if (JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) != 0) do
-            JR.lset(f, :basicDecimal, JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []))
-            JR.call(JR.lget(f, :basicDecimal), :jm_multiplyint, [JR.lget(f, :nominator)])
-            JR.call(JR.lget(f, :basicDecimal), :jm_divideint, [JR.lget(f, :denominator)])
+        if (JR.call(JR.call(p_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) != 0) do
+            JR.lset(f, :basicDecimal, JR.call(p_velocityProperties, :jm_getVelocityYBasicDecimalP, []))
+            JR.call(JR.lget(f, :basicDecimal), :jm_multiplyint, [p_nominator])
+            JR.call(JR.lget(f, :basicDecimal), :jm_divideint, [p_denominator])
         end
     end)
   end
@@ -73,15 +72,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
   def jm_reduceX(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-      JR.lset(f, :denominator, p_denominator)
-        JR.lset(f, :basicDecimal, JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []))
-        if (JR.call(JR.lget(f, :basicDecimal), :jm_getUnscaled, []) != 0) do
-            JR.call(JR.lget(f, :basicDecimal), :jm_multiplyint, [JR.lget(f, :nominator)])
-            JR.call(JR.lget(f, :basicDecimal), :jm_divideint, [JR.lget(f, :denominator)])
+      _ = nil
+        l_basicDecimal = JR.call(p_velocityProperties, :jm_getVelocityXBasicDecimalP, [])
+        if (JR.call(l_basicDecimal, :jm_getUnscaled, []) != 0) do
+            JR.call(l_basicDecimal, :jm_multiplyint, [p_nominator])
+            JR.call(l_basicDecimal, :jm_divideint, [p_denominator])
         end
     end)
   end
@@ -92,15 +87,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DragVeloc
   def jm_reduceY(this, p_velocityProperties, p_nominator, p_denominator) when is_integer(p_nominator) and is_integer(p_denominator) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-      JR.lset(f, :denominator, p_denominator)
-        if (JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) != 0) do
-            JR.lset(f, :basicDecimal, JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []))
-            JR.call(JR.lget(f, :basicDecimal), :jm_multiplyint, [JR.lget(f, :nominator)])
-            JR.call(JR.lget(f, :basicDecimal), :jm_divideint, [JR.lget(f, :denominator)])
+      _ = nil
+        if (JR.call(JR.call(p_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) != 0) do
+            l_basicDecimal = JR.call(p_velocityProperties, :jm_getVelocityYBasicDecimalP, [])
+            JR.call(l_basicDecimal, :jm_multiplyint, [p_nominator])
+            JR.call(l_basicDecimal, :jm_divideint, [p_denominator])
         end
     end)
   end

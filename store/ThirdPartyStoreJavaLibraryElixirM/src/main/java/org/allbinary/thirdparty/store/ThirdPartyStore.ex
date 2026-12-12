@@ -17,6 +17,8 @@ defmodule ThirdPartyStore do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_authorize), do: AbeClientInformationInterface
   def jparam_type(_), do: nil
 
@@ -48,10 +50,9 @@ defmodule ThirdPartyStore do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
+        JR.put(this, :name, p_name)
     end)
   end
 
@@ -59,42 +60,30 @@ defmodule ThirdPartyStore do
   def jm_authorize(this, p_clientInformationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :clientInformationInterface, p_clientInformationInterface)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isAuthorized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :authorized)})
-    end)
+    _ = this
+    JR.get(this, :authorized)
   end
 
 
   def jm_setAuthorized(this, p_authorized) when is_boolean(p_authorized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :authorized, p_authorized)
-        JR.put(this, :authorized, JR.lget(f, :authorized))
+      _ = nil
+        JR.put(this, :authorized, p_authorized)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 end
 

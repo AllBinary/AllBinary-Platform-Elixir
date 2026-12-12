@@ -18,6 +18,8 @@ defmodule PickedUpLayerInterfaceFactoryBase do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PickedUpLayerInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, fn -> PickedUpLayerInterfaceFactoryBase.jnew() end)
@@ -50,8 +52,7 @@ def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :
   def jm_getIconLayer(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -60,8 +61,7 @@ def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :
   def jm_getAnimationInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -70,8 +70,7 @@ def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :
   def jm_getPickedUpLayerType(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

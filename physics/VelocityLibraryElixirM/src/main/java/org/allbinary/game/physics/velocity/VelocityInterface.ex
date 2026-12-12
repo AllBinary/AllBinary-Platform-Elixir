@@ -18,6 +18,8 @@ defmodule VelocityInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicVelocityInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -77,7 +79,6 @@ defmodule VelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxVelocity, p_maxVelocity)
       throw({:jexception, JR.exception("AbstractMethodError", "limitMaxXYVelocity")})
     end)
   end
@@ -88,7 +89,6 @@ defmodule VelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxForwardVelocity, p_maxForwardVelocity)
       throw({:jexception, JR.exception("AbstractMethodError", "setMaxForwardVelocity")})
     end)
   end
@@ -99,7 +99,6 @@ defmodule VelocityInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxReverseVelocity, p_maxReverseVelocity)
       throw({:jexception, JR.exception("AbstractMethodError", "setMaxReverseVelocity")})
     end)
   end

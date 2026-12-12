@@ -38,11 +38,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLIma
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLImageUtil.jstatic_instance()})
-    end)
+    OpenGLImageUtil.jstatic_instance()
   end
 end
 

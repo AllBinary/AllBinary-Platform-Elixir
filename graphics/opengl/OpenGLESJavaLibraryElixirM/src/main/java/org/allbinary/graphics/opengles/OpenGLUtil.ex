@@ -66,11 +66,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLUtil.jstatic_instance()})
-    end)
+    OpenGLUtil.jstatic_instance()
   end
 
 
@@ -79,7 +75,6 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
         try do
             if !JR.get(this, :created) do
                 JR.put(this, :created, true)
@@ -99,11 +94,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :loadTextures, p_loadTextures)
         try do
-            JR.call(JR.lget(f, :loadTextures), :jm_load, [JR.lget(f, :gl)])
-            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [JR.lget(f, :gl)])
+            JR.call(p_loadTextures, :jm_load, [p_gl])
+            JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [p_gl])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -116,20 +109,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
   def jm_onSurfaceChanged(this, p_gl, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         if !JR.get(this, :surfaceCreatedAndInitialized) do
-            JR.call(JR.lget(f, :graphics), :jm_init, [])
+            JR.call(p_graphics, :jm_init, [])
             JR.put(this, :surfaceCreatedAndInitialized, true)
         end
-        JR.call(JR.lget(f, :graphics), :jm_update, [])
-        JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-        JR.call(JR.lget(f, :progressCanvas), :jm_update, [JR.lget(f, :graphics)])
-        JR.call((OpenGLImageCacheFactory.jm_getInstance()), :jm_update, [JR.lget(f, :gl)])
+        JR.call(p_graphics, :jm_update, [])
+        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+        JR.call(l_progressCanvas, :jm_update, [p_graphics])
+        JR.call((OpenGLImageCacheFactory.jm_getInstance()), :jm_update, [p_gl])
         JR.call(this, :jm_processRunnables, [])
-        JR.call(this, :jm_set, [JR.lget(f, :gl)])
+        JR.call(this, :jm_set, [p_gl])
     end)
   end
 
@@ -137,17 +127,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
   def jm_addImage(this, p_image) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        JR.lset(f, :encapsulateImage, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [JR.lget(f, :image)]))
-        if (JR.lget(f, :encapsulateImage) != JR.lget(f, :image)) do
-            (
-                JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :encapsulateImage)])
-            )
-            throw({:jreturn, JR.lget(f, :encapsulateImage)})
+      _ = nil
+        l_encapsulateImage = JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [p_image])
+        if (l_encapsulateImage != p_image) do
+            JR.synchronized(JR.get(this, :anyType), fn ->
+                JR.call(JR.get(this, :list), :jm_add, [l_encapsulateImage])
+            end)
+            throw({:jreturn, l_encapsulateImage})
         end
-        throw({:jreturn, JR.lget(f, :image)})
+        throw({:jreturn, p_image})
     end)
   end
 
@@ -155,11 +143,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        (
+      _ = nil
+        JR.synchronized(JR.get(this, :anyType), fn ->
             JR.call(JR.get(this, :list), :jm_clear, [])
-        )
+        end)
     end)
   end
 
@@ -167,15 +154,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
   def jm_addRunnable(this, p_runnable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :runnable, p_runnable)
-        (
-            if !JR.call(JR.get(this, :runnableList), :jm_contains, [JR.lget(f, :runnable)]) do
-                JR.call(JR.get(this, :runnableList), :jm_add, [JR.lget(f, :runnable)])
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if !JR.call(JR.get(this, :runnableList), :jm_contains, [p_runnable]) do
+                JR.call(JR.get(this, :runnableList), :jm_add, [p_runnable])
                 JR.call(JR.get(this, :displayInfoSingleton), :jm_add, [JR.get(JR.get(this, :canvasStrings), :SCALED_IMAGES)])
             end
-        )
+        end)
     end)
   end
 
@@ -185,16 +170,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
       _ = this
       f = JR.frame()
       _ = f
-        (
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             JR.lset(f, :runnable, nil)
-            JR.lset(f, :size, JR.call(JR.get(this, :runnableList), :jm_size, []))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :runnable, JR.call(JR.get(this, :runnableList), :jm_get, [JR.lget(f, :index)]))
+            l_size = JR.call(JR.get(this, :runnableList), :jm_size, [])
+            (jloop_n68433 = fn jloop_n68433, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :runnable, JR.call(JR.get(this, :runnableList), :jm_get, [l_index]))
                 JR.call(JR.lget(f, :runnable), :jm_run, [])
-            end)
+                jloop_n68433.(jloop_n68433, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n68433.(jloop_n68433, 0))
             JR.call(JR.get(this, :runnableList), :jm_clear, [])
-        )
+        end)
     end)
   end
 
@@ -204,14 +192,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
         JR.lset(f, :image, nil)
-        JR.lset(f, :index2, 0)
-        JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-            JR.lset(f, :image, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index2)]))
-            JR.call(JR.lget(f, :image), :jm_set, [JR.lget(f, :gl)])
-        end)
+        (jloop_n68732 = fn jloop_n68732, l_index2 ->
+          if (l_index2 < l_size) do
+            JR.lset(f, :image, JR.call(JR.get(this, :list), :jm_get, [l_index2]))
+            JR.call(JR.lget(f, :image), :jm_set, [p_gl])
+            jloop_n68732.(jloop_n68732, JR.int32(l_index2 + 1))
+          end
+        end
+        jloop_n68732.(jloop_n68732, 0))
     end)
   end
 end

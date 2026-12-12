@@ -5,6 +5,9 @@ defmodule BasicHighScoresFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: HighScoresBase
+  def jstatic_method?(:jm_loaded, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,11 +48,9 @@ defmodule BasicHighScoresFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :softwareInformation, p_softwareInformation)
       HighScoresBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :abeClientInformation, JR.lget(f, :abeClientInformation))
+        JR.put(this, :abeClientInformation, p_abeClientInformation)
     end)
   end
 
@@ -57,12 +58,9 @@ defmodule BasicHighScoresFactory do
   def jm_fetchHighScores(this, p_gameInfo, p_highScoresResultsListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Getting Local HighScores", this, JR.get(this, :FETCH)])
-        JR.call(this, :jm_fetchHighScoresPreload, [JR.lget(f, :gameInfo), JR.lget(f, :highScoresResultsListener), true])
+        JR.call(this, :jm_fetchHighScoresPreload, [p_gameInfo, p_highScoresResultsListener, true])
     end)
   end
 
@@ -72,12 +70,9 @@ defmodule BasicHighScoresFactory do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :highScoresResultsListener, p_highScoresResultsListener)
-      JR.lset(f, :preload, p_preload)
         try do
-            JR.aset(JR.get(this, :highScoresArray), 0, RecordStoreHighScores.jm_getInstance(JR.get(this, :abeClientInformation), JR.lget(f, :gameInfo), JR.get(this, :TOP), JR.get(this, :PERSONAL_HIGH_SCORES), JR.get(this, :SCORES), ScoreComparator.jnew(true)))
-            JR.call(JR.lget(f, :highScoresResultsListener), :jm_setHighScoresArray, [JR.get(this, :highScoresArray)])
+            JR.aset(JR.get(this, :highScoresArray), 0, RecordStoreHighScores.jm_getInstance(JR.get(this, :abeClientInformation), p_gameInfo, JR.get(this, :TOP), JR.get(this, :PERSONAL_HIGH_SCORES), JR.get(this, :SCORES), ScoreComparator.jnew(true)))
+            JR.call(p_highScoresResultsListener, :jm_setHighScoresArray, [JR.get(this, :highScoresArray)])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -90,21 +85,15 @@ defmodule BasicHighScoresFactory do
 
 
   def jm_createHighScoresHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HighScoresHelper2.jnew()})
-    end)
+    _ = this
+    HighScoresHelper2.jnew()
   end
 
 
   def jm_loaded(p_index2) when is_integer(p_index2) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index2, p_index2)
-        if (JR.lget(f, :index2) >= 0) do
+      _ = nil
+        if (p_index2 >= 0) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

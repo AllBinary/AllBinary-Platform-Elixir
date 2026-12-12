@@ -5,6 +5,8 @@ defmodule OpenGLObject3dProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -37,10 +39,7 @@ defmodule OpenGLObject3dProcessor do
   def jm_process(this, p_gl, p_object3d) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :object3d, p_object3d)
+      _ = nil
         nil
     end)
   end
@@ -49,11 +48,7 @@ defmodule OpenGLObject3dProcessor do
   def jm_process(this, p_gl, p_object3d, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :object3d, p_object3d)
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end

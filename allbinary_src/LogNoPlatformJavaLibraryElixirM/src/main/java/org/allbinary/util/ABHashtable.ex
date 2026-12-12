@@ -17,6 +17,8 @@ defmodule ABHashtable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: J.Hashtable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,7 @@ defmodule ABHashtable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :initialCapacity, p_initialCapacity)
-        J.Hashtable.jinit(this, JR.lget(f, :initialCapacity))
+        J.Hashtable.jinit(this, p_initialCapacity)
         ABHashtable.jinitfields(this)
     end)
   end

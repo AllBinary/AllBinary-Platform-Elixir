@@ -18,6 +18,8 @@ defmodule ImageArrayAnimationFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -53,16 +55,12 @@ defmodule ImageArrayAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :imageArray, p_imageArray)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :imageArray, JR.lget(f, :imageArray))
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+        JR.put(this, :imageArray, p_imageArray)
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -70,9 +68,7 @@ defmodule ImageArrayAnimationFactory do
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
+      _ = nil
         if ((JR.get(this, :dx) != 0) || (JR.get(this, :dy) != 0)) do
             throw({:jreturn, AdjustedImageArrayAnimation.jnew(JR.get(this, :imageArray), JR.get(this, :dx), JR.get(this, :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
         else
@@ -85,9 +81,7 @@ defmodule ImageArrayAnimationFactory do
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

@@ -18,6 +18,8 @@ defmodule PlayerGameInput do
 
   def jsuper(), do: GameInput
   def jinterfaces(), do: [GameKeyEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onPressGameKeyEvent), do: GameKeyEvent
   def jparam_type(:jm_onDownGameKeyEvent), do: GameKeyEvent
   def jparam_type(:jm_onDownKeyEvent), do: GameKeyEvent
@@ -55,12 +57,9 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameKeyEventList, p_gameKeyEventList)
-      JR.lset(f, :removalGameKeyEventList, p_removalGameKeyEventList)
-      JR.lset(f, :playerInputId, p_playerInputId)
-        GameInput.jinit(this, JR.lget(f, :gameKeyEventList), JR.lget(f, :removalGameKeyEventList))
+        GameInput.jinit(this, p_gameKeyEventList, p_removalGameKeyEventList)
         PlayerGameInput.jinitfields(this)
-        JR.put(this, :playerInputId, JR.lget(f, :playerInputId))
+        JR.put(this, :playerInputId, p_playerInputId)
     end)
   end
 
@@ -68,11 +67,9 @@ defmodule PlayerGameInput do
   def jm_onPressGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        JR.call(this, :jm_add, [JR.lget(f, :gameKeyEvent)])
-        JR.call(this, :jm_addForRemoval, [JR.lget(f, :gameKeyEvent)])
+      _ = nil
+        JR.call(this, :jm_add, [p_gameKeyEvent])
+        JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
     end)
   end
 
@@ -80,10 +77,8 @@ defmodule PlayerGameInput do
   def jm_onDownGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        JR.call(this, :jm_add, [JR.lget(f, :gameKeyEvent)])
+      _ = nil
+        JR.call(this, :jm_add, [p_gameKeyEvent])
     end)
   end
 
@@ -91,11 +86,9 @@ defmodule PlayerGameInput do
   def jm_onDownKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        JR.call(this, :jm_add, [JR.lget(f, :gameKeyEvent)])
-        JR.call(this, :jm_addForRemoval, [JR.lget(f, :gameKeyEvent)])
+      _ = nil
+        JR.call(this, :jm_add, [p_gameKeyEvent])
+        JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
     end)
   end
 
@@ -103,10 +96,8 @@ defmodule PlayerGameInput do
   def jm_onDownKey(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_append, [JR.call(JR.lget(f, :gameKeyEvent), :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ON_DOWN_GAME_KEY))
+      _ = nil
+        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_append, [JR.call(p_gameKeyEvent, :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ON_DOWN_GAME_KEY))
     end)
   end
 
@@ -114,10 +105,8 @@ defmodule PlayerGameInput do
   def jm_onUpGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        JR.call(this, :jm_addForRemoval, [JR.lget(f, :gameKeyEvent)])
+      _ = nil
+        JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
     end)
   end
 
@@ -125,9 +114,7 @@ defmodule PlayerGameInput do
   def jm_onUpKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -136,21 +123,15 @@ defmodule PlayerGameInput do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
 
 
   def jm_getPlayerInputId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :playerInputId)})
-    end)
+    _ = this
+    JR.get(this, :playerInputId)
   end
 end
 

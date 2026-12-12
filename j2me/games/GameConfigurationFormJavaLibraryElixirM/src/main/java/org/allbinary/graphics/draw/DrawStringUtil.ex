@@ -17,6 +17,9 @@ defmodule DrawStringUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStringUtil.jnew() end)
@@ -51,11 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStrin
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DrawStringUtil.jstatic_instance()})
-    end)
+    DrawStringUtil.jstatic_instance()
   end
 
 
@@ -64,19 +63,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStrin
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :offset, p_offset)
-      JR.lset(f, :length, p_length)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.lset(f, :width, (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_substringWidth, [JR.lget(f, :string), JR.lget(f, :offset), JR.lget(f, :length)]), 1)))
+        l_width = (Bitwise.bsr(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_substringWidth, [p_string, p_offset, p_length]), 1))
         try do
-            JR.call(JR.lget(f, :graphics), :jm_drawSubstring, [JR.lget(f, :string), JR.lget(f, :offset), JR.lget(f, :length), JR.int32(JR.lget(f, :x) - JR.lget(f, :width)), JR.lget(f, :y), JR.get(this, :anchor)])
+            JR.call(p_graphics, :jm_drawSubstring, [p_string, p_offset, p_length, JR.int32(p_x - l_width), p_y, JR.get(this, :anchor)])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Exception: stringLength: "]), :jm_appendint, [byte_size(JR.lget(f, :string))]), :jm_append, [" offset: "]), :jm_appendint, [JR.lget(f, :offset)]), :jm_append, [" currentLength: "]), :jm_appendint, [JR.lget(f, :length)]), :jm_toString, []), this, "drawCenterString")
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Exception: stringLength: "]), :jm_appendint, [JR.string_length(p_string)]), :jm_append, [" offset: "]), :jm_appendint, [p_offset]), :jm_append, [" currentLength: "]), :jm_appendint, [p_length]), :jm_toString, []), this, "drawCenterString")
         end
     end)
   end
@@ -87,45 +80,42 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DrawStrin
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :stringArray, p_stringArray)
-      JR.lset(f, :maxWidth, p_maxWidth)
-      JR.lset(f, :charHeight, p_charHeight)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
         JR.lset(f, :extraLines, 0)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :stringArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :string, JR.aget(JR.lget(f, :stringArray), JR.lget(f, :index)))
-            if (JR.lget(f, :string) != JR.get(this, :EMPTY_STRING)) do
-                JR.lset(f, :width, JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.lget(f, :string)]))
+        (jloop_n66618 = fn jloop_n66618, l_index ->
+          if (l_index < JR.alength(p_stringArray)) do
+            l_string = JR.aget(p_stringArray, l_index)
+            if (l_string != JR.get(this, :EMPTY_STRING)) do
+                l_width = JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [l_string])
                 JR.lset(f, :minTotalLines, 1)
-                if (JR.lget(f, :width) > JR.lget(f, :maxWidth)) do
-                    JR.lset(f, :minTotalLines, JR.int32((div(JR.lget(f, :width), JR.lget(f, :maxWidth))) + 1))
+                if (l_width > p_maxWidth) do
+                    JR.lset(f, :minTotalLines, JR.int32((div(l_width, p_maxWidth)) + 1))
                 end
-                JR.lset(f, :linePortion, div(byte_size(JR.lget(f, :string)), JR.lget(f, :minTotalLines)))
+                l_linePortion = div(JR.string_length(l_string), JR.lget(f, :minTotalLines))
                 JR.lset(f, :offset, 0)
-                JR.lset(f, :currentLength, JR.lget(f, :linePortion))
-                JR.lset(f, :size, byte_size(JR.lget(f, :string)))
-                JR.jwhile(fn -> (JR.lget(f, :offset) < JR.lget(f, :size)) end, fn ->
-                    if (JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength)) > JR.lget(f, :size)) do
-                        JR.lset(f, :currentLength, JR.int32(JR.lget(f, :size) - JR.lget(f, :offset)))
+                JR.lset(f, :currentLength, l_linePortion)
+                l_size = JR.string_length(l_string)
+                JR.jwhile(fn -> (JR.lget(f, :offset) < l_size) end, fn ->
+                    if (JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength)) > l_size) do
+                        JR.lset(f, :currentLength, JR.int32(l_size - JR.lget(f, :offset)))
                     end
-                    if (JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength)) != JR.lget(f, :size)) do
-                        JR.jwhile(fn -> ((JR.lget(f, :currentLength) > 0) && (JR.call(JR.aget(JR.lget(f, :stringArray), JR.lget(f, :index)), :jm_charAt, [JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength))]) != ?\s)) end, fn ->
+                    if (JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength)) != l_size) do
+                        JR.jwhile(fn -> ((JR.lget(f, :currentLength) > 0) && (JR.call(JR.aget(p_stringArray, l_index), :jm_charAt, [JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength))]) != ?\s)) end, fn ->
                             JR.lpostinc(f, :currentLength, -1)
                         end)
                         if (JR.lget(f, :currentLength) <= 4) do
-                            JR.lset(f, :currentLength, JR.lget(f, :linePortion))
+                            JR.lset(f, :currentLength, l_linePortion)
                         end
                     end
-                    JR.call(this, :jm_drawCenterString, [JR.lget(f, :graphics), JR.lget(f, :string), JR.lget(f, :offset), JR.lget(f, :currentLength), JR.lget(f, :x), JR.int32(JR.lget(f, :y) + (JR.int32((JR.int32(JR.lget(f, :index) + JR.lpostinc(f, :extraLines, 1))) * JR.lget(f, :charHeight))))])
+                    JR.call(this, :jm_drawCenterString, [p_graphics, l_string, JR.lget(f, :offset), JR.lget(f, :currentLength), p_x, JR.int32(p_y + (JR.int32((JR.int32(l_index + JR.lpostinc(f, :extraLines, 1))) * p_charHeight)))])
                     JR.lset(f, :offset, JR.int32(JR.lget(f, :offset) + JR.lget(f, :currentLength)))
-                    JR.lset(f, :currentLength, JR.lget(f, :linePortion))
+                    JR.lset(f, :currentLength, l_linePortion)
                 end)
                 JR.lpostinc(f, :extraLines, -1)
             end
-        end)
+            jloop_n66618.(jloop_n66618, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66618.(jloop_n66618, 0))
     end)
   end
 end

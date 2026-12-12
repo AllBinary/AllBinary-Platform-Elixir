@@ -17,6 +17,8 @@ defmodule HudGraphicsPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setPoint), do: GPoint
   def jparam_type(_), do: nil
 
@@ -50,54 +52,40 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :point, p_point)
-      JR.lset(f, :anchor, p_anchor)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setAnchor, [JR.lget(f, :anchor)])
-        JR.call(this, :jm_setPoint, [JR.lget(f, :point)])
+        JR.call(this, :jm_setAnchor, [p_anchor])
+        JR.call(this, :jm_setPoint, [p_point])
     end)
   end
 
 
   def jm_getAnchor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :anchor)})
-    end)
+    _ = this
+    JR.get(this, :anchor)
   end
 
 
   def jm_setAnchor(this, p_anchor) when is_integer(p_anchor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anchor, p_anchor)
-        JR.put(this, :anchor, JR.lget(f, :anchor))
+      _ = nil
+        JR.put(this, :anchor, p_anchor)
     end)
   end
 
 
   def jm_getPoint(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :point)})
-    end)
+    _ = this
+    JR.get(this, :point)
   end
 
 
   def jm_setPoint(this, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :point, p_point)
-        JR.put(this, :point, JR.lget(f, :point))
+      _ = nil
+        JR.put(this, :point, p_point)
     end)
   end
 end

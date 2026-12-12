@@ -17,6 +17,9 @@ defmodule AngleInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
@@ -42,12 +45,7 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
 
 
   def jm_getInstance(p_angleIncrement) when is_integer(p_angleIncrement) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angleIncrement, p_angleIncrement)
-        throw({:jreturn, AngleInfo.jnew(JR.call(AngleIncrementInfoFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :angleIncrement)]))})
-    end)
+    AngleInfo.jnew(JR.call(AngleIncrementInfoFactory.jm_getInstance(), :jm_getAt, [p_angleIncrement]))
   end
 
 
@@ -61,10 +59,9 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :angleIncrementInfo, p_angleIncrementInfo)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :angleIncrementInfo, JR.lget(f, :angleIncrementInfo))
+        JR.put(this, :angleIncrementInfo, p_angleIncrementInfo)
     end)
   end
 
@@ -72,57 +69,44 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
   def jm_adjustAngle(this, p_frame) when is_integer(p_frame) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :frame, p_frame)
-        JR.lset(f, :newAngle, ((JR.call(JR.get(this, :angleIncrementInfo), :jm_getAngleIncrement, []) * JR.lget(f, :frame)) - 90))
-        JR.call(this, :jm_setAngle, [JR.int16(JR.call(JR.get(this, :frameUtil), :jm_adjustAngleToFrameAngle, [JR.lget(f, :newAngle)]))])
+      _ = nil
+        l_newAngle = ((JR.call(JR.get(this, :angleIncrementInfo), :jm_getAngleIncrement, []) * p_frame) - 90)
+        JR.call(this, :jm_setAngle, [JR.int16(JR.call(JR.get(this, :frameUtil), :jm_adjustAngleToFrameAngle, [l_newAngle]))])
     end)
   end
 
 
   def jm_getAngle(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :angle)})
-    end)
+    _ = this
+    JR.get(this, :angle)
   end
 
 
   def jm_setAngle(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.put(this, :angle, JR.lget(f, :angle))
+      _ = nil
+        JR.put(this, :angle, p_angle)
     end)
   end
 
 
   def jm_getAngleIncrementInfo(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :angleIncrementInfo)})
-    end)
+    _ = this
+    JR.get(this, :angleIncrementInfo)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [AngleInfo.jstatic_ANGLE()])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.get(this, :angle)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getAngleIncrementInfo, [])])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [AngleInfo.jstatic_ANGLE()])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :angle)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getAngleIncrementInfo, [])])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

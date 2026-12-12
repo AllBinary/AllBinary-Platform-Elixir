@@ -18,6 +18,9 @@ defmodule NullTickable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [TickableInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processTick), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -51,32 +54,22 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullTic
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullTickable.jstatic_SINGLETON()})
-    end)
+    NullTickable.jstatic_SINGLETON()
   end
 
 
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :NAME)})
-    end)
+    _ = this
+    JR.get(this, :NAME)
   end
 end
 

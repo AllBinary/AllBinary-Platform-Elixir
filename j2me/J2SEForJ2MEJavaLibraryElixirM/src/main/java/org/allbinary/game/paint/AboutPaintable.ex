@@ -19,6 +19,9 @@ defmodule AboutPaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -60,13 +63,7 @@ defmodule AboutPaintable do
 
 
   def jm_getInstance(p_info, p_developers) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :info, p_info)
-      JR.lset(f, :developers, p_developers)
-        throw({:jreturn, AboutPaintable.jnew(JR.lget(f, :info), JR.lget(f, :developers))})
-    end)
+    AboutPaintable.jnew(p_info, p_developers)
   end
 
 
@@ -80,13 +77,11 @@ defmodule AboutPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :info, p_info)
-      JR.lset(f, :developers, p_developers)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :info, JR.lget(f, :info))
+        JR.put(this, :info, p_info)
         JR.put(this, :infoBeginWidth, JR.anew(JR.alength(JR.get(this, :info)), 0, "I"))
-        JR.put(this, :developers, JR.lget(f, :developers))
+        JR.put(this, :developers, p_developers)
         JR.put(this, :developersBeginWidth, JR.anew(JR.alength(JR.get(this, :developers)), 0, "I"))
     end)
   end
@@ -95,56 +90,60 @@ defmodule AboutPaintable do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :charHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
-        JR.put(this, :aboutBeginWidth, (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :ABOUT)]), 1)))
-        JR.lset(f, :infoSize, JR.alength(JR.get(this, :info)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :infoSize)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :infoBeginWidth), JR.lget(f, :index), (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.aget(JR.get(this, :info), JR.lget(f, :index))]), 1)))
-        end)
-        JR.lset(f, :size, JR.alength(JR.get(this, :developers)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :developersBeginWidth), JR.lget(f, :index), (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.aget(JR.get(this, :developers), JR.lget(f, :index))]), 1)))
-        end)
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :charHeight, JR.call(l_font, :jm_getHeight, []))
+        JR.put(this, :aboutBeginWidth, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.get(this, :ABOUT)]), 1)))
+        l_infoSize = JR.alength(JR.get(this, :info))
+        (jloop_n66860 = fn jloop_n66860, l_index ->
+          if (l_index < l_infoSize) do
+            JR.aset(JR.get(this, :infoBeginWidth), l_index, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.aget(JR.get(this, :info), l_index)]), 1)))
+            jloop_n66860.(jloop_n66860, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66860.(jloop_n66860, 0))
+        l_size = JR.alength(JR.get(this, :developers))
+        (jloop_n67070 = fn jloop_n67070, l_index ->
+          if (l_index < l_size) do
+            JR.aset(JR.get(this, :developersBeginWidth), l_index, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.aget(JR.get(this, :developers), l_index)]), 1)))
+            jloop_n67070.(jloop_n67070, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67070.(jloop_n67070, 0))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
 
   def jm_getPaintableArrayInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :paintableArray)})
-    end)
+    _ = this
+    JR.get(this, :paintableArray)
   end
 
 
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :halfWidth, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []))
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :ABOUT), JR.int32(JR.lget(f, :halfWidth) - JR.get(this, :aboutBeginWidth)), JR.int32(2 * JR.get(this, :charHeight)), JR.get(this, :anchor)])
-        JR.lset(f, :infoSize, JR.alength(JR.get(this, :info)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :infoSize)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.aget(JR.get(this, :info), JR.lget(f, :index)), JR.int32(JR.lget(f, :halfWidth) - JR.aget(JR.get(this, :infoBeginWidth), JR.lget(f, :index))), JR.int32((JR.int32(4 + JR.lget(f, :index))) * JR.get(this, :charHeight)), JR.get(this, :anchor)])
-        end)
-        JR.lset(f, :size, JR.alength(JR.get(this, :developers)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.aget(JR.get(this, :developers), JR.lget(f, :index)), JR.int32(JR.lget(f, :halfWidth) - JR.aget(JR.get(this, :developersBeginWidth), JR.lget(f, :index))), JR.int32((JR.int32(JR.int32(5 + JR.lget(f, :infoSize)) + JR.lget(f, :index))) * JR.get(this, :charHeight)), JR.get(this, :anchor)])
-        end)
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        l_halfWidth = JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, [])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :ABOUT), JR.int32(l_halfWidth - JR.get(this, :aboutBeginWidth)), JR.int32(2 * JR.get(this, :charHeight)), JR.get(this, :anchor)])
+        l_infoSize = JR.alength(JR.get(this, :info))
+        (jloop_n67601 = fn jloop_n67601, l_index ->
+          if (l_index < l_infoSize) do
+            JR.call(p_graphics, :jm_drawString, [JR.aget(JR.get(this, :info), l_index), JR.int32(l_halfWidth - JR.aget(JR.get(this, :infoBeginWidth), l_index)), JR.int32((JR.int32(4 + l_index)) * JR.get(this, :charHeight)), JR.get(this, :anchor)])
+            jloop_n67601.(jloop_n67601, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67601.(jloop_n67601, 0))
+        l_size = JR.alength(JR.get(this, :developers))
+        (jloop_n67854 = fn jloop_n67854, l_index ->
+          if (l_index < l_size) do
+            JR.call(p_graphics, :jm_drawString, [JR.aget(JR.get(this, :developers), l_index), JR.int32(l_halfWidth - JR.aget(JR.get(this, :developersBeginWidth), l_index)), JR.int32((JR.int32(JR.int32(5 + l_infoSize) + l_index)) * JR.get(this, :charHeight)), JR.get(this, :anchor)])
+            jloop_n67854.(jloop_n67854, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67854.(jloop_n67854, 0))
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule ArtificialIntelligenceInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [IdentifierInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule ArtificialIntelligenceInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
       throw({:jexception, JR.exception("AbstractMethodError", "processAI")})
     end)
   end

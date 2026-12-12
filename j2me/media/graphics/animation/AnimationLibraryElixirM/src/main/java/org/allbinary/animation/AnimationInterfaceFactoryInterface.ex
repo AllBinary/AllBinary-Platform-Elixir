@@ -18,6 +18,8 @@ defmodule AnimationInterfaceFactoryInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule AnimationInterfaceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :instanceId, p_instanceId)
       throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
     end)
   end
@@ -39,7 +40,6 @@ defmodule AnimationInterfaceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
       throw({:jexception, JR.exception("AbstractMethodError", "setInitialScale")})
     end)
   end

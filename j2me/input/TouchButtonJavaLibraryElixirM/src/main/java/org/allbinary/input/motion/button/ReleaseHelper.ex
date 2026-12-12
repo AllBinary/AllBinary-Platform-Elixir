@@ -17,6 +17,8 @@ defmodule ReleaseHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,9 @@ defmodule ReleaseHelper do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :touchButtonRecognizer, p_touchButtonRecognizer)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :touchButtonRecognizer, JR.lget(f, :touchButtonRecognizer))
+        JR.put(this, :touchButtonRecognizer, p_touchButtonRecognizer)
     end)
   end
 
@@ -58,18 +59,19 @@ defmodule ReleaseHelper do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :touchButtonInput, p_touchButtonInput)
-      JR.lset(f, :deviceId, p_deviceId)
         JR.lset(f, :nextTouchButtonInput, nil)
         JR.lset(f, :gameKeyEvent, nil)
-        JR.lset(f, :index, JR.int32(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :nextTouchButtonInput, JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_get, [JR.lget(f, :index)]))
+        (jloop_n65826 = fn jloop_n65826, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :nextTouchButtonInput, JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_get, [l_index]))
             JR.lset(f, :gameKeyEvent, JR.call(JR.lget(f, :nextTouchButtonInput), :jm_getGameKeyEvent, []))
             JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :upGameKeyEventHandler), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
-            JR.call(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :upGameKeyEventHandler), :jm_getInstanceForDevice, [JR.lget(f, :deviceId)]), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
-            JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_removeAt, [JR.lget(f, :index)])
-        end)
+            JR.call(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :upGameKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+            JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_removeAt, [l_index])
+            jloop_n65826.(jloop_n65826, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n65826.(jloop_n65826, JR.int32(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_size, []) - 1)))
     end)
   end
 end

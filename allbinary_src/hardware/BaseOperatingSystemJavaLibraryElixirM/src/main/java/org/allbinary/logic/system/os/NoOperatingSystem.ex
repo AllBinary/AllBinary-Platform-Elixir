@@ -17,6 +17,8 @@ defmodule NoOperatingSystem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GenericOperatingSystem
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NO_OPERATING_SYSTEM(), do: JR.static_get(__MODULE__, :NO_OPERATING_SYSTEM, fn -> GenericOperatingSystem.jnew() end)

@@ -18,6 +18,8 @@ defmodule LayerManagerEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onCreateLayerManagerEvent), do: LayerManagerEvent
   def jparam_type(:jm_onDeleteLayerManagerEvent), do: LayerManagerEvent
   def jparam_type(_), do: nil
@@ -29,7 +31,6 @@ defmodule LayerManagerEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onCreateLayerManagerEvent")})
     end)
   end
@@ -40,7 +41,6 @@ defmodule LayerManagerEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onDeleteLayerManagerEvent")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule SpinnerAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -48,12 +50,9 @@ defmodule SpinnerAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         SpinnerAI.jinitfields(this)
-        JR.put(this, :direction, JR.lget(f, :direction))
+        JR.put(this, :direction, p_direction)
     end)
   end
 
@@ -61,9 +60,7 @@ defmodule SpinnerAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         if JR.get(this, :isEven) do
             JR.scall(BasicAI, :jm_processKeyAI, [this, JR.aget(JR.get(this, :direction), 0)])
             JR.put(this, :isEven, false)

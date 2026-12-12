@@ -18,6 +18,8 @@ defmodule VectorAnimationInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [IndexedAnimationInterface, ColorCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -27,7 +29,6 @@ defmodule VectorAnimationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :frame, p_frame)
       throw({:jexception, JR.exception("AbstractMethodError", "getPoints")})
     end)
   end

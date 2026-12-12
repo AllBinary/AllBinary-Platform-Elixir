@@ -17,6 +17,8 @@ defmodule CollidableAlwaysPickupNeverCollideBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CollidableNeverCollideBehavior
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getCollisionTypeWith), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -51,13 +53,8 @@ defmodule CollidableAlwaysPickupNeverCollideBehavior do
 
 
   def jm_getCollisionTypeWith(this, p_layerInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        throw({:jreturn, JR.get(CollisionTypeFactory.jm_getInstance(), :PICKUP)})
-    end)
+    _ = this
+    JR.get(CollisionTypeFactory.jm_getInstance(), :PICKUP)
   end
 end
 

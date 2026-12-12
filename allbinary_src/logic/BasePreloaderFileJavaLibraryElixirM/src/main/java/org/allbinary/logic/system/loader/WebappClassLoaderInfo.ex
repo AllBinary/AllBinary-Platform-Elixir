@@ -17,6 +17,10 @@ defmodule WebappClassLoaderInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_setLoader, 1), do: true
+  def jstatic_method?(:jm_getLoader, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_classLoader(), do: JR.static_get(__MODULE__, :classLoader, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -54,20 +58,14 @@ def jstatic_classLoader(), do: JR.static_get(__MODULE__, :classLoader, fn -> JR.
 
   def jm_setLoader(p_classLoader) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :classLoader, p_classLoader)
-        WebappClassLoaderInfo.jstatic_set_classLoader(JR.lget(f, :classLoader))
+      _ = nil
+        WebappClassLoaderInfo.jstatic_set_classLoader(p_classLoader)
     end)
   end
 
 
   def jm_getLoader() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, WebappClassLoaderInfo.jstatic_classLoader()})
-    end)
+    WebappClassLoaderInfo.jstatic_classLoader()
   end
 end
 

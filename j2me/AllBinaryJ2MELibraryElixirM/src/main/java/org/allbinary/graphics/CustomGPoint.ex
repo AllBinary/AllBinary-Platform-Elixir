@@ -17,6 +17,10 @@ defmodule CustomGPoint do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: GPoint
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(:jm_getInstance3, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POINT, fn -> CustomGPoint.jnew(0, 0, 0) end)
@@ -42,23 +46,12 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
 
 
   def jm_getInstance(p_point) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :point, p_point)
-        throw({:jreturn, CustomGPoint.jnew(JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(JR.lget(f, :point), :jm_getZ, []))})
-    end)
+    CustomGPoint.jnew(JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, []), JR.call(p_point, :jm_getZ, []))
   end
 
 
   def jm_getInstance3(p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        throw({:jreturn, CustomGPoint.jnew(JR.lget(f, :x), JR.lget(f, :y), 3)})
-    end)
+    CustomGPoint.jnew(p_x, p_y, 3)
   end
 
   def jm_getInstance3(a1, a2), do: JR.scall(GPoint, :jm_getInstance3, [a1, a2])
@@ -74,10 +67,7 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        GPoint.jinit(this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z))
+        GPoint.jinit(this, p_x, p_y, p_z)
         CustomGPoint.jinitfields(this)
     end)
   end
@@ -86,10 +76,8 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
   def jm_setX(this, p_x) when is_integer(p_x) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-        JR.put(this, :cx, JR.lget(f, :x))
+      _ = nil
+        JR.put(this, :cx, p_x)
     end)
   end
 
@@ -97,22 +85,16 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :cx)})
-    end)
+    _ = this
+    JR.get(this, :cx)
   end
 
 
   def jm_setY(this, p_y) when is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :y, p_y)
-        JR.put(this, :cy, JR.lget(f, :y))
+      _ = nil
+        JR.put(this, :cy, p_y)
     end)
   end
 
@@ -120,22 +102,16 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :cy)})
-    end)
+    _ = this
+    JR.get(this, :cy)
   end
 
 
   def jm_setZ(this, p_z) when is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :z, p_z)
-        JR.put(this, :cz, JR.lget(f, :z))
+      _ = nil
+        JR.put(this, :cz, p_z)
     end)
   end
 
@@ -143,12 +119,8 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :cz)})
-    end)
+    _ = this
+    JR.get(this, :cz)
   end
 end
 

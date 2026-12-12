@@ -17,6 +17,8 @@ defmodule PlatformBitmapBaseFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_createBitmap), do: MidpImage
   def jparam_type(_), do: nil
 
@@ -48,13 +50,8 @@ def jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), do: JR.static_get(__MODULE__, :
 
 
   def jm_createBitmap(this, p_image) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, PlatformBitmapBase.jstatic_NULL_PLATFORM_BITMAP_BASE()})
-    end)
+    _ = this
+    PlatformBitmapBase.jstatic_NULL_PLATFORM_BITMAP_BASE()
   end
 end
 

@@ -17,6 +17,8 @@ defmodule HighScore do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setName), do: String
   def jparam_type(_), do: nil
 
@@ -54,92 +56,65 @@ defmodule HighScore do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :gameInfo, p_gameInfo)
-      JR.lset(f, :score, p_score)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :id, JR.lget(f, :id))
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :gameInfo, JR.lget(f, :gameInfo))
-        JR.put(this, :score, JR.lget(f, :score))
+        JR.put(this, :id, p_id)
+        JR.put(this, :name, p_name)
+        JR.put(this, :gameInfo, p_gameInfo)
+        JR.put(this, :score, p_score)
         JR.put(this, :scoreString, JR.str(JR.get(this, :score)))
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_getScore(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :score)})
-    end)
+    _ = this
+    JR.get(this, :score)
   end
 
 
   def jm_getAsBytes(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :byteArrayOutputStream, J.ByteArrayOutputStream.jnew())
-        JR.lset(f, :outputStream, DataOutputStream.jnew(JR.lget(f, :byteArrayOutputStream)))
-        JR.call(JR.lget(f, :outputStream), :jm_writeUTF, [JR.call(this, :jm_getName, [])])
-        JR.call(JR.lget(f, :outputStream), :jm_writeLong, [JR.call(this, :jm_getScore, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :byteArrayOutputStream), :jm_toByteArray, [])})
+      _ = nil
+        l_byteArrayOutputStream = J.ByteArrayOutputStream.jnew()
+        l_outputStream = DataOutputStream.jnew(l_byteArrayOutputStream)
+        JR.call(l_outputStream, :jm_writeUTF, [JR.call(this, :jm_getName, [])])
+        JR.call(l_outputStream, :jm_writeLong, [JR.call(this, :jm_getScore, [])])
+        throw({:jreturn, JR.call(l_byteArrayOutputStream, :jm_toByteArray, [])})
     end)
   end
 
 
   def jm_getGameInfo(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameInfo)})
-    end)
+    _ = this
+    JR.get(this, :gameInfo)
   end
 
 
   def jm_getScoreString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :scoreString)})
-    end)
+    _ = this
+    JR.get(this, :scoreString)
   end
 
 
   def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.put(this, :name, JR.lget(f, :name))
+      _ = nil
+        JR.put(this, :name, p_name)
     end)
   end
 
@@ -147,10 +122,9 @@ defmodule HighScore do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :name)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COLON)]), :jm_appendlong, [JR.get(this, :score)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :FORWARD_SLASH)]), :jm_append, [JR.get(this, :scoreString)]), :jm_toString, [])})
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :name)]), :jm_append, [JR.get(l_commonSeps, :COLON)]), :jm_appendlong, [JR.get(this, :score)]), :jm_append, [JR.get(l_commonSeps, :FORWARD_SLASH)]), :jm_append, [JR.get(this, :scoreString)]), :jm_toString, [])})
     end)
   end
 end

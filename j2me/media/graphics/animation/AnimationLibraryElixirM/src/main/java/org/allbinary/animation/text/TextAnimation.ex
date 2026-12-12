@@ -18,6 +18,8 @@ defmodule TextAnimation do
 
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_setText), do: String
   def jparam_type(_), do: nil
@@ -60,11 +62,9 @@ defmodule TextAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
+        IndexedAnimation.jinit(this, p_animationBehavior)
         TextAnimation.jinitfields(this)
-        JR.call(this, :jm_setText, [JR.lget(f, :text)])
+        JR.call(this, :jm_setText, [p_text])
     end)
   end
 
@@ -72,13 +72,11 @@ defmodule TextAnimation do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :fontHeight, JR.call(JR.lget(f, :font), :jm_getHeight, []))
-        JR.lset(f, :adjustedFontHeight, JR.int32(JR.d2i(-(((JR.get(this, :fontHeight) * 1.0) * 2.00)))))
-        JR.put(this, :offsetY, (if JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []), do: JR.lget(f, :adjustedFontHeight), else: 0))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
+        l_adjustedFontHeight = JR.int32(JR.d2i(-(((JR.get(this, :fontHeight) * 1.0) * 2.00))))
+        JR.put(this, :offsetY, (if JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []), do: l_adjustedFontHeight, else: 0))
         JR.call(JR.get(this, :textChangeListener), :jm_onMeasure, [])
         JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
@@ -89,8 +87,7 @@ defmodule TextAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -99,13 +96,9 @@ defmodule TextAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.call(this, :jm_paintXYNoUpdate, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.call(this, :jm_paintXYNoUpdate, [p_graphics, p_x, p_y])
     end)
   end
 
@@ -115,17 +108,16 @@ defmodule TextAnimation do
   def jm_paintXYNoUpdate(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
-        JR.lset(f, :size, JR.alength(JR.get(this, :textArrayP)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.aget(JR.get(this, :textArrayP), JR.lget(f, :index)), JR.lget(f, :x), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :offsetY)) + (JR.int32(JR.lget(f, :index) * JR.get(this, :fontHeight)))), JR.get(this, :anchor)])
-        end)
+      _ = nil
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.call(this, :jm_getBasicColorP, []), JR.call(this, :jm_getColor, [])])
+        l_size = JR.alength(JR.get(this, :textArrayP))
+        (jloop_n67099 = fn jloop_n67099, l_index ->
+          if (l_index < l_size) do
+            JR.call(p_graphics, :jm_drawString, [JR.aget(JR.get(this, :textArrayP), l_index), p_x, JR.int32(JR.int32(p_y + JR.get(this, :offsetY)) + (JR.int32(l_index * JR.get(this, :fontHeight)))), JR.get(this, :anchor)])
+            jloop_n67099.(jloop_n67099, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67099.(jloop_n67099, 0))
     end)
   end
 
@@ -135,12 +127,9 @@ defmodule TextAnimation do
   def jm_setTextWithOnMeasure(this, p_text, p_textChangeListener) when (is_binary(p_text) or is_nil(p_text)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :text, p_text)
-      JR.lset(f, :textChangeListener, p_textChangeListener)
-        JR.call(this, :jm_setText, [JR.lget(f, :text)])
-        JR.put(this, :textChangeListener, JR.lget(f, :textChangeListener))
+      _ = nil
+        JR.call(this, :jm_setText, [p_text])
+        JR.put(this, :textChangeListener, p_textChangeListener)
     end)
   end
 
@@ -152,34 +141,36 @@ defmodule TextAnimation do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :text, p_text)
-        JR.lset(f, :list, BasicArrayListD.jnew())
-        if (byte_size(JR.lget(f, :text)) > 0) do
+        l_list = BasicArrayListD.jnew()
+        if (JR.string_length(p_text) > 0) do
             JR.lset(f, :index, 0)
             JR.lset(f, :startIndex, 0)
             JR.lset(f, :endIndex, 0)
             JR.jwhile(fn -> (JR.lget(f, :index) >= 0) end, fn ->
                 JR.lset(f, :startIndex, JR.lget(f, :index))
-                JR.lset(f, :index, JR.index_of(JR.lget(f, :text), ?\n))
+                JR.lset(f, :index, JR.index_of(p_text, ?\n))
                 JR.lset(f, :endIndex, JR.lget(f, :index))
                 if (JR.lget(f, :index) < 0) do
-                    JR.lset(f, :endIndex, byte_size(JR.lget(f, :text)))
+                    JR.lset(f, :endIndex, JR.string_length(p_text))
                 end
-                JR.call(JR.lget(f, :list), :jm_add, [JR.substring(JR.lget(f, :text), JR.lget(f, :startIndex), JR.lget(f, :endIndex))])
+                JR.call(l_list, :jm_add, [JR.substring(p_text, JR.lget(f, :startIndex), JR.lget(f, :endIndex))])
                 if (JR.lget(f, :index) < 0) do
                     throw(:jbreak)
                 end
                 JR.lpostinc(f, :index, 1)
             end)
         end
-        if (JR.call(JR.lget(f, :list), :jm_size, []) > 0) do
-            JR.lset(f, :textArray, JR.anew(JR.call(JR.lget(f, :list), :jm_size, []), nil))
-            JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.aset(JR.lget(f, :textArray), JR.lget(f, :index), JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            end)
-            JR.put(this, :textArrayP, JR.lget(f, :textArray))
+        if (JR.call(l_list, :jm_size, []) > 0) do
+            l_textArray = JR.anew(JR.call(l_list, :jm_size, []), nil)
+            l_size = JR.call(l_list, :jm_size, [])
+            (jloop_n68173 = fn jloop_n68173, l_index ->
+              if (l_index < l_size) do
+                JR.aset(l_textArray, l_index, JR.call(l_list, :jm_get, [l_index]))
+                jloop_n68173.(jloop_n68173, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n68173.(jloop_n68173, 0))
+            JR.put(this, :textArrayP, l_textArray)
         else
             JR.put(this, :textArrayP, JR.get(StringUtil.jm_getInstance(), :ONE_EMPTY_STRING_ARRAY))
         end
@@ -191,22 +182,14 @@ defmodule TextAnimation do
 
 
   def jm_getTextArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :textArrayP)})
-    end)
+    _ = this
+    JR.get(this, :textArrayP)
   end
 
 
   def jm_getFontHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :fontHeight)})
-    end)
+    _ = this
+    JR.get(this, :fontHeight)
   end
 end
 

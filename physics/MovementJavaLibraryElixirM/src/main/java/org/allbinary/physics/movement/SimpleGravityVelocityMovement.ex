@@ -17,6 +17,8 @@ defmodule SimpleGravityVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicConstantVelocityMovement
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -46,8 +48,7 @@ defmodule SimpleGravityVelocityMovement do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-        BasicConstantVelocityMovement.jinit(this, JR.lget(f, :speedBasicDecimal), VelocityProperties.jnew(JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, [])), JR.int32(JR.call(JR.lget(f, :speedBasicDecimal), :jm_getUnscaled, []))))
+        BasicConstantVelocityMovement.jinit(this, p_speedBasicDecimal, VelocityProperties.jnew(JR.int32(JR.call(p_speedBasicDecimal, :jm_getUnscaled, [])), JR.int32(JR.call(p_speedBasicDecimal, :jm_getUnscaled, []))))
         SimpleGravityVelocityMovement.jinitfields(this)
     end)
   end
@@ -56,11 +57,9 @@ defmodule SimpleGravityVelocityMovement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
+      _ = nil
         JR.call(JR.get(this, :gravityUtil), :jm_process, [JR.call(this, :jm_getVelocityProperties, []), JR.get(JR.get(this, :gravityUtil), :GAME_GRAVITY_VELOCITY)])
-        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, JR.lget(f, :layer)])
+        JR.scall(BasicConstantVelocityMovement, :jm_process, [this, p_layer])
     end)
   end
 end

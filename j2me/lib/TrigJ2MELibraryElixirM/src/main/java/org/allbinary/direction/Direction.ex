@@ -17,6 +17,9 @@ defmodule Direction do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_directionArray(), do: JR.static_get(__MODULE__, :directionArray, fn -> JR.anew(13, nil) end)
@@ -53,84 +56,58 @@ def jstatic_directionArray(), do: JR.static_get(__MODULE__, :directionArray, fn 
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :otherName, p_otherName)
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :frameFactor, p_frameFactor)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :otherName, JR.lget(f, :otherName))
-        JR.put(this, :value, JR.lget(f, :value))
-        JR.put(this, :frameFactor, JR.lget(f, :frameFactor))
-        JR.aset(Direction.jstatic_directionArray(), JR.lget(f, :value), this)
+        JR.put(this, :name, p_name)
+        JR.put(this, :otherName, p_otherName)
+        JR.put(this, :value, p_value)
+        JR.put(this, :frameFactor, p_frameFactor)
+        JR.aset(Direction.jstatic_directionArray(), p_value, this)
     end)
   end
 
 
   def jm_getInstance(p_direction) when is_integer(p_direction) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :direction, p_direction)
-        throw({:jreturn, JR.aget(Direction.jstatic_directionArray(), JR.lget(f, :direction))})
-    end)
+    JR.aget(Direction.jstatic_directionArray(), p_direction)
   end
 
 
   def jm_getValue(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_getFrameFactor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :frameFactor)})
-    end)
+    _ = this
+    JR.get(this, :frameFactor)
   end
 
 
   def jm_getOtherName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :otherName)})
-    end)
+    _ = this
+    JR.get(this, :otherName)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Direction: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Or: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getOtherName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Value: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :value)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Direction: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Or: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getOtherName, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Value: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :value)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

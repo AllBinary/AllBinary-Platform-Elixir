@@ -17,6 +17,8 @@ defmodule AbeClientInformationInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isSameId), do: String
   def jparam_type(:jm_isLargerOrDifferentServerList), do: BasicArrayList
   def jparam_type(_), do: nil
@@ -98,7 +100,6 @@ defmodule AbeClientInformationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :index, p_index)
       throw({:jexception, JR.exception("AbstractMethodError", "getLicenseServer")})
     end)
   end
@@ -129,7 +130,6 @@ defmodule AbeClientInformationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :alicenseId, p_alicenseId)
       throw({:jexception, JR.exception("AbstractMethodError", "isSameId")})
     end)
   end
@@ -140,7 +140,6 @@ defmodule AbeClientInformationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :vector, p_vector)
       throw({:jexception, JR.exception("AbstractMethodError", "isLargerOrDifferentServerList")})
     end)
   end

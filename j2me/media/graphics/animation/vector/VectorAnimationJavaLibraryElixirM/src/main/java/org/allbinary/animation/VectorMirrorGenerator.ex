@@ -17,6 +17,9 @@ defmodule VectorMirrorGenerator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMirrorGenerator.jnew() end)
@@ -40,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, VectorMirrorGenerator.jstatic_instance()})
-    end)
+    VectorMirrorGenerator.jstatic_instance()
   end
 
 
@@ -79,37 +78,44 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :points, p_points)
-      JR.lset(f, :width, p_width)
         try do
-            JR.lset(f, :pointFactory, PointFactory.jm_getInstance())
+            l_pointFactory = PointFactory.jm_getInstance()
             JR.lset(f, :pointBasicArrayList, nil)
             JR.lset(f, :nextPoints, nil)
             JR.lset(f, :size2, 0)
-            JR.lset(f, :size, JR.alength(JR.lget(f, :points)))
-            JR.lset(f, :pointsBasicArrayList, BasicArrayListS.jnew(JR.lget(f, :size)))
-            JR.lset(f, :frame, 0)
-            JR.jfor(fn -> (JR.lget(f, :frame) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :frame, 1) end, fn ->
-                JR.lset(f, :nextPoints, JR.aget(JR.lget(f, :points), JR.lget(f, :frame)))
+            l_size = JR.alength(p_points)
+            l_pointsBasicArrayList = BasicArrayListS.jnew(l_size)
+            (jloop_n66266 = fn jloop_n66266, l_frame ->
+              if (l_frame < l_size) do
+                JR.lset(f, :nextPoints, JR.aget(p_points, l_frame))
                 JR.lset(f, :size2, JR.alength(JR.lget(f, :nextPoints)))
                 JR.lset(f, :pointBasicArrayList, BasicArrayListS.jnew(JR.lget(f, :size2)))
-                JR.lset(f, :index, 0)
-                JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                    JR.call(JR.lget(f, :pointBasicArrayList), :jm_add, [JR.call(JR.lget(f, :pointFactory), :jm_createXY, [JR.aget(JR.aget(JR.lget(f, :nextPoints), JR.lget(f, :index)), 0), JR.aget(JR.aget(JR.lget(f, :nextPoints), JR.lget(f, :index)), 1)])])
-                end)
-                JR.call(JR.lget(f, :pointsBasicArrayList), :jm_add, [JR.lget(f, :pointBasicArrayList)])
-            end)
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :points))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.call(JR.lget(f, :pointsBasicArrayList), :jm_add, [JR.call(this, :jm_getInstance, [JR.aget(JR.get(JR.lget(f, :pointsBasicArrayList), :objectArray), JR.lget(f, :index)), JR.lget(f, :width)])])
-            end)
-            JR.lset(f, :newPoints, JR.call(JR.get(this, :vectorAnimationUtil), :jm_toAnimationArrayFromListOfPointList, [JR.lget(f, :pointsBasicArrayList)]))
-            throw({:jreturn, JR.lget(f, :newPoints)})
+                (jloop_n66384 = fn jloop_n66384, l_index ->
+                  if (l_index < JR.lget(f, :size2)) do
+                    JR.call(JR.lget(f, :pointBasicArrayList), :jm_add, [JR.call(l_pointFactory, :jm_createXY, [JR.aget(JR.aget(JR.lget(f, :nextPoints), l_index), 0), JR.aget(JR.aget(JR.lget(f, :nextPoints), l_index), 1)])])
+                    jloop_n66384.(jloop_n66384, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n66384.(jloop_n66384, 0))
+                JR.call(l_pointsBasicArrayList, :jm_add, [JR.lget(f, :pointBasicArrayList)])
+                jloop_n66266.(jloop_n66266, JR.int32(l_frame + 1))
+              end
+            end
+            jloop_n66266.(jloop_n66266, 0))
+            (jloop_n66653 = fn jloop_n66653, l_index ->
+              if (l_index < JR.alength(p_points)) do
+                JR.call(l_pointsBasicArrayList, :jm_add, [JR.call(this, :jm_getInstance, [JR.aget(JR.get(l_pointsBasicArrayList, :objectArray), l_index), p_width])])
+                jloop_n66653.(jloop_n66653, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66653.(jloop_n66653, 0))
+            l_newPoints = JR.call(JR.get(this, :vectorAnimationUtil), :jm_toAnimationArrayFromListOfPointList, [l_pointsBasicArrayList])
+            throw({:jreturn, l_newPoints})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
             throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY)})
         end
     end)
@@ -118,14 +124,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorMir
   def jm_getInstance__LBasicArrayList_2I(this, p_pointBasicArrayList, p_width) when is_integer(p_width) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pointBasicArrayList, p_pointBasicArrayList)
-      JR.lset(f, :width, p_width)
-        JR.lset(f, :graphicsPipe, BasicGraphicsPipeline.jnew(JR.lget(f, :pointBasicArrayList)))
-        JR.call(JR.lget(f, :graphicsPipe), :jm_createMatrix, [])
-        JR.call(JR.lget(f, :graphicsPipe), :jm_mirror, [JR.lget(f, :width)])
-        throw({:jreturn, JR.call(JR.lget(f, :graphicsPipe), :jm_getMatrix, [])})
+      _ = nil
+        l_graphicsPipe = BasicGraphicsPipeline.jnew(p_pointBasicArrayList)
+        JR.call(l_graphicsPipe, :jm_createMatrix, [])
+        JR.call(l_graphicsPipe, :jm_mirror, [p_width])
+        throw({:jreturn, JR.call(l_graphicsPipe, :jm_getMatrix, [])})
     end)
   end
 

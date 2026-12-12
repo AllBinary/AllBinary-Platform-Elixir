@@ -18,6 +18,8 @@ defmodule IndexedAnimationInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [SequentialAnimationInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -37,7 +39,6 @@ defmodule IndexedAnimationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :index, p_index)
       throw({:jexception, JR.exception("AbstractMethodError", "setFrame")})
     end)
   end

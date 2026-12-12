@@ -17,6 +17,9 @@ defmodule ChoiceGroupImageFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ChoiceGroupImageFactory.jnew() end)
@@ -75,37 +78,27 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ChoiceGro
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ChoiceGroupImageFactory.jstatic_instance()})
-    end)
+    ChoiceGroupImageFactory.jstatic_instance()
   end
 
 
   def jm_getImageArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :imageArray)})
-    end)
+    _ = this
+    JR.get(this, :imageArray)
   end
 
 
   def jm_init(this, p_imageArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageArray, p_imageArray)
-        JR.put(this, :imgMultiOff, JR.aget(JR.lget(f, :imageArray), 0))
+      _ = nil
+        JR.put(this, :imgMultiOff, JR.aget(p_imageArray, 0))
         JR.aset(JR.get(this, :imageArray), 0, JR.get(this, :imgMultiOff))
-        JR.put(this, :imgMultiOn, JR.aget(JR.lget(f, :imageArray), 1))
+        JR.put(this, :imgMultiOn, JR.aget(p_imageArray, 1))
         JR.aset(JR.get(this, :imageArray), 1, JR.get(this, :imgMultiOn))
-        JR.put(this, :imgRadioOff, JR.aget(JR.lget(f, :imageArray), 2))
+        JR.put(this, :imgRadioOff, JR.aget(p_imageArray, 2))
         JR.aset(JR.get(this, :imageArray), 2, JR.get(this, :imgRadioOff))
-        JR.put(this, :imgRadioOn, JR.aget(JR.lget(f, :imageArray), 3))
+        JR.put(this, :imgRadioOn, JR.aget(p_imageArray, 3))
         JR.aset(JR.get(this, :imageArray), 3, JR.get(this, :imgRadioOn))
     end)
   end

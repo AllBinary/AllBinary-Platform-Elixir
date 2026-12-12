@@ -18,6 +18,8 @@ defmodule Movement do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [MovementInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryGameLayer
   def jparam_type(_), do: nil
 
@@ -55,11 +57,7 @@ defmodule Movement do
   def jm_init(this, p_speedBasicDecimal, p_angle, p_otherAngle) when is_integer(p_angle) and is_integer(p_otherAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :speedBasicDecimal, p_speedBasicDecimal)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :otherAngle, p_otherAngle)
+      _ = nil
         nil
     end)
   end
@@ -68,9 +66,7 @@ defmodule Movement do
   def jm_process(this, p_layer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
+      _ = nil
         nil
     end)
   end
@@ -79,8 +75,7 @@ defmodule Movement do
   def jm_stop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

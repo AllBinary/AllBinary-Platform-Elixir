@@ -17,6 +17,9 @@ defmodule TouchScreenFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setTouchScreenType), do: TouchScreenType
   def jparam_type(_), do: nil
 
@@ -64,121 +67,92 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchSc
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), TouchScreenFactory.jstatic_SINGLETON(), JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), TouchScreenFactory.jstatic_SINGLETON(), JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
         end
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TouchScreenFactory.jstatic_SINGLETON()})
-    end)
+    TouchScreenFactory.jstatic_SINGLETON()
   end
 
 
   def jm_setMultiTouch(this, p_multiTouch) when is_boolean(p_multiTouch) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :multiTouch, p_multiTouch)
-        JR.put(this, :multiTouch, JR.lget(f, :multiTouch))
+      _ = nil
+        JR.put(this, :multiTouch, p_multiTouch)
     end)
   end
 
 
   def jm_isMultiTouch(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :multiTouch)})
-    end)
+    _ = this
+    JR.get(this, :multiTouch)
   end
 
 
   def jm_setTouch(this, p_touch) when is_boolean(p_touch) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touch, p_touch)
-        JR.put(this, :touch, JR.lget(f, :touch))
+      _ = nil
+        JR.put(this, :touch, p_touch)
     end)
   end
 
 
   def jm_isTouch(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :touch)})
-    end)
+    _ = this
+    JR.get(this, :touch)
   end
 
 
   def jm_setMultiTouchDistinct(this, p_multiTouchDistinct) when is_boolean(p_multiTouchDistinct) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :multiTouchDistinct, p_multiTouchDistinct)
-        JR.put(this, :multiTouchDistinct, JR.lget(f, :multiTouchDistinct))
+      _ = nil
+        JR.put(this, :multiTouchDistinct, p_multiTouchDistinct)
     end)
   end
 
 
   def jm_isMultiTouchDistinct(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :multiTouchDistinct)})
-    end)
+    _ = this
+    JR.get(this, :multiTouchDistinct)
   end
 
 
   def jm_setTouchScreenType(this, p_touchScreenType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touchScreenType, p_touchScreenType)
-        JR.put(this, :touchScreenType, JR.lget(f, :touchScreenType))
+      _ = nil
+        JR.put(this, :touchScreenType, p_touchScreenType)
     end)
   end
 
 
   def jm_getTouchScreenType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :touchScreenType)})
-    end)
+    _ = this
+    JR.get(this, :touchScreenType)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["TouchScreen: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(this, :jm_isTouch, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" MultiTouch: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(this, :jm_isMultiTouch, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Distinct MultiTouch: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(this, :jm_isMultiTouchDistinct, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" TouchScreenType: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getTouchScreenType, [])])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["TouchScreen: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isTouch, [])])
+        JR.call(l_stringBuffer, :jm_append, [" MultiTouch: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isMultiTouch, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Distinct MultiTouch: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isMultiTouchDistinct, [])])
+        JR.call(l_stringBuffer, :jm_append, [" TouchScreenType: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getTouchScreenType, [])])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

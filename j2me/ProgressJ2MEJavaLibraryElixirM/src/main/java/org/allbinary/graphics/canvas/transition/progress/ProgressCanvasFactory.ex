@@ -52,8 +52,7 @@ def jstatic_PROGRESS_FORM_SCREEN(), do: JR.static_get(__MODULE__, :PROGRESS_FORM
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             ProgressCanvasFactory.jstatic_set_PROGRESS_FORM_SCREEN(ProgressCanvas.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
         end
@@ -63,11 +62,7 @@ def jstatic_PROGRESS_FORM_SCREEN(), do: JR.static_get(__MODULE__, :PROGRESS_FORM
 
 
   def jm_getLazyInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullPaintable.jm_getInstance()})
-    end)
+    NullPaintable.jm_getInstance()
   end
 end
 

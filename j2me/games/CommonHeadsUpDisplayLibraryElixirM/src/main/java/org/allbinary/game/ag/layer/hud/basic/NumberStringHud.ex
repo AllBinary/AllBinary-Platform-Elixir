@@ -18,6 +18,8 @@ defmodule NumberStringHud do
 
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
@@ -63,21 +65,15 @@ defmodule NumberStringHud do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :prependString, p_prependString)
-      JR.lset(f, :max, p_max)
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :bufferZone, p_bufferZone)
-      JR.lset(f, :basicColor, p_basicColor)
-        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), JR.lget(f, :bufferZone), JR.lget(f, :basicColor))
+        BasicHud.jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
         NumberStringHud.jinitfields(this)
-        JR.put(this, :prependString, JR.lget(f, :prependString))
-        JR.put(this, :PREPEND_STRING, JR.call(JR.lget(f, :prependString), :jm_toCharArray, []))
+        JR.put(this, :prependString, p_prependString)
+        JR.put(this, :PREPEND_STRING, JR.call(p_prependString, :jm_toCharArray, []))
         JR.put(this, :valueString, JR.aget(JR.get(PrimitiveLongSingleton.jm_getInstance(), :NUMBER_CHAR_ARRAYS), 0))
-        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.int32(JR.lget(f, :max) + 1)))
-        JR.put(this, :max, JR.lget(f, :max))
+        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.int32(p_max + 1)))
+        JR.put(this, :max, p_max)
         JR.put(this, :value, 0)
-        if (JR.lget(f, :direction) == 0) do
+        if (p_direction == 0) do
             throw({:jexception, JR.exception("RuntimeException", JR.get(BasicHudFactory.jm_getInstance(), :DIRECTION_EXCEPTION))})
         end
     end)
@@ -87,33 +83,25 @@ defmodule NumberStringHud do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :offset, JR.add(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :prependString)]), MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font))))
-        JR.scall(BasicHud, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :offset, JR.add(JR.call(l_font, :jm_stringWidth, [JR.get(this, :prependString)]), MyFontProcessor.jm_defaultCharWidth(l_font)))
+        JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_add(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.call(this, :jm_set, [JR.int32(JR.get(this, :value) + JR.lget(f, :value))])
+      _ = nil
+        JR.call(this, :jm_set, [JR.int32(JR.get(this, :value) + p_value)])
     end)
   end
 
@@ -123,10 +111,8 @@ defmodule NumberStringHud do
   def jm_set(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :value, JR.lget(f, :value))
+      _ = nil
+        JR.put(this, :value, p_value)
         if (JR.get(this, :value) > JR.get(this, :max)) do
             JR.put(this, :value, 0)
         end
@@ -141,10 +127,8 @@ defmodule NumberStringHud do
   def jm_reduce(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.call(this, :jm_set, [JR.int32(JR.get(this, :value) - JR.lget(f, :value))])
+      _ = nil
+        JR.call(this, :jm_set, [JR.int32(JR.get(this, :value) - p_value)])
     end)
   end
 
@@ -154,10 +138,8 @@ defmodule NumberStringHud do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(BasicHud, :jm_paintDX, [this, JR.lget(f, :graphics), JR.get(this, :PREPEND_STRING), 0, JR.alength(JR.get(this, :PREPEND_STRING)), JR.get(this, :valueString), 0, JR.get(this, :valueTotalDigits), JR.get(this, :offset)])
+      _ = nil
+        JR.scall(BasicHud, :jm_paintDX, [this, p_graphics, JR.get(this, :PREPEND_STRING), 0, JR.alength(JR.get(this, :PREPEND_STRING)), JR.get(this, :valueString), 0, JR.get(this, :valueTotalDigits), JR.get(this, :offset)])
     end)
   end
 
@@ -165,19 +147,15 @@ defmodule NumberStringHud do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :charArray, JR.get(this, :PREPEND_STRING))
-        JR.lset(f, :len, JR.alength(JR.get(this, :PREPEND_STRING)))
-        JR.lset(f, :charArray2, JR.get(this, :valueString))
-        JR.lset(f, :len2, JR.get(this, :valueTotalDigits))
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [JR.lget(f, :graphics), JR.call(this, :jm_getBasicColorP, [])])
-        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.lget(f, :charArray), 0, JR.lget(f, :len), JR.lget(f, :x), JR.lget(f, :y), 0])
-        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.lget(f, :charArray2), 0, JR.lget(f, :len2), JR.int32(JR.lget(f, :x) - JR.get(this, :offset)), JR.lget(f, :y), 0])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        l_charArray = JR.get(this, :PREPEND_STRING)
+        l_len = JR.alength(JR.get(this, :PREPEND_STRING))
+        l_charArray2 = JR.get(this, :valueString)
+        l_len2 = JR.get(this, :valueTotalDigits)
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [p_graphics, JR.call(this, :jm_getBasicColorP, [])])
+        JR.call(p_graphics, :jm_drawChars, [l_charArray, 0, l_len, p_x, p_y, 0])
+        JR.call(p_graphics, :jm_drawChars, [l_charArray2, 0, l_len2, JR.int32(p_x - JR.get(this, :offset)), p_y, 0])
     end)
   end
 
@@ -187,9 +165,7 @@ defmodule NumberStringHud do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

@@ -17,6 +17,9 @@ defmodule AnalogControllerConfigurationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogControllerConfigurationFactory.jnew() end)
@@ -44,11 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnalogControllerConfigurationFactory.jstatic_instance()})
-    end)
+    AnalogControllerConfigurationFactory.jstatic_instance()
   end
 
 
@@ -70,22 +69,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogCon
 
 
   def jm_isAvailable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :available)})
-    end)
+    _ = this
+    JR.get(this, :available)
   end
 
 
   def jm_setAvailable(this, p_available) when is_boolean(p_available) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :available, p_available)
-        JR.put(this, :available, JR.lget(f, :available))
+      _ = nil
+        JR.put(this, :available, p_available)
         JR.call(AnalogControllerConfigurationEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :analogControllerConfigurationEvent)])
     end)
   end

@@ -17,7 +17,10 @@ defmodule ViewPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ViewPositionBase
-  def jparam_type(:jm_setAllbinaryLayer), do: Any
+  def jstatic_method?(:jm_getInstanceD, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllbinaryLayer), do: JObject
   def jparam_type(_), do: nil
 
 
@@ -37,11 +40,7 @@ defmodule ViewPosition do
 
 
   def jm_getInstanceD() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ViewPosition.jnew(0, 0, 0)})
-    end)
+    ViewPosition.jnew(0, 0, 0)
   end
 
 
@@ -55,82 +54,53 @@ defmodule ViewPosition do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        ViewPositionBase.jinit(this, JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z))
+        ViewPositionBase.jinit(this, p_x, p_y, p_z)
         ViewPosition.jinitfields(this)
     end)
   end
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :allbinaryLayer), :jm_getXP, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :allbinaryLayer), :jm_getXP, [])
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :allbinaryLayer), :jm_getYP, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :allbinaryLayer), :jm_getYP, [])
   end
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :allbinaryLayer), :jm_getZP, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :allbinaryLayer), :jm_getZP, [])
   end
 
 
   def jm_getX2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.add(JR.call(this, :jm_getX, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))})
-    end)
+    _ = this
+    JR.add(JR.call(this, :jm_getX, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))
   end
 
 
   def jm_getY2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.add(JR.call(this, :jm_getY, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, []))})
-    end)
+    _ = this
+    JR.add(JR.call(this, :jm_getY, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, []))
   end
 
 
   def jm_getZ2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.int32((JR.add(JR.call(this, :jm_getZ, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getDepth, []))))})
-    end)
+    _ = this
+    JR.int32((JR.add(JR.call(this, :jm_getZ, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getDepth, []))))
   end
 
 
   def jm_setAllbinaryLayer(this, p_allbinaryLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
-        JR.put(this, :allbinaryLayer, JR.lget(f, :allbinaryLayer))
+      _ = nil
+        JR.put(this, :allbinaryLayer, p_allbinaryLayer)
     end)
   end
 end

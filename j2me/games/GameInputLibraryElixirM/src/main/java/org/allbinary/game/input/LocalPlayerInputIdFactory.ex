@@ -17,6 +17,9 @@ defmodule LocalPlayerInputIdFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlayerInputIdFactory.jnew() end)
@@ -61,31 +64,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :deviceIdToplayerId)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :deviceIdToplayerId), JR.lget(f, :index), -1)
-        end)
+        (jloop_n66072 = fn jloop_n66072, l_index ->
+          if (l_index >= 0) do
+            JR.aset(JR.get(this, :deviceIdToplayerId), l_index, -1)
+            jloop_n66072.(jloop_n66072, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66072.(jloop_n66072, JR.int32(JR.alength(JR.get(this, :deviceIdToplayerId)) - 1)))
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LocalPlayerInputIdFactory.jstatic_instance()})
-    end)
+    LocalPlayerInputIdFactory.jstatic_instance()
   end
 
 
   def jm_getDeviceId(this, p_playerInputId) when is_integer(p_playerInputId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
-        throw({:jreturn, JR.aget(JR.get(this, :playerIdToDeviceId), JR.lget(f, :playerInputId))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :playerIdToDeviceId), p_playerInputId)
   end
 
 
@@ -94,31 +91,30 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :deviceId, p_deviceId)
         JR.lset(f, :index, 0)
-        if (JR.lget(f, :deviceId) < JR.get(this, :MAX_FAST_DEVICEID)) do
-            JR.lset(f, :playerInputId, JR.aget(JR.get(this, :deviceIdToplayerId), JR.lget(f, :deviceId)))
-            if (JR.lget(f, :playerInputId) != -1) do
-                throw({:jreturn, JR.lget(f, :playerInputId)})
+        if (p_deviceId < JR.get(this, :MAX_FAST_DEVICEID)) do
+            l_playerInputId = JR.aget(JR.get(this, :deviceIdToplayerId), p_deviceId)
+            if (l_playerInputId != -1) do
+                throw({:jreturn, l_playerInputId})
             end
         else
             JR.lset(f, :index, JR.int32(JR.get(this, :totalDevicesMapped) - 1))
             JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                if (JR.aget(JR.get(this, :playerIdToDeviceId), JR.lget(f, :index)) == JR.lget(f, :deviceId)) do
+                if (JR.aget(JR.get(this, :playerIdToDeviceId), JR.lget(f, :index)) == p_deviceId) do
                     throw({:jreturn, JR.lget(f, :index)})
                 end
             end)
         end
         JR.lset(f, :index, JR.get(this, :totalDevicesMapped))
-        if (JR.lget(f, :deviceId) < JR.get(this, :MAX_FAST_DEVICEID)) do
-            JR.aset(JR.get(this, :deviceIdToplayerId), JR.lget(f, :deviceId), JR.lget(f, :index))
+        if (p_deviceId < JR.get(this, :MAX_FAST_DEVICEID)) do
+            JR.aset(JR.get(this, :deviceIdToplayerId), p_deviceId, JR.lget(f, :index))
         else
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added DeviceId: "]), :jm_appendint, [JR.lget(f, :deviceId)]), :jm_append, [" beyond fast Id list"]), :jm_toString, []), this, "getPlayerForDevice"])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added DeviceId: "]), :jm_appendint, [p_deviceId]), :jm_append, [" beyond fast Id list"]), :jm_toString, []), this, "getPlayerForDevice"])
         end
-        JR.aset(JR.get(this, :playerIdToDeviceId), JR.lget(f, :index), JR.lget(f, :deviceId))
+        JR.aset(JR.get(this, :playerIdToDeviceId), JR.lget(f, :index), p_deviceId)
         JR.call(AnalogLocationInputFactory.jm_getInstance(), :jm_addPlayer, [JR.get(this, :totalDevicesMapped)])
         JR.postinc(this, :totalDevicesMapped, 1)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added DeviceId: "]), :jm_appendint, [JR.lget(f, :deviceId)]), :jm_append, [" at: "]), :jm_appendint, [JR.lget(f, :index)]), :jm_append, [" Total: "]), :jm_appendint, [JR.get(this, :totalDevicesMapped)]), :jm_toString, []), this, "getPlayerForDevice"])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added DeviceId: "]), :jm_appendint, [p_deviceId]), :jm_append, [" at: "]), :jm_appendint, [JR.lget(f, :index)]), :jm_append, [" Total: "]), :jm_appendint, [JR.get(this, :totalDevicesMapped)]), :jm_toString, []), this, "getPlayerForDevice"])
         throw({:jreturn, JR.lget(f, :index)})
     end)
   end
@@ -130,36 +126,32 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
       f = JR.frame()
       _ = f
         JR.lset(f, :total, 0)
-        JR.lset(f, :index, JR.int32(JR.get(this, :totalDevicesMapped) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            if (JR.aget(JR.get(this, :playersInPlay), JR.lget(f, :index)) == true) do
+        (jloop_n67216 = fn jloop_n67216, l_index ->
+          if (l_index >= 0) do
+            if (JR.aget(JR.get(this, :playersInPlay), l_index) == true) do
                 JR.lpostinc(f, :total, 1)
             end
-        end)
+            jloop_n67216.(jloop_n67216, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67216.(jloop_n67216, JR.int32(JR.get(this, :totalDevicesMapped) - 1)))
         throw({:jreturn, JR.lget(f, :total)})
     end)
   end
 
 
   def jm_isPlayerInPlay(this, p_playerInputId) when is_integer(p_playerInputId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
-        throw({:jreturn, JR.aget(JR.get(this, :playersInPlay), JR.lget(f, :playerInputId))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :playersInPlay), p_playerInputId)
   end
 
 
   def jm_setPlayerInPlay(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Setting PlayerInPlay with playerInputId: "]), :jm_appendint, [JR.lget(f, :playerInputId)]), :jm_toString, []), this, "setPlayerInPlay"])
-        JR.aset(JR.get(this, :playersInPlay), JR.lget(f, :playerInputId), true)
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Setting PlayerInPlay with playerInputId: "]), :jm_appendint, [p_playerInputId]), :jm_toString, []), this, "setPlayerInPlay"])
+        JR.aset(JR.get(this, :playersInPlay), p_playerInputId, true)
     end)
   end
 
@@ -167,22 +159,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
   def jm_setPlayerOutOfPlay(this, p_playerInputId) when is_integer(p_playerInputId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerInputId, p_playerInputId)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Setting PlayerOutOfPlay with playerInputId: "]), :jm_appendint, [JR.lget(f, :playerInputId)]), :jm_toString, []), this, "setPlayerOutOfPlay"])
-        JR.aset(JR.get(this, :playersInPlay), JR.lget(f, :playerInputId), false)
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Setting PlayerOutOfPlay with playerInputId: "]), :jm_appendint, [p_playerInputId]), :jm_toString, []), this, "setPlayerOutOfPlay"])
+        JR.aset(JR.get(this, :playersInPlay), p_playerInputId, false)
     end)
   end
 
 
   def jm_getPlayersInPlay(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :playersInPlay)})
-    end)
+    _ = this
+    JR.get(this, :playersInPlay)
   end
 end
 

@@ -18,7 +18,10 @@ defmodule LogFormatUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
-  def jparam_type(:jm_getO), do: Any
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getO), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormatUtil.jnew() end)
@@ -64,11 +67,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LogFormatUtil.jstatic_instance()})
-    end)
+    LogFormatUtil.jstatic_instance()
   end
 
 
@@ -92,18 +91,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_get(this, p_className, p_functionName, p_specialMessage, p_exception) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) and (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :specialMessage, p_specialMessage)
-      JR.lset(f, :exception, p_exception)
-        JR.lset(f, :stringBuffer, JR.call(this, :jm_getF, [JR.lget(f, :className), JR.lget(f, :functionName)]))
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getO, [JR.lget(f, :exception)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :specialMessage)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = JR.call(this, :jm_getF, [p_className, p_functionName])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getO, [p_exception])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
+        JR.call(l_stringBuffer, :jm_append, [p_specialMessage])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
@@ -111,16 +105,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_getS(this, p_className, p_functionName, p_specialMessage) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) and (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-      JR.lset(f, :specialMessage, p_specialMessage)
-        JR.lset(f, :stringBuffer, JR.call(this, :jm_getF, [JR.lget(f, :className), JR.lget(f, :functionName)]))
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :specialMessage)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = JR.call(this, :jm_getF, [p_className, p_functionName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
+        JR.call(l_stringBuffer, :jm_append, [p_specialMessage])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
@@ -128,18 +118,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_getF(this, p_className, p_functionName) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :className, p_className)
-      JR.lset(f, :functionName, p_functionName)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :TIME)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :timeStampUtil), :jm_getAsString, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :CLASS_NAME)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :className)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :FUNCTION_CALL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :functionName)])
-        throw({:jreturn, JR.lget(f, :stringBuffer)})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :TIME)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :timeStampUtil), :jm_getAsString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :CLASS_NAME)])
+        JR.call(l_stringBuffer, :jm_append, [p_className])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :FUNCTION_CALL)])
+        JR.call(l_stringBuffer, :jm_append, [p_functionName])
+        throw({:jreturn, l_stringBuffer})
     end)
   end
 
@@ -147,21 +134,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
   def jm_getO(this, p_exception) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :exception, p_exception)
-        if (JR.lget(f, :exception) != JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :LOG_ERROR)])
-            JR.lset(f, :exceptionAsString, JR.call(JR.lget(f, :exception), :jm_toString, []))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :exceptionAsString)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :STACK_TRACE)])
-            if (JR.lget(f, :exception) != JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)) do
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :exceptionUtil), :jm_getStackTrace, [JR.lget(f, :exception)])])
+      _ = nil
+        if (p_exception != JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :LOG_ERROR)])
+            l_exceptionAsString = JR.call(p_exception, :jm_toString, [])
+            JR.call(l_stringBuffer, :jm_append, [l_exceptionAsString])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :STACK_TRACE)])
+            if (p_exception != JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :exceptionUtil), :jm_getStackTrace, [p_exception])])
             else
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :stringUtil), :NULL_STRING)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :stringUtil), :NULL_STRING)])
             end
-            throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
         else
             throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
         end

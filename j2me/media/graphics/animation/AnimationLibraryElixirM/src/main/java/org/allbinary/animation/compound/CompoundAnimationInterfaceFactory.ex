@@ -18,6 +18,8 @@ defmodule CompoundAnimationInterfaceFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
@@ -49,12 +51,10 @@ defmodule CompoundAnimationInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArrayP, JR.lget(f, :basicAnimationInterfaceFactoryInterfaceArray))
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
+        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArrayP, p_basicAnimationInterfaceFactoryInterfaceArray)
+        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
     end)
   end
 
@@ -62,63 +62,51 @@ defmodule CompoundAnimationInterfaceFactory do
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        JR.lset(f, :size, JR.alength(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP)))
-        JR.lset(f, :animationInterfaceArray, JR.call(this, :jm_createArray, [JR.lget(f, :size)]))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :animationInterfaceArray), JR.lget(f, :index), JR.call(JR.aget(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP), JR.lget(f, :index)), :jm_getInstance, [JR.lget(f, :instanceId)]))
-        end)
-        throw({:jreturn, JR.call(this, :jm_createAnimation, [JR.lget(f, :animationInterfaceArray)])})
+      _ = nil
+        l_size = JR.alength(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP))
+        l_animationInterfaceArray = JR.call(this, :jm_createArray, [l_size])
+        (jloop_n66079 = fn jloop_n66079, l_index ->
+          if (l_index < l_size) do
+            JR.aset(l_animationInterfaceArray, l_index, JR.call(JR.aget(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP), l_index), :jm_getInstance, [p_instanceId]))
+            jloop_n66079.(jloop_n66079, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66079.(jloop_n66079, 0))
+        throw({:jreturn, JR.call(this, :jm_createAnimation, [l_animationInterfaceArray])})
     end)
   end
 
 
   def jm_createArray(this, p_size) when is_integer(p_size) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :size, p_size)
-        throw({:jreturn, JR.get(NullAnimationFactory.jm_getFactoryInstance(), :EMPTY_ARRAY)})
-    end)
+    _ = this
+    JR.get(NullAnimationFactory.jm_getFactoryInstance(), :EMPTY_ARRAY)
   end
 
 
   def jm_createAnimation(this, p_animationInterfaceArray) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterfaceArray, p_animationInterfaceArray)
-        throw({:jreturn, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])})
-    end)
+    _ = this
+    JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])
   end
 
 
   def jm_getBasicAnimationInterfaceFactoryInterfaceArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP)})
-    end)
+    _ = this
+    JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP)
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
-        JR.lset(f, :size, JR.alength(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP), JR.lget(f, :index)), :jm_setInitialScale, [JR.lget(f, :scaleProperties)])
-        end)
+      _ = nil
+        l_size = JR.alength(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP))
+        (jloop_n66607 = fn jloop_n66607, l_index ->
+          if (l_index < l_size) do
+            JR.call(JR.aget(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP), l_index), :jm_setInitialScale, [p_scaleProperties])
+            jloop_n66607.(jloop_n66607, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66607.(jloop_n66607, 0))
     end)
   end
 end

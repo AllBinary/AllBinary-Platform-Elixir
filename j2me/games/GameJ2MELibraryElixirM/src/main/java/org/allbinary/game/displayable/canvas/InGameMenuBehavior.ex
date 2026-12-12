@@ -17,6 +17,9 @@ defmodule InGameMenuBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseMenuBehavior
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initSpecialPaint), do: AllBinaryGameCanvas
   def jparam_type(:jm_initMenu), do: AllBinaryGameCanvas
   def jparam_type(:jm_updateMenu), do: AllBinaryGameCanvas
@@ -52,22 +55,15 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> InGameM
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, InGameMenuBehavior.jstatic_instanceC()})
-    end)
+    InGameMenuBehavior.jstatic_instanceC()
   end
 
 
   def jm_onDisplayChangeEvent(this, p_allBinaryGameCanvas, p_displayChangeEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-      JR.lset(f, :displayChangeEvent, p_displayChangeEvent)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_updateMenuFromEvent, [JR.lget(f, :displayChangeEvent)])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_updateMenuFromEvent, [p_displayChangeEvent])
     end)
   end
 
@@ -75,10 +71,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> InGameM
   def jm_initSpecialPaint(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_setNonBotPaintableP, [GameCanvasNonBotPaintable.jnew(JR.lget(f, :allBinaryGameCanvas))])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_setNonBotPaintableP, [GameCanvasNonBotPaintable.jnew(p_allBinaryGameCanvas)])
     end)
   end
 
@@ -86,10 +80,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> InGameM
   def jm_initMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_initMenu2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_initMenu2, [])
     end)
   end
 
@@ -97,10 +89,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> InGameM
   def jm_updateMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_initMenu2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_initMenu2, [])
     end)
   end
 
@@ -108,10 +98,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> InGameM
   def jm_popupMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_popupMenu2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_popupMenu2, [])
     end)
   end
 
@@ -119,10 +107,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> InGameM
   def jm_closeMenu(this, p_allBinaryGameCanvas) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
-        JR.call(JR.lget(f, :allBinaryGameCanvas), :jm_closeMenu2, [])
+      _ = nil
+        JR.call(p_allBinaryGameCanvas, :jm_closeMenu2, [])
     end)
   end
 end

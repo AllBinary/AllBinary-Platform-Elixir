@@ -41,11 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLFea
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLFeatureUtil.jstatic_instance()})
-    end)
+    OpenGLFeatureUtil.jstatic_instance()
   end
 
 
@@ -61,21 +57,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLFea
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :openGLConfiguration, OpenGLConfiguration.jm_getInstance())
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-        JR.put(this, :anyThreed, (JR.call(JR.lget(f, :openGLConfiguration), :jm_isOpenGL, []) && ((JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_2D_AND_3D)]) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :openGLFeatureFactory), :OPENGL_3D)])))))
+        l_openGLConfiguration = OpenGLConfiguration.jm_getInstance()
+        l_features = Features.jm_getInstance()
+        l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+        JR.put(this, :anyThreed, (JR.call(l_openGLConfiguration, :jm_isOpenGL, []) && ((JR.call(l_features, :jm_isFeature, [JR.get(l_openGLFeatureFactory, :OPENGL_2D_AND_3D)]) || JR.call(l_features, :jm_isFeature, [JR.get(l_openGLFeatureFactory, :OPENGL_3D)])))))
     end)
   end
 
 
   def jm_isAnyThreed(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :anyThreed)})
-    end)
+    _ = this
+    JR.get(this, :anyThreed)
   end
 end
 

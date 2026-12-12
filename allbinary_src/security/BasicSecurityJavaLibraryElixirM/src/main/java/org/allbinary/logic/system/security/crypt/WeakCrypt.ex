@@ -17,6 +17,8 @@ defmodule WeakCrypt do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_encrypt), do: String
   def jparam_type(:jm_decrypt), do: String
   def jparam_type(_), do: nil
@@ -53,16 +55,15 @@ def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(We
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :key, p_key)
       JObject.jinit(this)
       jinitfields(this)
         try do
-            JR.call(JR.get(this, :abCrypt), :jm_init, [JR.aget(WeakCrypt.jstatic_keys(), JR.lget(f, :key))])
+            JR.call(JR.get(this, :abCrypt), :jm_init, [JR.aget(WeakCrypt.jstatic_keys(), p_key)])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "SuperCrypt(key)", JR.lget(f, :e))
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, "SuperCrypt(key)", JR.lget(f, :e))
         end
     end)
   end
@@ -73,10 +74,9 @@ def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(We
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :value, p_value)
         try do
-            JR.lset(f, :crypted, JR.call(JR.get(this, :abCrypt), :jm_encrypt, [JR.call(JR.get(this, :tsUtil), :jm_getByteArray, [JR.lget(f, :value)])]))
-            throw({:jreturn, DatabaseEncoder.jm_encode(JR.lget(f, :crypted))})
+            l_crypted = JR.call(JR.get(this, :abCrypt), :jm_encrypt, [JR.call(JR.get(this, :tsUtil), :jm_getByteArray, [p_value])])
+            throw({:jreturn, DatabaseEncoder.jm_encode(l_crypted)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -92,10 +92,9 @@ def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> JR.alength(We
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :value, p_value)
         try do
-            JR.lset(f, :decrypted, JR.call(JR.get(this, :abCrypt), :jm_decrypt, [DatabaseEncoder.jm_decode(JR.lget(f, :value))]))
-            throw({:jreturn, JR.lget(f, :decrypted)})
+            l_decrypted = JR.call(JR.get(this, :abCrypt), :jm_decrypt, [DatabaseEncoder.jm_decode(p_value)])
+            throw({:jreturn, JR.new_string(l_decrypted)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

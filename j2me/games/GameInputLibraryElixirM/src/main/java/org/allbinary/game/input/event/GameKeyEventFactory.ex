@@ -17,6 +17,9 @@ defmodule GameKeyEventFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -47,8 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (GameKeyEventFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             GameKeyEventFactory.jstatic_set_instance(GameKeyEventFactory.jnew())
         end
@@ -79,13 +81,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :nullUtil, NullUtil.jm_getInstance())
-        JR.lset(f, :size, JR.get(InputFactory.jm_getInstance(), :MAX))
+        l_nullUtil = NullUtil.jm_getInstance()
+        l_size = JR.get(InputFactory.jm_getInstance(), :MAX)
         JR.lset(f, :index, JR.get(this, :MAX_SOURCES))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :index2, JR.lget(f, :size))
+            JR.lset(f, :index2, l_size)
             JR.jfor(fn -> (JR.lpreinc(f, :index2, -1) >= 0) end, fn -> nil end, fn ->
-                JR.aset(JR.aget(JR.get(this, :ARRAY), JR.lget(f, :index)), JR.lget(f, :index2), GameKeyEvent.jm_createEvent(JR.get(JR.lget(f, :nullUtil), :NULL_OBJECT), JR.lget(f, :index), JR.lget(f, :index2)))
+                JR.aset(JR.aget(JR.get(this, :ARRAY), JR.lget(f, :index)), JR.lget(f, :index2), GameKeyEvent.jm_createEvent(JR.get(l_nullUtil, :NULL_OBJECT), JR.lget(f, :index), JR.lget(f, :index2)))
             end)
         end)
     end)
@@ -95,12 +97,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_getInstanceForKey(this, p_anyType, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :key, p_key)
-        JR.lset(f, :gameKeyEvent, JR.aget(JR.aget(JR.get(this, :ARRAY), JR.call(JR.lget(f, :anyType), :jm_getSourceId, [])), JR.lget(f, :key)))
-        throw({:jreturn, JR.lget(f, :gameKeyEvent)})
+      _ = nil
+        l_gameKeyEvent = JR.aget(JR.aget(JR.get(this, :ARRAY), JR.call(p_anyType, :jm_getSourceId, [])), p_key)
+        throw({:jreturn, l_gameKeyEvent})
     end)
   end
 
@@ -108,12 +107,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_getInstanceForInput(this, p_anyType, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :input, p_input)
-        JR.lset(f, :gameKeyEvent, JR.aget(JR.aget(JR.get(this, :ARRAY), JR.call(JR.lget(f, :anyType), :jm_getSourceId, [])), JR.call(JR.lget(f, :input), :jm_getId, [])))
-        throw({:jreturn, JR.lget(f, :gameKeyEvent)})
+      _ = nil
+        l_gameKeyEvent = JR.aget(JR.aget(JR.get(this, :ARRAY), JR.call(p_anyType, :jm_getSourceId, [])), JR.call(p_input, :jm_getId, []))
+        throw({:jreturn, l_gameKeyEvent})
     end)
   end
 end

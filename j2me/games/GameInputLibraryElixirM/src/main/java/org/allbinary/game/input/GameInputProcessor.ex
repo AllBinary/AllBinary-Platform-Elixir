@@ -17,6 +17,9 @@ defmodule GameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInputProcessor.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameInputProcessor.jstatic_instance()})
-    end)
+    GameInputProcessor.jstatic_instance()
   end
 
 
@@ -64,10 +63,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   def jm_processEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -76,10 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   def jm_processReleasedEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         nil
     end)
   end
@@ -88,11 +81,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   def jm_processAnalog(this, p_allbinaryLayerManager, p_gameKeyEvent, p_analogValue) when is_integer(p_analogValue) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-      JR.lset(f, :analogValue, p_analogValue)
+      _ = nil
         nil
     end)
   end
@@ -101,10 +90,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   def jm_process(this, p_allbinaryLayerManager, p_keyAsInteger) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :keyAsInteger, p_keyAsInteger)
+      _ = nil
         nil
     end)
   end
@@ -113,10 +99,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameInput
   def jm_processReleased(this, p_allbinaryLayerManager, p_keyAsInteger) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :keyAsInteger, p_keyAsInteger)
+      _ = nil
         nil
     end)
   end

@@ -18,6 +18,8 @@ defmodule PressStartMenuPaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
@@ -86,12 +88,10 @@ defmodule PressStartMenuPaintable do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.get(this, :startString)]), 1)))
-        JR.put(this, :line, JR.add(((4 * MyFontProcessor.jm_defaultCharWidth(JR.lget(f, :font)))), (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_getHeight, []), 1))))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :startString)]), 1)))
+        JR.put(this, :line, JR.add(((4 * MyFontProcessor.jm_defaultCharWidth(l_font))), (Bitwise.bsr(JR.call(l_font, :jm_getHeight, []), 1))))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -100,9 +100,7 @@ defmodule PressStartMenuPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTimeTNT, []) do
             if JR.call(this, :jm_isFlash, []) do
                 JR.call(this, :jm_setFlash, [false])
@@ -111,8 +109,8 @@ defmodule PressStartMenuPaintable do
             end
         end
         if JR.call(this, :jm_isFlash, []) do
-            JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :startString), (JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []) - JR.get(this, :beginWidth)), (JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) - JR.get(this, :line)), JR.get(this, :anchor)])
+            JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+            JR.call(p_graphics, :jm_drawString, [JR.get(this, :startString), (JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []) - JR.get(this, :beginWidth)), (JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) - JR.get(this, :line)), JR.get(this, :anchor)])
         end
     end)
   end
@@ -121,10 +119,8 @@ defmodule PressStartMenuPaintable do
   def jm_setFlash(this, p_flash) when is_boolean(p_flash) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :flash, p_flash)
-        JR.put(this, :flash, JR.lget(f, :flash))
+      _ = nil
+        JR.put(this, :flash, p_flash)
     end)
   end
 
@@ -132,12 +128,8 @@ defmodule PressStartMenuPaintable do
 
 
   def jm_isFlash(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :flash)})
-    end)
+    _ = this
+    JR.get(this, :flash)
   end
 end
 

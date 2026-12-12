@@ -18,6 +18,8 @@ defmodule GameNotificationHud do
 
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [GameNotificationListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onGameNotificationEvent), do: GameNotificationEvent
   def jparam_type(:jm_paint), do: Graphics
@@ -53,11 +55,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :bufferZone, p_bufferZone)
-      JR.lset(f, :basicColor, p_basicColor)
-        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), JR.lget(f, :bufferZone), JR.lget(f, :basicColor))
+        BasicHud.jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
         GameNotificationHud.jinitfields(this)
     end)
   end
@@ -66,9 +64,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -77,14 +73,12 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   def jm_onGameNotificationEvent(this, p_gameNotificationEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameNotificationEvent, p_gameNotificationEvent)
-        if (JR.get(this, :lastGameNotificationEvent) != JR.lget(f, :gameNotificationEvent)) do
-            JR.put(this, :lastGameNotificationEvent, JR.lget(f, :gameNotificationEvent))
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :gameNotificationEvent), :jm_getString, []), this, JR.get(this, :METHOD_NAME)])
+      _ = nil
+        if (JR.get(this, :lastGameNotificationEvent) != p_gameNotificationEvent) do
+            JR.put(this, :lastGameNotificationEvent, p_gameNotificationEvent)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(p_gameNotificationEvent, :jm_getString, []), this, JR.get(this, :METHOD_NAME)])
         end
-        JR.call(this, :jm_add, [JR.call(JR.lget(f, :gameNotificationEvent), :jm_getString, []), JR.call(JR.lget(f, :gameNotificationEvent), :jm_getSeconds, []), JR.call(JR.lget(f, :gameNotificationEvent), :jm_getBasicColorP, []), JR.call(JR.lget(f, :gameNotificationEvent), :jm_getPermanent, [])])
+        JR.call(this, :jm_add, [JR.call(p_gameNotificationEvent, :jm_getString, []), JR.call(p_gameNotificationEvent, :jm_getSeconds, []), JR.call(p_gameNotificationEvent, :jm_getBasicColorP, []), JR.call(p_gameNotificationEvent, :jm_getPermanent, [])])
     end)
   end
 
@@ -92,12 +86,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   def jm_add(this, p_string, p_seconds, p_basicColor, p_permanent) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :seconds, p_seconds)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :permanent, p_permanent)
+      _ = nil
         nil
     end)
   end
@@ -108,8 +97,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   def jm_processTick(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -118,9 +106,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
@@ -129,8 +115,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

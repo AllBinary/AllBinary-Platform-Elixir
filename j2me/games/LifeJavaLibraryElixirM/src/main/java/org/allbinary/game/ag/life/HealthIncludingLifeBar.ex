@@ -18,6 +18,9 @@ defmodule HealthIncludingLifeBar do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [HealthListenerInterface]
+  def jstatic_method?(:jm_createHealthIncludingLifeBar, 5), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -45,16 +48,7 @@ defmodule HealthIncludingLifeBar do
 
 
   def jm_createHealthIncludingLifeBar(p_layerInterface, p_life, p_healthInterface, p_location, p_direction) when is_integer(p_location) and is_integer(p_direction) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :life, p_life)
-      JR.lset(f, :healthInterface, p_healthInterface)
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-        throw({:jreturn, HealthIncludingLifeBar.jnew(JR.lget(f, :layerInterface), JR.lget(f, :life), JR.lget(f, :healthInterface), HealthBarTwodAnimation.jnew(JR.lget(f, :layerInterface), JR.lget(f, :location)), JR.lget(f, :direction))})
-    end)
+    HealthIncludingLifeBar.jnew(p_layerInterface, p_life, p_healthInterface, HealthBarTwodAnimation.jnew(p_layerInterface, p_location), p_direction)
   end
 
   def jm_createHealthIncludingLifeBar(a1, a2, a3, a4, a5), do: JR.scall(Paintable, :jm_createHealthIncludingLifeBar, [a1, a2, a3, a4, a5])
@@ -70,17 +64,12 @@ defmodule HealthIncludingLifeBar do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :life, p_life)
-      JR.lset(f, :healthInterface, p_healthInterface)
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :direction, p_direction)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :allbinaryLayer, JR.lget(f, :layerInterface))
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
-        JR.put(this, :life, JR.lget(f, :life))
-        JR.put(this, :healthInterface, JR.lget(f, :healthInterface))
+        JR.put(this, :allbinaryLayer, p_layerInterface)
+        JR.put(this, :animationInterface, p_animationInterface)
+        JR.put(this, :life, p_life)
+        JR.put(this, :healthInterface, p_healthInterface)
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
         JR.call(this, :jm_onHealthChange, [])
     end)
@@ -90,8 +79,7 @@ defmodule HealthIncludingLifeBar do
   def jm_onHealthChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :animationInterface), :jm_onHealthChange, [JR.divide((((JR.add(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []), ((JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) * JR.call(JR.get(this, :life), :jm_get, []))))) * JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))), (JR.add(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), ((JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) * JR.call(JR.get(this, :life), :jm_getStartLives, []))))))])
     end)
   end
@@ -100,10 +88,8 @@ defmodule HealthIncludingLifeBar do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, 0, 0])
     end)
   end
 
@@ -111,10 +97,8 @@ defmodule HealthIncludingLifeBar do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), 0, 0, 0])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, 0, 0, 0])
     end)
   end
 end

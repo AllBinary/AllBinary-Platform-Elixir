@@ -18,6 +18,8 @@ defmodule ScrollMapEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onMoveEvent), do: ScrollMapEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule ScrollMapEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onMoveEvent")})
     end)
   end

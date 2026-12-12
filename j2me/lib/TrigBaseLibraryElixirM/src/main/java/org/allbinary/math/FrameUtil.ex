@@ -17,6 +17,9 @@ defmodule FrameUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FrameUtil.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FrameUtil
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FrameUtil.jstatic_instance()})
-    end)
+    FrameUtil.jstatic_instance()
   end
 
 
@@ -62,26 +61,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FrameUtil
 
 
   def jm_getFrameForAngle(this, p_angle, p_angleIncrement) when is_integer(p_angle) and is_integer(p_angleIncrement) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :angleIncrement, p_angleIncrement)
-        throw({:jreturn, div(JR.call(this, :jm_adjustAngleToFrameAngle, [JR.int32(JR.lget(f, :angle))]), JR.lget(f, :angleIncrement))})
-    end)
+    _ = this
+    div(JR.call(this, :jm_adjustAngleToFrameAngle, [JR.int32(p_angle)]), p_angleIncrement)
   end
 
 
   def jm_getFrameAngle(this, p_frame, p_angleIncrement) when is_integer(p_frame) and is_integer(p_angleIncrement) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :frame, p_frame)
-      JR.lset(f, :angleIncrement, p_angleIncrement)
-        JR.lset(f, :frameAngle, JR.int32(JR.int32(JR.lget(f, :angleIncrement) * JR.lget(f, :frame)) - 90))
-        throw({:jreturn, JR.call(this, :jm_adjustAngleToFrameAngle, [JR.lget(f, :frameAngle)])})
+      _ = nil
+        l_frameAngle = JR.int32(JR.int32(p_angleIncrement * p_frame) - 90)
+        throw({:jreturn, JR.call(this, :jm_adjustAngleToFrameAngle, [l_frameAngle])})
     end)
   end
 
@@ -92,17 +82,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FrameUtil
       f = JR.frame()
       _ = f
       JR.lset(f, :currentAngle, p_currentAngle)
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
+        l_angleFactory = AngleFactory.jm_getInstance()
         if (JR.lget(f, :currentAngle) > 359) do
-            JR.lset(f, :currentAngle, ((JR.lget(f, :currentAngle) - JR.get(JR.lget(f, :angleFactory), :TOTAL_ANGLE))))
+            JR.lset(f, :currentAngle, ((JR.lget(f, :currentAngle) - JR.get(l_angleFactory, :TOTAL_ANGLE))))
             JR.jwhile(fn -> (JR.lget(f, :currentAngle) > 359) end, fn ->
-                JR.lset(f, :currentAngle, ((JR.lget(f, :currentAngle) - JR.get(JR.lget(f, :angleFactory), :TOTAL_ANGLE))))
+                JR.lset(f, :currentAngle, ((JR.lget(f, :currentAngle) - JR.get(l_angleFactory, :TOTAL_ANGLE))))
             end)
         end
         if (JR.lget(f, :currentAngle) < 0) do
-            JR.lset(f, :currentAngle, (JR.add(JR.lget(f, :currentAngle), JR.get(JR.lget(f, :angleFactory), :TOTAL_ANGLE))))
+            JR.lset(f, :currentAngle, (JR.add(JR.lget(f, :currentAngle), JR.get(l_angleFactory, :TOTAL_ANGLE))))
             JR.jwhile(fn -> (JR.lget(f, :currentAngle) < 0) end, fn ->
-                JR.lset(f, :currentAngle, (JR.add(JR.lget(f, :currentAngle), JR.get(JR.lget(f, :angleFactory), :TOTAL_ANGLE))))
+                JR.lset(f, :currentAngle, (JR.add(JR.lget(f, :currentAngle), JR.get(l_angleFactory, :TOTAL_ANGLE))))
             end)
         end
         throw({:jreturn, JR.lget(f, :currentAngle)})

@@ -18,6 +18,8 @@ defmodule ABRunnable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [RunnableInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setThread), do: J.Thread
   def jparam_type(_), do: nil
 
@@ -51,31 +53,23 @@ defmodule ABRunnable do
   def jm_setThread(this, p_thread) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :thread, p_thread)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isRunning(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :running)})
-    end)
+    _ = this
+    JR.get(this, :running)
   end
 
 
   def jm_setRunning(this, p_running) when is_boolean(p_running) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :running, p_running)
-        JR.put(this, :running, JR.lget(f, :running))
+      _ = nil
+        JR.put(this, :running, p_running)
     end)
   end
 
@@ -83,20 +77,15 @@ defmodule ABRunnable do
   def jm_run(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

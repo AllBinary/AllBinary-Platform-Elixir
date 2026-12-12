@@ -17,6 +17,9 @@ defmodule GameFeatureUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setDefault), do: ChoiceGroup
   def jparam_type(:jm_updateMultiple), do: ChoiceGroup
   def jparam_type(:jm_updateExclusiveForChoiceGroup), do: ChoiceGroup
@@ -62,49 +65,46 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameFeatureUtil.jstatic_instance()})
-    end)
+    GameFeatureUtil.jstatic_instance()
   end
 
 
   def jm_setDefault(this, p_choiceGroup) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :choiceGroup, p_choiceGroup)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :METHOD_NAME, "setDefault")
-        JR.lset(f, :SELECTED_ARRAY_RETURN, "selectedArray_return[")
-        JR.lset(f, :SELECTED_SEP, "] = ")
-        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false, "Z"))
-        JR.lset(f, :total, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedFlags, [JR.lget(f, :selectedArray_return)]))
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Multiple Total Choices: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :selectedArray_return))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :isSelected, JR.aget(JR.lget(f, :selectedArray_return), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SELECTED_ARRAY_RETURN)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SELECTED_SEP)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.lget(f, :isSelected)])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-            JR.lset(f, :selectedChoiceLabel, JR.call(JR.lget(f, :choiceGroup), :jm_getString, [JR.lget(f, :index)]))
-            JR.lset(f, :gameFeature, Feature.jm_getInstance(JR.lget(f, :selectedChoiceLabel)))
-            if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.lget(f, :gameFeature)]) do
-                JR.call(JR.lget(f, :features), :jm_add, [JR.lget(f, :gameFeature)])
-                JR.call(JR.lget(f, :choiceGroup), :jm_setSelectedIndex, [JR.lget(f, :index), true])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_METHOD_NAME = "setDefault"
+        l_SELECTED_ARRAY_RETURN = "selectedArray_return["
+        l_SELECTED_SEP = "] = "
+        l_selectedArray_return = JR.anew(JR.call(p_choiceGroup, :jm_size, []), false, "Z")
+        l_total = JR.call(p_choiceGroup, :jm_getSelectedFlags, [l_selectedArray_return])
+        JR.call(l_stringBuffer, :jm_append, ["Multiple Total Choices: "])
+        JR.call(l_stringBuffer, :jm_appendint, [l_total])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+        l_features = Features.jm_getInstance()
+        (jloop_n66687 = fn jloop_n66687, l_index ->
+          if (l_index < JR.alength(l_selectedArray_return)) do
+            l_isSelected = JR.aget(l_selectedArray_return, l_index)
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, [l_SELECTED_ARRAY_RETURN])
+            JR.call(l_stringBuffer, :jm_appendint, [l_index])
+            JR.call(l_stringBuffer, :jm_append, [l_SELECTED_SEP])
+            JR.call(l_stringBuffer, :jm_appendboolean, [l_isSelected])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+            l_selectedChoiceLabel = JR.call(p_choiceGroup, :jm_getString, [l_index])
+            l_gameFeature = Feature.jm_getInstance(l_selectedChoiceLabel)
+            if JR.call(l_features, :jm_isDefault, [l_gameFeature]) do
+                JR.call(l_features, :jm_add, [l_gameFeature])
+                JR.call(p_choiceGroup, :jm_setSelectedIndex, [l_index, true])
             else
-                JR.call(JR.lget(f, :features), :jm_remove, [JR.lget(f, :gameFeature)])
-                JR.call(JR.lget(f, :choiceGroup), :jm_setSelectedIndex, [JR.lget(f, :index), false])
+                JR.call(l_features, :jm_remove, [l_gameFeature])
+                JR.call(p_choiceGroup, :jm_setSelectedIndex, [l_index, false])
             end
-        end)
+            jloop_n66687.(jloop_n66687, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66687.(jloop_n66687, 0))
     end)
   end
 
@@ -112,38 +112,39 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   def jm_updateMultiple(this, p_choiceGroup) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :choiceGroup, p_choiceGroup)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :METHOD_NAME, "updateMultiple")
-        JR.lset(f, :SELECTED_ARRAY_RETURN, "selectedArray_return[")
-        JR.lset(f, :SELECTED_SEP, "] = ")
-        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false, "Z"))
-        JR.lset(f, :total, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedFlags, [JR.lget(f, :selectedArray_return)]))
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Multiple Total Choices: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :selectedArray_return))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :isSelected, JR.aget(JR.lget(f, :selectedArray_return), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SELECTED_ARRAY_RETURN)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SELECTED_SEP)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.lget(f, :isSelected)])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-            JR.lset(f, :selectedChoiceLabel, JR.call(JR.lget(f, :choiceGroup), :jm_getString, [JR.lget(f, :index)]))
-            JR.lset(f, :gameFeature, Feature.jm_getInstance(JR.lget(f, :selectedChoiceLabel)))
-            if (!JR.lget(f, :isSelected) && JR.call(JR.lget(f, :features), :jm_isFeature, [JR.lget(f, :gameFeature)])) do
-                JR.call(JR.lget(f, :features), :jm_remove, [JR.lget(f, :gameFeature)])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_METHOD_NAME = "updateMultiple"
+        l_SELECTED_ARRAY_RETURN = "selectedArray_return["
+        l_SELECTED_SEP = "] = "
+        l_selectedArray_return = JR.anew(JR.call(p_choiceGroup, :jm_size, []), false, "Z")
+        l_total = JR.call(p_choiceGroup, :jm_getSelectedFlags, [l_selectedArray_return])
+        JR.call(l_stringBuffer, :jm_append, ["Multiple Total Choices: "])
+        JR.call(l_stringBuffer, :jm_appendint, [l_total])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+        l_features = Features.jm_getInstance()
+        (jloop_n67789 = fn jloop_n67789, l_index ->
+          if (l_index < JR.alength(l_selectedArray_return)) do
+            l_isSelected = JR.aget(l_selectedArray_return, l_index)
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, [l_SELECTED_ARRAY_RETURN])
+            JR.call(l_stringBuffer, :jm_appendint, [l_index])
+            JR.call(l_stringBuffer, :jm_append, [l_SELECTED_SEP])
+            JR.call(l_stringBuffer, :jm_appendboolean, [l_isSelected])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+            l_selectedChoiceLabel = JR.call(p_choiceGroup, :jm_getString, [l_index])
+            l_gameFeature = Feature.jm_getInstance(l_selectedChoiceLabel)
+            if (!l_isSelected && JR.call(l_features, :jm_isFeature, [l_gameFeature])) do
+                JR.call(l_features, :jm_remove, [l_gameFeature])
             else
-                if (JR.lget(f, :isSelected) && !JR.call(JR.lget(f, :features), :jm_isFeature, [JR.lget(f, :gameFeature)])) do
-                JR.call(JR.lget(f, :features), :jm_add, [JR.lget(f, :gameFeature)])
+                if (l_isSelected && !JR.call(l_features, :jm_isFeature, [l_gameFeature])) do
+                JR.call(l_features, :jm_add, [l_gameFeature])
             end
             end
-        end)
+            jloop_n67789.(jloop_n67789, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67789.(jloop_n67789, 0))
     end)
   end
 
@@ -151,32 +152,33 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   def jm_updateExclusiveForChoiceGroup(this, p_choiceGroup) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :choiceGroup, p_choiceGroup)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :METHOD_NAME, "updateExclusive")
-        JR.lset(f, :SELECTED_ARRAY_RETURN, "selectedArray_return[")
-        JR.lset(f, :SELECTED_SEP, "] = ")
-        JR.lset(f, :selectedArray_return, JR.anew(JR.call(JR.lget(f, :choiceGroup), :jm_size, []), false, "Z"))
-        JR.lset(f, :total, JR.call(JR.lget(f, :choiceGroup), :jm_getSelectedFlags, [JR.lget(f, :selectedArray_return)]))
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Exclusive Total Choices: 1=="])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :total)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.lget(f, :selectedArray_return))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :isSelected, JR.aget(JR.lget(f, :selectedArray_return), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SELECTED_ARRAY_RETURN)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SELECTED_SEP)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.lget(f, :isSelected)])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.lget(f, :METHOD_NAME)])
-            if JR.lget(f, :isSelected) do
-                JR.lset(f, :selectedChoiceLabel, JR.call(JR.lget(f, :choiceGroup), :jm_getString, [JR.lget(f, :index)]))
-                JR.call(this, :jm_updateExclusive, [JR.lget(f, :selectedChoiceLabel)])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_METHOD_NAME = "updateExclusive"
+        l_SELECTED_ARRAY_RETURN = "selectedArray_return["
+        l_SELECTED_SEP = "] = "
+        l_selectedArray_return = JR.anew(JR.call(p_choiceGroup, :jm_size, []), false, "Z")
+        l_total = JR.call(p_choiceGroup, :jm_getSelectedFlags, [l_selectedArray_return])
+        JR.call(l_stringBuffer, :jm_append, ["Exclusive Total Choices: 1=="])
+        JR.call(l_stringBuffer, :jm_appendint, [l_total])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+        (jloop_n68845 = fn jloop_n68845, l_index ->
+          if (l_index < JR.alength(l_selectedArray_return)) do
+            l_isSelected = JR.aget(l_selectedArray_return, l_index)
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, [l_SELECTED_ARRAY_RETURN])
+            JR.call(l_stringBuffer, :jm_appendint, [l_index])
+            JR.call(l_stringBuffer, :jm_append, [l_SELECTED_SEP])
+            JR.call(l_stringBuffer, :jm_appendboolean, [l_isSelected])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
+            if l_isSelected do
+                l_selectedChoiceLabel = JR.call(p_choiceGroup, :jm_getString, [l_index])
+                JR.call(this, :jm_updateExclusive, [l_selectedChoiceLabel])
             end
-        end)
+            jloop_n68845.(jloop_n68845, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68845.(jloop_n68845, 0))
     end)
   end
 
@@ -186,12 +188,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :itemLabel, p_itemLabel)
-        JR.lset(f, :enumeration, JR.call(JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), :jm_keys, []))
+        l_enumeration = JR.call(JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), :jm_keys, [])
         JR.lset(f, :name, nil)
-        JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [JR.lget(f, :enumeration)]) end, fn ->
-            JR.lset(f, :name, JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [JR.lget(f, :enumeration)]))
-            if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [JR.lget(f, :itemLabel), JR.lget(f, :name)]) == 0) do
+        JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [l_enumeration]) end, fn ->
+            JR.lset(f, :name, JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [l_enumeration]))
+            if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [p_itemLabel, JR.lget(f, :name)]) == 0) do
                 throw({:jreturn, true})
             end
         end)
@@ -205,20 +206,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :selectedChoiceLabel, p_selectedChoiceLabel)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :ITEM_LABEL)]), :jm_append, [JR.lget(f, :selectedChoiceLabel)]), :jm_toString, []), this, "updateExclusive"])
-        JR.lset(f, :gameFeature, Feature.jm_getInstance(JR.lget(f, :selectedChoiceLabel)))
-        JR.lset(f, :hashtable, JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []))
-        JR.lset(f, :objectArray, JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [JR.lget(f, :hashtable)]))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :ITEM_LABEL)]), :jm_append, [p_selectedChoiceLabel]), :jm_toString, []), this, "updateExclusive"])
+        l_gameFeature = Feature.jm_getInstance(p_selectedChoiceLabel)
+        l_hashtable = JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, [])
+        l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [l_hashtable])
         JR.lset(f, :basicArrayList, nil)
         JR.lset(f, :anyType, nil)
-        JR.lset(f, :size, JR.alength(JR.lget(f, :objectArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :anyType, JR.aget(JR.lget(f, :objectArray), JR.lget(f, :index)))
-            JR.lset(f, :basicArrayList, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.lget(f, :anyType)]))
-            JR.call(this, :jm_updateExclusiveList, [JR.lget(f, :gameFeature), JR.lget(f, :basicArrayList)])
-        end)
+        l_size = JR.alength(l_objectArray)
+        (jloop_n70070 = fn jloop_n70070, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :anyType, JR.aget(l_objectArray, l_index))
+            JR.lset(f, :basicArrayList, JR.call(l_hashtable, :jm_get, [JR.lget(f, :anyType)]))
+            JR.call(this, :jm_updateExclusiveList, [l_gameFeature, JR.lget(f, :basicArrayList)])
+            jloop_n70070.(jloop_n70070, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70070.(jloop_n70070, 0))
     end)
   end
 
@@ -226,22 +229,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
   def jm_updateExclusiveList(this, p_gameFeature, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameFeature, p_gameFeature)
-      JR.lset(f, :list, p_list)
-        if JR.call(JR.lget(f, :list), :jm_contains, [JR.lget(f, :gameFeature)]) do
-            JR.lset(f, :features, Features.jm_getInstance())
-            JR.lset(f, :addIndex, JR.call(JR.lget(f, :list), :jm_indexOf, [JR.lget(f, :gameFeature)]))
-            JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                if (JR.lget(f, :addIndex) != JR.lget(f, :index)) do
-                    JR.call(JR.lget(f, :features), :jm_remove, [JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index))])
+      _ = nil
+        if JR.call(p_list, :jm_contains, [p_gameFeature]) do
+            l_features = Features.jm_getInstance()
+            l_addIndex = JR.call(p_list, :jm_indexOf, [p_gameFeature])
+            l_size = JR.call(p_list, :jm_size, [])
+            (jloop_n70513 = fn jloop_n70513, l_index ->
+              if (l_index < l_size) do
+                if (l_addIndex != l_index) do
+                    JR.call(l_features, :jm_remove, [JR.aget(JR.get(p_list, :objectArray), l_index)])
                 else
-                    JR.call(JR.lget(f, :features), :jm_add, [JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index))])
+                    JR.call(l_features, :jm_add, [JR.aget(JR.get(p_list, :objectArray), l_index)])
                 end
-            end)
+                jloop_n70513.(jloop_n70513, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n70513.(jloop_n70513, 0))
         end
     end)
   end

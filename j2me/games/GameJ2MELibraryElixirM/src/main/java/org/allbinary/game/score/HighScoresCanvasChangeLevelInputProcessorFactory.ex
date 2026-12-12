@@ -18,6 +18,8 @@ defmodule HighScoresCanvasChangeLevelInputProcessorFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresCanvasInputProcessorFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: HighScoresCanvas
   def jparam_type(_), do: nil
 
@@ -47,13 +49,8 @@ defmodule HighScoresCanvasChangeLevelInputProcessorFactory do
 
 
   def jm_getInstance(this, p_highScoresCanvas) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :highScoresCanvas, p_highScoresCanvas)
-        throw({:jreturn, HighScoresCanvasLevelChangeInputProcessor.jnew(JR.lget(f, :highScoresCanvas))})
-    end)
+    _ = this
+    HighScoresCanvasLevelChangeInputProcessor.jnew(p_highScoresCanvas)
   end
 end
 

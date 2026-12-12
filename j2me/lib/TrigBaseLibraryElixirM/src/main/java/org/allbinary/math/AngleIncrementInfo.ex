@@ -17,6 +17,8 @@ defmodule AngleIncrementInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_INCREMENT(), do: JR.static_get(__MODULE__, :INCREMENT, fn -> "Inc: " end)
@@ -57,48 +59,34 @@ def jstatic_INCREMENT(), do: JR.static_get(__MODULE__, :INCREMENT, fn -> "Inc: "
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :angleIncrement, p_angleIncrement)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :angleIncrement, JR.lget(f, :angleIncrement))
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
-        JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-        JR.put(this, :DOWN_FRAME, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.divide(JR.call(JR.get(JR.lget(f, :angleFactory), :DOWN), :jm_getValue, []), JR.get(this, :angleIncrement))]))
-        JR.put(this, :UP_FRAME, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.int32(JR.call(JR.get(JR.lget(f, :angleFactory), :UP), :jm_getValue, []))]))
-        JR.put(this, :LEFT_FRAME, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.divide(JR.call(JR.get(JR.lget(f, :angleFactory), :LEFT), :jm_getValue, []), JR.get(this, :angleIncrement))]))
-        JR.put(this, :RIGHT_FRAME, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.divide(JR.call(JR.get(JR.lget(f, :angleFactory), :RIGHT), :jm_getValue, []), JR.get(this, :angleIncrement))]))
+        JR.put(this, :angleIncrement, p_angleIncrement)
+        l_angleFactory = AngleFactory.jm_getInstance()
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
+        JR.put(this, :DOWN_FRAME, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.divide(JR.call(JR.get(l_angleFactory, :DOWN), :jm_getValue, []), JR.get(this, :angleIncrement))]))
+        JR.put(this, :UP_FRAME, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.int32(JR.call(JR.get(l_angleFactory, :UP), :jm_getValue, []))]))
+        JR.put(this, :LEFT_FRAME, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.divide(JR.call(JR.get(l_angleFactory, :LEFT), :jm_getValue, []), JR.get(this, :angleIncrement))]))
+        JR.put(this, :RIGHT_FRAME, JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.divide(JR.call(JR.get(l_angleFactory, :RIGHT), :jm_getValue, []), JR.get(this, :angleIncrement))]))
     end)
   end
 
 
   def jm_getFrameAngle(this, p_frame) when is_integer(p_frame) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :frame, p_frame)
-        throw({:jreturn, JR.call(JR.get(this, :frameUtil), :jm_getFrameAngle, [JR.lget(f, :frame), JR.int32(JR.get(this, :angleIncrement))])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :frameUtil), :jm_getFrameAngle, [p_frame, JR.int32(JR.get(this, :angleIncrement))])
   end
 
 
   def jm_getAngleIncrement(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :angleIncrement)})
-    end)
+    _ = this
+    JR.get(this, :angleIncrement)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [AngleIncrementInfo.jstatic_INCREMENT()]), :jm_appendshort, [JR.get(this, :angleIncrement)]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [AngleIncrementInfo.jstatic_INCREMENT()]), :jm_appendshort, [JR.get(this, :angleIncrement)]), :jm_toString, [])
   end
 
 
@@ -107,18 +95,17 @@ def jstatic_INCREMENT(), do: JR.static_get(__MODULE__, :INCREMENT, fn -> "Inc: "
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :angle, p_angle)
         JR.lset(f, :closestDirection, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [360]))
-        if ((JR.call(JR.get(this, :UP_FRAME), :jm_intValue, []) - JR.lget(f, :angle)) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - JR.lget(f, :angle))) do
+        if ((JR.call(JR.get(this, :UP_FRAME), :jm_intValue, []) - p_angle) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - p_angle)) do
             JR.lset(f, :closestDirection, JR.get(this, :UP_FRAME))
         end
-        if ((JR.call(JR.get(this, :DOWN_FRAME), :jm_intValue, []) - JR.lget(f, :angle)) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - JR.lget(f, :angle))) do
+        if ((JR.call(JR.get(this, :DOWN_FRAME), :jm_intValue, []) - p_angle) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - p_angle)) do
             JR.lset(f, :closestDirection, JR.get(this, :DOWN_FRAME))
         end
-        if ((JR.call(JR.get(this, :LEFT_FRAME), :jm_intValue, []) - JR.lget(f, :angle)) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - JR.lget(f, :angle))) do
+        if ((JR.call(JR.get(this, :LEFT_FRAME), :jm_intValue, []) - p_angle) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - p_angle)) do
             JR.lset(f, :closestDirection, JR.get(this, :LEFT_FRAME))
         end
-        if ((JR.call(JR.get(this, :RIGHT_FRAME), :jm_intValue, []) - JR.lget(f, :angle)) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - JR.lget(f, :angle))) do
+        if ((JR.call(JR.get(this, :RIGHT_FRAME), :jm_intValue, []) - p_angle) < (JR.call(JR.lget(f, :closestDirection), :jm_intValue, []) - p_angle)) do
             JR.lset(f, :closestDirection, JR.get(this, :RIGHT_FRAME))
         end
         throw({:jreturn, JR.call(JR.lget(f, :closestDirection), :jm_intValue, [])})

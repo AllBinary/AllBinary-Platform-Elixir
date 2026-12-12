@@ -17,6 +17,8 @@ defmodule CollidableDestroyableDamageableBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CollidableBaseBehavior
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,8 +47,7 @@ defmodule CollidableDestroyableDamageableBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidable, p_collidable)
-        CollidableBaseBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableBaseBehavior.jinit(this, p_collidable)
         CollidableDestroyableDamageableBehavior.jinitfields(this)
     end)
   end
@@ -55,12 +56,9 @@ defmodule CollidableDestroyableDamageableBehavior do
   def jm_isCollision(this, p_ownerLayer, p_collisionLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collisionLayer, p_collisionLayer)
-        if (JR.aget(JR.call(JR.lget(f, :ownerLayer), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(JR.lget(f, :collisionLayer), :jm_getGroupInterface, []), 0)) do
-            throw({:jreturn, JR.scall(CollidableBaseBehavior, :jm_isCollision, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collisionLayer)])})
+      _ = nil
+        if (JR.aget(JR.call(p_ownerLayer, :jm_getGroupInterface, []), 0) != JR.aget(JR.call(p_collisionLayer, :jm_getGroupInterface, []), 0)) do
+            throw({:jreturn, JR.scall(CollidableBaseBehavior, :jm_isCollision, [this, p_ownerLayer, p_collisionLayer])})
         end
         throw({:jreturn, false})
     end)
@@ -70,13 +68,10 @@ defmodule CollidableDestroyableDamageableBehavior do
   def jm_collide(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :ownerCollidableDestroyableDamageableLayer, JR.lget(f, :ownerLayer))
-        JR.lset(f, :collidableDestroyableDamageableLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
-        JR.call(JR.lget(f, :ownerCollidableDestroyableDamageableLayer), :jm_damage, [JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_getDamage, [0]), 0])
+      _ = nil
+        l_ownerCollidableDestroyableDamageableLayer = p_ownerLayer
+        l_collidableDestroyableDamageableLayer = p_collidableInterfaceCompositeInterface
+        JR.call(l_ownerCollidableDestroyableDamageableLayer, :jm_damage, [JR.call(l_collidableDestroyableDamageableLayer, :jm_getDamage, [0]), 0])
     end)
   end
 
@@ -84,10 +79,7 @@ defmodule CollidableDestroyableDamageableBehavior do
   def jm_isCollisionInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+      _ = nil
         ForcedLogUtil.jm_log("No Longer Used", this)
         throw({:jreturn, false})
     end)
@@ -97,10 +89,7 @@ defmodule CollidableDestroyableDamageableBehavior do
   def jm_collideInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+      _ = nil
         ForcedLogUtil.jm_log("No Longer Used", this)
     end)
   end

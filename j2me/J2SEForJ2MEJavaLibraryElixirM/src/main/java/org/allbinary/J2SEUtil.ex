@@ -18,6 +18,9 @@ defmodule J2SEUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getHashMapAsArray), do: J.HashMap
   def jparam_type(:jm_getMapAsArray), do: Map
   def jparam_type(:jm_getSetAsArray), do: Set
@@ -51,22 +54,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEUtil.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, J2SEUtil.jstatic_instance()})
-    end)
+    J2SEUtil.jstatic_instance()
   end
 
 
   def jm_getHashMapAsArray(this, p_hashMap) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashMap, p_hashMap)
-        JR.lset(f, :objectArray, JR.call(JR.call(JR.lget(f, :hashMap), :jm_keySet, []), :jm_toArray, []))
-        throw({:jreturn, JR.lget(f, :objectArray)})
+      _ = nil
+        l_objectArray = JR.call(JR.call(p_hashMap, :jm_keySet, []), :jm_toArray, [])
+        throw({:jreturn, l_objectArray})
     end)
   end
 
@@ -74,11 +71,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEUtil.
   def jm_getMapAsArray(this, p_map) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :map, p_map)
-        JR.lset(f, :objectArray, JR.call(JR.call(JR.lget(f, :map), :jm_keySet, []), :jm_toArray, []))
-        throw({:jreturn, JR.lget(f, :objectArray)})
+      _ = nil
+        l_objectArray = JR.call(JR.call(p_map, :jm_keySet, []), :jm_toArray, [])
+        throw({:jreturn, l_objectArray})
     end)
   end
 
@@ -86,11 +81,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEUtil.
   def jm_getSetAsArray(this, p_set) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :set, p_set)
-        JR.lset(f, :objectArray, JR.call(JR.lget(f, :set), :jm_toArray, []))
-        throw({:jreturn, JR.lget(f, :objectArray)})
+      _ = nil
+        l_objectArray = JR.call(p_set, :jm_toArray, [])
+        throw({:jreturn, l_objectArray})
     end)
   end
 end

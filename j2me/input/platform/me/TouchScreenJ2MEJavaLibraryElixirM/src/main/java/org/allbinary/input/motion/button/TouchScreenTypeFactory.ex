@@ -17,6 +17,9 @@ defmodule TouchScreenTypeFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TouchScreenTypeFactory.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TouchScre
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TouchScreenTypeFactory.jstatic_instance()})
-    end)
+    TouchScreenTypeFactory.jstatic_instance()
   end
 
 
@@ -56,8 +55,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TouchScre
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :touchScreenFactory, TouchScreenFactory.jm_getInstance())
-        JR.call(JR.lget(f, :touchScreenFactory), :jm_setTouch, [true])
+        l_touchScreenFactory = TouchScreenFactory.jm_getInstance()
+        JR.call(l_touchScreenFactory, :jm_setTouch, [true])
     end)
   end
 end

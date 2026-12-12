@@ -18,6 +18,8 @@ defmodule GameNotificationListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onGameNotificationEvent), do: GameNotificationEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule GameNotificationListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameNotificationEvent, p_gameNotificationEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onGameNotificationEvent")})
     end)
   end

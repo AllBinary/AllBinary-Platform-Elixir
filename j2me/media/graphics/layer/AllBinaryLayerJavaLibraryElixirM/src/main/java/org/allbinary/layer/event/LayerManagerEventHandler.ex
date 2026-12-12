@@ -17,6 +17,9 @@ defmodule LayerManagerEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addListener), do: LayerManagerEventListener
   def jparam_type(:jm_removeListener), do: EventListenerInterface
   def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
@@ -46,11 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LayerManagerEventHandler.jstatic_instance()})
-    end)
+    LayerManagerEventHandler.jstatic_instance()
   end
 
 
@@ -74,11 +73,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
   def jm_addListener(this, p_layerManagerEventListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManagerEventListener, p_layerManagerEventListener)
-        if !JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :layerManagerEventListener)]) do
-            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :layerManagerEventListener)])
+      _ = nil
+        if !JR.call(JR.get(this, :list), :jm_contains, [p_layerManagerEventListener]) do
+            JR.call(JR.get(this, :list), :jm_add, [p_layerManagerEventListener])
         end
     end)
   end
@@ -87,8 +84,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
   def jm_removeAllListeners(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
         JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
     end)
@@ -98,11 +94,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
   def jm_removeListener(this, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
-        JR.scall(BasicEventHandler, :jm_removeListener, [this, JR.lget(f, :eventListenerInterface)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
+        JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
     end)
   end
 
@@ -112,19 +106,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventObject, p_eventObject)
         JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             try do
-                JR.lset(f, :layerManagerEventListener, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
-                JR.call(JR.lget(f, :layerManagerEventListener), :jm_onCreateLayerManagerEvent, [JR.lget(f, :eventObject)])
+                l_layerManagerEventListener = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))
+                JR.call(l_layerManagerEventListener, :jm_onCreateLayerManagerEvent, [p_eventObject])
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
             end
         end)
-        JR.scall(BasicEventHandler, :jm_fireEvent, [this, JR.lget(f, :eventObject)])
+        JR.scall(BasicEventHandler, :jm_fireEvent, [this, p_eventObject])
     end)
   end
 
@@ -134,27 +127,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventObject, p_eventObject)
         JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             try do
-                JR.lset(f, :layerManagerEventListener, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
-                JR.call(JR.lget(f, :layerManagerEventListener), :jm_onDeleteLayerManagerEvent, [JR.lget(f, :eventObject)])
+                l_layerManagerEventListener = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))
+                JR.call(l_layerManagerEventListener, :jm_onDeleteLayerManagerEvent, [p_eventObject])
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
             end
         end)
-        JR.lset(f, :eventListenerInterfaceList, JR.get(this, :eventListenerInterfaceList))
+        l_eventListenerInterfaceList = JR.get(this, :eventListenerInterfaceList)
         JR.lset(f, :eventListenerInterface, nil)
         JR.lset(f, :layerManagerEventListenerInterface, nil)
         JR.lset(f, :listenerIndex, 0)
-        JR.jwhile(fn -> (JR.lget(f, :listenerIndex) < JR.call(JR.lget(f, :eventListenerInterfaceList), :jm_size, [])) end, fn ->
+        JR.jwhile(fn -> (JR.lget(f, :listenerIndex) < JR.call(l_eventListenerInterfaceList, :jm_size, [])) end, fn ->
             try do
-                JR.lset(f, :eventListenerInterface, JR.aget(JR.get(JR.lget(f, :eventListenerInterfaceList), :objectArray), JR.lget(f, :listenerIndex)))
+                JR.lset(f, :eventListenerInterface, JR.aget(JR.get(l_eventListenerInterfaceList, :objectArray), JR.lget(f, :listenerIndex)))
                 JR.lset(f, :layerManagerEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
-                JR.call(JR.lget(f, :layerManagerEventListenerInterface), :jm_onDeleteLayerManagerEvent, [JR.lget(f, :eventObject)])
+                JR.call(JR.lget(f, :layerManagerEventListenerInterface), :jm_onDeleteLayerManagerEvent, [p_eventObject])
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
@@ -169,12 +161,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LayerMana
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :layerManagerEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
-        JR.call(JR.lget(f, :layerManagerEventListenerInterface), :jm_onCreateLayerManagerEvent, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_layerManagerEventListenerInterface = (p_eventListenerInterface)
+        JR.call(l_layerManagerEventListenerInterface, :jm_onCreateLayerManagerEvent, [p_eventObject])
     end)
   end
 end

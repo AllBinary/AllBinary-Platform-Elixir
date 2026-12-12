@@ -18,6 +18,8 @@ defmodule ImageArraySpecialAnimation do
 
   def jsuper(), do: ImageArrayAnimation
   def jinterfaces(), do: [SpecialAnimationInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -50,9 +52,7 @@ defmodule ImageArraySpecialAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :imageArray, p_imageArray)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        ImageArrayAnimation.jinit(this, JR.lget(f, :imageArray), JR.lget(f, :animationBehavior))
+        ImageArrayAnimation.jinit(this, p_imageArray, p_animationBehavior)
         ImageArraySpecialAnimation.jinitfields(this)
         JR.call(this, :jm_reset, [])
     end)
@@ -60,20 +60,15 @@ defmodule ImageArraySpecialAnimation do
 
 
   def jm_getLoopCount(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :loopCount)})
-    end)
+    _ = this
+    JR.get(this, :loopCount)
   end
 
 
   def jm_setLastFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [(JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, []) - 1)])
     end)
   end
@@ -82,8 +77,7 @@ defmodule ImageArraySpecialAnimation do
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
         JR.put(this, :loopCount, 0)
     end)
@@ -93,8 +87,7 @@ defmodule ImageArraySpecialAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getFrame, []) > 0) do
             if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
                 JR.call(this, :jm_previousFrame, [])
@@ -110,8 +103,7 @@ defmodule ImageArraySpecialAnimation do
   def jm_isComplete(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if ((JR.get(this, :loopCount) < JR.get(this, :loopCountTotal)) || (JR.call(this, :jm_getFrame, []) != 0)) do
             throw({:jreturn, false})
         else
@@ -126,12 +118,11 @@ defmodule ImageArraySpecialAnimation do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
       JR.lset(f, :x, p_x)
       JR.lset(f, :y, p_y)
         JR.lset(f, :x, (JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHalfWidth, []) - (Bitwise.bsr(JR.call(JR.call(this, :jm_getImage, [JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])]), :jm_getWidth, []), 1))))
         JR.lset(f, :y, 5)
-        JR.scall(ImageArrayAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+        JR.scall(ImageArrayAnimation, :jm_paintXY, [this, p_graphics, JR.lget(f, :x), JR.lget(f, :y)])
     end)
   end
 

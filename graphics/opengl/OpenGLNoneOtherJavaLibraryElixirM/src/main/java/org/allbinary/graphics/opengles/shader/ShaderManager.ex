@@ -17,6 +17,9 @@ defmodule ShaderManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderManager.jnew(-1, -1) end)
@@ -44,11 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ShaderManager.jstatic_instance()})
-    end)
+    ShaderManager.jstatic_instance()
   end
 
 
@@ -62,41 +61,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :GL_VERTEX_SHADER, p_GL_VERTEX_SHADER)
-      JR.lset(f, :GL_FRAGMENT_SHADER, p_GL_FRAGMENT_SHADER)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :GL_VERTEX_SHADER, JR.lget(f, :GL_VERTEX_SHADER))
-        JR.put(this, :GL_FRAGMENT_SHADER, JR.lget(f, :GL_FRAGMENT_SHADER))
+        JR.put(this, :GL_VERTEX_SHADER, p_GL_VERTEX_SHADER)
+        JR.put(this, :GL_FRAGMENT_SHADER, p_GL_FRAGMENT_SHADER)
     end)
   end
 
 
   def jm_load(this, p_gl, p_resource, p_shaderAsStringArray, p_shaderType) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_shaderType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :shaderAsStringArray, p_shaderAsStringArray)
-      JR.lset(f, :shaderType, p_shaderType)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_loadShader(this, p_gl, p_resource, p_stringList, p_shaderType) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_shaderType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :stringList, p_stringList)
-      JR.lset(f, :shaderType, p_shaderType)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

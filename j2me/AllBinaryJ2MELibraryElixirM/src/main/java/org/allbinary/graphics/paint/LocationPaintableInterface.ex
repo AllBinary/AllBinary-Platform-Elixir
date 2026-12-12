@@ -17,6 +17,8 @@ defmodule LocationPaintableInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,9 +28,6 @@ defmodule LocationPaintableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "paintXY")})
     end)
   end

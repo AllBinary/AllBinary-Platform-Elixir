@@ -17,6 +17,8 @@ defmodule GameInitializationInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -26,9 +28,6 @@ defmodule GameInitializationInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :commandListener, p_commandListener)
-      JR.lset(f, :level, p_level)
       throw({:jexception, JR.exception("AbstractMethodError", "init")})
     end)
   end

@@ -17,6 +17,8 @@ defmodule PointsLayerCircularStaticPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryLayerCircularPool
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_visit), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -44,11 +46,9 @@ defmodule PointsLayerCircularStaticPool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerFactoryInterface, p_allbinaryLayerFactoryInterface)
-      JR.lset(f, :total, p_total)
       AllBinaryLayerCircularPool.jinit(this)
       jinitfields(this)
-        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, JR.lget(f, :allbinaryLayerFactoryInterface), JR.lget(f, :total)])
+        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, p_allbinaryLayerFactoryInterface, p_total])
     end)
   end
 
@@ -56,12 +56,10 @@ defmodule PointsLayerCircularStaticPool do
   def jm_visit(this, p_sourceLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-        JR.lset(f, :pointsLayer, JR.call(this, :jm_getNextInstance, []))
-        JR.lset(f, :scoreableInterface, JR.lget(f, :sourceLayerInterface))
-        JR.call(JR.lget(f, :pointsLayer), :jm_visit, [JR.lget(f, :scoreableInterface)])
+      _ = nil
+        l_pointsLayer = JR.call(this, :jm_getNextInstance, [])
+        l_scoreableInterface = p_sourceLayerInterface
+        JR.call(l_pointsLayer, :jm_visit, [l_scoreableInterface])
     end)
   end
 end

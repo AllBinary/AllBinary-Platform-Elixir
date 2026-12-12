@@ -92,24 +92,16 @@ defmodule ShaderComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :requiresOpenGLVersion, p_requiresOpenGLVersion)
-      JR.lset(f, :shaderArray, p_shaderArray)
-      JR.lset(f, :compositeShaderUpdater, p_compositeShaderUpdater)
-      JR.lset(f, :shaderInitializer, p_shaderInitializer)
-      JR.lset(f, :modelViewProjection, p_modelViewProjection)
-      JR.lset(f, :colorOpenGLProcessor, p_colorOpenGLProcessor)
-      JR.lset(f, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
-      JR.lset(f, :disableProgramShaderOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :requiresOpenGLVersion, JR.lget(f, :requiresOpenGLVersion))
-        JR.put(this, :shaderArray, JR.lget(f, :shaderArray))
-        JR.put(this, :shaderInitializer, JR.lget(f, :shaderInitializer))
-        JR.put(this, :compositeShaderUpdater, JR.lget(f, :compositeShaderUpdater))
-        JR.put(this, :modelViewProjection, JR.lget(f, :modelViewProjection))
-        JR.put(this, :colorOpenGLProcessor, JR.lget(f, :colorOpenGLProcessor))
-        JR.put(this, :vertexOpenGLProcessor, JR.lget(f, :vertexOpenGLProcessor))
-        JR.put(this, :disableProgramShaderOpenGLProcessor, JR.lget(f, :disableProgramShaderOpenGLProcessor))
+        JR.put(this, :requiresOpenGLVersion, p_requiresOpenGLVersion)
+        JR.put(this, :shaderArray, p_shaderArray)
+        JR.put(this, :shaderInitializer, p_shaderInitializer)
+        JR.put(this, :compositeShaderUpdater, p_compositeShaderUpdater)
+        JR.put(this, :modelViewProjection, p_modelViewProjection)
+        JR.put(this, :colorOpenGLProcessor, p_colorOpenGLProcessor)
+        JR.put(this, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
+        JR.put(this, :disableProgramShaderOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
     end)
   end
 
@@ -117,10 +109,8 @@ defmodule ShaderComposite do
   def jm_init(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-        JR.put(this, :programHandle, JR.call(JR.get(this, :shaderInitializer), :jm_init, [JR.lget(f, :gl), JR.get(this, :shaderArray), JR.get(JR.get(this, :compositeShaderUpdater), :attributeArray)]))
+      _ = nil
+        JR.put(this, :programHandle, JR.call(JR.get(this, :shaderInitializer), :jm_init, [p_gl, JR.get(this, :shaderArray), JR.get(JR.get(this, :compositeShaderUpdater), :attributeArray)]))
     end)
   end
 end

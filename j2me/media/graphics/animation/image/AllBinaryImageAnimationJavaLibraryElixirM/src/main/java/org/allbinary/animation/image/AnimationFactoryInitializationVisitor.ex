@@ -17,6 +17,8 @@ defmodule AnimationFactoryInitializationVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -59,8 +61,7 @@ defmodule AnimationFactoryInitializationVisitor do
   def jm_visit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -69,19 +70,18 @@ defmodule AnimationFactoryInitializationVisitor do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :commonLabels, CommonLabels.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)]), :jm_appendfloat, [(JR.get(this, :dx) * 1.0)])
-        JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DY_LABEL)]), :jm_appendfloat, [(JR.get(this, :dy) * 1.0)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :WIDTH_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :width)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :commonLabels), :HEIGHT_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.get(this, :height)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_commonLabels = CommonLabels.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)]), :jm_appendfloat, [(JR.get(this, :dx) * 1.0)])
+        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DY_LABEL)]), :jm_appendfloat, [(JR.get(this, :dy) * 1.0)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonLabels, :WIDTH_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :width)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonLabels, :HEIGHT_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :height)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

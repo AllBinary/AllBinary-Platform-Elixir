@@ -17,6 +17,9 @@ defmodule InputFeatureFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InputFeatureFactory.jnew() end)
@@ -46,11 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InputFeat
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, InputFeatureFactory.jstatic_instance()})
-    end)
+    InputFeatureFactory.jstatic_instance()
   end
 
 
@@ -74,10 +73,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> InputFeat
   def jm_isSingleKeyProcessing(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :features, Features.jm_getInstance())
-        if (JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(this, :SINGLE_KEY_REPEAT_PRESS)]) || JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(this, :SINGLE_KEY_PRESS)])) do
+      _ = nil
+        l_features = Features.jm_getInstance()
+        if (JR.call(l_features, :jm_isFeature, [JR.get(this, :SINGLE_KEY_REPEAT_PRESS)]) || JR.call(l_features, :jm_isFeature, [JR.get(this, :SINGLE_KEY_PRESS)])) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

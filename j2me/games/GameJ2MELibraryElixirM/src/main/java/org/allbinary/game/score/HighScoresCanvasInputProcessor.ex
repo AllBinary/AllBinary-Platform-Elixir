@@ -17,6 +17,8 @@ defmodule HighScoresCanvasInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: PlayerGameInput
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onPressGameKeyEvent), do: GameKeyEvent
   def jparam_type(:jm_onDownGameKeyEvent), do: GameKeyEvent
   def jparam_type(:jm_onUpGameKeyEvent), do: GameKeyEvent
@@ -49,10 +51,9 @@ defmodule HighScoresCanvasInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :highScoresCanvas, p_highScoresCanvas)
         PlayerGameInput.jinit(this, BasicArrayListD.jnew(), BasicArrayListD.jnew(), -1)
         HighScoresCanvasInputProcessor.jinitfields(this)
-        JR.put(this, :highScoresCanvas, JR.lget(f, :highScoresCanvas))
+        JR.put(this, :highScoresCanvas, p_highScoresCanvas)
     end)
   end
 
@@ -60,8 +61,7 @@ defmodule HighScoresCanvasInputProcessor do
   def jm_open(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -70,8 +70,7 @@ defmodule HighScoresCanvasInputProcessor do
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -80,10 +79,8 @@ defmodule HighScoresCanvasInputProcessor do
   def jm_onPressGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        PlayerGameInput.jm_onPressGameKeyEvent(this, JR.lget(f, :gameKeyEvent))
+      _ = nil
+        JR.scall(PlayerGameInput, :jm_onPressGameKeyEvent, [this, p_gameKeyEvent])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -92,10 +89,8 @@ defmodule HighScoresCanvasInputProcessor do
   def jm_onDownGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        PlayerGameInput.jm_onDownGameKeyEvent(this, JR.lget(f, :gameKeyEvent))
+      _ = nil
+        JR.scall(PlayerGameInput, :jm_onDownGameKeyEvent, [this, p_gameKeyEvent])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -104,10 +99,8 @@ defmodule HighScoresCanvasInputProcessor do
   def jm_onUpGameKeyEvent(this, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
-        PlayerGameInput.jm_onUpGameKeyEvent(this, JR.lget(f, :gameKeyEvent))
+      _ = nil
+        JR.scall(PlayerGameInput, :jm_onUpGameKeyEvent, [this, p_gameKeyEvent])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -116,21 +109,15 @@ defmodule HighScoresCanvasInputProcessor do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getHighScoresCanvas(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :highScoresCanvas)})
-    end)
+    _ = this
+    JR.get(this, :highScoresCanvas)
   end
 end
 

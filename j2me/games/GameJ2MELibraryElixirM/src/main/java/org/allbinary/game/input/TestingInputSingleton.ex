@@ -18,6 +18,9 @@ defmodule TestingInputSingleton do
 
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [GameInputInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_initInputProcessorsForTestInput), do: TestInputInterface
   def jparam_type(:jm_processInput), do: AllBinaryLayerManager
   def jparam_type(:jm_paint), do: Graphics
@@ -44,11 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TestingInputSingleton.jstatic_instance()})
-    end)
+    TestingInputSingleton.jstatic_instance()
   end
 
 
@@ -72,8 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
   def jm_initInputProcessors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -82,17 +80,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
   def jm_initInputProcessorsForTestInput(this, p_aTestInputInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aTestInputInterface, p_aTestInputInterface)
-        JR.lset(f, :testInputInterface, JR.lget(f, :aTestInputInterface))
-        JR.put(this, :testInputPaintable, JR.lget(f, :testInputInterface))
-        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_UP(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_1.jnew(JR.lget(f, :testInputInterface)))
-        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_DOWN(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_2.jnew(JR.lget(f, :testInputInterface)))
-        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_LEFT(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_3.jnew(JR.lget(f, :testInputInterface)))
-        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_RIGHT(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_4.jnew(JR.lget(f, :testInputInterface)))
-        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM7(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_5.jnew(JR.lget(f, :testInputInterface)))
-        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM9(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_6.jnew(JR.lget(f, :testInputInterface)))
+      _ = nil
+        l_testInputInterface = p_aTestInputInterface
+        JR.put(this, :testInputPaintable, l_testInputInterface)
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_UP(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_1.jnew(l_testInputInterface))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_DOWN(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_2.jnew(l_testInputInterface))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_LEFT(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_3.jnew(l_testInputInterface))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_RIGHT(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_4.jnew(l_testInputInterface))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM7(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_5.jnew(l_testInputInterface))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM9(), TestingInputSingleton_Anon_initInputProcessorsForTestInput_6.jnew(l_testInputInterface))
         GameInputProcessorUtil.jm_init(JR.get(this, :inputProcessorArray))
     end)
   end
@@ -103,17 +99,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :list, p_list)
         JR.lset(f, :key, 0)
         JR.lset(f, :gameKeyEvent, nil)
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :gameKeyEvent, (JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index))))
+        l_size = JR.call(p_list, :jm_size, [])
+        (jloop_n67038 = fn jloop_n67038, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :gameKeyEvent, (JR.aget(JR.get(p_list, :objectArray), l_index)))
             JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
-            JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [JR.lget(f, :allbinaryLayerManager), GameKeyEvent.jstatic_NONE()])
-        end)
+            JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [p_allbinaryLayerManager, GameKeyEvent.jstatic_NONE()])
+            jloop_n67038.(jloop_n67038, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67038.(jloop_n67038, 0))
     end)
   end
 
@@ -121,10 +118,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
   def jm_processInput(this, p_allbinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-        JR.call(this, :jm_processInputList, [JR.lget(f, :allbinaryLayerManager), JR.call(this, :jm_getGameKeyEventList, [])])
+      _ = nil
+        JR.call(this, :jm_processInputList, [p_allbinaryLayerManager, JR.call(this, :jm_getGameKeyEventList, [])])
         JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_clear, [])
     end)
   end
@@ -133,21 +128,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TestingIn
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :testInputPaintable), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :testInputPaintable), :jm_paint, [p_graphics])
     end)
   end
 
 
   def jm_implmentsGameInputInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 end
 

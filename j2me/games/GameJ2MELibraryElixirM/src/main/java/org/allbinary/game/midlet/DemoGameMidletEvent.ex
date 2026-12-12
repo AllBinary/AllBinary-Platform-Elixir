@@ -17,7 +17,9 @@ defmodule DemoGameMidletEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
-  def jparam_type(:jm_init), do: Any
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: JObject
   def jparam_type(:jm_setDemoGameMidletState), do: DemoGameMidletState
   def jparam_type(_), do: nil
 
@@ -47,11 +49,9 @@ defmodule DemoGameMidletEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :demoGameMidletState, p_demoGameMidletState)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         DemoGameMidletEvent.jinitfields(this)
-        JR.put(this, :demoGameMidletState, JR.lget(f, :demoGameMidletState))
+        JR.put(this, :demoGameMidletState, p_demoGameMidletState)
     end)
   end
 
@@ -59,10 +59,8 @@ defmodule DemoGameMidletEvent do
   def jm_init(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.call(this, :jm_setSource, [JR.lget(f, :anyType)])
+      _ = nil
+        JR.call(this, :jm_setSource, [p_anyType])
     end)
   end
 
@@ -70,21 +68,15 @@ defmodule DemoGameMidletEvent do
   def jm_setDemoGameMidletState(this, p_demoGameMidletState) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :demoGameMidletState, p_demoGameMidletState)
-        JR.put(this, :demoGameMidletState, JR.lget(f, :demoGameMidletState))
+      _ = nil
+        JR.put(this, :demoGameMidletState, p_demoGameMidletState)
     end)
   end
 
 
   def jm_getDemoGameMidletState(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :demoGameMidletState)})
-    end)
+    _ = this
+    JR.get(this, :demoGameMidletState)
   end
 end
 

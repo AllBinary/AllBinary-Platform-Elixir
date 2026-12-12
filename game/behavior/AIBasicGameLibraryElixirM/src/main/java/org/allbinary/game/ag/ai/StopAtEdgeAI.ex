@@ -17,6 +17,8 @@ defmodule StopAtEdgeAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -44,9 +46,7 @@ defmodule StopAtEdgeAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         StopAtEdgeAI.jinitfields(this)
     end)
   end
@@ -55,34 +55,32 @@ defmodule StopAtEdgeAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :velocityInterfaceCompositeInterface, (JR.lget(f, :ownerLayerInterface)))
-        JR.lset(f, :velocityProperties, JR.call(JR.lget(f, :velocityInterfaceCompositeInterface), :jm_getVelocityProperties, []))
-        JR.lset(f, :x, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []))
-        JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []))
-        JR.lset(f, :x2, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getX2, []))
-        JR.lset(f, :y2, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getY2, []))
-        JR.lset(f, :width, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        if (JR.add(JR.lget(f, :x2), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.lget(f, :width)), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
-            JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
+      _ = nil
+        l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        l_velocityInterfaceCompositeInterface = (l_ownerLayerInterface)
+        l_velocityProperties = JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, [])
+        l_x = JR.call(l_ownerLayerInterface, :jm_getXP, [])
+        l_y = JR.call(l_ownerLayerInterface, :jm_getYP, [])
+        l_x2 = JR.call(l_ownerLayerInterface, :jm_getX2, [])
+        l_y2 = JR.call(l_ownerLayerInterface, :jm_getY2, [])
+        l_width = JR.call(l_ownerLayerInterface, :jm_getWidth, [])
+        l_height = JR.call(l_ownerLayerInterface, :jm_getHeight, [])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        if (JR.add(l_x2, JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) > JR.call(l_displayInfo, :jm_getLastWidth, [])) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
         end
-        if (JR.add(JR.lget(f, :y2), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), (JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.lget(f, :height)), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
-            JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
+        if (JR.add(l_y2, JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, (JR.call(l_displayInfo, :jm_getLastHeight, []) - l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
         end
-        if (JR.add(JR.lget(f, :x), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) < 0) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [0, JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
-            JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
+        if (JR.add(l_x, JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) < 0) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [0, l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
         end
-        if (JR.add(JR.lget(f, :y), JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) < 0) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), 0, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
-            JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
+        if (JR.add(l_y, JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) < 0) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, 0, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
         end
     end)
   end

@@ -17,6 +17,9 @@ defmodule ImageScaleUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScaleUtil.jnew() end)
@@ -36,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScal
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageScaleUtil.jstatic_instance()})
-    end)
+    ImageScaleUtil.jstatic_instance()
   end
 
 
@@ -62,37 +61,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageScal
 
 
   def jm_createImage2(this, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) when is_number(p_scaleNominatorX) and is_number(p_scaleDenominatorX) and is_number(p_scaleNominatorY) and is_number(p_scaleDenominatorY) and is_boolean(p_cached) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :scaleNominatorX, p_scaleNominatorX)
-      JR.lset(f, :scaleDenominatorX, p_scaleDenominatorX)
-      JR.lset(f, :scaleNominatorY, p_scaleNominatorY)
-      JR.lset(f, :scaleDenominatorY, p_scaleDenominatorY)
-      JR.lset(f, :cached, p_cached)
-        throw({:jreturn, JR.call(this, :jm_createImage3, [JR.lget(f, :imageCache), JR.lget(f, :originalImage), JR.lget(f, :scaleNominatorX), JR.lget(f, :scaleDenominatorX), JR.lget(f, :scaleNominatorY), JR.lget(f, :scaleDenominatorY), JR.lget(f, :cached), true])})
-    end)
+    _ = this
+    JR.call(this, :jm_createImage3, [p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, true])
   end
 
 
   def jm_createImage3(this, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) when is_number(p_scaleNominatorX) and is_number(p_scaleDenominatorX) and is_number(p_scaleNominatorY) and is_number(p_scaleDenominatorY) and is_boolean(p_cached) and is_boolean(p_mutable) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :scaleNominatorX, p_scaleNominatorX)
-      JR.lset(f, :scaleDenominatorX, p_scaleDenominatorX)
-      JR.lset(f, :scaleNominatorY, p_scaleNominatorY)
-      JR.lset(f, :scaleDenominatorY, p_scaleDenominatorY)
-      JR.lset(f, :cached, p_cached)
-      JR.lset(f, :mutable, p_mutable)
-        throw({:jreturn, JR.lget(f, :originalImage)})
-    end)
+    _ = this
+    p_originalImage
   end
 end
 

@@ -17,6 +17,9 @@ defmodule BufferedIOUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_copy, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,17 +51,15 @@ defmodule BufferedIOUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :backupFile, p_backupFile)
-      JR.lset(f, :backupFileBak, p_backupFileBak)
         JR.lset(f, :line, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.lset(f, :tmpOut, BufferedWriter.jnew(FileWriter.jnew(AbFileNativeUtil.jm_get(JR.lget(f, :backupFileBak)))))
-        JR.lset(f, :tmpIn, BufferedReader.jnew(FileReader.jnew(AbFileNativeUtil.jm_get(JR.lget(f, :backupFile)))))
-        JR.jwhile(fn -> JR.call(JR.lget(f, :tmpIn), :jm_ready, []) end, fn ->
-            JR.lset(f, :line, JR.call(JR.lget(f, :tmpIn), :jm_readLine, []))
-            JR.call(JR.lget(f, :tmpOut), :jm_write, [JR.lget(f, :line), 0, byte_size(JR.lget(f, :line))])
-            JR.call(JR.lget(f, :tmpOut), :jm_newLine, [])
+        l_tmpOut = BufferedWriter.jnew(FileWriter.jnew(AbFileNativeUtil.jm_get(p_backupFileBak)))
+        l_tmpIn = BufferedReader.jnew(FileReader.jnew(AbFileNativeUtil.jm_get(p_backupFile)))
+        JR.jwhile(fn -> JR.call(l_tmpIn, :jm_ready, []) end, fn ->
+            JR.lset(f, :line, JR.call(l_tmpIn, :jm_readLine, []))
+            JR.call(l_tmpOut, :jm_write, [JR.lget(f, :line), 0, JR.string_length(JR.lget(f, :line))])
+            JR.call(l_tmpOut, :jm_newLine, [])
         end)
-        JR.call(JR.lget(f, :tmpOut), :jm_flush, [])
+        JR.call(l_tmpOut, :jm_flush, [])
     end)
   end
 end

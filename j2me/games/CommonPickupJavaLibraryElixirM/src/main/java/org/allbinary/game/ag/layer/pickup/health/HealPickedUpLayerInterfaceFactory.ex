@@ -18,6 +18,10 @@ defmodule HealPickedUpLayerInterfaceFactory do
 
   def jsuper(), do: PickedUpLayerInterfaceFactory
   def jinterfaces(), do: [PickupProcessorInterface]
+  def jstatic_method?(:jm_init, 0), do: true
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -41,8 +45,7 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         HealPickedUpLayerInterfaceFactory.jstatic_set_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory.jnew())
     end)
   end
@@ -65,31 +68,21 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
 
 
   def jm_getTotal(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 1})
-    end)
+    _ = this
+    1
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HealPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface()})
-    end)
+    HealPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface()
   end
 
 
   def jm_process(this, p_sourceLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-        JR.call(JR.get(this, :pool), :jm_visit, [JR.lget(f, :sourceLayerInterface)])
+      _ = nil
+        JR.call(JR.get(this, :pool), :jm_visit, [p_sourceLayerInterface])
     end)
   end
 end

@@ -17,6 +17,9 @@ defmodule TouchButtonFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setList), do: BasicArrayList
   def jparam_type(_), do: nil
 
@@ -45,11 +48,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchBu
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TouchButtonFactory.jstatic_SINGLETON()})
-    end)
+    TouchButtonFactory.jstatic_SINGLETON()
   end
 
 
@@ -73,8 +72,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchBu
   def jm_defaultList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :list, JR.get(this, :LIST))
         JR.call(this, :jm_toggle, [false, JR.get(this, :LIST)])
     end)
@@ -84,17 +82,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchBu
   def jm_toggle(this, p_save, p_list) when is_boolean(p_save) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :save, p_save)
-      JR.lset(f, :list, p_list)
-        if (JR.lget(f, :list) != JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])) do
-            JR.put(this, :savedList, JR.lget(f, :list))
+      _ = nil
+        if (p_list != JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])) do
+            JR.put(this, :savedList, p_list)
             if !JR.get(this, :saved) do
                 JR.put(this, :list, JR.get(this, :savedList))
             end
         else
-            if JR.lget(f, :save) do
+            if p_save do
                 if !JR.get(this, :saved) do
                     JR.put(this, :saved, true)
                     JR.put(this, :savedList, JR.get(this, :list))
@@ -114,24 +109,18 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchBu
   def jm_setList(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        if (JR.lget(f, :list) == nil) do
+      _ = nil
+        if (p_list == nil) do
             throw({:jexception, JR.exception("Exception", "Null List")})
         end
-        JR.put(this, :list, JR.lget(f, :list))
+        JR.put(this, :list, p_list)
     end)
   end
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 end
 

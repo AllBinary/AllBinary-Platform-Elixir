@@ -18,6 +18,8 @@ defmodule StartIntermissionPaintable do
 
   def jsuper(), do: InitUpdatePaintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_setBasicColorP), do: BasicColor
@@ -81,19 +83,15 @@ defmodule StartIntermissionPaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameCanvas, p_gameCanvas)
-      JR.lset(f, :stringArray, p_stringArray)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :font, p_font)
       InitUpdatePaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameCanvas, JR.lget(f, :gameCanvas))
-        JR.put(this, :stringArray, JR.lget(f, :stringArray))
+        JR.put(this, :gameCanvas, p_gameCanvas)
+        JR.put(this, :stringArray, p_stringArray)
         JR.put(this, :lastWidth, JR.anew(JR.alength(JR.get(this, :stringArray)), 0, "I"))
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
-        JR.put(this, :color, JR.call(JR.lget(f, :basicColor), :jm_intValue, []))
-        JR.put(this, :fontSize, JR.call(JR.lget(f, :font), :jm_getSize, []))
-        JR.put(this, :font, JR.lget(f, :font))
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
+        JR.put(this, :color, JR.call(p_basicColor, :jm_intValue, []))
+        JR.put(this, :fontSize, JR.call(p_font, :jm_getSize, []))
+        JR.put(this, :font, p_font)
     end)
   end
 
@@ -101,11 +99,9 @@ defmodule StartIntermissionPaintable do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :fontHeightP, JR.call(JR.lget(f, :font), :jm_getHeight, []))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :fontHeightP, JR.call(l_font, :jm_getHeight, []))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -116,23 +112,25 @@ defmodule StartIntermissionPaintable do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :existingFont, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.call(JR.get(this, :fontDebugFactory), :jm_setFont, [JR.get(this, :font), JR.lget(f, :graphics)])
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [JR.lget(f, :graphics), JR.get(this, :basicColor), JR.get(this, :color)])
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        l_existingFont = JR.call(p_graphics, :jm_getFont, [])
+        JR.call(JR.get(this, :fontDebugFactory), :jm_setFont, [JR.get(this, :font), p_graphics])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.get(this, :basicColor), JR.get(this, :color)])
         JR.lset(f, :beginWidth, 0)
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :lineYOffsetArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+        (jloop_n67494 = fn jloop_n67494, l_index ->
+          if (l_index >= 0) do
             if JR.get(this, :hasChanged) do
-                JR.aset(JR.get(this, :lastWidth), JR.lget(f, :index), (Bitwise.bsr(JR.call(JR.call(JR.lget(f, :graphics), :jm_getFont, []), :jm_stringWidth, [JR.aget(JR.get(this, :stringArray), JR.lget(f, :index))]), 1)))
+                JR.aset(JR.get(this, :lastWidth), l_index, (Bitwise.bsr(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.aget(JR.get(this, :stringArray), l_index)]), 1)))
             end
-            JR.lset(f, :beginWidth, JR.aget(JR.get(this, :lastWidth), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.aget(JR.get(this, :stringArray), JR.lget(f, :index)), (JR.call(JR.lget(f, :displayInfo), :jm_getLastHalfWidth, []) - JR.lget(f, :beginWidth)), (JR.call(JR.lget(f, :displayInfo), :jm_getLastHalfHeight, []) - JR.aget(JR.get(this, :lineYOffsetArray), JR.lget(f, :index))), JR.get(this, :anchor)])
-        end)
+            JR.lset(f, :beginWidth, JR.aget(JR.get(this, :lastWidth), l_index))
+            JR.call(p_graphics, :jm_drawString, [JR.aget(JR.get(this, :stringArray), l_index), (JR.call(l_displayInfo, :jm_getLastHalfWidth, []) - JR.lget(f, :beginWidth)), (JR.call(l_displayInfo, :jm_getLastHalfHeight, []) - JR.aget(JR.get(this, :lineYOffsetArray), l_index)), JR.get(this, :anchor)])
+            jloop_n67494.(jloop_n67494, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67494.(jloop_n67494, JR.int32(JR.alength(JR.get(this, :lineYOffsetArray)) - 1)))
         JR.put(this, :hasChanged, false)
-        JR.call(JR.get(this, :fontDebugFactory), :jm_setFont, [JR.lget(f, :existingFont), JR.lget(f, :graphics)])
+        JR.call(JR.get(this, :fontDebugFactory), :jm_setFont, [l_existingFont, p_graphics])
     end)
   end
 
@@ -140,14 +138,16 @@ defmodule StartIntermissionPaintable do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :level, JR.call(JR.call(JR.call(JR.get(this, :gameCanvas), :jm_getLayerManager, []), :jm_getGameInfo, []), :jm_getCurrentLevel, []))
-        JR.aset(JR.get(this, :stringArray), 0, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :BEGIN_LEVEL)]), :jm_appendint, [JR.lget(f, :level)]), :jm_toString, []))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :stringArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 1) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.aset(JR.get(this, :stringArray), JR.lget(f, :index), JR.get(this, :EMPTY_STRING))
-        end)
+      _ = nil
+        l_level = JR.call(JR.call(JR.call(JR.get(this, :gameCanvas), :jm_getLayerManager, []), :jm_getGameInfo, []), :jm_getCurrentLevel, [])
+        JR.aset(JR.get(this, :stringArray), 0, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :BEGIN_LEVEL)]), :jm_appendint, [l_level]), :jm_toString, []))
+        (jloop_n68240 = fn jloop_n68240, l_index ->
+          if (l_index >= 1) do
+            JR.aset(JR.get(this, :stringArray), l_index, JR.get(this, :EMPTY_STRING))
+            jloop_n68240.(jloop_n68240, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n68240.(jloop_n68240, JR.int32(JR.alength(JR.get(this, :stringArray)) - 1)))
     end)
   end
 
@@ -155,21 +155,15 @@ defmodule StartIntermissionPaintable do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 end
 

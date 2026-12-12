@@ -17,6 +17,8 @@ defmodule SequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ArrayAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -48,10 +50,7 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :artificialIntelligenceInterfaceArray, p_artificialIntelligenceInterfaceArray)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        ArrayAI.jinit(this, JR.lget(f, :artificialIntelligenceInterfaceArray), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        ArrayAI.jinit(this, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput)
         SequenceAI.jinitfields(this)
     end)
   end
@@ -60,10 +59,8 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.call(JR.aget(JR.call(this, :jm_getArtificialIntelligenceInterface, []), JR.get(this, :index)), :jm_processAI, [JR.lget(f, :allBinaryLayerManager)])
+      _ = nil
+        JR.call(JR.aget(JR.call(this, :jm_getArtificialIntelligenceInterface, []), JR.get(this, :index)), :jm_processAI, [p_allBinaryLayerManager])
     end)
   end
 
@@ -71,35 +68,28 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
   def jm_next(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.postinc(this, :index, 1)
-        JR.lset(f, :artificialIntelligenceInterface, JR.call(this, :jm_getSelectedArtificialIntelligenceInterface, []))
-        if (JR.call(JR.lget(f, :artificialIntelligenceInterface), :jm_getId, []) == ArtificialIntelligence.jstatic_AI_ID()) do
-            JR.lset(f, :artificialIntelligenceTransitionInterface, JR.lget(f, :artificialIntelligenceInterface))
-            JR.call(JR.lget(f, :artificialIntelligenceTransitionInterface), :jm_transition, [])
+        l_artificialIntelligenceInterface = JR.call(this, :jm_getSelectedArtificialIntelligenceInterface, [])
+        if (JR.call(l_artificialIntelligenceInterface, :jm_getId, []) == ArtificialIntelligence.jstatic_AI_ID()) do
+            l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface
+            JR.call(l_artificialIntelligenceTransitionInterface, :jm_transition, [])
         end
     end)
   end
 
 
   def jm_getIndex(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :index)})
-    end)
+    _ = this
+    JR.get(this, :index)
   end
 
 
   def jm_setIndex(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.put(this, :index, JR.lget(f, :index))
+      _ = nil
+        JR.put(this, :index, p_index)
     end)
   end
 
@@ -107,35 +97,26 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
 
 
   def jm_getSelectedArtificialIntelligenceInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.aget(JR.call(this, :jm_getArtificialIntelligenceInterface, []), JR.get(this, :index))})
-    end)
+    _ = this
+    JR.aget(JR.call(this, :jm_getArtificialIntelligenceInterface, []), JR.get(this, :index))
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, SequenceAI.jstatic_SEQUENCE_AI()})
-    end)
+    _ = this
+    SequenceAI.jstatic_SEQUENCE_AI()
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.scall(ArrayAI, :jm_toString, [this])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Selected AI: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getSelectedArtificialIntelligenceInterface, [])])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.scall(ArrayAI, :jm_toString, [this])])
+        JR.call(l_stringBuffer, :jm_append, [" Selected AI: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getSelectedArtificialIntelligenceInterface, [])])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

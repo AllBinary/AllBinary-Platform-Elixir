@@ -17,6 +17,8 @@ defmodule CompoundIndexedAnimationInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CompoundAnimationInterfaceFactory
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,35 +45,23 @@ defmodule CompoundIndexedAnimationInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicAnimationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        CompoundAnimationInterfaceFactory.jinit(this, JR.lget(f, :basicAnimationInterfaceFactoryInterfaceArray), JR.lget(f, :animationBehaviorFactory))
+        CompoundAnimationInterfaceFactory.jinit(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
         CompoundIndexedAnimationInterfaceFactory.jinitfields(this)
     end)
   end
 
 
   def jm_createArray(this, p_size) when is_integer(p_size) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :size, p_size)
-        throw({:jreturn, JR.anew(JR.lget(f, :size), nil)})
-    end)
+    _ = this
+    JR.anew(p_size, nil)
   end
 
   def jm_createArray(this, a1), do: JR.scall(CompoundAnimationInterfaceFactory, :jm_createArray, [this, a1])
 
 
   def jm_createAnimation(this, p_animationArray) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationArray, p_animationArray)
-        throw({:jreturn, CompoundIndexedAnimation.jnew(JR.lget(f, :animationArray), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
-    end)
+    _ = this
+    CompoundIndexedAnimation.jnew(p_animationArray, JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
   end
 end
 

@@ -17,6 +17,8 @@ defmodule DamageWeaponLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: WeaponLayer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,18 +45,7 @@ defmodule DamageWeaponLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :movement, p_movement)
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :destroyedAnimationInterface, p_destroyedAnimationInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :viewPosition, p_viewPosition)
-      JR.lset(f, :username, p_username)
-      JR.lset(f, :actorSessionId, p_actorSessionId)
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :multiPlayerType, p_multiPlayerType)
-        WeaponLayer.jinit(this, JR.lget(f, :name), JR.lget(f, :remoteInfo), JR.lget(f, :multiPlayerType), JR.lget(f, :movement), JR.lget(f, :animationInterface), JR.lget(f, :destroyedAnimationInterface), JR.lget(f, :rectangle), JR.lget(f, :viewPosition))
+        WeaponLayer.jinit(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
         DamageWeaponLayer.jinitfields(this)
         JR.call(this, :jm_setCollidableInferface, [CollidableDamageWeaponBehavior.jnew(true)])
     end)

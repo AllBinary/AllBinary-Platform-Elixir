@@ -17,6 +17,8 @@ defmodule TextFieldItemValidator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ValidatorBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -51,16 +53,12 @@ defmodule TextFieldItemValidator do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :textFieldItem, p_textFieldItem)
-      JR.lset(f, :min, p_min)
-      JR.lset(f, :max, p_max)
-      JR.lset(f, :allowOnEmpty, p_allowOnEmpty)
       ValidatorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :textFieldItem, JR.lget(f, :textFieldItem))
-        JR.put(this, :min, JR.lget(f, :min))
-        JR.put(this, :max, JR.lget(f, :max))
-        JR.put(this, :allowOnEmpty, JR.lget(f, :allowOnEmpty))
+        JR.put(this, :textFieldItem, p_textFieldItem)
+        JR.put(this, :min, p_min)
+        JR.put(this, :max, p_max)
+        JR.put(this, :allowOnEmpty, p_allowOnEmpty)
     end)
   end
 
@@ -70,18 +68,18 @@ defmodule TextFieldItemValidator do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :booleanFactory, BooleanFactory.jm_getInstance())
-        JR.lset(f, :result, JR.get(JR.lget(f, :booleanFactory), :TRUE))
-        JR.lset(f, :string, JR.call(JR.get(this, :textFieldItem), :jm_getString, []))
-        JR.lset(f, :textLength, byte_size(JR.lget(f, :string)))
-        if ((((JR.lget(f, :textLength) == 0) && JR.get(this, :allowOnEmpty))) || ((JR.lget(f, :textLength) > JR.get(this, :min)) && (JR.lget(f, :textLength) < JR.get(this, :max)))) do
+        l_booleanFactory = BooleanFactory.jm_getInstance()
+        JR.lset(f, :result, JR.get(l_booleanFactory, :TRUE))
+        l_string = JR.call(JR.get(this, :textFieldItem), :jm_getString, [])
+        l_textLength = JR.string_length(l_string)
+        if ((((l_textLength == 0) && JR.get(this, :allowOnEmpty))) || ((l_textLength > JR.get(this, :min)) && (l_textLength < JR.get(this, :max)))) do
             nil
         else
-            if (JR.lget(f, :textLength) < JR.get(this, :min)) do
-                JR.lset(f, :result, JR.get(JR.lget(f, :booleanFactory), :FALSE))
+            if (l_textLength < JR.get(this, :min)) do
+                JR.lset(f, :result, JR.get(l_booleanFactory, :FALSE))
             else
-                if (JR.lget(f, :textLength) > JR.get(this, :max)) do
-                JR.lset(f, :result, JR.get(JR.lget(f, :booleanFactory), :FALSE))
+                if (l_textLength > JR.get(this, :max)) do
+                JR.lset(f, :result, JR.get(l_booleanFactory, :FALSE))
             end
             end
         end
@@ -93,25 +91,24 @@ defmodule TextFieldItemValidator do
   def jm_toList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :list, BasicArrayListD.jnew())
-        JR.lset(f, :string, JR.call(JR.get(this, :textFieldItem), :jm_getString, []))
-        JR.lset(f, :textLength, byte_size(JR.lget(f, :string)))
-        if ((JR.lget(f, :textLength) > JR.get(this, :min)) && (JR.lget(f, :textLength) < JR.get(this, :max))) do
+      _ = nil
+        l_list = BasicArrayListD.jnew()
+        l_string = JR.call(JR.get(this, :textFieldItem), :jm_getString, [])
+        l_textLength = JR.string_length(l_string)
+        if ((l_textLength > JR.get(this, :min)) && (l_textLength < JR.get(this, :max))) do
             nil
         else
-            JR.lset(f, :label, JR.call(JR.get(this, :textFieldItem), :jm_getLabel, []))
-            JR.lset(f, :name, JR.substring(JR.lget(f, :label), 0, JR.int32(byte_size(JR.lget(f, :label)) - 2)))
-            if (JR.lget(f, :textLength) < JR.get(this, :min)) do
-                JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to short"]), :jm_toString, [])])
+            l_label = JR.call(JR.get(this, :textFieldItem), :jm_getLabel, [])
+            l_name = JR.substring(l_label, 0, JR.int32(JR.string_length(l_label) - 2))
+            if (l_textLength < JR.get(this, :min)) do
+                JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_name]), :jm_append, [" is to short"]), :jm_toString, [])])
             else
-                if (JR.lget(f, :textLength) > JR.get(this, :max)) do
-                JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to long"]), :jm_toString, [])])
+                if (l_textLength > JR.get(this, :max)) do
+                JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_name]), :jm_append, [" is to long"]), :jm_toString, [])])
             end
             end
         end
-        throw({:jreturn, JR.lget(f, :list)})
+        throw({:jreturn, l_list})
     end)
   end
 end

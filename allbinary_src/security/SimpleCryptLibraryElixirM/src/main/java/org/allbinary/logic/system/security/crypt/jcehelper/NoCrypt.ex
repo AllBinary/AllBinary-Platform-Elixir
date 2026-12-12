@@ -18,6 +18,8 @@ defmodule NoCrypt do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CryptInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,24 +48,14 @@ defmodule NoCrypt do
 
 
   def jm_encrypt(this, p_array) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :array, p_array)
-        throw({:jreturn, JR.lget(f, :array)})
-    end)
+    _ = this
+    p_array
   end
 
 
   def jm_decrypt(this, p_array) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :array, p_array)
-        throw({:jreturn, JR.lget(f, :array)})
-    end)
+    _ = this
+    p_array
   end
 end
 

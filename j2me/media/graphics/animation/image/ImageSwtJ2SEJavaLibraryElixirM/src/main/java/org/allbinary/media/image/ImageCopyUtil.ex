@@ -63,11 +63,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCopyUtil.jstatic_instance()})
-    end)
+    ImageCopyUtil.jstatic_instance()
   end
 
 
@@ -93,13 +89,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
-            JR.lset(f, :image, JR.lget(f, :originalImage))
+            JR.lset(f, :image, p_originalImage)
             JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
             throw({:jreturn, JR.lget(f, :image)})
         else
-            throw({:jreturn, JR.call(this, :jm_createImage, [JR.lget(f, :originalImage)])})
+            throw({:jreturn, JR.call(this, :jm_createImage, [p_originalImage])})
         end
     end)
   end
@@ -110,25 +105,24 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
-        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        JR.lset(f, :originalImage2, p_originalImage)
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
-            if (JR.call(JR.lget(f, :originalImage), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
-                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :originalImage)))
-                JR.lset(f, :originalImage2, SwtOpenGLESImageBridge.jm_getBitmapImage(JR.lget(f, :openGLESImage)))
+            if (JR.call(p_originalImage, :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                l_openGLESImage = SwtOpenGLESImageBridge.jm_getOpenGLESImage(p_originalImage)
+                JR.lset(f, :originalImage2, SwtOpenGLESImageBridge.jm_getBitmapImage(l_openGLESImage))
             end
         end
         JR.lset(f, :image, nil)
         if JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) do
-            JR.lset(f, :originalMutableImage, JR.lget(f, :originalImage2))
-            JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.call(JR.get(JR.lget(f, :originalMutableImage), :image), :jm_getImageData, []))))
+            l_originalMutableImage = JR.lget(f, :originalImage2)
+            JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.call(JR.get(l_originalMutableImage, :image), :jm_getImageData, []))))
         else
-            JR.lset(f, :originalImmutableImage, JR.lget(f, :originalImage2))
-            JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.call(JR.get(JR.lget(f, :originalImmutableImage), :image), :jm_getImageData, []))))
+            l_originalImmutableImage = JR.lget(f, :originalImage2)
+            JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.call(JR.get(l_originalImmutableImage, :image), :jm_getImageData, []))))
         end
         JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
         throw({:jreturn, JR.lget(f, :image)})
@@ -141,47 +135,43 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :mutable, p_mutable)
-        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        JR.lset(f, :originalImage2, p_originalImage)
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
-            if SwtOpenGLESImageBridge.jm_isCustomScaling(JR.get(this, :openGLESImageExclusionUtil), JR.lget(f, :originalImage)) do
-                throw({:jreturn, JR.call(this, :jm_createImage2, [JR.lget(f, :originalImage), JR.lget(f, :width), JR.lget(f, :height), JR.lget(f, :mutable)])})
+            if SwtOpenGLESImageBridge.jm_isCustomScaling(JR.get(this, :openGLESImageExclusionUtil), p_originalImage) do
+                throw({:jreturn, JR.call(this, :jm_createImage2, [p_originalImage, p_width, p_height, p_mutable])})
             end
-            if (JR.call(JR.lget(f, :originalImage), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
-                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :originalImage)))
-                JR.lset(f, :originalImage2, SwtOpenGLESImageBridge.jm_getBitmapImage(JR.lget(f, :openGLESImage)))
+            if (JR.call(p_originalImage, :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                l_openGLESImage = SwtOpenGLESImageBridge.jm_getOpenGLESImage(p_originalImage)
+                JR.lset(f, :originalImage2, SwtOpenGLESImageBridge.jm_getBitmapImage(l_openGLESImage))
             end
         end
         JR.lset(f, :image, nil)
-        if (JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) && JR.lget(f, :mutable)) do
-            JR.lset(f, :originalMutableImage, JR.lget(f, :originalImage2))
-            if (JR.call(JR.lget(f, :originalMutableImage), :jm_getImage, []) != nil) do
-                JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalMutableImage), :image), :jm_getImageData, []))
-                JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
+        if (JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) && p_mutable) do
+            l_originalMutableImage = JR.lget(f, :originalImage2)
+            if (JR.call(l_originalMutableImage, :jm_getImage, []) != nil) do
+                JR.lset(f, :imageData2, JR.call(JR.get(l_originalMutableImage, :image), :jm_getImageData, []))
+                JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [p_width, p_height]))
                 JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
             else
-                JR.lset(f, :image, SwtMutableImage.jnew(JR.call(JR.lget(f, :originalMutableImage), :jm_getName, []), PostLoadSwtMutableImageProcessor.jnew(JR.lget(f, :originalMutableImage))))
+                JR.lset(f, :image, SwtMutableImage.jnew(JR.call(l_originalMutableImage, :jm_getName, []), PostLoadSwtMutableImageProcessor.jnew(l_originalMutableImage)))
             end
         else
-            JR.lset(f, :originalImmutableImage, JR.lget(f, :originalImage2))
-            if (JR.call(JR.lget(f, :originalImmutableImage), :jm_getImage, []) != nil) do
-                JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalImmutableImage), :image), :jm_getImageData, []))
-                if ((JR.lget(f, :width) > 0) && (JR.lget(f, :height) > 0)) do
-                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
-                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImage), :jm_getName, []), SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
+            l_originalImmutableImage = JR.lget(f, :originalImage2)
+            if (JR.call(l_originalImmutableImage, :jm_getImage, []) != nil) do
+                JR.lset(f, :imageData2, JR.call(JR.get(l_originalImmutableImage, :image), :jm_getImageData, []))
+                if ((p_width > 0) && (p_height > 0)) do
+                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [p_width, p_height]))
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(p_originalImage, :jm_getName, []), SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
                 else
                     JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :UNABLE), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImmutableImage), :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(JR.lget(f, :originalImmutableImage))))
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(l_originalImmutableImage, :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(l_originalImmutableImage)))
                 end
             else
-                JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImmutableImage), :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(JR.lget(f, :originalImmutableImage))))
+                JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(l_originalImmutableImage, :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(l_originalImmutableImage)))
             end
         end
         JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
@@ -195,47 +185,43 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :mutable, p_mutable)
-        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        l_originalImage2 = p_originalImage
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
         JR.lset(f, :image, nil)
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :openGLFeatureFactory), :OPENGL)]) do
-            JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-            if (JR.call(JR.lget(f, :originalImage), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
-                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :originalImage)))
+            l_displayInfoSingleton = DisplayInfoSingleton.jm_getInstance()
+            if (JR.call(p_originalImage, :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(p_originalImage))
                 JR.lset(f, :openGLESImageProperties, JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties))
-                JR.lset(f, :openGLWidth, JR.call(JR.get(JR.lget(f, :openGLESImage), :openGLBitmap), :jm_getWidth, []))
-                JR.lset(f, :openGLHeight, JR.call(JR.get(JR.lget(f, :openGLESImage), :openGLBitmap), :jm_getHeight, []))
-                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, ((((JR.lget(f, :width) * 1.0)) / (JR.lget(f, :openGLWidth) * 1.0))))
+                l_openGLWidth = JR.call(JR.get(JR.lget(f, :openGLESImage), :openGLBitmap), :jm_getWidth, [])
+                l_openGLHeight = JR.call(JR.get(JR.lget(f, :openGLESImage), :openGLBitmap), :jm_getHeight, [])
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, ((((p_width * 1.0)) / (l_openGLWidth * 1.0))))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2))
-                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, ((((JR.lget(f, :height) * 1.0)) / (JR.lget(f, :openGLHeight) * 1.0))))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, ((((p_height * 1.0)) / (l_openGLHeight * 1.0))))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.75))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.75))
-                if (JR.jrem(JR.call(JR.lget(f, :originalImage), :jm_getHeight, []), 2) != 0) do
-                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, JR.add(JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2), (1.0 / (JR.lget(f, :openGLWidth) * 1.0))))
-                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, JR.add(JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2), (1.0 / (JR.lget(f, :openGLHeight) * 1.0))))
+                if (JR.jrem(JR.call(p_originalImage, :jm_getHeight, []), 2) != 0) do
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, JR.add(JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2), (1.0 / (l_openGLWidth * 1.0))))
+                    JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, JR.add(JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2), (1.0 / (l_openGLHeight * 1.0))))
                 end
                 JR.lset(f, :image, SwtOpenGLESImageBridge.jm_asImage(JR.lget(f, :openGLESImage)))
             else
-                JR.lset(f, :image, JR.lget(f, :originalImage))
+                JR.lset(f, :image, p_originalImage)
                 JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image))))
                 JR.lset(f, :openGLESImageProperties, JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties))
-                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, (((((JR.lget(f, :width) * 1.0)) / JR.call(JR.lget(f, :openGLESImage), :jm_getWidth, []))) * 1.0))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleX2, (((((p_width * 1.0)) / JR.call(JR.lget(f, :openGLESImage), :jm_getWidth, []))) * 1.0))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, JR.get(JR.lget(f, :openGLESImageProperties), :scaleX2))
-                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, (((((JR.lget(f, :height) * 1.0)) / JR.call(JR.lget(f, :openGLESImage), :jm_getHeight, []))) * 1.0))
+                JR.put(JR.lget(f, :openGLESImageProperties), :scaleY2, (((((p_height * 1.0)) / JR.call(JR.lget(f, :openGLESImage), :jm_getHeight, []))) * 1.0))
                 JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, JR.get(JR.lget(f, :openGLESImageProperties), :scaleY2))
                 if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :INFORMATION)]) do
                     JR.put(JR.lget(f, :openGLESImage), :openGLESImageTranslate, OpenGLESDeviceImageTranslate.jnew())
                     JR.lset(f, :openGLESDeviceImageTranslate, JR.get(JR.lget(f, :openGLESImage), :openGLESImageTranslate))
-                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, JR.divide((JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []) / 1.4), JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
-                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateY, JR.divide(JR.divide(JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastHeight, []), 4), JR.get(JR.lget(f, :openGLESImageProperties), :scaleY)))
+                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, JR.divide((JR.call(l_displayInfoSingleton, :jm_getLastWidth, []) / 1.4), JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
+                    JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateY, JR.divide(JR.divide(JR.call(l_displayInfoSingleton, :jm_getLastHeight, []), 4), JR.get(JR.lget(f, :openGLESImageProperties), :scaleY)))
                     JR.put(JR.lget(f, :openGLESImageProperties), :scaleX, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleX) * 0.25))
                     JR.put(JR.lget(f, :openGLESImageProperties), :scaleY, (JR.get(JR.lget(f, :openGLESImageProperties), :scaleY) * 0.25))
                 else
@@ -244,7 +230,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                     if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :LEADERBOARD)]) do
                         JR.put(JR.lget(f, :openGLESImage), :openGLESImageTranslate, OpenGLESDeviceImageTranslate.jnew())
                         JR.lset(f, :openGLESDeviceImageTranslate, JR.get(JR.lget(f, :openGLESImage), :openGLESImageTranslate))
-                        JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, JR.divide(JR.divide(-JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []), 40), JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
+                        JR.put(JR.lget(f, :openGLESDeviceImageTranslate), :translateX, JR.divide(JR.divide(-JR.call(l_displayInfoSingleton, :jm_getLastWidth, []), 40), JR.get(JR.lget(f, :openGLESImageProperties), :scaleX)))
                     end
                     if JR.call(JR.call(JR.lget(f, :image), :jm_getName, []), :jm_startsWith, [JR.get(this, :LEADERBOARD)]) do
                         nil
@@ -256,23 +242,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                 JR.lset(f, :image, SwtOpenGLESImageBridge.jm_asImage(JR.lget(f, :openGLESImage)))
             end
         else
-            if (JR.call(JR.lget(f, :originalImage2), :jm_isMutable, []) && JR.lget(f, :mutable)) do
-                JR.lset(f, :originalMutableImage, JR.lget(f, :originalImage2))
-                if (JR.call(JR.lget(f, :originalMutableImage), :jm_getImage, []) != nil) do
-                    JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalMutableImage), :image), :jm_getImageData, []))
-                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
+            if (JR.call(l_originalImage2, :jm_isMutable, []) && p_mutable) do
+                l_originalMutableImage = l_originalImage2
+                if (JR.call(l_originalMutableImage, :jm_getImage, []) != nil) do
+                    JR.lset(f, :imageData2, JR.call(JR.get(l_originalMutableImage, :image), :jm_getImageData, []))
+                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [p_width, p_height]))
                     JR.lset(f, :image, SwtMutableImage.jnew(SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
                 else
-                    JR.lset(f, :image, SwtMutableImage.jnew(JR.call(JR.lget(f, :originalMutableImage), :jm_getName, []), PostLoadSwtMutableImageProcessor.jnew(JR.lget(f, :originalMutableImage))))
+                    JR.lset(f, :image, SwtMutableImage.jnew(JR.call(l_originalMutableImage, :jm_getName, []), PostLoadSwtMutableImageProcessor.jnew(l_originalMutableImage)))
                 end
             else
-                JR.lset(f, :originalImmutableImage, JR.lget(f, :originalImage2))
-                if (JR.call(JR.lget(f, :originalImmutableImage), :jm_getImage, []) != nil) do
-                    JR.lset(f, :imageData2, JR.call(JR.get(JR.lget(f, :originalImmutableImage), :image), :jm_getImageData, []))
-                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [JR.lget(f, :width), JR.lget(f, :height)]))
-                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImage), :jm_getName, []), SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
+                l_originalImmutableImage = l_originalImage2
+                if (JR.call(l_originalImmutableImage, :jm_getImage, []) != nil) do
+                    JR.lset(f, :imageData2, JR.call(JR.get(l_originalImmutableImage, :image), :jm_getImageData, []))
+                    JR.lset(f, :imageData, JR.call(JR.lget(f, :imageData2), :jm_scaledTo, [p_width, p_height]))
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(p_originalImage, :jm_getName, []), SwtDeviceComponent.jm_createImage(JR.lget(f, :imageData))))
                 else
-                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(JR.lget(f, :originalImmutableImage), :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(JR.lget(f, :originalImmutableImage))))
+                    JR.lset(f, :image, SwtImmutableImage.jnew(JR.call(l_originalImmutableImage, :jm_getName, []), PostLoadSwtImmutableImageProcessor.jnew(l_originalImmutableImage)))
                 end
             end
             JR.lset(f, :image, SwtOpenGLESImageBridge.jm_addImage(JR.get(this, :openGLUtil), JR.lget(f, :image)))
@@ -287,16 +273,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :canvasScale, p_canvasScale)
-      JR.lset(f, :resize, p_resize)
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
-        JR.lset(f, :newWidth, JR.int32(((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.lget(f, :canvasScale)))))
-        JR.lset(f, :newHeight, JR.int32(((JR.call(JR.lget(f, :originalImage), :jm_getHeight, []) * JR.lget(f, :canvasScale)))))
-        if JR.lget(f, :resize) do
+        JR.lset(f, :newWidth, JR.int32(((JR.call(p_originalImage, :jm_getWidth, []) * p_canvasScale))))
+        JR.lset(f, :newHeight, JR.int32(((JR.call(p_originalImage, :jm_getHeight, []) * p_canvasScale))))
+        if p_resize do
             if (JR.lget(f, :newWidth) < JR.lget(f, :newHeight)) do
                 JR.lset(f, :newWidth, JR.lget(f, :newHeight))
             end
@@ -304,51 +287,69 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                 JR.lset(f, :newHeight, JR.lget(f, :newWidth))
             end
         end
-        JR.lset(f, :image, JR.call(this, :jm_createImageWH, [JR.lget(f, :originalImage), JR.lget(f, :newWidth), JR.lget(f, :newHeight), true]))
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :originalImageData, JR.call((JR.call(JR.lget(f, :originalImage), :jm_getImage, [])), :jm_getImageData, []))
-            JR.lset(f, :mutableImage2, JR.lget(f, :image))
-            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))), 2))
-            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))), 2))
-            JR.lset(f, :originalPixelArray, JR.anew((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])), 0, "I"))
-            JR.lset(f, :newPixelArray, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
-            JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
-            JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
-            JR.lset(f, :i, 0)
-            JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-                JR.call(JR.lget(f, :originalImageData), :jm_getPixels, [0, JR.lget(f, :i), JR.lget(f, :width), JR.lget(f, :originalPixelArray), (JR.int32(JR.lget(f, :i) * JR.lget(f, :width)))])
-            end)
-            JR.lset(f, :index, JR.lget(f, :halfWidthDelta))
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :index2, JR.lget(f, :halfHeightDelta))
-                JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                    JR.aset(JR.lget(f, :newPixelArray), JR.int32(JR.lget(f, :index) + (JR.int32(JR.lget(f, :index2) * JR.lget(f, :width)))), JR.aget(JR.lget(f, :originalPixelArray), JR.int32((JR.int32(JR.lget(f, :index) - JR.lget(f, :halfWidthDelta))) + (JR.int32((JR.int32(JR.lget(f, :index2) - JR.lget(f, :halfHeightDelta))) * JR.lget(f, :width))))))
-                end)
-            end)
-            JR.call(JR.call((JR.call(JR.lget(f, :mutableImage2), :jm_getImage, [])), :jm_getImageData, []), :jm_setPixels, [0, 0, JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.lget(f, :newPixelArray), 0])
-            throw({:jreturn, JR.lget(f, :image)})
+        l_image = JR.call(this, :jm_createImageWH, [p_originalImage, JR.lget(f, :newWidth), JR.lget(f, :newHeight), true])
+        if JR.call(l_image, :jm_isMutable, []) do
+            JR.lset(f, :originalImageData, JR.call((JR.call(p_originalImage, :jm_getImage, [])), :jm_getImageData, []))
+            l_mutableImage2 = l_image
+            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(p_originalImage, :jm_getWidth, []))), 2))
+            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(p_originalImage, :jm_getHeight, []))), 2))
+            JR.lset(f, :originalPixelArray, JR.anew((JR.call(p_originalImage, :jm_getWidth, []) * JR.call(p_originalImage, :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :newPixelArray, JR.anew((JR.call(l_image, :jm_getWidth, []) * JR.call(l_image, :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :width, JR.call(p_originalImage, :jm_getWidth, []))
+            JR.lset(f, :height, JR.call(p_originalImage, :jm_getHeight, []))
+            (jloop_n75080 = fn jloop_n75080, l_i ->
+              if (l_i < JR.lget(f, :height)) do
+                JR.call(JR.lget(f, :originalImageData), :jm_getPixels, [0, l_i, JR.lget(f, :width), JR.lget(f, :originalPixelArray), (JR.int32(l_i * JR.lget(f, :width)))])
+                jloop_n75080.(jloop_n75080, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n75080.(jloop_n75080, 0))
+            (jloop_n75230 = fn jloop_n75230, l_index ->
+              if (l_index < JR.lget(f, :width)) do
+                (jloop_n75238 = fn jloop_n75238, l_index2 ->
+                  if (l_index2 < JR.lget(f, :height)) do
+                    JR.aset(JR.lget(f, :newPixelArray), JR.int32(l_index + (JR.int32(l_index2 * JR.lget(f, :width)))), JR.aget(JR.lget(f, :originalPixelArray), JR.int32((JR.int32(l_index - JR.lget(f, :halfWidthDelta))) + (JR.int32((JR.int32(l_index2 - JR.lget(f, :halfHeightDelta))) * JR.lget(f, :width))))))
+                    jloop_n75238.(jloop_n75238, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n75238.(jloop_n75238, JR.lget(f, :halfHeightDelta)))
+                jloop_n75230.(jloop_n75230, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n75230.(jloop_n75230, JR.lget(f, :halfWidthDelta)))
+            JR.call(JR.call((JR.call(l_mutableImage2, :jm_getImage, [])), :jm_getImageData, []), :jm_setPixels, [0, 0, JR.call(l_image, :jm_getWidth, []), JR.lget(f, :newPixelArray), 0])
+            throw({:jreturn, l_image})
         else
-            JR.lset(f, :originalImmutableImage, JR.lget(f, :image))
-            JR.lset(f, :originalImageData, JR.call((JR.call(JR.lget(f, :originalImage), :jm_getImage, [])), :jm_getImageData, []))
-            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))), 2))
-            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))), 2))
-            JR.lset(f, :originalPixelArray, JR.anew((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])), 0, "I"))
-            JR.lset(f, :newPixelArray, JR.anew((JR.call(JR.lget(f, :image), :jm_getWidth, []) * JR.call(JR.lget(f, :image), :jm_getHeight, [])), 0, "I"))
-            JR.lset(f, :width, JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))
-            JR.lset(f, :height, JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))
-            JR.lset(f, :i, 0)
-            JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-                JR.call(JR.lget(f, :originalImageData), :jm_getPixels, [0, JR.lget(f, :i), JR.lget(f, :width), JR.lget(f, :originalPixelArray), (JR.int32(JR.lget(f, :i) * JR.lget(f, :width)))])
-            end)
-            JR.lset(f, :index, JR.lget(f, :halfWidthDelta))
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :width)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :index2, JR.lget(f, :halfHeightDelta))
-                JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :height)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                    JR.aset(JR.lget(f, :newPixelArray), JR.int32(JR.lget(f, :index) + (JR.int32(JR.lget(f, :index2) * JR.lget(f, :width)))), JR.aget(JR.lget(f, :originalPixelArray), JR.int32((JR.int32(JR.lget(f, :index) - JR.lget(f, :halfWidthDelta))) + (JR.int32((JR.int32(JR.lget(f, :index2) - JR.lget(f, :halfHeightDelta))) * JR.lget(f, :width))))))
-                end)
-            end)
-            JR.call(JR.call((JR.call(JR.lget(f, :originalImmutableImage), :jm_getImage, [])), :jm_getImageData, []), :jm_setPixels, [0, 0, JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.lget(f, :newPixelArray), 0])
-            throw({:jreturn, JR.lget(f, :image)})
+            l_originalImmutableImage = l_image
+            JR.lset(f, :originalImageData, JR.call((JR.call(p_originalImage, :jm_getImage, [])), :jm_getImageData, []))
+            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(p_originalImage, :jm_getWidth, []))), 2))
+            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(p_originalImage, :jm_getHeight, []))), 2))
+            JR.lset(f, :originalPixelArray, JR.anew((JR.call(p_originalImage, :jm_getWidth, []) * JR.call(p_originalImage, :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :newPixelArray, JR.anew((JR.call(l_image, :jm_getWidth, []) * JR.call(l_image, :jm_getHeight, [])), 0, "I"))
+            JR.lset(f, :width, JR.call(p_originalImage, :jm_getWidth, []))
+            JR.lset(f, :height, JR.call(p_originalImage, :jm_getHeight, []))
+            (jloop_n73926 = fn jloop_n73926, l_i ->
+              if (l_i < JR.lget(f, :height)) do
+                JR.call(JR.lget(f, :originalImageData), :jm_getPixels, [0, l_i, JR.lget(f, :width), JR.lget(f, :originalPixelArray), (JR.int32(l_i * JR.lget(f, :width)))])
+                jloop_n73926.(jloop_n73926, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n73926.(jloop_n73926, 0))
+            (jloop_n74076 = fn jloop_n74076, l_index ->
+              if (l_index < JR.lget(f, :width)) do
+                (jloop_n74084 = fn jloop_n74084, l_index2 ->
+                  if (l_index2 < JR.lget(f, :height)) do
+                    JR.aset(JR.lget(f, :newPixelArray), JR.int32(l_index + (JR.int32(l_index2 * JR.lget(f, :width)))), JR.aget(JR.lget(f, :originalPixelArray), JR.int32((JR.int32(l_index - JR.lget(f, :halfWidthDelta))) + (JR.int32((JR.int32(l_index2 - JR.lget(f, :halfHeightDelta))) * JR.lget(f, :width))))))
+                    jloop_n74084.(jloop_n74084, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n74084.(jloop_n74084, JR.lget(f, :halfHeightDelta)))
+                jloop_n74076.(jloop_n74076, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n74076.(jloop_n74076, JR.lget(f, :halfWidthDelta)))
+            JR.call(JR.call((JR.call(l_originalImmutableImage, :jm_getImage, [])), :jm_getImageData, []), :jm_setPixels, [0, 0, JR.call(l_image, :jm_getWidth, []), JR.lget(f, :newPixelArray), 0])
+            throw({:jreturn, l_image})
         end
     end)
   end

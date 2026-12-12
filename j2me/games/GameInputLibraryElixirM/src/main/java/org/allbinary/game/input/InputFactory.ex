@@ -17,6 +17,9 @@ defmodule InputFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -51,8 +54,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (InputFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             InputFactory.jstatic_set_instance(InputFactory.jnew())
         end
@@ -73,11 +75,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :size, JR.alength(JR.get(this, :inputIntegerArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :inputIntegerArray), JR.lget(f, :index), JR.get(this, :NO_INPUT))
-        end)
+        l_size = JR.alength(JR.get(this, :inputIntegerArray))
+        (jloop_n66406 = fn jloop_n66406, l_index ->
+          if (l_index < l_size) do
+            JR.aset(JR.get(this, :inputIntegerArray), l_index, JR.get(this, :NO_INPUT))
+            jloop_n66406.(jloop_n66406, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66406.(jloop_n66406, 0))
     end)
   end
 
@@ -85,11 +90,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_add(this, p_id, p_input) when is_integer(p_id) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :input, p_input)
-        JR.aset(JR.get(this, :inputIntegerArray), JR.lget(f, :id), JR.lget(f, :input))
+      _ = nil
+        JR.aset(JR.get(this, :inputIntegerArray), p_id, p_input)
     end)
   end
 

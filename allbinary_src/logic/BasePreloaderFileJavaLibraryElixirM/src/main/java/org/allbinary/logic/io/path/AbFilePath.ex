@@ -17,6 +17,8 @@ defmodule AbFilePath do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AbPath
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,14 +45,13 @@ defmodule AbFilePath do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :aPath, p_aPath)
         AbPath.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         AbFilePath.jinitfields(this)
-        JR.lset(f, :pathData, AbPathData.jm_getInstance())
-        JR.lset(f, :abPathUtil, PathUtil.jm_getInstance())
-        JR.put(this, :schema, JR.call(this, :jm_getSchema, [JR.lget(f, :aPath)]))
-        JR.call(this, :jm_setName, [JR.call(JR.lget(f, :pathData), :jm_getNameFromPath, [JR.lget(f, :aPath)])])
-        JR.call(this, :jm_setPath, [JR.call(JR.lget(f, :abPathUtil), :jm_adjust, [JR.call(this, :jm_getPathFromPath, [JR.call(JR.call(JR.lget(f, :abPathUtil), :jm_removeNameFromPath, [JR.lget(f, :aPath)]), :jm_toString, [])])])])
+        l_pathData = AbPathData.jm_getInstance()
+        l_abPathUtil = PathUtil.jm_getInstance()
+        JR.put(this, :schema, JR.call(this, :jm_getSchema, [p_aPath]))
+        JR.call(this, :jm_setName, [JR.call(l_pathData, :jm_getNameFromPath, [p_aPath])])
+        JR.call(this, :jm_setPath, [JR.call(l_abPathUtil, :jm_adjust, [JR.call(this, :jm_getPathFromPath, [JR.call(JR.call(l_abPathUtil, :jm_removeNameFromPath, [p_aPath]), :jm_toString, [])])])])
     end)
   end
 end

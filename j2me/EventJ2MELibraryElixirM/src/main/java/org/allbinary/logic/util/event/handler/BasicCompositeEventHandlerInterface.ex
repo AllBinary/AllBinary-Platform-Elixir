@@ -17,6 +17,8 @@ defmodule BasicCompositeEventHandlerInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setEventHandler), do: BasicEventHandlerInterface
   def jparam_type(_), do: nil
 
@@ -37,7 +39,6 @@ defmodule BasicCompositeEventHandlerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicEventHandlerInterface, p_basicEventHandlerInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "setEventHandler")})
     end)
   end

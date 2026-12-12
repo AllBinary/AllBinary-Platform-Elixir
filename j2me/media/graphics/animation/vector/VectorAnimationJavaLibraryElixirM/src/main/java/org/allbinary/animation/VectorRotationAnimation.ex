@@ -17,6 +17,8 @@ defmodule VectorRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: VectorBaseRotationAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setFrameByDirection), do: Direction
   def jparam_type(:jm_setFrameToAngle), do: Angle
   def jparam_type(:jm_adjustFrameToAngle), do: Angle
@@ -46,10 +48,7 @@ defmodule VectorRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :currentPoints, p_currentPoints)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        VectorBaseRotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.alength(JR.lget(f, :currentPoints)))))), JR.lget(f, :currentPoints), JR.lget(f, :basicColor), JR.lget(f, :animationBehavior))
+        VectorBaseRotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.alength(p_currentPoints))))), p_currentPoints, p_basicColor, p_animationBehavior)
         VectorRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(this, :jm_getFrame, [])])
     end)
@@ -59,11 +58,9 @@ defmodule VectorRotationAnimation do
   def jm_setFrameByDirection(this, p_direction) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :direction, p_direction)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getFrameAngle, [JR.lget(f, :direction)]))
-        JR.call(this, :jm_adjustFrameToAngle, [JR.lget(f, :angle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getFrameAngle, [p_direction])
+        JR.call(this, :jm_adjustFrameToAngle, [l_angle])
     end)
   end
 
@@ -71,10 +68,8 @@ defmodule VectorRotationAnimation do
   def jm_setFrameToAngle(this, p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_adjustFrameToAngle, [JR.lget(f, :angle)])
+      _ = nil
+        JR.call(this, :jm_adjustFrameToAngle, [p_angle])
     end)
   end
 
@@ -82,10 +77,8 @@ defmodule VectorRotationAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        VectorBaseRotationAnimation.jm_setFrame(this, JR.lget(f, :index))
+      _ = nil
+        JR.scall(VectorBaseRotationAnimation, :jm_setFrame, [this, p_index])
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(this, :jm_getFrame, [])])
     end)
   end
@@ -96,10 +89,8 @@ defmodule VectorRotationAnimation do
   def jm_adjustFrame(this, p_newAngle) when is_integer(p_newAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newAngle, p_newAngle)
-        JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [JR.lget(f, :newAngle), JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
+      _ = nil
+        JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [p_newAngle, JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
     end)
   end
 
@@ -109,10 +100,8 @@ defmodule VectorRotationAnimation do
   def jm_adjustFrameToAngle(this, p_newAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newAngle, p_newAngle)
-        JR.call(this, :jm_adjustFrame, [JR.call(JR.lget(f, :newAngle), :jm_getValue, [])])
+      _ = nil
+        JR.call(this, :jm_adjustFrame, [JR.call(p_newAngle, :jm_getValue, [])])
     end)
   end
 end

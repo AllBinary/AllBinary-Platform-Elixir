@@ -17,6 +17,9 @@ defmodule AnalogInputBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogInputBuilder.jnew() end)
@@ -47,27 +50,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogInp
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnalogInputBuilder.jstatic_instance()})
-    end)
+    AnalogInputBuilder.jstatic_instance()
   end
 
 
   def jm_disable(this, p_inputProcessorArray, p_collidableDestroyableDamageableLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputProcessorArray, p_inputProcessorArray)
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_UP(), SpecialUpGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_DOWN(), SpecialDownGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_RIGHT(), SpecialRightGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_LEFT(), SpecialLeftGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM0(), Special1GameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM5(), Special3GameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
+      _ = nil
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_UP(), SpecialUpGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_DOWN(), SpecialDownGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_RIGHT(), SpecialRightGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_LEFT(), SpecialLeftGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_KEY_NUM0(), Special1GameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_KEY_NUM5(), Special3GameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
     end)
   end
 
@@ -75,16 +71,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnalogInp
   def jm_enable(this, p_inputProcessorArray, p_collidableDestroyableDamageableLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputProcessorArray, p_inputProcessorArray)
-      JR.lset(f, :collidableDestroyableDamageableLayer, p_collidableDestroyableDamageableLayer)
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_UP(), SpecialAnalogUpGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_DOWN(), SpecialAnalogDownGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_RIGHT(), SpecialAnalogRightGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_LEFT(), SpecialAnalogLeftGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM0(), SpecialAnalogLeftTriggerGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
-        JR.aset(JR.lget(f, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM5(), SpecialAnalogRightTriggerGameInputProcessor.jnew(JR.lget(f, :collidableDestroyableDamageableLayer)))
+      _ = nil
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_UP(), SpecialAnalogUpGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_DOWN(), SpecialAnalogDownGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_RIGHT(), SpecialAnalogRightGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_LEFT(), SpecialAnalogLeftGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_KEY_NUM0(), SpecialAnalogLeftTriggerGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
+        JR.aset(p_inputProcessorArray, MidpCanvas.jstatic_KEY_NUM5(), SpecialAnalogRightTriggerGameInputProcessor.jnew(p_collidableDestroyableDamageableLayer))
     end)
   end
 end

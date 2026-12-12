@@ -17,6 +17,8 @@ defmodule AllBinarySpriteRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: HackRotationSpriteIndexedAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setFrameByDirection), do: Direction
   def jparam_type(:jm_setFrameToAngle), do: Angle
   def jparam_type(:jm_adjustFrameToAngle), do: Angle
@@ -46,10 +48,7 @@ defmodule AllBinarySpriteRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :sprite, p_sprite)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        HackRotationSpriteIndexedAnimation.jinit(this, JR.lget(f, :sprite), JR.lget(f, :image), AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(JR.lget(f, :sprite), :jm_getRawFrameCount, []))))), JR.lget(f, :animationBehavior))
+        HackRotationSpriteIndexedAnimation.jinit(this, p_sprite, p_image, AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(p_sprite, :jm_getRawFrameCount, []))))), p_animationBehavior)
         AllBinarySpriteRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :sprite), :jm_getFrame, [])])
     end)
@@ -59,8 +58,7 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_nextRotation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :sprite), :jm_nextFrame, [])
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :sprite), :jm_getFrame, [])])
     end)
@@ -70,8 +68,7 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_previousRotation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :sprite), :jm_prevFrame, [])
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :sprite), :jm_getFrame, [])])
     end)
@@ -81,11 +78,9 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_setFrameByDirection(this, p_direction) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :direction, p_direction)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getFrameAngle, [JR.lget(f, :direction)]))
-        JR.call(this, :jm_adjustFrameToAngle, [JR.lget(f, :angle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getFrameAngle, [p_direction])
+        JR.call(this, :jm_adjustFrameToAngle, [l_angle])
     end)
   end
 
@@ -93,10 +88,8 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_setFrameToAngle(this, p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_adjustFrameToAngle, [JR.lget(f, :angle)])
+      _ = nil
+        JR.call(this, :jm_adjustFrameToAngle, [p_angle])
     end)
   end
 
@@ -104,10 +97,8 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.call(JR.get(this, :sprite), :jm_setFrame, [JR.lget(f, :index)])
+      _ = nil
+        JR.call(JR.get(this, :sprite), :jm_setFrame, [p_index])
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(this, :jm_getFrame, [])])
     end)
   end
@@ -118,10 +109,8 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_adjustFrameToAngle(this, p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_adjustFrame, [JR.call(JR.lget(f, :angle), :jm_getValue, [])])
+      _ = nil
+        JR.call(this, :jm_adjustFrame, [JR.call(p_angle, :jm_getValue, [])])
     end)
   end
 
@@ -129,10 +118,8 @@ defmodule AllBinarySpriteRotationAnimation do
   def jm_adjustFrame(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [JR.lget(f, :angle), JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
+      _ = nil
+        JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [p_angle, JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
     end)
   end
 

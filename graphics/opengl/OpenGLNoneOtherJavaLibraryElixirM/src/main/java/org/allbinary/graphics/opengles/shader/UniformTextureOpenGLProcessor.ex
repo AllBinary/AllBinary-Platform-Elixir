@@ -17,6 +17,8 @@ defmodule UniformTextureOpenGLProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: OpenGLObject3dProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,8 +45,6 @@ defmodule UniformTextureOpenGLProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :shaderComposite, p_shaderComposite)
-      JR.lset(f, :handleIndex, p_handleIndex)
       OpenGLObject3dProcessor.jinit(this)
       jinitfields(this)
         nil
@@ -55,11 +55,7 @@ defmodule UniformTextureOpenGLProcessor do
   def jm_process(this, p_gl, p_unused, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :unused, p_unused)
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end

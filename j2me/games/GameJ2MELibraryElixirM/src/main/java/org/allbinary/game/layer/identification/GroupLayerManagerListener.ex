@@ -17,6 +17,9 @@ defmodule GroupLayerManagerListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LayerManagerEventListener
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getGroupSizeFromInterface), do: GroupInterfaceCompositeInterface
   def jparam_type(:jm_getGroupSize), do: GameGroup
   def jparam_type(:jm_getList), do: GameGroup
@@ -47,11 +50,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GroupLayerManagerListener.jstatic_SINGLETON()})
-    end)
+    GroupLayerManagerListener.jstatic_SINGLETON()
   end
 
 
@@ -78,12 +77,15 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       f = JR.frame()
       _ = f
         JR.lset(f, :groupList, nil)
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
+        (jloop_n66378 = fn jloop_n66378, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index))
             JR.call(JR.lget(f, :groupList), :jm_clear, [])
-        end)
+            jloop_n66378.(jloop_n66378, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66378.(jloop_n66378, JR.int32(l_size - 1)))
     end)
   end
 
@@ -91,11 +93,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_getGroupSizeFromInterface(this, p_groupInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupInterfaceCompositeInterface, p_groupInterfaceCompositeInterface)
-        JR.lset(f, :groupInterfaceArray, JR.call(JR.lget(f, :groupInterfaceCompositeInterface), :jm_getGroupInterface, []))
-        throw({:jreturn, JR.call(this, :jm_getGroupSize, [JR.aget(JR.lget(f, :groupInterfaceArray), 0)])})
+      _ = nil
+        l_groupInterfaceArray = JR.call(p_groupInterfaceCompositeInterface, :jm_getGroupInterface, [])
+        throw({:jreturn, JR.call(this, :jm_getGroupSize, [JR.aget(l_groupInterfaceArray, 0)])})
     end)
   end
 
@@ -103,11 +103,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_getGroupSize(this, p_groupInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-        JR.lset(f, :id, JR.int32(JR.call(JR.lget(f, :groupInterface), :jm_getGroupId, [])))
-        throw({:jreturn, JR.call(this, :jm_getGroupSizeById, [JR.lget(f, :id)])})
+      _ = nil
+        l_id = JR.int32(JR.call(p_groupInterface, :jm_getGroupId, []))
+        throw({:jreturn, JR.call(this, :jm_getGroupSizeById, [l_id])})
     end)
   end
 
@@ -115,11 +113,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_getList(this, p_groupInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-        JR.lset(f, :id, JR.int32(JR.call(JR.lget(f, :groupInterface), :jm_getGroupId, [])))
-        throw({:jreturn, JR.call(this, :jm_getListById, [JR.lget(f, :id)])})
+      _ = nil
+        l_id = JR.int32(JR.call(p_groupInterface, :jm_getGroupId, []))
+        throw({:jreturn, JR.call(this, :jm_getListById, [l_id])})
     end)
   end
 
@@ -127,11 +123,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_getListById(this, p_groupId) when is_integer(p_groupId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupId, p_groupId)
-        JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :groupId)))
-        throw({:jreturn, JR.lget(f, :groupList)})
+      _ = nil
+        l_groupList = JR.aget(JR.get(JR.get(this, :list), :objectArray), p_groupId)
+        throw({:jreturn, l_groupList})
     end)
   end
 
@@ -141,12 +135,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_getGroupSizeById(this, p_groupId) when is_integer(p_groupId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupId, p_groupId)
-        JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :groupId)))
-        JR.lset(f, :size, JR.call(JR.lget(f, :groupList), :jm_size, []))
-        throw({:jreturn, JR.lget(f, :size)})
+      _ = nil
+        l_groupList = JR.aget(JR.get(JR.get(this, :list), :objectArray), p_groupId)
+        l_size = JR.call(l_groupList, :jm_size, [])
+        throw({:jreturn, l_size})
     end)
   end
 
@@ -156,21 +148,22 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_areAllOtherGroupsEmpty(this, p_groupInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-        JR.lset(f, :id, JR.int32(JR.call(JR.lget(f, :groupInterface), :jm_getGroupId, [])))
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            if (JR.lget(f, :id) != JR.lget(f, :index)) do
-                JR.lset(f, :groupSize, JR.call(this, :jm_getGroupSizeById, [JR.lget(f, :index)]))
-                if (JR.lget(f, :groupSize) != 0) do
-                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Group Size: "]), :jm_appendint, [JR.lget(f, :groupSize)]), :jm_toString, []), this, "areAllOtherGroupsEmpty"])
+      _ = nil
+        l_id = JR.int32(JR.call(p_groupInterface, :jm_getGroupId, []))
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
+        (jloop_n67414 = fn jloop_n67414, l_index ->
+          if (l_index >= 0) do
+            if (l_id != l_index) do
+                l_groupSize = JR.call(this, :jm_getGroupSizeById, [l_index])
+                if (l_groupSize != 0) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Group Size: "]), :jm_appendint, [l_groupSize]), :jm_toString, []), this, "areAllOtherGroupsEmpty"])
                     throw({:jreturn, false})
                 end
             end
-        end)
+            jloop_n67414.(jloop_n67414, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67414.(jloop_n67414, JR.int32(l_size - 1)))
         throw({:jreturn, true})
     end)
   end
@@ -181,25 +174,29 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :excludeGroupList, p_excludeGroupList)
-        JR.lset(f, :size, JR.call(JR.lget(f, :excludeGroupList), :jm_size, []))
+        l_size = JR.call(p_excludeGroupList, :jm_size, [])
         JR.lset(f, :groupInterfaceArray, nil)
         JR.lset(f, :groupInterface, nil)
         JR.lset(f, :groupId, 0)
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :groupInterfaceArray, JR.aget(JR.get(JR.lget(f, :excludeGroupList), :objectArray), JR.lget(f, :index)))
-            JR.lset(f, :size2, JR.alength(JR.lget(f, :groupInterfaceArray)))
-            JR.lset(f, :index2, 0)
-            JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                JR.lset(f, :groupInterface, JR.aget(JR.lget(f, :groupInterfaceArray), JR.lget(f, :index2)))
+        (jloop_n67889 = fn jloop_n67889, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :groupInterfaceArray, JR.aget(JR.get(p_excludeGroupList, :objectArray), l_index))
+            l_size2 = JR.alength(JR.lget(f, :groupInterfaceArray))
+            (jloop_n68006 = fn jloop_n68006, l_index2 ->
+              if (l_index2 < l_size2) do
+                JR.lset(f, :groupInterface, JR.aget(JR.lget(f, :groupInterfaceArray), l_index2))
                 JR.lset(f, :groupId, JR.int32(JR.call(JR.lget(f, :groupInterface), :jm_getGroupId, [])))
-                if (JR.lget(f, :groupId) == JR.lget(f, :id)) do
+                if (JR.lget(f, :groupId) == p_id) do
                     throw({:jreturn, true})
                 end
-            end)
-        end)
+                jloop_n68006.(jloop_n68006, JR.int32(l_index2 + 1))
+              end
+            end
+            jloop_n68006.(jloop_n68006, 0))
+            jloop_n67889.(jloop_n67889, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67889.(jloop_n67889, JR.int32(l_size - 1)))
         throw({:jreturn, false})
     end)
   end
@@ -210,20 +207,20 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_areAllOtherGroupsLessThan(this, p_excludeGroupList, p_maxSize) when is_integer(p_maxSize) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :excludeGroupList, p_excludeGroupList)
-      JR.lset(f, :maxSize, p_maxSize)
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            if !JR.call(this, :jm_isIdInList, [JR.lget(f, :index), JR.lget(f, :excludeGroupList)]) do
-                JR.lset(f, :groupSize, JR.call(this, :jm_getGroupSizeById, [JR.lget(f, :index)]))
-                if (JR.lget(f, :groupSize) >= JR.lget(f, :maxSize)) do
+      _ = nil
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
+        (jloop_n68407 = fn jloop_n68407, l_index ->
+          if (l_index >= 0) do
+            if !JR.call(this, :jm_isIdInList, [l_index, p_excludeGroupList]) do
+                l_groupSize = JR.call(this, :jm_getGroupSizeById, [l_index])
+                if (l_groupSize >= p_maxSize) do
                     throw({:jreturn, false})
                 end
             end
-        end)
+            jloop_n68407.(jloop_n68407, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n68407.(jloop_n68407, JR.int32(l_size - 1)))
         throw({:jreturn, true})
     end)
   end
@@ -234,10 +231,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_init(this, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :total, p_total)
-        JR.jwhile(fn -> (JR.call(JR.get(this, :list), :jm_size, []) <= JR.int32(JR.lget(f, :total) + 1)) end, fn ->
+      _ = nil
+        JR.jwhile(fn -> (JR.call(JR.get(this, :list), :jm_size, []) <= JR.int32(p_total + 1)) end, fn ->
             JR.call(JR.get(this, :list), :jm_add, [BasicArrayListD.jnew()])
         end)
     end)
@@ -249,9 +244,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -262,25 +255,27 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
-        JR.lset(f, :layerInterface, JR.call(JR.lget(f, :layerManagerEvent), :jm_getLayerInterface, []))
-        JR.lset(f, :groupInterfaceArray, JR.call(JR.lget(f, :layerInterface), :jm_getGroupInterface, []))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :groupInterfaceArray)))
+        l_layerInterface = JR.call(p_layerManagerEvent, :jm_getLayerInterface, [])
+        l_groupInterfaceArray = JR.call(l_layerInterface, :jm_getGroupInterface, [])
+        l_size = JR.alength(l_groupInterfaceArray)
         JR.lset(f, :id, 0)
         JR.lset(f, :groupList, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :id, JR.int32(JR.call(JR.aget(JR.lget(f, :groupInterfaceArray), JR.lget(f, :index)), :jm_getGroupId, [])))
+        (jloop_n69160 = fn jloop_n69160, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :id, JR.int32(JR.call(JR.aget(l_groupInterfaceArray, l_index), :jm_getGroupId, [])))
             JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :id)))
             if (JR.lget(f, :groupList) == nil) do
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["id: "]), :jm_appendint, [JR.lget(f, :id)]), :jm_toString, []), this, "onCreateLayerManagerEvent"])
             end
-            if !JR.call(JR.lget(f, :groupList), :jm_contains, [JR.lget(f, :layerInterface)]) do
-                JR.call(JR.lget(f, :groupList), :jm_add, [JR.lget(f, :layerInterface)])
+            if !JR.call(JR.lget(f, :groupList), :jm_contains, [l_layerInterface]) do
+                JR.call(JR.lget(f, :groupList), :jm_add, [l_layerInterface])
             else
                 nil
             end
-        end)
+            jloop_n69160.(jloop_n69160, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69160.(jloop_n69160, 0))
     end)
   end
 
@@ -290,18 +285,20 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManagerEvent, p_layerManagerEvent)
-        JR.lset(f, :layerInterface, JR.call(JR.lget(f, :layerManagerEvent), :jm_getLayerInterface, []))
-        JR.lset(f, :groupInterfaceArray, JR.call(JR.lget(f, :layerInterface), :jm_getGroupInterface, []))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :groupInterfaceArray)))
+        l_layerInterface = JR.call(p_layerManagerEvent, :jm_getLayerInterface, [])
+        l_groupInterfaceArray = JR.call(l_layerInterface, :jm_getGroupInterface, [])
+        l_size = JR.alength(l_groupInterfaceArray)
         JR.lset(f, :id, 0)
         JR.lset(f, :groupList, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :id, JR.int32(JR.call(JR.aget(JR.lget(f, :groupInterfaceArray), JR.lget(f, :index)), :jm_getGroupId, [])))
+        (jloop_n69826 = fn jloop_n69826, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :id, JR.int32(JR.call(JR.aget(l_groupInterfaceArray, l_index), :jm_getGroupId, [])))
             JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :id)))
-            JR.call(JR.lget(f, :groupList), :jm_remove, [JR.lget(f, :layerInterface)])
-        end)
+            JR.call(JR.lget(f, :groupList), :jm_remove, [l_layerInterface])
+            jloop_n69826.(jloop_n69826, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69826.(jloop_n69826, 0))
     end)
   end
 
@@ -309,24 +306,26 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
   def jm_log(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :GROUP, "Group: ")
-        JR.lset(f, :SPACE, JR.get(CommonSeps.jm_getInstance(), :SPACE))
-        JR.lset(f, :TOTAL_LABEL, JR.get(CommonLabels.jm_getInstance(), :TOTAL_LABEL))
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :groupList, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :GROUP)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :index)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SPACE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :TOTAL_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.lget(f, :groupList), :jm_size, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :SPACE)])
-        end)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "log"])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_GROUP = "Group: "
+        l_SPACE = JR.get(CommonSeps.jm_getInstance(), :SPACE)
+        l_TOTAL_LABEL = JR.get(CommonLabels.jm_getInstance(), :TOTAL_LABEL)
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
+        (jloop_n70364 = fn jloop_n70364, l_index ->
+          if (l_index >= 0) do
+            l_groupList = JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index)
+            JR.call(l_stringBuffer, :jm_append, [l_GROUP])
+            JR.call(l_stringBuffer, :jm_appendint, [l_index])
+            JR.call(l_stringBuffer, :jm_append, [l_SPACE])
+            JR.call(l_stringBuffer, :jm_append, [l_TOTAL_LABEL])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.call(l_groupList, :jm_size, [])])
+            JR.call(l_stringBuffer, :jm_append, [l_SPACE])
+            jloop_n70364.(jloop_n70364, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n70364.(jloop_n70364, JR.int32(l_size - 1)))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "log"])
     end)
   end
 end

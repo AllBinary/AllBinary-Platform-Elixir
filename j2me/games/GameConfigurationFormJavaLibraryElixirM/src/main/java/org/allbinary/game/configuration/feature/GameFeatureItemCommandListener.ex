@@ -18,6 +18,8 @@ defmodule GameFeatureItemCommandListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemCommandListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -48,10 +50,9 @@ defmodule GameFeatureItemCommandListener do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameOptionsForm, p_gameOptionsForm)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameOptionsForm, JR.lget(f, :gameOptionsForm))
+        JR.put(this, :gameOptionsForm, p_gameOptionsForm)
     end)
   end
 
@@ -61,19 +62,17 @@ defmodule GameFeatureItemCommandListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :command, p_command)
-      JR.lset(f, :item, p_item)
         try do
-            JR.lset(f, :itemLabel, JR.call(JR.lget(f, :item), :jm_getLabel, []))
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :ITEM_LABEL)]), :jm_append, [JR.lget(f, :itemLabel)]), :jm_toString, []), this, JR.get(MidletStrings.jm_getInstance(), :COMMAND_ACTION)])
-            if JR.instance_of(JR.lget(f, :item), GameConfigurationGauge) do
-                JR.call(GameConfigurationUtil.jm_getInstance(), :jm_change, [JR.get(this, :gameOptionsForm), JR.lget(f, :item)])
+            l_itemLabel = JR.call(p_item, :jm_getLabel, [])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :ITEM_LABEL)]), :jm_append, [l_itemLabel]), :jm_toString, []), this, JR.get(MidletStrings.jm_getInstance(), :COMMAND_ACTION)])
+            if JR.instance_of(p_item, GameConfigurationGauge) do
+                JR.call(GameConfigurationUtil.jm_getInstance(), :jm_change, [JR.get(this, :gameOptionsForm), p_item])
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(MidletStrings.jm_getInstance(), :COMMAND_ACTION), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(MidletStrings.jm_getInstance(), :COMMAND_ACTION), JR.lget(f, :e)])
         end
     end)
   end

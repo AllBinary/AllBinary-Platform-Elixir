@@ -18,6 +18,8 @@ defmodule RotationAnimation do
 
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [RotationAnimationInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setFrameByDirection), do: Direction
   def jparam_type(:jm_setFrameToAngle), do: Angle
   def jparam_type(:jm_adjustFrameToAngle), do: Angle
@@ -55,13 +57,10 @@ defmodule RotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :circularIndexUtil, p_circularIndexUtil)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
+        IndexedAnimation.jinit(this, p_animationBehavior)
         RotationAnimation.jinitfields(this)
-        JR.put(this, :angleInfo, JR.lget(f, :angleInfo))
-        JR.put(this, :circularIndexUtil, JR.lget(f, :circularIndexUtil))
+        JR.put(this, :angleInfo, p_angleInfo)
+        JR.put(this, :circularIndexUtil, p_circularIndexUtil)
     end)
   end
 
@@ -69,8 +68,7 @@ defmodule RotationAnimation do
   def jm_nextRotationX(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -79,8 +77,7 @@ defmodule RotationAnimation do
   def jm_previousRotationX(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -89,8 +86,7 @@ defmodule RotationAnimation do
   def jm_nextRotation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])])
     end)
   end
@@ -99,8 +95,7 @@ defmodule RotationAnimation do
   def jm_previousRotation(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :circularIndexUtil), :jm_previous, [])])
     end)
   end
@@ -109,8 +104,7 @@ defmodule RotationAnimation do
   def jm_nextRotationZ(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -119,8 +113,7 @@ defmodule RotationAnimation do
   def jm_previousRotationZ(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -129,12 +122,10 @@ defmodule RotationAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [JR.lget(f, :index)])
-        JR.lset(f, :newFrame, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
-        JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.lget(f, :newFrame)])
+      _ = nil
+        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [p_index])
+        l_newFrame = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
+        JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [l_newFrame])
     end)
   end
 
@@ -144,11 +135,9 @@ defmodule RotationAnimation do
   def jm_setFrameByDirection(this, p_direction) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :direction, p_direction)
-        JR.lset(f, :angle, JR.call(JR.get(this, :directionUtil), :jm_getFrameAngle, [JR.lget(f, :direction)]))
-        JR.call(this, :jm_adjustFrameToAngle, [JR.lget(f, :angle)])
+      _ = nil
+        l_angle = JR.call(JR.get(this, :directionUtil), :jm_getFrameAngle, [p_direction])
+        JR.call(this, :jm_adjustFrameToAngle, [l_angle])
     end)
   end
 
@@ -156,10 +145,8 @@ defmodule RotationAnimation do
   def jm_setFrameToAngle(this, p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_adjustFrameToAngle, [JR.lget(f, :angle)])
+      _ = nil
+        JR.call(this, :jm_adjustFrameToAngle, [p_angle])
     end)
   end
 
@@ -167,10 +154,8 @@ defmodule RotationAnimation do
   def jm_adjustFrameToAngle(this, p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_adjustFrame, [JR.call(JR.lget(f, :angle), :jm_getValue, [])])
+      _ = nil
+        JR.call(this, :jm_adjustFrame, [JR.call(p_angle, :jm_getValue, [])])
     end)
   end
 
@@ -178,10 +163,8 @@ defmodule RotationAnimation do
   def jm_adjustFrame(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [JR.lget(f, :angle), JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
+      _ = nil
+        JR.call(this, :jm_setFrame, [JR.call(JR.get(this, :frameUtil), :jm_getFrameForAngle, [p_angle, JR.int32(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))])])
     end)
   end
 
@@ -189,40 +172,27 @@ defmodule RotationAnimation do
 
 
   def jm_getFrame(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, [])
   end
 
 
   def jm_getAngleInfoP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :angleInfo)})
-    end)
+    _ = this
+    JR.get(this, :angleInfo)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(IndexedAnimation, :jm_toString, [this])]), :jm_append, ["circularIndexUtil: "]), :jm_append, [JR.call(JR.get(this, :circularIndexUtil), :jm_toString, [])]), :jm_append, ["angleInfo: "]), :jm_append, [JR.call(JR.get(this, :angleInfo), :jm_toString, [])]), :jm_toString, [])})
     end)
   end

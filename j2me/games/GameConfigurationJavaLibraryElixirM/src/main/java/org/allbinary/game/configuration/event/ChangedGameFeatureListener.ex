@@ -17,6 +17,9 @@ defmodule ChangedGameFeatureListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseChangedGameFeatureListener
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isChangedGameConfiguration), do: GameConfiguration
   def jparam_type(_), do: nil
 
@@ -48,22 +51,13 @@ def jstatic_gameFeatureListener(), do: JR.static_get(__MODULE__, :gameFeatureLis
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ChangedGameFeatureListener.jstatic_gameFeatureListener()})
-    end)
+    ChangedGameFeatureListener.jstatic_gameFeatureListener()
   end
 
 
   def jm_isChangedGameConfiguration(this, p_gameConfiguration) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameConfiguration, p_gameConfiguration)
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :gameConfiguration)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_contains, [p_gameConfiguration])
   end
 end
 

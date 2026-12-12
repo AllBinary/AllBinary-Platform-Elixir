@@ -18,6 +18,9 @@ defmodule PersistentInputMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getNullInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setDefault), do: AbeClientInformationInterface
   def jparam_type(:jm_update), do: AbeClientInformationInterface
   def jparam_type(:jm_save), do: AbeClientInformationInterface
@@ -59,8 +62,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getNullInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (PersistentInputMapping.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             PersistentInputMapping.jstatic_set_instance(PersistentInputMapping.jnew(JR.get(GamePersistanceStrings.jm_getInstance(), :SAVED_INPUT_CONFIGURATION_RECORD_ID)))
         end
@@ -79,53 +81,38 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :inputPersistance, InputPersistance.jnew(JR.lget(f, :name)))
+        JR.put(this, :inputPersistance, InputPersistance.jnew(p_name))
     end)
   end
 
 
   def jm_getTotalMapped(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(JR.call(this, :jm_getInputMapping, []), :jm_getHashtable, []), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.call(JR.call(this, :jm_getInputMapping, []), :jm_getHashtable, []), :jm_size, [])
   end
 
 
   def jm_isDefaultNew(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getDefault(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, InputToGameKeyMapping.jm_getNullInstance()})
-    end)
+    _ = this
+    InputToGameKeyMapping.jm_getNullInstance()
   end
 
 
   def jm_setDefault(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
+      _ = nil
         JR.call(JR.call(this, :jm_getInputMapping, []), :jm_removeAll, [])
         JR.call(JR.call(this, :jm_getInputMapping, []), :jm_addMapping, [JR.call(this, :jm_getDefault, [])])
-        JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation)])
+        JR.call(this, :jm_save, [p_abeClientInformation])
     end)
   end
 
@@ -133,11 +120,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_update(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        JR.call(JR.get(this, :inputPersistance), :jm_deleteAll, [JR.lget(f, :abeClientInformation)])
-        JR.call(this, :jm_save, [JR.lget(f, :abeClientInformation)])
+      _ = nil
+        JR.call(JR.get(this, :inputPersistance), :jm_deleteAll, [p_abeClientInformation])
+        JR.call(this, :jm_save, [p_abeClientInformation])
     end)
   end
 
@@ -145,10 +130,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_save(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        JR.call(JR.get(this, :inputPersistance), :jm_save, [JR.lget(f, :abeClientInformation), JR.call(JR.call(this, :jm_getInputMapping, []), :jm_getHashtable, [])])
+      _ = nil
+        JR.call(JR.get(this, :inputPersistance), :jm_save, [p_abeClientInformation, JR.call(JR.call(this, :jm_getInputMapping, []), :jm_getHashtable, [])])
         JR.call(JR.get(this, :inputMappingEvent), :jm_setInputToGameKeyMapping, [JR.call(this, :jm_getInputMapping, [])])
         if (JR.call(this, :jm_getInputMappingEventListenerInterface, []) != nil) do
             JR.call(JR.call(this, :jm_getInputMappingEventListenerInterface, []), :jm_onInputMappingEvent, [JR.get(this, :inputMappingEvent)])
@@ -162,28 +145,27 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :INIT)])
         try do
-            JR.call(JR.get(this, :inputPersistance), :jm_loadAll, [JR.lget(f, :abeClientInformation)])
+            JR.call(JR.get(this, :inputPersistance), :jm_loadAll, [p_abeClientInformation])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e))
-            JR.call(JR.get(this, :inputPersistance), :jm_deleteRecoreStore, [JR.lget(f, :abeClientInformation)])
-            JR.call(this, :jm_setDefault, [JR.lget(f, :abeClientInformation)])
-            JR.call(JR.get(this, :inputPersistance), :jm_loadAll, [JR.lget(f, :abeClientInformation)])
+            JR.call(JR.get(this, :inputPersistance), :jm_deleteRecoreStore, [p_abeClientInformation])
+            JR.call(this, :jm_setDefault, [p_abeClientInformation])
+            JR.call(JR.get(this, :inputPersistance), :jm_loadAll, [p_abeClientInformation])
         end
-        JR.lset(f, :list, JR.call(JR.get(this, :inputPersistance), :jm_getList, []))
+        l_list = JR.call(JR.get(this, :inputPersistance), :jm_getList, [])
         JR.lset(f, :totalMappedTo, 0)
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
+        l_size = JR.call(l_list, :jm_size, [])
         JR.lset(f, :hashtable, nil)
         JR.lset(f, :enumeration, nil)
         JR.lset(f, :mappedToInput, nil)
         JR.lset(f, :gameActionInput, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :hashtable, JR.aget(JR.get(JR.lget(f, :list), :objectArray), JR.lget(f, :index)))
+        (jloop_n67988 = fn jloop_n67988, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :hashtable, JR.aget(JR.get(l_list, :objectArray), l_index))
             JR.lset(f, :enumeration, JR.call(JR.lget(f, :hashtable), :jm_keys, []))
             JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [JR.lget(f, :enumeration)]) end, fn ->
                 JR.lset(f, :mappedToInput, JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [JR.lget(f, :enumeration)]))
@@ -191,13 +173,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
                 JR.lpostinc(f, :totalMappedTo, 1)
                 JR.call(JR.call(this, :jm_getInputMapping, []), :jm_add, [JR.lget(f, :gameActionInput), JR.lget(f, :mappedToInput)])
             end)
-        end)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["End - Total Loaded Keys Mapped: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getTotalMapped, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :totalMappedTo)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            jloop_n67988.(jloop_n67988, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67988.(jloop_n67988, 0))
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["End - Total Loaded Keys Mapped: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getTotalMapped, [])])
+        JR.call(l_stringBuffer, :jm_append, [" to: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :totalMappedTo)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT)])
     end)
   end
 
@@ -205,40 +190,28 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_setInputMappingEventListenerInterface(this, p_inputMappingEventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :inputMappingEventListenerInterface, p_inputMappingEventListenerInterface)
-        JR.put(this, :inputMappingEventListenerInterface, JR.lget(f, :inputMappingEventListenerInterface))
+      _ = nil
+        JR.put(this, :inputMappingEventListenerInterface, p_inputMappingEventListenerInterface)
     end)
   end
 
 
   def jm_getInputMappingEventListenerInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :inputMappingEventListenerInterface)})
-    end)
+    _ = this
+    JR.get(this, :inputMappingEventListenerInterface)
   end
 
 
   def jm_getInputMapping(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :inputMapping)})
-    end)
+    _ = this
+    JR.get(this, :inputMapping)
   end
 
 
   def jm_isDelete(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end
@@ -247,9 +220,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_isSystemInput(this, p_input) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :input, p_input)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
     end)
   end

@@ -17,6 +17,8 @@ defmodule HealLayerCircularStaticPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryLayerCircularPool
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_visit), do: AllBinaryLayer
   def jparam_type(_), do: nil
 
@@ -44,11 +46,9 @@ defmodule HealLayerCircularStaticPool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerFactoryInterface, p_allbinaryLayerFactoryInterface)
-      JR.lset(f, :total, p_total)
       AllBinaryLayerCircularPool.jinit(this)
       jinitfields(this)
-        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, JR.lget(f, :allbinaryLayerFactoryInterface), JR.lget(f, :total)])
+        JR.scall(AllBinaryLayerCircularPool, :jm_initAllBinaryLayerCircularPool, [this, p_allbinaryLayerFactoryInterface, p_total])
     end)
   end
 
@@ -56,13 +56,11 @@ defmodule HealLayerCircularStaticPool do
   def jm_visit(this, p_sourceLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-        JR.lset(f, :healLayer, JR.call(this, :jm_getNextInstance, []))
-        JR.lset(f, :healthInterfaceCompositeInterface, JR.lget(f, :sourceLayerInterface))
-        JR.lset(f, :healthInterface, JR.call(JR.lget(f, :healthInterfaceCompositeInterface), :jm_getHealthInterface, []))
-        JR.call(JR.lget(f, :healLayer), :jm_visit, [JR.lget(f, :healthInterface)])
+      _ = nil
+        l_healLayer = JR.call(this, :jm_getNextInstance, [])
+        l_healthInterfaceCompositeInterface = p_sourceLayerInterface
+        l_healthInterface = JR.call(l_healthInterfaceCompositeInterface, :jm_getHealthInterface, [])
+        JR.call(l_healLayer, :jm_visit, [l_healthInterface])
     end)
   end
 end

@@ -18,6 +18,8 @@ defmodule BaseSoundsFactory do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [SoundsFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -50,41 +52,30 @@ defmodule BaseSoundsFactory do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSoundInterfaceArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.anew(0, nil)})
-    end)
+    _ = this
+    JR.anew(0, nil)
   end
 
 
   def jm_setInitialized(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :initialized, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :initialized, p_initialized)
     end)
   end
 
 
   def jm_isInitialized(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :initialized)})
-    end)
+    _ = this
+    JR.get(this, :initialized)
   end
 end
 

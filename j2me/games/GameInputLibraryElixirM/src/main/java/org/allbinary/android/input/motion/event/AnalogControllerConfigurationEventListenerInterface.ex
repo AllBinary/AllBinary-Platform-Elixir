@@ -18,6 +18,8 @@ defmodule AnalogControllerConfigurationEventListenerInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onAnalogControllerConfigurationEvent), do: AnalogControllerConfigurationEvent
   def jparam_type(_), do: nil
 
@@ -28,7 +30,6 @@ defmodule AnalogControllerConfigurationEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :analogControllerConfigurationEvent, p_analogControllerConfigurationEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onAnalogControllerConfigurationEvent")})
     end)
   end

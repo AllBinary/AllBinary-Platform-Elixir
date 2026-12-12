@@ -17,6 +17,9 @@ defmodule AbPath do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_createAbPath, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getSchema), do: String
   def jparam_type(:jm_getPathFromPath), do: String
   def jparam_type(:jm_setName), do: String
@@ -62,8 +65,8 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
       f = JR.frame()
       _ = f
         try do
-            JR.lset(f, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-            throw({:jreturn, AbPath.jnew(JR.lget(f, :EMPTY_STRING), JR.lget(f, :EMPTY_STRING))})
+            l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+            throw({:jreturn, AbPath.jnew(l_EMPTY_STRING, l_EMPTY_STRING)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :ex, jexception)
@@ -83,19 +86,17 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :aPath, p_aPath)
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :stringValidationUtil, StringValidationUtil.jm_getInstance())
-        if !JR.call(JR.lget(f, :stringValidationUtil), :jm_isEmpty, [JR.lget(f, :aPath)]) do
-            JR.put(this, :schema, JR.call(this, :jm_getSchema, [JR.lget(f, :aPath)]))
-            JR.put(this, :nameP, JR.lget(f, :name))
-            JR.put(this, :path, JR.call(JR.get(this, :abPathUtil), :jm_adjustEnd, [JR.call(JR.get(this, :abPathUtil), :jm_adjust, [JR.call(this, :jm_getPathFromPath, [JR.lget(f, :aPath)])])]))
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if !JR.call(l_stringValidationUtil, :jm_isEmpty, [p_aPath]) do
+            JR.put(this, :schema, JR.call(this, :jm_getSchema, [p_aPath]))
+            JR.put(this, :nameP, p_name)
+            JR.put(this, :path, JR.call(JR.get(this, :abPathUtil), :jm_adjustEnd, [JR.call(JR.get(this, :abPathUtil), :jm_adjust, [JR.call(this, :jm_getPathFromPath, [p_aPath])])]))
         else
             JR.call(this, :jm_init, [])
-            if !JR.call(JR.lget(f, :stringValidationUtil), :jm_isEmpty, [JR.lget(f, :name)]) do
-                JR.put(this, :nameP, JR.lget(f, :name))
+            if !JR.call(l_stringValidationUtil, :jm_isEmpty, [p_name]) do
+                JR.put(this, :nameP, p_name)
             end
         end
     end)
@@ -105,8 +106,7 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :schema, JR.get(this, :EMPTY_STRING))
         JR.call(this, :jm_setPath, [JR.get(JR.get(this, :abPathData), :SEPARATOR)])
         JR.put(this, :nameP, JR.get(this, :EMPTY_STRING))
@@ -117,13 +117,11 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   def jm_getSchema(this, p_aPath) when (is_binary(p_aPath) or is_nil(p_aPath)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aPath, p_aPath)
-        JR.lset(f, :beginIndex, JR.index_of(JR.lget(f, :aPath), JR.get(JR.get(this, :commonSeps), :COLON)))
-        if (JR.lget(f, :beginIndex) >= 0) do
+      _ = nil
+        l_beginIndex = JR.index_of(p_aPath, JR.get(JR.get(this, :commonSeps), :COLON))
+        if (l_beginIndex >= 0) do
             JR.put(this, :hasSchemaP, true)
-            throw({:jreturn, JR.substring(JR.lget(f, :aPath), 0, JR.lget(f, :beginIndex))})
+            throw({:jreturn, JR.substring(p_aPath, 0, l_beginIndex)})
         end
         JR.put(this, :hasSchemaP, false)
         throw({:jreturn, JR.get(this, :EMPTY_STRING)})
@@ -132,12 +130,8 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
 
 
   def jm_hasSchema(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hasSchemaP)})
-    end)
+    _ = this
+    JR.get(this, :hasSchemaP)
   end
 
 
@@ -146,23 +140,22 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :aPath, p_aPath)
-        JR.lset(f, :filePathData, FilePathData.jm_getInstance())
-        JR.lset(f, :tempPath, JR.lget(f, :aPath))
+        l_filePathData = FilePathData.jm_getInstance()
+        JR.lset(f, :tempPath, p_aPath)
         if !JR.call(this, :jm_hasSchema, []) do
             JR.lset(f, :tempPath, JR.call(JR.get(this, :abPathUtil), :jm_adjustStart, [JR.lget(f, :tempPath)]))
         else
             JR.lset(f, :beginIndex, JR.index_of(JR.lget(f, :tempPath), JR.get(JR.get(this, :commonSeps), :COLON)))
             if (JR.lget(f, :beginIndex) >= 0) do
                 JR.lpostinc(f, :beginIndex, 1)
-                JR.jwhile(fn -> ((JR.char_at(JR.lget(f, :tempPath), JR.lget(f, :beginIndex)) == JR.get(JR.get(this, :abPathData), :SEPARATORCHAR)) || (JR.char_at(JR.lget(f, :tempPath), JR.lget(f, :beginIndex)) == JR.get(JR.lget(f, :filePathData), :SEPARATORCHAR))) end, fn ->
+                JR.jwhile(fn -> ((JR.char_at(JR.lget(f, :tempPath), JR.lget(f, :beginIndex)) == JR.get(JR.get(this, :abPathData), :SEPARATORCHAR)) || (JR.char_at(JR.lget(f, :tempPath), JR.lget(f, :beginIndex)) == JR.get(l_filePathData, :SEPARATORCHAR))) end, fn ->
                     JR.lpostinc(f, :beginIndex, 1)
                     JR.postinc(this, :numberOfSeps, 1)
                     if (JR.get(this, :numberOfSeps) > 2) do
                         throw({:jexception, JR.exception("Exception", "Should Not Have More Than Two Seps")})
                     end
                 end)
-                JR.lset(f, :tempPath, JR.substring(JR.lget(f, :tempPath), JR.lget(f, :beginIndex), byte_size(JR.lget(f, :tempPath))))
+                JR.lset(f, :tempPath, JR.substring(JR.lget(f, :tempPath), JR.lget(f, :beginIndex), JR.string_length(JR.lget(f, :tempPath))))
             end
         end
         throw({:jreturn, JR.lget(f, :tempPath)})
@@ -173,37 +166,30 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.put(this, :nameP, JR.lget(f, :name))
+      _ = nil
+        JR.put(this, :nameP, p_name)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :nameP)})
-    end)
+    _ = this
+    JR.get(this, :nameP)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
         if JR.call(this, :jm_hasSchema, []) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :schema)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [AbPath.jstatic_NETWORK_SEP()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :schema)])
+            JR.call(l_stringBuffer, :jm_append, [AbPath.jstatic_NETWORK_SEP()])
         end
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getPath, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :nameP)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getPath, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :nameP)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
@@ -211,17 +197,16 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
   def jm_toFileSystemString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(this, :jm_hasSchema, []) do
-            JR.lset(f, :filePathData, FilePathData.jm_getInstance())
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :schema)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :filePathData), :PATH_START)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [FilePathUtil.jm_adjust(JR.call(this, :jm_getPath, []))])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :nameP)])
-            throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+            l_filePathData = FilePathData.jm_getInstance()
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :schema)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(l_filePathData, :PATH_START)])
+            JR.call(l_stringBuffer, :jm_append, [FilePathUtil.jm_adjust(JR.call(this, :jm_getPath, []))])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :nameP)])
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
         else
             throw({:jreturn, JR.str(FilePathUtil.jm_adjust(JR.call(this, :jm_getPath, []))) <> JR.get(this, :nameP)})
         end
@@ -230,22 +215,16 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
 
 
   def jm_getPath(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :path)})
-    end)
+    _ = this
+    JR.get(this, :path)
   end
 
 
   def jm_setPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        JR.put(this, :path, JR.lget(f, :path))
+      _ = nil
+        JR.put(this, :path, p_path)
     end)
   end
 end

@@ -43,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRota
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageRotationUtil.jstatic_instance()})
-    end)
+    ImageRotationUtil.jstatic_instance()
   end
 
 
@@ -73,43 +69,34 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageRota
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :totalAngle, p_totalAngle)
-        JR.lset(f, :originalImage2, JR.lget(f, :originalImage))
+        l_originalImage2 = p_originalImage
         if JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
-            if (JR.call(JR.lget(f, :image), :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
-                JR.lset(f, :openGLESImage, SwtOpenGLESImageBridge.jm_getOpenGLESImage(JR.lget(f, :image)))
-                JR.put(JR.get(JR.lget(f, :openGLESImage), :openGLESImageProperties), :angle, JR.lget(f, :totalAngle))
+            if (JR.call(p_image, :jm_getType, []) >= OpenGLESImage.jstatic_TYPE()) do
+                l_openGLESImage = SwtOpenGLESImageBridge.jm_getOpenGLESImage(p_image)
+                JR.put(JR.get(l_openGLESImage, :openGLESImageProperties), :angle, p_totalAngle)
                 throw({:jreturn, nil})
             else
-                PreLogUtil.jm_put("OpenGL but image is: " <> JR.str(JR.lget(f, :image)) <> " type: " <> JR.str(JR.call(JR.lget(f, :image), :jm_getType, [])), this, "rotateImage")
+                PreLogUtil.jm_put("OpenGL but image is: " <> JR.str(p_image) <> " type: " <> JR.str(JR.call(p_image, :jm_getType, [])), this, "rotateImage")
             end
         end
-        JR.lset(f, :originalSwtImage, (JR.call(JR.lget(f, :originalImage2), :jm_getImage, [])))
+        l_originalSwtImage = (JR.call(l_originalImage2, :jm_getImage, []))
         JR.lset(f, :gc, nil)
         JR.lset(f, :copySwtImage, nil)
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :swtImage, JR.lget(f, :image))
-            JR.lset(f, :copySwtImage, JR.call(JR.lget(f, :swtImage), :jm_getImage, []))
-            JR.lset(f, :gc, JR.call(JR.lget(f, :swtImage), :jm_getGc, []))
-            JR.call(JR.get(this, :imageSwtRotationUtil), :jm_rotateImage, [JR.lget(f, :originalSwtImage), JR.lget(f, :copySwtImage), JR.lget(f, :gc), JR.lget(f, :totalAngle)])
+        if JR.call(p_image, :jm_isMutable, []) do
+            l_swtImage = p_image
+            JR.lset(f, :copySwtImage, JR.call(l_swtImage, :jm_getImage, []))
+            JR.lset(f, :gc, JR.call(l_swtImage, :jm_getGc, []))
+            JR.call(JR.get(this, :imageSwtRotationUtil), :jm_rotateImage, [l_originalSwtImage, JR.lget(f, :copySwtImage), JR.lget(f, :gc), p_totalAngle])
         else
-            PreLogUtil.jm_put("No rotation for: " <> JR.call(JR.lget(f, :image), :jm_toString, []), this, "rotateImage")
+            PreLogUtil.jm_put("No rotation for: " <> JR.call(p_image, :jm_toString, []), this, "rotateImage")
         end
     end)
   end
 
 
   def jm_createRotatedImage(this, p_originalImage, p_rotationInDegrees) when is_integer(p_rotationInDegrees) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :rotationInDegrees, p_rotationInDegrees)
-        throw({:jreturn, JR.lget(f, :originalImage)})
-    end)
+    _ = this
+    p_originalImage
   end
 end
 

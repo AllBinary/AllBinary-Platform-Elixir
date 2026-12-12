@@ -5,6 +5,8 @@ defmodule ARectangleFilledAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RectangleFilledAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -44,8 +46,7 @@ defmodule ARectangleFilledAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -54,12 +55,8 @@ defmodule ARectangleFilledAnimation do
   def jm_paintXY(this, p_graphics, p_unusedX, p_unusedY) when is_integer(p_unusedX) and is_integer(p_unusedY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :unusedX, p_unusedX)
-      JR.lset(f, :unusedY, p_unusedY)
-        JR.scall(RectangleFilledAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.get(this, :x), JR.get(this, :y)])
+      _ = nil
+        JR.scall(RectangleFilledAnimation, :jm_paintXY, [this, p_graphics, JR.get(this, :x), JR.get(this, :y)])
     end)
   end
 

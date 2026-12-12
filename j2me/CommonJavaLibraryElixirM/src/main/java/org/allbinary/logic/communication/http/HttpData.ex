@@ -17,6 +17,9 @@ defmodule HttpData do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HttpData.jnew() end)
@@ -44,11 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HttpData.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, HttpData.jstatic_instance()})
-    end)
+    HttpData.jstatic_instance()
   end
 
 
@@ -64,10 +63,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> HttpData.
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :EQUALS, JR.get(JR.lget(f, :commonSeps), :EQUALS))
-        JR.put(this, :PARAM_SEP, JR.get(JR.lget(f, :commonSeps), :AMPERSAND))
-        JR.put(this, :URL_PARAM_SEP, JR.get(JR.lget(f, :commonSeps), :QUESTION))
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.put(this, :EQUALS, JR.get(l_commonSeps, :EQUALS))
+        JR.put(this, :PARAM_SEP, JR.get(l_commonSeps, :AMPERSAND))
+        JR.put(this, :URL_PARAM_SEP, JR.get(l_commonSeps, :QUESTION))
     end)
   end
 end

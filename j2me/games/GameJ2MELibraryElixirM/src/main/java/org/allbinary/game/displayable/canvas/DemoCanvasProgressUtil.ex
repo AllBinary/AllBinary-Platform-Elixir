@@ -17,6 +17,10 @@ defmodule DemoCanvasProgressUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_showProgress, 1), do: true
+  def jstatic_method?(:jm_showProgressOptionallyInTheBackground, 2), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,27 +50,22 @@ defmodule DemoCanvasProgressUtil do
 
   def jm_showProgress(p_demoCanvas) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :demoCanvas, p_demoCanvas)
-        DemoCanvasProgressUtil.jm_showProgressOptionallyInTheBackground(JR.lget(f, :demoCanvas), false)
+      _ = nil
+        DemoCanvasProgressUtil.jm_showProgressOptionallyInTheBackground(p_demoCanvas, false)
     end)
   end
 
 
   def jm_showProgressOptionallyInTheBackground(p_demoCanvas, p_background) when is_boolean(p_background) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :demoCanvas, p_demoCanvas)
-      JR.lset(f, :background, p_background)
-        JR.lset(f, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
-        JR.call(JR.lget(f, :progressCanvas), :jm_startBackground, [JR.lget(f, :background)])
-        JR.lset(f, :paintableArray, JR.anew(2, nil))
-        JR.aset(JR.lget(f, :paintableArray), 0, JR.lget(f, :progressCanvas))
-        JR.aset(JR.lget(f, :paintableArray), 1, JR.call(JR.lget(f, :demoCanvas), :jm_getDefaultPaintableInterface, []))
-        JR.call(JR.lget(f, :demoCanvas), :jm_setDefaultPaintableInterface, [PaintableComposite.jnew(JR.lget(f, :paintableArray))])
-        JR.call(JR.lget(f, :demoCanvas), :jm_setPaintableInterface, [JR.call(JR.lget(f, :demoCanvas), :jm_getDefaultPaintableInterface, [])])
+      _ = nil
+        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+        JR.call(l_progressCanvas, :jm_startBackground, [p_background])
+        l_paintableArray = JR.anew(2, nil)
+        JR.aset(l_paintableArray, 0, l_progressCanvas)
+        JR.aset(l_paintableArray, 1, JR.call(p_demoCanvas, :jm_getDefaultPaintableInterface, []))
+        JR.call(p_demoCanvas, :jm_setDefaultPaintableInterface, [PaintableComposite.jnew(l_paintableArray)])
+        JR.call(p_demoCanvas, :jm_setPaintableInterface, [JR.call(p_demoCanvas, :jm_getDefaultPaintableInterface, [])])
     end)
   end
 end

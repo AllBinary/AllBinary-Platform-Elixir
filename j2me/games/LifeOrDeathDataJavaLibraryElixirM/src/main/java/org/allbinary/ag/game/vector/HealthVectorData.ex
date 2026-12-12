@@ -17,6 +17,8 @@ defmodule HealthVectorData do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_points(), do: JR.static_get(__MODULE__, :points, fn -> JR.afrom([JR.afrom([JR.afrom([2, 1]), JR.afrom([3, 2]), JR.afrom([3, 2]), JR.afrom([4, 1]), JR.afrom([4, 1]), JR.afrom([5, 1]), JR.afrom([5, 1]), JR.afrom([6, 2]), JR.afrom([6, 2]), JR.afrom([6, 3]), JR.afrom([6, 3]), JR.afrom([3, 6]), JR.afrom([3, 6]), JR.afrom([0, 3]), JR.afrom([0, 3]), JR.afrom([0, 2]), JR.afrom([0, 2]), JR.afrom([1, 1]), JR.afrom([1, 1]), JR.afrom([2, 1]), JR.afrom([1000, 1000])])]) end)

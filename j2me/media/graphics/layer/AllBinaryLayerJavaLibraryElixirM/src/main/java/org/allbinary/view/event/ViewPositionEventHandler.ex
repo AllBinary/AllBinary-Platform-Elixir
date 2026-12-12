@@ -17,6 +17,9 @@ defmodule ViewPositionEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_addListener), do: AllBinaryLayer
   def jparam_type(:jm_removeListener), do: EventListenerInterface
   def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
@@ -41,11 +44,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ViewPos
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ViewPositionEventHandler.jstatic_SINGLETON()})
-    end)
+    ViewPositionEventHandler.jstatic_SINGLETON()
   end
 
 
@@ -69,11 +68,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ViewPos
   def jm_addListener(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if !JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :layerInterface)]) do
-            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :layerInterface)])
+      _ = nil
+        if !JR.call(JR.get(this, :list), :jm_contains, [p_layerInterface]) do
+            JR.call(JR.get(this, :list), :jm_add, [p_layerInterface])
         end
     end)
   end
@@ -82,8 +79,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ViewPos
   def jm_removeAllListeners(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
         JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
     end)
@@ -93,11 +89,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ViewPos
   def jm_removeListener(this, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.call(JR.get(this, :list), :jm_remove, [JR.lget(f, :eventListenerInterface)])
-        JR.scall(BasicEventHandler, :jm_removeListener, [this, JR.lget(f, :eventListenerInterface)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
+        JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
     end)
   end
 
@@ -107,19 +101,18 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ViewPos
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :eventObject, p_eventObject)
         JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             try do
-                JR.lset(f, :layerInterface, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
-                JR.call(JR.lget(f, :layerInterface), :jm_onChangeEvent, [JR.lget(f, :eventObject)])
+                l_layerInterface = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))
+                JR.call(l_layerInterface, :jm_onChangeEvent, [p_eventObject])
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
             end
         end)
-        JR.scall(BasicEventHandler, :jm_fireEvent, [this, JR.lget(f, :eventObject)])
+        JR.scall(BasicEventHandler, :jm_fireEvent, [this, p_eventObject])
     end)
   end
 
@@ -127,12 +120,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ViewPos
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :viewPositionEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
-        JR.call(JR.lget(f, :viewPositionEventListenerInterface), :jm_onChangeEvent, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_viewPositionEventListenerInterface = (p_eventListenerInterface)
+        JR.call(l_viewPositionEventListenerInterface, :jm_onChangeEvent, [p_eventObject])
     end)
   end
 end

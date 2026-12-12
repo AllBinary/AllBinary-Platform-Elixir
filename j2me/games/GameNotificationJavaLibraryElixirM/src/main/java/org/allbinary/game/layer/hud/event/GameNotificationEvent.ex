@@ -17,6 +17,8 @@ defmodule GameNotificationEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setString), do: String
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(_), do: nil
@@ -53,68 +55,45 @@ defmodule GameNotificationEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :seconds, p_seconds)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :permanent, p_permanent)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         GameNotificationEvent.jinitfields(this)
-        JR.call(this, :jm_setString, [JR.lget(f, :string)])
-        JR.put(this, :seconds, JR.lget(f, :seconds))
-        JR.call(this, :jm_setBasicColorP, [JR.lget(f, :basicColor)])
-        JR.put(this, :removeable, JR.lget(f, :permanent))
+        JR.call(this, :jm_setString, [p_string])
+        JR.put(this, :seconds, p_seconds)
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
+        JR.put(this, :removeable, p_permanent)
     end)
   end
 
 
   def jm_getString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :string)})
-    end)
+    _ = this
+    JR.get(this, :string)
   end
 
 
   def jm_getSeconds(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :seconds)})
-    end)
+    _ = this
+    JR.get(this, :seconds)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 
 
   def jm_getPermanent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :removeable)})
-    end)
+    _ = this
+    JR.get(this, :removeable)
   end
 
 
   def jm_setString(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-        JR.put(this, :string, JR.lget(f, :string))
+      _ = nil
+        JR.put(this, :string, p_string)
     end)
   end
 
@@ -124,10 +103,8 @@ defmodule GameNotificationEvent do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
     end)
   end
 end

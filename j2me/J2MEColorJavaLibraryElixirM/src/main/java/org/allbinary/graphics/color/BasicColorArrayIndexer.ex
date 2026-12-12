@@ -17,6 +17,8 @@ defmodule BasicColorArrayIndexer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,10 +49,9 @@ defmodule BasicColorArrayIndexer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicColorArray, p_basicColorArray)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :basicColorArray, JR.lget(f, :basicColorArray))
+        JR.put(this, :basicColorArray, p_basicColorArray)
         JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :basicColorArray))))
     end)
   end
@@ -59,30 +60,21 @@ defmodule BasicColorArrayIndexer do
   def jm_next(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
   end
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.aget(JR.get(this, :basicColorArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :basicColorArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
   end
 
 
   def jm_getBasicColorArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColorArray)})
-    end)
+    _ = this
+    JR.get(this, :basicColorArray)
   end
 end
 

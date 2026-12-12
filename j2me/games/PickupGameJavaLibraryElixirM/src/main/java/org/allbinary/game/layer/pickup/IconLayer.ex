@@ -17,6 +17,8 @@ defmodule IconLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AllBinaryLayer
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -49,12 +51,9 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.lget(f, :width), JR.lget(f, :height)), ViewPosition.jm_getInstanceD())
+        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), p_width, p_height), ViewPosition.jm_getInstanceD())
         IconLayer.jinitfields(this)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+        JR.put(this, :animationInterface, p_animationInterface)
     end)
   end
 
@@ -62,10 +61,8 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.get(this, :x), JR.get(this, :y)])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.get(this, :x), JR.get(this, :y)])
     end)
   end
 
@@ -73,21 +70,15 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.get(this, :x), JR.get(this, :y), JR.get(this, :z)])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, JR.get(this, :x), JR.get(this, :y), JR.get(this, :z)])
     end)
   end
 
 
   def jm_getAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationInterface)})
-    end)
+    _ = this
+    JR.get(this, :animationInterface)
   end
 end
 

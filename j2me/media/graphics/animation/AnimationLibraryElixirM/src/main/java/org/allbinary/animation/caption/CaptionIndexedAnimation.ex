@@ -17,6 +17,8 @@ defmodule CaptionIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: IndexedAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -63,28 +65,19 @@ defmodule CaptionIndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :movieIndexedAnimationInterface, p_movieIndexedAnimationInterface)
-      JR.lset(f, :player, p_player)
-      JR.lset(f, :captionDx, p_captionDx)
-      JR.lset(f, :captionDy, p_captionDy)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :time, p_time)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        IndexedAnimation.jinit(this, JR.lget(f, :animationBehavior))
+        IndexedAnimation.jinit(this, p_animationBehavior)
         CaptionIndexedAnimation.jinitfields(this)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
-        JR.put(this, :movieIndexedAnimationInterface, JR.lget(f, :movieIndexedAnimationInterface))
-        JR.put(this, :captionDx, JR.lget(f, :captionDx))
-        JR.put(this, :captionDy, JR.lget(f, :captionDy))
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
-        JR.put(this, :time, JR.lget(f, :time))
+        JR.put(this, :animationInterface, p_animationInterface)
+        JR.put(this, :movieIndexedAnimationInterface, p_movieIndexedAnimationInterface)
+        JR.put(this, :captionDx, p_captionDx)
+        JR.put(this, :captionDy, p_captionDy)
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
+        JR.put(this, :time, p_time)
         JR.put(this, :END_EVENT, AllBinaryEventObject.jnew(this))
-        JR.lset(f, :timePerFrame, div(JR.get(this, :time), JR.call(this, :jm_getSize, [])))
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(JR.lget(f, :timePerFrame)))
-        JR.put(this, :player, JR.lget(f, :player))
+        l_timePerFrame = div(JR.get(this, :time), JR.call(this, :jm_getSize, []))
+        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(l_timePerFrame))
+        JR.put(this, :player, p_player)
         JR.call(JR.get(this, :player), :jm_start, [])
     end)
   end
@@ -93,8 +86,7 @@ defmodule CaptionIndexedAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
             JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_nextFrame, [])
         end
@@ -108,8 +100,7 @@ defmodule CaptionIndexedAnimation do
   def jm_isLastFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_getFrame, []) == JR.int32(JR.call(this, :jm_getSize, []) - 1)) do
             throw({:jreturn, true})
         else
@@ -122,8 +113,7 @@ defmodule CaptionIndexedAnimation do
   def jm_previousFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_previousFrame, [])
     end)
   end
@@ -132,10 +122,8 @@ defmodule CaptionIndexedAnimation do
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_setFrame, [JR.lget(f, :index)])
+      _ = nil
+        JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_setFrame, [p_index])
     end)
   end
 
@@ -143,56 +131,38 @@ defmodule CaptionIndexedAnimation do
 
 
   def jm_getFrame(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_getFrame, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_getFrame, [])
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_getSize, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_getSize, [])
   end
 
 
   def jm_setSequence(this, p_sequence) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sequence, p_sequence)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSequence(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PrimitiveIntUtil.jm_getArrayInstance()})
-    end)
+    _ = this
+    PrimitiveIntUtil.jm_getArrayInstance()
   end
 
 
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)), JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy))])
-        JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.int32(JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)) + JR.get(this, :dy))])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.int32(p_x + JR.get(this, :captionDx)), JR.int32(p_y + JR.get(this, :captionDy))])
+        JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_paintXY, [p_graphics, JR.int32(JR.int32(p_x + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(p_y + JR.get(this, :captionDy)) + JR.get(this, :dy))])
     end)
   end
 
@@ -202,14 +172,9 @@ defmodule CaptionIndexedAnimation do
   def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)), JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)), JR.lget(f, :z)])
-        JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_paintThreedXYZ, [JR.lget(f, :graphics), JR.int32(JR.int32(JR.lget(f, :x) + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(JR.lget(f, :y) + JR.get(this, :captionDy)) + JR.get(this, :dy)), JR.lget(f, :z)])
+      _ = nil
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, JR.int32(p_x + JR.get(this, :captionDx)), JR.int32(p_y + JR.get(this, :captionDy)), p_z])
+        JR.call(JR.get(this, :movieIndexedAnimationInterface), :jm_paintThreedXYZ, [p_graphics, JR.int32(JR.int32(p_x + JR.get(this, :captionDx)) + JR.get(this, :dx)), JR.int32(JR.int32(p_y + JR.get(this, :captionDy)) + JR.get(this, :dy)), p_z])
     end)
   end
 

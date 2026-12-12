@@ -18,6 +18,9 @@ defmodule NoHardwareComponent do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [HardwareComponentInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_compareTo), do: HardwareComponentInterface
   def jparam_type(_), do: nil
 
@@ -49,21 +52,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHardwar
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoHardwareComponent.jstatic_instance()})
-    end)
+    NoHardwareComponent.jstatic_instance()
   end
 
 
   def jm_compareTo(this, p_componentInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :componentInterface, p_componentInterface)
-        if (this == JR.lget(f, :componentInterface)) do
+      _ = nil
+        if (this == p_componentInterface) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -72,12 +69,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoHardwar
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :NULL_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :NULL_STRING)
   end
 end
 

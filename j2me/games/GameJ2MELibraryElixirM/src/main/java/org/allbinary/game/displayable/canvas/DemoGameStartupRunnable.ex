@@ -17,6 +17,8 @@ defmodule DemoGameStartupRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ABRunnable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
@@ -49,10 +51,9 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :demoCanvas, p_demoCanvas)
       ABRunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :demoCanvas, JR.lget(f, :demoCanvas))
+        JR.put(this, :demoCanvas, p_demoCanvas)
     end)
   end
 
@@ -72,20 +73,16 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
             JR.call(this, :jm_setRunning, [false])
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :RUN), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
         end
     end)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DemoGameStartupRunnable.jstatic_TYPE()})
-    end)
+    _ = this
+    DemoGameStartupRunnable.jstatic_TYPE()
   end
 end
 

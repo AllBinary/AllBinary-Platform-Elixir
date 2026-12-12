@@ -17,6 +17,8 @@ defmodule MainGameDemoStatePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Paintable
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
@@ -48,12 +50,10 @@ defmodule MainGameDemoStatePaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownershipPaintableInterface, p_ownershipPaintableInterface)
-      JR.lset(f, :menuPaintableInterface, p_menuPaintableInterface)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownershipPaintableInterface, JR.lget(f, :ownershipPaintableInterface))
-        JR.put(this, :menuPaintableInterface, JR.lget(f, :menuPaintableInterface))
+        JR.put(this, :ownershipPaintableInterface, p_ownershipPaintableInterface)
+        JR.put(this, :menuPaintableInterface, p_menuPaintableInterface)
     end)
   end
 
@@ -61,32 +61,22 @@ defmodule MainGameDemoStatePaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :menuPaintableInterface), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :ownershipPaintableInterface), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :menuPaintableInterface), :jm_paint, [p_graphics])
+        JR.call(JR.get(this, :ownershipPaintableInterface), :jm_paint, [p_graphics])
     end)
   end
 
 
   def jm_getOwnershipPaintableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :ownershipPaintableInterface)})
-    end)
+    _ = this
+    JR.get(this, :ownershipPaintableInterface)
   end
 
 
   def jm_getMenuPaintableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :menuPaintableInterface)})
-    end)
+    _ = this
+    JR.get(this, :menuPaintableInterface)
   end
 end
 

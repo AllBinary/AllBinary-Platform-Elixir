@@ -17,6 +17,9 @@ defmodule NullInitUpdatePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: InitUpdatePaintable
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullInitUpdatePaintable.jnew() end)
@@ -53,11 +56,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullIni
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullInitUpdatePaintable.jstatic_SINGLETON()})
-    end)
+    NullInitUpdatePaintable.jstatic_SINGLETON()
   end
 end
 

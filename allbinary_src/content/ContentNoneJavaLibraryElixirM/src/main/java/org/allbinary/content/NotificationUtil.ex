@@ -17,6 +17,9 @@ defmodule NotificationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NotificationUtil.jnew() end)
@@ -47,22 +50,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Notific
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NotificationUtil.jstatic_SINGLETON()})
-    end)
+    NotificationUtil.jstatic_SINGLETON()
   end
 
 
   def jm_notify(this, p_command, p_resource, p_message) when (is_binary(p_resource) or is_nil(p_resource)) and (is_binary(p_message) or is_nil(p_message)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :command, p_command)
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :message, p_message)
+      _ = nil
         nil
     end)
   end

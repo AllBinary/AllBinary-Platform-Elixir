@@ -17,6 +17,9 @@ defmodule DamageUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DamageUtil.jnew() end)
@@ -40,11 +43,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DamageUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DamageUtil.jstatic_instance()})
-    end)
+    DamageUtil.jstatic_instance()
   end
 
 
@@ -68,11 +67,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DamageUti
   def jm_process(this, p_damageableInterface, p_damageableInterface2) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damageableInterface, p_damageableInterface)
-      JR.lset(f, :damageableInterface2, p_damageableInterface2)
-        JR.call(JR.lget(f, :damageableInterface), :jm_damage, [JR.call(JR.lget(f, :damageableInterface2), :jm_getDamage, [0]), 0])
+      _ = nil
+        JR.call(p_damageableInterface, :jm_damage, [JR.call(p_damageableInterface2, :jm_getDamage, [0]), 0])
     end)
   end
 
@@ -80,21 +76,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DamageUti
   def jm_debugDamage(this, p_collidableInterfaceCompositeInterface1, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :collidableInterfaceCompositeInterface1, p_collidableInterfaceCompositeInterface1)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :collidableDestroyableDamageableLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
-        JR.lset(f, :damage, JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_getDamage, [0]))
-        if (JR.lget(f, :damage) > 20000) do
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Collision "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :collidableInterfaceCompositeInterface1), :jm_toString, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" with: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_toString, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" damage: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :damage)])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), JR.lget(f, :collidableInterfaceCompositeInterface1), JR.get(this, :COLLIDE)])
+      _ = nil
+        l_collidableDestroyableDamageableLayer = p_collidableInterfaceCompositeInterface
+        l_damage = JR.call(l_collidableDestroyableDamageableLayer, :jm_getDamage, [0])
+        if (l_damage > 20000) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Collision "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(p_collidableInterfaceCompositeInterface1, :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [" with: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(p_collidableInterfaceCompositeInterface, :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [" damage: "])
+            JR.call(l_stringBuffer, :jm_appendint, [l_damage])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), p_collidableInterfaceCompositeInterface1, JR.get(this, :COLLIDE)])
         end
     end)
   end

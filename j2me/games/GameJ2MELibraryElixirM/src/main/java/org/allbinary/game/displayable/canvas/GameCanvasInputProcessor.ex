@@ -17,6 +17,8 @@ defmodule GameCanvasInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: InputProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -61,10 +63,9 @@ defmodule GameCanvasInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryGameCanvas, p_allBinaryGameCanvas)
       InputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :allBinaryGameCanvas, JR.lget(f, :allBinaryGameCanvas))
+        JR.put(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
         JR.call(JR.get(this, :inputToGameKeyMapping), :jm_init, [JR.get(this, :allBinaryGameCanvas)])
     end)
   end
@@ -75,20 +76,18 @@ defmodule GameCanvasInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
         try do
-            JR.lset(f, :gameKey, JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [JR.get(this, :allBinaryGameCanvas), JR.lget(f, :keyCode)]))
-            if (JR.lget(f, :gameKey) != JR.get(this, :NONE)) do
-                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.get(this, :allBinaryGameCanvas), JR.lget(f, :gameKey)]))
-                JR.call(JR.get(this, :downGameKeyEventHandler), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
-                JR.call(JR.call(JR.get(this, :downGameKeyEventHandler), :jm_getInstanceForDevice, [JR.lget(f, :deviceId)]), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+            l_gameKey = JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [JR.get(this, :allBinaryGameCanvas), p_keyCode])
+            if (l_gameKey != JR.get(this, :NONE)) do
+                l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.get(this, :allBinaryGameCanvas), l_gameKey])
+                JR.call(JR.get(this, :downGameKeyEventHandler), :jm_fireEvent, [l_gameKeyEvent])
+                JR.call(JR.call(JR.get(this, :downGameKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEvent, [l_gameKeyEvent])
             else
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
             end
-            JR.lset(f, :keyCodeAsInteger, JR.call(JR.get(this, :smallIntegerSingletonFactory), :jm_getAtNoThrow, [JR.lget(f, :keyCode)]))
-            JR.call(JR.get(this, :downKeyEventHandler), :jm_fireEventI, [JR.lget(f, :keyCodeAsInteger)])
-            JR.call(JR.call(JR.get(this, :downKeyEventHandler), :jm_getInstanceForDevice, [JR.lget(f, :deviceId)]), :jm_fireEventI, [JR.lget(f, :keyCodeAsInteger)])
+            l_keyCodeAsInteger = JR.call(JR.get(this, :smallIntegerSingletonFactory), :jm_getAtNoThrow, [p_keyCode])
+            JR.call(JR.get(this, :downKeyEventHandler), :jm_fireEventI, [l_keyCodeAsInteger])
+            JR.call(JR.call(JR.get(this, :downKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEventI, [l_keyCodeAsInteger])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -103,12 +102,8 @@ defmodule GameCanvasInputProcessor do
   def jm_keyReleasedByDevice(this, p_canvas, p_keyCode, p_deviceId) when is_integer(p_keyCode) and is_integer(p_deviceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :canvas, p_canvas)
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-        JR.call(this, :jm_removeGameKeyEvent, [JR.lget(f, :canvas), JR.lget(f, :keyCode), JR.lget(f, :deviceId), false])
+      _ = nil
+        JR.call(this, :jm_removeGameKeyEvent, [p_canvas, p_keyCode, p_deviceId, false])
     end)
   end
 
@@ -120,19 +115,15 @@ defmodule GameCanvasInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :canvas, p_canvas)
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :deviceId, p_deviceId)
-      JR.lset(f, :repeated, p_repeated)
         try do
-            JR.lset(f, :gameKey, JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [JR.lget(f, :canvas), JR.lget(f, :keyCode)]))
-            if (JR.lget(f, :gameKey) != JR.get(this, :NONE)) do
-                JR.lset(f, :gameKeyEventSourceInterface, JR.lget(f, :canvas))
-                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.lget(f, :gameKeyEventSourceInterface), JR.lget(f, :gameKey)]))
-                JR.call(JR.get(this, :upGameKeyEventHandler), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
-                JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForDevice, [JR.lget(f, :deviceId)]), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
+            l_gameKey = JR.call(JR.get(this, :inputToGameKeyMapping), :jm_getInstanceForCanvas, [p_canvas, p_keyCode])
+            if (l_gameKey != JR.get(this, :NONE)) do
+                l_gameKeyEventSourceInterface = p_canvas
+                l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [l_gameKeyEventSourceInterface, l_gameKey])
+                JR.call(JR.get(this, :upGameKeyEventHandler), :jm_fireEvent, [l_gameKeyEvent])
+                JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEvent, [l_gameKeyEvent])
             else
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [JR.lget(f, :keyCode)]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
             end
         catch
             {:jexception, jexception} ->

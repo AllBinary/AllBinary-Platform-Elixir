@@ -17,6 +17,8 @@ defmodule BasicPersitance do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_deleteRecoreStore), do: AbeClientInformationInterface
   def jparam_type(:jm_deleteAll), do: AbeClientInformationInterface
   def jparam_type(:jm_getRecordId), do: AbeClientInformationInterface
@@ -60,10 +62,9 @@ defmodule BasicPersitance do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :recordId, p_recordId)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :recordId, JR.lget(f, :recordId))
+        JR.put(this, :recordId, p_recordId)
     end)
   end
 
@@ -71,10 +72,8 @@ defmodule BasicPersitance do
   def jm_deleteRecoreStore(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        RecordStore.jm_deleteRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]))
+      _ = nil
+        RecordStore.jm_deleteRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]))
     end)
   end
 
@@ -82,15 +81,16 @@ defmodule BasicPersitance do
   def jm_deleteAll(this, p_abeClientInformation) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        JR.lset(f, :size, JR.call(JR.get(this, :idList), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :integer, JR.aget(JR.get(JR.get(this, :idList), :objectArray), JR.lget(f, :index)))
-            JR.call(this, :jm_delete, [JR.lget(f, :abeClientInformation), JR.call(JR.lget(f, :integer), :jm_intValue, [])])
-        end)
+      _ = nil
+        l_size = JR.call(JR.get(this, :idList), :jm_size, [])
+        (jloop_n66474 = fn jloop_n66474, l_index ->
+          if (l_index < l_size) do
+            l_integer = JR.aget(JR.get(JR.get(this, :idList), :objectArray), l_index)
+            JR.call(this, :jm_delete, [p_abeClientInformation, JR.call(l_integer, :jm_intValue, [])])
+            jloop_n66474.(jloop_n66474, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66474.(jloop_n66474, 0))
         JR.call(this, :jm_clear, [])
     end)
   end
@@ -101,13 +101,11 @@ defmodule BasicPersitance do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :deleteId, p_deleteId)
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :persistanceStrings), :DELETING_WITH_ID)]), :jm_appendint, [JR.lget(f, :deleteId)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :delete)])
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]), true))
-            JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [JR.lget(f, :deleteId)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :persistanceStrings), :DELETING_WITH_ID)]), :jm_appendint, [p_deleteId]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :delete)])
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+            JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [p_deleteId])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -123,41 +121,27 @@ defmodule BasicPersitance do
 
 
   def jm_getRecordId(this, p_abeClientInformation) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        throw({:jreturn, JR.call(JR.get(this, :platformRecordIdUtil), :jm_getRecordId, [JR.lget(f, :abeClientInformation), JR.get(this, :recordId)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :platformRecordIdUtil), :jm_getRecordId, [p_abeClientInformation, JR.get(this, :recordId)])
   end
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :valueList)})
-    end)
+    _ = this
+    JR.get(this, :valueList)
   end
 
 
   def jm_getIds(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :idList)})
-    end)
+    _ = this
+    JR.get(this, :idList)
   end
 
 
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :valueList), :jm_clear, [])
         JR.call(JR.get(this, :idList), :jm_clear, [])
     end)

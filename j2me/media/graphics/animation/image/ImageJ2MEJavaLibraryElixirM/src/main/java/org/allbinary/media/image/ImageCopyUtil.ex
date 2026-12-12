@@ -17,6 +17,9 @@ defmodule ImageCopyUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_createImageForRotation), do: MidpImage
   def jparam_type(:jm_createImage), do: MidpImage
   def jparam_type(_), do: nil
@@ -52,11 +55,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageCopyUtil.jstatic_instance()})
-    end)
+    ImageCopyUtil.jstatic_instance()
   end
 
 
@@ -78,30 +77,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
 
 
   def jm_createImageForRotation(this, p_originalImage) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-        throw({:jreturn, JR.call(this, :jm_createImage, [JR.lget(f, :originalImage)])})
-    end)
+    _ = this
+    JR.call(this, :jm_createImage, [p_originalImage])
   end
 
 
   def jm_createImage(this, p_originalImage) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :originalImage, p_originalImage)
+      _ = nil
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.exception("Exception", "")])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
-        JR.lset(f, :image, JR.call(JR.get(this, :imageCreationUtil), :jm_createImageWH, [JR.call(JR.lget(f, :originalImage), :jm_getWidth, []), JR.call(JR.lget(f, :originalImage), :jm_getHeight, [])]))
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.call(JR.call(JR.lget(f, :image), :jm_getGraphics, []), :jm_drawImage, [JR.lget(f, :originalImage), 0, 0, JR.get(this, :anchor)])
-            throw({:jreturn, JR.lget(f, :image)})
+        l_image = JR.call(JR.get(this, :imageCreationUtil), :jm_createImageWH, [JR.call(p_originalImage, :jm_getWidth, []), JR.call(p_originalImage, :jm_getHeight, [])])
+        if JR.call(l_image, :jm_isMutable, []) do
+            JR.call(JR.call(l_image, :jm_getGraphics, []), :jm_drawImage, [p_originalImage, 0, 0, JR.get(this, :anchor)])
+            throw({:jreturn, l_image})
         else
             throw({:jexception, JR.exception("Exception", "Not Mutable")})
         end
@@ -114,16 +106,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :originalImage, p_originalImage)
-      JR.lset(f, :canvasScale, p_canvasScale)
-      JR.lset(f, :resize, p_resize)
         if !JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.get(this, :gameFeatureFactory), :POST_IMAGE_LOADING_MODIFICATION)]) do
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.exception("Exception", "")])
-            throw({:jreturn, JR.lget(f, :originalImage)})
+            throw({:jreturn, p_originalImage})
         end
-        JR.lset(f, :newWidth, JR.int32(((JR.call(JR.lget(f, :originalImage), :jm_getWidth, []) * JR.lget(f, :canvasScale)))))
-        JR.lset(f, :newHeight, JR.int32(((JR.call(JR.lget(f, :originalImage), :jm_getHeight, []) * JR.lget(f, :canvasScale)))))
-        if JR.lget(f, :resize) do
+        JR.lset(f, :newWidth, JR.int32(((JR.call(p_originalImage, :jm_getWidth, []) * p_canvasScale))))
+        JR.lset(f, :newHeight, JR.int32(((JR.call(p_originalImage, :jm_getHeight, []) * p_canvasScale))))
+        if p_resize do
             if (JR.lget(f, :newWidth) < JR.lget(f, :newHeight)) do
                 JR.lset(f, :newWidth, JR.lget(f, :newHeight))
             end
@@ -131,13 +120,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
                 JR.lset(f, :newHeight, JR.lget(f, :newWidth))
             end
         end
-        JR.lset(f, :image, JR.call(JR.get(this, :imageCreationUtil), :jm_createImageWH, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)]))
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :halfWidthDelta, JR.divide(((JR.lget(f, :newWidth) - JR.call(JR.lget(f, :originalImage), :jm_getWidth, []))), 2))
-            JR.lset(f, :halfHeightDelta, JR.divide(((JR.lget(f, :newHeight) - JR.call(JR.lget(f, :originalImage), :jm_getHeight, []))), 2))
-            JR.lset(f, :graphics, JR.call(JR.lget(f, :image), :jm_getGraphics, []))
-            JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.lget(f, :originalImage), JR.lget(f, :halfWidthDelta), JR.lget(f, :halfHeightDelta), JR.get(this, :anchor)])
-            throw({:jreturn, JR.lget(f, :image)})
+        l_image = JR.call(JR.get(this, :imageCreationUtil), :jm_createImageWH, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)])
+        if JR.call(l_image, :jm_isMutable, []) do
+            l_halfWidthDelta = JR.divide(((JR.lget(f, :newWidth) - JR.call(p_originalImage, :jm_getWidth, []))), 2)
+            l_halfHeightDelta = JR.divide(((JR.lget(f, :newHeight) - JR.call(p_originalImage, :jm_getHeight, []))), 2)
+            l_graphics = JR.call(l_image, :jm_getGraphics, [])
+            JR.call(l_graphics, :jm_drawImage, [p_originalImage, l_halfWidthDelta, l_halfHeightDelta, JR.get(this, :anchor)])
+            throw({:jreturn, l_image})
         else
             throw({:jexception, JR.exception("Exception", "Not Mutable")})
         end

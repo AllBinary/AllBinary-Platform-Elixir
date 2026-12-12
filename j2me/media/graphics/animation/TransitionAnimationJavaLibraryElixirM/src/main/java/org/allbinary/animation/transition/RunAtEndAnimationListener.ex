@@ -18,6 +18,8 @@ defmodule RunAtEndAnimationListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,10 +48,9 @@ defmodule RunAtEndAnimationListener do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :runnable, p_runnable)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :runnable, JR.lget(f, :runnable))
+        JR.put(this, :runnable, p_runnable)
     end)
   end
 
@@ -57,8 +58,7 @@ defmodule RunAtEndAnimationListener do
   def jm_onPlatformAnimationStart(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -67,8 +67,7 @@ defmodule RunAtEndAnimationListener do
   def jm_onPlatformAnimationEnd(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -77,8 +76,7 @@ defmodule RunAtEndAnimationListener do
   def jm_onPlatformAnimationRepeat(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

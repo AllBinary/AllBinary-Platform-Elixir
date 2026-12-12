@@ -17,6 +17,9 @@ defmodule PropertyInitUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PropertyInitUtil.jnew() end)
@@ -48,12 +51,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PropertyI
 
   def jm_getInstance(p_value) when is_integer(p_value) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-        JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["PropertyInitUtil: "]), :jm_appendint, [JR.lget(f, :value)]), :jm_toString, []), JR.lget(f, :logUtil), JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_logUtil = LogUtil.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["PropertyInitUtil: "]), :jm_appendint, [p_value]), :jm_toString, []), l_logUtil, JR.get(l_commonStrings, :CONSTRUCTOR)])
         throw({:jreturn, PropertyInitUtil.jstatic_instance()})
     end)
   end

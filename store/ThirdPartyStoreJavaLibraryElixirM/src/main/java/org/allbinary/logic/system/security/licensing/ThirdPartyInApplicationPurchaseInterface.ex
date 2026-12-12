@@ -17,8 +17,10 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isPurchased), do: LockableFeature
-  def jparam_type(:jm_onSaveInstanceState), do: Any
+  def jparam_type(:jm_onSaveInstanceState), do: JObject
   def jparam_type(:jm_requestPurchase), do: LockableFeature
   def jparam_type(:jm_add), do: LockableFeature
   def jparam_type(_), do: nil
@@ -30,7 +32,6 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :lockableFeature, p_lockableFeature)
       throw({:jexception, JR.exception("AbstractMethodError", "isPurchased")})
     end)
   end
@@ -41,8 +42,6 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :stateObject, p_stateObject)
       throw({:jexception, JR.exception("AbstractMethodError", "onCreate")})
     end)
   end
@@ -73,9 +72,6 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :requestCode, p_requestCode)
-      JR.lset(f, :resultCode, p_resultCode)
-      JR.lset(f, :dataObject, p_dataObject)
       throw({:jexception, JR.exception("AbstractMethodError", "onActivityResult")})
     end)
   end
@@ -86,7 +82,6 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
       throw({:jexception, JR.exception("AbstractMethodError", "onSaveInstanceState")})
     end)
   end
@@ -107,7 +102,6 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :lockableFeature, p_lockableFeature)
       throw({:jexception, JR.exception("AbstractMethodError", "requestPurchase")})
     end)
   end
@@ -128,7 +122,6 @@ defmodule ThirdPartyInApplicationPurchaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :lockableFeature, p_lockableFeature)
       throw({:jexception, JR.exception("AbstractMethodError", "add")})
     end)
   end

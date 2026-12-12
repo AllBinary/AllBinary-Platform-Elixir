@@ -17,6 +17,9 @@ defmodule FileStreamFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
@@ -37,8 +40,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (FileStreamFactory.jstatic_SINGLETON() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             FileStreamFactory.jstatic_set_SINGLETON(FileStreamFactory.jnew())
         end
@@ -67,13 +69,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   def jm_getFileInputStreamInstance(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-      JR.lset(f, :fileName, p_fileName)
-        JR.lset(f, :FILEABPATH, AbPath.jnew(JR.lget(f, :path), JR.lget(f, :fileName)))
-        JR.lset(f, :file, AbFile.jm_createAbFileFromAbPath(JR.lget(f, :FILEABPATH)))
-        throw({:jreturn, AbFileInputStream.jm_createFromAbFile(JR.lget(f, :file))})
+      _ = nil
+        l_FILEABPATH = AbPath.jnew(p_path, p_fileName)
+        l_file = AbFile.jm_createAbFileFromAbPath(l_FILEABPATH)
+        throw({:jreturn, AbFileInputStream.jm_createFromAbFile(l_file)})
     end)
   end
 
@@ -81,17 +80,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   def jm_getFileOutputStreamInstance(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-      JR.lset(f, :fileName, p_fileName)
-        JR.lset(f, :FILEABPATH, AbPath.jnew(JR.lget(f, :path), JR.lget(f, :fileName)))
-        JR.lset(f, :file, AbFile.jm_createAbFileFromAbPath(JR.lget(f, :FILEABPATH)))
-        if JR.call(JR.lget(f, :file), :jm_exists, []) do
-            JR.call(JR.lget(f, :file), :jm_delete, [])
-            JR.call(JR.lget(f, :file), :jm_createNewFile, [])
+      _ = nil
+        l_FILEABPATH = AbPath.jnew(p_path, p_fileName)
+        l_file = AbFile.jm_createAbFileFromAbPath(l_FILEABPATH)
+        if JR.call(l_file, :jm_exists, []) do
+            JR.call(l_file, :jm_delete, [])
+            JR.call(l_file, :jm_createNewFile, [])
         end
-        throw({:jreturn, AbFileOutputStream.jm_createFromAbFile(JR.lget(f, :file))})
+        throw({:jreturn, AbFileOutputStream.jm_createFromAbFile(l_file)})
     end)
   end
 
@@ -99,13 +95,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
   def jm_delete(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-      JR.lset(f, :fileName, p_fileName)
-        JR.lset(f, :FILEABPATH, AbPath.jnew(JR.lget(f, :path), JR.lget(f, :fileName)))
-        JR.lset(f, :file, AbFile.jm_createAbFileFromAbPath(JR.lget(f, :FILEABPATH)))
-        JR.call(JR.lget(f, :file), :jm_delete, [])
+      _ = nil
+        l_FILEABPATH = AbPath.jnew(p_path, p_fileName)
+        l_file = AbFile.jm_createAbFileFromAbPath(l_FILEABPATH)
+        JR.call(l_file, :jm_delete, [])
     end)
   end
 end

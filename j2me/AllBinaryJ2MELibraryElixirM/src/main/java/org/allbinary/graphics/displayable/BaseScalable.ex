@@ -18,6 +18,8 @@ defmodule BaseScalable do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [ScalableListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -46,44 +48,27 @@ defmodule BaseScalable do
 
 
   def jm_getRatio(this, p_ratio) when is_number(p_ratio) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ratio, p_ratio)
-        throw({:jreturn, 1.0})
-    end)
+    _ = this
+    1.0
   end
 
 
   def jm_getLeft(this, p_xOffset) when is_integer(p_xOffset) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :xOffset, p_xOffset)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_getTop(this, p_yOffset) when is_integer(p_yOffset) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :yOffset, p_yOffset)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_scale(this, p_ratio) when is_number(p_ratio) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ratio, p_ratio)
+      _ = nil
         nil
     end)
   end

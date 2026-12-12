@@ -18,6 +18,8 @@ defmodule GameMotionGestureListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [MotionGestureEventListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onUpMotionGestureEvent), do: MotionGestureEvent
   def jparam_type(:jm_onDownMotionGestureEvent), do: MotionGestureEvent
@@ -67,11 +69,10 @@ defmodule GameMotionGestureListener do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :signed, p_signed)
       JObject.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :signed, JR.lget(f, :signed))
+        JR.put(this, :signed, p_signed)
     end)
   end
 
@@ -79,9 +80,7 @@ defmodule GameMotionGestureListener do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), this)
     end)
   end
@@ -90,10 +89,8 @@ defmodule GameMotionGestureListener do
   def jm_onUpMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -101,10 +98,8 @@ defmodule GameMotionGestureListener do
   def jm_onDownMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -112,10 +107,8 @@ defmodule GameMotionGestureListener do
   def jm_onLeftMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -123,10 +116,8 @@ defmodule GameMotionGestureListener do
   def jm_onRightMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -134,10 +125,8 @@ defmodule GameMotionGestureListener do
   def jm_onDiagonalDownRightMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -145,10 +134,8 @@ defmodule GameMotionGestureListener do
   def jm_onDiagonalDownLeftMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -156,10 +143,8 @@ defmodule GameMotionGestureListener do
   def jm_onDiagonalUpRightMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -167,10 +152,8 @@ defmodule GameMotionGestureListener do
   def jm_onDiagonalUpLeftMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(this, :jm_onMotionGestureEvent, [JR.lget(f, :ev)])
+      _ = nil
+        JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
 
@@ -178,10 +161,8 @@ defmodule GameMotionGestureListener do
   def jm_onPressedMotionGestureEvent(this, p_ev) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ev, p_ev)
-        JR.call(JR.get(this, :touchGestureCollection), :jm_add, [JR.call(JR.lget(f, :ev), :jm_getMotionGesture, [])])
+      _ = nil
+        JR.call(JR.get(this, :touchGestureCollection), :jm_add, [JR.call(p_ev, :jm_getMotionGesture, [])])
     end)
   end
 
@@ -191,18 +172,17 @@ defmodule GameMotionGestureListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
         try do
-            JR.call(JR.get(this, :touchGestureCollection), :jm_add, [JR.call(JR.lget(f, :ev), :jm_getMotionGesture, [])])
+            JR.call(JR.get(this, :touchGestureCollection), :jm_add, [JR.call(p_ev, :jm_getMotionGesture, [])])
             JR.call(JR.get(this, :signed), :jm_onMotionGestureCompleted, [JR.get(this, :touchGestureCollection)])
             JR.call(JR.get(this, :touchGestureCollection), :jm_clear, [])
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(JR.lget(f, :ev), :jm_getMotionGesture, [])])])
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "release", JR.lget(f, :e)])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(p_ev, :jm_getMotionGesture, [])])])
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(l_stringBuffer, :jm_toString, []), this, "release", JR.lget(f, :e)])
         end
     end)
   end
@@ -211,9 +191,7 @@ defmodule GameMotionGestureListener do
   def jm_onScrolledMotionGestureEvent(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
+      _ = nil
         nil
     end)
   end
@@ -224,16 +202,15 @@ defmodule GameMotionGestureListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ev, p_ev)
         try do
-            JR.lset(f, :motionGestureInput, JR.call(JR.lget(f, :ev), :jm_getMotionGesture, []))
-            if (JR.lget(f, :motionGestureInput) == JR.get(TouchMotionGestureFactory.jm_getInstance(), :PRESSED)) do
-                JR.call(this, :jm_onPressedMotionGestureEvent, [JR.lget(f, :ev)])
+            l_motionGestureInput = JR.call(p_ev, :jm_getMotionGesture, [])
+            if (l_motionGestureInput == JR.get(TouchMotionGestureFactory.jm_getInstance(), :PRESSED)) do
+                JR.call(this, :jm_onPressedMotionGestureEvent, [p_ev])
             else
-                if (JR.lget(f, :motionGestureInput) == JR.get(TouchMotionGestureFactory.jm_getInstance(), :RELEASED)) do
-                JR.call(this, :jm_released, [JR.lget(f, :ev)])
+                if (l_motionGestureInput == JR.get(TouchMotionGestureFactory.jm_getInstance(), :RELEASED)) do
+                JR.call(this, :jm_released, [p_ev])
             else
-                JR.call(JR.get(this, :motionGestureCollection), :jm_add, [JR.lget(f, :motionGestureInput)])
+                JR.call(JR.get(this, :motionGestureCollection), :jm_add, [l_motionGestureInput])
                 JR.call(JR.get(this, :signed), :jm_onMotionGestureCompleted, [JR.get(this, :motionGestureCollection)])
                 JR.call(JR.get(this, :motionGestureCollection), :jm_clear, [])
                 JR.call(JR.get(this, :touchGestureCollection), :jm_clear, [])
@@ -242,10 +219,10 @@ defmodule GameMotionGestureListener do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :stringBuffer, StringMaker.jnew())
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(JR.lget(f, :ev), :jm_getMotionGesture, [])])])
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "onMotionGestureEvent", JR.lget(f, :e)])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(p_ev, :jm_getMotionGesture, [])])])
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(l_stringBuffer, :jm_toString, []), this, "onMotionGestureEvent", JR.lget(f, :e)])
         end
     end)
   end

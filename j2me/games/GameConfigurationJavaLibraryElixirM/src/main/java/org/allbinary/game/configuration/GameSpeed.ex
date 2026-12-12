@@ -17,6 +17,9 @@ defmodule GameSpeed do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameSpeed.jnew() end)
@@ -49,10 +52,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameSpeed
   def jm_getSpeed(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :speedGameConfiguration, JR.get(GameConfigurationCentral.jm_getInstance(), :SPEED))
-        throw({:jreturn, (JR.add((JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getValue, []), :jm_intValue, [])), 1))})
+      _ = nil
+        l_speedGameConfiguration = JR.get(GameConfigurationCentral.jm_getInstance(), :SPEED)
+        throw({:jreturn, (JR.add((JR.call(JR.call(l_speedGameConfiguration, :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(l_speedGameConfiguration, :jm_getValue, []), :jm_intValue, [])), 1))})
     end)
   end
 
@@ -60,20 +62,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameSpeed
   def jm_getDelay(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :speedGameConfiguration, JR.get(GameConfigurationCentral.jm_getInstance(), :SPEED))
-        throw({:jreturn, (19 * ((JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(JR.lget(f, :speedGameConfiguration), :jm_getValue, []), :jm_intValue, []))))})
+      _ = nil
+        l_speedGameConfiguration = JR.get(GameConfigurationCentral.jm_getInstance(), :SPEED)
+        throw({:jreturn, (19 * ((JR.call(JR.call(l_speedGameConfiguration, :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(l_speedGameConfiguration, :jm_getValue, []), :jm_intValue, []))))})
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameSpeed.jstatic_instance()})
-    end)
+    GameSpeed.jstatic_instance()
   end
 end
 

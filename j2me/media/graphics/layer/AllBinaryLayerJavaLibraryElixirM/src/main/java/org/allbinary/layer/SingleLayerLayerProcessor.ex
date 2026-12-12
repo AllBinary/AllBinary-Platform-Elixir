@@ -17,6 +17,8 @@ defmodule SingleLayerLayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LayerProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_process), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -53,11 +55,9 @@ defmodule SingleLayerLayerProcessor do
   def jm_process(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :layerManager, JR.call(this, :jm_getLayerManager, []))
-        JR.call(this, :jm_processAt, [JR.lget(f, :allBinaryLayerManager), JR.call(JR.lget(f, :layerManager), :jm_getLayerAt, [0]), 0])
+      _ = nil
+        l_layerManager = JR.call(this, :jm_getLayerManager, [])
+        JR.call(this, :jm_processAt, [p_allBinaryLayerManager, JR.call(l_layerManager, :jm_getLayerAt, [0]), 0])
     end)
   end
 end

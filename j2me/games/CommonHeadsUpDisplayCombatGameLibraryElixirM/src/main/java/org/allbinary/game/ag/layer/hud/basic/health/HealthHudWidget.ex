@@ -18,6 +18,8 @@ defmodule HealthHudWidget do
 
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface, HealthListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
@@ -66,18 +68,14 @@ defmodule HealthHudWidget do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-      JR.lset(f, :healthInterface, p_healthInterface)
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), 2, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        BasicHud.jinit(this, p_location, p_direction, 2, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         HealthHudWidget.jinitfields(this)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
-        JR.put(this, :healthInterface, JR.lget(f, :healthInterface))
+        JR.put(this, :animationInterface, p_animationInterface)
+        JR.put(this, :healthInterface, p_healthInterface)
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
         JR.put(this, :healthScale, JR.add((JR.divide(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), 6)), 1))
         JR.call(this, :jm_onHealthChange, [])
-        JR.put(this, :updateMaxWidth, (JR.call(JR.lget(f, :healthInterface), :jm_getMaxHealth, []) * 16))
+        JR.put(this, :updateMaxWidth, (JR.call(p_healthInterface, :jm_getMaxHealth, []) * 16))
         JR.put(this, :updateMaxHeight, 16)
         JR.put(this, :xArray, JR.anew(30, 0, "I"))
         JR.call(this, :jm_update, [])
@@ -88,13 +86,15 @@ defmodule HealthHudWidget do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :xArray) != nil) do
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :xArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.aset(JR.get(this, :xArray), JR.lget(f, :index), JR.add(JR.call(this, :jm_getX, []), (JR.int32(JR.lget(f, :index) * 16))))
-            end)
+            (jloop_n66599 = fn jloop_n66599, l_index ->
+              if (l_index < JR.alength(JR.get(this, :xArray))) do
+                JR.aset(JR.get(this, :xArray), l_index, JR.add(JR.call(this, :jm_getX, []), (JR.int32(l_index * 16))))
+                jloop_n66599.(jloop_n66599, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66599.(jloop_n66599, 0))
         end
     end)
   end
@@ -103,10 +103,8 @@ defmodule HealthHudWidget do
   def jm_setX(this, p_x) when is_integer(p_x) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-        BasicHud.jm_setX(this, JR.lget(f, :x))
+      _ = nil
+        JR.scall(BasicHud, :jm_setX, [this, p_x])
         JR.call(this, :jm_update, [])
     end)
   end
@@ -117,8 +115,7 @@ defmodule HealthHudWidget do
   def jm_onHealthChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :max, (JR.divide(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []), JR.get(this, :healthScale))))
         JR.put(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
         if ((JR.get(this, :max) <= 1) && JR.call(JR.get(this, :healthInterface), :jm_isAlive, [])) do
@@ -140,16 +137,17 @@ defmodule HealthHudWidget do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.get(this, :max)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        (jloop_n67590 = fn jloop_n67590, l_index ->
+          if (l_index < JR.get(this, :max)) do
             if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
-                JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.aget(JR.get(this, :xArray), JR.lget(f, :index)), JR.call(this, :jm_getY, [])])
+                JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.aget(JR.get(this, :xArray), l_index), JR.call(this, :jm_getY, [])])
             end
-        end)
+            jloop_n67590.(jloop_n67590, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67590.(jloop_n67590, 0))
     end)
   end
 
@@ -157,9 +155,7 @@ defmodule HealthHudWidget do
   def jm_paintThreed(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end

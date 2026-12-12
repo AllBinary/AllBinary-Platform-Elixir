@@ -18,6 +18,8 @@ defmodule ResolveCompleteMotionGestureListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CompleteMotionGestureListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onMotionGestureCompleted), do: BasicArrayList
   def jparam_type(_), do: nil
 
@@ -49,8 +51,8 @@ defmodule ResolveCompleteMotionGestureListener do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, ["MotionGesture to CompleteMotionGesture Reciever", this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["MotionGesture to CompleteMotionGesture Reciever", this, JR.get(l_commonStrings, :CONSTRUCTOR)])
         JR.call(CompleteMotionGestureInputEventHandler.jm_getInstance(), :jm_addListener, [GameKeyFromMotionGestureEventListener.jnew()])
     end)
   end
@@ -61,16 +63,15 @@ defmodule ResolveCompleteMotionGestureListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :configuration, MotionGestureConfigurationFactory.jm_getInstance())
-        JR.lset(f, :commandActionsList, JR.call(JR.lget(f, :configuration), :jm_getAssociateCommandActionsList, []))
-        JR.lset(f, :size, JR.call(JR.lget(f, :commandActionsList), :jm_size, []))
-        JR.lset(f, :index, JR.int32(JR.lget(f, :size) - 1))
+        l_configuration = MotionGestureConfigurationFactory.jm_getInstance()
+        l_commandActionsList = JR.call(l_configuration, :jm_getAssociateCommandActionsList, [])
+        l_size = JR.call(l_commandActionsList, :jm_size, [])
+        JR.lset(f, :index, JR.int32(l_size - 1))
         JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :association, JR.aget(JR.get(JR.lget(f, :commandActionsList), :objectArray), JR.lget(f, :index)))
-            if (JR.call(JR.lget(f, :association), :jm_isMotionGestureArrayEquals, [JR.lget(f, :list)]) == true) do
-                JR.lset(f, :completeMotionGestureInputEvent, JR.call(JR.lget(f, :association), :jm_getCommandAction, []))
-                JR.call(CompleteMotionGestureInputEventHandler.jm_getInstance(), :jm_fireEvent, [JR.lget(f, :completeMotionGestureInputEvent)])
+            l_association = JR.aget(JR.get(l_commandActionsList, :objectArray), JR.lget(f, :index))
+            if (JR.call(l_association, :jm_isMotionGestureArrayEquals, [p_list]) == true) do
+                l_completeMotionGestureInputEvent = JR.call(l_association, :jm_getCommandAction, [])
+                JR.call(CompleteMotionGestureInputEventHandler.jm_getInstance(), :jm_fireEvent, [l_completeMotionGestureInputEvent])
                 throw(:jbreak)
             end
         end)

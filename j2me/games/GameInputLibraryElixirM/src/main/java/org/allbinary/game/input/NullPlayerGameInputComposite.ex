@@ -18,6 +18,8 @@ defmodule NullPlayerGameInputComposite do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [PlayerGameInputCompositeInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processInput), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -49,21 +51,15 @@ def jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE(), do: JR.static_get(__MODULE__, :N
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_processInput(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
+      _ = nil
         nil
     end)
   end
@@ -72,20 +68,15 @@ def jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE(), do: JR.static_get(__MODULE__, :N
   def jm_initInputProcessors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getPlayerGameInput(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoPlayerGameInput.jm_getInstance()})
-    end)
+    _ = this
+    NoPlayerGameInput.jm_getInstance()
   end
 end
 

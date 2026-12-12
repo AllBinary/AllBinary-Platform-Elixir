@@ -17,6 +17,9 @@ defmodule GameKeyEventUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getKey, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -52,11 +55,9 @@ defmodule GameKeyEventUtil do
 
   def jm_getKey(p_anyType) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :gameKeyEvent, JR.lget(f, :anyType))
-        throw({:jreturn, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, [])})
+      _ = nil
+        l_gameKeyEvent = p_anyType
+        throw({:jreturn, JR.call(l_gameKeyEvent, :jm_getKey, [])})
     end)
   end
 end

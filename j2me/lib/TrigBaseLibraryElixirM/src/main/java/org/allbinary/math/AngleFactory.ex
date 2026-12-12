@@ -17,6 +17,10 @@ defmodule AngleFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFactory.jnew() end)
@@ -58,11 +62,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AngleFactory.jstatic_instance()})
-    end)
+    AngleFactory.jstatic_instance()
   end
 
 
@@ -78,32 +78,44 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :commonPhoneStrings, CommonPhoneStrings.jm_getInstance())
-        JR.lset(f, :total, JR.int16(JR.alength(JR.get(this, :angleArray))))
-        JR.put(this, :UP, NamedAngle.jnew(JR.int16(0), JR.get(JR.lget(f, :commonPhoneStrings), :UP)))
+        l_commonPhoneStrings = CommonPhoneStrings.jm_getInstance()
+        l_total = JR.int16(JR.alength(JR.get(this, :angleArray)))
+        JR.put(this, :UP, NamedAngle.jnew(JR.int16(0), JR.get(l_commonPhoneStrings, :UP)))
         JR.aset(JR.get(this, :angleArray), 0, JR.get(this, :UP))
-        JR.lset(f, :index, 1)
-        JR.jfor(fn -> (JR.lget(f, :index) < 90) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :angleArray), JR.lget(f, :index), Angle.jnew(JR.int16(JR.lget(f, :index))))
-        end)
-        JR.put(this, :RIGHT, NamedAngle.jnew(JR.int16(90), JR.get(JR.lget(f, :commonPhoneStrings), :RIGHT)))
+        (jloop_n66732 = fn jloop_n66732, l_index ->
+          if (l_index < 90) do
+            JR.aset(JR.get(this, :angleArray), l_index, Angle.jnew(JR.int16(l_index)))
+            jloop_n66732.(jloop_n66732, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66732.(jloop_n66732, 1))
+        JR.put(this, :RIGHT, NamedAngle.jnew(JR.int16(90), JR.get(l_commonPhoneStrings, :RIGHT)))
         JR.aset(JR.get(this, :angleArray), 90, JR.get(this, :RIGHT))
-        JR.lset(f, :index, 91)
-        JR.jfor(fn -> (JR.lget(f, :index) < 180) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :angleArray), JR.lget(f, :index), Angle.jnew(JR.int16(JR.lget(f, :index))))
-        end)
-        JR.put(this, :DOWN, NamedAngle.jnew(JR.int16(180), JR.get(JR.lget(f, :commonPhoneStrings), :DOWN)))
+        (jloop_n66967 = fn jloop_n66967, l_index ->
+          if (l_index < 180) do
+            JR.aset(JR.get(this, :angleArray), l_index, Angle.jnew(JR.int16(l_index)))
+            jloop_n66967.(jloop_n66967, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66967.(jloop_n66967, 91))
+        JR.put(this, :DOWN, NamedAngle.jnew(JR.int16(180), JR.get(l_commonPhoneStrings, :DOWN)))
         JR.aset(JR.get(this, :angleArray), 180, JR.get(this, :DOWN))
-        JR.lset(f, :index, 181)
-        JR.jfor(fn -> (JR.lget(f, :index) < 270) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :angleArray), JR.lget(f, :index), Angle.jnew(JR.int16(JR.lget(f, :index))))
-        end)
-        JR.put(this, :LEFT, NamedAngle.jnew(JR.int16(270), JR.get(JR.lget(f, :commonPhoneStrings), :LEFT)))
+        (jloop_n67202 = fn jloop_n67202, l_index ->
+          if (l_index < 270) do
+            JR.aset(JR.get(this, :angleArray), l_index, Angle.jnew(JR.int16(l_index)))
+            jloop_n67202.(jloop_n67202, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67202.(jloop_n67202, 181))
+        JR.put(this, :LEFT, NamedAngle.jnew(JR.int16(270), JR.get(l_commonPhoneStrings, :LEFT)))
         JR.aset(JR.get(this, :angleArray), 270, JR.get(this, :LEFT))
-        JR.lset(f, :index, 271)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.int32(JR.lget(f, :total))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :angleArray), JR.lget(f, :index), Angle.jnew(JR.int16(JR.lget(f, :index))))
-        end)
+        (jloop_n67437 = fn jloop_n67437, l_index ->
+          if (l_index < JR.int32(l_total)) do
+            JR.aset(JR.get(this, :angleArray), l_index, Angle.jnew(JR.int16(l_index)))
+            jloop_n67437.(jloop_n67437, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67437.(jloop_n67437, 271))
     end)
   end
 
@@ -111,11 +123,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
   def jm_getAt(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :adjustedIndex, JR.int32(JR.call(JR.get(this, :frameUtil), :jm_adjustAngleToFrameAngle, [JR.lget(f, :index)])))
-        throw({:jreturn, JR.aget(JR.get(this, :angleArray), JR.lget(f, :adjustedIndex))})
+      _ = nil
+        l_adjustedIndex = JR.int32(JR.call(JR.get(this, :frameUtil), :jm_adjustAngleToFrameAngle, [p_index]))
+        throw({:jreturn, JR.aget(JR.get(this, :angleArray), l_adjustedIndex)})
     end)
   end
 
@@ -123,19 +133,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
   def jm_getClosestDirection(this, p_angle) when is_integer(p_angle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :angle, p_angle)
-        if ((((JR.lget(f, :angle) >= 315) && (JR.lget(f, :angle) < 360))) || (((JR.lget(f, :angle) >= 0) && (JR.lget(f, :angle) < 45)))) do
+      _ = nil
+        if ((((p_angle >= 315) && (p_angle < 360))) || (((p_angle >= 0) && (p_angle < 45)))) do
             throw({:jreturn, JR.get(this, :UP)})
         else
-            if ((JR.lget(f, :angle) >= 45) && (JR.lget(f, :angle) < 135)) do
+            if ((p_angle >= 45) && (p_angle < 135)) do
             throw({:jreturn, JR.get(this, :RIGHT)})
         else
-            if ((JR.lget(f, :angle) >= 135) && (JR.lget(f, :angle) < 225)) do
+            if ((p_angle >= 135) && (p_angle < 225)) do
             throw({:jreturn, JR.get(this, :DOWN)})
         else
-            if ((JR.lget(f, :angle) >= 225) && (JR.lget(f, :angle) < 315)) do
+            if ((p_angle >= 225) && (p_angle < 315)) do
             throw({:jreturn, JR.get(this, :LEFT)})
         end
         end
@@ -147,27 +155,24 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AngleFact
 
 
   def jm_getGeneralDirection(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :NOT_ANGLE)})
-    end)
+    _ = this
+    JR.get(this, :NOT_ANGLE)
   end
 
 
   def jm_main(p_args) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :args, p_args)
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < 360) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_appendint, [JR.lget(f, :index)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :FORWARD_SLASH)]), :jm_appendshort, [JR.int16(JR.call(JR.call(JR.lget(f, :angleFactory), :jm_getClosestDirection, [JR.lget(f, :index)]), :jm_getValue, []))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
-        end)
-        JR.call(LogUtil.jm_getInstance(), :jm_putF, [JR.call(JR.lget(f, :stringMaker), :jm_toString, []), "main", "main"])
+      _ = nil
+        l_stringMaker = StringMaker.jnew()
+        l_angleFactory = AngleFactory.jm_getInstance()
+        (jloop_n68353 = fn jloop_n68353, l_index ->
+          if (l_index < 360) do
+            JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_appendint, [l_index]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :FORWARD_SLASH)]), :jm_appendshort, [JR.int16(JR.call(JR.call(l_angleFactory, :jm_getClosestDirection, [l_index]), :jm_getValue, []))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+            jloop_n68353.(jloop_n68353, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68353.(jloop_n68353, 0))
+        JR.call(LogUtil.jm_getInstance(), :jm_putF, [JR.call(l_stringMaker, :jm_toString, []), "main", "main"])
     end)
   end
 end

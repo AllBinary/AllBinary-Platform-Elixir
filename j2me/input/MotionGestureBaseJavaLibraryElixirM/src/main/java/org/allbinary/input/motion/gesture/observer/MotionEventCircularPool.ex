@@ -17,6 +17,9 @@ defmodule MotionEventCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_createPool, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getInstance), do: MotionGestureInput
   def jparam_type(_), do: nil
 
@@ -39,12 +42,7 @@ defmodule MotionEventCircularPool do
 
 
   def jm_createPool(p_id) when is_integer(p_id) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :id, p_id)
-        throw({:jreturn, MotionEventCircularPool.jnew(JR.lget(f, :id))})
-    end)
+    MotionEventCircularPool.jnew(p_id)
   end
 
 
@@ -58,22 +56,16 @@ defmodule MotionEventCircularPool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(JR.get(this, :eventPool), :jm_initAllBinaryEventCircularPool, [MotionEventFactory.jnew(JR.get(this, :eventPool), JR.lget(f, :id))])
+        JR.call(JR.get(this, :eventPool), :jm_initAllBinaryEventCircularPool, [MotionEventFactory.jnew(JR.get(this, :eventPool), p_id)])
     end)
   end
 
 
   def jm_getInstance(this, p_motionGestureInput) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureInput, p_motionGestureInput)
-        throw({:jreturn, JR.call(JR.get(this, :eventPool), :jm_getInstance, [(JR.call(JR.lget(f, :motionGestureInput), :jm_getId, []) - JR.get(this, :MIN))])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :eventPool), :jm_getInstance, [(JR.call(p_motionGestureInput, :jm_getId, []) - JR.get(this, :MIN))])
   end
 end
 

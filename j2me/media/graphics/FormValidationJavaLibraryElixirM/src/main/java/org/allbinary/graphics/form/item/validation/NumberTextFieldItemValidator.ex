@@ -17,6 +17,8 @@ defmodule NumberTextFieldItemValidator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ValidatorBase
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isNumberValid), do: J.Integer
   def jparam_type(:jm_toNumberVector), do: J.Integer
   def jparam_type(_), do: nil
@@ -53,39 +55,25 @@ defmodule NumberTextFieldItemValidator do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :textFieldItem, p_textFieldItem)
-      JR.lset(f, :maxChars, p_maxChars)
-      JR.lset(f, :min, p_min)
-      JR.lset(f, :max, p_max)
       ValidatorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :textFieldItem, JR.lget(f, :textFieldItem))
-        JR.put(this, :min, JR.lget(f, :min))
-        JR.put(this, :max, JR.lget(f, :max))
-        JR.put(this, :maxChars, JR.lget(f, :maxChars))
+        JR.put(this, :textFieldItem, p_textFieldItem)
+        JR.put(this, :min, p_min)
+        JR.put(this, :max, p_max)
+        JR.put(this, :maxChars, p_maxChars)
     end)
   end
 
 
   def jm_isNumberValid(this, p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, JR.get(BooleanFactory.jm_getInstance(), :TRUE)})
-    end)
+    _ = this
+    JR.get(BooleanFactory.jm_getInstance(), :TRUE)
   end
 
 
   def jm_toNumberVector(this, p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, BasicArrayListD.jnew()})
-    end)
+    _ = this
+    BasicArrayListD.jnew()
   end
 
 
@@ -95,9 +83,9 @@ defmodule NumberTextFieldItemValidator do
       f = JR.frame()
       _ = f
         JR.lset(f, :result, JR.get(BooleanFactory.jm_getInstance(), :TRUE))
-        JR.lset(f, :string, JR.call(JR.get(this, :textFieldItem), :jm_getString, []))
-        JR.lset(f, :textLength, byte_size(JR.lget(f, :string)))
-        if ((JR.lget(f, :textLength) > 0) && (JR.lget(f, :textLength) < JR.get(this, :maxChars))) do
+        l_string = JR.call(JR.get(this, :textFieldItem), :jm_getString, [])
+        l_textLength = JR.string_length(l_string)
+        if ((l_textLength > 0) && (l_textLength < JR.get(this, :maxChars))) do
             try do
                 JR.parse_integer(JR.call(JR.get(this, :textFieldItem), :jm_getString, []), 10, 32)
             catch
@@ -106,10 +94,10 @@ defmodule NumberTextFieldItemValidator do
                 JR.lset(f, :result, JR.get(BooleanFactory.jm_getInstance(), :FALSE))
             end
         else
-            if (JR.lget(f, :textLength) < 1) do
+            if (l_textLength < 1) do
                 JR.lset(f, :result, JR.get(BooleanFactory.jm_getInstance(), :FALSE))
             else
-                if (JR.lget(f, :textLength) > JR.get(this, :maxChars)) do
+                if (l_textLength > JR.get(this, :maxChars)) do
                 JR.lset(f, :result, JR.get(BooleanFactory.jm_getInstance(), :FALSE))
             end
             end
@@ -124,43 +112,43 @@ defmodule NumberTextFieldItemValidator do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :list, BasicArrayListD.jnew())
-        JR.lset(f, :string, JR.call(JR.get(this, :textFieldItem), :jm_getString, []))
-        JR.lset(f, :textLength, byte_size(JR.lget(f, :string)))
-        JR.lset(f, :label, JR.call(JR.get(this, :textFieldItem), :jm_getLabel, []))
-        JR.lset(f, :name, JR.substring(JR.lget(f, :label), 0, JR.int32(byte_size(JR.lget(f, :label)) - 2)))
-        JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        if ((JR.lget(f, :textLength) > 0) && (JR.lget(f, :textLength) < JR.get(this, :maxChars))) do
+        l_list = BasicArrayListD.jnew()
+        l_string = JR.call(JR.get(this, :textFieldItem), :jm_getString, [])
+        l_textLength = JR.string_length(l_string)
+        l_label = JR.call(JR.get(this, :textFieldItem), :jm_getLabel, [])
+        l_name = JR.substring(l_label, 0, JR.int32(JR.string_length(l_label) - 2))
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
+        l_stringMaker = StringMaker.jnew()
+        if ((l_textLength > 0) && (l_textLength < JR.get(this, :maxChars))) do
             try do
-                JR.lset(f, :number, JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_createInstance, [JR.parse_integer(JR.call(JR.get(this, :textFieldItem), :jm_getString, []), 10, 32)]))
-                if (JR.call(JR.lget(f, :number), :jm_intValue, []) > JR.get(this, :min)) do
-                    JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                    JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to small"]), :jm_toString, [])])
+                l_number = JR.call(l_smallIntegerSingletonFactory, :jm_createInstance, [JR.parse_integer(JR.call(JR.get(this, :textFieldItem), :jm_getString, []), 10, 32)])
+                if (JR.call(l_number, :jm_intValue, []) > JR.get(this, :min)) do
+                    JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                    JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_name]), :jm_append, [" is to small"]), :jm_toString, [])])
                 else
-                    if (JR.call(JR.lget(f, :number), :jm_intValue, []) > JR.get(this, :max)) do
-                    JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                    JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to large"]), :jm_toString, [])])
+                    if (JR.call(l_number, :jm_intValue, []) > JR.get(this, :max)) do
+                    JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                    JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_name]), :jm_append, [" is to large"]), :jm_toString, [])])
                 end
                 end
             catch
                 {:jexception, jexception} ->
                     JR.lset(f, :e, jexception)
-                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is not a number"]), :jm_toString, [])])
+                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_name]), :jm_append, [" is not a number"]), :jm_toString, [])])
             end
         else
-            if (JR.lget(f, :textLength) < 1) do
-                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to short"]), :jm_toString, [])])
+            if (l_textLength < 1) do
+                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_name]), :jm_append, [" is to short"]), :jm_toString, [])])
             else
-                if (JR.lget(f, :textLength) > JR.get(this, :maxChars)) do
-                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                JR.call(JR.lget(f, :list), :jm_add, [JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :name)]), :jm_append, [" is to long"]), :jm_toString, [])])
+                if (l_textLength > JR.get(this, :maxChars)) do
+                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_name]), :jm_append, [" is to long"]), :jm_toString, [])])
             end
             end
         end
-        throw({:jreturn, JR.lget(f, :list)})
+        throw({:jreturn, l_list})
     end)
   end
 end

@@ -6,6 +6,8 @@ defmodule NullCommandListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CommandListener]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_COMMAND_LISTENER(), do: JR.static_get(__MODULE__, :NULL_COMMAND_LISTENER, fn -> NullCommandListener.jnew() end)
@@ -38,10 +40,7 @@ def jstatic_NULL_COMMAND_LISTENER(), do: JR.static_get(__MODULE__, :NULL_COMMAND
   def jm_commandAction(this, p_c, p_d) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :c, p_c)
-      JR.lset(f, :d, p_d)
+      _ = nil
         nil
     end)
   end

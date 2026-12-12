@@ -17,6 +17,8 @@ defmodule BasicLayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: AllBinaryLayer
   def jparam_type(:jm_process), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
@@ -61,11 +63,9 @@ def jstatic_NULL_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :NULL_LAYER_PR
   def jm_add(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if !JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :layerInterface)]) do
-            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :layerInterface)])
+      _ = nil
+        if !JR.call(JR.get(this, :list), :jm_contains, [p_layerInterface]) do
+            JR.call(JR.get(this, :list), :jm_add, [p_layerInterface])
         end
     end)
   end
@@ -74,21 +74,15 @@ def jstatic_NULL_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :NULL_LAYER_PR
   def jm_process(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
     end)
   end
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 end
 

@@ -17,6 +17,9 @@ defmodule LayerManagerLogging do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: LayerManagerLoggingBase
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_append), do: AllBinaryLayer
   def jparam_type(:jm_remove), do: AllBinaryLayer
   def jparam_type(:jm_log), do: LayerManager
@@ -72,22 +75,16 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LayerManagerLogging.jstatic_instance()})
-    end)
+    LayerManagerLogging.jstatic_instance()
   end
 
 
   def jm_append(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
+      _ = nil
         JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :APPEND_)]), :jm_append, [JR.call(JR.lget(f, :layerInterface), :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :APPEND)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :APPEND_)]), :jm_append, [JR.call(p_layerInterface, :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :APPEND)])
     end)
   end
 
@@ -95,12 +92,9 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
   def jm_appendAt(this, p_layerInterface, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :index, p_index)
+      _ = nil
         JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :APPEND_)]), :jm_append, [JR.call(JR.lget(f, :layerInterface), :jm_getName, [])]), :jm_append, [JR.get(this, :_AT_)]), :jm_appendint, [JR.lget(f, :index)]), :jm_toString, []), this, JR.get(this, :APPEND)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :APPEND_)]), :jm_append, [JR.call(p_layerInterface, :jm_getName, [])]), :jm_append, [JR.get(this, :_AT_)]), :jm_appendint, [p_index]), :jm_toString, []), this, JR.get(this, :APPEND)])
     end)
   end
 
@@ -110,15 +104,13 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
   def jm_remove(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if (JR.lget(f, :layerInterface) == nil) do
+      _ = nil
+        if (p_layerInterface == nil) do
             JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :ATTEMPT_REMOVE_)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :layerInterface)])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :ATTEMPT_REMOVE_)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_layerInterface])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
         else
             JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :ATTEMPT_REMOVE_)]), :jm_append, [JR.call(JR.lget(f, :layerInterface), :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :ATTEMPT_REMOVE_)]), :jm_append, [JR.call(p_layerInterface, :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
         end
     end)
   end
@@ -127,23 +119,19 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
   def jm_removeResult(this, p_layerManager, p_layerInterface, p_result) when is_boolean(p_result) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :result, p_result)
-        if (JR.lget(f, :layerInterface) == nil) do
+      _ = nil
+        if (p_layerInterface == nil) do
             JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :REMOVE_)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :layerInterface)])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :REMOVE_)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_layerInterface])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
         else
-            if JR.lget(f, :result) do
+            if p_result do
             if LayerManagerLogging.jstatic_removeFailed() do
                 JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :REMOVE_)]), :jm_append, [JR.call(JR.lget(f, :layerInterface), :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :REMOVE_)]), :jm_append, [JR.call(p_layerInterface, :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
             end
         else
             JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :DID_NOT_REMOVE)]), :jm_append, [JR.call(JR.lget(f, :layerInterface), :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :DID_NOT_REMOVE)]), :jm_append, [JR.call(p_layerInterface, :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :REMOVE)])
             LayerManagerLogging.jstatic_set_removeFailed(true)
         end
         end
@@ -158,18 +146,20 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
         JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
-        JR.lset(f, :size, JR.call(JR.lget(f, :layerManager), :jm_getSize, []))
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.call(JR.call(JR.get(this, :stringBuilder), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [JR.lget(f, :layerManager)]))]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COLON_SEP)])
-        JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.lget(f, :size)]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COLON_SEP)])
+        l_size = JR.call(p_layerManager, :jm_getSize, [])
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.call(JR.call(JR.get(this, :stringBuilder), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [p_layerManager]))]), :jm_append, [JR.get(l_commonSeps, :COLON_SEP)])
+        JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [l_size]), :jm_append, [JR.get(l_commonSeps, :COLON_SEP)])
         JR.lset(f, :allBinaryLayer, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :allBinaryLayer, (JR.call(JR.lget(f, :layerManager), :jm_getLayerAt, [JR.lget(f, :index)])))
-            JR.call(JR.call(JR.get(this, :stringBuilder), :jm_append, [JR.call(JR.lget(f, :allBinaryLayer), :jm_getName, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :COMMA)])
-        end)
+        (jloop_n68626 = fn jloop_n68626, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :allBinaryLayer, (JR.call(p_layerManager, :jm_getLayerAt, [l_index])))
+            JR.call(JR.call(JR.get(this, :stringBuilder), :jm_append, [JR.call(JR.lget(f, :allBinaryLayer), :jm_getName, [])]), :jm_append, [JR.get(l_commonSeps, :COMMA)])
+            jloop_n68626.(jloop_n68626, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68626.(jloop_n68626, 0))
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.get(this, :stringBuilder), :jm_toString, []), this, JR.get(this, :REMOVE)])
     end)
   end
@@ -178,8 +168,7 @@ def jstatic_removeFailed(), do: JR.static_get(__MODULE__, :removeFailed, fn -> f
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.get(this, :stringBuilder), :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_append, [JR.get(this, :CLEAR)]), :jm_toString, []), this, JR.get(this, :CLEAR)])
     end)

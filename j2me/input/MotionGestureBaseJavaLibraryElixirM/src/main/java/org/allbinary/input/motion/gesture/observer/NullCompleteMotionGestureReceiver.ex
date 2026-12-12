@@ -18,6 +18,8 @@ defmodule NullCompleteMotionGestureReceiver do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CompleteMotionGestureListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onMotionGestureCompleted), do: BasicArrayList
   def jparam_type(_), do: nil
 
@@ -49,8 +51,8 @@ defmodule NullCompleteMotionGestureReceiver do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, ["Null Gesture Reciever", this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Null Gesture Reciever", this, JR.get(l_commonStrings, :CONSTRUCTOR)])
     end)
   end
 
@@ -58,9 +60,7 @@ defmodule NullCompleteMotionGestureReceiver do
   def jm_onMotionGestureCompleted(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
+      _ = nil
         nil
     end)
   end

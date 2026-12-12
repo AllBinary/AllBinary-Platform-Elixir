@@ -17,6 +17,9 @@ defmodule PCGameKey do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JavaInput
+  def jstatic_method?(:jm_getString, 1), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,13 +46,11 @@ defmodule PCGameKey do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-      JR.lset(f, :name, p_name)
-        JavaInput.jinit(this, JR.lget(f, :keyCode), JR.lget(f, :name))
+        JavaInput.jinit(this, p_keyCode, p_name)
         PCGameKey.jinitfields(this)
-        JR.lset(f, :id, JR.call(this, :jm_getId, []))
-        if (JR.lget(f, :id) >= 0) do
-            JR.call(InputFactory.jm_getInstance(), :jm_add, [JR.lget(f, :id), this])
+        l_id = JR.call(this, :jm_getId, [])
+        if (l_id >= 0) do
+            JR.call(InputFactory.jm_getInstance(), :jm_add, [l_id, this])
         end
     end)
   end
@@ -58,21 +59,18 @@ defmodule PCGameKey do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, "PCGameKey: " <> JavaInput.jm_toString(this)})
+      _ = nil
+        throw({:jreturn, "PCGameKey: " <> JR.scall(JavaInput, :jm_toString, [this])})
     end)
   end
 
 
   def jm_getString(p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
-        JR.lset(f, :input, JR.call(InputFactory.jm_getInstance(), :jm_getInstanceById, [JR.lget(f, :keyCode)]))
-        if (JR.lget(f, :input) != nil) do
-            throw({:jreturn, JR.call(JR.lget(f, :input), :jm_getName, [])})
+      _ = nil
+        l_input = JR.call(InputFactory.jm_getInstance(), :jm_getInstanceById, [p_keyCode])
+        if (l_input != nil) do
+            throw({:jreturn, JR.call(l_input, :jm_getName, [])})
         else
             throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
         end

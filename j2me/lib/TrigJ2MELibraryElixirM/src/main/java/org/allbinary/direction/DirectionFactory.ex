@@ -17,6 +17,9 @@ defmodule DirectionFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DirectionFactory.jnew() end)
@@ -64,11 +67,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DirectionFactory.jstatic_instance()})
-    end)
+    DirectionFactory.jstatic_instance()
   end
 
 
@@ -84,15 +83,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Direction
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :UP_LEFT, Direction.jnew("UP LEFT", JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :UP), :jm_getOtherName, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.call(JR.get(this, :LEFT), :jm_getOtherName, [])]), :jm_toString, []), 4, 0))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.put(this, :UP_RIGHT, Direction.jnew("UP RIGHT", JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :UP), :jm_getOtherName, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.call(JR.get(this, :RIGHT), :jm_getOtherName, [])]), :jm_toString, []), 5, 0))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.put(this, :DOWN_LEFT, Direction.jnew("DOWN LEFT", JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :DOWN), :jm_getOtherName, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.call(JR.get(this, :LEFT), :jm_getOtherName, [])]), :jm_toString, []), 6, 0))
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.put(this, :DOWN_RIGHT, Direction.jnew("DOWN RIGHT", JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :DOWN), :jm_getOtherName, [])]), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)]), :jm_append, [JR.call(JR.get(this, :RIGHT), :jm_getOtherName, [])]), :jm_toString, []), 7, 0))
+        l_stringBuffer = StringMaker.jnew()
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.put(this, :UP_LEFT, Direction.jnew("UP LEFT", JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :UP), :jm_getOtherName, [])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.call(JR.get(this, :LEFT), :jm_getOtherName, [])]), :jm_toString, []), 4, 0))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.put(this, :UP_RIGHT, Direction.jnew("UP RIGHT", JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :UP), :jm_getOtherName, [])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.call(JR.get(this, :RIGHT), :jm_getOtherName, [])]), :jm_toString, []), 5, 0))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.put(this, :DOWN_LEFT, Direction.jnew("DOWN LEFT", JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :DOWN), :jm_getOtherName, [])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.call(JR.get(this, :LEFT), :jm_getOtherName, [])]), :jm_toString, []), 6, 0))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.put(this, :DOWN_RIGHT, Direction.jnew("DOWN RIGHT", JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :DOWN), :jm_getOtherName, [])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.call(JR.get(this, :RIGHT), :jm_getOtherName, [])]), :jm_toString, []), 7, 0))
     end)
   end
 end

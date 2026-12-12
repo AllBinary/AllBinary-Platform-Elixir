@@ -17,6 +17,8 @@ defmodule AllAnalogControllerVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: AnalogControllerVisitor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -49,15 +51,16 @@ defmodule AllAnalogControllerVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :analogLocationInputProcessor, p_analogLocationInputProcessor)
-        JR.lset(f, :analogLocationInputList, JR.call(AnalogLocationInputFactory.jm_getInstance(), :jm_getList, []))
+        l_analogLocationInputList = JR.call(AnalogLocationInputFactory.jm_getInstance(), :jm_getList, [])
         JR.lset(f, :analogLocationInput, nil)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :analogLocationInputList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :analogLocationInput, JR.call(JR.lget(f, :analogLocationInputList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :analogLocationInputProcessor), :jm_process, [JR.lget(f, :allbinaryLayerManager), JR.lget(f, :analogLocationInput)])
-        end)
+        (jloop_n65872 = fn jloop_n65872, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :analogLocationInput, JR.call(l_analogLocationInputList, :jm_get, [l_index]))
+            JR.call(p_analogLocationInputProcessor, :jm_process, [p_allbinaryLayerManager, JR.lget(f, :analogLocationInput)])
+            jloop_n65872.(jloop_n65872, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n65872.(jloop_n65872, JR.int32(JR.call(l_analogLocationInputList, :jm_size, []) - 1)))
     end)
   end
 end

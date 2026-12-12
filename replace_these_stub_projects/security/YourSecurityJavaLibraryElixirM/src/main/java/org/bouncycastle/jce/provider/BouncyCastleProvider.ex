@@ -5,6 +5,8 @@ defmodule BouncyCastleProvider do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: Provider
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_info(), do: JR.static_get(__MODULE__, :info, fn -> "BouncyCastle Security Provider v1.41" end)
@@ -44,10 +46,7 @@ def jstatic_PROVIDER_NAME(), do: JR.static_get(__MODULE__, :PROVIDER_NAME, fn ->
   def jm_setParameter(this, p_parameterName, p_parameter) when (is_binary(p_parameterName) or is_nil(p_parameterName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :parameterName, p_parameterName)
-      JR.lset(f, :parameter, p_parameter)
+      _ = nil
         nil
     end)
   end

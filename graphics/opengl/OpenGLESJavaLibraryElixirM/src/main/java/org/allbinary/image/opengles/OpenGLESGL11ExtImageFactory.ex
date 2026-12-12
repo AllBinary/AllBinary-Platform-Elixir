@@ -47,15 +47,8 @@ defmodule OpenGLESGL11ExtImageFactory do
 
 
   def jm_getInstance(this, p_image, p_bitmapFactory, p_textureFactory) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :bitmapFactory, p_bitmapFactory)
-      JR.lset(f, :textureFactory, p_textureFactory)
-        throw({:jreturn, OpenGLESGL11ExtImage.jnew(JR.lget(f, :image), JR.lget(f, :bitmapFactory), JR.lget(f, :textureFactory))})
-    end)
+    _ = this
+    OpenGLESGL11ExtImage.jnew(p_image, p_bitmapFactory, p_textureFactory)
   end
 end
 

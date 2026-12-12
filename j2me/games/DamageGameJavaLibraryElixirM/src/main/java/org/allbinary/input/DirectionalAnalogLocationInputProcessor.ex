@@ -18,6 +18,8 @@ defmodule DirectionalAnalogLocationInputProcessor do
 
   def jsuper(), do: AnalogLocationInputProcessor
   def jinterfaces(), do: [GameKeyEventSourceInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -62,10 +64,9 @@ defmodule DirectionalAnalogLocationInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :inputProcessorArray, p_inputProcessorArray)
       AnalogLocationInputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :inputProcessorArray, JR.lget(f, :inputProcessorArray))
+        JR.put(this, :inputProcessorArray, p_inputProcessorArray)
         try do
             JR.put(this, :leftGameKeyEvent, JR.call(GameKeyEventFactory.jm_getInstance(), :jm_getInstanceForInput, [this, JR.get(JR.get(this, :gameKeyFactory), :LEFT)]))
             JR.put(this, :rightGameKeyEvent, JR.call(GameKeyEventFactory.jm_getInstance(), :jm_getInstanceForInput, [this, JR.get(JR.get(this, :gameKeyFactory), :RIGHT)]))
@@ -76,8 +77,8 @@ defmodule DirectionalAnalogLocationInputProcessor do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CONSTRUCTOR), JR.lget(f, :e)])
         end
     end)
   end
@@ -88,52 +89,46 @@ defmodule DirectionalAnalogLocationInputProcessor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :analogLocationInput, p_analogLocationInput)
         try do
             JR.lset(f, :customGPoint, nil)
-            JR.lset(f, :customGPoint, JR.call(JR.lget(f, :analogLocationInput), :jm_getCustomGPoint, []))
-            JR.lset(f, :x, JR.call(JR.lget(f, :customGPoint), :jm_getX, []))
-            JR.lset(f, :y, JR.call(JR.lget(f, :customGPoint), :jm_getY, []))
-            JR.lset(f, :leftTrigger, JR.call(JR.lget(f, :analogLocationInput), :jm_getLeftTrigger, []))
-            JR.lset(f, :rightTrigger, JR.call(JR.lget(f, :analogLocationInput), :jm_getRightTrigger, []))
-            if (JR.lget(f, :x) < 0) do
-                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :leftGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [JR.lget(f, :allbinaryLayerManager), JR.get(this, :leftGameKeyEvent), JR.lget(f, :x)])
+            JR.lset(f, :customGPoint, JR.call(p_analogLocationInput, :jm_getCustomGPoint, []))
+            l_x = JR.call(JR.lget(f, :customGPoint), :jm_getX, [])
+            l_y = JR.call(JR.lget(f, :customGPoint), :jm_getY, [])
+            l_leftTrigger = JR.call(p_analogLocationInput, :jm_getLeftTrigger, [])
+            l_rightTrigger = JR.call(p_analogLocationInput, :jm_getRightTrigger, [])
+            if (l_x < 0) do
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :leftGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [p_allbinaryLayerManager, JR.get(this, :leftGameKeyEvent), l_x])
             else
-                if (JR.lget(f, :x) > 0) do
-                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :rightGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [JR.lget(f, :allbinaryLayerManager), JR.get(this, :rightGameKeyEvent), JR.lget(f, :x)])
+                if (l_x > 0) do
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :rightGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [p_allbinaryLayerManager, JR.get(this, :rightGameKeyEvent), l_x])
             end
             end
-            if (JR.lget(f, :y) < 0) do
-                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :downGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [JR.lget(f, :allbinaryLayerManager), JR.get(this, :downGameKeyEvent), JR.lget(f, :y)])
+            if (l_y < 0) do
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :downGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [p_allbinaryLayerManager, JR.get(this, :downGameKeyEvent), l_y])
             else
-                if (JR.lget(f, :y) > 0) do
-                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :upGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [JR.lget(f, :allbinaryLayerManager), JR.get(this, :upGameKeyEvent), JR.lget(f, :y)])
+                if (l_y > 0) do
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :upGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [p_allbinaryLayerManager, JR.get(this, :upGameKeyEvent), l_y])
             end
             end
-            if (JR.lget(f, :leftTrigger) > 0) do
-                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :leftTriggerGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [JR.lget(f, :allbinaryLayerManager), JR.get(this, :leftTriggerGameKeyEvent), JR.lget(f, :leftTrigger)])
+            if (l_leftTrigger > 0) do
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :leftTriggerGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [p_allbinaryLayerManager, JR.get(this, :leftTriggerGameKeyEvent), l_leftTrigger])
             end
-            if (JR.lget(f, :rightTrigger) > 0) do
-                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :rightTriggerGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [JR.lget(f, :allbinaryLayerManager), JR.get(this, :rightTriggerGameKeyEvent), JR.lget(f, :rightTrigger)])
+            if (l_rightTrigger > 0) do
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.call(JR.get(this, :rightTriggerGameKeyEvent), :jm_getKey, [])), :jm_processAnalog, [p_allbinaryLayerManager, JR.get(this, :rightTriggerGameKeyEvent), l_rightTrigger])
             end
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, ["Unable to process analog input", this, JR.get(JR.lget(f, :commonStrings), :PROCESS), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, ["Unable to process analog input", this, JR.get(l_commonStrings, :PROCESS), JR.lget(f, :e)])
         end
     end)
   end
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

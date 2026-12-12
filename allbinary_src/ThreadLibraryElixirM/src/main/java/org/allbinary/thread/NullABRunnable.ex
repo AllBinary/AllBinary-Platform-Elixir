@@ -17,6 +17,9 @@ defmodule NullABRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: ABRunnable
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullABRunnable.jnew() end)
@@ -47,21 +50,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullABRun
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullABRunnable.jstatic_instance()})
-    end)
+    NullABRunnable.jstatic_instance()
   end
 
 
   def jm_isRunning(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

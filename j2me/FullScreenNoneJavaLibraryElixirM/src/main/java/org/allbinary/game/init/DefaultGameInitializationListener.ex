@@ -18,6 +18,8 @@ defmodule DefaultGameInitializationListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameInitializedListenerInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onGameInitialized), do: GameInitializedEvent
   def jparam_type(_), do: nil
@@ -54,9 +56,9 @@ defmodule DefaultGameInitializationListener do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :gameInitializedEventHandler, GameInitializedEventHandler.jm_getInstance())
-        JR.call(JR.lget(f, :gameInitializedEventHandler), :jm_removeAllListeners, [])
-        JR.call(JR.lget(f, :gameInitializedEventHandler), :jm_addListenerInterface, [this])
+        l_gameInitializedEventHandler = GameInitializedEventHandler.jm_getInstance()
+        JR.call(l_gameInitializedEventHandler, :jm_removeAllListeners, [])
+        JR.call(l_gameInitializedEventHandler, :jm_addListenerInterface, [this])
     end)
   end
 
@@ -64,9 +66,7 @@ defmodule DefaultGameInitializationListener do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -77,16 +77,15 @@ defmodule DefaultGameInitializationListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameInitializedEvent, p_gameInitializedEvent)
-        JR.lset(f, :ON_GAME_INITIALIZED, "onGameInitialized")
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        l_ON_GAME_INITIALIZED = "onGameInitialized"
+        l_commonStrings = CommonStrings.jm_getInstance()
         try do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), this, JR.lget(f, :ON_GAME_INITIALIZED)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, l_ON_GAME_INITIALIZED])
             JR.jwhile(fn -> !JR.call(JR.get(this, :swtJOGLProcessor), :jm_isHolderCreated, []) end, fn ->
-                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :UPDATE), this, JR.lget(f, :ON_GAME_INITIALIZED)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :UPDATE), this, l_ON_GAME_INITIALIZED])
                 J.Thread.jm_sleep(20)
             end)
-            JR.call(FeatureResourceInitializationUtil.jm_getInstance(), :jm_init, [JR.call(JR.lget(f, :gameInitializedEvent), :jm_getLevel, [])])
+            JR.call(FeatureResourceInitializationUtil.jm_getInstance(), :jm_init, [JR.call(p_gameInitializedEvent, :jm_getLevel, [])])
             if JR.get(this, :firstTime) do
                 JR.put(this, :firstTime, false)
             else
@@ -95,7 +94,7 @@ defmodule DefaultGameInitializationListener do
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.lget(f, :ON_GAME_INITIALIZED), JR.lget(f, :e)])
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, l_ON_GAME_INITIALIZED, JR.lget(f, :e)])
         end
     end)
   end

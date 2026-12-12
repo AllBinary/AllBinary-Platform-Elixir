@@ -17,6 +17,8 @@ defmodule Line do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setP1), do: GPoint
   def jparam_type(:jm_setP2), do: GPoint
   def jparam_type(_), do: nil
@@ -53,33 +55,26 @@ defmodule Line do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :p1, p_p1)
-      JR.lset(f, :p2, p_p2)
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :p1, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
         JR.put(this, :p2, JR.get(this, :p1))
-        JR.call(this, :jm_setP1, [JR.lget(f, :p1)])
-        JR.call(this, :jm_setP2, [JR.lget(f, :p2)])
+        JR.call(this, :jm_setP1, [p_p1])
+        JR.call(this, :jm_setP2, [p_p2])
     end)
   end
 
 
   def jm_getGradient(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (JR.call(this, :jm_getDeltaY, []) / JR.call(this, :jm_getDeltaX, []))})
-    end)
+    _ = this
+    (JR.call(this, :jm_getDeltaY, []) / JR.call(this, :jm_getDeltaX, []))
   end
 
 
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :deltaX, ((JR.call(JR.call(this, :jm_getP1, []), :jm_getX, []) * 1.0) - JR.call(JR.call(this, :jm_getP2, []), :jm_getX, [])))
         JR.put(this, :deltaY, ((JR.call(JR.call(this, :jm_getP1, []), :jm_getY, []) * 1.0) - JR.call(JR.call(this, :jm_getP2, []), :jm_getY, [])))
     end)
@@ -87,52 +82,34 @@ defmodule Line do
 
 
   def jm_getDeltaX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :deltaX)})
-    end)
+    _ = this
+    JR.get(this, :deltaX)
   end
 
 
   def jm_getDeltaY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :deltaY)})
-    end)
+    _ = this
+    JR.get(this, :deltaY)
   end
 
 
   def jm_getP1(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :p1)})
-    end)
+    _ = this
+    JR.get(this, :p1)
   end
 
 
   def jm_getP2(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :p2)})
-    end)
+    _ = this
+    JR.get(this, :p2)
   end
 
 
   def jm_setP1(this, p_p1) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :p1, p_p1)
-        JR.put(this, :p1, JR.lget(f, :p1))
+      _ = nil
+        JR.put(this, :p1, p_p1)
         JR.call(this, :jm_update, [])
     end)
   end
@@ -141,10 +118,8 @@ defmodule Line do
   def jm_setP2(this, p_p2) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :p2, p_p2)
-        JR.put(this, :p2, JR.lget(f, :p2))
+      _ = nil
+        JR.put(this, :p2, p_p2)
         JR.call(this, :jm_update, [])
     end)
   end

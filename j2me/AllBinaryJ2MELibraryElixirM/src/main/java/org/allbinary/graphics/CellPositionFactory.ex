@@ -17,6 +17,9 @@ defmodule CellPositionFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPositionFactory.jnew() end)
@@ -46,11 +49,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CellPositionFactory.jstatic_SINGLETON()})
-    end)
+    CellPositionFactory.jstatic_SINGLETON()
   end
 
 
@@ -74,27 +73,30 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
   def jm_init(this, p_columns, p_rows) when is_integer(p_columns) and is_integer(p_rows) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :columns, p_columns)
-      JR.lset(f, :rows, p_rows)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Init: columns: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :columns)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" rows: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :rows)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :INIT)])
-        JR.put(this, :cellPositionArray, JR.anew_of(JR.lget(f, :columns), fn -> JR.anew(JR.lget(f, :rows), nil) end))
-        JR.put(this, :columns, JR.lget(f, :columns))
-        JR.put(this, :rows, JR.lget(f, :rows))
-        JR.lset(f, :column, 0)
-        JR.jfor(fn -> (JR.lget(f, :column) < JR.lget(f, :columns)) end, fn -> JR.lpostinc(f, :column, 1) end, fn ->
-            JR.lset(f, :row, 0)
-            JR.jfor(fn -> (JR.lget(f, :row) < JR.lget(f, :rows)) end, fn -> JR.lpostinc(f, :row, 1) end, fn ->
-                JR.call(this, :jm_createInstance, [JR.lget(f, :column), JR.lget(f, :row)])
-            end)
-        end)
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Init: columns: "])
+        JR.call(l_stringBuffer, :jm_appendint, [p_columns])
+        JR.call(l_stringBuffer, :jm_append, [" rows: "])
+        JR.call(l_stringBuffer, :jm_appendint, [p_rows])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(l_commonStrings, :INIT)])
+        JR.put(this, :cellPositionArray, JR.anew_of(p_columns, fn -> JR.anew(p_rows, nil) end))
+        JR.put(this, :columns, p_columns)
+        JR.put(this, :rows, p_rows)
+        (jloop_n66460 = fn jloop_n66460, l_column ->
+          if (l_column < p_columns) do
+            (jloop_n66468 = fn jloop_n66468, l_row ->
+              if (l_row < p_rows) do
+                JR.call(this, :jm_createInstance, [l_column, l_row])
+                jloop_n66468.(jloop_n66468, JR.int32(l_row + 1))
+              end
+            end
+            jloop_n66468.(jloop_n66468, 0))
+            jloop_n66460.(jloop_n66460, JR.int32(l_column + 1))
+          end
+        end
+        jloop_n66460.(jloop_n66460, 0))
     end)
   end
 
@@ -104,15 +106,13 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :i_column, p_i_column)
-      JR.lset(f, :i_row, p_i_row)
         try do
-            throw({:jreturn, JR.aget(JR.aget(JR.get(this, :cellPositionArray), JR.lget(f, :i_column)), JR.lget(f, :i_row))})
+            throw({:jreturn, JR.aget(JR.aget(JR.get(this, :cellPositionArray), p_i_column), p_i_row)})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["columns: "]), :jm_appendint, [JR.call(this, :jm_getColumns, [])]), :jm_append, [" rows: "]), :jm_appendint, [JR.call(this, :jm_getRows, [])]), :jm_append, [" col: "]), :jm_appendint, [JR.lget(f, :i_column)]), :jm_append, [" row: "]), :jm_appendint, [JR.lget(f, :i_row)]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["columns: "]), :jm_appendint, [JR.call(this, :jm_getColumns, [])]), :jm_append, [" rows: "]), :jm_appendint, [JR.call(this, :jm_getRows, [])]), :jm_append, [" col: "]), :jm_appendint, [p_i_column]), :jm_append, [" row: "]), :jm_appendint, [p_i_row]), :jm_toString, []), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
             throw({:jreturn, JR.get(this, :NONE)})
         end
     end)
@@ -124,12 +124,10 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :i_column, p_i_column)
-      JR.lset(f, :i_row, p_i_row)
-        JR.lset(f, :cellPositionCanBeNull, JR.aget(JR.aget(JR.get(this, :cellPositionArray), JR.lget(f, :i_column)), JR.lget(f, :i_row)))
+        JR.lset(f, :cellPositionCanBeNull, JR.aget(JR.aget(JR.get(this, :cellPositionArray), p_i_column), p_i_row))
         if (JR.lget(f, :cellPositionCanBeNull) == nil) do
-            JR.lset(f, :cellPositionCanBeNull, CellPosition.jnew(JR.lget(f, :i_column), JR.lget(f, :i_row), JR.get(this, :columns), JR.get(this, :rows)))
-            JR.aset(JR.aget(JR.get(this, :cellPositionArray), JR.lget(f, :i_column)), JR.lget(f, :i_row), JR.lget(f, :cellPositionCanBeNull))
+            JR.lset(f, :cellPositionCanBeNull, CellPosition.jnew(p_i_column, p_i_row, JR.get(this, :columns), JR.get(this, :rows)))
+            JR.aset(JR.aget(JR.get(this, :cellPositionArray), p_i_column), p_i_row, JR.lget(f, :cellPositionCanBeNull))
         end
         throw({:jreturn, JR.lget(f, :cellPositionCanBeNull)})
     end)
@@ -137,22 +135,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> CellPos
 
 
   def jm_getColumns(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :columns)})
-    end)
+    _ = this
+    JR.get(this, :columns)
   end
 
 
   def jm_getRows(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rows)})
-    end)
+    _ = this
+    JR.get(this, :rows)
   end
 end
 

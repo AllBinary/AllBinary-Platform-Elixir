@@ -17,6 +17,9 @@ defmodule BooleanFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFactory.jnew() end)
@@ -59,21 +62,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BooleanFactory.jstatic_instance()})
-    end)
+    BooleanFactory.jstatic_instance()
   end
 
 
   def jm_toStringb(this, p_bool) when is_boolean(p_bool) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bool, p_bool)
-        if JR.lget(f, :bool) do
+      _ = nil
+        if p_bool do
             throw({:jreturn, JR.get(this, :TRUE_STRING)})
         else
             throw({:jreturn, JR.get(this, :FALSE_STRING)})

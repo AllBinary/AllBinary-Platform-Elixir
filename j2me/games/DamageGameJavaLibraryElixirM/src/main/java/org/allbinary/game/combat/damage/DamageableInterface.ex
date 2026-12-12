@@ -18,6 +18,8 @@ defmodule DamageableInterface do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [NamedInterface]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -27,8 +29,6 @@ defmodule DamageableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
       throw({:jexception, JR.exception("AbstractMethodError", "damage")})
     end)
   end
@@ -39,7 +39,6 @@ defmodule DamageableInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :damageType, p_damageType)
       throw({:jexception, JR.exception("AbstractMethodError", "getDamage")})
     end)
   end

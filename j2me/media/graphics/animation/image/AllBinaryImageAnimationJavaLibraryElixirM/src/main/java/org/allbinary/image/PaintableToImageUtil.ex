@@ -17,6 +17,9 @@ defmodule PaintableToImageUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getImage, 3), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PaintableToImageUtil.jnew() end)
@@ -48,15 +51,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Paintable
 
   def jm_getImage(p_paintableInterface, p_width, p_height) when is_integer(p_width) and is_integer(p_height) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :paintableInterface, p_paintableInterface)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-        JR.lset(f, :image, JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(PaintableToImageUtil.jstatic_instance()), JR.lget(f, :width), JR.lget(f, :height)]))
-        JR.lset(f, :graphics, JR.call(JR.lget(f, :image), :jm_getGraphics, []))
-        JR.call(JR.lget(f, :paintableInterface), :jm_paint, [JR.lget(f, :graphics)])
-        throw({:jreturn, JR.lget(f, :image)})
+      _ = nil
+        l_image = JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_get, [JR.class_name(PaintableToImageUtil.jstatic_instance()), p_width, p_height])
+        l_graphics = JR.call(l_image, :jm_getGraphics, [])
+        JR.call(p_paintableInterface, :jm_paint, [l_graphics])
+        throw({:jreturn, l_image})
     end)
   end
 end

@@ -17,6 +17,9 @@ defmodule AnimationFactorySpriteScaleUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AnimationFactorySpriteScaleUtil.jnew() end)
@@ -57,11 +60,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnimationFactorySpriteScaleUtil.jstatic_instance()})
-    end)
+    AnimationFactorySpriteScaleUtil.jstatic_instance()
   end
 
 
@@ -70,43 +69,38 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Animation
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :scaleWidth, p_scaleWidth)
-      JR.lset(f, :scaleHeight, p_scaleHeight)
-        JR.lset(f, :spriteFactory, SpriteFactory.jm_getInstance())
+        l_spriteFactory = SpriteFactory.jm_getInstance()
         JR.lset(f, :sprite, nil)
         JR.lset(f, :scaledImage, nil)
-        if ((JR.lget(f, :scaleWidth) != 0) && (JR.lget(f, :scaleHeight) != 0)) do
-            JR.lset(f, :scaleX, (((JR.lget(f, :scaleWidth) * 1.0)) / ((JR.lget(f, :width) * 1.0))))
-            JR.lset(f, :scaleY, (((JR.lget(f, :scaleHeight) * 1.0)) / ((JR.lget(f, :height) * 1.0))))
+        if ((p_scaleWidth != 0) && (p_scaleHeight != 0)) do
+            JR.lset(f, :scaleX, (((p_scaleWidth * 1.0)) / ((p_width * 1.0))))
+            JR.lset(f, :scaleY, (((p_scaleHeight * 1.0)) / ((p_height * 1.0))))
             if ((((JR.lget(f, :scaleX) == 1.0) && (JR.lget(f, :scaleY) == 1.0))) || (((JR.lget(f, :scaleX) == 0.0) || (JR.lget(f, :scaleY) == 0.0)))) do
-                JR.lset(f, :scaledImage, JR.call(JR.get(this, :openGLUtil), :jm_addImage, [JR.lget(f, :image)]))
-                JR.lset(f, :sprite, JR.call(JR.lget(f, :spriteFactory), :jm_createSprite, [JR.lget(f, :scaledImage), JR.lget(f, :width), JR.lget(f, :height)]))
+                JR.lset(f, :scaledImage, JR.call(JR.get(this, :openGLUtil), :jm_addImage, [p_image]))
+                JR.lset(f, :sprite, JR.call(l_spriteFactory, :jm_createSprite, [JR.lget(f, :scaledImage), p_width, p_height]))
             else
-                if JR.call(JR.get(this, :openGLESImageExclusionUtil), :jm_isCustomScaling, [JR.lget(f, :image)]) do
-                    JR.lset(f, :width2, JR.call(JR.get(this, :j2seMath), :jm_round, [(((JR.lget(f, :scaleWidth)) * 1.0) - 0.5)]))
-                    JR.lset(f, :height2, JR.call(JR.get(this, :j2seMath), :jm_round, [(((JR.lget(f, :scaleHeight)) * 1.0) - 0.5)]))
-                    JR.lset(f, :multiplesOf16Width, div(JR.lget(f, :width2), 16))
-                    JR.lset(f, :by16Width, JR.int32(JR.lget(f, :multiplesOf16Width) * 16))
-                    JR.lset(f, :scaleX, (((JR.lget(f, :by16Width) * 1.0)) / (JR.lget(f, :width) * 1.0)))
-                    JR.lset(f, :multiplesOf16Height, div(JR.lget(f, :height2), 16))
-                    JR.lset(f, :by16Height, JR.int32(JR.lget(f, :multiplesOf16Height) * 16))
-                    JR.lset(f, :scaleY, (((JR.lget(f, :by16Height) * 1.0)) / (JR.lget(f, :height) * 1.0)))
-                    if (JR.lget(f, :scaleWidth) < JR.lget(f, :width)) do
+                if JR.call(JR.get(this, :openGLESImageExclusionUtil), :jm_isCustomScaling, [p_image]) do
+                    l_width2 = JR.call(JR.get(this, :j2seMath), :jm_round, [(((p_scaleWidth) * 1.0) - 0.5)])
+                    l_height2 = JR.call(JR.get(this, :j2seMath), :jm_round, [(((p_scaleHeight) * 1.0) - 0.5)])
+                    l_multiplesOf16Width = div(l_width2, 16)
+                    l_by16Width = JR.int32(l_multiplesOf16Width * 16)
+                    JR.lset(f, :scaleX, (((l_by16Width * 1.0)) / (p_width * 1.0)))
+                    l_multiplesOf16Height = div(l_height2, 16)
+                    l_by16Height = JR.int32(l_multiplesOf16Height * 16)
+                    JR.lset(f, :scaleY, (((l_by16Height * 1.0)) / (p_height * 1.0)))
+                    if (p_scaleWidth < p_width) do
                         JR.lset(f, :scaleX, (JR.lget(f, :scaleX) * 2.35))
                     end
-                    if (JR.lget(f, :scaleHeight) < JR.lget(f, :height)) do
+                    if (p_scaleHeight < p_height) do
                         JR.lset(f, :scaleY, (JR.lget(f, :scaleY) * 2.35))
                     end
                 end
-                JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageScaleUtil), :jm_createImage2, [JR.get(this, :imageCache), JR.lget(f, :image), JR.lget(f, :scaleX), 1.0, JR.lget(f, :scaleY), 1.0, true]))
-                JR.lset(f, :sprite, JR.call(JR.lget(f, :spriteFactory), :jm_createSprite, [JR.lget(f, :scaledImage), JR.int32(JR.d2i((((JR.lget(f, :width) * 1.0) * JR.lget(f, :scaleX))))), JR.int32(JR.d2i((((JR.lget(f, :height) * 1.0) * JR.lget(f, :scaleY)))))]))
+                JR.lset(f, :scaledImage, JR.call(JR.get(this, :imageScaleUtil), :jm_createImage2, [JR.get(this, :imageCache), p_image, JR.lget(f, :scaleX), 1.0, JR.lget(f, :scaleY), 1.0, true]))
+                JR.lset(f, :sprite, JR.call(l_spriteFactory, :jm_createSprite, [JR.lget(f, :scaledImage), JR.int32(JR.d2i((((p_width * 1.0) * JR.lget(f, :scaleX))))), JR.int32(JR.d2i((((p_height * 1.0) * JR.lget(f, :scaleY)))))]))
             end
         else
-            JR.lset(f, :scaledImage, JR.call(JR.get(this, :openGLUtil), :jm_addImage, [JR.lget(f, :image)]))
-            JR.lset(f, :sprite, JR.call(JR.lget(f, :spriteFactory), :jm_createSprite, [JR.lget(f, :scaledImage), JR.lget(f, :width), JR.lget(f, :height)]))
+            JR.lset(f, :scaledImage, JR.call(JR.get(this, :openGLUtil), :jm_addImage, [p_image]))
+            JR.lset(f, :sprite, JR.call(l_spriteFactory, :jm_createSprite, [JR.lget(f, :scaledImage), p_width, p_height]))
         end
         throw({:jreturn, JR.lget(f, :sprite)})
     end)

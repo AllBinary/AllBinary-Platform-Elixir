@@ -54,12 +54,8 @@ defmodule TrackingEventFactory do
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TrackingEvent.jnew(TrackingEventHandler.jm_getInstance())})
-    end)
+    _ = this
+    TrackingEvent.jnew(TrackingEventHandler.jm_getInstance())
   end
 end
 

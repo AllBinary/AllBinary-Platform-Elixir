@@ -17,6 +17,8 @@ defmodule TimedVectorAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: VectorAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -45,10 +47,7 @@ defmodule TimedVectorAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :currentPoints, p_currentPoints)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        VectorAnimation.jinit(this, JR.lget(f, :currentPoints), JR.lget(f, :basicColor), JR.lget(f, :animationBehavior))
+        VectorAnimation.jinit(this, p_currentPoints, p_basicColor, p_animationBehavior)
         TimedVectorAnimation.jinitfields(this)
     end)
   end
@@ -57,8 +56,7 @@ defmodule TimedVectorAnimation do
   def jm_nextFrame(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.get(this, :timeElapsedHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
             JR.scall(VectorAnimation, :jm_nextFrame, [this])
         end

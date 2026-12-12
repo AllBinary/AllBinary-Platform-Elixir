@@ -5,6 +5,8 @@ defmodule Collision2DProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: CollisionProcessor
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -35,11 +37,8 @@ defmodule Collision2DProcessor do
   def jm_isCollision(this, p_myLayer, p_myLayer2) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :myLayer, p_myLayer)
-      JR.lset(f, :myLayer2, p_myLayer2)
-        if ((((JR.call(JR.lget(f, :myLayer2), :jm_getXP, []) >= JR.call(JR.lget(f, :myLayer), :jm_getX2, [])) || (JR.call(JR.lget(f, :myLayer2), :jm_getYP, []) >= JR.call(JR.lget(f, :myLayer), :jm_getY2, []))) || (JR.call(JR.lget(f, :myLayer2), :jm_getX2, []) <= JR.call(JR.lget(f, :myLayer), :jm_getXP, []))) || (JR.call(JR.lget(f, :myLayer2), :jm_getY2, []) <= JR.call(JR.lget(f, :myLayer), :jm_getYP, []))) do
+      _ = nil
+        if ((((JR.call(p_myLayer2, :jm_getXP, []) >= JR.call(p_myLayer, :jm_getX2, [])) || (JR.call(p_myLayer2, :jm_getYP, []) >= JR.call(p_myLayer, :jm_getY2, []))) || (JR.call(p_myLayer2, :jm_getX2, []) <= JR.call(p_myLayer, :jm_getXP, []))) || (JR.call(p_myLayer2, :jm_getY2, []) <= JR.call(p_myLayer, :jm_getYP, []))) do
             throw({:jreturn, false})
         else
             throw({:jreturn, true})

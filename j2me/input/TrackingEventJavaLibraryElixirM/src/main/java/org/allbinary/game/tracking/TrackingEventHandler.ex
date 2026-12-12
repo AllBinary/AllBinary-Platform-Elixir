@@ -39,11 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrackingE
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TrackingEventHandler.jstatic_instance()})
-    end)
+    TrackingEventHandler.jstatic_instance()
   end
 
 
@@ -67,12 +63,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TrackingE
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :trackingEventListenerInterface, JR.lget(f, :eventListenerInterface))
-        JR.call(JR.lget(f, :trackingEventListenerInterface), :jm_onMovement, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_trackingEventListenerInterface = p_eventListenerInterface
+        JR.call(l_trackingEventListenerInterface, :jm_onMovement, [p_eventObject])
     end)
   end
 end

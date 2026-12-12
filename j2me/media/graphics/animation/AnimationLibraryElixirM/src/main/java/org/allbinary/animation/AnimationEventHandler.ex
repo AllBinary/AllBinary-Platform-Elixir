@@ -17,6 +17,9 @@ defmodule AnimationEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicEventHandler
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_eventHandler(), do: JR.static_get(__MODULE__, :eventHandler, fn -> AnimationEventHandler.jnew() end)
@@ -53,11 +56,7 @@ def jstatic_eventHandler(), do: JR.static_get(__MODULE__, :eventHandler, fn -> A
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AnimationEventHandler.jstatic_eventHandler()})
-    end)
+    AnimationEventHandler.jstatic_eventHandler()
   end
 end
 

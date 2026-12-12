@@ -18,6 +18,9 @@ defmodule NoCompleteMotionGestureInputEventListener do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [CompleteMotionGestureInputEventListenerInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_onEvent), do: AllBinaryEventObject
   def jparam_type(:jm_onCompleteMotionGestureInputEvent), do: CompleteMotionGestureInputEvent
   def jparam_type(_), do: nil
@@ -58,9 +61,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoComplet
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -69,20 +70,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NoComplet
   def jm_onCompleteMotionGestureInputEvent(this, p_completeMotionGestureInputEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :completeMotionGestureInputEvent, p_completeMotionGestureInputEvent)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NoCompleteMotionGestureInputEventListener.jstatic_instance()})
-    end)
+    NoCompleteMotionGestureInputEventListener.jstatic_instance()
   end
 end
 

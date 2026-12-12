@@ -17,6 +17,8 @@ defmodule AdjustedRightToLeftImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: RightToLeftImageAnimation
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -47,13 +49,9 @@ defmodule AdjustedRightToLeftImageAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        RightToLeftImageAnimation.jinit(this, JR.lget(f, :image), JR.lget(f, :animationBehavior))
+        RightToLeftImageAnimation.jinit(this, p_image, p_animationBehavior)
         AdjustedRightToLeftImageAnimation.jinitfields(this)
-        JR.call(this, :jm_init, [JR.lget(f, :dx), JR.lget(f, :dy)])
+        JR.call(this, :jm_init, [p_dx, p_dy])
     end)
   end
 
@@ -61,12 +59,9 @@ defmodule AdjustedRightToLeftImageAnimation do
   def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.put(this, :dx, JR.lget(f, :dx))
-        JR.put(this, :dy, JR.lget(f, :dy))
+      _ = nil
+        JR.put(this, :dx, p_dx)
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -76,12 +71,8 @@ defmodule AdjustedRightToLeftImageAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.scall(RightToLeftImageAnimation, :jm_paintXY, [this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy))])
+      _ = nil
+        JR.scall(RightToLeftImageAnimation, :jm_paintXY, [this, p_graphics, JR.int32(p_x + JR.get(this, :dx)), JR.int32(p_y + JR.get(this, :dy))])
     end)
   end
 

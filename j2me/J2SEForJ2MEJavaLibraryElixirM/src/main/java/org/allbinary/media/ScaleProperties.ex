@@ -17,6 +17,8 @@ defmodule ScaleProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScaleProperties.jnew() end)
@@ -59,8 +61,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ScaleProp
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)]), :jm_appendboolean, [JR.get(this, :shouldScale)]), :jm_append, ["scaleX: "]), :jm_appendfloat, [JR.get(this, :scaleX)]), :jm_append, ["scaleY: "]), :jm_appendfloat, [JR.get(this, :scaleY)]), :jm_append, ["scaleWidth: "]), :jm_appendint, [JR.get(this, :scaleWidth)]), :jm_append, ["scaleHeight: "]), :jm_appendint, [JR.get(this, :scaleHeight)]), :jm_toString, [])})
     end)
   end

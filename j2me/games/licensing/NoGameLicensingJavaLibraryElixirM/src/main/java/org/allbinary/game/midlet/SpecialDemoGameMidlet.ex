@@ -17,6 +17,8 @@ defmodule SpecialDemoGameMidlet do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: DemoGameMidlet
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -43,11 +45,7 @@ defmodule SpecialDemoGameMidlet do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :clientInformationFactory, p_clientInformationFactory)
-      JR.lset(f, :licenseLoadingType, p_licenseLoadingType)
-      JR.lset(f, :demoSetupFactory, p_demoSetupFactory)
-      JR.lset(f, :licenseCheckRunnableFactory, p_licenseCheckRunnableFactory)
-        DemoGameMidlet.jinit(this, JR.lget(f, :clientInformationFactory))
+        DemoGameMidlet.jinit(this, p_clientInformationFactory)
         SpecialDemoGameMidlet.jinitfields(this)
     end)
   end
@@ -56,8 +54,7 @@ defmodule SpecialDemoGameMidlet do
   def jm_initView(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -66,8 +63,7 @@ defmodule SpecialDemoGameMidlet do
   def jm_preInit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(LicenseServerInitFileUtil.jnew(), :jm_init, [])
     end)
   end

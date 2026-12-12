@@ -18,11 +18,14 @@ defmodule AbFileSystem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isDirectoryOrFile), do: String
   def jparam_type(:jm_isDirectory), do: String
   def jparam_type(:jm_getFilesAsStringArrayForPath), do: String
   def jparam_type(:jm_readAsString), do: String
-  def jparam_type(:jm_close), do: Any
+  def jparam_type(:jm_close), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSystem.jnew() end)
@@ -57,46 +60,33 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AbFileSystem.jstatic_instance()})
-    end)
+    AbFileSystem.jstatic_instance()
   end
 
 
   def jm_isDirectoryOrFile(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        JR.lset(f, :file, J.File.jnew(JR.lget(f, :path)))
-        throw({:jreturn, (JR.call(JR.lget(f, :file), :jm_isDirectory, []) || JR.call(JR.lget(f, :file), :jm_isFile, []))})
+      _ = nil
+        l_file = J.File.jnew(p_path)
+        throw({:jreturn, (JR.call(l_file, :jm_isDirectory, []) || JR.call(l_file, :jm_isFile, []))})
     end)
   end
 
 
   def jm_isDirectory(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-        throw({:jreturn, JR.call(J.File.jnew(JR.lget(f, :path)), :jm_isDirectory, [])})
-    end)
+    _ = this
+    JR.call(J.File.jnew(p_path), :jm_isDirectory, [])
   end
 
 
   def jm_getFilesAsStringArrayForPath(this, p_currentDirPath) when (is_binary(p_currentDirPath) or is_nil(p_currentDirPath)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentDirPath, p_currentDirPath)
-        JR.lset(f, :file, J.File.jnew(JR.lget(f, :currentDirPath)))
-        if JR.call(JR.lget(f, :file), :jm_exists, []) do
-            throw({:jreturn, JR.call(JR.lget(f, :file), :jm_list, [])})
+      _ = nil
+        l_file = J.File.jnew(p_currentDirPath)
+        if JR.call(l_file, :jm_exists, []) do
+            throw({:jreturn, JR.call(l_file, :jm_list, [])})
         else
             throw({:jreturn, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, [])})
         end
@@ -107,11 +97,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
   def jm_readAsString(this, p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :fileName, p_fileName)
-        JR.lset(f, :bytes, JR.anew(1000000, 0, "B"))
-        throw({:jreturn, JR.call(this, :jm_readAsString, [JR.lget(f, :fileName), JR.lget(f, :bytes)])})
+      _ = nil
+        l_bytes = JR.anew(1000000, 0, "B")
+        throw({:jreturn, JR.call(this, :jm_readAsString, [p_fileName, l_bytes])})
     end)
   end
 
@@ -121,15 +109,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :fileName, p_fileName)
-      JR.lset(f, :bytes, p_bytes)
         JR.lset(f, :closeable, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
         try do
-            JR.lset(f, :idFile, FileInputStream.jnew(JR.lget(f, :fileName)))
-            JR.lset(f, :closeable, JR.lget(f, :idFile))
-            JR.lset(f, :size, JR.call(JR.lget(f, :idFile), :jm_read, [JR.lget(f, :bytes)]))
-            if (JR.lget(f, :size) > 0) do
-                throw({:jreturn, JR.from_chars(JR.lget(f, :bytes), 0, JR.lget(f, :size))})
+            l_idFile = FileInputStream.jnew(p_fileName)
+            JR.lset(f, :closeable, l_idFile)
+            l_size = JR.call(l_idFile, :jm_read, [p_bytes])
+            if (l_size > 0) do
+                throw({:jreturn, JR.from_chars(p_bytes, 0, l_size)})
             end
         catch
             {:jexception, jexception} ->
@@ -148,11 +134,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :closeable, p_closeable)
         try do
-            if (JR.lget(f, :closeable) != nil) do
-                JR.lset(f, :inputStream, (JR.lget(f, :closeable)))
-                JR.call(JR.lget(f, :inputStream), :jm_close, [])
+            if (p_closeable != nil) do
+                l_inputStream = (p_closeable)
+                JR.call(l_inputStream, :jm_close, [])
             end
             throw({:jreturn, true})
         catch

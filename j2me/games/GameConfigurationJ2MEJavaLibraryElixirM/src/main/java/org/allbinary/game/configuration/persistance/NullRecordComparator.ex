@@ -18,6 +18,8 @@ defmodule NullRecordComparator do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [RecordComparator]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_NULL_RECORD_COMPARATOR(), do: JR.static_get(__MODULE__, :NULL_RECORD_COMPARATOR, fn -> NullRecordComparator.jnew() end)
@@ -48,14 +50,8 @@ def jstatic_NULL_RECORD_COMPARATOR(), do: JR.static_get(__MODULE__, :NULL_RECORD
 
 
   def jm_compare(this, p_rec1, p_rec2) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rec1, p_rec1)
-      JR.lset(f, :rec2, p_rec2)
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

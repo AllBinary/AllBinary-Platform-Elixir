@@ -17,6 +17,9 @@ defmodule TouchScreenFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchScreenFactory.jnew() end)
@@ -59,52 +62,34 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> TouchSc
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TouchScreenFactory.jstatic_SINGLETON()})
-    end)
+    TouchScreenFactory.jstatic_SINGLETON()
   end
 
 
   def jm_isMultiTouch(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :multiTouch)})
-    end)
+    _ = this
+    JR.get(this, :multiTouch)
   end
 
 
   def jm_setTouch(this, p_touch) when is_boolean(p_touch) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :touch, p_touch)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isTouch(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :touch)})
-    end)
+    _ = this
+    JR.get(this, :touch)
   end
 
 
   def jm_getTouchScreenType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :touchScreenType)})
-    end)
+    _ = this
+    JR.get(this, :touchScreenType)
   end
 end
 

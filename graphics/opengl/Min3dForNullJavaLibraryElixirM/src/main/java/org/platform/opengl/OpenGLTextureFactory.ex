@@ -29,11 +29,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLTex
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OpenGLTextureFactory.jstatic_instance()})
-    end)
+    OpenGLTextureFactory.jstatic_instance()
   end
 
 
@@ -57,14 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLTex
   def jm_load(this, p_gl, p_target, p_level, p_image, p_border, p_flip) when is_integer(p_target) and is_integer(p_level) and is_integer(p_border) and is_boolean(p_flip) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :level, p_level)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :border, p_border)
-      JR.lset(f, :flip, p_flip)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

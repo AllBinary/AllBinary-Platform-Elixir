@@ -6,6 +6,8 @@ defmodule GL11Ext do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL]
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_glDrawTexfvOES), do: FloatBuffer
   def jparam_type(:jm_glDrawTexivOES), do: IntBuffer
   def jparam_type(:jm_glDrawTexsvOES), do: ShortBuffer
@@ -51,10 +53,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :target, p_target)
-      JR.lset(f, :pname, p_pname)
-      JR.lset(f, :param, p_param)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glTexParameterfv")})
     end)
   end
@@ -65,7 +63,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :matrixpaletteindex, p_matrixpaletteindex)
       throw({:jexception, JR.exception("AbstractMethodError", "glCurrentPaletteMatrixOES")})
     end)
   end
@@ -76,11 +73,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexfOES")})
     end)
   end
@@ -91,8 +83,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexfvOES")})
     end)
   end
@@ -103,7 +93,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexfvOES")})
     end)
   end
@@ -114,11 +103,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexiOES")})
     end)
   end
@@ -129,8 +113,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexivOES")})
     end)
   end
@@ -141,7 +123,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexivOES")})
     end)
   end
@@ -152,11 +133,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexsOES")})
     end)
   end
@@ -167,8 +143,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexsvOES")})
     end)
   end
@@ -179,7 +153,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexsvOES")})
     end)
   end
@@ -190,11 +163,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :z, p_z)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexxOES")})
     end)
   end
@@ -205,8 +173,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexxvOES")})
     end)
   end
@@ -217,7 +183,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :coords, p_coords)
       throw({:jexception, JR.exception("AbstractMethodError", "glDrawTexxvOES")})
     end)
   end
@@ -228,7 +193,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cap, p_cap)
       throw({:jexception, JR.exception("AbstractMethodError", "glEnable")})
     end)
   end
@@ -239,7 +203,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :array, p_array)
       throw({:jexception, JR.exception("AbstractMethodError", "glEnableClientState")})
     end)
   end
@@ -260,10 +223,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glMatrixIndexPointerOES")})
     end)
   end
@@ -273,10 +232,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :pointer, p_pointer)
       throw({:jexception, JR.exception("AbstractMethodError", "glMatrixIndexPointerOES")})
     end)
   end
@@ -288,10 +243,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :offset, p_offset)
       throw({:jexception, JR.exception("AbstractMethodError", "glWeightPointerOES")})
     end)
   end
@@ -301,10 +252,6 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :size, p_size)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :stride, p_stride)
-      JR.lset(f, :pointer, p_pointer)
       throw({:jexception, JR.exception("AbstractMethodError", "glWeightPointerOES")})
     end)
   end

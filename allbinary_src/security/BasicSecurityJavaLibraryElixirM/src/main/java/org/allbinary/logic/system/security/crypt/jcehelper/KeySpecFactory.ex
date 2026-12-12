@@ -17,6 +17,9 @@ defmodule KeySpecFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFactory.jnew() end)
@@ -42,11 +45,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, KeySpecFactory.jstatic_instance()})
-    end)
+    KeySpecFactory.jstatic_instance()
   end
 
 
@@ -72,15 +71,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :algorithm, p_algorithm)
-      JR.lset(f, :keyData, p_keyData)
         try do
-            JR.lset(f, :tsUtil, TsUtil.jm_getInstance())
-            if (JR.call(JR.lget(f, :tsUtil), :jm_compareTo, [JR.lget(f, :algorithm), JR.get(this, :DES)]) == 0) do
-                throw({:jreturn, DESKeySpec.jnew(JR.lget(f, :keyData))})
+            l_tsUtil = TsUtil.jm_getInstance()
+            if (JR.call(l_tsUtil, :jm_compareTo, [p_algorithm, JR.get(this, :DES)]) == 0) do
+                throw({:jreturn, DESKeySpec.jnew(p_keyData)})
             else
-                if (JR.call(JR.lget(f, :tsUtil), :jm_compareTo, [JR.lget(f, :algorithm), JR.get(this, :DESEDE)]) == 0) do
-                throw({:jreturn, DESedeKeySpec.jnew(JR.lget(f, :keyData))})
+                if (JR.call(l_tsUtil, :jm_compareTo, [p_algorithm, JR.get(this, :DESEDE)]) == 0) do
+                throw({:jreturn, DESedeKeySpec.jnew(p_keyData)})
             else
                 throw({:jexception, JR.exception("RuntimeException", "")})
             end
@@ -88,8 +85,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e))
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e))
             throw({:jexception, JR.exception("RuntimeException", "")})
         end
     end)

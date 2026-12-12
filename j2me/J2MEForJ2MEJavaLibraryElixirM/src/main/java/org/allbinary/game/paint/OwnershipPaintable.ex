@@ -19,6 +19,9 @@ defmodule OwnershipPaintable do
 
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(:jm_setBasicColorP), do: BasicColor
   def jparam_type(:jm_paint), do: Graphics
@@ -57,11 +60,7 @@ defmodule OwnershipPaintable do
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, OwnershipPaintable.jnew()})
-    end)
+    OwnershipPaintable.jnew()
   end
 
 
@@ -85,12 +84,10 @@ defmodule OwnershipPaintable do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :COPYRIGHT_Y, (2 * JR.call(JR.lget(f, :font), :jm_getHeight, [])))
-        JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :COPYRIGHT)]), 1)))
+      _ = nil
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :COPYRIGHT_Y, (2 * JR.call(l_font, :jm_getHeight, [])))
+        JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.get(this, :COPYRIGHT)]), 1)))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
@@ -99,36 +96,28 @@ defmodule OwnershipPaintable do
   def jm_setBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
-        JR.put(this, :basicColor, JR.lget(f, :basicColor))
-        JR.put(this, :color, JR.call(JR.lget(f, :basicColor), :jm_intValue, []))
+      _ = nil
+        JR.put(this, :basicColor, p_basicColor)
+        JR.put(this, :color, JR.call(p_basicColor, :jm_intValue, []))
     end)
   end
 
 
   def jm_getBasicColorP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicColor)})
-    end)
+    _ = this
+    JR.get(this, :basicColor)
   end
 
 
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :myFontProcessor), :jm_process, [JR.lget(f, :graphics)])
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :color)])
-        JR.lset(f, :halfWidth, JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []))
-        JR.lset(f, :height, JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []))
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :COPYRIGHT), JR.int32(JR.lget(f, :halfWidth) - JR.get(this, :beginWidth)), JR.int32(JR.lget(f, :height) - JR.get(this, :COPYRIGHT_Y)), JR.get(this, :anchor)])
+      _ = nil
+        JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :color)])
+        l_halfWidth = JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, [])
+        l_height = JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, [])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :COPYRIGHT), JR.int32(l_halfWidth - JR.get(this, :beginWidth)), JR.int32(l_height - JR.get(this, :COPYRIGHT_Y)), JR.get(this, :anchor)])
     end)
   end
 end

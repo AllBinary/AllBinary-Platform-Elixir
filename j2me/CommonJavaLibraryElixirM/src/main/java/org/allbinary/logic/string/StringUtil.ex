@@ -17,8 +17,11 @@ defmodule StringUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_getNonNull), do: String
-  def jparam_type(:jm_toString), do: Any
+  def jparam_type(:jm_toString), do: JObject
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUtil.jnew() end)
@@ -39,7 +42,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUti
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :INIT_STRING, "")
+        JR.put(this, :INIT_STRING, JR.new_string(""))
         JR.put(this, :NULL_STRING, "null")
         JR.put(this, :EMPTY_STRING, "")
         JR.put(this, :ONE_EMPTY_STRING_ARRAY, JR.afrom([JR.get(this, :EMPTY_STRING)]))
@@ -50,11 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUti
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, StringUtil.jstatic_instance()})
-    end)
+    StringUtil.jstatic_instance()
   end
 
 
@@ -76,23 +75,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUti
 
 
   def jm_getNonNull(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-        throw({:jreturn, JR.lget(f, :string)})
-    end)
+    _ = this
+    p_string
   end
 
 
   def jm_getArrayInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :stringArray)})
-    end)
+    _ = this
+    JR.get(this, :stringArray)
   end
 
 
@@ -101,16 +91,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUti
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :string, p_string)
-      JR.lset(f, :aChar, p_aChar)
         JR.lset(f, :count, 0)
-        JR.lset(f, :size, byte_size(JR.lget(f, :string)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if (JR.char_at(JR.lget(f, :string), JR.lget(f, :index)) == JR.lget(f, :aChar)) do
+        l_size = JR.string_length(p_string)
+        (jloop_n66400 = fn jloop_n66400, l_index ->
+          if (l_index < l_size) do
+            if (JR.char_at(p_string, l_index) == p_aChar) do
                 JR.lpostinc(f, :count, 1)
             end
-        end)
+            jloop_n66400.(jloop_n66400, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66400.(jloop_n66400, 0))
         throw({:jreturn, JR.lget(f, :count)})
     end)
   end
@@ -119,11 +110,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringUti
   def jm_toString(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        if (JR.lget(f, :anyType) != nil) do
-            throw({:jreturn, JR.call(JR.lget(f, :anyType), :jm_toString, [])})
+      _ = nil
+        if (p_anyType != nil) do
+            throw({:jreturn, JR.call(p_anyType, :jm_toString, [])})
         else
             throw({:jreturn, JR.get(this, :NULL_STRING)})
         end

@@ -54,26 +54,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DisposalU
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DisposalUtil.jstatic_instance()})
-    end)
+    DisposalUtil.jstatic_instance()
   end
 
 
   def jm_disposeImage(this, p_image) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        if (JR.lget(f, :image) == nil) do
+      _ = nil
+        if (p_image == nil) do
             throw({:jreturn, nil})
         end
-        if JR.call(JR.lget(f, :image), :jm_isMutable, []) do
-            JR.lset(f, :mutableImage, JR.lget(f, :image))
-            JR.call(this, :jm_disposeResource, [JR.call(JR.lget(f, :mutableImage), :jm_getImage, [])])
+        if JR.call(p_image, :jm_isMutable, []) do
+            l_mutableImage = p_image
+            JR.call(this, :jm_disposeResource, [JR.call(l_mutableImage, :jm_getImage, [])])
         else
             nil
         end
@@ -84,12 +78,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DisposalU
   def jm_disposeResource(this, p_resource) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-        if !JR.call(JR.lget(f, :resource), :jm_isDisposed, []) do
+      _ = nil
+        if !JR.call(p_resource, :jm_isDisposed, []) do
             IO.puts(JR.str(JR.get(JR.get(this, :commonStrings), :CLOSE)))
-            JR.call(JR.lget(f, :resource), :jm_dispose, [])
+            JR.call(p_resource, :jm_dispose, [])
         end
     end)
   end

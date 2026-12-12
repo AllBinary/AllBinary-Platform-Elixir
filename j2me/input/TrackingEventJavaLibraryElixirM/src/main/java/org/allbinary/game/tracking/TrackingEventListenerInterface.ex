@@ -30,7 +30,6 @@ defmodule TrackingEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :trackingEvent, p_trackingEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onMovement")})
     end)
   end

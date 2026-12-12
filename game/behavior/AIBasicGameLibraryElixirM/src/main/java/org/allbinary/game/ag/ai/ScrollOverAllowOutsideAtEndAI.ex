@@ -17,6 +17,8 @@ defmodule ScrollOverAllowOutsideAtEndAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
@@ -44,9 +46,7 @@ defmodule ScrollOverAllowOutsideAtEndAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         ScrollOverAllowOutsideAtEndAI.jinitfields(this)
     end)
   end
@@ -55,26 +55,24 @@ defmodule ScrollOverAllowOutsideAtEndAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :x, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []))
-        JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []))
-        JR.lset(f, :width, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getWidth, []))
-        JR.lset(f, :height, JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        if (JR.lget(f, :x) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [-JR.lget(f, :width), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+      _ = nil
+        l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        l_x = JR.call(l_ownerLayerInterface, :jm_getXP, [])
+        l_y = JR.call(l_ownerLayerInterface, :jm_getYP, [])
+        l_width = JR.call(l_ownerLayerInterface, :jm_getWidth, [])
+        l_height = JR.call(l_ownerLayerInterface, :jm_getHeight, [])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        if (l_x > JR.call(l_displayInfo, :jm_getLastWidth, [])) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [-l_width, l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (JR.lget(f, :y) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), -JR.lget(f, :height), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+        if (l_y > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, -l_height, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (JR.lget(f, :x) < -JR.lget(f, :width)) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.add(JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []), JR.lget(f, :width)), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+        if (l_x < -l_width) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.add(JR.call(l_displayInfo, :jm_getLastWidth, []), l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (JR.lget(f, :y) < -JR.lget(f, :height)) do
-            JR.call(JR.lget(f, :ownerLayerInterface), :jm_setPosition, [JR.lget(f, :x), JR.add(JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []), JR.lget(f, :height)), JR.call(JR.lget(f, :ownerLayerInterface), :jm_getZP, [])])
+        if (l_y < -l_height) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.add(JR.call(l_displayInfo, :jm_getLastHeight, []), l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
     end)
   end

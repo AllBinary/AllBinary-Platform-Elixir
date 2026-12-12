@@ -17,6 +17,8 @@ defmodule CenterStaticViewPositionFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -53,11 +55,9 @@ defmodule CenterStaticViewPositionFactory do
   def jm_getInstance(this, p_z) when is_integer(p_z) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :z, p_z)
-        JR.lset(f, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        throw({:jreturn, StaticViewPosition.jnew((Bitwise.bsr(JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastWidth, []), 1)), (Bitwise.bsr(JR.call(JR.lget(f, :displayInfoSingleton), :jm_getLastHeight, []), 1)), JR.lget(f, :z))})
+      _ = nil
+        l_displayInfoSingleton = DisplayInfoSingleton.jm_getInstance()
+        throw({:jreturn, StaticViewPosition.jnew((Bitwise.bsr(JR.call(l_displayInfoSingleton, :jm_getLastWidth, []), 1)), (Bitwise.bsr(JR.call(l_displayInfoSingleton, :jm_getLastHeight, []), 1)), p_z)})
     end)
   end
 end

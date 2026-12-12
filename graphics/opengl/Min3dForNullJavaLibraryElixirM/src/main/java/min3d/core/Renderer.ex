@@ -29,8 +29,6 @@ defmodule Renderer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :config, p_config)
       throw({:jexception, JR.exception("AbstractMethodError", "onSurfaceCreated")})
     end)
   end
@@ -41,9 +39,6 @@ defmodule Renderer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
       throw({:jexception, JR.exception("AbstractMethodError", "onSurfaceChanged")})
     end)
   end
@@ -54,7 +49,6 @@ defmodule Renderer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :gl, p_gl)
       throw({:jexception, JR.exception("AbstractMethodError", "onDrawFrame")})
     end)
   end

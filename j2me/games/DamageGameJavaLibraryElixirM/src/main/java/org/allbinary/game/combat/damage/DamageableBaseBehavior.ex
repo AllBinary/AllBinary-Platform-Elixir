@@ -18,6 +18,9 @@ defmodule DamageableBaseBehavior do
 
   def jsuper(), do: JObject
   def jinterfaces(), do: [DamageableInterface]
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> DamageableBaseBehavior.jnew() end)
@@ -48,44 +51,28 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Damageabl
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, DamageableBaseBehavior.jstatic_instance()})
-    end)
+    DamageableBaseBehavior.jstatic_instance()
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 
 
   def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damageType, p_damageType)
-        throw({:jreturn, 6000})
-    end)
+    _ = this
+    6000
   end
 end
 

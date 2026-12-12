@@ -17,6 +17,8 @@ defmodule CompositeGroup do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_add), do: GameGroup
   def jparam_type(:jm_isInGroup), do: GameGroup
   def jparam_type(_), do: nil
@@ -51,10 +53,9 @@ defmodule CompositeGroup do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :groupInterface, JR.lget(f, :groupInterface))
+        JR.put(this, :groupInterface, p_groupInterface)
     end)
   end
 
@@ -62,8 +63,7 @@ defmodule CompositeGroup do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)
   end
@@ -72,18 +72,16 @@ defmodule CompositeGroup do
   def jm_add(this, p_groupInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.lset(f, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :groupCommonFactory), :ADDING_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :groupInterface), :jm_toString, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :groupCommonFactory), :TO_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :groupInterface)])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :ADD)])
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :groupInterface)])
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_groupCommonFactory = GroupCommonFactory.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_groupCommonFactory, :ADDING_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_groupInterface, :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_groupCommonFactory, :TO_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :groupInterface)])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(l_commonStrings, :ADD)])
+        JR.call(JR.get(this, :list), :jm_add, [p_groupInterface])
     end)
   end
 
@@ -91,10 +89,8 @@ defmodule CompositeGroup do
   def jm_isInGroup(this, p_groupInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-        if JR.call(JR.get(this, :list), :jm_contains, [JR.lget(f, :groupInterface)]) do
+      _ = nil
+        if JR.call(JR.get(this, :list), :jm_contains, [p_groupInterface]) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -104,12 +100,8 @@ defmodule CompositeGroup do
 
 
   def jm_getGroup(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :groupInterface)})
-    end)
+    _ = this
+    JR.get(this, :groupInterface)
   end
 end
 

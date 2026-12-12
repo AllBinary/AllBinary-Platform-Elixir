@@ -17,6 +17,8 @@ defmodule LogConfigType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setName), do: String
   def jparam_type(:jm_setDescription), do: String
   def jparam_type(_), do: nil
@@ -49,43 +51,31 @@ defmodule LogConfigType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :description, p_description)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :description, JR.lget(f, :description))
+        JR.put(this, :name, p_name)
+        JR.put(this, :description, p_description)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_getDescription(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :description)})
-    end)
+    _ = this
+    JR.get(this, :description)
   end
 
 
   def jm_setName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :name, JR.lget(f, :value))
+      _ = nil
+        JR.put(this, :name, p_value)
     end)
   end
 
@@ -93,10 +83,8 @@ defmodule LogConfigType do
   def jm_setDescription(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :description, JR.lget(f, :value))
+      _ = nil
+        JR.put(this, :description, p_value)
     end)
   end
 end

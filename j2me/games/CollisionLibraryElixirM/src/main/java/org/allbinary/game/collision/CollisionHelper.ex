@@ -17,6 +17,8 @@ defmodule CollisionHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_isCollidable), do: CollidableCompositeLayer
   def jparam_type(:jm_setOwnerLayerInterface), do: AllBinaryLayer
   def jparam_type(_), do: nil
@@ -47,42 +49,30 @@ defmodule CollisionHelper do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :sourceLayerInterface, JR.lget(f, :sourceLayerInterface))
+        JR.put(this, :sourceLayerInterface, p_sourceLayerInterface)
     end)
   end
 
 
   def jm_isCollidable(this, p_layerInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_getOwnerLayerInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :sourceLayerInterface)})
-    end)
+    _ = this
+    JR.get(this, :sourceLayerInterface)
   end
 
 
   def jm_setOwnerLayerInterface(this, p_sourceLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sourceLayerInterface, p_sourceLayerInterface)
-        JR.put(this, :sourceLayerInterface, JR.lget(f, :sourceLayerInterface))
+      _ = nil
+        JR.put(this, :sourceLayerInterface, p_sourceLayerInterface)
     end)
   end
 end

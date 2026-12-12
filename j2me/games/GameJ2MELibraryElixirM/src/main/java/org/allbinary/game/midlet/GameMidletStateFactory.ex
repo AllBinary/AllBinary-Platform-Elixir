@@ -5,6 +5,9 @@ defmodule GameMidletStateFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setCurrentGameState), do: GameState
   def jparam_type(_), do: nil
 
@@ -46,32 +49,22 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> GameMidle
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GameMidletStateFactory.jstatic_INSTANCE()})
-    end)
+    GameMidletStateFactory.jstatic_INSTANCE()
   end
 
 
   def jm_getCurrentGameState(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :currentGameState)})
-    end)
+    _ = this
+    JR.get(this, :currentGameState)
   end
 
 
   def jm_setCurrentGameState(this, p_currentGameState) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentGameState, p_currentGameState)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :CURRENT)]), :jm_append, [" GameState: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :currentGameState)])]), :jm_toString, []), this, "setCurrentGameState"])
-        JR.put(this, :currentGameState, JR.lget(f, :currentGameState))
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :CURRENT)]), :jm_append, [" GameState: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_currentGameState])]), :jm_toString, []), this, "setCurrentGameState"])
+        JR.put(this, :currentGameState, p_currentGameState)
     end)
   end
 end

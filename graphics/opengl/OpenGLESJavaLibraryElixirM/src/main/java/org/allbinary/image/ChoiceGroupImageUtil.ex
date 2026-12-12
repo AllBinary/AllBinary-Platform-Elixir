@@ -50,30 +50,28 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ChoiceGro
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ChoiceGroupImageUtil.jstatic_instance()})
-    end)
+    ChoiceGroupImageUtil.jstatic_instance()
   end
 
 
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :choiceGroupFactory, ChoiceGroupImageFactory.jm_getInstance())
-        JR.lset(f, :imageArray, JR.call(JR.lget(f, :choiceGroupFactory), :jm_getImageArray, []))
-        if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
-            JR.lset(f, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
-            JR.lset(f, :size, JR.alength(JR.lget(f, :imageArray)))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.aset(JR.lget(f, :imageArray), JR.lget(f, :index), JR.call(JR.lget(f, :preResourceImageUtil), :jm_encapsulate, [JR.aget(JR.lget(f, :imageArray), JR.lget(f, :index))]))
-            end)
-            JR.call(JR.lget(f, :choiceGroupFactory), :jm_init, [JR.lget(f, :imageArray)])
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_choiceGroupFactory = ChoiceGroupImageFactory.jm_getInstance()
+        l_imageArray = JR.call(l_choiceGroupFactory, :jm_getImageArray, [])
+        if JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+            l_preResourceImageUtil = PreResourceImageUtil.jm_getInstance()
+            l_size = JR.alength(l_imageArray)
+            (jloop_n66168 = fn jloop_n66168, l_index ->
+              if (l_index < l_size) do
+                JR.aset(l_imageArray, l_index, JR.call(l_preResourceImageUtil, :jm_encapsulate, [JR.aget(l_imageArray, l_index)]))
+                jloop_n66168.(jloop_n66168, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66168.(jloop_n66168, 0))
+            JR.call(l_choiceGroupFactory, :jm_init, [l_imageArray])
         end
     end)
   end
@@ -91,42 +89,44 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ChoiceGro
   def jm_update__LGL_2(this, p_gl) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gl, p_gl)
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :choiceGroupFactory, ChoiceGroupImageFactory.jm_getInstance())
-        JR.lset(f, :imageArray, JR.call(JR.lget(f, :choiceGroupFactory), :jm_getImageArray, []))
-        if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
-            JR.lset(f, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
-            JR.lset(f, :size, JR.alength(JR.lget(f, :imageArray)))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.call(JR.lget(f, :preResourceImageUtil), :jm_updateGL, [JR.lget(f, :gl), JR.aget(JR.lget(f, :imageArray), JR.lget(f, :index))])
-            end)
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_choiceGroupFactory = ChoiceGroupImageFactory.jm_getInstance()
+        l_imageArray = JR.call(l_choiceGroupFactory, :jm_getImageArray, [])
+        if JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+            l_preResourceImageUtil = PreResourceImageUtil.jm_getInstance()
+            l_size = JR.alength(l_imageArray)
+            (jloop_n66672 = fn jloop_n66672, l_index ->
+              if (l_index < l_size) do
+                JR.call(l_preResourceImageUtil, :jm_updateGL, [p_gl, JR.aget(l_imageArray, l_index)])
+                jloop_n66672.(jloop_n66672, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n66672.(jloop_n66672, 0))
         end
-        JR.call(JR.lget(f, :choiceGroupFactory), :jm_init, [JR.lget(f, :imageArray)])
+        JR.call(l_choiceGroupFactory, :jm_init, [l_imageArray])
     end)
   end
 
   def jm_update__LGraphics_2(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :choiceGroupFactory, ChoiceGroupImageFactory.jm_getInstance())
-        JR.lset(f, :imageArray, JR.call(JR.lget(f, :choiceGroupFactory), :jm_getImageArray, []))
-        if JR.call(JR.lget(f, :features), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
-            JR.lset(f, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
-            JR.lset(f, :size, JR.alength(JR.lget(f, :imageArray)))
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.call(JR.lget(f, :preResourceImageUtil), :jm_update, [JR.lget(f, :graphics), JR.aget(JR.lget(f, :imageArray), JR.lget(f, :index))])
-            end)
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_choiceGroupFactory = ChoiceGroupImageFactory.jm_getInstance()
+        l_imageArray = JR.call(l_choiceGroupFactory, :jm_getImageArray, [])
+        if JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+            l_preResourceImageUtil = PreResourceImageUtil.jm_getInstance()
+            l_size = JR.alength(l_imageArray)
+            (jloop_n67179 = fn jloop_n67179, l_index ->
+              if (l_index < l_size) do
+                JR.call(l_preResourceImageUtil, :jm_update, [p_graphics, JR.aget(l_imageArray, l_index)])
+                jloop_n67179.(jloop_n67179, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n67179.(jloop_n67179, 0))
         end
-        JR.call(JR.lget(f, :choiceGroupFactory), :jm_init, [JR.lget(f, :imageArray)])
+        JR.call(l_choiceGroupFactory, :jm_init, [l_imageArray])
     end)
   end
 

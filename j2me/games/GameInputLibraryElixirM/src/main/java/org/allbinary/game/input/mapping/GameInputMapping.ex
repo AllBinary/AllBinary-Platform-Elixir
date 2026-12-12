@@ -17,6 +17,8 @@ defmodule GameInputMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_setGameKey), do: GameKey
   def jparam_type(:jm_setName), do: String
   def jparam_type(_), do: nil
@@ -49,12 +51,10 @@ defmodule GameInputMapping do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :gameKey, p_gameKey)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setName, [JR.lget(f, :name)])
-        JR.call(this, :jm_setGameKey, [JR.lget(f, :gameKey)])
+        JR.call(this, :jm_setName, [p_name])
+        JR.call(this, :jm_setGameKey, [p_gameKey])
     end)
   end
 
@@ -62,42 +62,30 @@ defmodule GameInputMapping do
   def jm_setGameKey(this, p_gameKey) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameKey, p_gameKey)
-        JR.put(this, :gameKey, JR.lget(f, :gameKey))
+      _ = nil
+        JR.put(this, :gameKey, p_gameKey)
     end)
   end
 
 
   def jm_getGameKey(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :gameKey)})
-    end)
+    _ = this
+    JR.get(this, :gameKey)
   end
 
 
   def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-        JR.put(this, :name, JR.lget(f, :name))
+      _ = nil
+        JR.put(this, :name, p_name)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 end
 

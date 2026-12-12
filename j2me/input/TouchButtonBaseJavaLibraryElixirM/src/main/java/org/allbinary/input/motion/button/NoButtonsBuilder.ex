@@ -17,6 +17,8 @@ defmodule NoButtonsBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: BaseTouchInput
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(_), do: nil
 
 
@@ -53,8 +55,8 @@ defmodule NoButtonsBuilder do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            JR.lset(f, :list, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
-            throw({:jreturn, JR.lget(f, :list)})
+            l_list = JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])
+            throw({:jreturn, l_list})
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

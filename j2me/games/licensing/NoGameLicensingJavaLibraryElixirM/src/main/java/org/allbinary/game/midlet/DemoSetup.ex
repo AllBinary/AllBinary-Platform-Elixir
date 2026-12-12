@@ -17,6 +17,8 @@ defmodule DemoSetup do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
   def jparam_type(:jm_init), do: GameMidlet
   def jparam_type(_), do: nil
 
@@ -48,9 +50,7 @@ defmodule DemoSetup do
   def jm_init(this, p_gameMidlet) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameMidlet, p_gameMidlet)
+      _ = nil
         nil
     end)
   end
