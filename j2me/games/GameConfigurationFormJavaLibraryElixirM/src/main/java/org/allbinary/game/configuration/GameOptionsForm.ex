@@ -53,13 +53,13 @@ defmodule GameOptionsForm do
         CommandForm.jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
         GameOptionsForm.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.call(this, :jm_addConfiguration, [])
+        __MODULE__.jm_addConfiguration(this)
         l_gameFeatureFormUtil = GameFeatureFormUtil.jm_getInstance()
         JR.call(l_gameFeatureFormUtil, :jm_addChoiceGroup, [this, JR.call(GameFeatureChoiceGroups.jm_getExclusiveInstance(), :jm_get, []), Choice.jstatic_EXCLUSIVE()])
         JR.call(l_gameFeatureFormUtil, :jm_addChoiceGroup, [this, JR.call(GameFeatureChoiceGroups.jm_getMultipleInstance(), :jm_get, []), Choice.jstatic_MULTIPLE()])
         JR.call(this, :jm_initCommands, [p_commandListener])
         JR.call(this, :jm_setItemStateListener, [GameFeatureItemStateListener.jnew(this)])
-        JR.call(this, :jm_addTextFieldsIfSimulated, [])
+        __MODULE__.jm_addTextFieldsIfSimulated(this)
     end)
   end
 
@@ -85,7 +85,7 @@ defmodule GameOptionsForm do
             if (l_listCanBeNull != nil) do
                 l_list = l_listCanBeNull
                 if JR.call(l_list, :jm_contains, [JR.get(SensorFeatureFactory.jm_getInstance(), :SIMULATED_ORIENTATION_SENSORS)]) do
-                    JR.call(this, :jm_addTextFields, [])
+                    __MODULE__.jm_addTextFields(this)
                 end
             end
         end

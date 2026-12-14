@@ -53,7 +53,7 @@ defmodule DestroyedEvent do
       _ = f
         AllBinaryEventObject.jinit(this, DestroyedEventHandler.jm_getInstance())
         DestroyedEvent.jinitfields(this)
-        JR.call(this, :jm_setAllBinaryGameCanvas, [p_combatGameCanvas])
+        __MODULE__.jm_setAllBinaryGameCanvas(this, p_combatGameCanvas)
     end)
   end
 

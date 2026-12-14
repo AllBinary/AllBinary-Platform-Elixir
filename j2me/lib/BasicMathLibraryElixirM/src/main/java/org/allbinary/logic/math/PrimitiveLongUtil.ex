@@ -90,11 +90,11 @@ defmodule PrimitiveLongUtil do
       f = JR.frame()
       _ = f
         if (p_value < 10) do
-            JR.call(this, :jm_setCurrentTotalDigits, [1])
+            __MODULE__.jm_setCurrentTotalDigits(this, 1)
             throw({:jreturn, JR.aget(JR.get(JR.get(this, :primitiveLongSingleton), :NUMBER_CHAR_ARRAYS), p_value)})
         end
         if (p_value > JR.get(this, :maxValue)) do
-            JR.call(this, :jm_setCurrentTotalDigits, [3])
+            __MODULE__.jm_setCurrentTotalDigits(this, 3)
             throw({:jreturn, JR.get(JR.get(this, :primitiveLongSingleton), :UNK)})
         end
         JR.lset(f, :index, 0)
@@ -112,7 +112,7 @@ defmodule PrimitiveLongUtil do
             end
             JR.lset(f, :div, div(JR.lget(f, :div), 10))
         end)
-        JR.call(this, :jm_setCurrentTotalDigits, [JR.lget(f, :index)])
+        __MODULE__.jm_setCurrentTotalDigits(this, JR.lget(f, :index))
         throw({:jreturn, JR.get(this, :charArray)})
     end)
   end

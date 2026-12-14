@@ -110,7 +110,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
     JR.method(fn ->
       _ = this
       _ = nil
-        if !JR.call(this, :jm_reachedLimit, []) do
+        if !__MODULE__.jm_reachedLimit(this) do
             if (JR.int32(JR.get(this, :lives) + p_lives) <= JR.int32(JR.call(this, :jm_getMaxlives, []))) do
                 JR.put(this, :lives, JR.int16((JR.int32(JR.get(this, :lives) + p_lives))))
             else
@@ -157,7 +157,7 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
     JR.method(fn ->
       _ = this
       _ = nil
-        if !JR.call(this, :jm_reachedLimit, []) do
+        if !__MODULE__.jm_reachedLimit(this) do
             if (JR.int32(JR.get(this, :lives) - p_lives) >= 0) do
                 JR.put(this, :lives, JR.int16((JR.int32(JR.get(this, :lives) - p_lives))))
             else

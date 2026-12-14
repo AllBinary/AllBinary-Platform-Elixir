@@ -63,7 +63,7 @@ defmodule BottomToTopImageAnimation do
       _ = this
       _ = nil
         JR.scall(ImageSegmentAnimation, :jm_previousFrame, [this])
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -73,7 +73,7 @@ defmodule BottomToTopImageAnimation do
       _ = this
       _ = nil
         JR.scall(ImageSegmentAnimation, :jm_nextFrame, [this])
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -83,7 +83,7 @@ defmodule BottomToTopImageAnimation do
       _ = this
       _ = nil
         JR.scall(ImageSegmentAnimation, :jm_setFrame, [this, p_index])
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 

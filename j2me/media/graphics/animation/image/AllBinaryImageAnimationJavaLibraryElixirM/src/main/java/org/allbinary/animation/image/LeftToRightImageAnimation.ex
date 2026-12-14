@@ -68,7 +68,7 @@ defmodule LeftToRightImageAnimation do
         else
             JR.scall(ImageSegmentAnimation, :jm_nextFrame, [this])
         end
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -82,7 +82,7 @@ defmodule LeftToRightImageAnimation do
         else
             JR.scall(ImageSegmentAnimation, :jm_previousFrame, [this])
         end
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -92,7 +92,7 @@ defmodule LeftToRightImageAnimation do
       _ = this
       _ = nil
         JR.scall(ImageSegmentAnimation, :jm_setFrame, [this, p_index])
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 

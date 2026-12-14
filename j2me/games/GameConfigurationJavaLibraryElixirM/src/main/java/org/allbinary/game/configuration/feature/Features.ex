@@ -78,7 +78,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
       jinitfields(this)
         JR.put(this, :list, BasicArrayListD.jnew())
         JR.put(this, :defaultList, BasicArrayListD.jnew())
-        JR.call(this, :jm_init, [])
+        __MODULE__.jm_init(this)
     end)
   end
 

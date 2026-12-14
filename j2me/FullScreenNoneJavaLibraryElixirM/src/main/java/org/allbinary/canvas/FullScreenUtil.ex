@@ -61,7 +61,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FullScree
       _ = this
       _ = nil
         if (p_commandListener != nil) do
-            JR.call(this, :jm_init, [p_fullScreenInterface])
+            __MODULE__.jm_init(this, p_fullScreenInterface)
         end
     end)
   end
@@ -92,7 +92,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FullScree
 
   def jm_isScreenChangeCanvas(this, p_fullScreenInterface) do
     _ = this
-    JR.call(this, :jm_isScreenChange, [false])
+    __MODULE__.jm_isScreenChange(this, false)
   end
 end
 

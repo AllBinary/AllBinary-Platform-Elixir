@@ -71,7 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       JObject.jinit(this)
       jinitfields(this)
         try do
-            JR.put(this, :name, JR.call(this, :jm_getString, []))
+            JR.put(this, :name, __MODULE__.jm_getString(this))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

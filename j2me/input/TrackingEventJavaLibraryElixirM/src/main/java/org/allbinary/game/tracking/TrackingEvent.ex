@@ -53,7 +53,7 @@ defmodule TrackingEvent do
         AllBinaryEventObject.jinit(this, p_allBinaryLayerInterface)
         TrackingEvent.jinitfields(this)
         if (p_allBinaryLayerInterface != TrackingEventHandler.jm_getInstance()) do
-            JR.call(this, :jm_setLayerInterface, [p_allBinaryLayerInterface])
+            __MODULE__.jm_setLayerInterface(this, p_allBinaryLayerInterface)
         end
     end)
   end

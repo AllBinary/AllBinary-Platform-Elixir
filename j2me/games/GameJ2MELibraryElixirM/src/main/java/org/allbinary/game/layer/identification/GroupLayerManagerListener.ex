@@ -105,7 +105,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       _ = this
       _ = nil
         l_id = JR.int32(JR.call(p_groupInterface, :jm_getGroupId, []))
-        throw({:jreturn, JR.call(this, :jm_getGroupSizeById, [l_id])})
+        throw({:jreturn, __MODULE__.jm_getGroupSizeById(this, l_id)})
     end)
   end
 
@@ -115,7 +115,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
       _ = this
       _ = nil
         l_id = JR.int32(JR.call(p_groupInterface, :jm_getGroupId, []))
-        throw({:jreturn, JR.call(this, :jm_getListById, [l_id])})
+        throw({:jreturn, __MODULE__.jm_getListById(this, l_id)})
     end)
   end
 
@@ -154,7 +154,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
         (jloop_n67414 = fn jloop_n67414, l_index ->
           if (l_index >= 0) do
             if (l_id != l_index) do
-                l_groupSize = JR.call(this, :jm_getGroupSizeById, [l_index])
+                l_groupSize = __MODULE__.jm_getGroupSizeById(this, l_index)
                 if (l_groupSize != 0) do
                     JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Group Size: "]), :jm_appendint, [l_groupSize]), :jm_toString, []), this, "areAllOtherGroupsEmpty"])
                     throw({:jreturn, false})
@@ -211,8 +211,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> GroupLa
         l_size = JR.call(JR.get(this, :list), :jm_size, [])
         (jloop_n68407 = fn jloop_n68407, l_index ->
           if (l_index >= 0) do
-            if !JR.call(this, :jm_isIdInList, [l_index, p_excludeGroupList]) do
-                l_groupSize = JR.call(this, :jm_getGroupSizeById, [l_index])
+            if !__MODULE__.jm_isIdInList(this, l_index, p_excludeGroupList) do
+                l_groupSize = __MODULE__.jm_getGroupSizeById(this, l_index)
                 if (l_groupSize >= p_maxSize) do
                     throw({:jreturn, false})
                 end

@@ -112,7 +112,7 @@ defmodule BasicUserRole do
     JR.method(fn ->
       _ = this
       _ = nil
-        if (JR.call(this, :jm_getRoleId, []) == JR.call(p_basicUserRole, :jm_getRoleId, [])) do
+        if (__MODULE__.jm_getRoleId(this) == JR.call(p_basicUserRole, :jm_getRoleId, [])) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

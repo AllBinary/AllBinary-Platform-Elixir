@@ -133,8 +133,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = nil
         JR.call(JR.get(this, :inputPersistance), :jm_save, [p_abeClientInformation, JR.call(JR.call(this, :jm_getInputMapping, []), :jm_getHashtable, [])])
         JR.call(JR.get(this, :inputMappingEvent), :jm_setInputToGameKeyMapping, [JR.call(this, :jm_getInputMapping, [])])
-        if (JR.call(this, :jm_getInputMappingEventListenerInterface, []) != nil) do
-            JR.call(JR.call(this, :jm_getInputMappingEventListenerInterface, []), :jm_onInputMappingEvent, [JR.get(this, :inputMappingEvent)])
+        if (__MODULE__.jm_getInputMappingEventListenerInterface(this) != nil) do
+            JR.call(__MODULE__.jm_getInputMappingEventListenerInterface(this), :jm_onInputMappingEvent, [JR.get(this, :inputMappingEvent)])
         end
     end)
   end

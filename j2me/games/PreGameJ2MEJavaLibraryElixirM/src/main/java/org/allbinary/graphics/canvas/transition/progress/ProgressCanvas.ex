@@ -209,7 +209,7 @@ defmodule ProgressCanvas do
       _ = this
       _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :END_METHOD_NAME)])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.call(this, :jm_getMaxValue, [])])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [__MODULE__.jm_getMaxValue(this)])
         JR.call(this, :jm_endActual, [])
         JR.put(this, :paintable, NullPaintable.jm_getInstance())
     end)
@@ -221,7 +221,7 @@ defmodule ProgressCanvas do
       _ = this
       _ = nil
         JR.call(JR.get(this, :progressEndListener), :jm_onEndEvent, [])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.call(this, :jm_getMaxValue, [])])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [__MODULE__.jm_getMaxValue(this)])
         JR.put(this, :inGameProcessor, JR.get(this, :IN_GAME_PROCESSOR))
     end)
   end
@@ -253,7 +253,7 @@ defmodule ProgressCanvas do
       _ = this
       _ = nil
         JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_text]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [p_index]), :jm_toString, [])]), :jm_toString, [])])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (p_value * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (__MODULE__.jm_getMaxValue(this) / (p_value * 1.0)))])
     end)
   end
 
@@ -266,7 +266,7 @@ defmodule ProgressCanvas do
       _ = nil
         JR.call(this, :jm_setText, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_text]), :jm_append, [JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [p_index]), :jm_toString, [])]), :jm_toString, [])])
         PreLogUtil.jm_put(JR.get(this, :text), this, JR.get(this, :ADD_PORTION))
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (p_value * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (__MODULE__.jm_getMaxValue(this) / (p_value * 1.0)))])
     end)
   end
 
@@ -281,7 +281,7 @@ defmodule ProgressCanvas do
             PreLogUtil.jm_put(p_text, this, JR.get(this, :ADD_PORTION))
         end
         JR.call(this, :jm_setText, [p_text])
-        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (JR.call(this, :jm_getMaxValue, []) / (p_value * 1.0)))])
+        JR.call(JR.get(this, :gauge), :jm_setValue, [JR.add(JR.call(JR.get(this, :gauge), :jm_getValue, []), (__MODULE__.jm_getMaxValue(this) / (p_value * 1.0)))])
     end)
   end
 

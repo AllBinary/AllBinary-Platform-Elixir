@@ -68,7 +68,7 @@ defmodule SecretComposite do
       f = JR.frame()
       _ = f
       JR.lset(f, :array, p_array)
-        JR.lset(f, :array, JR.call(this, :jm_mutilate, [JR.lget(f, :array)]))
+        JR.lset(f, :array, __MODULE__.jm_mutilate(this, JR.lget(f, :array)))
         JR.call(JR.get(this, :cipher), :jm_init, [Cipher.jstatic_ENCRYPT_MODE(), JR.get(this, :secretKey)])
         throw({:jreturn, JR.call(JR.get(this, :cipher), :jm_doFinal, [JR.lget(f, :array)])})
     end)
@@ -80,7 +80,7 @@ defmodule SecretComposite do
       _ = this
       _ = nil
         JR.call(JR.get(this, :cipher), :jm_init, [Cipher.jstatic_DECRYPT_MODE(), JR.get(this, :secretKey)])
-        throw({:jreturn, JR.call(this, :jm_mutilate, [JR.call(JR.get(this, :cipher), :jm_doFinal, [p_array])])})
+        throw({:jreturn, __MODULE__.jm_mutilate(this, JR.call(JR.get(this, :cipher), :jm_doFinal, [p_array]))})
     end)
   end
 

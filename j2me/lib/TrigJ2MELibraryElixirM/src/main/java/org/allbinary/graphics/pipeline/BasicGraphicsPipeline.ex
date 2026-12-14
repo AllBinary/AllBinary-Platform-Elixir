@@ -106,7 +106,7 @@ defmodule BasicGraphicsPipeline do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_rotate, [JR.int32(JR.call(p_angle, :jm_getValue, []))])
+        __MODULE__.jm_rotate(this, JR.int32(JR.call(p_angle, :jm_getValue, [])))
     end)
   end
 

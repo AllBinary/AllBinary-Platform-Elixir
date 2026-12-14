@@ -102,7 +102,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
 
   def jm_getProcedural(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     _ = this
-    JR.call(this, :jm_getBasicAnimationInterfaceFactoryInstance, [p_resource])
+    __MODULE__.jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource)
   end
 
   def jm_getProcedural(this, a1), do: JR.scall(FeaturedResourceFactory, :jm_getProcedural, [this, a1])
@@ -110,7 +110,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
 
   def jm_get(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     _ = this
-    JR.call(this, :jm_getBasicAnimationInterfaceFactoryInstance, [p_resource])
+    __MODULE__.jm_getBasicAnimationInterfaceFactoryInstance(this, p_resource)
   end
 
   def jm_get(this, a1), do: JR.scall(FeaturedResourceFactory, :jm_get, [this, a1])

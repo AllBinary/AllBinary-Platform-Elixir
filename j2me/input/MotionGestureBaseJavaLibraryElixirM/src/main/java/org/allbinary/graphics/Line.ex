@@ -110,7 +110,7 @@ defmodule Line do
       _ = this
       _ = nil
         JR.put(this, :p1, p_p1)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -120,7 +120,7 @@ defmodule Line do
       _ = this
       _ = nil
         JR.put(this, :p2, p_p2)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 end

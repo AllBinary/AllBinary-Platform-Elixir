@@ -110,7 +110,7 @@ def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn ->
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        if String.starts_with?(p_resource, Manager.jstatic_TONE_DEVICE_LOCATOR()) do
+        if (((p_resource != nil) && (Manager.jstatic_TONE_DEVICE_LOCATOR() != nil)) && String.starts_with?(p_resource, Manager.jstatic_TONE_DEVICE_LOCATOR())) do
             throw({:jreturn, AllBinaryMediaManager.jm_createPlayerFromInputStream(ByteArrayInputStream.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)), JR.call(JR.get(AudioContentTypeDataFactory.jm_getInstance(), :MIME_AUDIO_TONE), :jm_getName, []))})
         else
             if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :SOUND)]) do

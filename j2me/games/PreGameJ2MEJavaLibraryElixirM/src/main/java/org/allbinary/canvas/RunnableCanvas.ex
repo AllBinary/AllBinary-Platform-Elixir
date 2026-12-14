@@ -226,7 +226,7 @@ defmodule RunnableCanvas do
       f = JR.frame()
       _ = f
         try do
-            JR.call(this, :jm_stopWaiting, [])
+            __MODULE__.jm_stopWaiting(this)
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

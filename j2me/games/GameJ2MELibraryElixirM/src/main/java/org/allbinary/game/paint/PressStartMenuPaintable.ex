@@ -102,13 +102,13 @@ defmodule PressStartMenuPaintable do
       _ = this
       _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTimeTNT, []) do
-            if JR.call(this, :jm_isFlash, []) do
-                JR.call(this, :jm_setFlash, [false])
+            if __MODULE__.jm_isFlash(this) do
+                __MODULE__.jm_setFlash(this, false)
             else
-                JR.call(this, :jm_setFlash, [true])
+                __MODULE__.jm_setFlash(this, true)
             end
         end
-        if JR.call(this, :jm_isFlash, []) do
+        if __MODULE__.jm_isFlash(this) do
             JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
             JR.call(p_graphics, :jm_drawString, [JR.get(this, :startString), (JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []) - JR.get(this, :beginWidth)), (JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) - JR.get(this, :line)), JR.get(this, :anchor)])
         end

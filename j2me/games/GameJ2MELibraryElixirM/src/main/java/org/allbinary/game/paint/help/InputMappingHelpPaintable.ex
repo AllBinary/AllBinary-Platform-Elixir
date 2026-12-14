@@ -118,7 +118,7 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         (jloop_n68103 = fn jloop_n68103, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :list, JR.aget(JR.get(this, :keyMappingArray), l_index))
-            JR.lset(f, :keyMappings, JR.call(this, :jm_get, [JR.lget(f, :list)]))
+            JR.lset(f, :keyMappings, __MODULE__.jm_get(this, JR.lget(f, :list)))
             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
             JR.lset(f, :actionString, JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.aget(l_inputInfo, l_index)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_toString, []))
             JR.aset(JR.get(l_updateMyFontProperties, :actionStringArray), l_index, JR.lget(f, :actionString))

@@ -88,9 +88,9 @@ defmodule KeyPressesAI do
       _ = this
       _ = nil
         if JR.call(this, :jm_isOn, []) do
-            JR.call(this, :jm_setOn, [false])
+            __MODULE__.jm_setOn(this, false)
         else
-            JR.call(this, :jm_setOn, [true])
+            __MODULE__.jm_setOn(this, true)
         end
     end)
   end
@@ -100,7 +100,7 @@ defmodule KeyPressesAI do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setOn, [false])
+        __MODULE__.jm_setOn(this, false)
     end)
   end
 
@@ -109,7 +109,7 @@ defmodule KeyPressesAI do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setOn, [true])
+        __MODULE__.jm_setOn(this, true)
     end)
   end
 

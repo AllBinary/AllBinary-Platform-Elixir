@@ -151,7 +151,7 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_addGameKey, [p_keyCode, false])
+        __MODULE__.jm_addGameKey(this, p_keyCode, false)
         JR.scall(GameCommandCanvas, :jm_keyPressedByDevice, [this, p_keyCode, 0])
     end)
   end
@@ -191,9 +191,9 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
         JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_input])])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
         if (JR.get(this, :selectedGameKey) != JR.get(this, :NONE)) do
-            JR.call(this, :jm_gameActionCrud, [p_gameKey, p_input])
+            __MODULE__.jm_gameActionCrud(this, p_gameKey, p_input)
         else
-            JR.call(this, :jm_setSelectedAction, [p_gameKey])
+            __MODULE__.jm_setSelectedAction(this, p_gameKey)
         end
     end)
   end
@@ -231,13 +231,13 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
                 JR.call(JR.get(this, :helpPaintable), :jm_update, [JR.get(this, :selectedGameKey), JR.get(this, :selectedInput)])
                 JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
             else
-                JR.call(this, :jm_addNewMapping, [p_gameKey, p_input])
+                __MODULE__.jm_addNewMapping(this, p_gameKey, p_input)
             end
         else
             if JR.call(JR.get(this, :inputMapping), :jm_isDelete, [p_input]) do
-            JR.call(this, :jm_deleteCurrentMapping, [])
+            __MODULE__.jm_deleteCurrentMapping(this)
         else
-            JR.call(this, :jm_setSelectedAction, [p_gameKey])
+            __MODULE__.jm_setSelectedAction(this, p_gameKey)
         end
         end
     end)
@@ -263,7 +263,7 @@ def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jne
             JR.call(this, :jm_update, [])
         else
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to", this, l_METHOD_NAME])
-            JR.call(this, :jm_setSelectedAction, [p_gameKey])
+            __MODULE__.jm_setSelectedAction(this, p_gameKey)
         end
     end)
   end

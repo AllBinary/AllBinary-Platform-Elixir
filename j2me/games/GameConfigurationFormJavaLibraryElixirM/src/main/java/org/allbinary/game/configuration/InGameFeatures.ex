@@ -57,11 +57,11 @@ defmodule InGameFeatures do
         if (l_exclusiveOrientationSensorVector != nil) do
             l_inGameExclusiveOrientationSensorVectorCanBeNull = JR.call(JR.call(l_inGameFeatureChoiceGroups, :jm_get, []), :jm_get, [JR.get(l_orientationData, :ORIENTATION_SENSOR_INPUT)])
             if (l_inGameExclusiveOrientationSensorVectorCanBeNull == nil) do
-                JR.call(this, :jm_addToInGameMenu, [])
+                __MODULE__.jm_addToInGameMenu(this)
             else
                 l_inGameExclusiveOrientationSensorVector = l_inGameExclusiveOrientationSensorVectorCanBeNull
                 if (JR.call(l_inGameExclusiveOrientationSensorVector, :jm_size, []) == 0) do
-                    JR.call(this, :jm_addToInGameMenu, [])
+                    __MODULE__.jm_addToInGameMenu(this)
                 end
             end
         end

@@ -257,7 +257,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         AllBinaryGameCanvas.jinitfields(this)
         JR.put(this, :highScoresHelper, JR.call(p_highScoresFactoryInterface, :jm_createHighScoresHelper, []))
         JR.put(this, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
-        JR.call(this, :jm_init, [p_gameLayerManager, p_buffered])
+        __MODULE__.jm_init(this, p_gameLayerManager, p_buffered)
         JR.put(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
         if ((JR.call(JR.call(JR.get(this, :gameLayerManager), :jm_getGameInfo, []), :jm_getGameType, []) == JR.get(JR.get(this, :gameTypeFactory), :BOT)) || (JR.call(JR.call(JR.get(this, :gameLayerManager), :jm_getGameInfo, []), :jm_getGameType, []) == JR.get(JR.get(this, :gameTypeFactory), :NONE))) do
             JR.put(this, :gameBehavior, DemoGameBehavior.jm_getInstance())
@@ -433,7 +433,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         end
         JR.call(this, :jm_setMenuInputProcessor, [JR.call(this, :jm_getPopupMenuInputProcessor, [])])
         if (l_scrollSelectionForm != ScrollSelectionFormNoneFactory.jm_getInstance()) do
-            JR.call(this, :jm_setFormPaintable, [FormPaintable.jnew(l_scrollSelectionForm)])
+            __MODULE__.jm_setFormPaintable(this, FormPaintable.jnew(l_scrollSelectionForm))
         else
             nil
         end
@@ -985,7 +985,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 2 end)
         JR.put(this, :gameState, p_gameState)
         JR.call(JR.get(this, :gameStateTimeHelper), :jm_setStartTimeTNT, [])
         JR.call(this, :jm_updateEndGameProcessor, [])
-        JR.call(this, :jm_updateGameKeyEventProcessor, [])
+        __MODULE__.jm_updateGameKeyEventProcessor(this)
         JR.call(JR.get(this, :gameBehavior), :jm_setGameState, [this])
     end)
   end

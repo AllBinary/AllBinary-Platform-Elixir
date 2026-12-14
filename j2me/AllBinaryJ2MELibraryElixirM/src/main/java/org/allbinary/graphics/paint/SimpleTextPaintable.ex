@@ -92,7 +92,7 @@ defmodule SimpleTextPaintable do
       _ = nil
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
         l_width = JR.aget(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLast, []), JR.get(JR.get(this, :displayInfoSingleton), :WIDTH))
-        JR.call(p_graphics, :jm_setColor, [JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, [])])
+        JR.call(p_graphics, :jm_setColor, [JR.call(__MODULE__.jm_getBasicColorP(this), :jm_intValue, [])])
         JR.call(p_graphics, :jm_drawString, [JR.get(this, :text), JR.int32((Bitwise.bsr(l_width, 1)) - JR.get(this, :topScoresWidth)), JR.get(this, :fontHeight), JR.get(this, :anchor)])
     end)
   end

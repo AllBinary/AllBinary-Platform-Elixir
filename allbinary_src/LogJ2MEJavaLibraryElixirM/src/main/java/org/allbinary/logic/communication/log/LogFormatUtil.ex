@@ -92,7 +92,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
     JR.method(fn ->
       _ = this
       _ = nil
-        l_stringBuffer = JR.call(this, :jm_getF, [p_className, p_functionName])
+        l_stringBuffer = __MODULE__.jm_getF(this, p_className, p_functionName)
         JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getO, [p_exception])])
         JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
         JR.call(l_stringBuffer, :jm_append, [p_specialMessage])
@@ -106,7 +106,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
     JR.method(fn ->
       _ = this
       _ = nil
-        l_stringBuffer = JR.call(this, :jm_getF, [p_className, p_functionName])
+        l_stringBuffer = __MODULE__.jm_getF(this, p_className, p_functionName)
         JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
         JR.call(l_stringBuffer, :jm_append, [p_specialMessage])
         JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])

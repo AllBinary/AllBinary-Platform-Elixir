@@ -85,7 +85,7 @@ defmodule CommandFormInputProcessor do
         else
             if (p_key == MidpCanvas.jstatic_FIRE()) do
             JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
-            throw({:jreturn, JR.call(this, :jm_processCommand, [])})
+            throw({:jreturn, __MODULE__.jm_processCommand(this)})
         end
         end
         throw({:jreturn, 0})
@@ -184,7 +184,7 @@ defmodule CommandFormInputProcessor do
                     JR.call(PrimaryPlayerQueueFactory.jm_getInstance(), :jm_add, [SelectSound.jm_getInstance()])
                     if (l_index == JR.call(JR.get(this, :form), :jm_getSelectedIndex, [])) do
                         if JR.call(JR.get(this, :clickTimeHelper), :jm_isTimeTNT, []) do
-                            JR.call(this, :jm_processCommand, [])
+                            __MODULE__.jm_processCommand(this)
                         end
                     else
                         JR.call(JR.get(this, :form), :jm_setSelectedIndex, [l_index])
@@ -196,7 +196,7 @@ defmodule CommandFormInputProcessor do
             if JR.get(this, :hasPressed) do
                 if !JR.call(JR.get(this, :doubleClickTimeHelper), :jm_isTimeTNT, []) do
                     JR.call(JR.get(this, :logUtil), :jm_putF, ["Double Press", this, JR.get(JR.get(this, :gameInputStrings), :PROCESS_MOTION_INPUT)])
-                    JR.call(this, :jm_processCommand, [])
+                    __MODULE__.jm_processCommand(this)
                 end
                 JR.put(JR.get(this, :doubleClickTimeHelper), :delay, JR.get(this, :DOUBLE_CLICK_DELAY))
                 JR.call(JR.get(this, :doubleClickTimeHelper), :jm_setStartTimeTNT, [])

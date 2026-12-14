@@ -120,8 +120,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
     JR.method(fn ->
       _ = this
       _ = nil
-        if JR.call(this, :jm_isValidStart, [p_path]) do
-            if JR.call(this, :jm_isValidEnd, [p_path]) do
+        if __MODULE__.jm_isValidStart(this, p_path) do
+            if __MODULE__.jm_isValidEnd(this, p_path) do
                 throw({:jreturn, true})
             end
         end
@@ -166,7 +166,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       f = JR.frame()
       _ = f
       JR.lset(f, :path, p_path)
-        if !JR.call(this, :jm_isValidStart, [JR.lget(f, :path)]) do
+        if !__MODULE__.jm_isValidStart(this, JR.lget(f, :path)) do
             JR.lset(f, :path, JR.str(JR.get(JR.get(this, :abPathData), :SEPARATOR)) <> JR.lget(f, :path))
         end
         throw({:jreturn, JR.lget(f, :path)})
@@ -180,7 +180,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       f = JR.frame()
       _ = f
       JR.lset(f, :path, p_path)
-        if !JR.call(this, :jm_isValidEnd, [JR.lget(f, :path)]) do
+        if !__MODULE__.jm_isValidEnd(this, JR.lget(f, :path)) do
             JR.lset(f, :path, JR.lget(f, :path) <> JR.str(JR.get(JR.get(this, :abPathData), :SEPARATOR)))
         end
         throw({:jreturn, JR.lget(f, :path)})

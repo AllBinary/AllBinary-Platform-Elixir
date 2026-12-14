@@ -66,12 +66,12 @@ defmodule HorizontalManeuverAI do
         JR.lset(f, :x, JR.call(l_ownerLayerInterface, :jm_getXP, []))
         if ((JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.get(this, :currentSpeed)) <= 0) do
             JR.call(this, :jm_reverse, [])
-            JR.call(this, :jm_drop, [])
+            __MODULE__.jm_drop(this)
         end
         if (JR.add(JR.call(l_ownerLayerInterface, :jm_getX2, []), JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
             JR.call(this, :jm_reverse, [])
-            JR.call(this, :jm_accelerate, [])
-            JR.call(this, :jm_drop, [])
+            __MODULE__.jm_accelerate(this)
+            __MODULE__.jm_drop(this)
         end
         if (JR.get(this, :currentRelativeAngle) == 0) do
             JR.lset(f, :x, JR.int32(JR.lget(f, :x) + JR.get(this, :currentSpeed)))

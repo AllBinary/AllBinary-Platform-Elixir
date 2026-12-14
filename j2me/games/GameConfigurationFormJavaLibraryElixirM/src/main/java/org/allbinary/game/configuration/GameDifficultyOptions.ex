@@ -108,7 +108,7 @@ defmodule GameDifficultyOptions do
       _ = this
       _ = nil
         JR.call(this, :jm_deleteAll, [])
-        JR.call(this, :jm_add, [JR.get(this, :list), "Difficulty", Choice.jstatic_EXCLUSIVE()])
+        __MODULE__.jm_add(this, JR.get(this, :list), "Difficulty", Choice.jstatic_EXCLUSIVE())
         JR.scall(CommandForm, :jm_update, [this])
     end)
   end
@@ -118,7 +118,7 @@ defmodule GameDifficultyOptions do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_choiceGroup = JR.call(this, :jm_getChoiceGroup, [p_list, p_name, p_option])
+        l_choiceGroup = __MODULE__.jm_getChoiceGroup(this, p_list, p_name, p_option)
         if (JR.call(p_list, :jm_size, []) > 0) do
             JR.call(l_choiceGroup, :jm_setSelectedIndex, [0, true])
         end

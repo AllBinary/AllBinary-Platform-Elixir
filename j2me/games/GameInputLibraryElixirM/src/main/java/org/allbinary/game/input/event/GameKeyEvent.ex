@@ -72,7 +72,7 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
         JR.call(this, :jm_setOriginalKey, [p_originalKey])
         JR.put(this, :key, p_key)
         JR.call(this, :jm_setGameActionKey, [p_gameActionKey])
-        JR.call(this, :jm_setRepeatEvents, [p_repeated])
+        __MODULE__.jm_setRepeatEvents(this, p_repeated)
     end)
   end
 

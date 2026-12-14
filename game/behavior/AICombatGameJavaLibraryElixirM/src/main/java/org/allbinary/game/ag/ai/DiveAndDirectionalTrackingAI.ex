@@ -93,7 +93,7 @@ defmodule DiveAndDirectionalTrackingAI do
         l_velocityInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         JR.put(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
         JR.call(DestroyedEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
-        JR.call(this, :jm_init, [])
+        __MODULE__.jm_init(this)
     end)
   end
 
@@ -102,15 +102,15 @@ defmodule DiveAndDirectionalTrackingAI do
     JR.method(fn ->
       _ = this
       _ = nil
-        if JR.call(this, :jm_isBeyondTarget, []) do
-            JR.call(this, :jm_init, [])
+        if __MODULE__.jm_isBeyondTarget(this) do
+            __MODULE__.jm_init(this)
             JR.call(JR.get(this, :velocityInterface), :jm_zero, [])
         end
         if !JR.get(this, :diveP) do
-            JR.call(this, :jm_target, [p_allBinaryLayerManager])
+            __MODULE__.jm_target(this, p_allBinaryLayerManager)
         else
-            JR.call(this, :jm_dive, [])
-            JR.call(this, :jm_attack, [])
+            __MODULE__.jm_dive(this)
+            __MODULE__.jm_attack(this)
         end
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)
@@ -167,14 +167,14 @@ defmodule DiveAndDirectionalTrackingAI do
             end
         end
         if (!JR.get(this, :initialDropped) && (JR.get(this, :directionOfTarget) != JR.get(l_directionFactory, :NOT_BORDERED_WITH))) do
-            JR.call(this, :jm_drop, [])
+            __MODULE__.jm_drop(this)
         end
         if JR.get(this, :initialDropped) do
             if ((JR.get(this, :directionOfTarget) == JR.get(l_directionFactory, :UP)) || (JR.get(this, :directionOfTarget) == JR.get(l_directionFactory, :DOWN))) do
-                JR.call(this, :jm_verticalTargeting, [l_x])
+                __MODULE__.jm_verticalTargeting(this, l_x)
             else
                 if ((JR.get(this, :directionOfTarget) == JR.get(l_directionFactory, :LEFT)) || (JR.get(this, :directionOfTarget) == JR.get(l_directionFactory, :RIGHT))) do
-                JR.call(this, :jm_horizontalTargeting, [l_y])
+                __MODULE__.jm_horizontalTargeting(this, l_y)
             else
                 JR.call(JR.get(this, :artificialIntelligenceInterface), :jm_processAI, [p_allBinaryLayerManager])
             end
@@ -190,13 +190,13 @@ defmodule DiveAndDirectionalTrackingAI do
       _ = nil
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         if (JR.call(l_ownerLayerInterface, :jm_getXP, []) < p_x) do
-            JR.call(this, :jm_moveRight, [])
+            __MODULE__.jm_moveRight(this)
         end
         if (JR.call(l_ownerLayerInterface, :jm_getXP, []) > p_x) do
-            JR.call(this, :jm_moveLeft, [])
+            __MODULE__.jm_moveLeft(this)
         end
         if ((JR.call(l_ownerLayerInterface, :jm_getXP, []) > JR.int32(p_x - 3)) && (JR.call(l_ownerLayerInterface, :jm_getXP, []) < JR.int32(p_x + 3))) do
-            JR.call(this, :jm_setDive, [])
+            __MODULE__.jm_setDive(this)
         end
     end)
   end
@@ -210,13 +210,13 @@ defmodule DiveAndDirectionalTrackingAI do
       _ = nil
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         if (JR.call(l_ownerLayerInterface, :jm_getYP, []) < p_y) do
-            JR.call(this, :jm_moveDown, [])
+            __MODULE__.jm_moveDown(this)
         end
         if (JR.call(l_ownerLayerInterface, :jm_getYP, []) > p_y) do
-            JR.call(this, :jm_moveUp, [])
+            __MODULE__.jm_moveUp(this)
         end
         if ((JR.call(l_ownerLayerInterface, :jm_getYP, []) > JR.int32(p_y - 3)) && (JR.call(l_ownerLayerInterface, :jm_getYP, []) < JR.int32(p_y + 3))) do
-            JR.call(this, :jm_setDive, [])
+            __MODULE__.jm_setDive(this)
         end
     end)
   end

@@ -62,7 +62,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallInte
       _ = this
       f = JR.frame()
       _ = f
-        l_minAllowed = JR.call(this, :jm_getMinAllowed, [])
+        l_minAllowed = __MODULE__.jm_getMinAllowed(this)
         if (JR.get(this, :MIN) <= l_minAllowed) do
             if J2MEUtil.jm_isJ2ME() do
                 nil

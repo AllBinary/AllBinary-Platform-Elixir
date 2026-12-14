@@ -72,7 +72,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
-        JR.call(this, :jm_init, [p_total, p_countedPickedUpLayerInterfaceFactory])
+        __MODULE__.jm_init(this, p_total, p_countedPickedUpLayerInterfaceFactory)
     end)
   end
 
@@ -82,7 +82,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.call(this, :jm_setXOffset, [JR.add(JR.call(l_font, :jm_charsWidth, [JR.get(this, :totalString), 0, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, [])]), (Bitwise.bsr(JR.call(l_font, :jm_getSize, []), 1)))])
+        __MODULE__.jm_setXOffset(this, JR.add(JR.call(l_font, :jm_charsWidth, [JR.get(this, :totalString), 0, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, [])]), (Bitwise.bsr(JR.call(l_font, :jm_getSize, []), 1))))
         JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end

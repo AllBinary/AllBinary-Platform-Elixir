@@ -74,7 +74,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedR
             if JR.call(l_featureInterface, :jm_isFeature, []) do
                 l_list = JR.call(l_featureInterface, :jm_getResourceRelativeRelationshipList, [p_resource])
                 if (l_list != JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])) do
-                    throw({:jreturn, JR.call(this, :jm_duplicate, [l_list, p_layer])})
+                    throw({:jreturn, __MODULE__.jm_duplicate(this, l_list, p_layer)})
                 end
             end
             jloop_n66117.(jloop_n66117, JR.int32(l_index + 1))

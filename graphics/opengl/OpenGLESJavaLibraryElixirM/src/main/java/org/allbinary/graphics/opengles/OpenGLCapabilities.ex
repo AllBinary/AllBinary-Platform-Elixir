@@ -220,8 +220,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
                 JR.put(this, :glExtensions, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
             end
             if JR.get(this, :possiblyAccelerated) do
-                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["VBO:?"]), :jm_appendboolean, [((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)))]), :jm_append, ["||"]), :jm_appendboolean, [JR.call(this, :jm_isExtension, [JR.get(l_openGLFeatureFactory, :OPENGL_VERTEX_BUFFER_OBJECT)])]), :jm_toString, []), this, l_METHOD_NAME)
-                if (((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)) || JR.call(this, :jm_isExtension, [JR.get(l_openGLFeatureFactory, :OPENGL_VERTEX_BUFFER_OBJECT)]))) do
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["VBO:?"]), :jm_appendboolean, [((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)))]), :jm_append, ["||"]), :jm_appendboolean, [__MODULE__.jm_isExtension(this, JR.get(l_openGLFeatureFactory, :OPENGL_VERTEX_BUFFER_OBJECT))]), :jm_toString, []), this, l_METHOD_NAME)
+                if (((JR.get(this, :glInstanceVersion) == JR.get(this, :VERSION_1_1)) || __MODULE__.jm_isExtension(this, JR.get(l_openGLFeatureFactory, :OPENGL_VERTEX_BUFFER_OBJECT)))) do
                     if AndroidUtil.jm_isAndroid() do
                         PreLogUtil.jm_put("VBO implementation was detected, but disabled by default for Android", this, l_METHOD_NAME)
                     else
@@ -278,7 +278,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glExtensionDrawTexture)})
     end)
   end
@@ -294,7 +294,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glExtensionGPUShader4)})
     end)
   end
@@ -304,7 +304,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glVersion)})
     end)
   end
@@ -314,7 +314,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glVersionString)})
     end)
   end
@@ -324,7 +324,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glShaderVersionString)})
     end)
   end
@@ -334,7 +334,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glThreedDrawTexture)})
     end)
   end
@@ -344,7 +344,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :glRenderer)})
     end)
   end
@@ -354,7 +354,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         throw({:jreturn, JR.get(this, :vertexBufferObjectSupport)})
     end)
   end
@@ -364,7 +364,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_requireInitialization, [])
+        __MODULE__.jm_requireInitialization(this)
         if (JR.get(this, :maxTextureSize) >= p_widthAndHeight) do
             throw({:jreturn, true})
         end

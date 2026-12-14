@@ -62,7 +62,7 @@ defmodule FillAnimation do
         end
         JR.scall(IndexedAnimation, :jm_setBasicColorP, [this, p_basicColor])
         if JR.lget(f, :changed) do
-            JR.call(this, :jm_updateModifiers, [])
+            __MODULE__.jm_updateModifiers(this)
         end
     end)
   end
@@ -79,7 +79,7 @@ defmodule FillAnimation do
         end
         JR.scall(IndexedAnimation, :jm_changeBasicColor, [this, p_basicColor])
         if JR.lget(f, :changed) do
-            JR.call(this, :jm_updateModifiers, [])
+            __MODULE__.jm_updateModifiers(this)
         end
     end)
   end
@@ -96,7 +96,7 @@ defmodule FillAnimation do
         end
         JR.scall(IndexedAnimation, :jm_setAlpha, [this, p_alpha])
         if JR.lget(f, :changed) do
-            JR.call(this, :jm_updateModifiers, [])
+            __MODULE__.jm_updateModifiers(this)
         end
     end)
   end

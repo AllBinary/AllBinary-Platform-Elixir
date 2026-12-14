@@ -127,7 +127,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
       _ = this
       _ = nil
         JR.put(this, :openGlReadydisplayable, p_openGlReadydisplayable)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -145,7 +145,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
         JR.put(this, :runnable, p_runnable)
         if (JR.get(this, :usedRunnable) != JR.get(this, :runnable)) do
-            JR.call(this, :jm_update, [])
+            __MODULE__.jm_update(this)
         else
             PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE_WAS_ALREADY_IN_USE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
         end

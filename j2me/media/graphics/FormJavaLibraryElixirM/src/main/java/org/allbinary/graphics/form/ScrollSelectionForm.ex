@@ -410,7 +410,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
         JR.call(p_item, :jm_paintXY, [p_graphics, p_x, p_y])
         l_width = JR.call(p_item, :jm_getMinimumWidth, [])
         l_height = JR.call(p_item, :jm_getMinimumHeight, [])
-        JR.call(p_graphics, :jm_setColor, [JR.call(JR.call(this, :jm_getButtonBasicColor, []), :jm_intValue, [])])
+        JR.call(p_graphics, :jm_setColor, [JR.call(__MODULE__.jm_getButtonBasicColor(this), :jm_intValue, [])])
         l_adjustedBorder = 3
         JR.call(p_graphics, :jm_drawRect, [JR.int32(JR.int32(p_x - JR.get(this, :halfBorder)) - l_adjustedBorder), JR.int32(JR.int32(p_y - JR.get(this, :halfBorder)) - l_adjustedBorder), JR.int32(JR.int32(l_width + JR.get(this, :border)) + JR.get(this, :adjustedExtraBorder)), JR.int32(JR.int32(l_height + JR.get(this, :border)) + JR.get(this, :adjustedExtraBorder))])
         throw({:jreturn, JR.call(JR.get(this, :scrollSelectionFormFormTypeItemIndexPaintable), :jm_paint, [p_graphics, p_index, p_item, p_x, p_y])})
@@ -424,7 +424,7 @@ def jstatic_GET_SELECTED_INDEX(), do: JR.static_get(__MODULE__, :GET_SELECTED_IN
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(p_graphics, :jm_setColor, [JR.call(JR.call(this, :jm_getButtonBasicColor, []), :jm_intValue, [])])
+        JR.call(p_graphics, :jm_setColor, [JR.call(__MODULE__.jm_getButtonBasicColor(this), :jm_intValue, [])])
         JR.call(p_item, :jm_paintUnselected, [p_graphics, p_x, p_y])
         throw({:jreturn, JR.call(JR.get(this, :scrollSelectionFormFormTypeItemIndexPaintable), :jm_paint, [p_graphics, p_index, p_item, p_x, p_y])})
     end)

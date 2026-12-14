@@ -55,8 +55,8 @@ defmodule CommandCurrentSelectionForm do
       _ = f
         ScrollCurrentSelectionForm.jinit(this, p_title, p_items, ItemPaintableFactory.jm_getInstance(), p_border, -3, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
         CommandCurrentSelectionForm.jinitfields(this)
-        JR.call(this, :jm_initAnimations, [])
-        JR.call(this, :jm_addAll, [p_items])
+        __MODULE__.jm_initAnimations(this)
+        __MODULE__.jm_addAll(this, p_items)
     end)
   end
 
@@ -65,7 +65,7 @@ defmodule CommandCurrentSelectionForm do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_updateAll, [p_graphics, JR.call(this, :jm_getAllitems, [])])
+        __MODULE__.jm_updateAll(this, p_graphics, JR.call(this, :jm_getAllitems, []))
         JR.scall(ScrollCurrentSelectionForm, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
@@ -96,7 +96,7 @@ defmodule CommandCurrentSelectionForm do
       _ = f
         JR.lset(f, :index, JR.alength(p_items))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.call(this, :jm_addAt, [JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index))])
+            __MODULE__.jm_addAt(this, JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index)))
         end)
     end)
   end
@@ -141,7 +141,7 @@ defmodule CommandCurrentSelectionForm do
         JR.lset(f, :index, JR.alength(p_items))
         JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(p_items, JR.lget(f, :index)), :jm_preMeasurement, [p_graphics])
-            JR.call(this, :jm_updateAt, [JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index))])
+            __MODULE__.jm_updateAt(this, JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index)))
         end)
     end)
   end
@@ -214,7 +214,7 @@ defmodule CommandCurrentSelectionForm do
       _ = this
       _ = nil
         l_result = JR.scall(ScrollCurrentSelectionForm, :jm_append, [this, p_item])
-        JR.call(this, :jm_addAt, [l_result, p_item])
+        __MODULE__.jm_addAt(this, l_result, p_item)
         throw({:jreturn, l_result})
     end)
   end
@@ -235,7 +235,7 @@ defmodule CommandCurrentSelectionForm do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_initAnimations, [])
+        __MODULE__.jm_initAnimations(this)
         JR.scall(ScrollCurrentSelectionForm, :jm_deleteAll, [this])
     end)
   end

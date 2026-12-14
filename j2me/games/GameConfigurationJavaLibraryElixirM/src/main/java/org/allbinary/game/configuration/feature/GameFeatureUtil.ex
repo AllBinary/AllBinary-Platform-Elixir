@@ -173,7 +173,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
             if l_isSelected do
                 l_selectedChoiceLabel = JR.call(p_choiceGroup, :jm_getString, [l_index])
-                JR.call(this, :jm_updateExclusive, [l_selectedChoiceLabel])
+                __MODULE__.jm_updateExclusive(this, l_selectedChoiceLabel)
             end
             jloop_n68845.(jloop_n68845, JR.int32(l_index + 1))
           end

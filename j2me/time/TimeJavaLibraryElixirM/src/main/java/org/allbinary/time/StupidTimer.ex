@@ -63,7 +63,7 @@ defmodule StupidTimer do
         l_WAITING_FOR = "Waiting for: "
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_WAITING_FOR]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_visitorInterface])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :VISIT))
         JR.lset(f, :index, 0)
-        JR.jwhile(fn -> JR.call(this, :jm_visitBool, [p_visitorInterface]) end, fn ->
+        JR.jwhile(fn -> __MODULE__.jm_visitBool(this, p_visitorInterface) end, fn ->
             if (rem(JR.lget(f, :index), 10) == 0) do
                 PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_WAITING_FOR]), :jm_appendint, [JR.lget(f, :index)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :VISIT))
             end

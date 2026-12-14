@@ -108,7 +108,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> WeaponLay
     JR.method(fn ->
       _ = this
       _ = nil
-        l_weaponLayerArray = JR.aget(JR.call(this, :jm_getWeaponLayerArrays, [p_size]), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
+        l_weaponLayerArray = JR.aget(__MODULE__.jm_getWeaponLayerArrays(this, p_size), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
         throw({:jreturn, l_weaponLayerArray})
     end)

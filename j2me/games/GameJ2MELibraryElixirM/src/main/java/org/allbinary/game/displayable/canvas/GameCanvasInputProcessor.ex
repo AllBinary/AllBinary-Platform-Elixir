@@ -103,7 +103,7 @@ defmodule GameCanvasInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_removeGameKeyEvent, [p_canvas, p_keyCode, p_deviceId, false])
+        __MODULE__.jm_removeGameKeyEvent(this, p_canvas, p_keyCode, p_deviceId, false)
     end)
   end
 

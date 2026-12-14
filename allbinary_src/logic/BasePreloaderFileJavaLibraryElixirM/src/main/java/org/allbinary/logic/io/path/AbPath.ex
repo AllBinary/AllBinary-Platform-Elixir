@@ -94,7 +94,7 @@ def jstatic_NETWORK_SEP(), do: JR.static_get(__MODULE__, :NETWORK_SEP, fn -> ":/
             JR.put(this, :nameP, p_name)
             JR.put(this, :path, JR.call(JR.get(this, :abPathUtil), :jm_adjustEnd, [JR.call(JR.get(this, :abPathUtil), :jm_adjust, [JR.call(this, :jm_getPathFromPath, [p_aPath])])]))
         else
-            JR.call(this, :jm_init, [])
+            __MODULE__.jm_init(this)
             if !JR.call(l_stringValidationUtil, :jm_isEmpty, [p_name]) do
                 JR.put(this, :nameP, p_name)
             end

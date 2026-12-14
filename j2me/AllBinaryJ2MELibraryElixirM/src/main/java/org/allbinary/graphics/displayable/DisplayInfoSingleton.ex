@@ -191,7 +191,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
       _ = this
       _ = nil
         if ((JR.aget(JR.get(this, :full), JR.get(this, :WIDTH)) != p_aLastWidth) || (JR.aget(JR.get(this, :full), JR.get(this, :HEIGHT)) != p_aLastHeight)) do
-            JR.call(this, :jm_setLastSizeForce, [p_aLastWidth, p_aLastHeight, p_reason])
+            __MODULE__.jm_setLastSizeForce(this, p_aLastWidth, p_aLastHeight, p_reason)
         end
     end)
   end

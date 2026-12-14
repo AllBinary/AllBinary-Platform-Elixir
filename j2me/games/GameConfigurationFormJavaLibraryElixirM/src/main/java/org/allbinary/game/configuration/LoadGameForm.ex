@@ -80,7 +80,7 @@ defmodule LoadGameForm do
         l_list = JR.call(GamePersistanceSingleton.jm_getInstance(), :jm_getIds, [])
         JR.call(this, :jm_deleteAll, [])
         if (JR.call(l_list, :jm_size, []) > 0) do
-            JR.call(this, :jm_add, [l_list, "Select A Saved Game", Choice.jstatic_EXCLUSIVE()])
+            __MODULE__.jm_add(this, l_list, "Select A Saved Game", Choice.jstatic_EXCLUSIVE())
             JR.put(this, :areChoices, true)
         else
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, StringItem.jnew("No Saved Games", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), MidpItem.jstatic_PLAIN())])
@@ -95,7 +95,7 @@ defmodule LoadGameForm do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_choiceGroup = JR.call(this, :jm_getChoiceGroup, [p_list, p_name, p_option])
+        l_choiceGroup = __MODULE__.jm_getChoiceGroup(this, p_list, p_name, p_option)
         if (JR.call(p_list, :jm_size, []) > 0) do
             JR.call(l_choiceGroup, :jm_setSelectedIndex, [0, true])
         end

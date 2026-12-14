@@ -488,7 +488,7 @@ defmodule GameMidlet do
                 JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isResized, [])])
                 PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
                 if (JR.call(this, :jm_isResized, []) || JR.call(JR.get(this, :fullScreenUtil), :jm_isScreenChange, [JR.get(this, :isFullScreen)])) do
-                    JR.call(this, :jm_updateFullScreen, [])
+                    __MODULE__.jm_updateFullScreen(this)
                 end
                 AllBinaryMediaManager.jm_setMuted(false)
             else
@@ -562,7 +562,7 @@ defmodule GameMidlet do
                 else
                     JR.call(JR.get(this, :features), :jm_addDefault, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
                 end
-                JR.call(this, :jm_updateFullScreen, [])
+                __MODULE__.jm_updateFullScreen(this)
             end
             end
             end

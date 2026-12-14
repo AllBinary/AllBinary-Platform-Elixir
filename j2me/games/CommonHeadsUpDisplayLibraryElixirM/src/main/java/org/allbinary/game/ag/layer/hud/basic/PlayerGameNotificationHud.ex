@@ -156,10 +156,10 @@ defmodule PlayerGameNotificationHud do
                 JR.put(this, :offsetY, 0)
             end
             if (JR.call(JR.get(this, :gameNotification), :jm_getSize, []) > 0) do
-                JR.call(this, :jm_setAndRemove, [])
+                __MODULE__.jm_setAndRemove(this)
             else
                 if (JR.call(JR.get(this, :permanentGameNotification), :jm_getSize, []) > 0) do
-                JR.call(this, :jm_setNextUnremoveable, [])
+                __MODULE__.jm_setNextUnremoveable(this)
             else
                 JR.put(this, :string, JR.get(this, :EMPTY_STRING))
             end

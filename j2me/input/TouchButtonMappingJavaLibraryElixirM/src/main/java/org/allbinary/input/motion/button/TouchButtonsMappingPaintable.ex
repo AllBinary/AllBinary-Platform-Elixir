@@ -57,7 +57,7 @@ defmodule TouchButtonsMappingPaintable do
       Paintable.jinit(this)
       jinitfields(this)
         JR.put(this, :foregroundColor, JR.call(p_basicColor, :jm_intValue, []))
-        JR.call(this, :jm_init, [])
+        __MODULE__.jm_init(this)
     end)
   end
 
@@ -68,7 +68,7 @@ defmodule TouchButtonsMappingPaintable do
       f = JR.frame()
       _ = f
         try do
-            JR.put(this, :paintableTable, JR.call(this, :jm_createPaintableTable, []))
+            JR.put(this, :paintableTable, __MODULE__.jm_createPaintableTable(this))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)

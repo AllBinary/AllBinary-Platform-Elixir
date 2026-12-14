@@ -60,7 +60,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameIniti
             l_gameInitializationInterface = JR.call(p_gameInitializationInterfaceFactoryInterface, :jm_getInstance, [])
             l_features = Features.jm_getInstance()
             if JR.call(l_features, :jm_isFeature, [JR.get(l_mainFeatureFactory, :LOAD_ALL)]) do
-                JR.call(this, :jm_initGame, [p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface])
+                __MODULE__.jm_initGame(this, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface)
             else
                 if JR.call(l_features, :jm_isFeature, [JR.get(l_mainFeatureFactory, :LOAD_ONDEMAND)]) do
                 l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()

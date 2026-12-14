@@ -61,13 +61,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ThreadFac
 
   def jm_getInstanceGameCanvasRunnable(this, p_runnable) do
     _ = this
-    JR.call(this, :jm_getInstanceType, [p_runnable, JR.call(p_runnable, :jm_getType, [])])
+    __MODULE__.jm_getInstanceType(this, p_runnable, JR.call(p_runnable, :jm_getType, []))
   end
 
 
   def jm_getInstanceForRunnable(this, p_runnable) do
     _ = this
-    JR.call(this, :jm_getInstanceType, [p_runnable, JR.call(p_runnable, :jm_getType, [])])
+    __MODULE__.jm_getInstanceType(this, p_runnable, JR.call(p_runnable, :jm_getType, []))
   end
 
 

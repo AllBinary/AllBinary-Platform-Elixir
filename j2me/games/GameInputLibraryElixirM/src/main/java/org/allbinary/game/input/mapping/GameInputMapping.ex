@@ -53,8 +53,8 @@ defmodule GameInputMapping do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setName, [p_name])
-        JR.call(this, :jm_setGameKey, [p_gameKey])
+        __MODULE__.jm_setName(this, p_name)
+        __MODULE__.jm_setGameKey(this, p_gameKey)
     end)
   end
 

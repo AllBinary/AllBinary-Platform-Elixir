@@ -52,8 +52,8 @@ defmodule JavaInput do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setId, [p_id])
-        JR.call(this, :jm_setName, [p_name])
+        __MODULE__.jm_setId(this, p_id)
+        __MODULE__.jm_setName(this, p_name)
     end)
   end
 

@@ -57,7 +57,7 @@ defmodule VectorExplosionAnimationFactory do
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.call(this, :jm_setBasicColorP, [p_basicColor])
+        __MODULE__.jm_setBasicColorP(this, p_basicColor)
     end)
   end
 
@@ -70,7 +70,7 @@ defmodule VectorExplosionAnimationFactory do
         l_frame = JR.call(l_vectorRotationAnimationInterface, :jm_getFrame, [])
         l_framePoints = JR.call(l_vectorRotationAnimationInterface, :jm_getPoints, [l_frame])
         l_points = JR.call(JR.get(this, :vectorExplosionGenerator), :jm_getInstance, [l_framePoints, 6, JR.get(JR.get(this, :vectorExplosionGenerator), :ROTATION)])
-        throw({:jreturn, VectorRotationAnimation.jnew(l_points, JR.call(this, :jm_getBasicColorP, []), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+        throw({:jreturn, VectorRotationAnimation.jnew(l_points, __MODULE__.jm_getBasicColorP(this), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
     end)
   end
 

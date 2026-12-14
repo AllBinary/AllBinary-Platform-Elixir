@@ -173,7 +173,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
         l_form = JR.call(this, :jm_createForm, [])
         JR.put(this, :menuForm, l_form)
         if (l_form != ScrollSelectionFormNoneFactory.jm_getInstance()) do
-            JR.call(this, :jm_setMenuInputProcessor, [ImmediateCommandFormInputProcessor.jnew(BasicArrayListD.jnew(), -1, this, l_form)])
+            __MODULE__.jm_setMenuInputProcessor(this, ImmediateCommandFormInputProcessor.jnew(BasicArrayListD.jnew(), -1, this, l_form))
             JR.put(this, :menuPaintable, FormPaintable.jnew(l_form))
         end
         JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
@@ -284,7 +284,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = this
       _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED)])
-        JR.call(this, :jm_addGameKeyEvent, [p_keyCode, 0, false])
+        __MODULE__.jm_addGameKeyEvent(this, p_keyCode, 0, false)
     end)
   end
 
@@ -295,7 +295,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_removeGameKeyEvent, [p_keyCode, p_deviceId, false])
+        __MODULE__.jm_removeGameKeyEvent(this, p_keyCode, p_deviceId, false)
     end)
   end
 
@@ -307,7 +307,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = this
       _ = nil
         if JR.get(this, :isSingleKeyRepeatableProcessing) do
-            JR.call(this, :jm_addGameKeyEvent, [p_keyCode, p_deviceId, true])
+            __MODULE__.jm_addGameKeyEvent(this, p_keyCode, p_deviceId, true)
         end
     end)
   end

@@ -78,7 +78,7 @@ defmodule LevelHudWidget do
         JR.put(this, :levelString, JR.call(l_LEVEL, :jm_toCharArray, []))
         JR.put(this, :maxlevel, p_maxlevel)
         JR.put(this, :level, p_maxlevel)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
         JR.put(this, :updateMaxHeight, 14)
     end)
   end
@@ -111,7 +111,7 @@ defmodule LevelHudWidget do
       _ = this
       _ = nil
         JR.put(this, :level, p_level)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -123,7 +123,7 @@ defmodule LevelHudWidget do
       _ = this
       _ = nil
         JR.postinc(this, :level, 1)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -136,7 +136,7 @@ defmodule LevelHudWidget do
         if (JR.get(this, :level) < 0) do
             JR.put(this, :level, 0)
         end
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 

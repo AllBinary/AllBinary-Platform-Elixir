@@ -93,9 +93,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :inputStream, JR.call(this, :jm_getResourceAsStreamAtStart, [p_resource, 2]))
+        JR.lset(f, :inputStream, __MODULE__.jm_getResourceAsStreamAtStart(this, p_resource, 2))
         if (JR.lget(f, :inputStream) == nil) do
-            JR.lset(f, :inputStream, JR.call(this, :jm_getResourceAsStreamAtStart, [p_resource, 1]))
+            JR.lset(f, :inputStream, __MODULE__.jm_getResourceAsStreamAtStart(this, p_resource, 1))
             if (JR.lget(f, :inputStream) == nil) do
                 throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Unable to obtain: "]), :jm_append, [p_resource]), :jm_toString, []))})
             end

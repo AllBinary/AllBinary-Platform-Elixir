@@ -52,7 +52,7 @@ defmodule MultiKeyPressesAI do
       _ = f
         KeyPressesAI.jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
         MultiKeyPressesAI.jinitfields(this)
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -107,7 +107,7 @@ defmodule MultiKeyPressesAI do
       _ = nil
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             JR.scall(KeyPressesAI, :jm_toggle, [this])
-            JR.call(this, :jm_update, [])
+            __MODULE__.jm_update(this)
         end
     end)
   end
@@ -119,7 +119,7 @@ defmodule MultiKeyPressesAI do
       _ = nil
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             JR.scall(KeyPressesAI, :jm_disable, [this])
-            JR.call(this, :jm_update, [])
+            __MODULE__.jm_update(this)
         end
     end)
   end
@@ -131,7 +131,7 @@ defmodule MultiKeyPressesAI do
       _ = nil
         if JR.call(JR.get(this, :toggleTimeHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             JR.scall(KeyPressesAI, :jm_enable, [this])
-            JR.call(this, :jm_update, [])
+            __MODULE__.jm_update(this)
         end
     end)
   end

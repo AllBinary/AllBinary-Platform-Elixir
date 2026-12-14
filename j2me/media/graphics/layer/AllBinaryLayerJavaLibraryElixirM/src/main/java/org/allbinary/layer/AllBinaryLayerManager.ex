@@ -98,7 +98,7 @@ defmodule AllBinaryLayerManager do
       _ = this
       _ = nil
         if !JR.call(this, :jm_contains, [p_layerInterface]) do
-            JR.call(this, :jm_appendProcessors, [p_layerInterface])
+            __MODULE__.jm_appendProcessors(this, p_layerInterface)
             JR.scall(LayerManager, :jm_append, [this, p_layerInterface])
         end
     end)
@@ -110,7 +110,7 @@ defmodule AllBinaryLayerManager do
       _ = this
       _ = nil
         if !JR.call(this, :jm_contains, [p_layerInterface]) do
-            JR.call(this, :jm_appendProcessors, [p_layerInterface])
+            __MODULE__.jm_appendProcessors(this, p_layerInterface)
             JR.scall(LayerManager, :jm_appendAt, [this, p_layerInterface, p_index])
         end
     end)

@@ -110,7 +110,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Deleting: "]), :jm_appendint, [p_deleteId]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :delete)])
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, p_abeClientInformation), true))
             JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [p_deleteId])
         catch
             {:jexception, jexception} ->
@@ -141,7 +141,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
         try do
             if (JR.get(this, :name) == JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) do
                 l_LOADING_ID = "Loading id: "
-                JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+                JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, p_abeClientInformation), true))
                 l_recordEnum = JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
                 l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
                 JR.lset(f, :recordAsBytes, nil)
@@ -189,7 +189,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Saving: "]), :jm_append, [p_name]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :SAVE)])
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, p_abeClientInformation), true))
             l_byteArrayOutputStream = J.ByteArrayOutputStream.jnew()
             l_outputStream = DataOutputStream.jnew(l_byteArrayOutputStream)
             JR.call(l_outputStream, :jm_writeUTF, [p_name])

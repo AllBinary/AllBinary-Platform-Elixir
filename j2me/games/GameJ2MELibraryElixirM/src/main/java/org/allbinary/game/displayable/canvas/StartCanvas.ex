@@ -348,7 +348,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_addGameKeyEvent, [p_keyCode, false])
+        __MODULE__.jm_addGameKeyEvent(this, p_keyCode, false)
     end)
   end
 
@@ -359,7 +359,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_removeGameKeyEvent, [p_keyCode, false])
+        __MODULE__.jm_removeGameKeyEvent(this, p_keyCode, false)
     end)
   end
 
@@ -371,7 +371,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       _ = nil
         if JR.get(this, :isSingleKeyRepeatableProcessing) do
-            JR.call(this, :jm_addGameKeyEvent, [p_keyCode, true])
+            __MODULE__.jm_addGameKeyEvent(this, p_keyCode, true)
         end
     end)
   end

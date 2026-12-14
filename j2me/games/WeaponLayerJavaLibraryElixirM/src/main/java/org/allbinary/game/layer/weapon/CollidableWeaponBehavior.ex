@@ -67,7 +67,7 @@ def jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(), do: JR.static_get(__MODULE__, :NU
       _ = f
         CollidableDestroyableDamageableBehavior.jinit(this, p_collidable)
         CollidableWeaponBehavior.jinitfields(this)
-        JR.call(this, :jm_setCollided, [false])
+        __MODULE__.jm_setCollided(this, false)
         JR.call(this, :jm_setCollidable, [true])
         JR.put(this, :collisionHelper, CollidableHelperFactory.jm_getInstance())
     end)
@@ -78,7 +78,7 @@ def jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(), do: JR.static_get(__MODULE__, :NU
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setCollided, [false])
+        __MODULE__.jm_setCollided(this, false)
         JR.call(JR.get(this, :collisionHelper), :jm_setOwnerLayerInterface, [p_sourceLayerInterface])
     end)
   end

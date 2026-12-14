@@ -74,8 +74,8 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
             PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_MESSAGE]), :jm_appendlong, [p_speed]), :jm_toString, []), this, JR.get(l_commonStrings, :CONSTRUCTOR))
             WeaponProperties.jstatic_set_messageSent(true)
         end
-        JR.call(this, :jm_setReloadTime, [p_reloadTime])
-        JR.call(this, :jm_setTargetingTime, [p_targetingTime])
+        __MODULE__.jm_setReloadTime(this, p_reloadTime)
+        __MODULE__.jm_setTargetingTime(this, p_targetingTime)
         JR.call(this, :jm_setDamage, [p_damage])
         JR.call(this, :jm_setDissipation, [p_dissipation])
         JR.call(this, :jm_setSpeed, [BasicDecimal.jnew(p_speed)])

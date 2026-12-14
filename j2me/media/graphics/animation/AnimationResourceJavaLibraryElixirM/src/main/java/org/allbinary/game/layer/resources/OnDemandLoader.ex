@@ -69,11 +69,11 @@ defmodule OnDemandLoader do
             if JR.call(JR.get(this, :resourceAnimationInterfaceFactoryInterfaceFactory), :jm_isInitialized, []) do
                 throw({:jreturn, nil})
             end
-            JR.call(this, :jm_initAll, [p_imageCache, p_loadingString])
+            __MODULE__.jm_initAll(this, p_imageCache, p_loadingString)
         else
             if (p_level != JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL), :jm_getLevel, [])) do
             l_layerPlacementInterfaceBasicArrayListFactoryInterface = JR.call(JR.get(this, :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory), :jm_getInstance, [p_level])
-            JR.call(this, :jm_initLevel, [l_layerPlacementInterfaceBasicArrayListFactoryInterface, p_imageCache, p_level, p_loadingString])
+            __MODULE__.jm_initLevel(this, l_layerPlacementInterfaceBasicArrayListFactoryInterface, p_imageCache, p_level, p_loadingString)
         end
         end
     end)

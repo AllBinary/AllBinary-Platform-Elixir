@@ -51,7 +51,7 @@ defmodule LurchRotationAI do
         LurchRotationAI.jinitfields(this)
         l_rotationAnimationInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         JR.put(this, :rotationAnimationInterface, JR.call(l_rotationAnimationInterfaceCompositeInterface, :jm_getRotationAnimationInterface, []))
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -61,7 +61,7 @@ defmodule LurchRotationAI do
       _ = this
       _ = nil
         JR.scall(LurchAI, :jm_reverse, [this])
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 

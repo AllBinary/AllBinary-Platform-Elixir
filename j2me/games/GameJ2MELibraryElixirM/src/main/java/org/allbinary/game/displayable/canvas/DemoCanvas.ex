@@ -378,7 +378,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_addGameKeyEvent, [p_keyCode, false])
+        __MODULE__.jm_addGameKeyEvent(this, p_keyCode, false)
     end)
   end
 
@@ -389,7 +389,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_removeGameKeyEvent, [p_keyCode, false])
+        __MODULE__.jm_removeGameKeyEvent(this, p_keyCode, false)
     end)
   end
 
@@ -401,7 +401,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
       _ = this
       _ = nil
         if JR.get(this, :isSingleKeyRepeatableProcessing) do
-            JR.call(this, :jm_addGameKeyEvent, [p_keyCode, true])
+            __MODULE__.jm_addGameKeyEvent(this, p_keyCode, true)
         end
     end)
   end
@@ -739,7 +739,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
             else
                 if ((JR.get(this, :gameCanvas) == NullGameCanvas.jm_getInstance()) && JR.call(l_demoGameMidlet, :jm_isReady, [])) do
                 if !JR.call(JR.get(this, :demoGameRunnable), :jm_isRunning, []) do
-                    JR.call(this, :jm_startDemoGame, [])
+                    __MODULE__.jm_startDemoGame(this)
                     JR.call(JR.get(this, :demoGameRunnable), :jm_setRunning, [true])
                     l_thread = JR.call(JR.get(this, :threadFactoryUtil), :jm_getInstanceForRunnable, [JR.get(this, :demoGameRunnable)])
                     JR.call(JR.get(this, :demoGameRunnable), :jm_setThread, [l_thread])
@@ -857,10 +857,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
                 JR.call(JR.lget(f, :currentDisplayableFactory), :jm_setRunnable, [JR.lget(f, :demoGameRunnable)])
                 JR.call(JR.lget(f, :currentDisplayableFactory), :jm_setMyCanvas, [this])
             else
-                JR.jwhile(fn -> JR.call(this, :jm_isRunning, []) end, fn ->
-                    JR.call(this, :jm_run3, [])
-                end)
-                JR.call(this, :jm_end, [])
+                __MODULE__.jm_runCanvasLoop(this)
             end
         catch
             {:jexception, jexception} ->
@@ -868,6 +865,18 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 3 end)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+    end)
+  end
+
+
+  def jm_runCanvasLoop(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.jwhile(fn -> JR.call(this, :jm_isRunning, []) end, fn ->
+            JR.call(this, :jm_run3, [])
+        end)
+        JR.call(this, :jm_end, [])
     end)
   end
 

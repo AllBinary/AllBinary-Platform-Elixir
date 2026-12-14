@@ -38,9 +38,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StdUtil.j
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :EMPTY_VECTOR, JR.call(this, :jm_createVector, []))
-        JR.put(this, :NULL_TABLE, JR.call(this, :jm_createHashtable, []))
-        JR.put(this, :NULL_MAP, JR.call(this, :jm_createHashMap, []))
+        JR.put(this, :EMPTY_VECTOR, __MODULE__.jm_createVector(this))
+        JR.put(this, :NULL_TABLE, __MODULE__.jm_createHashtable(this))
+        JR.put(this, :NULL_MAP, __MODULE__.jm_createHashMap(this))
     nil
   end
 

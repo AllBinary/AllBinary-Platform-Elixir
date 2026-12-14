@@ -54,7 +54,7 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setAnchor, [p_anchor])
+        __MODULE__.jm_setAnchor(this, p_anchor)
         JR.call(this, :jm_setPoint, [p_point])
     end)
   end

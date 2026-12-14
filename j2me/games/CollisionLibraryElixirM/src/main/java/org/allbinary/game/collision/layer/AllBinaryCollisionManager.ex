@@ -68,7 +68,7 @@ def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinar
         (jloop_n65868 = fn jloop_n65868, l_index ->
           if (l_index < l_size) do
             l_collidableInterfaceCompositeInterface2 = JR.call(p_layerManager, :jm_getLayerAt, [l_index])
-            JR.call(this, :jm_collide, [p_layerManager, p_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2])
+            __MODULE__.jm_collide(this, p_layerManager, p_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)
             jloop_n65868.(jloop_n65868, JR.int32(l_index + 1))
           end
         end

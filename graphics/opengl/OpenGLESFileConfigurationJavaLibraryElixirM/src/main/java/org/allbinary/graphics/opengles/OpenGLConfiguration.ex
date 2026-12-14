@@ -85,7 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       jinitfields(this)
         try do
             if JR.call(FileFactory.jm_getInstance(), :jm_isFile, [JR.get(this, :FILE)]) do
-                JR.call(this, :jm_read, [])
+                __MODULE__.jm_read(this)
             else
                 JR.call(this, :jm_write, [])
             end

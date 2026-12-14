@@ -56,7 +56,7 @@ def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setName, [p_name])
+        __MODULE__.jm_setName(this, p_name)
     end)
   end
 

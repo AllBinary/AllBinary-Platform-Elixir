@@ -53,7 +53,7 @@ defmodule CollidableDamageWeaponBehavior do
       _ = f
         CollidableDestroyableDamageableBehavior.jinit(this, p_collidable)
         CollidableDamageWeaponBehavior.jinitfields(this)
-        JR.call(this, :jm_setCollided, [false])
+        __MODULE__.jm_setCollided(this, false)
         JR.call(this, :jm_setCollidable, [true])
         JR.put(this, :collisionHelper, CollidableHelperFactory.jm_getInstance())
     end)
@@ -64,7 +64,7 @@ defmodule CollidableDamageWeaponBehavior do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setCollided, [false])
+        __MODULE__.jm_setCollided(this, false)
         JR.call(JR.get(this, :collisionHelper), :jm_setOwnerLayerInterface, [p_sourceLayerInterface])
     end)
   end

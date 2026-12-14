@@ -95,13 +95,13 @@ defmodule HorizontaRotationManeuverAI do
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         if (((JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.call(l_ownerLayerInterface, :jm_getWidth, [])) <= 0) && (l_frame == JR.call(JR.get(l_angleIncrementInfo, :LEFT_FRAME), :jm_intValue, []))) do
             JR.call(this, :jm_reverse, [])
-            JR.call(this, :jm_drop, [])
+            __MODULE__.jm_drop(this)
         end
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         if ((JR.add(JR.call(l_ownerLayerInterface, :jm_getX2, []), JR.call(l_ownerLayerInterface, :jm_getWidth, [])) > JR.call(l_displayInfo, :jm_getLastWidth, [])) && (l_frame == JR.call(JR.get(l_angleIncrementInfo, :RIGHT_FRAME), :jm_intValue, []))) do
             JR.call(this, :jm_reverse, [])
-            JR.call(this, :jm_accelerate, [])
-            JR.call(this, :jm_drop, [])
+            __MODULE__.jm_accelerate(this)
+            __MODULE__.jm_drop(this)
         end
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
         if ((rem(l_index, JR.get(this, :currentSpeedDivisor)) == 0) && (rem(l_index, 2) == 0)) do

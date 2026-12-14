@@ -78,7 +78,7 @@ defmodule HealthHudWidget do
         JR.put(this, :updateMaxWidth, (JR.call(p_healthInterface, :jm_getMaxHealth, []) * 16))
         JR.put(this, :updateMaxHeight, 16)
         JR.put(this, :xArray, JR.anew(30, 0, "I"))
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 
@@ -105,7 +105,7 @@ defmodule HealthHudWidget do
       _ = this
       _ = nil
         JR.scall(BasicHud, :jm_setX, [this, p_x])
-        JR.call(this, :jm_update, [])
+        __MODULE__.jm_update(this)
     end)
   end
 

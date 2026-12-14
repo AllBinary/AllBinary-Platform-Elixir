@@ -77,7 +77,7 @@ defmodule BasicInputMappingHelpPaintable do
             JR.lset(f, :gameKey, JR.call(JR.lget(f, :gameInputMapping), :jm_getGameKey, []))
             JR.lset(f, :list, JR.call(JR.call(l_gameKeyMapping, :jm_getInputMapping, []), :jm_getMappedInput, [JR.lget(f, :gameKey)]))
             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
-            JR.aset(l_keyInfo, l_index, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.call(JR.lget(f, :gameInputMapping), :jm_getName, [])]), :jm_append, [l_EQUAL]), :jm_append, [JR.call(this, :jm_get, [JR.lget(f, :list)])]), :jm_toString, []))
+            JR.aset(l_keyInfo, l_index, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.call(JR.lget(f, :gameInputMapping), :jm_getName, [])]), :jm_append, [l_EQUAL]), :jm_append, [__MODULE__.jm_get(this, JR.lget(f, :list))]), :jm_toString, []))
             jloop_n66588.(jloop_n66588, JR.int32(l_index + 1))
           end
         end

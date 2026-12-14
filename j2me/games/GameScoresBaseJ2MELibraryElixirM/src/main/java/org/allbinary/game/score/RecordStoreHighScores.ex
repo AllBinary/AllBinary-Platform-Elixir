@@ -74,7 +74,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
         JR.put(this, :abeClientInformation, p_abeClientInformation)
         JR.put(this, :gameInfo, p_gameInfo)
         JR.put(this, :recordComparatorInterface, p_recordComparatorInterface)
-        JR.call(this, :jm_load, [])
+        __MODULE__.jm_load(this)
     end)
   end
 
@@ -109,14 +109,14 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Adding HighScore: "]), :jm_appendlong, [JR.call(p_newHighScore, :jm_getScore, [])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD)])
-            if JR.call(this, :jm_isTooManyHighScores, []) do
+            if __MODULE__.jm_isTooManyHighScores(this) do
                 JR.call(JR.get(this, :logUtil), :jm_putF, ["Removing Lowest Score", this, JR.get(JR.get(this, :commonStrings), :ADD)])
-                JR.call(this, :jm_removeLowestHighScore, [])
+                __MODULE__.jm_removeLowestHighScore(this)
             end
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.get(this, :abeClientInformation)]), true))
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, JR.get(this, :abeClientInformation)), true))
             l_highScoreBytes = JR.call(p_newHighScore, :jm_getAsBytes, [])
             l_recordId = JR.call(JR.lget(f, :recordStore), :jm_addRecord, [l_highScoreBytes, 0, JR.alength(l_highScoreBytes)])
-            JR.call(this, :jm_load, [])
+            __MODULE__.jm_load(this)
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -144,7 +144,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       _ = f
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.get(this, :abeClientInformation)]), true))
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, JR.get(this, :abeClientInformation)), true))
             l_recordEnum = JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
             l_scoreComparator = (JR.get(this, :recordComparatorInterface))
             JR.lset(f, :bestHighScore, HighScore.jnew(-1, "none", GameInfo.jstatic_NONE(), JR.call(l_scoreComparator, :jm_getBestScore, [])))
@@ -196,7 +196,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       _ = f
         JR.lset(f, :recordStore, NullRecordStore.jstatic_NULL_RECORD_STORE())
         try do
-            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.get(this, :abeClientInformation)]), true))
+            JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, JR.get(this, :abeClientInformation)), true))
             JR.call(this, :jm_setList, [BasicArrayListD.jnew()])
             l_recordEnum = JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
             JR.lset(f, :recordAsBytes, nil)
@@ -272,7 +272,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       f = JR.frame()
       _ = f
         try do
-            if !JR.call(this, :jm_isTooManyHighScores, []) do
+            if !__MODULE__.jm_isTooManyHighScores(this) do
                 JR.call(JR.get(this, :logUtil), :jm_putF, ["Slot Available for a High Score", this, "isBestScore"])
                 throw({:jreturn, true})
             else

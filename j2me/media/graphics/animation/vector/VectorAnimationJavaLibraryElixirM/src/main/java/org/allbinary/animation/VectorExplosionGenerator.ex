@@ -85,7 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
           end
         end
         jloop_n66223.(jloop_n66223, 0))
-        throw({:jreturn, JR.call(this, :jm_createListFromPoints, [p_list, l_points, p_howMuch, p_type])})
+        throw({:jreturn, __MODULE__.jm_createListFromPoints(this, p_list, l_points, p_howMuch, p_type)})
     end)
   end
 
@@ -109,13 +109,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VectorExp
       _ = f
         try do
             l_pointsBasicArrayList = BasicArrayListS.jnew(p_howMuch)
-            JR.call(l_pointsBasicArrayList, :jm_add, [JR.call(this, :jm_createPointsBasicArrayList, [p_points])])
+            JR.call(l_pointsBasicArrayList, :jm_add, [__MODULE__.jm_createPointsBasicArrayList(this, p_points)])
             JR.lset(f, :frameIndex, 0)
             JR.lset(f, :tempBasicArrayList, nil)
             JR.lset(f, :pointBasicArrayList, nil)
             JR.jwhile(fn -> (JR.lget(f, :frameIndex) < p_howMuch) end, fn ->
                 JR.lset(f, :tempBasicArrayList, JR.aget(JR.get(l_pointsBasicArrayList, :objectArray), JR.lget(f, :frameIndex)))
-                JR.lset(f, :pointBasicArrayList, JR.call(this, :jm_createListFromPoints, [JR.lget(f, :tempBasicArrayList), p_points, p_howMuch, p_type]))
+                JR.lset(f, :pointBasicArrayList, __MODULE__.jm_createListFromPoints(this, JR.lget(f, :tempBasicArrayList), p_points, p_howMuch, p_type))
                 JR.call(l_pointsBasicArrayList, :jm_add, [JR.lget(f, :pointBasicArrayList)])
                 JR.lpostinc(f, :frameIndex, 1)
             end)

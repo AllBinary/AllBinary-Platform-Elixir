@@ -61,7 +61,7 @@ defmodule PCClipWavPlayer do
         JR.lset(f, :clip, NullClip.jnew())
         try do
             JR.lset(f, :audioInputStream, AudioSystem.jm_getAudioInputStream(p_inputStream))
-            JR.lset(f, :clip, JR.call(this, :jm_create, [JR.lget(f, :audioInputStream)]))
+            JR.lset(f, :clip, __MODULE__.jm_create(this, JR.lget(f, :audioInputStream)))
             if (JR.lget(f, :clip) == nil) do
                 JR.call(JR.get(this, :logUtil), :jm_put, ["Clip was null", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.exception("Exception", "")])
                 throw({:jexception, JR.exception("RuntimeException", "")})
@@ -173,7 +173,7 @@ defmodule PCClipWavPlayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setVolumeF, [(((p_leftVolume * 1.0)) / 100.0)])
+        __MODULE__.jm_setVolumeF(this, (((p_leftVolume * 1.0)) / 100.0))
     end)
   end
 

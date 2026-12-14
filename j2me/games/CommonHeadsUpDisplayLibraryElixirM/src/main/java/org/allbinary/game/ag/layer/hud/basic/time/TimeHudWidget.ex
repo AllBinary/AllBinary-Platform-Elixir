@@ -70,7 +70,7 @@ defmodule TimeHudWidget do
         BasicHud.jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
         TimeHudWidget.jinitfields(this)
         JR.put(this, :timer, p_timer)
-        JR.call(this, :jm_set, [])
+        __MODULE__.jm_set(this)
         JR.put(this, :updateMaxHeight, 14)
     end)
   end
@@ -93,7 +93,7 @@ defmodule TimeHudWidget do
       _ = this
       _ = nil
         JR.call(JR.get(this, :timer), :jm_update, [])
-        JR.call(this, :jm_set, [])
+        __MODULE__.jm_set(this)
     end)
   end
 

@@ -68,7 +68,7 @@ def jstatic_basicLayerProcessor(), do: JR.static_get(__MODULE__, :basicLayerProc
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_CombatGameCanvas_init, [])
+        __MODULE__.jm_CombatGameCanvas_init(this)
         JR.scall(AllBinaryGameCanvas, :jm_initApp, [this, p_abeClientInformation])
     end)
   end

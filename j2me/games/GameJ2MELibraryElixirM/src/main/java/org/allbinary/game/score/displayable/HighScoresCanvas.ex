@@ -82,14 +82,14 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas
         JR.put(this, :highScoresCanvasInputProcessor, JR.call(p_highScoresCanvasInputProcessorFactoryInterface, :jm_getInstance, [this]))
         JR.put(this, :gameInfo, p_gameInfo)
         JR.call(JR.get(this, :waitPaintable), :jm_setBasicColorP, [JR.call(p_allBinaryGameLayerManager, :jm_getForegroundBasicColor, [])])
-        JR.call(JR.call(this, :jm_getHighScoresPaintable, []), :jm_setBasicColorP, [JR.call(p_allBinaryGameLayerManager, :jm_getForegroundBasicColor, [])])
+        JR.call(__MODULE__.jm_getHighScoresPaintable(this), :jm_setBasicColorP, [JR.call(p_allBinaryGameLayerManager, :jm_getForegroundBasicColor, [])])
         JR.put(this, :colorFillPaintable, JR.call(ColorFillPaintableFactory.jm_getInstance(), :jm_getInstance, [JR.call(p_allBinaryGameLayerManager, :jm_getBackgroundBasicColor, []), false]))
         if (JR.alength(JR.call(JR.get(this, :highScoresHelper), :jm_getHighScoresArray, [])) == JR.alength(JR.get(NoHighScoresFactory.jm_getInstance(), :NO_HIGH_SCORES))) do
-            JR.call(this, :jm_setPaintable, [JR.get(this, :waitPaintable)])
+            __MODULE__.jm_setPaintable(this, JR.get(this, :waitPaintable))
         else
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Show HighScores that are already loaded", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
             JR.call(this, :jm_updateCommand, [JR.get(this, :currentCommand)])
-            JR.call(this, :jm_setPaintable, [JR.call(this, :jm_getHighScoresPaintable, [])])
+            __MODULE__.jm_setPaintable(this, __MODULE__.jm_getHighScoresPaintable(this))
         end
         JR.call(SecondaryThreadPool.jm_getInstance(), :jm_runTask, [HighScoreRunnable.jnew(this)])
     end)
@@ -177,7 +177,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas
             end
             JR.call(JR.get(this, :highScoresHelper), :jm_setHighScoresArray, [p_highScoresArray])
             JR.call(this, :jm_updateCommand, [JR.get(this, :currentCommand)])
-            JR.call(this, :jm_setPaintable, [JR.call(this, :jm_getHighScoresPaintable, [])])
+            __MODULE__.jm_setPaintable(this, __MODULE__.jm_getHighScoresPaintable(this))
         catch
             {:jexception, jexception} ->
                 JR.lset(f, :e, jexception)
@@ -202,9 +202,9 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "HighScoresCanvas
                 JR.lset(f, :nextIndex, 0)
             end
             if (JR.alength(l_highScoresArray) > 0) do
-                JR.call(JR.call(this, :jm_getHighScoresPaintable, []), :jm_setHighScores, [JR.aget(l_highScoresArray, l_index)])
+                JR.call(__MODULE__.jm_getHighScoresPaintable(this), :jm_setHighScores, [JR.aget(l_highScoresArray, l_index)])
             else
-                JR.call(JR.call(this, :jm_getHighScoresPaintable, []), :jm_setHighScores, [NullHighScoresSingletonFactory.jm_getInstance()])
+                JR.call(__MODULE__.jm_getHighScoresPaintable(this), :jm_setHighScores, [NullHighScoresSingletonFactory.jm_getInstance()])
             end
             if (l_index != JR.lget(f, :nextIndex)) do
                 JR.call(this, :jm_removeAllCommands, [])

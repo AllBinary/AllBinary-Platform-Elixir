@@ -100,13 +100,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageSwtR
 
   def jm_rotateImage(this, p_originalSwtImage, p_newSwtImage, p_gc, p_totalAngle) when is_integer(p_totalAngle) do
     _ = this
-    JR.call(this, :jm_getRotatedImage2, [p_originalSwtImage, p_newSwtImage, p_gc, p_totalAngle])
+    __MODULE__.jm_getRotatedImage2(this, p_originalSwtImage, p_newSwtImage, p_gc, p_totalAngle)
   end
 
 
   def jm_getRotatedImageSWT(this, p_bufferedImage, p_newSwtImage, p_gc, p_totalAngle) when is_integer(p_totalAngle) do
     _ = this
-    JR.call(this, :jm_getRotatedImage2, [p_bufferedImage, p_newSwtImage, p_gc, p_totalAngle])
+    __MODULE__.jm_getRotatedImage2(this, p_bufferedImage, p_newSwtImage, p_gc, p_totalAngle)
   end
 
 

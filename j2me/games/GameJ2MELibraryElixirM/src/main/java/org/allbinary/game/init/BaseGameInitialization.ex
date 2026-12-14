@@ -132,12 +132,12 @@ def jstatic_NULL_BASE_GAME_INITIALIZATION(), do: JR.static_get(__MODULE__, :NULL
       _ = nil
         l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
         if (JR.call(this, :jm_resourceAnimationChange, []) && (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_EARLY), :jm_getLevel, []))) do
-            JR.call(this, :jm_clearResources, [])
+            __MODULE__.jm_clearResources(this)
             JR.call(JR.aget(JR.get(this, :resourceInitializationArray), JR.get(this, :EARLY_CHANGABLE_RESOURCES)), :jm_init, [])
         end
         if (JR.call(this, :jm_resourceAnimationChange, []) && (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_ALL), :jm_getLevel, []))) do
             if JR.get(this, :allLoaded) do
-                JR.call(this, :jm_clearResources, [])
+                __MODULE__.jm_clearResources(this)
             end
             if (JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_getList, []), :jm_size, []) == 0) do
                 JR.call(JR.aget(JR.get(this, :resourceInitializationArray), JR.get(this, :EARLY_CHANGABLE_RESOURCES)), :jm_init, [])

@@ -124,7 +124,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_append, [JR.get(this, :RELEASED_AND_NOT_FIRED)])
+        __MODULE__.jm_append(this, JR.get(this, :RELEASED_AND_NOT_FIRED))
     end)
   end
 
@@ -133,7 +133,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_appendTouchButtonInput, [JR.get(this, :RELEASED_AND_FIRED), p_touchButtonInput])
+        __MODULE__.jm_appendTouchButtonInput(this, JR.get(this, :RELEASED_AND_FIRED), p_touchButtonInput)
     end)
   end
 
@@ -142,7 +142,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_appendTouchButtonInput, [JR.get(this, :RELEASED_AND_FIRED_2), p_touchButtonInput])
+        __MODULE__.jm_appendTouchButtonInput(this, JR.get(this, :RELEASED_AND_FIRED_2), p_touchButtonInput)
     end)
   end
 
@@ -151,7 +151,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_appendTouchButtonInput, [JR.get(this, :ASSOCIATED_RELEASED_AND_FIRED), p_touchButtonInput])
+        __MODULE__.jm_appendTouchButtonInput(this, JR.get(this, :ASSOCIATED_RELEASED_AND_FIRED), p_touchButtonInput)
     end)
   end
 
@@ -160,7 +160,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_appendTouchButtonInput, [JR.get(this, :PRESSED_AND_FIRED), p_touchButtonInput])
+        __MODULE__.jm_appendTouchButtonInput(this, JR.get(this, :PRESSED_AND_FIRED), p_touchButtonInput)
     end)
   end
 
@@ -169,7 +169,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> Current
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_appendTouchButtonInput, [JR.get(this, :PRESSED_AND_NOT_FIRED), p_touchButtonInput])
+        __MODULE__.jm_appendTouchButtonInput(this, JR.get(this, :PRESSED_AND_NOT_FIRED), p_touchButtonInput)
     end)
   end
 

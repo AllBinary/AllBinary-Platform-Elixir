@@ -118,8 +118,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLUti
         l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
         JR.call(l_progressCanvas, :jm_update, [p_graphics])
         JR.call((OpenGLImageCacheFactory.jm_getInstance()), :jm_update, [p_gl])
-        JR.call(this, :jm_processRunnables, [])
-        JR.call(this, :jm_set, [p_gl])
+        __MODULE__.jm_processRunnables(this)
+        __MODULE__.jm_set(this, p_gl)
     end)
   end
 
