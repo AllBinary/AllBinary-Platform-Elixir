@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JoseValim_Elixir.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JoseValim_Elixir.png" width="400" alt="José Valim — Elixir"></a>
+<!-- /polyglot-cards -->
